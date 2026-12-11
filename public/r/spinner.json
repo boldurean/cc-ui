@@ -7,8 +7,8 @@
     "cn"
   ],
   "registryDependencies": [
-    "https://ui.boldurean.com/r/style.json",
-    "https://ui.boldurean.com/r/loader.json"
+    "https://cc-ui.dev/r/style.json",
+    "https://cc-ui.dev/r/loader.json"
   ],
   "files": [
     {

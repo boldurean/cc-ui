@@ -5,23 +5,23 @@
 
 React components on Base UI and Tailwind CSS 4, each with guidelines for using it well.
 
-Docs: https://ui.boldurean.com
+Docs: https://cc-ui.dev
 
 ## Use it
 
 Add every component to a new Vite app:
 
 ```bash
-npx shadcn@latest init -t vite -b base https://ui.boldurean.com/r/ui.json
+npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/ui.json
 ```
 
 Or add one component to an app you have:
 
 ```bash
-npx shadcn@latest add https://ui.boldurean.com/r/button.json
+npx shadcn@latest add https://cc-ui.dev/r/button.json
 ```
 
-The CLI copies the code into your app and writes the theme into your CSS file. [Installation](https://ui.boldurean.com/docs/installation) covers the fonts and dark mode.
+The CLI copies the code into your app and writes the theme into your CSS file. [Installation](https://cc-ui.dev/docs/installation) covers the fonts and dark mode.
 
 ## Work on it
 

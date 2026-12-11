@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "cc-ui",
-  "homepage": "https://ui.boldurean.com",
+  "homepage": "https://cc-ui.dev",
   "items": [
     {
       "name": "style",
@@ -400,7 +400,7 @@
       "title": "Accordion",
       "description": "An accordion stacks sections under headings, so people open only the ones they need.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/accordion.tsx",
@@ -414,7 +414,7 @@
       "title": "Alert",
       "description": "An alert tells people about something that matters on the page they are on.",
       "dependencies": ["class-variance-authority", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/alert.tsx",
@@ -428,7 +428,7 @@
       "title": "Alert Dialog",
       "description": "An alert dialog stops the work and asks people to confirm an action before it happens.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/alert-dialog.tsx",
@@ -443,9 +443,9 @@
       "description": "An autocomplete suggests matches while people type, and still takes any text they write.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/input.json",
-        "https://ui.boldurean.com/r/scroll-area.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/input.json",
+        "https://cc-ui.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -460,7 +460,7 @@
       "title": "Avatar",
       "description": "Shows who a person is with their photo or initials, alone or in an overlapping group.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/avatar.tsx",
@@ -474,7 +474,7 @@
       "title": "Badge",
       "description": "Names the state of something in a word or a number, in eight tones and three sizes.",
       "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/badge.tsx",
@@ -488,7 +488,7 @@
       "title": "Breadcrumb",
       "description": "A breadcrumb shows where a page sits in the site and leads back up in one click.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/breadcrumb.tsx",
@@ -503,9 +503,9 @@
       "description": "Starts an action. Seven variants, three sizes and a pending state.",
       "dependencies": ["class-variance-authority", "cn"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/engine.json",
-        "https://ui.boldurean.com/r/loader.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/engine.json",
+        "https://cc-ui.dev/r/loader.json"
       ],
       "files": [
         {
@@ -520,7 +520,7 @@
       "title": "Calendar",
       "description": "Shows a month as a grid to pick one day, several days or a range, built on DayPicker.",
       "dependencies": ["@daypicker/react", "cn", "lucide-react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/calendar.tsx",
@@ -534,7 +534,7 @@
       "title": "Card",
       "description": "Keeps the content and actions about one thing together on one surface, alone or grouped in a frame.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/card.tsx",
@@ -548,7 +548,7 @@
       "title": "Checkbox",
       "description": "Turns one option on or off, with a mixed state for a parent of a group.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/checkbox.tsx",
@@ -562,7 +562,7 @@
       "title": "Checkbox Group",
       "description": "Keeps a list of related checkboxes in one value, with an optional parent box that turns them all on or off.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/checkbox-group.tsx",
@@ -576,7 +576,7 @@
       "title": "Collapsible",
       "description": "A collapsible hides extra content behind a button until people ask for it.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/collapsible.tsx",
@@ -591,9 +591,9 @@
       "description": "A combobox lets people find and pick items from a long list by typing a few letters.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/input.json",
-        "https://ui.boldurean.com/r/scroll-area.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/input.json",
+        "https://cc-ui.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -609,8 +609,8 @@
       "description": "A command palette lets people type to find a page or an action and run it from the keyboard.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/autocomplete.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/autocomplete.json"
       ],
       "files": [
         {
@@ -625,7 +625,7 @@
       "title": "Context Menu",
       "description": "A context menu opens at the pointer on a right click or a long press, with actions for the thing under it.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/context-menu.tsx",
@@ -640,9 +640,9 @@
       "description": "A dialog opens a short task over the page and returns people to it when they finish.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/button.json",
-        "https://ui.boldurean.com/r/scroll-area.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -658,9 +658,9 @@
       "description": "A drawer slides a panel in from the edge of the screen, and a swipe sends it back.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/button.json",
-        "https://ui.boldurean.com/r/scroll-area.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -675,7 +675,7 @@
       "title": "Empty",
       "description": "Tells people why a list or a page is empty and what to do next.",
       "dependencies": ["class-variance-authority", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/empty.tsx",
@@ -689,7 +689,7 @@
       "title": "Field",
       "description": "Ties a label, a hint and an error message to one form control.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/field.tsx",
@@ -703,7 +703,7 @@
       "title": "Fieldset",
       "description": "Groups related fields under one legend, and can disable them all at once.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/fieldset.tsx",
@@ -717,7 +717,7 @@
       "title": "Form",
       "description": "Checks every field on submit, focuses the first error and shows server errors on their fields.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/form.tsx",
@@ -731,7 +731,7 @@
       "title": "Frame",
       "description": "Sets a section apart on a tinted ground, with its header outside and its content in white panels.",
       "dependencies": ["cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/frame.tsx",
@@ -746,8 +746,8 @@
       "description": "Joins a few related buttons, inputs and menus into one row that reads as one tool.",
       "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/separator.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/separator.json"
       ],
       "files": [
         {
@@ -762,7 +762,7 @@
       "title": "Input",
       "description": "Takes one line of text, in three sizes, and joins a Field by itself.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/input.tsx",
@@ -777,9 +777,9 @@
       "description": "An input group joins an input with the icons, text and buttons that belong to it, in one frame.",
       "dependencies": ["class-variance-authority", "cn"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/input.json",
-        "https://ui.boldurean.com/r/textarea.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/input.json",
+        "https://cc-ui.dev/r/textarea.json"
       ],
       "files": [
         {
@@ -794,7 +794,7 @@
       "title": "Kbd",
       "description": "Shows people which key to press, alone or as a shortcut.",
       "dependencies": ["cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/kbd.tsx",
@@ -808,7 +808,7 @@
       "title": "Label",
       "description": "Names a control, so people know what to enter or choose.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/label.tsx",
@@ -822,7 +822,7 @@
       "title": "Paper Loader",
       "description": "An implementation of the Paper Loader: two rows of dots that shimmer. Compact for small places, strip for containers.",
       "dependencies": ["cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/loader.tsx",
@@ -836,7 +836,7 @@
       "title": "Menu",
       "description": "A menu opens a short list of actions or settings from a button, so they stay out of the way until people need them.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/menu.tsx",
@@ -850,7 +850,7 @@
       "title": "Meter",
       "description": "A meter shows how much of something there is, as a bar filled between a low and a high value.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/meter.tsx",
@@ -864,7 +864,7 @@
       "title": "Navigation menu",
       "description": "A navigation menu groups the links of a site under a few headings, with one panel that moves between them.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/navigation-menu.tsx",
@@ -878,10 +878,7 @@
       "title": "Number Field",
       "description": "A number field takes a number that people type, or nudge up and down with buttons.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/label.json"
-      ],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/label.json"],
       "files": [
         {
           "path": "registry/default/ui/number-field.tsx",
@@ -896,8 +893,8 @@
       "description": "An OTP field takes a short one-time code, one character to a box.",
       "dependencies": ["@base-ui/react", "cn"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/separator.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/separator.json"
       ],
       "files": [
         {
@@ -912,10 +909,7 @@
       "title": "Pagination",
       "description": "Pagination splits a long list into pages and lets people move between them.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/button.json"
-      ],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/button.json"],
       "files": [
         {
           "path": "registry/default/ui/pagination.tsx",
@@ -929,7 +923,7 @@
       "title": "Popover",
       "description": "A popover opens a small panel next to a button, for a quick task that keeps the page in view.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/popover.tsx",
@@ -943,7 +937,7 @@
       "title": "Preview Card",
       "description": "A preview card shows a glimpse of what is behind a link while the pointer rests on it.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/preview-card.tsx",
@@ -957,7 +951,7 @@
       "title": "Progress",
       "description": "A progress bar shows how far a task has come and how much is left.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/progress.tsx",
@@ -971,7 +965,7 @@
       "title": "Radio Group",
       "description": "Lets people pick exactly one option from a short list, with arrow keys between the options.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/radio-group.tsx",
@@ -985,7 +979,7 @@
       "title": "Scroll Area",
       "description": "A scroll area lets content scroll inside a fixed space, with a thin scrollbar that shows only while people use it.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/scroll-area.tsx",
@@ -999,7 +993,7 @@
       "title": "Segmented Control",
       "description": "A segmented control shows a few related choices side by side, with a white thumb on the one that is on.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/segmented-control.tsx",
@@ -1013,7 +1007,7 @@
       "title": "Select",
       "description": "A select lets people pick one option from a short list that opens over the page.",
       "dependencies": ["@base-ui/react", "class-variance-authority", "cn", "lucide-react"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/select.tsx",
@@ -1027,7 +1021,7 @@
       "title": "Separator",
       "description": "Divides content into groups with a thin line that screen readers announce.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/separator.tsx",
@@ -1042,9 +1036,9 @@
       "description": "A sheet slides a full-height panel over the side of the page, for details or a task that needs room.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/button.json",
-        "https://ui.boldurean.com/r/scroll-area.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1060,15 +1054,15 @@
       "description": "A sidebar holds the main navigation of an app. It collapses to icons or slides away, and turns into a sheet on phones.",
       "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/button.json",
-        "https://ui.boldurean.com/r/input.json",
-        "https://ui.boldurean.com/r/scroll-area.json",
-        "https://ui.boldurean.com/r/separator.json",
-        "https://ui.boldurean.com/r/sheet.json",
-        "https://ui.boldurean.com/r/skeleton.json",
-        "https://ui.boldurean.com/r/tooltip.json",
-        "https://ui.boldurean.com/r/use-media-query.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/input.json",
+        "https://cc-ui.dev/r/scroll-area.json",
+        "https://cc-ui.dev/r/separator.json",
+        "https://cc-ui.dev/r/sheet.json",
+        "https://cc-ui.dev/r/skeleton.json",
+        "https://cc-ui.dev/r/tooltip.json",
+        "https://cc-ui.dev/r/use-media-query.json"
       ],
       "files": [
         {
@@ -1083,7 +1077,7 @@
       "title": "Skeleton",
       "description": "Holds the shape of content while it loads, with a soft shimmer that moves across every block at once.",
       "dependencies": ["cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/skeleton.tsx",
@@ -1097,7 +1091,7 @@
       "title": "Slider",
       "description": "A slider sets a value inside a range when people drag a handle along a track.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/slider.tsx",
@@ -1111,10 +1105,7 @@
       "title": "Spinner",
       "description": "Shows that something is working when you cannot tell how long it will take. It draws the compact Paper Loader.",
       "dependencies": ["cn"],
-      "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/loader.json"
-      ],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/loader.json"],
       "files": [
         {
           "path": "registry/default/ui/spinner.tsx",
@@ -1128,7 +1119,7 @@
       "title": "Switch",
       "description": "Turns a setting on or off at once, with a thumb that slides and a size set by one CSS variable.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/switch.tsx",
@@ -1142,7 +1133,7 @@
       "title": "Table",
       "description": "A table lines up records in rows and columns, so people can scan and compare them.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/table.tsx",
@@ -1157,8 +1148,8 @@
       "description": "Tabs split related content into panels and show one at a time, so people switch without leaving the page.",
       "dependencies": ["@base-ui/react", "cn"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/segmented-control.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/segmented-control.json"
       ],
       "files": [
         {
@@ -1173,7 +1164,7 @@
       "title": "Textarea",
       "description": "Takes text over several lines, grows as people write, and joins a Field by itself.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/textarea.tsx",
@@ -1187,10 +1178,7 @@
       "title": "Toast",
       "description": "A toast confirms an action with a short message that slides in and leaves on its own.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/button.json"
-      ],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/button.json"],
       "files": [
         {
           "path": "registry/default/ui/toast.tsx",
@@ -1204,7 +1192,7 @@
       "title": "Toggle",
       "description": "A button that stays pressed until people press it again, for a format or view that is on or off.",
       "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/toggle.tsx",
@@ -1219,9 +1207,9 @@
       "description": "Keeps a row of related toggles in step, with one or any number on at a time.",
       "dependencies": ["@base-ui/react", "cn"],
       "registryDependencies": [
-        "https://ui.boldurean.com/r/style.json",
-        "https://ui.boldurean.com/r/separator.json",
-        "https://ui.boldurean.com/r/toggle.json"
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/separator.json",
+        "https://cc-ui.dev/r/toggle.json"
       ],
       "files": [
         {
@@ -1236,7 +1224,7 @@
       "title": "Toolbar",
       "description": "A toolbar groups the controls for one area in a single bar that people move through with the arrow keys.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/toolbar.tsx",
@@ -1250,7 +1238,7 @@
       "title": "Tooltip",
       "description": "A tooltip names a control when the pointer rests on it or the keyboard moves to it.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
           "path": "registry/default/ui/tooltip.tsx",
@@ -1264,63 +1252,63 @@
       "title": "All components",
       "description": "Every CC UI component, with the theme and the helpers they use.",
       "registryDependencies": [
-        "https://ui.boldurean.com/r/accordion.json",
-        "https://ui.boldurean.com/r/alert-dialog.json",
-        "https://ui.boldurean.com/r/alert.json",
-        "https://ui.boldurean.com/r/autocomplete.json",
-        "https://ui.boldurean.com/r/avatar.json",
-        "https://ui.boldurean.com/r/badge.json",
-        "https://ui.boldurean.com/r/breadcrumb.json",
-        "https://ui.boldurean.com/r/button.json",
-        "https://ui.boldurean.com/r/calendar.json",
-        "https://ui.boldurean.com/r/card.json",
-        "https://ui.boldurean.com/r/checkbox-group.json",
-        "https://ui.boldurean.com/r/checkbox.json",
-        "https://ui.boldurean.com/r/collapsible.json",
-        "https://ui.boldurean.com/r/combobox.json",
-        "https://ui.boldurean.com/r/command.json",
-        "https://ui.boldurean.com/r/context-menu.json",
-        "https://ui.boldurean.com/r/dialog.json",
-        "https://ui.boldurean.com/r/drawer.json",
-        "https://ui.boldurean.com/r/empty.json",
-        "https://ui.boldurean.com/r/field.json",
-        "https://ui.boldurean.com/r/fieldset.json",
-        "https://ui.boldurean.com/r/form.json",
-        "https://ui.boldurean.com/r/frame.json",
-        "https://ui.boldurean.com/r/group.json",
-        "https://ui.boldurean.com/r/input-group.json",
-        "https://ui.boldurean.com/r/input.json",
-        "https://ui.boldurean.com/r/kbd.json",
-        "https://ui.boldurean.com/r/label.json",
-        "https://ui.boldurean.com/r/loader.json",
-        "https://ui.boldurean.com/r/menu.json",
-        "https://ui.boldurean.com/r/meter.json",
-        "https://ui.boldurean.com/r/navigation-menu.json",
-        "https://ui.boldurean.com/r/number-field.json",
-        "https://ui.boldurean.com/r/otp-field.json",
-        "https://ui.boldurean.com/r/pagination.json",
-        "https://ui.boldurean.com/r/popover.json",
-        "https://ui.boldurean.com/r/preview-card.json",
-        "https://ui.boldurean.com/r/progress.json",
-        "https://ui.boldurean.com/r/radio-group.json",
-        "https://ui.boldurean.com/r/scroll-area.json",
-        "https://ui.boldurean.com/r/segmented-control.json",
-        "https://ui.boldurean.com/r/select.json",
-        "https://ui.boldurean.com/r/separator.json",
-        "https://ui.boldurean.com/r/sheet.json",
-        "https://ui.boldurean.com/r/sidebar.json",
-        "https://ui.boldurean.com/r/skeleton.json",
-        "https://ui.boldurean.com/r/slider.json",
-        "https://ui.boldurean.com/r/spinner.json",
-        "https://ui.boldurean.com/r/switch.json",
-        "https://ui.boldurean.com/r/table.json",
-        "https://ui.boldurean.com/r/tabs.json",
-        "https://ui.boldurean.com/r/textarea.json",
-        "https://ui.boldurean.com/r/toast.json",
-        "https://ui.boldurean.com/r/toggle-group.json",
-        "https://ui.boldurean.com/r/toggle.json",
-        "https://ui.boldurean.com/r/toolbar.json",
-        "https://ui.boldurean.com/r/tooltip.json"
+        "https://cc-ui.dev/r/accordion.json",
+        "https://cc-ui.dev/r/alert-dialog.json",
+        "https://cc-ui.dev/r/alert.json",
+        "https://cc-ui.dev/r/autocomplete.json",
+        "https://cc-ui.dev/r/avatar.json",
+        "https://cc-ui.dev/r/badge.json",
+        "https://cc-ui.dev/r/breadcrumb.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/calendar.json",
+        "https://cc-ui.dev/r/card.json",
+        "https://cc-ui.dev/r/checkbox-group.json",
+        "https://cc-ui.dev/r/checkbox.json",
+        "https://cc-ui.dev/r/collapsible.json",
+        "https://cc-ui.dev/r/combobox.json",
+        "https://cc-ui.dev/r/command.json",
+        "https://cc-ui.dev/r/context-menu.json",
+        "https://cc-ui.dev/r/dialog.json",
+        "https://cc-ui.dev/r/drawer.json",
+        "https://cc-ui.dev/r/empty.json",
+        "https://cc-ui.dev/r/field.json",
+        "https://cc-ui.dev/r/fieldset.json",
+        "https://cc-ui.dev/r/form.json",
+        "https://cc-ui.dev/r/frame.json",
+        "https://cc-ui.dev/r/group.json",
+        "https://cc-ui.dev/r/input-group.json",
+        "https://cc-ui.dev/r/input.json",
+        "https://cc-ui.dev/r/kbd.json",
+        "https://cc-ui.dev/r/label.json",
+        "https://cc-ui.dev/r/loader.json",
+        "https://cc-ui.dev/r/menu.json",
+        "https://cc-ui.dev/r/meter.json",
+        "https://cc-ui.dev/r/navigation-menu.json",
+        "https://cc-ui.dev/r/number-field.json",
+        "https://cc-ui.dev/r/otp-field.json",
+        "https://cc-ui.dev/r/pagination.json",
+        "https://cc-ui.dev/r/popover.json",
+        "https://cc-ui.dev/r/preview-card.json",
+        "https://cc-ui.dev/r/progress.json",
+        "https://cc-ui.dev/r/radio-group.json",
+        "https://cc-ui.dev/r/scroll-area.json",
+        "https://cc-ui.dev/r/segmented-control.json",
+        "https://cc-ui.dev/r/select.json",
+        "https://cc-ui.dev/r/separator.json",
+        "https://cc-ui.dev/r/sheet.json",
+        "https://cc-ui.dev/r/sidebar.json",
+        "https://cc-ui.dev/r/skeleton.json",
+        "https://cc-ui.dev/r/slider.json",
+        "https://cc-ui.dev/r/spinner.json",
+        "https://cc-ui.dev/r/switch.json",
+        "https://cc-ui.dev/r/table.json",
+        "https://cc-ui.dev/r/tabs.json",
+        "https://cc-ui.dev/r/textarea.json",
+        "https://cc-ui.dev/r/toast.json",
+        "https://cc-ui.dev/r/toggle-group.json",
+        "https://cc-ui.dev/r/toggle.json",
+        "https://cc-ui.dev/r/toolbar.json",
+        "https://cc-ui.dev/r/tooltip.json"
       ]
     }
   ]

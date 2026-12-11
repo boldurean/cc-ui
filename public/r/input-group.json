@@ -8,9 +8,9 @@
     "cn"
   ],
   "registryDependencies": [
-    "https://ui.boldurean.com/r/style.json",
-    "https://ui.boldurean.com/r/input.json",
-    "https://ui.boldurean.com/r/textarea.json"
+    "https://cc-ui.dev/r/style.json",
+    "https://cc-ui.dev/r/input.json",
+    "https://cc-ui.dev/r/textarea.json"
   ],
   "files": [
     {

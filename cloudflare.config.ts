@@ -10,6 +10,7 @@ export default defineConfig({
     observability: {
       enabled: true,
     },
-    domains: ['ui.boldurean.com'],
+    // cc-ui.dev is the site. ui.boldurean.com is where it started: pages there redirect to cc-ui.dev.
+    domains: ['cc-ui.dev', 'ui.boldurean.com'],
   },
 });

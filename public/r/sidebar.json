@@ -9,15 +9,15 @@
     "cn"
   ],
   "registryDependencies": [
-    "https://ui.boldurean.com/r/style.json",
-    "https://ui.boldurean.com/r/button.json",
-    "https://ui.boldurean.com/r/input.json",
-    "https://ui.boldurean.com/r/scroll-area.json",
-    "https://ui.boldurean.com/r/separator.json",
-    "https://ui.boldurean.com/r/sheet.json",
-    "https://ui.boldurean.com/r/skeleton.json",
-    "https://ui.boldurean.com/r/tooltip.json",
-    "https://ui.boldurean.com/r/use-media-query.json"
+    "https://cc-ui.dev/r/style.json",
+    "https://cc-ui.dev/r/button.json",
+    "https://cc-ui.dev/r/input.json",
+    "https://cc-ui.dev/r/scroll-area.json",
+    "https://cc-ui.dev/r/separator.json",
+    "https://cc-ui.dev/r/sheet.json",
+    "https://cc-ui.dev/r/skeleton.json",
+    "https://cc-ui.dev/r/tooltip.json",
+    "https://cc-ui.dev/r/use-media-query.json"
   ],
   "files": [
     {

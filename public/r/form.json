@@ -7,7 +7,7 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "https://ui.boldurean.com/r/style.json"
+    "https://cc-ui.dev/r/style.json"
   ],
   "files": [
     {
