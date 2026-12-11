@@ -20,3 +20,17 @@ public/_tmp
 .env*
 !.env.example
 .cloudflare/
+
+# Local editor settings.
+.cursor/
+.vscode/
+.idea/
+
+# Keys and credentials never belong in the repo.
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
