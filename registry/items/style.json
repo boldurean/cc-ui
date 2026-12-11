@@ -3,5 +3,6 @@
   "type": "registry:style",
   "title": "CC UI theme",
   "description": "Palette, roles, fonts, radius and motion. The CLI writes them into your CSS file, over the default colors.",
-  "extends": "none"
+  "extends": "none",
+  "registryDependencies": ["@cc/font-inter-tight", "@cc/font-jetbrains-mono"]
 }

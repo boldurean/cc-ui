@@ -34,9 +34,8 @@ npx shadcn@latest init
 npx shadcn@latest add https://cc-ui.dev/r/ui.json
 ```
 
-Or one component at a time, such as `npx shadcn@latest add https://cc-ui.dev/r/button.json`. The CLI writes the theme into the app's CSS file and adds the helpers each component needs. Then:
+Or one component at a time, such as `npx shadcn@latest add https://cc-ui.dev/r/button.json`. The CLI writes the theme into the app's CSS file, installs Inter Tight and JetBrains Mono (with `next/font` in Next.js, as Fontsource imports in the CSS file elsewhere) and adds the helpers each component needs. Do not add font links. Then:
 
-- Load Inter Tight (400, 500, 600, 700) and JetBrains Mono (400, 500), for example from Google Fonts.
 - Wrap the app in an element with `isolation: isolate`, and set `position: relative` on `body`, so popups stay on top and backdrops cover the screen on iOS.
 - Put the `dark` class on `html` for dark mode, before the page paints.
 

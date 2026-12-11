@@ -21,7 +21,7 @@ Or add one component to an app you have:
 npx shadcn@latest add https://cc-ui.dev/r/button.json
 ```
 
-The CLI copies the code into your app and writes the theme into your CSS file. [Installation](https://cc-ui.dev/docs/installation) covers the fonts and dark mode.
+The CLI copies the code into your app and writes the theme into your CSS file. It installs the fonts too. [Installation](https://cc-ui.dev/docs/installation) covers the layout for popups and dark mode.
 
 ## Use it with AI agents
 
