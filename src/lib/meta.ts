@@ -11,6 +11,14 @@ export const pageTitle = (title?: string) =>
 
 export const absoluteUrl = (path: string) => `${site.url}${path}`;
 
+// Addresses the site moved away from. Their pages redirect to the same path on the site.
+const movedHosts = ['ui.boldurean.com'];
+
+export const movedHostUrl = (href: string) => {
+  const { host, pathname, search } = new URL(href);
+  return movedHosts.includes(host) ? `${site.url}${pathname}${search}` : undefined;
+};
+
 type Share = { title: string; description: string; path: string };
 
 export const shareMeta = ({ title, description, path }: Share) => [

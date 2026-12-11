@@ -1,10 +1,20 @@
 import { createMiddleware, createCsrfMiddleware, createStart } from '@tanstack/react-start';
 import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
 import { redirect } from '@tanstack/react-router';
+import { movedHostUrl } from '@/lib/meta';
 import { docsRoute } from '@/lib/shared';
 
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === 'serverFn',
+});
+
+// The site moved to cc-ui.dev. A page asked for at an old address redirects there for good.
+const movedHostMiddleware = createMiddleware().server(({ next, request }) => {
+  const target = movedHostUrl(request.url);
+  if (target) {
+    throw redirect({ href: target, statusCode: 301 });
+  }
+  return next();
 });
 
 const llmMiddleware = createMiddleware().server(({ next, request }) => {
@@ -27,6 +37,6 @@ const llmMiddleware = createMiddleware().server(({ next, request }) => {
 
 export const startInstance = createStart(() => {
   return {
-    requestMiddleware: [csrfMiddleware, llmMiddleware],
+    requestMiddleware: [movedHostMiddleware, csrfMiddleware, llmMiddleware],
   };
 });

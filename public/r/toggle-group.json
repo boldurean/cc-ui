@@ -8,9 +8,9 @@
     "cn"
   ],
   "registryDependencies": [
-    "https://ui.boldurean.com/r/style.json",
-    "https://ui.boldurean.com/r/separator.json",
-    "https://ui.boldurean.com/r/toggle.json"
+    "https://cc-ui.dev/r/style.json",
+    "https://cc-ui.dev/r/separator.json",
+    "https://cc-ui.dev/r/toggle.json"
   ],
   "files": [
     {

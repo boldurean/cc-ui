@@ -19,7 +19,7 @@ build: ## Build the registry into public/r, then the docs site
 preview: ## Serve the production build
 	pnpm preview
 
-deploy: ## Build the registry, then build and publish the site to ui.boldurean.com (needs pnpm cf auth login once)
+deploy: ## Build the registry, then build and publish the site to cc-ui.dev (needs pnpm cf auth login once)
 	pnpm registry:build
 	pnpm run deploy
 

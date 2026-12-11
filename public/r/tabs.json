@@ -8,8 +8,8 @@
     "cn"
   ],
   "registryDependencies": [
-    "https://ui.boldurean.com/r/style.json",
-    "https://ui.boldurean.com/r/segmented-control.json"
+    "https://cc-ui.dev/r/style.json",
+    "https://cc-ui.dev/r/segmented-control.json"
   ],
   "files": [
     {
