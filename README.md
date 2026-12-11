@@ -1,5 +1,8 @@
 # CC UI
 
+[![CI](https://github.com/boldurean/cc-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/boldurean/cc-ui/actions/workflows/ci.yml)
+[![Security](https://github.com/boldurean/cc-ui/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/boldurean/cc-ui/actions/workflows/security.yml)
+
 React components on Base UI and Tailwind CSS 4, each with guidelines for using it well.
 
 Docs: https://ui.boldurean.com
