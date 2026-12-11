@@ -9,7 +9,7 @@ The shadcn CLI copies CC UI components into your app. From then on the code is y
 
 One command creates a Vite app with React 19, Tailwind CSS 4 and Base UI, and adds every CC UI component:
 
-```bash
+```bash title="Terminal"
 npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/ui.json
 ```
 
@@ -25,19 +25,19 @@ Your app needs:
 
 Set up the CLI once. This writes `components.json`, which tells the CLI where components and helpers go.
 
-```bash
+```bash title="Terminal"
 npx shadcn@latest init
 ```
 
 Then add every component at once:
 
-```bash
+```bash title="Terminal"
 npx shadcn@latest add https://cc-ui.dev/r/ui.json
 ```
 
 Or add only what you need. Every component page has its own command:
 
-```bash
+```bash title="Terminal"
 npx shadcn@latest add https://cc-ui.dev/r/button.json
 ```
 
@@ -47,7 +47,7 @@ Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's def
 
 CC UI sets text in Inter Tight and code in JetBrains Mono. Load both in your page head, for example from Google Fonts:
 
-```html
+```html title="index.html"
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link
   rel="stylesheet"
@@ -64,7 +64,7 @@ Menus, dialogs, popovers and toasts render at the end of `body`, outside your ap
 - **Popups stay on top.** Wrap your app in an element with `isolation: isolate`. A `z-index` inside your app can then never cover a popup.
 - **Backdrops cover the whole screen on iPhone.** From iOS 26, Safari shows the page under its toolbars. Set `position: relative` on `body`, so a dialog backdrop still covers the screen after people scroll.
 
-```tsx
+```tsx title="layout.tsx"
 <body className="relative">
   <div className="isolate">{children}</div>
 </body>
@@ -78,7 +78,7 @@ The dark theme applies under a `dark` class, usually on `html`. Add the class wh
 
 Render a button:
 
-```tsx
+```tsx title="example.tsx"
 import { Button } from '@/components/ui/button';
 
 export const Example = () => <Button>Save changes</Button>;
