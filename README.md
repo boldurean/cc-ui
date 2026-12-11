@@ -23,6 +23,16 @@ npx shadcn@latest add https://cc-ui.dev/r/button.json
 
 The CLI copies the code into your app and writes the theme into your CSS file. [Installation](https://cc-ui.dev/docs/installation) covers the fonts and dark mode.
 
+## Use it with AI agents
+
+Install the CC UI skill, so your coding agent knows every component, how to compose it on Base UI and the guidelines behind it:
+
+```bash
+npx skills add boldurean/cc-ui
+```
+
+Every docs page also has a Markdown version for agents, such as https://cc-ui.dev/docs/button.md, and https://cc-ui.dev/llms.txt lists them all.
+
 ## Work on it
 
 You need Node 24 and pnpm.
