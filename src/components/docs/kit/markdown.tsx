@@ -1,0 +1,212 @@
+// The Markdown form of every docs tag, for agents: /docs/*.md and llms-full.txt. The page keeps
+// its React components. These run only when Fumadocs renders a page to Markdown: asMarkdown()
+// opts each one in, and what it returns replaces the tag. Live UI inside a tag, such as the
+// buttons in a Do, has no Markdown form, so it comes out as JSX source.
+import { asMarkdown, md } from 'fumadocs-core/server';
+import type { ReactNode } from 'react';
+import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
+import { calloutTones } from '@/components/docs/kit/callout';
+import { pickRamps, rampsOf, themesOf } from '@/components/docs/kit/color-values';
+import type { RoleSample } from '@/components/docs/kit/colors';
+import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
+import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
+import type { ResourceGroup } from '@/components/docs/kit/sections';
+import { exampleSource, snippetSource, toInstallCode } from '@/components/docs/kit/sources';
+import type { AttributeRow, PropRow } from '@/components/docs/kit/tables';
+import { absoluteUrl } from '@/lib/meta';
+import themeCss from '@/registry/default/styles/cc.css?raw';
+
+const inline = async (node: ReactNode) => (await md`${node}`).trim();
+const code = (text: string) => `\`${text}\``;
+
+const sourceBlock = (source: string | undefined, title: string) =>
+  source ? blocks(fence(toInstallCode(source), 'tsx', title)) : '';
+
+const Example = ({ name }: { name: string }) => {
+  asMarkdown();
+  return sourceBlock(exampleSource(name), `${name}.tsx`);
+};
+
+type SnippetProps = { name: string; title?: string };
+
+const Snippet = ({ name, title }: SnippetProps) => {
+  asMarkdown();
+  return sourceBlock(snippetSource(name), title ?? `${name}.tsx`);
+};
+
+type InstallProps = { item: string; dependencies?: readonly string[] };
+
+const Install = ({ item, dependencies = [] }: InstallProps) => {
+  asMarkdown();
+  const manual =
+    dependencies.length > 0
+      ? `To copy the source by hand instead, install its dependencies:\n\n${fence(dependencyCommand('npm', dependencies), 'bash')}`
+      : '';
+  return blocks(fence(addCommand('npm', item), 'bash'), manual);
+};
+
+type CalloutProps = { tone?: keyof typeof calloutTones; label?: string; children: ReactNode };
+
+const Callout = async ({ tone = 'note', label, children }: CalloutProps) => {
+  asMarkdown();
+  return blocks(quote(`**${label ?? calloutTones[tone].label}**\n\n${await inline(children)}`));
+};
+
+const PropsTable = async ({ rows }: { rows: readonly PropRow[] }) => {
+  asMarkdown();
+  const cells = await Promise.all(
+    rows.map(async ({ name, type, default: initial, description }) => [
+      code(name),
+      code(type),
+      initial ? code(initial) : '',
+      await inline(description),
+    ])
+  );
+  return blocks(table(['Prop', 'Type', 'Default', 'Description'], cells));
+};
+
+type TwoColumnProps = { rows: readonly AttributeRow[]; columns?: readonly [string, string] };
+
+const twoColumns = async (
+  rows: readonly AttributeRow[],
+  columns: readonly [string, string],
+  name: (text: string) => string
+) => {
+  const cells = await Promise.all(
+    rows.map(async (row) => [name(row.name), await inline(row.description)])
+  );
+  return blocks(table(columns, cells));
+};
+
+const AttributesTable = ({ rows, columns = ['Attribute', 'When it is there'] }: TwoColumnProps) => {
+  asMarkdown();
+  return twoColumns(rows, columns, code);
+};
+
+// Facts are words, so the first column stays plain.
+const FactsTable = ({ rows, columns = ['', ''] }: TwoColumnProps) => {
+  asMarkdown();
+  return twoColumns(rows, columns, (text) => text);
+};
+
+const Anatomy = ({ root }: { root: AnatomyPart }) => {
+  asMarkdown();
+  const lines = anatomyLines(root).map(
+    ({ depth, text, note }) => `${'  '.repeat(depth)}${text}${note ? `  // ${note}` : ''}`
+  );
+  return blocks(fence(lines.join('\n'), 'text'));
+};
+
+// A part opens a group of sections, such as the one for developers.
+const Part = async ({ title, children }: { title: string; children?: ReactNode }) => {
+  asMarkdown();
+  return blocks('---', `**${title}.** ${await inline(children)}`);
+};
+
+const link = (href: string) => (href.startsWith('/') ? absoluteUrl(href) : href);
+
+const Resources = ({ groups }: { groups: readonly ResourceGroup[] }) => {
+  asMarkdown();
+  return blocks(
+    ...groups.map(({ title, links }) =>
+      [
+        `**${title}**`,
+        '',
+        ...links.map(
+          ({ label, href, source }) => `- [${label}](${link(href)})${source ? ` (${source})` : ''}`
+        ),
+      ].join('\n')
+    )
+  );
+};
+
+type VerdictProps = { caption?: ReactNode; children: ReactNode };
+
+const verdict = async (label: string, { caption, children }: VerdictProps) => {
+  asMarkdown();
+  const note = caption ? await inline(caption) : '';
+  return blocks(`**${label}**${note ? `: ${note}` : ''}`, verdictBody(await inline(children)));
+};
+
+const Do = (props: VerdictProps) => verdict('Do', props);
+const Dont = (props: VerdictProps) => verdict("Don't", props);
+
+const DoDont = ({ children }: { children: ReactNode }) => {
+  asMarkdown();
+  return md`${children}`;
+};
+
+const Steps = ({ children }: { children: ReactNode }) => {
+  asMarkdown();
+  return md`${children}`;
+};
+
+// Every step is "1.": Markdown numbers the list itself.
+const Step = async ({ title, children }: { title: ReactNode; children?: ReactNode }) => {
+  asMarkdown();
+  const body = (await inline(children))
+    .split('\n')
+    .map((line) => (line.length > 0 ? `   ${line}` : line))
+    .join('\n');
+  return `1. **${await inline(title)}**\n\n${body}\n\n`;
+};
+
+const ramps = rampsOf(themeCss);
+const themes = themesOf(themeCss);
+
+// One row per color, one column per step.
+const Palette = ({ names }: { names: readonly string[] }) => {
+  asMarkdown();
+  const picked = pickRamps(ramps, names);
+  const steps = picked.at(0)?.swatches.map(({ step }) => step) ?? [];
+  return blocks(
+    table(
+      ['Color', ...steps],
+      picked.map(({ name, swatches }) => [name, ...swatches.map(({ hex }) => code(hex))])
+    )
+  );
+};
+
+const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
+  asMarkdown();
+  const value = (theme: Record<string, string>, role: string) => code(theme[`--${role}`] ?? '');
+  return blocks(
+    table(
+      ['Role', 'Light', 'Dark'],
+      samples.map(({ role }) => [
+        code(`--${role}`),
+        value(themes.light, role),
+        value(themes.dark, role),
+      ])
+    )
+  );
+};
+
+// Mounted on a page only so its live examples work. Nothing for an agent to read.
+const LiveOnly = () => {
+  asMarkdown();
+  return '';
+};
+
+export const markdownComponents = {
+  Example,
+  Demo: Example,
+  Snippet,
+  Install,
+  Callout,
+  PropsTable,
+  AttributesTable,
+  FactsTable,
+  Anatomy,
+  Part,
+  Resources,
+  Do,
+  Dont,
+  DoDont,
+  Steps,
+  Step,
+  Palette,
+  Roles,
+  ToastProvider: LiveOnly,
+  AnchoredToastProvider: LiveOnly,
+};

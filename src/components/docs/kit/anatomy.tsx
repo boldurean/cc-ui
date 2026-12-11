@@ -8,18 +8,19 @@ export type AnatomyPart = {
   children?: readonly AnatomyPart[];
 };
 
-type Line = { key: string; depth: number; text: string; note?: string };
+export type AnatomyLine = { key: string; depth: number; text: string; note?: string };
 
 const openTag = ({ tag, slot }: AnatomyPart, close: string) =>
   `<${tag}${slot ? ` data-slot="${slot}"` : ''}${close}>`;
 
-const toLines = (part: AnatomyPart, depth = 0, path = '0'): readonly Line[] => {
+// One line per element, opening and closing tags apart, for the page and its Markdown form.
+export const anatomyLines = (part: AnatomyPart, depth = 0, path = '0'): readonly AnatomyLine[] => {
   const { tag, note, children = [] } = part;
   if (children.length === 0) return [{ key: path, depth, text: openTag(part, ' /'), note }];
 
   return [
     { key: `${path}-open`, depth, text: openTag(part, ''), note },
-    ...children.flatMap((child, index) => toLines(child, depth + 1, `${path}-${index}`)),
+    ...children.flatMap((child, index) => anatomyLines(child, depth + 1, `${path}-${index}`)),
     { key: `${path}-close`, depth, text: `</${tag}>` },
   ];
 };
@@ -27,7 +28,7 @@ const toLines = (part: AnatomyPart, depth = 0, path = '0'): readonly Line[] => {
 // The tree is code, so it is highlighted like every other code block. Notes sit in their own
 // column, one per line, at the same 20 px line height.
 export const Anatomy = ({ root }: { root: AnatomyPart }) => {
-  const lines = toLines(root);
+  const lines = anatomyLines(root);
 
   return (
     <Frame className="not-prose my-6">
