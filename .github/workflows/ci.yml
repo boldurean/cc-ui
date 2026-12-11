@@ -1,0 +1,55 @@
+# Types, lint, format, tests and the builds on every pull request and every push to main.
+# Hardened against the 2026 Actions supply-chain attacks: a read-only token, no secrets at all,
+# no pull_request_target, actions pinned to full commit SHAs, and no dependency cache to poison.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install pnpm
+        run: npm install --global pnpm@12.26.0
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Types, lint, format and tests
+        run: pnpm check
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install pnpm
+        run: npm install --global pnpm@12.26.0
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: The committed registry matches its sources
+        run: pnpm registry:build && git diff --exit-code
+      - name: Build the site
+        run: pnpm build
