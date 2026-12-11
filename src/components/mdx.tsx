@@ -4,6 +4,8 @@ import type { ComponentProps } from 'react';
 import { Anatomy } from '@/components/docs/kit/anatomy';
 import { Callout } from '@/components/docs/kit/callout';
 import { CodeBlock } from '@/components/docs/kit/code-block';
+import { CopyButton } from '@/components/docs/kit/copy-button';
+import { nodeText } from '@/components/docs/kit/node-text';
 import { Palette, Roles } from '@/components/docs/kit/colors';
 import { Do, DoDont, Dont } from '@/components/docs/kit/guides';
 import { Install } from '@/components/docs/kit/install';
@@ -14,7 +16,8 @@ import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/t
 import { Demo, Example } from '@/components/example';
 import { cn } from 'cn';
 import { Button } from '@/registry/default/ui/button';
-import { Frame } from '@/registry/default/ui/frame';
+import { Frame, FramePanel } from '@/registry/default/ui/frame';
+import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import {
   Table,
   TableBody,
@@ -96,14 +99,27 @@ const A = ({ href = '', className, children, ...props }: ComponentProps<'a'>) =>
   );
 };
 
-const Pre = ({ className, ...props }: ComponentProps<'pre'>) => (
-  <pre
-    {...props}
-    className={cn(
-      'not-prose my-4 overflow-x-auto rounded-xl border bg-background bg-clip-padding p-3.5 font-mono text-[13px] leading-5',
-      className
-    )}
-  />
+// A code block in the text gets the frame of the examples: its label and a copy button above,
+// the code in a white panel below. The label is the fence's title, such as ```bash title="Terminal".
+// Fumadocs also passes a language icon as an SVG string, which must not reach the DOM.
+type PreProps = ComponentProps<'pre'> & { icon?: string };
+
+const Pre = ({ title, icon: _icon, className, children, ...props }: PreProps) => (
+  <Frame data-slot="code-block" className="not-prose my-4">
+    <div className="flex h-9 items-center justify-between gap-3 pr-0.5 pl-2.5">
+      <span className="min-w-0 truncate font-mono text-xs leading-4 text-muted-foreground">
+        {title ?? 'Code'}
+      </span>
+      <CopyButton value={nodeText(children).trimEnd()} />
+    </div>
+    <FramePanel className="overflow-hidden p-0">
+      <ScrollArea>
+        <pre {...props} className={cn('p-3.5 font-mono text-[13px] leading-5', className)}>
+          {children}
+        </pre>
+      </ScrollArea>
+    </FramePanel>
+  </Frame>
 );
 
 // A markdown table gets the same parts as PropsTable and FactsTable, so its rows, edges and

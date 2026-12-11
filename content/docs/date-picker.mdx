@@ -78,7 +78,7 @@ A date picker should feel like a field that unfolds. It opens where people press
 
 Date picker has no registry item of its own. Install Calendar, Popover and Button, and date-fns to write the date.
 
-```bash
+```bash title="Terminal"
 pnpm dlx shadcn@latest add https://cc-ui.dev/r/calendar.json https://cc-ui.dev/r/popover.json https://cc-ui.dev/r/button.json
 pnpm add date-fns
 ```
@@ -87,7 +87,7 @@ pnpm add date-fns
 
 Keep the date in state. The trigger shows it, the calendar sets it.
 
-```tsx
+```tsx title="date-picker.tsx"
 'use client';
 
 import { format } from 'date-fns';

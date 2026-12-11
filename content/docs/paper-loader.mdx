@@ -29,7 +29,7 @@ description: An implementation of the Paper Loader, the working indicator of the
 
 ## Usage
 
-```tsx
+```tsx title="usage.tsx"
 import { Loader } from '@/components/ui/loader';
 
 <Loader label="Loading 142 bins" showLabel />;
@@ -39,7 +39,7 @@ import { Loader } from '@/components/ui/loader';
 
 Wait 300 ms before showing a loader, so fast loads never flash. Once it is shown, keep it at least 500 ms. `useLoaderVisible` does both.
 
-```tsx
+```tsx title="loader-visible.tsx"
 const loaderVisible = useLoaderVisible(isLoading);
 
 return loaderVisible ? <Loader label="Loading" showLabel /> : <Content />;
