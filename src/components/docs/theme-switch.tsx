@@ -1,5 +1,5 @@
 import { getRouteApi } from '@tanstack/react-router';
-import { type ReactNode, startTransition, useOptimistic } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useThemeChoice } from '@/components/docs/providers';
 import { toTheme, type Theme } from '@/lib/preferences';
 import { RadioGroupPrimitive, RadioPrimitive } from '@/registry/default/ui/radio-group';
@@ -53,24 +53,25 @@ const choices: { value: Theme; label: string; glyph: ReactNode }[] = [
   },
 ];
 
-// System, Light or Dark. The thumb moves at once, while the choice is saved in the background.
+// System, Light or Dark. The thumb moves at once and stays: the cookie and the page data catch up in
+// the background. With useOptimistic it fell back to the old theme for a moment, between the end of
+// the save and the new page data. If the save fails, the thumb returns to the saved theme.
 export const ThemeSwitch = () => {
   const { theme } = rootApi.useLoaderData();
-  const [shown, show] = useOptimistic(theme);
+  const [chosen, setChosen] = useState<Theme>();
   const choose = useThemeChoice();
 
-  const pick = (value: unknown) =>
-    startTransition(async () => {
-      const next = toTheme(value);
-      show(next);
-      await choose(next);
-    });
+  const pick = (value: unknown) => {
+    const next = toTheme(value);
+    setChosen(next);
+    choose(next).catch(() => setChosen(undefined));
+  };
 
   return (
     <SegmentedControl
       aria-label="Theme"
       size="sm"
-      render={<RadioGroupPrimitive value={shown} onValueChange={pick} />}
+      render={<RadioGroupPrimitive value={chosen ?? theme} onValueChange={pick} />}
     >
       {choices.map(({ value, label, glyph }) => (
         <Tooltip key={value}>
