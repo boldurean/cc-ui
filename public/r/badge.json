@@ -18,5 +18,6 @@
       "type": "registry:ui"
     }
   ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/badge.md",
   "type": "registry:ui"
 }

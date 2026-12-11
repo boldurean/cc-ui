@@ -19,5 +19,6 @@
       "type": "registry:ui"
     }
   ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/select.md",
   "type": "registry:ui"
 }

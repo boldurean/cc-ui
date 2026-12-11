@@ -26,5 +26,6 @@
       "type": "registry:ui"
     }
   ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/sidebar.md",
   "type": "registry:ui"
 }
