@@ -53,11 +53,11 @@ Details: https://cc-ui.dev/docs/installation.md
 
 - Use `render`, never `asChild`. A trigger or close that should look like a button takes `render={<Button />}`, such as `<DialogTrigger render={<Button variant="outline" />}>Rename…</DialogTrigger>`.
 - Overlays follow one shape: root, trigger, popup, then the content parts. A dialog is `Dialog`, `DialogTrigger`, `DialogPopup` with `DialogHeader` (`DialogTitle`, `DialogDescription`), `DialogPanel` for the body, and `DialogFooter`. A menu is `Menu`, `MenuTrigger`, `MenuPopup` with `MenuItem`s. Check each component's docs for its parts.
-- Popups are `*Popup`, scrolling bodies `*Panel`. shadcn names such as `DialogContent` are exported as aliases, so existing code keeps working, but write the CC UI names.
+- Popups are `*Popup`, scrolling bodies `*Panel`. shadcn names such as `DialogContent` are exported as aliases, so existing code keeps working, but write the CC UI names. https://cc-ui.dev/docs/primitives.md lists every alias and the file it comes from.
 - A select takes its items first: `<Select items={options}>` with `SelectTrigger`, `SelectValue`, `SelectPopup` and `SelectItem`.
 - Wrap every input in a `Field` with a `FieldLabel`, and add `FieldDescription` and `FieldError` where they help. Group related fields in a `Fieldset`, and submit with a `Form`.
 - Show toasts with `toastManager.add({ title, description, type })` from `@/components/ui/toast`. Wrap the app once in `ToastProvider`, and in `AnchoredToastProvider` too for toasts tied to an element.
-- For behavior a styled part does not cover, a component built on a Base UI part also exports it, such as `DialogPrimitive`. The index lists them.
+- For behavior a styled part does not cover, a component built on a Base UI part also exports it, such as `DialogPrimitive`. The index and the Primitives page list them.
 
 ### Color
 

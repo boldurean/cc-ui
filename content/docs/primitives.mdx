@@ -1,0 +1,32 @@
+---
+title: Primitives
+description: The Base UI parts behind the components, and the shadcn names they still answer to.
+---
+
+Most CC UI components are styled parts of [Base UI](https://base-ui.com). Each of those component files also exports the Base UI part it builds on, named after it with `Primitive` at the end. Use it for behavior a styled part does not cover.
+
+```tsx title="virtualized-list.tsx"
+import { ComboboxEmpty, ComboboxPopup, ComboboxPrimitive } from '@/components/ui/combobox';
+
+// ComboboxList scrolls its rows itself. A virtualizer needs the bare Base UI list.
+<ComboboxPopup>
+  <ComboboxEmpty>No parts found.</ComboboxEmpty>
+  <ComboboxPrimitive.List>
+    <VirtualRows />
+  </ComboboxPrimitive.List>
+</ComboboxPopup>;
+```
+
+The [virtualized combobox](/docs/combobox#virtualized) shows this list working.
+
+## Base UI parts
+
+A part has every prop and data attribute its Base UI page lists. It has none of our styles, so give it the classes it needs.
+
+<PrimitivesTable />
+
+## shadcn names
+
+Components also answer to the names shadcn/ui uses, so code written for shadcn keeps working after you install CC UI. Each name is the same component as the CC UI name beside it. Import it from the CC UI file, which can have another name, such as menu instead of dropdown-menu. Write new code with the CC UI names.
+
+<AliasesTable />

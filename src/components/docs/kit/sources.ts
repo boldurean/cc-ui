@@ -30,6 +30,12 @@ export const toInstallCode = (code: string) =>
 
 export const uiSource = (item: string) => uiSources[`/registry/default/ui/${item}.tsx`];
 
+// Every component file by name, such as dialog.tsx.
+export const uiFiles = Object.entries(uiSources).map(([path, code]) => ({
+  file: path.split('/').at(-1) ?? path,
+  code,
+}));
+
 export const snippetSource = (name: string) => snippetSources[`/src/snippets/${name}.tsx`];
 
 export const exampleSource = (name: string) => exampleSources[examplePath(name)];

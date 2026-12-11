@@ -12,6 +12,7 @@ import { Install } from '@/components/docs/kit/install';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
 import { Part, Resources } from '@/components/docs/kit/sections';
 import { Step, Steps } from '@/components/docs/kit/steps';
+import { AliasesTable, PrimitivesTable } from '@/components/docs/kit/primitive-tables';
 import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/tables';
 import { Demo, Example } from '@/components/example';
 import { cn } from 'cn';
@@ -164,6 +165,8 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Callout,
     PropsTable,
     AttributesTable,
+    PrimitivesTable,
+    AliasesTable,
     FactsTable,
     Anatomy,
     Part,
