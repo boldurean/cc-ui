@@ -19,5 +19,6 @@
       "type": "registry:ui"
     }
   ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/toast.md",
   "type": "registry:ui"
 }

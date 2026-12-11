@@ -1,0 +1,52 @@
+---
+title: AI and agents
+description: Give your coding agent the components, their props and the guidelines, so it builds with CC UI the way the docs say.
+---
+
+CC UI is written for people and for the coding agents that work beside them. Three things give an agent what it needs: a skill with the rules, the shadcn MCP server for the registry, and a Markdown version of every page.
+
+## Install the skill
+
+```bash
+npx skills add boldurean/cc-ui
+```
+
+The skill loads when your agent works on an interface. It teaches the agent:
+
+- how to set up a project and add components;
+- how components compose on Base UI, with `render` and the root, trigger and popup parts;
+- the rules from every Foundations page, from one filled button per view to how to word an error;
+- where to read the props and examples of a component before writing code with it.
+
+It works with any agent that supports skills. [skills.sh](https://skills.sh) explains how they load.
+
+## Connect the registry
+
+The shadcn MCP server lets an agent browse, search and install components from a registry. Point it at CC UI once per project:
+
+```bash
+npx shadcn@latest registry add '@cc=https://cc-ui.dev/r/{name}.json'
+npx shadcn@latest mcp init
+```
+
+The first command adds the `@cc` registry to `components.json`. The second asks which editor or agent you use and writes its MCP settings. Restart the agent, then ask for components by name:
+
+- Show me the components in the @cc registry.
+- Add the @cc dialog and use it to confirm deleting an order.
+
+The registry also gives you short commands: `npx shadcn@latest add @cc/button`.
+
+## Read the docs as Markdown
+
+Every page has a Markdown version for agents, with its guidelines, every prop in a table and every example as code.
+
+- Add `.md` to the address of a page: [cc-ui.dev/docs/button.md](https://cc-ui.dev/docs/button.md).
+- Or send `Accept: text/markdown`, and the page answers in Markdown.
+- [llms.txt](https://cc-ui.dev/llms.txt) lists every page with one line about it. [llms-full.txt](https://cc-ui.dev/llms-full.txt) holds them all in one file.
+- **Copy page** at the top of every page copies its Markdown, ready to paste into a chat.
+
+## Ask for what you need
+
+- Name the component and the job, such as a select for the priority of a ticket.
+- Say what the screen is for. The guidelines pick the variant, the words and the layout from the job.
+- Ask the agent to check its code against the checklist in the skill before it finishes.

@@ -17,5 +17,6 @@
       "type": "registry:ui"
     }
   ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/separator.md",
   "type": "registry:ui"
 }

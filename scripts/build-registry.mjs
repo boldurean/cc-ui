@@ -1,6 +1,7 @@
 // Joins registry/items/*.json into registry.json, so parallel branches never edit one shared file.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { themeFields } from './registry-theme.mjs';
+import { installItem } from './skill-index.mjs';
 
 const itemsDir = new URL('../registry/items/', import.meta.url);
 const typeOrder = { 'registry:style': 0, 'registry:lib': 1, 'registry:hook': 2, 'registry:ui': 3 };
@@ -28,8 +29,31 @@ const themeCss = await readFile(
 );
 const withTheme = (item) => (item.name === 'style' ? { ...item, ...themeFields(themeCss) } : item);
 
+// Each item names its docs page in Markdown. The CLI prints it after it installs the item, so the
+// person or the agent who ran the command knows where the guidelines, props and examples are.
+const docsDir = new URL('../content/docs/', import.meta.url);
+const pageOfItem = Object.fromEntries(
+  (
+    await Promise.all(
+      (await readdir(docsDir))
+        .filter((file) => file.endsWith('.mdx'))
+        .map(async (file) => [
+          installItem(await readFile(new URL(file, docsDir), 'utf8')),
+          file.slice(0, -'.mdx'.length),
+        ])
+    )
+  ).filter(([item]) => item)
+);
+const withDocs = (item) =>
+  pageOfItem[item.name]
+    ? {
+        ...item,
+        docs: `Guidelines, every prop and examples: ${siteUrl}/docs/${pageOfItem[item.name]}.md`,
+      }
+    : item;
+
 const readItem = async (file) =>
-  withTheme(withUrls(JSON.parse(await readFile(new URL(file, itemsDir), 'utf8'))));
+  withDocs(withTheme(withUrls(JSON.parse(await readFile(new URL(file, itemsDir), 'utf8')))));
 const byTypeThenName = (a, b) =>
   (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9) || a.name.localeCompare(b.name);
 
@@ -39,6 +63,7 @@ const everyComponent = (items) => ({
   type: 'registry:ui',
   title: 'All components',
   description: 'Every CC UI component, with the theme and the helpers they use.',
+  docs: `Finish the setup, with the fonts and the layout for popups: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
   registryDependencies: items
     .filter((item) => item.type === 'registry:ui')
     .map((item) => toUrl(`@cc/${item.name}`)),

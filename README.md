@@ -31,7 +31,7 @@ Install the CC UI skill, so your coding agent knows every component, how to comp
 npx skills add boldurean/cc-ui
 ```
 
-Every docs page also has a Markdown version for agents, such as https://cc-ui.dev/docs/button.md, and https://cc-ui.dev/llms.txt lists them all.
+Every docs page also has a Markdown version for agents, such as https://cc-ui.dev/docs/button.md, and https://cc-ui.dev/llms.txt lists them all. [AI and agents](https://cc-ui.dev/docs/agents) shows how to connect the shadcn MCP server too.
 
 ## Work on it
 

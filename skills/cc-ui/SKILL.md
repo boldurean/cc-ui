@@ -15,6 +15,7 @@ CC UI is a set of React components built on Base UI and Tailwind CSS 4, shared a
 - `references/foundations.md`: the guideline pages every component follows.
 - `https://cc-ui.dev/docs/<name>.md`: the full page of a component in Markdown, with its guidelines, every prop, its parts and runnable examples. Read it before writing code with a component you have not used yet.
 - `https://cc-ui.dev/llms.txt` lists every page, `https://cc-ui.dev/llms-full.txt` holds all of them.
+- With the shadcn MCP server connected and `@cc` registered (`npx shadcn@latest registry add '@cc=https://cc-ui.dev/r/{name}.json'`), search, view and add CC UI components through it. Setup: https://cc-ui.dev/docs/agents.md
 
 Never invent a prop, a part or a variant. If the docs page does not show it, it does not exist.
 

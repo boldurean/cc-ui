@@ -18,5 +18,6 @@
       "type": "registry:ui"
     }
   ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/otp-field.md",
   "type": "registry:ui"
 }

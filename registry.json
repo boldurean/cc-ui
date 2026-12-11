@@ -406,7 +406,8 @@
           "path": "registry/default/ui/accordion.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/accordion.md"
     },
     {
       "name": "alert",
@@ -420,7 +421,8 @@
           "path": "registry/default/ui/alert.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/alert.md"
     },
     {
       "name": "alert-dialog",
@@ -434,7 +436,8 @@
           "path": "registry/default/ui/alert-dialog.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/alert-dialog.md"
     },
     {
       "name": "autocomplete",
@@ -452,7 +455,8 @@
           "path": "registry/default/ui/autocomplete.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/autocomplete.md"
     },
     {
       "name": "avatar",
@@ -466,7 +470,8 @@
           "path": "registry/default/ui/avatar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/avatar.md"
     },
     {
       "name": "badge",
@@ -480,7 +485,8 @@
           "path": "registry/default/ui/badge.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/badge.md"
     },
     {
       "name": "breadcrumb",
@@ -494,7 +500,8 @@
           "path": "registry/default/ui/breadcrumb.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/breadcrumb.md"
     },
     {
       "name": "button",
@@ -512,7 +519,8 @@
           "path": "registry/default/ui/button.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/button.md"
     },
     {
       "name": "calendar",
@@ -526,7 +534,8 @@
           "path": "registry/default/ui/calendar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/calendar.md"
     },
     {
       "name": "card",
@@ -540,7 +549,8 @@
           "path": "registry/default/ui/card.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/card.md"
     },
     {
       "name": "checkbox",
@@ -554,7 +564,8 @@
           "path": "registry/default/ui/checkbox.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/checkbox.md"
     },
     {
       "name": "checkbox-group",
@@ -568,7 +579,8 @@
           "path": "registry/default/ui/checkbox-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/checkbox-group.md"
     },
     {
       "name": "collapsible",
@@ -582,7 +594,8 @@
           "path": "registry/default/ui/collapsible.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/collapsible.md"
     },
     {
       "name": "combobox",
@@ -600,7 +613,8 @@
           "path": "registry/default/ui/combobox.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/combobox.md"
     },
     {
       "name": "command",
@@ -617,7 +631,8 @@
           "path": "registry/default/ui/command.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/command.md"
     },
     {
       "name": "context-menu",
@@ -631,7 +646,8 @@
           "path": "registry/default/ui/context-menu.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/context-menu.md"
     },
     {
       "name": "dialog",
@@ -649,7 +665,8 @@
           "path": "registry/default/ui/dialog.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/dialog.md"
     },
     {
       "name": "drawer",
@@ -667,7 +684,8 @@
           "path": "registry/default/ui/drawer.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/drawer.md"
     },
     {
       "name": "empty",
@@ -681,7 +699,8 @@
           "path": "registry/default/ui/empty.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/empty.md"
     },
     {
       "name": "field",
@@ -695,7 +714,8 @@
           "path": "registry/default/ui/field.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/field.md"
     },
     {
       "name": "fieldset",
@@ -709,7 +729,8 @@
           "path": "registry/default/ui/fieldset.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/fieldset.md"
     },
     {
       "name": "form",
@@ -723,7 +744,8 @@
           "path": "registry/default/ui/form.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/form.md"
     },
     {
       "name": "frame",
@@ -737,7 +759,8 @@
           "path": "registry/default/ui/frame.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/frame.md"
     },
     {
       "name": "group",
@@ -754,7 +777,8 @@
           "path": "registry/default/ui/group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/group.md"
     },
     {
       "name": "input",
@@ -768,7 +792,8 @@
           "path": "registry/default/ui/input.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/input.md"
     },
     {
       "name": "input-group",
@@ -786,7 +811,8 @@
           "path": "registry/default/ui/input-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/input-group.md"
     },
     {
       "name": "kbd",
@@ -800,7 +826,8 @@
           "path": "registry/default/ui/kbd.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/kbd.md"
     },
     {
       "name": "label",
@@ -814,7 +841,8 @@
           "path": "registry/default/ui/label.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/label.md"
     },
     {
       "name": "loader",
@@ -828,7 +856,8 @@
           "path": "registry/default/ui/loader.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/paper-loader.md"
     },
     {
       "name": "menu",
@@ -842,7 +871,8 @@
           "path": "registry/default/ui/menu.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/menu.md"
     },
     {
       "name": "meter",
@@ -856,7 +886,8 @@
           "path": "registry/default/ui/meter.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/meter.md"
     },
     {
       "name": "navigation-menu",
@@ -870,7 +901,8 @@
           "path": "registry/default/ui/navigation-menu.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/navigation-menu.md"
     },
     {
       "name": "number-field",
@@ -884,7 +916,8 @@
           "path": "registry/default/ui/number-field.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/number-field.md"
     },
     {
       "name": "otp-field",
@@ -901,7 +934,8 @@
           "path": "registry/default/ui/otp-field.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/otp-field.md"
     },
     {
       "name": "pagination",
@@ -915,7 +949,8 @@
           "path": "registry/default/ui/pagination.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/pagination.md"
     },
     {
       "name": "popover",
@@ -929,7 +964,8 @@
           "path": "registry/default/ui/popover.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/popover.md"
     },
     {
       "name": "preview-card",
@@ -943,7 +979,8 @@
           "path": "registry/default/ui/preview-card.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/preview-card.md"
     },
     {
       "name": "progress",
@@ -957,7 +994,8 @@
           "path": "registry/default/ui/progress.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/progress.md"
     },
     {
       "name": "radio-group",
@@ -971,7 +1009,8 @@
           "path": "registry/default/ui/radio-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/radio-group.md"
     },
     {
       "name": "scroll-area",
@@ -985,7 +1024,8 @@
           "path": "registry/default/ui/scroll-area.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/scroll-area.md"
     },
     {
       "name": "segmented-control",
@@ -999,7 +1039,8 @@
           "path": "registry/default/ui/segmented-control.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/segmented-control.md"
     },
     {
       "name": "select",
@@ -1013,7 +1054,8 @@
           "path": "registry/default/ui/select.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/select.md"
     },
     {
       "name": "separator",
@@ -1027,7 +1069,8 @@
           "path": "registry/default/ui/separator.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/separator.md"
     },
     {
       "name": "sheet",
@@ -1045,7 +1088,8 @@
           "path": "registry/default/ui/sheet.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/sheet.md"
     },
     {
       "name": "sidebar",
@@ -1069,7 +1113,8 @@
           "path": "registry/default/ui/sidebar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/sidebar.md"
     },
     {
       "name": "skeleton",
@@ -1083,7 +1128,8 @@
           "path": "registry/default/ui/skeleton.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/skeleton.md"
     },
     {
       "name": "slider",
@@ -1097,7 +1143,8 @@
           "path": "registry/default/ui/slider.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/slider.md"
     },
     {
       "name": "spinner",
@@ -1111,7 +1158,8 @@
           "path": "registry/default/ui/spinner.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/spinner.md"
     },
     {
       "name": "switch",
@@ -1125,7 +1173,8 @@
           "path": "registry/default/ui/switch.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/switch.md"
     },
     {
       "name": "table",
@@ -1139,7 +1188,8 @@
           "path": "registry/default/ui/table.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/table.md"
     },
     {
       "name": "tabs",
@@ -1156,7 +1206,8 @@
           "path": "registry/default/ui/tabs.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/tabs.md"
     },
     {
       "name": "textarea",
@@ -1170,7 +1221,8 @@
           "path": "registry/default/ui/textarea.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/textarea.md"
     },
     {
       "name": "toast",
@@ -1184,7 +1236,8 @@
           "path": "registry/default/ui/toast.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/toast.md"
     },
     {
       "name": "toggle",
@@ -1198,7 +1251,8 @@
           "path": "registry/default/ui/toggle.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/toggle.md"
     },
     {
       "name": "toggle-group",
@@ -1216,7 +1270,8 @@
           "path": "registry/default/ui/toggle-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/toggle-group.md"
     },
     {
       "name": "toolbar",
@@ -1230,7 +1285,8 @@
           "path": "registry/default/ui/toolbar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/toolbar.md"
     },
     {
       "name": "tooltip",
@@ -1244,13 +1300,15 @@
           "path": "registry/default/ui/tooltip.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/tooltip.md"
     },
     {
       "name": "ui",
       "type": "registry:ui",
       "title": "All components",
       "description": "Every CC UI component, with the theme and the helpers they use.",
+      "docs": "Finish the setup, with the fonts and the layout for popups: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
       "registryDependencies": [
         "https://cc-ui.dev/r/accordion.json",
         "https://cc-ui.dev/r/alert-dialog.json",
