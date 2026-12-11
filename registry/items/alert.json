@@ -1,0 +1,14 @@
+{
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "An alert tells people about something that matters on the page they are on.",
+  "dependencies": ["class-variance-authority", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/alert.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

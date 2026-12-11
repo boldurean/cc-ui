@@ -1,0 +1,81 @@
+---
+title: Motion
+description: When CC UI moves, how fast, and what changes when people ask for less motion.
+---
+
+Motion in CC UI has a job. It shows where something came from or went, or that work is running. Everything else is instant, because the things people do most should cost them no waiting.
+
+- **Hover and press.** Instant. No fade.
+- **Things people open and close.** Short transitions that turn around if people change their mind.
+- **Work in progress.** The Paper Loader, a loop people never toggle.
+
+## Best practices
+
+**Give every motion a job.** A popover grows out of the button that opened it, a toast slides in from its corner, a drawer follows the finger. Motion with no job only makes people wait.
+
+**Move less what happens more.** Hover changes a fill at once. A menu people open 40 times a day opens fast. A dialog that opens once a session may take a little longer.
+
+**Keep keyboard toggles instant.** A shortcut that opens a palette or folds a panel is the fast path. Animating it slows down the people who chose speed.
+
+**Never make people wait for motion to end.** Anything people can open, they can close again halfway, and it turns around where it is. Nothing ignores a press while it moves.
+
+**Never let motion be the only sign.** A change also shows in a word, an icon or a color, so people who reduce motion, or who look away, still see it.
+
+**Don't move what people are about to press.** A list never reflows under the pointer. Items move only after a clear action, such as a sort.
+
+## Reduced motion
+
+People who get dizzy or distracted by motion turn it down in their system settings. Follow that in everything you build with CC UI.
+
+**Turn slides and growth into a fade.** The change still shows, but nothing travels across the screen. A toast, for one, fades in place instead of sliding in.
+
+**Slow loops down or stop them.** The Paper Loader switches its dots with no fade, at a third of the speed.
+
+**Keep motion that follows a finger.** A drawer dragged by hand still moves with it. People cause that motion, so it never surprises them.
+
+## Timing
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Hover and press', description: 'Instant.' },
+    {
+      name: 'Tooltip',
+      description: 'Opens after 600 ms of hover. The next one along a toolbar opens at once.',
+    },
+    { name: 'Toast', description: 'Slides in over 500 ms with an ease-out.' },
+    { name: 'Meter and progress fills', description: 'Move to a new value in 500 ms.' },
+    {
+      name: 'Loaders',
+      description:
+        'Wait 300 ms before they show, so fast work never flashes. Once shown, stay at least 500 ms. A loading button shows its loader at once, since a press needs an answer.',
+    },
+    {
+      name: 'Copy',
+      description: 'The icon turns into a tick in 150 ms, and back after 2 seconds.',
+    },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Paper Loader', href: '/docs/paper-loader' },
+        { label: 'Toast', href: '/docs/toast' },
+        { label: 'Tooltip', href: '/docs/tooltip' },
+        { label: 'Accessibility', href: '/docs/accessibility' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+/>

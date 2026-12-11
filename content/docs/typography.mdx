@@ -1,0 +1,62 @@
+---
+title: Typography
+description: The two typefaces of CC UI, the sizes controls use, and how numbers line up.
+---
+
+CC UI sets text in two typefaces and lets the browser do the rest. Sizes are in `rem`, so every part grows with the text size people choose.
+
+- **Inter Tight.** All interface and reading text.
+- **JetBrains Mono.** Codes people read character by character, such as serial and part numbers, and code.
+
+## Best practices
+
+**Use Inter Tight for everything people read.** Labels, values, titles and body text. One family keeps the page quiet and lets weight and size carry the order.
+
+**Use mono only for codes.** A serial number or a part number in JetBrains Mono shows every character, so people can tell 0 from O and 1 from l. Never use mono to make numbers line up: tabular figures do that.
+
+**Line up numbers that change or compare.** Amounts in a table, counters, timers and live values use tabular figures, so every digit takes the same width and nothing shifts as a value ticks. Prose keeps the normal figures. The table, the meter and the progress value set them for you.
+
+**Let text grow.** People set a larger text size, or zoom to 200%, and every part must still fit: rows grow, labels wrap, nothing clips. Never give a box that holds text a fixed height.
+
+**Write in sentence case.** Titles, buttons, menu items and labels. See [Writing](/docs/writing).
+
+## Sizes
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Control text',
+      description:
+        'Buttons, fields, selects and menu items: 14 px from 640 px, 16 px below, so iOS never zooms into a field.',
+    },
+    { name: 'Small text', description: 'Tooltips: 12 px.' },
+    { name: 'Weights', description: '400 and heavier. Thin text breaks up on screens.' },
+    {
+      name: 'Rendering',
+      description: 'Antialiased on the page, with optical sizes left on auto.',
+    },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Writing', href: '/docs/writing' },
+        { label: 'Accessibility', href: '/docs/accessibility' },
+        { label: 'Table', href: '/docs/table' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+/>

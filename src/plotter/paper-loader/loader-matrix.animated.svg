@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" fill="none" stroke="currentColor" stroke-width="1" data-plotter="" role="img" aria-labelledby="loader-matrix-title" aria-describedby="loader-matrix-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+  <title id="loader-matrix-title">The loader’s dot grid</title>
+  <desc id="loader-matrix-desc">Two rows of cells on a 6 px pitch. A lit cell holds one 3 px dot. An off cell holds nothing at all. Each dot flashes on, holds, fades out, and stays off on its own rhythm, so the pattern shimmers.</desc>
+  
+  <style>
+svg:root{color:#011749}
+@keyframes plotter-loader-k710{0%,25.352%{opacity:1;animation-timing-function:ease-in-out}53.521%,100%{opacity:0}}
+@keyframes plotter-loader-k720{0%,25%{opacity:1;animation-timing-function:ease-in-out}52.778%,100%{opacity:0}}
+@keyframes plotter-loader-k740{0%,24.324%{opacity:1;animation-timing-function:ease-in-out}51.351%,100%{opacity:0}}
+@keyframes plotter-loader-k760{0%,23.684%{opacity:1;animation-timing-function:ease-in-out}50%,100%{opacity:0}}
+@keyframes plotter-loader-k770{0%,23.377%{opacity:1;animation-timing-function:ease-in-out}49.351%,100%{opacity:0}}
+@keyframes plotter-loader-k790{0%,22.785%{opacity:1;animation-timing-function:ease-in-out}48.101%,100%{opacity:0}}
+@keyframes plotter-loader-k800{0%,22.5%{opacity:1;animation-timing-function:ease-in-out}47.5%,100%{opacity:0}}
+@keyframes plotter-loader-k810{0%,22.222%{opacity:1;animation-timing-function:ease-in-out}46.914%,100%{opacity:0}}
+@keyframes plotter-loader-k830{0%,21.687%{opacity:1;animation-timing-function:ease-in-out}45.783%,100%{opacity:0}}
+@keyframes plotter-loader-k840{0%,21.429%{opacity:1;animation-timing-function:ease-in-out}45.238%,100%{opacity:0}}
+@keyframes plotter-loader-k850{0%,21.176%{opacity:1;animation-timing-function:ease-in-out}44.706%,100%{opacity:0}}
+.plotter-loader-c0r0{animation:plotter-loader-k800 800ms linear -760ms infinite}
+.plotter-loader-c2r0{animation:plotter-loader-k790 790ms linear -726ms infinite}
+.plotter-loader-c3r0{animation:plotter-loader-k810 810ms linear -750ms infinite}
+.plotter-loader-c4r0{animation:plotter-loader-k710 710ms linear -81ms infinite}
+.plotter-loader-c5r0{animation:plotter-loader-k770 770ms linear -498ms infinite}
+.plotter-loader-c7r0{animation:plotter-loader-k760 760ms linear -87ms infinite}
+.plotter-loader-c0r1{animation:plotter-loader-k760 760ms linear -129ms infinite}
+.plotter-loader-c1r1{animation:plotter-loader-k720 720ms linear -540ms infinite}
+.plotter-loader-c2r1{animation:plotter-loader-k830 830ms linear -131ms infinite}
+.plotter-loader-c3r1{animation:plotter-loader-k790 790ms linear -610ms infinite}
+.plotter-loader-c4r1{animation:plotter-loader-k790 790ms linear -522ms infinite}
+.plotter-loader-c5r1{animation:plotter-loader-k840 840ms linear -58ms infinite}
+.plotter-loader-c6r1{animation:plotter-loader-k850 850ms linear -786ms infinite}
+.plotter-loader-c7r1{animation:plotter-loader-k740 740ms linear -451ms infinite}
+@media (prefers-reduced-motion:reduce){.plotter-loader-dot{animation:none}}
+</style><g data-part="cells" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none">
+    <path d="M88 172V268 M136 172V268 M184 172V268 M232 172V268 M280 172V268 M328 172V268 M376 172V268 M424 172V268 M472 172V268" />
+    <path d="M64 172H496 M64 220H496 M64 268H496" />
+  </g>
+  <g data-part="dots" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none">
+    <circle cx="112" cy="196" r="12" data-cell="c0r0" class="plotter-loader-dot plotter-loader-c0r0" opacity="0" /><circle cx="160" cy="196" r="12" data-cell="c1r0" /><circle cx="208" cy="196" r="12" data-cell="c2r0" class="plotter-loader-dot plotter-loader-c2r0" opacity="0" /><circle cx="256" cy="196" r="12" data-cell="c3r0" class="plotter-loader-dot plotter-loader-c3r0" opacity="0" /><circle cx="304" cy="196" r="12" data-cell="c4r0" class="plotter-loader-dot plotter-loader-c4r0" /><circle cx="352" cy="196" r="12" data-cell="c5r0" class="plotter-loader-dot plotter-loader-c5r0" opacity="0" /><circle cx="448" cy="196" r="12" data-cell="c7r0" class="plotter-loader-dot plotter-loader-c7r0" /><circle cx="112" cy="244" r="12" data-cell="c0r1" class="plotter-loader-dot plotter-loader-c0r1" /><circle cx="160" cy="244" r="12" data-cell="c1r1" class="plotter-loader-dot plotter-loader-c1r1" opacity="0" /><circle cx="208" cy="244" r="12" data-cell="c2r1" class="plotter-loader-dot plotter-loader-c2r1" /><circle cx="256" cy="244" r="12" data-cell="c3r1" class="plotter-loader-dot plotter-loader-c3r1" opacity="0" /><circle cx="304" cy="244" r="12" data-cell="c4r1" class="plotter-loader-dot plotter-loader-c4r1" opacity="0" /><circle cx="352" cy="244" r="12" data-cell="c5r1" class="plotter-loader-dot plotter-loader-c5r1" /><circle cx="400" cy="244" r="12" data-cell="c6r1" class="plotter-loader-dot plotter-loader-c6r1" opacity="0" /><circle cx="448" cy="244" r="12" data-cell="c7r1" class="plotter-loader-dot plotter-loader-c7r1" opacity="0" /></g>
+  <g data-part="dimensions" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none">
+    <path d="M148 188L148 136 M172 188L172 136 M136 276L136 308 M184 276L184 308" />
+    <path d="M148 144L172 144 M136 300L184 300" />
+    <path d="M144 148L152 140 M168 148L176 140 M132 304L140 296 M180 304L188 296" />
+  </g>
+  <path data-part="callout" data-plotter-role="leader" d="M400 196V136" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+  <g fill="currentColor" stroke="none" font-size="10" opacity="0.5" text-anchor="middle">
+    <text x="160" y="127">3 px</text>
+    <text x="160" y="321">6 px</text>
+  </g>
+  <g fill="currentColor" stroke="none" font-size="11" opacity="0.72" text-anchor="middle">
+    <text x="400" y="127">Off – not drawn</text>
+  </g>
+</svg>

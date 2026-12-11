@@ -1,0 +1,93 @@
+import { type ComponentType, createElement } from 'react';
+import { CodePanel } from '@/components/docs/kit/code-block';
+import { CopyButton } from '@/components/docs/kit/copy-button';
+import { framedExamples, previewClasses } from '@/components/docs/kit/preview-widths';
+import { exampleComponent, exampleSource, toInstallCode } from '@/components/docs/kit/sources';
+import { Frame, FramePanel } from '@/registry/default/ui/frame';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
+import { cn } from 'cn';
+
+type PreviewProps = { name: string; component: ComponentType; className?: string };
+
+// A preview is the example on our FramePanel, or, for an example that needs a whole window,
+// an iframe of its own page.
+const Preview = ({ name, component, className }: PreviewProps) => {
+  const height = framedExamples[name];
+  if (height !== undefined)
+    return (
+      <FramePanel className="overflow-hidden p-0">
+        {/* Our own page, same origin: it needs scripts and the cookies for theme and sidebar,
+            and a sandbox allowing both protects nothing. */}
+        {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
+        <iframe
+          title={`${name} example`}
+          src={`/examples/${name}`}
+          loading="lazy"
+          className="block w-full"
+          style={{ height }}
+        />
+      </FramePanel>
+    );
+
+  return (
+    <FramePanel
+      className={cn(
+        'flex min-h-48 items-center justify-center p-8 font-sans text-foreground max-sm:px-6',
+        previewClasses[name],
+        className
+      )}
+    >
+      <div data-slot="preview">{createElement(component)}</div>
+    </FramePanel>
+  );
+};
+
+type ExampleProps = { name: string; highlight?: readonly number[]; className?: string };
+
+// A bare example, for a Do or Don't panel: the component alone, without the frame and tabs.
+export const Demo = ({ name }: { name: string }) => {
+  const Component = exampleComponent(name);
+
+  if (!Component) {
+    return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
+  }
+
+  return createElement(Component);
+};
+
+export const Example = ({ name, highlight, className }: ExampleProps) => {
+  const Component = exampleComponent(name);
+  const code = exampleSource(name);
+
+  if (!Component || code === undefined) {
+    return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
+  }
+
+  return (
+    // A whole-window example is a wide figure: it reaches 40 px into the margins on each side, so
+    // its window passes 800 px, where the sidebar's useMediaQuery stops calling it a phone, and a
+    // sidebar inside shows as on a desktop.
+    <Frame className={cn('not-prose my-4', framedExamples[name] !== undefined && 'lg:-mx-10')}>
+      <Tabs defaultValue="preview" className="gap-1">
+        {/* The row sits 4 px in from the frame padding: the track is then 8 px from the 18 px corner
+            and its own 10 px radius nests exactly (outer = inner + gap). */}
+        <div className="flex items-center justify-between p-1">
+          <TabsList size="sm" aria-label="Example view">
+            <TabsTab value="preview">Preview</TabsTab>
+            <TabsTab value="code">Code</TabsTab>
+          </TabsList>
+          <span className="flex items-center gap-1">
+            <span className="font-mono text-xs leading-4 text-muted-foreground">{name}</span>
+            <CopyButton value={toInstallCode(code).trimEnd()} />
+          </span>
+        </div>
+        <TabsPanel value="preview">
+          <Preview name={name} component={Component} className={className} />
+        </TabsPanel>
+        <TabsPanel value="code">
+          <CodePanel code={toInstallCode(code)} highlight={highlight} />
+        </TabsPanel>
+      </Tabs>
+    </Frame>
+  );
+};

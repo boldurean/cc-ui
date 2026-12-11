@@ -1,0 +1,405 @@
+---
+title: Field
+description: A field ties a label, a hint and an error message to one form control.
+---
+
+<Example name="field-1" />
+
+People meet a field every time they fill in a form. It is the frame around one control that tells them what to enter and what went wrong. A field is made of up to four parts.
+
+- **Label.** The name of the value, above the control. Pressing it moves focus into the control.
+- **Control.** The input, select, checkbox or any other control people fill in.
+- **Description.** A short gray hint under the control, such as where to find a number.
+- **Error.** A red message under the control, shown only when the value is wrong. It takes a line of its own, so what follows moves down.
+
+The field wires these together for screen readers, so the label names the control and the hint and error are read with it.
+
+## Best practices
+
+**Wrap every form control in a field.** A field gives the control its name, its hint and its error in one place. Without it, a screen reader announces an input with no name, and people who can't see the screen don't know what to type.
+
+**Always show a label.** A placeholder disappears as soon as people type, and with it the only clue to what the box is for. Keep the label above the control and use the placeholder only for an example value.
+
+**Validate when people are done, not while they type.** A red message after the first letter scolds people for a value they have not finished. By default a field checks on submit. Use `validationMode="onBlur"` to check when people leave the control.
+
+<Callout tone="developer">
+  `validate` sits on `Field` only. `validationMode` sits on `Field`, or on `Form` for every field at
+  once. A field's own setting wins.
+</Callout>
+
+**Put the error where people look.** The message sits right under the control it is about, not in a list at the top of the form. People fix the value without searching for it.
+
+**Never mark a field with red alone.** Some people can't tell red from gray, and a screen reader only says invalid. Show the message in words under the control, so everyone learns what is wrong and how to fix it.
+
+<Callout tone="developer">
+  `invalid` on `Field` turns the edge red but shows no message by itself. When you set it, render a
+  `FieldError` with `match` set to `true` and your own text.
+</Callout>
+
+## Content
+
+**Name the value, not the action.** Order number, Delivery date. A label is a noun people can scan. Leave the verbs for the buttons.
+
+**Use the description for what people need before they type.** Where to find a number, which format to use. Keep it to one line. If it needs more, the form needs to be simpler.
+
+**Say why you ask for personal details.** People hold back a phone number or a birth date when they can't see what it is for. Put the reason in the description, in one plain sentence, such as We call only if the delivery is late.
+
+**Say how to fix it, not only that it is wrong.** Enter the order number, or Use the format PO-12345. An error that only says Invalid leaves people guessing.
+
+<DoDont>
+  <Dont>
+    <div className="flex flex-col gap-2 text-xs">
+      <span className="text-sm font-medium">Order number</span>
+      <span className="text-destructive-foreground">Invalid input.</span>
+    </div>
+  </Dont>
+  <Do>
+    <div className="flex flex-col gap-2 text-xs">
+      <span className="text-sm font-medium">Order number</span>
+      <span className="text-destructive-foreground">Use the format PO-12345.</span>
+    </div>
+  </Do>
+</DoDont>
+
+<Callout tone="developer">
+  `FieldError` with no children shows the browser's own message, such as Please fill out this field.
+  It is in the browser's words and never says how to fix the value. Write your own text, one
+  `FieldError` per `match`, such as `valueMissing` or `patternMismatch`.
+</Callout>
+
+**Mark what is required, or what is optional, never both.** When most fields are required, mark the few optional ones. When most are optional, mark the required ones with an asterisk.
+
+## Variants
+
+A field has one look, a column with 8 px between its parts. It takes the shape of the control inside it.
+
+- **Stacked.** The label above the control, for inputs, selects, textareas and sliders.
+- **Inline.** The label beside the control, for a single checkbox or switch. The label wraps the control so the whole line can be pressed.
+- **Grouped.** A field around a checkbox group or a radio group, with a `FieldsetLegend` as its label and `FieldItem` around each option.
+
+## Behavior
+
+**Name the control for every reader.** The label is tied to the control with `for` and `id`, and the description and error with `aria-describedby`. A screen reader reads all three when the control gets focus.
+
+**Show the error only when there is one.** `FieldError` stays out of the page until the value fails a check, so the form never shows red before people have done anything. Pass `match` to show it only for one kind of failure, such as a missing value.
+
+**Mark the control as invalid.** When the value fails, the field sets `aria-invalid` on the control, and the control turns its edge red.
+
+**Disable the whole field at once.** `disabled` on the field blocks the control and dims the label to 64%, so people see that the whole line is off, not only the box.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Layout', description: 'A column, aligned to the start, 8 px between parts.' },
+    { name: 'Label', description: 'Medium weight, 14/16 px. Below 640 px: 16/18 px.' },
+    { name: 'Description', description: '12 px, muted foreground.' },
+    { name: 'Error', description: '12 px, destructive foreground.' },
+    { name: 'Disabled', description: 'Label at 64% opacity. The control dims itself.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the field, what it renders, and every prop each part takes.
+</Part>
+
+## Installation
+
+<Install item="field" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Put a label, a control, a hint and an error inside a field. The field links them for you.
+
+<Snippet name="field-usage" title="order-number-field.tsx" highlight={[5]} />
+
+## Anatomy
+
+A field renders a `<div>` around your control. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'field',
+    note: 'Base UI Field.Root',
+    children: [
+      { tag: 'label', slot: 'field-label', note: 'Field.Label' },
+      { tag: 'Input', slot: 'input', note: 'any control' },
+      { tag: 'p', slot: 'field-description', note: 'optional' },
+      { tag: 'div', slot: 'field-error', note: 'only when invalid' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Field.Root` on a `<div>`. It holds the name, the validation and the state every part reads.
+- **Label.** `Field.Label` on a `<label>`, tied to the control.
+- **Control.** Our `Input`, `Textarea`, `Checkbox`, `Select` and the other form controls join the field by themselves. For any other control, wrap it in `FieldControl`.
+- **Description.** `Field.Description` on a `<p>`, read with the control.
+- **Error.** `Field.Error` on a `<div>`, in the page only while the value is invalid.
+
+## API reference
+
+### Field
+
+The root. Renders `Field.Root` as a column.
+
+<PropsTable
+  rows={[
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the value is sent under. Wins over name on the control.',
+    },
+    {
+      name: 'validate',
+      type: '(value: unknown, formValues: Form.Values) => string | string[] | null | void | Promise<…>',
+      description:
+        'Your own check. Return an error message, or a list of them, when the value is wrong. Return nothing when it is right.',
+    },
+    {
+      name: 'validationMode',
+      type: "'onSubmit' | 'onBlur' | 'onChange'",
+      default: "'onSubmit'",
+      description: 'When the field checks its value. Wins over validationMode on Form.',
+    },
+    {
+      name: 'validationDebounceTime',
+      type: 'number',
+      default: '0',
+      description: 'How long to wait between checks, in ms, with validationMode="onChange".',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the control and dims the label. Wins over disabled on the control.',
+    },
+    {
+      name: 'invalid',
+      type: 'boolean',
+      description: 'Marks the field invalid from outside, for a form library.',
+    },
+    {
+      name: 'dirty',
+      type: 'boolean',
+      description: 'Marks the value as changed from outside, for a form library.',
+    },
+    {
+      name: 'touched',
+      type: 'boolean',
+      description: 'Marks the field as visited from outside, for a form library.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Field.Root.Actions | null>',
+      description: 'Gives you validate(), to run the check from code.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Fieldset for a group of controls.',
+    },
+    { name: 'className', type: 'string | ((state) => string)', description: 'Extra classes.' },
+  ]}
+/>
+
+### FieldLabel
+
+The label. Renders `Field.Label` on a `<label>`, with the same text style as `Label`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'nativeLabel',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Set to false when render gives something that is not a label, such as a div next to a select trigger.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the label.',
+    },
+    { name: 'className', type: 'string | ((state) => string)', description: 'Extra classes.' },
+  ]}
+/>
+
+### FieldItem
+
+One option in a checkbox group or radio group, with its own label. Renders `Field.Item` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks this option only. disabled on Field wins over it.',
+    },
+    { name: 'className', type: 'string | ((state) => string)', description: 'Extra classes.' },
+  ]}
+/>
+
+### FieldDescription
+
+The hint. Renders `Field.Description` on a `<p>`. It takes `render` and `className`.
+
+### FieldError
+
+The error message. Renders `Field.Error` on a `<div>`, only while the value is invalid.
+
+<PropsTable
+  rows={[
+    {
+      name: 'match',
+      type: 'boolean | keyof ValidityState',
+      description:
+        'Shows the message only for one failure, such as valueMissing. true always shows it, for a form library.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      description:
+        'The message. Without children it shows the message from the browser or from validate.',
+    },
+    { name: 'className', type: 'string | ((state) => string)', description: 'Extra classes.' },
+  ]}
+/>
+
+### FieldControl
+
+`Field.Control` from Base UI, as it is. Wrap a native or third-party input in it so the field can label and check it. `Input` and `Textarea` already do this.
+
+### FieldValidity
+
+`Field.Validity` from Base UI, as it is. Its `children` is a function that gets the field's validity: `validity`, `error`, `errors`, `value` and `initialValue`. Use it to draw your own message.
+
+**Data attributes**
+
+Every part of the field carries these. CC UI sets `data-slot`, Base UI sets the rest.
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'field, field-label, field-item, field-description and field-error.',
+    },
+    { name: 'data-disabled', description: 'While the field is disabled.' },
+    { name: 'data-valid', description: 'When the value passes its checks.' },
+    { name: 'data-invalid', description: 'When the value fails a check.' },
+    { name: 'data-touched', description: 'After people have left the control once.' },
+    { name: 'data-dirty', description: 'After the value has changed from the start.' },
+    { name: 'data-filled', description: 'While the control has a value.' },
+    { name: 'data-focused', description: 'While the control has focus.' },
+  ]}
+/>
+
+## Examples
+
+### Required
+
+<Example name="field-2" />
+
+### Disabled
+
+<Example name="field-3" />
+
+### With an error
+
+Type an email address that is not valid, then press Enter to see the error.
+
+<Example name="field-4" />
+
+### With validity
+
+`FieldValidity` hands you the whole validity state, so you can draw your own message.
+
+<Example name="field-5" />
+
+### Input group
+
+<Example name="field-6" />
+
+### Autocomplete
+
+<Example name="field-7" />
+
+### Combobox
+
+<Example name="field-8" />
+
+### Combobox with several values
+
+<Example name="field-9" />
+
+### Textarea
+
+<Example name="field-10" />
+
+### Select
+
+<Example name="field-11" />
+
+### Checkbox
+
+<Example name="field-12" />
+
+### Checkbox group
+
+<Example name="field-13" />
+
+### Radio group
+
+<Example name="field-14" />
+
+### Switch
+
+<Example name="field-15" />
+
+### Slider
+
+<Example name="field-16" />
+
+### Number field
+
+<Example name="field-17" />
+
+### A whole form
+
+<Example name="field-18" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Form', href: '/docs/form' },
+        { label: 'Fieldset', href: '/docs/fieldset' },
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Label', href: '/docs/label' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Field', href: 'https://base-ui.com/react/components/field', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Field.',
+    },
+  ]}
+/>

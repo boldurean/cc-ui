@@ -1,0 +1,14 @@
+{
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "A dialog opens a short task over the page and returns people to it when they finish.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/button", "@cc/scroll-area"],
+  "files": [
+    {
+      "path": "registry/default/ui/dialog.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+import { useRouter } from '@tanstack/react-router';
+import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useState } from 'react';
+import { DocsSearchDialog } from '@/components/docs/search';
+import { saveTheme, showsDark, type Theme } from '@/lib/preferences';
+
+type SearchState = { open: boolean; setOpen: (open: boolean) => void };
+
+const SearchContext = createContext<SearchState>({ open: false, setOpen: () => undefined });
+
+export const useSearch = () => use(SearchContext);
+
+const isSearchKey = (event: KeyboardEvent) =>
+  event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey);
+
+// ⌘K or Ctrl K opens search from anywhere on the site.
+const useSearchHotkey = (setOpen: (open: boolean) => void) =>
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!isSearchKey(event)) return;
+      event.preventDefault();
+      setOpen(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [setOpen]);
+
+export const SearchProvider = ({ children }: { children: ReactNode }) => {
+  const [open, setOpen] = useState(false);
+  useSearchHotkey(setOpen);
+
+  return (
+    <SearchContext value={{ open, setOpen }}>
+      {children}
+      <DocsSearchDialog open={open} onOpenChange={setOpen} />
+    </SearchContext>
+  );
+};
+
+const darkQuery = '(prefers-color-scheme: dark)';
+
+const paint = (theme: Theme) => {
+  const root = document.documentElement;
+  root.classList.toggle('dark', showsDark(theme, window.matchMedia(darkQuery).matches));
+  root.classList.toggle('light', theme === 'light');
+};
+
+// Paints the page at once, then saves the choice and reloads the root data, so the server
+// renders the same class from now on.
+export const useThemeChoice = () => {
+  const router = useRouter();
+
+  return async (theme: Theme) => {
+    paint(theme);
+    await saveTheme({ data: theme });
+    await router.invalidate();
+  };
+};
+
+// On System the server cannot know the device, so the page asks it after every render that
+// rewrites the html class, and again whenever the device switches, at sunset for example.
+export const useFollowSystemTheme = (theme: Theme) => {
+  useLayoutEffect(() => {
+    if (theme !== 'system') return undefined;
+    const query = window.matchMedia(darkQuery);
+    const follow = () => paint('system');
+    follow();
+    query.addEventListener('change', follow);
+    return () => query.removeEventListener('change', follow);
+  }, [theme]);
+};

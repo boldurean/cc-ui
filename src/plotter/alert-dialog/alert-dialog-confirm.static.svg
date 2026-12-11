@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="alert-dialog-static-cc-alert-dialog-title" aria-describedby="alert-dialog-static-cc-alert-dialog-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="alert-dialog-static-cc-alert-dialog-title">It asks before the action happens</title>
+  <desc id="alert-dialog-static-cc-alert-dialog-desc">An alert dialog drawn flat over a stock row, Hinge, 12 in stock. Its title asks the question, Write off 12 parts? Its description says what happens next. Its footer holds the answers: Cancel, the way out, and Write off, the action. While it is open the page behind waits, dimmed. The press on Write off answers the question: the dialog closes and only then are the parts written off.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/alert-dialog.tsx and the page anatomy (trigger, header, footer). Popup rounded-2xl (R18), 1 px border. Header p-6, gap-2, title text-xl, description text-sm. Default footer: border-t, py-4 px-6, gap-2, buttons right. Button widths from Inter Tight 500 at 14 px, measured. Labels are set smaller than the real text. The page row stands for the page behind, which the backdrop dims. Open and close are 200 ms in the UI, slowed here. Scale 1 px = 0.75 units. Still: open, parts named. No catalog drawing covers a confirmation. Closest: SRV-05 Many ways to pay, where one chosen route carries through to the result.</metadata>
+  <g>
+    <g>
+      <path d="M130 118H430M130 154H430" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="130" y="139.8" font-size="11" opacity="0.72" text-anchor="start">Hinge</text>
+      </g>
+      <g>
+        <g fill="#011749" stroke="none">
+          <text x="226" y="139.5" font-size="10" opacity="0.5" text-anchor="start">12 in stock</text>
+        </g>
+      </g>
+      <rect x="365" y="122.5" width="65" height="27" rx="7.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="397.5" y="139.5" font-size="10" opacity="0.72" text-anchor="middle">Write off…</text>
+      </g>
+    </g>
+    <g>
+      <rect x="130" y="172" width="300" height="125.25" rx="13.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="148.75" y="202" font-size="12" opacity="0.72" text-anchor="start">Write off 12 parts?</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="148.75" y="223" font-size="10" opacity="0.5" text-anchor="start">The parts leave stock. This can’t be undone.</text>
+      </g>
+      <path d="M130 244.75H430" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="297.67" y="257.5" width="50.09" height="27" rx="7.5" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="322.72" y="274.5" font-size="10" opacity="0.72" text-anchor="middle">Cancel</text>
+      </g>
+      <rect x="353.76" y="257.5" width="57.49" height="27" rx="7.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="382.51" y="274.5" font-size="10" opacity="0.72" text-anchor="middle">Write off</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="122" y="201.5" font-size="10" opacity="0.5" text-anchor="end">Title</text>
+      </g>
+      <path d="M125 198H144.75" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="122" y="223.5" font-size="10" opacity="0.5" text-anchor="end">Description</text>
+      </g>
+      <path d="M125 220H144.75" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M434 172H440V241.75H434" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="446" y="206.38" font-size="10" opacity="0.5" text-anchor="start">Header:</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="446" y="219.38" font-size="10" opacity="0.5" text-anchor="start">the question</text>
+      </g>
+      <path d="M434 247.75H440V297.25H434" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="446" y="269" font-size="10" opacity="0.5" text-anchor="start">Footer:</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="446" y="282" font-size="10" opacity="0.5" text-anchor="start">the answers</text>
+      </g>
+    </g>
+  </g>
+</svg>

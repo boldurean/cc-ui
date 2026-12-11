@@ -1,0 +1,77 @@
+---
+title: Icons
+description: Which icons CC UI uses, how they are sized and named, and which icon means which action.
+---
+
+CC UI draws its interface icons from Lucide, as inline SVG in the color of the text around them. Brand marks, such as Google or GitHub, come from Simple Icons, because Lucide has none.
+
+- **Interface icons.** `lucide-react`, one set for every part.
+- **Brand marks.** Inline SVG from Simple Icons.
+- **The map.** One icon for each common action, the same on every screen.
+
+## Best practices
+
+**Use the same icon for the same action.** A bin always means delete, a cross always means close. People learn an icon once, and a second meaning makes them stop and read.
+
+**Name every icon that acts alone.** An icon-only button needs an `aria-label`, and a [tooltip](/docs/tooltip) with the same words. Icons next to a label are decoration, and Lucide hides them from screen readers.
+
+**Pair a rare icon with a word.** A bin and a cross are known everywhere. An icon for Archive or Transfer is not. When people may hesitate, show the word.
+
+**Size the icon by the text beside it.** Most button sizes draw their icon at 16 px, 18 px on phones, so it matches the label. A bigger icon looks louder than its words.
+
+**Keep icons one color.** An icon takes the color of its text. Color in an icon reads as a status, so save it for status.
+
+**Flip only what has a direction.** In right-to-left text, back arrows and chevrons flip. A clock, a tick or a play button never does.
+
+## The map
+
+<FactsTable
+  columns={['Action', 'Lucide icon']}
+  rows={[
+    { name: 'Delete', description: 'Trash2' },
+    { name: 'Close', description: 'X' },
+    { name: 'More actions', description: 'Ellipsis' },
+    { name: 'Add or create', description: 'Plus' },
+    { name: 'Search', description: 'Search' },
+    { name: 'Filter', description: 'ListFilter' },
+    { name: 'Done or selected', description: 'Check' },
+    { name: 'Copy', description: 'Copy' },
+    { name: 'Edit', description: 'Pencil' },
+    { name: 'Download', description: 'Download' },
+    { name: 'Open somewhere else', description: 'ExternalLink' },
+    { name: 'Refresh', description: 'RefreshCw' },
+    { name: 'Settings', description: 'Settings' },
+    { name: 'Back', description: 'ArrowLeft' },
+    { name: 'Next level or more', description: 'ChevronRight' },
+    { name: 'Information', description: 'Info' },
+    { name: 'Error', description: 'CircleAlert' },
+    { name: 'Warning', description: 'TriangleAlert' },
+  ]}
+/>
+
+<Callout>
+  To find an icon, search Lucide first. For a brand mark, inline the SVG from Simple Icons. Never
+  add a second icon package for a few icons.
+</Callout>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Tooltip', href: '/docs/tooltip' },
+        { label: 'Accessibility', href: '/docs/accessibility' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+/>

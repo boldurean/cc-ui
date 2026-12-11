@@ -1,0 +1,346 @@
+---
+title: OTP field
+description: An OTP field takes a short one-time code, one character to a box.
+---
+
+<Example name="otp-field-1" />
+
+People meet OTP fields when they confirm a sign-in or an email address with a code from a message. OTP stands for one-time password. Every OTP field is made of two parts.
+
+- **Slots.** One box per character. Each one is a real input, so typing, paste and autofill all work.
+- **Separator.** An optional short line that splits a long code in two, the way people read it from a message.
+
+The boxes come in two sizes, 32 and 36 px square.
+
+## Best practices
+
+**Give the field as many boxes as the code has characters.** People count the boxes to check that they copied the whole code. Set `length` to the length of the code, and render one `OTPFieldInput` for each.
+
+**Split a long code where the message splits it.** A code sent as 123 456 is easier to copy into 2 groups of 3. Put an `OTPFieldSeparator` in the same place.
+
+**Let the phone fill in the code.** The first box asks for `one-time-code` by default, so iOS and Android offer the code from a text message above the keyboard. Pasting the code into any box fills them all.
+
+**Hide a PIN, show a one-time code.** `mask` shows dots in place of the characters. A PIN works again and again, so hide it from anyone nearby. A one-time code is useless a minute later, so leave it visible and let people check what they typed.
+
+<Callout tone="developer">
+  Put the field in a `Field` with a `FieldLabel`. The label names the first box. Give every other
+  box an `aria-label` such as Character 2 of 6, so screen reader users know where they are.
+</Callout>
+
+## Content
+
+**Name the code in the label.** Verification code, Sign-in code. People may have several codes in their inbox, and the label tells them which one to look for.
+
+**Call it a code, never a passcode.** People read passcode as the number that unlocks their phone, and some type it in. OTP means nothing to most of them. Code, as in Sign-in code, is the word they know from every message.
+
+**Say where the code went.** We sent a 6-digit code to your email. People know where to look without leaving the page.
+
+**Say how to recover from a wrong code.** That code didn't work. Check the message or ask for a new one. An error that only says Invalid leaves people stuck.
+
+## Variants
+
+- **Default.** Boxes for the code, side by side.
+- **Large.** `size="lg"` makes each box 36 px. Use it when the code is the only thing on the screen.
+- **With separator.** A short line between two groups of boxes, for codes of 6 or more characters.
+- **Masked.** `mask` hides each character as people type it.
+
+**Pick the characters the code can hold.** `validationType` is `numeric` by default, for codes from a text message. Use `alphanumeric` for recovery and invite codes, `alpha` for letters only, and `none` with `normalizeValue` for rules of your own.
+
+## Behavior
+
+An OTP field should feel like typing one word. People never have to move between the boxes by hand.
+
+**Move on as people type.** Each character fills a box and moves the cursor to the next one. Backspace clears a box and moves back. The arrow keys move between boxes, and Home and End jump to the first and the last. Tab stops at the field once, not at every box.
+
+**Fill every box from one paste.** Pasting a code into any box spreads it over all of them. Spaces and characters the code cannot hold are dropped first.
+
+**Reject wrong characters quietly.** A letter in a numeric code never appears. `onValueInvalid` tells you it was typed, so you can show a hint, as the Custom normalization example does.
+
+**Act when the code is complete.** `onValueComplete` fires as soon as the last box is filled. With `autoSubmit`, the field also submits its form, so people never look for a button.
+
+**Show a problem on every box.** When the code is wrong, pass `aria-invalid` to the boxes. Their edges turn red, and the ring turns red with focus.
+
+**Grow on small screens.** Below 640 px each box grows one step, from 32 to 36 px, or from 36 to 40 px at the large size. The text grows to 16 px, so iOS never zooms the page.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Box',
+      description:
+        '32 × 32 px, 36 × 36 px at the large size. Below 640 px: 36 and 40 px. Radius lg (10 px). 8 px apart.',
+    },
+    {
+      name: 'Character',
+      description: 'Centered. 14 px, 16 px at the large size. Below 640 px: 16 and 18 px.',
+    },
+    { name: 'Separator', description: '12 × 2 px, fully round, in the input edge color.' },
+    {
+      name: 'Focus',
+      description:
+        'Edge in the ring color and a 3 px ring at 24%. The box lifts above its neighbors.',
+    },
+    { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
+    { name: 'Disabled', description: 'Opacity 64% on the whole field.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the OTP field, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="otp-field" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Set `length` on the field and render one input per character. The field joins the inputs into one value.
+
+<Snippet
+  name="otp-field-usage"
+  title="sign-in-code.tsx"
+  highlight={[14, 15, 16, 17, 18, 19, 20, 21]}
+/>
+
+## Anatomy
+
+An OTP field renders a row of inputs and a hidden input that carries the whole code to the form. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'otp-field',
+    note: 'Base UI OTPField.Root',
+    children: [
+      { tag: 'input', slot: 'otp-field-input', note: 'one per character' },
+      { tag: 'div', slot: 'separator', note: 'optional, role="separator"' },
+      { tag: 'input', note: 'hidden, carries the whole code' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `OTPField.Root`. It holds the code, moves focus between the boxes and sends the code with the form.
+- **Input.** The Base UI `OTPField.Input` on a native `<input>`, one per character. Spell check is off.
+- **Separator.** The Base UI `OTPField.Separator`, drawn with our `Separator`.
+
+## API reference
+
+### OTPField
+
+The root. Renders the Base UI `OTPField.Root` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'length',
+      type: 'number',
+      description: 'How many characters the code has. Required.',
+    },
+    {
+      name: 'size',
+      type: "'default' | 'lg'",
+      default: "'default'",
+      description: 'Boxes of 32 or 36 px, one step up below 640 px.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      description: 'The code. Use it with onValueChange to control the field.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string',
+      description: 'The code the field starts with, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: string, eventDetails: OTPField.Root.ChangeEventDetails) => void',
+      description:
+        'Called on every change. eventDetails.reason says what caused it, such as a paste.',
+    },
+    {
+      name: 'onValueComplete',
+      type: '(value: string, eventDetails: OTPField.Root.CompleteEventDetails) => void',
+      description: 'Called when the last box is filled.',
+    },
+    {
+      name: 'onValueInvalid',
+      type: '(value: string, eventDetails: OTPField.Root.InvalidEventDetails) => void',
+      description: 'Called with the typed or pasted text when characters were rejected.',
+    },
+    {
+      name: 'validationType',
+      type: "'numeric' | 'alpha' | 'alphanumeric' | 'none'",
+      default: "'numeric'",
+      description: 'Which characters the code can hold.',
+    },
+    {
+      name: 'normalizeValue',
+      type: '(value: string) => string',
+      description:
+        'Cleans the code your own way, after spaces and rejected characters are removed.',
+    },
+    {
+      name: 'inputMode',
+      type: "'numeric' | 'text' | …",
+      description: 'The keyboard a phone shows. Each validation type picks a sensible one.',
+    },
+    {
+      name: 'mask',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hides each character as people type it.',
+    },
+    {
+      name: 'autoSubmit',
+      type: 'boolean',
+      default: 'false',
+      description: 'Submits the form when the code is complete.',
+    },
+    {
+      name: 'autoComplete',
+      type: 'string',
+      default: "'one-time-code'",
+      description: 'The autofill hint on the first box. one-time-code lets phones offer the code.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      description: 'The id of the first box. The others get {id}-2, {id}-3 and so on.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the code is sent under when the form is submitted.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks every box and dims the field to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the code but ignores typing.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit until the code is complete.',
+    },
+  ]}
+/>
+
+It also takes `form` from Base UI.
+
+### OTPFieldInput
+
+One box. Renders the Base UI `OTPField.Input` on an `<input>` and takes every native input prop, such as `placeholder` and `aria-invalid`.
+
+### OTPFieldSeparator
+
+A short line between two groups of boxes. Renders the Base UI `OTPField.Separator` with our `Separator` and takes its props.
+
+**Data attributes**
+
+The root and every box carry these.
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'Always. otp-field on the root, otp-field-input on each box.',
+    },
+    { name: 'data-size', description: 'On the root. default or lg.' },
+    { name: 'data-complete', description: 'While every box is filled.' },
+    { name: 'data-filled', description: 'While the code has at least one character.' },
+    { name: 'data-disabled, data-readonly, data-required', description: 'By state.' },
+    {
+      name: 'data-valid, data-invalid, data-touched, data-dirty, data-focused',
+      description: 'Inside a Field, by validation and focus state.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Large
+
+<Example name="otp-field-2" />
+
+### With separator
+
+<Example name="otp-field-3" />
+
+### With label
+
+<Example name="otp-field-4" />
+
+### Custom normalization
+
+`validationType="none"` with `normalizeValue` cleans pasted text before it reaches the field, or sets rules of your own. Use `inputMode` for the keyboard, and `onValueInvalid` to react to characters that were dropped.
+
+<Example name="otp-field-6" />
+
+### Auto validation
+
+<Example name="otp-field-7" />
+
+### Alphanumeric
+
+`validationType="alphanumeric"` takes letters and numbers, for recovery, backup and invite codes.
+
+<Example name="otp-field-8" />
+
+### Placeholder hints
+
+Each box is a real `<input>`, so `placeholder` and CSS work as usual. The box that has focus hides its hint.
+
+<Example name="otp-field-9" />
+
+### Masked entry
+
+<Example name="otp-field-10" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Separator', href: '/docs/separator' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'OTP Field',
+          href: 'https://base-ui.com/react/components/otp-field',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: the OTP field with its input and separator.',
+    },
+  ]}
+/>

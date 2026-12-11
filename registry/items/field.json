@@ -1,0 +1,14 @@
+{
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Ties a label, a hint and an error message to one form control.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/field.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

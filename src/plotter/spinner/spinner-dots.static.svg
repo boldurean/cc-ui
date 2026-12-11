@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="spinner-static-cc-spinner-title" aria-describedby="spinner-static-cc-spinner-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="spinner-static-cc-spinner-title">The wait, shown where people acted</title>
+  <desc id="spinner-static-cc-spinner-desc">A search field drawn flat, Search orders, with pump typed in. While the results load, the spinner takes the slot at the end of the field: the compact Paper Loader, 3 × 2 round dots on a 6 px grid, 15 × 9 px, as tall as the letters and in the text color, each dot flashing on its own rhythm. A screen reader hears Loading orders. When the results arrive, the dots go.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/spinner.tsx, a wrapper over registry/default/ui/loader.tsx with size compact: 3 columns, 2 rows, 6 px pitch, 1.5 px radius, the cc-loader-dot-compact keyframes (on to 26%, fade to 38%) on cycles of 750 to 925 ms with their own delays. Dots drawn as outlines. The query and the icons are drawn at their real size, the query as single strokes. Scale 1 px = 2 units. Still: waiting, parts named, all six dots shown.</metadata>
+  <g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="100" y="130" font-size="10" opacity="0.72" text-anchor="start">Search orders</text>
+      </g>
+      <rect x="100" y="140" width="360" height="64" rx="20" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <circle cx="133.3" cy="169.3" r="10.7" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M149.3 185.3L141.5 177.5" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M168 164.5V185.5M168 172A6 7.5 0 1 1 180 172A6 7.5 0 1 1 168 172" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M186 164.5V174.5Q186 179.5 191 179.5Q196 179.5 196 174.5M196 164.5V179.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M203 164.5V179.5M203 179.5V169.5Q203 164.5 208 164.5Q213 164.5 213 169.5V179.5M213 179.5V169.5Q213 164.5 218 164.5Q223 164.5 223 169.5V179.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M230 164.5V185.5M230 172A6 7.5 0 1 1 242 172A6 7.5 0 1 1 230 172" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g>
+        <circle cx="409" cy="166" r="3" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      </g>
+      <g>
+        <circle cx="421" cy="166" r="3" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      </g>
+      <g>
+        <circle cx="433" cy="166" r="3" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      </g>
+      <g>
+        <circle cx="409" cy="178" r="3" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      </g>
+      <g>
+        <circle cx="421" cy="178" r="3" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      </g>
+      <g>
+        <circle cx="433" cy="178" r="3" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="415" y="110" font-size="10" opacity="0.5" text-anchor="end">Spinner, where people acted</text>
+      </g>
+      <path d="M417 106.5H421V159" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="415" y="226" font-size="10" opacity="0.5" text-anchor="end">3 × 2 dots, 15 × 9 px, as tall as the letters</text>
+      </g>
+      <path d="M417 222.5H421V185" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="415" y="242" font-size="10" opacity="0.5" text-anchor="end">Read out to screen readers: Loading orders</text>
+      </g>
+    </g>
+  </g>
+</svg>

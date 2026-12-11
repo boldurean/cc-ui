@@ -1,0 +1,14 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A tooltip names a control when the pointer rests on it or the keyboard moves to it.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/tooltip.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

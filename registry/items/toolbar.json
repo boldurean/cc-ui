@@ -1,0 +1,14 @@
+{
+  "name": "toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "A toolbar groups the controls for one area in a single bar that people move through with the arrow keys.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/toolbar.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+---
+title: Meter
+description: A meter shows how much of something there is, as a bar filled between a low and a high value.
+---
+
+import {
+  Meter,
+  MeterIndicator,
+  MeterLabel,
+  MeterTrack,
+  MeterValue,
+} from '../../registry/default/ui/meter';
+
+<Example name="meter-1" />
+
+People meet meters where a page shows a level: storage used, stock on hand, a score out of 5. A meter is made of four parts.
+
+- **Label.** What is measured, such as Storage usage.
+- **Value.** The number, as a percentage or in its own unit.
+- **Track.** The full range, from the lowest value to the highest.
+- **Indicator.** The filled part of the track, as long as the value.
+
+Pass no children and the meter draws the track and the indicator alone.
+
+## Best practices
+
+**Use a meter for a level, a progress bar for a task.** A meter shows where a value sits in a range, and the value can go up or down. A [progress bar](/docs/progress) shows how far a task has come, and it only moves forward.
+
+**Always say what is measured.** A bar on its own is a shape, not a fact. A label tells people what they are looking at, and screen readers read it as the name of the meter.
+
+<DoDont>
+  <Dont>
+    <Meter value={75} className="w-full" />
+  </Dont>
+  <Do>
+    <Meter value={75} className="w-full">
+      <div className="flex items-center justify-between gap-2">
+        <MeterLabel>Storage usage</MeterLabel>
+        <MeterValue />
+      </div>
+      <MeterTrack>
+        <MeterIndicator />
+      </MeterTrack>
+    </Meter>
+  </Do>
+</DoDont>
+
+**Show the number when people act on it.** The bar gives the rough level at a glance. The value lets people decide, for example whether 75% of the storage leaves room for one more import.
+
+**Say it in words when the level needs attention.** A bar at 85% and a bar at 92% look almost the same. Almost full beside the value tells people to act, and it reaches people who can't see the bar or its color.
+
+**Set the real range.** A meter starts at 0 and ends at 100 by default. When the value lives between other limits, such as bandwidth from 500 to 1000 Mbps, pass `min` and `max`, so the bar fills in the right proportion.
+
+## Content
+
+**Name the thing, not the bar.** Storage usage, Warehouse space. People know they are looking at a meter, they need to know what it measures.
+
+**Write the value in the unit people think in.** A percentage suits a share of a whole. A score reads better as 3 / 5 and a speed as 700 Mbps. Pass a function to `MeterValue` to write it your way.
+
+**Name the ends when the range is not obvious.** People read a half-full bar as half of everything. When the range runs from 500 to 1000 Mbps, or from 1 to 5, put the low and high values under the track, so the length means what it shows.
+
+**Keep the label short.** One line, three words or fewer. The value sits on the same line, at the end.
+
+## Behavior
+
+A meter is a quiet reading. It changes only when the value changes.
+
+**Move smoothly to a new value.** When the value changes, the indicator slides to its new length in 500 ms, so people see which way it went.
+
+**Stay inside the range.** A value below `min` shows an empty bar, a value above `max` a full one. The number and the bar always agree.
+
+**Read the same to a screen reader.** The meter has the `meter` role, the label as its name and the formatted value as its text, so a screen reader says Storage usage, 75%.
+
+<Callout tone="developer">
+  If the visible value needs more words to make sense when heard alone, pass `getAriaValueText`. It
+  gets the formatted value and the number and returns the text a screen reader says.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Track', description: '8 px tall, full width, square ends, the input color.' },
+    { name: 'Indicator', description: 'The primary color. Moves in 500 ms.' },
+    {
+      name: 'Label and value',
+      description:
+        '14 px. The label in medium, the value with tabular figures, 8 px above the track.',
+    },
+    {
+      name: 'Range',
+      description:
+        'min 0 and max 100 by default. The value is a percentage of the range unless you pass format.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the meter, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="meter" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. Put the label and the value in a row, then the track with the indicator inside.
+
+<Snippet name="meter-usage" title="warehouse-space.tsx" highlight={[10]} />
+
+## Anatomy
+
+A meter renders a `<div>` with the label, the value and the track inside. Each part but the root has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'role="meter"',
+    children: [
+      { tag: 'span', slot: 'meter-label' },
+      { tag: 'span', slot: 'meter-value' },
+      {
+        tag: 'div',
+        slot: 'meter-track',
+        children: [{ tag: 'div', slot: 'meter-indicator' }],
+      },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Meter.Root`. It carries the `meter` role and the `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` attributes. It stacks its children 8 px apart.
+- **Label.** The Base UI `Meter.Label` on a `<span>`. It names the meter for screen readers.
+- **Value.** The Base UI `Meter.Value` on a `<span>`. It shows the formatted value.
+- **Track.** The Base UI `Meter.Track`. The full range.
+- **Indicator.** The Base UI `Meter.Indicator`. Its width is the value as a share of the range.
+
+## API reference
+
+### Meter
+
+The root. Renders the Base UI `Meter.Root` on a `<div>`. Without children it renders a track with an indicator.
+
+<PropsTable
+  rows={[
+    { name: 'value', type: 'number', description: 'The value to show. Required.' },
+    { name: 'min', type: 'number', default: '0', description: 'The lowest value of the range.' },
+    { name: 'max', type: 'number', default: '100', description: 'The highest value of the range.' },
+    {
+      name: 'format',
+      type: 'Intl.NumberFormatOptions',
+      description:
+        'How to write the value, such as a unit or a number of decimals. Without it, the value is written as a percentage of the range.',
+    },
+    {
+      name: 'locale',
+      type: 'Intl.LocalesArgument',
+      description: 'The locale used to write the value. Defaults to the locale of the browser.',
+    },
+    {
+      name: 'getAriaValueText',
+      type: '(formattedValue: string, value: number) => string',
+      description: 'Returns the text a screen reader says for the value.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after flex w-full flex-col gap-2.',
+    },
+  ]}
+/>
+
+### MeterLabel
+
+The name of the meter. Renders the Base UI `Meter.Label` on a `<span>`, 14 px medium.
+
+### MeterValue
+
+The number. Renders the Base UI `Meter.Value` on a `<span>`, 14 px with tabular figures.
+
+<PropsTable
+  rows={[
+    {
+      name: 'children',
+      type: '(formattedValue: string, value: number) => ReactNode',
+      description:
+        'Writes the value your way, such as 3 / 5. Without it, the formatted value shows.',
+    },
+  ]}
+/>
+
+### MeterTrack
+
+The full range. Renders the Base UI `Meter.Track` on a `<div>`, 8 px tall.
+
+### MeterIndicator
+
+The filled part. Renders the Base UI `Meter.Indicator` on a `<div>`. Base UI sets its width from the value.
+
+### MeterPrimitive
+
+The Base UI `Meter` namespace, for the bare parts without CC UI styles.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'meter-label, meter-value, meter-track and meter-indicator. The root has none.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Without label and value
+
+<Example name="meter-2" />
+
+### Formatted value
+
+`MeterValue` takes a function, so the rating reads 3 / 5 instead of 60%.
+
+<Example name="meter-3" />
+
+### Range
+
+The range runs from 500 to 1000, so 700 fills 40% of the track.
+
+<Example name="meter-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [{ label: 'Progress', href: '/docs/progress' }],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Meter', href: 'https://base-ui.com/react/components/meter', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: the meter with its label, value, track and indicator parts.',
+    },
+  ]}
+/>

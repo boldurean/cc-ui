@@ -1,0 +1,62 @@
+// Joins registry/items/*.json into registry.json, so parallel branches never edit one shared file.
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { themeFields } from './registry-theme.mjs';
+
+const itemsDir = new URL('../registry/items/', import.meta.url);
+const typeOrder = { 'registry:style': 0, 'registry:lib': 1, 'registry:hook': 2, 'registry:ui': 3 };
+
+const site = JSON.parse(await readFile(new URL('../registry/site.json', import.meta.url), 'utf8'));
+
+// Items name each other as @cc/<item> in their sources. The built registry writes full URLs to
+// our own site instead, so the CLI never resolves @cc through shadcn's public index, where anyone
+// could claim the name (dependency confusion).
+// REGISTRY_URL points the built items at another host, such as the dev server for a local trial.
+const siteUrl = process.env.REGISTRY_URL ?? site.url;
+
+const toUrl = (dependency) =>
+  dependency.startsWith('@cc/') ? `${siteUrl}/r/${dependency.slice(4)}.json` : dependency;
+
+const withUrls = (item) =>
+  item.registryDependencies
+    ? { ...item, registryDependencies: item.registryDependencies.map(toUrl) }
+    : item;
+
+// The style item carries the theme as data, read from the one stylesheet the docs site loads too.
+const themeCss = await readFile(
+  new URL('../registry/default/styles/cc.css', import.meta.url),
+  'utf8'
+);
+const withTheme = (item) => (item.name === 'style' ? { ...item, ...themeFields(themeCss) } : item);
+
+const readItem = async (file) =>
+  withTheme(withUrls(JSON.parse(await readFile(new URL(file, itemsDir), 'utf8'))));
+const byTypeThenName = (a, b) =>
+  (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9) || a.name.localeCompare(b.name);
+
+// One item that installs every component in one command, built from the list so it never goes stale.
+const everyComponent = (items) => ({
+  name: 'ui',
+  type: 'registry:ui',
+  title: 'All components',
+  description: 'Every CC UI component, with the theme and the helpers they use.',
+  registryDependencies: items
+    .filter((item) => item.type === 'registry:ui')
+    .map((item) => toUrl(`@cc/${item.name}`)),
+});
+
+const files = (await readdir(itemsDir)).filter((file) => file.endsWith('.json'));
+const sourceItems = await Promise.all(files.map(readItem));
+const items = [...sourceItems, everyComponent(sourceItems)].toSorted(byTypeThenName);
+
+const registry = {
+  $schema: 'https://ui.shadcn.com/schema/registry.json',
+  name: 'cc-ui',
+  homepage: site.url,
+  items,
+};
+
+await writeFile(
+  new URL('../registry.json', import.meta.url),
+  `${JSON.stringify(registry, null, 2)}\n`
+);
+process.stdout.write(`registry.json: ${items.length} items\n`);

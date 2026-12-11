@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "A toolbar groups the controls for one area in a single bar that people move through with the arrow keys.",
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.boldurean.com/r/style.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/toolbar.tsx",
+      "content": "'use client';\n\nimport { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';\nimport type React from 'react';\nimport { cn } from 'cn';\n\nexport function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Root\n      className={cn(\n        'relative flex gap-2 rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground',\n        className\n      )}\n      data-slot=\"toolbar\"\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarButton({\n  className,\n  ...props\n}: ToolbarPrimitive.Button.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Button className={cn(className)} data-slot=\"toolbar-button\" {...props} />\n  );\n}\n\nexport function ToolbarLink({\n  className,\n  ...props\n}: ToolbarPrimitive.Link.Props): React.ReactElement {\n  return <ToolbarPrimitive.Link className={cn(className)} data-slot=\"toolbar-link\" {...props} />;\n}\n\nexport function ToolbarInput({\n  className,\n  ...props\n}: ToolbarPrimitive.Input.Props): React.ReactElement {\n  return <ToolbarPrimitive.Input className={cn(className)} data-slot=\"toolbar-input\" {...props} />;\n}\n\nexport function ToolbarGroup({\n  className,\n  ...props\n}: ToolbarPrimitive.Group.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Group\n      className={cn('flex items-center gap-1', className)}\n      data-slot=\"toolbar-group\"\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarSeparator({\n  className,\n  ...props\n}: ToolbarPrimitive.Separator.Props): React.ReactElement {\n  return (\n    <ToolbarPrimitive.Separator\n      className={cn(\n        \"shrink-0 bg-border data-[orientation=horizontal]:my-0.5 data-[orientation=vertical]:my-1.5 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:not-[[class^='h-']]:not-[[class*='_h-']]:self-stretch\",\n        className\n      )}\n      data-slot=\"toolbar-separator\"\n      {...props}\n    />\n  );\n}\n\nexport { ToolbarPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

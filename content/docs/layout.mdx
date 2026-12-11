@@ -1,0 +1,121 @@
+---
+title: Layout and radius
+description: How CC UI rounds its corners, sizes its controls and fits any screen.
+---
+
+A button in a card in a dialog shares one corner center with them, so the shapes nest the way objects nest in the hand. Containers set the radius, and everything inside follows it. Sizes come in a few fixed steps, and every part works from a narrow phone to a wide screen.
+
+- **Radius.** Seven steps, from 6 to 26 px.
+- **Heights.** Five control heights, from 24 to 40 px.
+- **Space.** A few padding steps that keep the corners in line.
+
+## Best practices
+
+**Nest the corners.** The outer radius is the inner radius plus the padding between them. A panel of 14 with a padding of 4 holds a button of 10. When the corners share a center, the gap between them stays even all the way round.
+
+**Use the radius tokens only.** `rounded-sm` to `rounded-4xl`. A typed value such as 10 px drifts off the ladder and nobody notices until two corners clash.
+
+**Pick the radius by the height.** A 24 or 28 px control is `rounded-md`, a 32 to 40 px one `rounded-lg`. The size sets the corner, not habit.
+
+**Group with space before boxes.** Space and alignment show what belongs together. A box inside a box inside a box makes people work out which level they are on.
+
+**Give a long task a page.** A dialog or a sheet holds a short task. A task with steps, or one people come back to, belongs on a page with its own address.
+
+**Scroll one way at a time.** Never put an area that scrolls down inside another that scrolls down. People can't tell which one the wheel will move. A row that scrolls sideways inside a page is fine.
+
+## Radius
+
+<FactsTable
+  columns={['Token', 'Used for']}
+  rows={[
+    { name: 'radius-sm, 6 px', description: 'Chips, badges, checkboxes.' },
+    {
+      name: 'radius-md, 8 px',
+      description: 'Small controls, 24 and 28 px tall, and segment thumbs.',
+    },
+    {
+      name: 'radius-lg, 10 px',
+      description: 'Buttons, fields and input groups, 32 to 40 px tall, and menu items.',
+    },
+    { name: 'radius-xl, 14 px', description: 'Panels, menus and toolbars.' },
+    { name: 'radius-2xl, 18 px', description: 'Cards, frames, dialogs, sheets and drawers.' },
+    {
+      name: 'radius-3xl, 22 px',
+      description: 'Large surfaces of your own. No component uses it yet.',
+    },
+    {
+      name: 'radius-4xl, 26 px',
+      description: 'Large surfaces of your own. No component uses it yet.',
+    },
+  ]}
+/>
+
+From 10 px up, the steps are 4 apart, so a padding of 4 moves one step. Common pairs:
+
+<FactsTable
+  columns={['Container', 'Padding and inside']}
+  rows={[
+    { name: 'Frame, 18', description: '4, then a panel of 14.' },
+    { name: 'Panel, menu or toolbar, 14', description: '4, then a button or an item of 10.' },
+    { name: 'Card, 18', description: '8, then a button of 10.' },
+    { name: 'Segmented track, 10', description: '2, then a thumb of 8.' },
+  ]}
+/>
+
+<Callout>
+  When the padding is as large as the outer radius, the corners no longer share a center, and the
+  inner element keeps its own radius. The inner radius is never larger than the outer one.
+</Callout>
+
+## Sizes
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Button heights',
+      description:
+        '24, 28, 32, 36 and 40 px from 640 px. Below 640 px each goes one step up, to 28 to 44 px.',
+    },
+    {
+      name: 'Padding steps',
+      description: '2, 4, 6, 8, 12 and 16 px. Other values break the radius pairs.',
+    },
+    {
+      name: 'Touch',
+      description:
+        'On a touch screen, buttons, toggles, selects, checkboxes, radios, switches and slider thumbs grow an invisible area of at least 44 × 44 px. They look the same.',
+    },
+  ]}
+/>
+
+## Any screen
+
+**Work from 320 px wide.** Every part, and every screen built from them, fits a narrow phone and a window people have made small. Nothing scrolls sideways except data that is wider by nature, such as a table.
+
+**Follow the space, not the device.** A tablet in split view can be as narrow as a phone, and a side panel on a wide screen is narrow too. Lay a screen out by the room it has.
+
+**Keep clear of the notch and the home bar.** Anything pinned to a screen edge pads itself with the safe-area insets, so a button never hides under the phone's own bar. The drawer does this for you.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Card', href: '/docs/card' },
+        { label: 'Frame', href: '/docs/frame' },
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'Scroll area', href: '/docs/scroll-area' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+/>

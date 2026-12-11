@@ -1,0 +1,14 @@
+{
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "A sheet slides a full-height panel over the side of the page, for details or a task that needs room.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/button", "@cc/scroll-area"],
+  "files": [
+    {
+      "path": "registry/default/ui/sheet.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

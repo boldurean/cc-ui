@@ -1,0 +1,14 @@
+{
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Turns a setting on or off at once, with a thumb that slides and a size set by one CSS variable.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/switch.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

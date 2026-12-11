@@ -1,0 +1,327 @@
+---
+title: Radio group
+description: A radio group lets people pick exactly one option from a short list.
+---
+
+import { Label } from '../../registry/default/ui/label';
+import { Radio, RadioGroup } from '../../registry/default/ui/radio-group';
+
+<Example name="radio-group-1" />
+
+People meet radio groups when a question has one answer, such as a delivery speed or a plan. A radio group is made of three parts.
+
+- **Group.** The column that holds the options. It keeps one value, the option that is picked.
+- **Radio.** The round button in front of each option. A filled dot shows the one that is picked.
+- **Label.** The words for each option. Pressing the label picks it too.
+
+## Best practices
+
+**Use a radio group when exactly one answer is right.** Picking one option drops the one before, and people expect that from a round button. When people can pick several, use checkboxes.
+
+**Show every option at once.** A radio group lets people compare all the answers before they pick. Keep it to about five options. For a longer list, use a select.
+
+**Pick a sensible default.** When one answer suits most people, start with it picked. People confirm instead of choose, and the form never sends an empty answer by accident. Leave the group empty only when a default would push people towards an answer they should think about.
+
+<DoDont>
+  <Dont>
+    <RadioGroup aria-label="Delivery speed">
+      <Label>
+        <Radio value="standard" />
+        Standard
+      </Label>
+      <Label>
+        <Radio value="express" />
+        Express
+      </Label>
+    </RadioGroup>
+  </Dont>
+  <Do>
+    <RadioGroup aria-label="Delivery speed" defaultValue="standard">
+      <Label>
+        <Radio value="standard" />
+        Standard
+      </Label>
+      <Label>
+        <Radio value="express" />
+        Express
+      </Label>
+    </RadioGroup>
+  </Do>
+</DoDont>
+
+**Give people a way out of an optional question.** Once an option is picked, the group can't go back to empty. When people may skip the question, add an answer such as Not sure, so a slip of the finger is never final.
+
+**Name the question.** Put the question above the options, in a `Fieldset` legend. Without it, a screen reader announces Express with nothing to say what it answers.
+
+**Don't use a radio group for on and off.** Two options that mean yes and no read better as one checkbox or one switch.
+
+**Use the segmented look in tight spaces.** A column of round buttons reads as a form and takes room. In a toolbar or a card header, a [segmented control](/docs/segmented-control) holds the same radio group in one short row.
+
+## Content
+
+**Write each option as an answer to the question.** Standard, 3 to 5 days. People read the legend once and then compare the answers.
+
+**Keep options short and parallel.** When every option has the same shape, the difference between them is the only thing people see.
+
+**Order options in a way people can follow.** From slow to fast, small to large, or cheapest first. Never shuffle them.
+
+**Put detail in a description under the option.** One short gray line, so the labels stay easy to scan.
+
+## Variants
+
+A radio group has one look. It changes with the layout around it, not with a prop.
+
+- **Inline.** A radio and a short label on each line, for most forms.
+- **With description.** A label and a gray line under it, when each answer needs a word on what it means.
+- **Card.** The whole card is the label and takes a Cobalt edge and a light wash when it is picked. Use it for a few big choices that people compare, such as a plan.
+
+## Behavior
+
+**Move with the arrow keys.** Tab moves into the group and lands on the picked option, so the whole group is one stop in the Tab order. The arrow keys then move between the options and pick each one as they go.
+
+**Pick on press, with no delay.** The dot appears in the same frame as the press, and the dot in the old option goes away.
+
+**Never unpick.** Pressing a picked option keeps it picked. People change an answer by picking another one.
+
+**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap around the radio.
+
+**Grow on small screens.** Below 640 px the radio grows from 16 to 18 px, and the dot from 6 to 8 px, so a thumb finds it.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Layout', description: 'A column, 12 px between options.' },
+    { name: 'Radio', description: '16 × 16 px, round. Below 640 px: 18 × 18 px.' },
+    { name: 'Off', description: 'Background fill, 1 px input edge and a 1 px shadow under it.' },
+    {
+      name: 'On',
+      description:
+        'Cobalt (primary) fill with a 6 px dot in primary foreground. Below 640 px: 8 px.',
+    },
+    {
+      name: 'Focus',
+      description: '2 px Azure ring with a 1 px gap in the background color. Keyboard only.',
+    },
+    {
+      name: 'Invalid',
+      description: 'Destructive edge at 36%, at 64% with focus.',
+    },
+    { name: 'Disabled', description: 'Opacity 64%, not-allowed cursor.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the radio group, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="radio-group" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Wrap one `Radio` per option in a group, each with its own `value`, and give the group a `name`.
+
+<Snippet name="radio-group-usage" title="delivery-speed.tsx" highlight={[5]} />
+
+## Anatomy
+
+A radio group renders a `<div>` with one `<span>` per radio. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'radio-group',
+    note: 'Base UI RadioGroup, role="radiogroup"',
+    children: [
+      {
+        tag: 'span',
+        slot: 'radio',
+        note: 'Base UI Radio.Root',
+        children: [{ tag: 'span', slot: 'radio-indicator', note: 'only when picked' }],
+      },
+    ],
+  }}
+/>
+
+- **Group.** The Base UI `RadioGroup` on a `<div role="radiogroup">`. It holds the value, the name and a hidden input that goes out with the form.
+- **Radio.** The Base UI `Radio.Root` on a `<span role="radio">`. It reads its checked state from the group.
+- **Indicator.** The Base UI `Radio.Indicator`. It draws the primary fill and the dot, and is hidden while the radio is off.
+
+## API reference
+
+### RadioGroup
+
+The group. Renders the Base UI `RadioGroup` as a column.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'Value',
+      description: 'The picked value. Use it with onValueChange to control the group.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'Value',
+      description: 'The value picked at the start, when you do not control the group.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: Value, eventDetails: RadioGroup.ChangeEventDetails) => void',
+      description: 'Called when people pick another option.',
+    },
+    { name: 'name', type: 'string', description: 'The name the value is sent under.' },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks every option in the group.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the picked option but ignores presses.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit until an option is picked.',
+    },
+    {
+      name: 'form',
+      type: 'string',
+      description: 'The id of the form that owns the group, when it sits outside that form.',
+    },
+    { name: 'inputRef', type: 'Ref<HTMLInputElement>', description: 'A ref to the hidden input.' },
+    { name: 'className', type: 'string | ((state) => string)', description: 'Extra classes.' },
+  ]}
+/>
+
+### Radio
+
+One option. Renders `Radio.Root` with the indicator built in. Also exported as `RadioGroupItem`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'Value',
+      description: 'The value the group takes when this option is picked. Required.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks this option only and dims it to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ignores presses on this option.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'Marks this option as required.',
+    },
+    { name: 'inputRef', type: 'Ref<HTMLInputElement>', description: 'A ref to the hidden input.' },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the span.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the radio classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. radio-group on the group, radio on each radio, radio-indicator on the dot.',
+    },
+    { name: 'data-checked', description: 'On a radio and its indicator, while picked.' },
+    { name: 'data-unchecked', description: 'On a radio and its indicator, while not picked.' },
+    { name: 'data-disabled', description: 'On the group or a radio, while disabled.' },
+    { name: 'data-readonly', description: 'On a radio, while read only.' },
+    { name: 'data-required', description: 'On a radio, while required.' },
+    { name: 'data-valid', description: 'Inside a Field, when the choice passes.' },
+    { name: 'data-invalid', description: 'Inside a Field, when the choice fails.' },
+    { name: 'data-touched', description: 'Inside a Field, after people have left the group.' },
+    { name: 'data-dirty', description: 'Inside a Field, after the value has changed.' },
+    { name: 'data-filled', description: 'Inside a Field, while an option is picked.' },
+    { name: 'data-focused', description: 'Inside a Field, while a radio has focus.' },
+  ]}
+/>
+
+## Examples
+
+For a question that screen readers announce and a message when the answer is missing, wrap the group in a `Field` and a `Fieldset`. For a row of options that look like tabs, use a segmented control.
+
+### Disabled
+
+<Example name="radio-group-2" />
+
+### With description
+
+<Example name="radio-group-3" />
+
+### Card
+
+<Example name="radio-group-4" />
+
+### In a form
+
+<Example name="radio-group-5" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Checkbox group', href: '/docs/checkbox-group' },
+        { label: 'Fieldset', href: '/docs/fieldset' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Segmented control', href: '/docs/segmented-control' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Radio Group',
+          href: 'https://base-ui.com/react/components/radio-group',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Radio Group.',
+    },
+  ]}
+/>

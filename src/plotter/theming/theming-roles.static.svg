@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="theming-static-cc-theming-title" aria-describedby="theming-static-cc-theming-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="theming-static-cc-theming-title">One role, two shades</title>
+  <desc id="theming-static-cc-theming-desc">A small card drawn flat, its title, its background and its Save button each joined to a role: --foreground, --background and --primary. Each role has a light shade and a dark one. A dark class on html moves every role to its dark shade at once, and the card keeps its size and its place: the button stays 64 × 32.</desc>
+  <metadata>Mode: conceptual diagram, plan view. Source: content/docs/theming.mdx (Light and dark: the same roles with different values, Change color, never behavior) and the role table on the Colors page. Shades named, not drawn, in one ink. The lit column is the theme in use. Still: light.</metadata>
+  <g>
+    <g>
+      <rect x="64" y="136" width="150" height="126" rx="14" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="78" y="162" font-size="11" opacity="0.72" text-anchor="start">Rename order</text>
+      </g>
+      <rect x="78" y="178" width="122" height="28" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <rect x="136" y="220" width="64" height="28" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="168" y="237.5" font-size="10" opacity="0.72" text-anchor="middle">Save</text>
+      </g>
+    </g>
+    <g>
+      <g>
+        <path d="M136 256V286M200 256V286" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+        <path d="M136 278H158.4M177.6 278H200M132 282l8 -8M196 282l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+        <g fill="#011749" stroke="none">
+          <text x="168" y="281.5" font-size="10" opacity="0.5" text-anchor="middle">64</text>
+        </g>
+      </g>
+      <g>
+        <path d="M128 220H116M128 248H116" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+        <path d="M124 220V248M120 224l8 -8M120 252l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+        <g fill="#011749" stroke="none">
+          <text x="116" y="237.5" font-size="10" opacity="0.5" text-anchor="end">32</text>
+        </g>
+      </g>
+    </g>
+    <g>
+      <rect x="344" y="140" width="76" height="110" rx="6" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <path d="M344 140h76" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="254" y="154" font-size="10" opacity="0.5" text-anchor="start">Role</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="352" y="154" font-size="10" opacity="0.72" text-anchor="start">Light</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="430" y="154" font-size="10" opacity="0.72" text-anchor="start">Dark</text>
+      </g>
+      <path d="M250 162H504" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="254" y="178" font-size="10" opacity="0.72" text-anchor="start">--foreground</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="352" y="178" font-size="10" opacity="0.5" text-anchor="start">gray 900</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="430" y="178" font-size="10" opacity="0.5" text-anchor="start">gray 50</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="254" y="208" font-size="10" opacity="0.72" text-anchor="start">--background</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="352" y="208" font-size="10" opacity="0.5" text-anchor="start">white</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="430" y="208" font-size="10" opacity="0.5" text-anchor="start">gray 950</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="254" y="238" font-size="10" opacity="0.72" text-anchor="start">--primary</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="352" y="238" font-size="10" opacity="0.5" text-anchor="start">cobalt 800</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="430" y="238" font-size="10" opacity="0.5" text-anchor="start">gray 50</text>
+      </g>
+    </g>
+    <path d="M154.84 158C236 158 236 175 248 175M218 220C232 220 232 205 248 205M218 234C236 234 236 235 248 235" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="250" y="124" font-size="10" opacity="0.72" text-anchor="start">&lt;html&gt;</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="312" font-size="11" opacity="0.72" text-anchor="middle">Light: each role takes its light shade</text>
+      </g>
+    </g>
+  </g>
+</svg>

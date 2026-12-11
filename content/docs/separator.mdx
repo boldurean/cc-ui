@@ -1,0 +1,166 @@
+---
+title: Separator
+description: A separator divides content into groups with a thin line.
+---
+
+import { Separator } from '../../registry/default/ui/separator';
+
+<Example name="separator-1" />
+
+People meet separators between groups in a menu, between sections of a panel and between links in a row. A separator is one thin line, in two orientations.
+
+- **Horizontal.** A full-width line between groups stacked on top of each other.
+- **Vertical.** A line between items in a row, as tall as the row.
+
+## Best practices
+
+**Prefer space to a line.** Space groups content without adding anything to look at. Add a separator only where space alone doesn't make the groups clear, such as in a dense menu or a toolbar.
+
+**Separate groups, not every item.** A line under every row turns a list into a ladder, and the eye counts lines instead of reading. One line between groups tells people where one kind of thing ends.
+
+<DoDont>
+  <Dont>
+    <div className="flex w-40 flex-col gap-2 text-sm">
+      <span>Edit</span>
+      <Separator />
+      <span>Duplicate</span>
+      <Separator />
+      <span>Archive</span>
+      <Separator />
+      <span>Delete</span>
+    </div>
+  </Dont>
+  <Do>
+    <div className="flex w-40 flex-col gap-2 text-sm">
+      <span>Edit</span>
+      <span>Duplicate</span>
+      <span>Archive</span>
+      <Separator />
+      <span>Delete</span>
+    </div>
+  </Do>
+</DoDont>
+
+**Keep a risky action in a group of its own.** Delete after a line, apart from Edit, Duplicate and Archive, is harder to press by mistake. People also learn to find it in the same place every time.
+
+**Use a separator when the break means something.** It has the separator role, so screen readers announce a break between the groups. For a line that is only decoration, such as the edge of a panel, use a border instead.
+
+## Variants
+
+A separator has one prop that changes how it looks, its orientation.
+
+- **Horizontal.** The default. Use it between groups in a column, such as sections of a card or groups in a menu.
+- **Vertical.** Use it between items in a row, such as links in a footer or groups of buttons in a toolbar.
+
+## Behavior
+
+A separator is a quiet line. It never moves and never takes focus.
+
+**Reach across the space.** A horizontal separator runs the full width of its parent. A vertical one stretches to the height of its row, so it always matches the items beside it. Give it a height class when you want it shorter.
+
+**Tell screen readers its direction.** The separator sets its role and `aria-orientation`, so a screen reader announces a horizontal or a vertical break. It stays out of the Tab order.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Thickness', description: '1 px.' },
+    { name: 'Color', description: 'The border color.' },
+    {
+      name: 'Length',
+      description:
+        'Horizontal: the full width. Vertical: the height of its row, unless a height class is set.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the separator, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="separator" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the separator and place it between two groups. Add spacing around it with margin or gap.
+
+<Snippet name="separator-usage" title="order-summary.tsx" highlight={[6]} />
+
+## Anatomy
+
+A separator renders one `<div>` with the separator role. It has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy root={{ tag: 'div', slot: 'separator', note: 'Base UI Separator, role="separator"' }} />
+
+## API reference
+
+### Separator
+
+The whole component. Renders the Base UI `Separator` on a `<div>`, so it takes every Base UI and native `<div>` prop too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'The direction of the line. Also sets aria-orientation.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as an li in a list, with the separator behavior.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description:
+        'Extra classes, merged after the separator classes. Set margins or a height here.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. separator.' },
+    { name: 'data-orientation', description: 'Always. horizontal or vertical. Set by Base UI.' },
+  ]}
+/>
+
+### SeparatorPrimitive
+
+The Base UI `Separator`, exported as is, for a separator you want to style yourself.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Separator',
+          href: 'https://base-ui.com/react/components/separator',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release, on the Base UI Separator.',
+    },
+  ]}
+/>

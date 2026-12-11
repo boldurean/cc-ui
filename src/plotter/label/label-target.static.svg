@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="label-static-cc-label-title" aria-describedby="label-static-cc-label-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="label-static-cc-label-title">The whole label is the target</title>
+  <desc id="label-static-cc-label-desc">A checkbox inside its label, drawn flat. The box is 16 px, 8 px from the text and centered on its line. The label’s own box, dashed, has no edge of its own, yet a press anywhere in it passes to the control: a press on the text ticks the box, so a 16 px box gets an 84 px target.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/label.tsx (a label element. The browser passes a press to its control) and the page: a control inside the label sits 8 px from the text (gap-2), centered on its line. Text 14 px from 640 px. Checkbox 16 px R4 with the tick path from checkbox.tsx. Text Email me measured about 60 px, drawn as cap line and baseline. Scale 1 px = 4.4 units. The dot marks where the press lands. The arrow shows where it goes. The highlight is the pressed target. Still: rest. References: the Checkbox hero, the grammar’s transfer arrow.</metadata>
+  <g>
+    <rect x="95.2" y="184.8" width="369.6" height="70.4" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <path d="M71.2 220H89.2M470.8 220H488.8" data-plotter-role="centerline" stroke-width="1" opacity="0.14" stroke-dasharray="8 3 1 3" />
+    <rect x="95.2" y="184.8" width="70.4" height="70.4" rx="17.6" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <g>
+      <path d="M200.8 197.56h264" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M200.8 242.35h264" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M165.6 263.2V287.2M200.8 250.35V287.2" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M165.6 279.2H176.4M190 279.2H200.8M161.6 283.2l8 -8M196.8 283.2l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="183.2" y="282.7" font-size="10" opacity="0.5" text-anchor="middle">8</text>
+      </g>
+    </g>
+    <g>
+      <path d="M87.2 184.8H63.2M87.2 255.2H63.2" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M71.2 184.8V255.2M67.2 188.8l8 -8M67.2 259.2l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="63.2" y="223.5" font-size="10" opacity="0.5" text-anchor="end">16</text>
+      </g>
+    </g>
+    <g>
+      <path d="M95.2 176.8V146.8M464.8 176.8V146.8" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M95.2 154.8H270.4M289.6 154.8H464.8M91.2 158.8l8 -8M460.8 158.8l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="158.3" font-size="10" opacity="0.5" text-anchor="middle">84</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="319.2" font-size="11" opacity="0.72" text-anchor="middle">Rest</text>
+      </g>
+    </g>
+  </g>
+</svg>

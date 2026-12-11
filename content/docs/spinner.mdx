@@ -1,0 +1,172 @@
+---
+title: Spinner
+description: A spinner shows that something is working when you can't tell how long it will take.
+---
+
+<Example name="spinner-1" />
+
+People meet spinners inside a button they just pressed, in a search field while results load, and in other small places. Our spinner is the compact Paper Loader: one loading indicator for the whole library, so a wait looks the same everywhere. A spinner is made of two parts.
+
+- **Dots.** Three columns of two round dots that flash on and fade out, each in its own rhythm.
+- **Label.** A hidden text for screen readers, Loading by default.
+
+## Best practices
+
+**Show the spinner where people acted.** In the button they pressed or the field they typed in. People look where they acted, so they see at once that their action landed.
+
+**Prefer the `loading` prop on Button.** It disables the button, keeps its width and shows the same loader, so you never wire that up by hand. Put a spinner in a button yourself only when Button's `loading` prop does not fit.
+
+**Show one spinner per task.** When several run on one page, people can't tell what is still working and what is done.
+
+**Use a progress bar when you can count the work.** A spinner says that work runs, but not how much is left. When you know the rows or the bytes, a [progress bar](/docs/progress) lets people decide whether to wait or do something else.
+
+**Use the Paper Loader strip for a whole area.** A spinner is for small places. When a panel or a page is loading, the wider strip from [Paper Loader](/docs/paper-loader) fills the space better.
+
+## Content
+
+The dots say something is happening. Words say what.
+
+**Name what is loading.** Change the label from Loading to what is happening, such as Loading orders. People who use a screen reader hear the label instead of seeing the dots.
+
+**Add words for long waits.** If the work takes more than a few seconds, add a line of text next to the spinner, such as Uploading 3 files…. Dots alone for a long time look stuck.
+
+## Behavior
+
+**Take the color of its place.** The dots draw in the current text color, so they match the button or the field they sit in, in any variant.
+
+**Tell screen readers once.** The spinner is an `<output>` element with its label, so a screen reader reads it without moving focus.
+
+**Wait a moment before you show it, and don't let it blink.** A spinner that flashes for a tenth of a second looks like a glitch, and one left behind says the page is still busy. Outside a button, show it after 300 ms, keep it at least 500 ms, and take it away as soon as the work ends.
+
+<Callout tone="developer">
+  `useLoaderVisible(isLoading)` from the [Paper Loader](/docs/paper-loader) does the 300 ms wait and
+  the 500 ms minimum. Button's `loading` prop shows its loader at once, since a press needs an
+  answer.
+</Callout>
+
+**Calm down for reduced motion.** When people ask for less motion, the dots switch with no fade, at a third of the speed.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Shape', description: 'The compact Paper Loader: 3 × 2 round dots on a 6 px grid.' },
+    {
+      name: 'Rhythm',
+      description:
+        'Each dot cycles in 750 to 925 ms: lit for about 200 to 240 ms, then a fade of about 100 ms. About two in three are dark at any moment.',
+    },
+    { name: 'Color', description: 'The current text color.' },
+    {
+      name: 'Accessibility',
+      description: 'An output element with a hidden label, Loading by default.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the spinner, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="spinner" dependencies={['cn']} />
+
+## Usage
+
+Import the spinner and give it a label that names what is loading.
+
+<Snippet name="spinner-usage" title="orders-loading.tsx" highlight={[5]} />
+
+## Anatomy
+
+A spinner renders the compact Paper Loader: an `<output>` with the dots and a hidden label.
+
+<Anatomy
+  root={{
+    tag: 'output',
+    slot: 'loader',
+    note: 'implicit role="status"',
+    children: [
+      { tag: 'svg', note: '3 × 2 dots' },
+      { tag: 'span', slot: 'loader-label', note: 'hidden label' },
+    ],
+  }}
+/>
+
+## API reference
+
+### Spinner
+
+The whole component. Renders the compact [Paper Loader](/docs/paper-loader), so it takes every native `<output>` prop too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'aria-label',
+      type: 'string',
+      default: "'Loading'",
+      description: 'What is loading. It becomes the hidden label that screen readers read.',
+    },
+    {
+      name: 'columns',
+      type: 'number',
+      default: '3',
+      description: 'A wider spinner. Width = 6 × columns − 3.',
+    },
+    {
+      name: 'showLabel',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the label under the dots.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes on the output element. Set the color here.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Input group
+
+A spinner at the start of a search field while the search runs.
+
+<Example name="input-12" />
+
+### Button
+
+A spinner placed in a button by hand. For most buttons, the `loading` prop on [Button](/docs/button) does this for you.
+
+<Example name="button-18" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Paper Loader', href: '/docs/paper-loader' },
+        { label: 'Skeleton', href: '/docs/skeleton' },
+        { label: 'Button', href: '/docs/button' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'The spinner now draws the compact Paper Loader, our one loading indicator. Earlier the same day: first release, with the Lucide ring.',
+    },
+  ]}
+/>

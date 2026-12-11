@@ -1,0 +1,14 @@
+{
+  "name": "preview-card",
+  "type": "registry:ui",
+  "title": "Preview Card",
+  "description": "A preview card shows a glimpse of what is behind a link while the pointer rests on it.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/preview-card.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

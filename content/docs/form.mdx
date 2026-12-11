@@ -1,0 +1,185 @@
+---
+title: Form
+description: A form checks every field and sends the values in one go.
+---
+
+<Example name="form-1" />
+
+People meet a form whenever they send something: an order, a search, a change of address. The form is the frame that holds the fields and decides when to check them. It is made of three parts.
+
+- **Fields.** Each one a label, a control and an error, as the Field page shows.
+- **Submit button.** The one action that sends the form, last in the column.
+- **Errors.** The messages the form shows on each field, from the browser's own checks, from your `validate` functions or from the server.
+
+## Best practices
+
+**Check the whole form when people send it.** People fill in a form from top to bottom and expect to hear about problems once, at the end. By default the form checks every field on submit, and after that each field checks itself again as people fix it.
+
+**Move people to the first problem.** When a check fails, the form does not send. It puts focus in the first field with an error, so people start fixing at once and never hunt for the red text.
+
+**Show server errors on the field they belong to.** Some problems only the server can see, such as an order number that does not exist. Pass them to `errors` under each field's name, and they appear right under that field, like any other error.
+
+<Callout tone="developer">
+  `errors` takes an object keyed by the `name` on each `Field`, with a message or a list of
+  messages. When it changes after a submit, the form moves focus to the first field with an error.
+</Callout>
+
+**Keep the button active.** A submit button that stays disabled until the form is valid gives people no clue what is missing. Let them press it and show them.
+
+## Content
+
+**Label the button with what the form does.** Track order, Book delivery. Submit says nothing about what happens next.
+
+**Ask only for what you need.** Every field is one more thing to read, type and get wrong. If a value is optional and rarely used, leave it out of the form.
+
+**Fill in what you already know.** Typing is slow, and every value people retype is one more chance to get it wrong. Start each field with a sensible default, such as today's date or the person's own site, and let them change it.
+
+**Write error messages the same way in every form.** Say how to fix the value, in one short sentence, as the Field page explains.
+
+## Behavior
+
+**Use the form's own messages, not the browser's.** The form turns off the browser's error bubbles with `noValidate`, but keeps its checks: `required`, `type="email"`, `min` and the rest still run. The message shows under the field, in the same place and style as your own.
+
+**Choose when fields check themselves.** `validationMode` on the form sets it for every field. `onSubmit` is the default, `onBlur` checks when people leave a field, `onChange` checks as they type. A field's own `validationMode` wins.
+
+**Let it lay itself out.** The form adds no spacing of its own. Pass `className`, such as `flex w-full flex-col gap-4`, for a column of fields.
+
+**Keep the Tab order the same as the order on screen.** Keyboard users move down the form with Tab. When focus jumps to a field they can't see coming, they type into the wrong box. Follow the source order, and never move fields with grid `order` or a positive `tabIndex`.
+
+**In a dialog, keep the header outside the form.** Wrap only `DialogPanel` and `DialogFooter` in `<Form className="contents">`. The form then takes no space of its own, and the panel and footer keep the dialog's layout.
+
+**Let Enter send the form.** People finish the last field and press Enter, the way they do on every other site. The browser presses the form's submit button for them, so the main action needs to be one.
+
+<Callout tone="developer">
+  `Button` renders `type="button"` by default, so it never sends a form by itself. Give the main
+  button `type="submit"`. A press and Enter in a one-line field then both send the form.
+</Callout>
+
+<Part title="For developers">
+  How to install the form, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="form" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Wrap your fields and a submit button in a form. Give each field a `name`, so its value goes out under it.
+
+<Snippet name="form-usage" title="track-order-form.tsx" highlight={[16]} />
+
+## Anatomy
+
+A form renders one native `<form>` around your fields.
+
+<Anatomy
+  root={{
+    tag: 'form',
+    slot: 'form',
+    note: 'Base UI Form, noValidate',
+    children: [
+      { tag: 'Field', slot: 'field', note: 'one per value' },
+      { tag: 'Button', slot: 'button', note: 'type="submit"' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Form` on a native `<form>`. It collects the fields, runs their checks on submit, focuses the first error and passes outside errors to each field.
+
+## API reference
+
+### Form
+
+The whole form. Renders the Base UI `Form`, so it takes every native form prop too, such as `onSubmit` and `action`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'validationMode',
+      type: "'onSubmit' | 'onBlur' | 'onChange'",
+      default: "'onSubmit'",
+      description:
+        'When the fields check themselves. After a submit, onSubmit fields check again on every change. A field’s own validationMode wins.',
+    },
+    {
+      name: 'errors',
+      type: 'Record<string, string | string[]>',
+      description: 'Errors from outside, such as the server, keyed by each field’s name.',
+    },
+    {
+      name: 'onFormSubmit',
+      type: '(formValues: FormValues, eventDetails: Form.SubmitEventDetails) => void',
+      description:
+        'Called with the values as an object when the form is valid and sent. It calls preventDefault for you.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Form.Actions | null>',
+      description:
+        'Gives you validate(), to check every field, or one field by its name, from code.',
+    },
+    {
+      name: 'onSubmit',
+      type: 'FormEventHandler<HTMLFormElement>',
+      description: 'The native submit handler. Runs only when every check passes.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the form.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Classes for the layout. The form has none of its own.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable rows={[{ name: 'data-slot', description: 'Always. form on the root.' }]} />
+
+## Examples
+
+### Using with Zod
+
+One schema checks the whole form when people press Request delivery, and each message shows under its field. Try CC-12 as the cost center and 900 as the quantity. The same schema can run again on the server, so both agree on what is valid. Pass the messages to `errors` by field name. Focus moves to the first field with a message, and the messages stay until the next submit.
+
+<Example name="form-2" />
+
+Add the package first with `pnpm add zod`. It runs the schema, here and on the server.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Fieldset', href: '/docs/fieldset' },
+        { label: 'Button', href: '/docs/button' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Form', href: 'https://base-ui.com/react/components/form', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Form.',
+    },
+  ]}
+/>

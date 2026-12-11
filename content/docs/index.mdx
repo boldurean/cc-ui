@@ -1,0 +1,21 @@
+---
+title: Introduction
+description: React components and the guidelines for using them well, shared as a shadcn registry.
+---
+
+CC UI is a set of React components. You copy them into your own app with the shadcn CLI. The code then lives in your repo, so you can read it and change it.
+
+## Install a component
+
+```bash
+npx shadcn@latest add https://ui.boldurean.com/r/button.json
+```
+
+You need React 19 and Tailwind CSS 4. The CLI sets up the theme for you. Load the fonts and set up the layout once. [Installation](/docs/installation) walks through it.
+
+## How it looks
+
+- Calm color. Surfaces and text are neutral grays. Cobalt is the one accent: it fills the main button, so people see where to press, and it marks what is chosen, such as a ticked box or the line under the active tab. Body text is a softer gray, about 6:1 on white, because long reading is easier when it is not pure black on pure white. Apple sets its reading text the same way. Nothing goes under 4.5:1, the WCAG minimum for text, so the docs and the apps built from them stay readable for people with low vision.
+- Inter Tight for text, JetBrains Mono for codes. Numbers in tables use the tabular figures of Inter Tight.
+- Nested radius: outer radius = inner radius + padding.
+- The Paper Loader is an implementation of the Paper working indicator: round dots in two rows, each dot flashing on and fading out in its own rhythm.

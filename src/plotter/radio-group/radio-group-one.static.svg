@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="radio-group-static-cc-radio-group-title" aria-describedby="radio-group-static-cc-radio-group-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="radio-group-static-cc-radio-group-title">Exactly one dot</title>
+  <desc id="radio-group-static-cc-radio-group-desc">A radio group drawn flat: three 16 px radios, 12 px apart, each centered on its own cross. The group holds one value. Picking an option puts the 6 px dot in its radio, concentric, and drops the dot from the option before, in the same frame. Three presses walk the one dot down the column.</desc>
+  <metadata>Mode: geometric construction of a UI component, plan view. Source: registry/default/ui/radio-group.tsx: group flex-col gap-3. Radio sm:size-4 (16 px) rounded-full. Indicator data-checked:bg-primary with a sm:before:size-1.5 (6 px) dot. Example p-radio-group-1 (Next.js, Vite, Astro). Scale 1 px = 3 units. The checked fill is drawn as the region highlight. The dot is a filled symbol drawn as its outline. Names set as labels at the text position (gap-2 from the radio). Still: the first option picked. References: GEO-01 (concentric circles and their center), INT-03 A modular tray (units on one pitch).</metadata>
+  <g>
+    <circle cx="234" cy="136" r="24" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <path d="M202 136H266M234 104V168" data-plotter-role="centerline" stroke-width="1" opacity="0.14" stroke-dasharray="8 3 1 3" />
+    <g fill="#011749" stroke="none">
+      <text x="282" y="139.8" font-size="11" opacity="0.72" text-anchor="start">Next.js</text>
+    </g>
+    <g>
+      <circle cx="234" cy="136" r="24" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <circle cx="234" cy="136" r="9" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <circle cx="234" cy="220" r="24" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <path d="M202 220H266M234 188V252" data-plotter-role="centerline" stroke-width="1" opacity="0.14" stroke-dasharray="8 3 1 3" />
+    <g fill="#011749" stroke="none">
+      <text x="282" y="223.8" font-size="11" opacity="0.72" text-anchor="start">Vite</text>
+    </g>
+    <circle cx="234" cy="304" r="24" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <path d="M202 304H266M234 272V336" data-plotter-role="centerline" stroke-width="1" opacity="0.14" stroke-dasharray="8 3 1 3" />
+    <g fill="#011749" stroke="none">
+      <text x="282" y="307.8" font-size="11" opacity="0.72" text-anchor="start">Astro</text>
+    </g>
+    <g>
+      <path d="M202 112H176M202 160H176" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M184 112V160M180 116l8 -8M180 164l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="176" y="139.5" font-size="10" opacity="0.5" text-anchor="end">16</text>
+      </g>
+    </g>
+    <g>
+      <path d="M202 160H176M202 196H176" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M184 160V196M180 164l8 -8M180 200l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="176" y="181.5" font-size="10" opacity="0.5" text-anchor="end">12</text>
+      </g>
+    </g>
+    <g>
+      <path d="M340 136H364" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="368" y="139.8" font-size="11" opacity="0.72" text-anchor="start">Picked</text>
+      </g>
+      <g>
+        <path d="M225 174H243M221 178l8 -8M239 178l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+        <g fill="#011749" stroke="none">
+          <text x="251" y="177.5" font-size="10" opacity="0.5" text-anchor="start">6</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

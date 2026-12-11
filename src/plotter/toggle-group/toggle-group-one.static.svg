@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="toggle-group-static-cc-toggle-group-title" aria-describedby="toggle-group-static-cc-toggle-group-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="toggle-group-static-cc-toggle-group-title">One press turns an option on and releases the other</title>
+  <desc id="toggle-group-static-cc-toggle-group-desc">A toggle group for text alignment drawn flat: three items, left, center and right, joined in one outline frame with a separator between each. One item is on at a time. Pressing Center releases Left and centers the text below, pressing Right releases Center, and the text follows each press.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/toggle-group.tsx and the page anatomy (group, items, separators): outline variant, R10 outer corners, 1 px separators, the pressed item filled with bg-input/64, drawn as the region highlight. Icons after lucide align-left, align-center, align-right. The text block stands for what the group changes. Still: Left on, parts named.</metadata>
+  <g>
+    <defs>
+      <clipPath id="toggle-group-static-toggle-group-frame">
+        <rect x="222" y="126" width="116" height="32" rx="10" />
+      </clipPath>
+    </defs>
+    <g clip-path="url(#toggle-group-static-toggle-group-frame)">
+      <g>
+        <rect x="222" y="126" width="38" height="32" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      </g>
+    </g>
+    <g>
+      <rect x="222" y="126" width="116" height="32" rx="10" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M260.5 126V158M299.5 126V158" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M235 138H247M235 142H243M235 146H244.33" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M274 138H286M276.67 142H283.33M275.33 146H284.67" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M313 138H325M317 142H325M315.67 146H325" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <path d="M170 202V270M390 202V270" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+    <g>
+      <path d="M170 216H380" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M170 232H340" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M170 248H366" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M170 264H290" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="210" y="145.5" font-size="10" opacity="0.5" text-anchor="end">Group</text>
+      </g>
+      <path d="M214 142H218" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="260.5" y="112" font-size="10" opacity="0.5" text-anchor="middle">Separator</text>
+      </g>
+      <path d="M260.5 117V124" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="241" y="184" font-size="10" opacity="0.5" text-anchor="middle">On</text>
+      </g>
+      <path d="M241 174V161" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="319" y="184" font-size="10" opacity="0.5" text-anchor="middle">Item</text>
+      </g>
+      <path d="M319 174V161" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+  </g>
+</svg>

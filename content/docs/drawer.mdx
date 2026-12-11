@@ -1,0 +1,756 @@
+---
+title: Drawer
+description: A drawer slides a panel in from the edge of the screen, and a swipe sends it back.
+---
+
+<Example name="drawer-1" />
+
+People meet drawers most on phones: a panel rises from the bottom edge with options, a short form or a list of actions, and a swipe down puts it away. A drawer can also come in from the top, the left or the right. Every drawer is made of up to five parts.
+
+- **Trigger.** The button that opens the drawer.
+- **Bar.** A short line at the edge of the drawer that shows it moves with a finger.
+- **Header.** A title and an optional description.
+- **Panel.** The content. It scrolls when it is long.
+- **Footer.** The actions, at the end where a thumb reaches them.
+
+For lists of actions, the drawer has its own menu parts: items, groups, checkboxes, radio items and triggers that open a nested drawer.
+
+## Best practices
+
+**Use a drawer for a task that belongs next to the page.** A drawer covers only part of the screen, so people keep their place. It suits picking an option, a short edit or a list of actions on the thing they are looking at.
+
+**Prefer the bottom edge on phones.** The bottom is where a thumb rests. A drawer from the bottom puts its actions in reach, and a swipe down closes it.
+
+**Show the bar on bottom drawers.** The bar is the one sign that the drawer follows a finger. Without it, people look for a close button instead of swiping.
+
+**Swap a dialog or a menu for a drawer on phones.** A dialog in the middle of a small screen is hard to reach, and a menu with small items is hard to tap. Show the same content in a bottom drawer below 800 px, as in the Responsive dialog and Responsive menu examples.
+
+**Keep nested drawers to one level.** Each drawer on top pushes the one behind back and leaves its edge in view. Two layers read as steps. More read as clutter.
+
+**Guard work people have typed.** A swipe closes the drawer at once, and a quick flick can be an accident. When the drawer holds a draft, ask before it is lost, as in the Close confirmation example on the [dialog](/docs/dialog) page.
+
+<Callout tone="developer">
+  A swipe asks to close through `onOpenChange`, with the reason `swipe`. Call
+  `eventDetails.cancel()` there, and the drawer settles back while you ask.
+</Callout>
+
+## Content
+
+**Name the drawer in the title.** Order notes, Filter orders. People who swipe it open halfway should still know what it is.
+
+**Put the actions last.** The footer sits at the bottom of the drawer, under the content, where the thumb already is. Keep the main action there, not in the header.
+
+**Start menu items with a verb.** Edit, Duplicate, Move to… An item reads like a button, so it says what happens when people choose it.
+
+<DoDont>
+  <Dont>
+    <Button variant="ghost" size="sm">
+      Settings
+    </Button>
+    <Button variant="ghost" size="sm">
+      Copy
+    </Button>
+  </Dont>
+  <Do>
+    <Button variant="ghost" size="sm">
+      Edit settings
+    </Button>
+    <Button variant="ghost" size="sm">
+      Duplicate
+    </Button>
+  </Do>
+</DoDont>
+
+**Group items under a short label.** A label such as Sort by tells people what a set of choices changes before they read each one.
+
+**Prefer a list of actions short enough not to scroll.** A list that scrolls hides some choices, and on a touch screen a scroll can turn into a tap on the wrong item. Keep the few actions people need here, and move the rest to a page.
+
+## Variants
+
+The variant sets how the drawer meets the edge of the screen. Pick it by what sits around the drawer.
+
+- **Default.** Flush with the screen edge, with round 18 px corners on the side that faces the page. The usual choice.
+- **Inset.** From 640 px the drawer floats 16 px away from the screen edges with all four corners round. It suits a side drawer on a desktop page, where a flush panel would look like part of the frame. On phones it looks like the default.
+- **Straight.** No round corners. It suits a drawer that should read as part of the frame, such as side navigation. Nested drawers behind it stay full size.
+- **Bare.** No surface at all: no background, edge or shadow. The drawer still slides, swipes and stacks, and its content draws cards of its own, as in an action sheet.
+
+**Pick the edge by the content.** Bottom for actions and short tasks, left for navigation, right for details of the thing people picked. Top is rare and suits a search or a notice that drops down.
+
+## Behavior
+
+A drawer should feel like a sheet of paper under a finger. It moves when people move it and settles where they let go.
+
+**Follow the finger.** Drag the drawer toward its edge and it moves with the finger. Let go far enough or fast enough and it closes. The page behind brightens as it goes, so people see where they are going back to.
+
+<Callout>
+  A `DrawerSwipeArea` on the left or right edge competes with the back swipe of phone browsers, so
+  people may leave the page when they meant to open the drawer. Keep a visible trigger too.
+</Callout>
+
+**Slide in fast and settle softly.** The drawer opens in 450 ms on a curve that starts fast and slows at the end, like an iOS sheet. A closing swipe keeps the speed of the finger.
+
+**Rest at set heights.** With snap points, a bottom drawer stops at a peek height first and at full height when people drag it up. Snap points work only for bottom drawers.
+
+**Stay above the keyboard.** When a field in a bottom drawer opens the on-screen keyboard, the drawer moves up with it, so the field stays in view.
+
+**Close the way people expect.** A swipe, a press outside, Escape and the close button all close the drawer. While it is open, focus stays inside, and it returns to the trigger when the drawer closes.
+
+**Always keep a button that closes it.** A swipe and a press outside leave no trace on the screen. People who use a screen reader, or who never learned the swipe, look for a button. Put Cancel or Close in the footer, or turn on the close button in the corner.
+
+<Callout tone="developer">
+  The close button is off by default (`showCloseButton`). Without it, keep a `DrawerClose` in the
+  footer. Touch screen readers need a button inside the popup to leave it.
+</Callout>
+
+**Let people select text where it matters.** A drag can mean a swipe or a text selection. The header follows swipes only, while the panel and the footer let a mouse select text.
+
+<Callout tone="developer">
+  `DrawerMenuItem` does not close the drawer. Wrap it in `DrawerClose` when choosing it should close
+  the drawer: `<DrawerClose render={<DrawerMenuItem />}>Edit</DrawerClose>`.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Corners',
+      description:
+        '18 px (radius-2xl) on the side that faces the page. Inset: all four corners, 16 px from the screen edges from 640 px. Straight: none.',
+    },
+    {
+      name: 'Size',
+      description:
+        'Bottom and top: as tall as the content, at least 8 px (bottom) or 48 px (top) short of the far edge. Left and right: up to 448 px wide, and at least 48 px narrower than the screen.',
+    },
+    {
+      name: 'Bar',
+      description: '48 × 4 px, fully round, in the input color, with a 12 px hit area.',
+    },
+    {
+      name: 'Close button',
+      description:
+        'Off by default. A 36 px ghost icon button, 32 px from 640 px, 8 px from the corner.',
+    },
+    {
+      name: 'Backdrop',
+      description: 'Black at 32% with a small blur. It fades as the drawer is swiped away.',
+    },
+    {
+      name: 'Header, panel, footer',
+      description:
+        '24 px padding, as in Dialog. The footer adds the safe area at the bottom of the screen.',
+    },
+    {
+      name: 'Motion',
+      description:
+        '450 ms on cubic-bezier(0.32, 0.72, 0, 1), transform only. A swipe closes it in up to 400 ms, faster for a faster swipe. Reduced motion: no slide, and a drag still follows the finger.',
+    },
+    {
+      name: 'Nested',
+      description:
+        'Each drawer behind shrinks by 5%, darkens by 2% (6% in dark mode) and shows a 23 px edge above the one on top.',
+    },
+    {
+      name: 'Menu items',
+      description:
+        '36 px tall with 16 px text on phones, 32 px with 14 px text from 640 px. Radius 6 px.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the drawer, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="drawer" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. The drawer opens from the bottom by default. Set `position` on `Drawer` for another edge.
+
+<Snippet name="drawer-usage" title="order-notes.tsx" highlight={[16, 18]} />
+
+## Anatomy
+
+The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'drawer-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      { tag: 'div', slot: 'drawer-backdrop', note: 'dims the page' },
+      {
+        tag: 'div',
+        slot: 'drawer-viewport',
+        note: 'places the popup at its edge',
+        children: [
+          {
+            tag: 'div',
+            slot: 'drawer-popup',
+            note: 'role="dialog"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'drawer-header',
+                children: [
+                  { tag: 'h2', slot: 'drawer-title' },
+                  { tag: 'p', slot: 'drawer-description', note: 'optional' },
+                ],
+              },
+              { tag: 'div', slot: 'drawer-panel', note: 'inside a ScrollArea' },
+              {
+                tag: 'div',
+                slot: 'drawer-footer',
+                children: [{ tag: 'button', slot: 'drawer-close' }],
+              },
+              { tag: 'button', note: 'close button, only with showCloseButton' },
+              { tag: 'div', slot: 'drawer-bar', note: 'only with showBar' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'nav',
+    slot: 'drawer-menu',
+    note: 'inside the panel',
+    children: [
+      {
+        tag: 'div',
+        slot: 'drawer-menu-group',
+        children: [
+          { tag: 'div', slot: 'drawer-menu-group-label' },
+          { tag: 'button', slot: 'drawer-menu-item' },
+          { tag: 'button', slot: 'drawer-menu-trigger', note: 'opens a nested drawer' },
+        ],
+      },
+      { tag: 'div', slot: 'drawer-menu-separator' },
+      { tag: 'span', slot: 'drawer-menu-checkbox-item', note: 'role="checkbox"' },
+      {
+        tag: 'div',
+        slot: 'drawer-menu-radio-group',
+        note: 'role="radiogroup"',
+        children: [{ tag: 'span', slot: 'drawer-menu-radio-item', note: 'role="radio"' }],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `Drawer.Trigger`. It opens the drawer and gets focus back when it closes.
+- **Backdrop.** Dims the page behind and fades as the drawer is swiped away. A press on it closes the drawer.
+- **Viewport.** A full-screen box that places the popup at its edge.
+- **Popup.** The Base UI `Drawer.Popup`. It follows swipes, traps focus and carries `role="dialog"`.
+- **Header, panel and footer.** Plain `<div>`s, as in Dialog. The panel scrolls inside a ScrollArea. The panel and the footer let a mouse select text.
+- **Bar.** A decorative line, hidden from screen readers.
+- **Menu.** A `<nav>` of items styled like Menu items. The checkbox and radio items are Base UI Checkbox and Radio parts, so they work with a keyboard and a screen reader.
+
+## API reference
+
+### Drawer
+
+The root. It renders nothing and holds the open state. It wraps the Base UI `Drawer.Root` and sets the swipe direction from `position`, mirrored in right-to-left pages.
+
+<PropsTable
+  rows={[
+    {
+      name: 'position',
+      type: "'right' | 'left' | 'top' | 'bottom'",
+      default: "'bottom'",
+      description: 'The edge the drawer opens from. The popup, the bar and the swipe area read it.',
+    },
+    {
+      name: 'swipeDirection',
+      type: "'up' | 'down' | 'left' | 'right'",
+      default: 'from position',
+      description:
+        'The swipe that closes the drawer. Set it only to override the one position gives.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the drawer is open. Use it with onOpenChange to control the drawer.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the drawer starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Drawer.Root.ChangeEventDetails) => void',
+      description: 'Called when the drawer opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'snapPoints',
+      type: 'DrawerSnapPoint[]',
+      description:
+        'Heights the drawer rests at. 0 to 1 is a share of the screen height, a larger number is pixels, a string takes px or rem. Bottom drawers only.',
+    },
+    {
+      name: 'snapPoint',
+      type: 'DrawerSnapPoint | null',
+      description: 'The current snap point. Use it with onSnapPointChange to control it.',
+    },
+    {
+      name: 'defaultSnapPoint',
+      type: 'DrawerSnapPoint | null',
+      description: 'The snap point the drawer opens at, when you do not control it.',
+    },
+    {
+      name: 'onSnapPointChange',
+      type: '(snapPoint: DrawerSnapPoint | null, eventDetails) => void',
+      description: 'Called when the drawer settles at another snap point.',
+    },
+    {
+      name: 'snapToSequentialPoints',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Picks the next snap point by drag distance only, so a fast swipe never skips one.',
+    },
+    {
+      name: 'modal',
+      type: "boolean | 'trap-focus'",
+      default: 'true',
+      description:
+        'true traps focus, locks page scroll and blocks presses outside. trap-focus only traps focus. false leaves the page usable: DrawerPopup then draws no backdrop and lets presses through around the drawer.',
+    },
+    {
+      name: 'disablePointerDismissal',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps the drawer open on a press outside.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Drawer.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+    {
+      name: 'handle',
+      type: 'Drawer.Handle<Payload>',
+      description:
+        'Links the drawer to triggers elsewhere in the tree. Make it with DrawerCreateHandle.',
+    },
+  ]}
+/>
+
+### DrawerTrigger
+
+The button that opens the drawer. Renders the Base UI `Drawer.Trigger` on a `<button>`. It takes `render`, `nativeButton`, `handle` and `payload`, as `DialogTrigger` does.
+
+### DrawerPopup
+
+The drawer itself. Renders the portal, the backdrop, the viewport and the Base UI `Drawer.Popup` on a `<div>`. A bottom drawer is also wrapped in `Drawer.VirtualKeyboardProvider`, so it moves above the on-screen keyboard.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'straight' | 'inset' | 'bare'",
+      default: "'default'",
+      description: 'How the drawer meets the screen edge, as Variants explains.',
+    },
+    {
+      name: 'showBar',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the bar at the inner edge.',
+    },
+    {
+      name: 'showCloseButton',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the close button in the top-right corner.',
+    },
+    {
+      name: 'position',
+      type: "'right' | 'left' | 'top' | 'bottom'",
+      description: 'Overrides the position from Drawer. Rarely needed.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Drawer.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((openType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on open. By default, the first element that takes focus.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close. By default, the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the popup classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'drawer-popup.' },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-starting-style, data-ending-style', description: 'While the drawer animates.' },
+    { name: 'data-swiping', description: 'While a finger drags the drawer.' },
+    {
+      name: 'data-swipe-direction',
+      description: "The swipe that closes it: 'up', 'down', 'left' or 'right'.",
+    },
+    { name: 'data-swipe-dismiss', description: 'When a swipe closed the drawer.' },
+    { name: 'data-expanded', description: 'At the full-height snap point.' },
+    { name: 'data-nested-drawer-open', description: 'While a drawer nested in this one is open.' },
+    { name: 'data-nested-drawer-swiping', description: 'While a nested drawer is being swiped.' },
+    {
+      name: '--drawer-height, --drawer-swipe-movement-x, --drawer-swipe-movement-y',
+      description: 'CSS variables: the height and the live swipe offset.',
+    },
+    {
+      name: '--nested-drawers, --drawer-swipe-strength',
+      description:
+        'CSS variables: how many drawers are open on top, and how hard the last swipe was (0.1 to 1).',
+    },
+  ]}
+/>
+
+### DrawerHeader
+
+A `<div>` for the title and the description.
+
+<PropsTable
+  rows={[
+    {
+      name: 'allowSelection',
+      type: 'boolean',
+      default: 'false',
+      description: 'Lets a mouse select text in the header instead of starting a swipe.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a <header>, with the same classes.',
+    },
+  ]}
+/>
+
+### DrawerPanel
+
+The content. A `<div>` inside a ScrollArea unless `scrollable` is false.
+
+<PropsTable
+  rows={[
+    {
+      name: 'scrollable',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Wraps the content in a ScrollArea. Set to false for content that never scrolls.',
+    },
+    {
+      name: 'scrollFade',
+      type: 'boolean',
+      default: 'true',
+      description: 'Fades the content at an edge while there is more to scroll.',
+    },
+    {
+      name: 'allowSelection',
+      type: 'boolean',
+      default: 'true',
+      description: 'Lets a mouse select text in the panel instead of starting a swipe.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same classes.',
+    },
+  ]}
+/>
+
+### DrawerFooter
+
+A `<div>` for the actions. A row from 640 px with the buttons on the right, a stack below with the last button on top. It adds the safe area at the bottom of the screen.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'bare'",
+      default: "'default'",
+      description: 'default adds a gray band with an edge on top. bare has neither.',
+    },
+    {
+      name: 'allowSelection',
+      type: 'boolean',
+      default: 'true',
+      description: 'Lets a mouse select text in the footer instead of starting a swipe.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same classes.',
+    },
+  ]}
+/>
+
+### DrawerTitle and DrawerDescription
+
+The Base UI `Drawer.Title` on an `<h2>` and `Drawer.Description` on a `<p>`. They name and describe the popup for screen readers.
+
+### DrawerClose
+
+A button that closes the drawer. Renders the Base UI `Drawer.Close` on a `<button>`. Pass `render={<Button />}` to give it a look.
+
+### DrawerBar
+
+The line that shows the drawer can be swiped. `showBar` on the popup renders it for you. Hidden from screen readers.
+
+<PropsTable
+  rows={[
+    {
+      name: 'position',
+      type: "'right' | 'left' | 'top' | 'bottom'",
+      description: 'Overrides the position from Drawer.',
+    },
+  ]}
+/>
+
+### DrawerSwipeArea
+
+An invisible 32 px strip along the screen edge. A swipe from it opens the drawer, as a swipe from the edge opens a side menu in a phone app. Renders the Base UI `Drawer.SwipeArea` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'position',
+      type: "'right' | 'left' | 'top' | 'bottom'",
+      description: 'Overrides the position from Drawer.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Turns the swipe area off.',
+    },
+  ]}
+/>
+
+### DrawerMenu
+
+A `<nav>` for menu items inside the panel. Its parts look like Menu items and take `render`.
+
+### DrawerMenuItem
+
+A `<button>` that acts. It does not close the drawer on its own.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'destructive'",
+      default: "'default'",
+      description: 'destructive sets the label in the destructive color.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      description: 'Blocks the item and dims it to 64%.',
+    },
+  ]}
+/>
+
+### DrawerMenuTrigger
+
+A `DrawerTrigger` that looks like a menu item, with a chevron at the end. Put a nested `Drawer` around it to open the next level.
+
+### DrawerMenuCheckboxItem
+
+An item that turns an option on or off. Renders the Base UI `Checkbox.Root`, so it takes `checked`, `defaultChecked`, `onCheckedChange` and `disabled`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'switch'",
+      default: "'default'",
+      description: 'default shows a tick before the label. switch shows a switch after it.',
+    },
+  ]}
+/>
+
+### DrawerMenuRadioGroup and DrawerMenuRadioItem
+
+A set of items where one is picked. The group is the Base UI `RadioGroup` and takes `value`, `defaultValue` and `onValueChange`. Each item is a Base UI `Radio.Root` and needs a `value`.
+
+### DrawerMenuGroup, DrawerMenuGroupLabel and DrawerMenuSeparator
+
+A `<div>` around related items, a short muted label above them, and a 1 px line between groups.
+
+### DrawerCreateHandle and DrawerContent
+
+`DrawerCreateHandle` is `Drawer.createHandle` from Base UI, for triggers elsewhere in the tree. `DrawerContent` is `Drawer.Content`. Wrap content in it, or render your own part with it, to let a mouse select text there.
+
+### DrawerProvider, DrawerIndent and DrawerIndentBackground
+
+The parts that let the page step back while a drawer is open. `DrawerProvider` is `Drawer.Provider` from Base UI: wrap the app in it, and every drawer inside tells it when it opens. `DrawerIndent` wraps the page content. While a drawer is open, it shrinks to 98%, moves 8 px down and rounds its top corners to 18 px, and a swipe brings it back with the finger. With reduced motion on, it only rounds its corners. `DrawerIndentBackground` sits behind it and shows black around the shrunken page. Both take `className` and get `data-active` while a drawer is open.
+
+### DrawerPortal, DrawerBackdrop and DrawerViewport
+
+The parts `DrawerPopup` renders for you. Use them only to build a popup of your own.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. drawer-trigger, -backdrop, -viewport, -popup, -header, -panel, -footer, -title, -description, -close, -bar, -swipe-area, -indent and -indent-background, plus drawer-menu and its -item, -trigger, -checkbox-item, -radio-group, -radio-item, -group, -group-label and -separator.',
+    },
+    { name: 'data-popup-open', description: 'On the trigger while its drawer is open.' },
+    { name: 'data-variant', description: 'On a menu item: default or destructive.' },
+    { name: 'data-checked, data-unchecked', description: 'On checkbox and radio items, by state.' },
+    {
+      name: 'data-disabled',
+      description: 'On a trigger, Close, swipe area, checkbox item or radio item while disabled.',
+    },
+    {
+      name: '--drawer-swipe-progress',
+      description: 'A CSS variable on the backdrop: how far the drawer has been swiped away.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Inset
+
+<Example name="drawer-4" />
+
+### Straight
+
+<Example name="drawer-5" />
+
+### Scrollable content
+
+<Example name="drawer-6" />
+
+### Nested drawers
+
+<Example name="drawer-7" />
+
+### Snap points
+
+Drag the bar up to go from the peek height to full height.
+
+<Example name="drawer-9" />
+
+### Mobile menu
+
+<Example name="drawer-11" />
+
+### Responsive dialog
+
+A dialog on wide screens and a bottom drawer below 800 px, with the same form inside.
+
+<Example name="drawer-12" />
+
+### Responsive menu
+
+A menu on wide screens and a drawer of menu items below 800 px.
+
+<Example name="drawer-13" />
+
+### Indent the page behind
+
+The page steps back while the drawer is open: it shrinks a little, moves down and rounds its top corners. Swipe the drawer down and the page follows the finger back. Wrap the app in `DrawerProvider` and its content in `DrawerIndent`.
+
+<Example name="drawer-14" />
+
+### Swipe to open
+
+A drag from the edge opens the drawer, the way people pull in a panel on a phone. Put a `DrawerSwipeArea` inside the drawer root. It sits on the edge the drawer comes from.
+
+<Example name="drawer-16" />
+
+### Non-modal
+
+The page stays usable while the drawer is open: no backdrop, no focus trap, and a press outside doesn't close it. Use it for a panel people check against the page, such as stock levels next to an order.
+
+<Example name="drawer-17" />
+
+### Close confirmation
+
+Type a note, then swipe the drawer down or press Escape. An alert dialog asks before the note is lost. On phones, the drawer also rises above the on-screen keyboard, so the field stays in view while people type.
+
+<Example name="drawer-18" />
+
+### Action sheet
+
+The actions sit on one card, and Cancel order sits apart on its own, so a thumb doesn't hit it by mistake. `variant="bare"` drops the surface of the drawer, and each card draws its own.
+
+<Example name="drawer-19" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Sheet', href: '/docs/sheet' },
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'Menu', href: '/docs/menu' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Drawer',
+          href: 'https://base-ui.com/react/components/drawer',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the drawer with its popup, bar, swipe area and menu parts. The software keyboard example is left out with Composer, and the mobile menu example renders a plain link with nativeButton={false} instead of next/link. Added DrawerProvider, DrawerIndent and DrawerIndentBackground, as in Base UI. A drawer with modal={false} now draws no backdrop and lets presses through to the page. Added variant="bare", a drawer without a surface.',
+    },
+  ]}
+/>

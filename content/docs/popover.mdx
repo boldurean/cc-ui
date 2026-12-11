@@ -1,0 +1,476 @@
+---
+title: Popover
+description: A popover opens a small panel next to a button, for a quick task that keeps the page in view.
+---
+
+<Example name="popover-1" />
+
+People meet popovers right next to the control they belong to: a feedback form under a button, the stock level of a part, a short setting. Every popover is made of three parts.
+
+- **Trigger.** The button that opens the popover. A second press closes it.
+- **Popup.** A small panel anchored to the trigger, with an optional title and description.
+- **Close.** An optional button inside that closes the popover.
+
+The page around the popover stays in view and in use. A press anywhere outside closes it.
+
+## Best practices
+
+**Use a popover for a small task tied to one control.** It opens where people already look and leaves the page around it untouched. A task that needs their full attention, or more than a few fields, belongs in a [dialog](/docs/dialog).
+
+**Keep it short.** One idea, a few controls, no scrolling. A popover that grows into a form with sections is a dialog in the wrong shape.
+
+**Show one popover at a time.** A popover opened from inside another covers the first, and people lose track of which one they are in. A task that needs a second panel has outgrown the popover, so use a [dialog](/docs/dialog).
+
+**Don't use a popover for a warning.** A press anywhere outside closes it, so people can miss a warning or dismiss it by accident. Say it in an inline [alert](/docs/alert), or ask in an [alert dialog](/docs/alert-dialog) when people must answer.
+
+**Use a tooltip for a name or a hint.** A popover holds things people act on. Text that only names a control belongs in a [tooltip](/docs/tooltip), which needs no press.
+
+**Use the tooltip style when a hint must open on touch screens.** Tooltips never open on touch screens. Rules for a password next to a field must reach phones too, so they go in a popover with `tooltipStyle` and `openOnHover`, which looks like a tooltip and opens on hover and on a press.
+
+**Use a drawer for a form on phones.** A small panel next to a button is hard to hit with a thumb and leaves little room above the keyboard. Below 800 px, show the same content in a bottom [drawer](/docs/drawer).
+
+## Content
+
+**Add a title when the popover holds a task.** Send us feedback tells people what the panel is for before they read the fields. A popover with a single fact can skip it.
+
+**Use the description for one sentence of help.** Let us know how we can improve. Longer help belongs on a page people can come back to.
+
+**Label the action with a verb.** Send feedback, Save filter. The same rules apply as for any [button](/docs/button).
+
+## Variants
+
+- **Default.** 16 px of padding, a 10 px radius and a soft shadow. For forms, facts and short lists.
+- **Tooltip style.** Smaller and quieter: 12 px text, 8 px padding at the sides, an 8 px radius. For a one-line hint that must also open on touch screens.
+
+**Let the popover pick its side.** It opens below the trigger, centered, by default. Near an edge of the screen it flips to the other side, so set `side` only when the space around the trigger is always the same.
+
+## Behavior
+
+**Open next to the trigger.** The popup sits 4 px from the trigger and keeps at least 5 px from the screen edge. When there is no room, it flips to the other side or slides along the edge.
+
+**Close the way people expect.** A press outside, Escape, a second press on the trigger and `PopoverClose` all close the popover. The page stays usable while it is open, so people can scroll or press something else.
+
+**Keep what people typed.** A stray press outside closes the popover, and losing a half-written note to a slip feels like a fault. Keep the input when the popover closes on its own, and drop it only when people press Cancel.
+
+<Callout tone="developer">
+  The popup unmounts when it closes, and its fields lose their values. Keep the values in state
+  outside the popover, or pass `portalProps={{ keepMounted: true }}` to `PopoverPopup`.
+</Callout>
+
+**Move focus in and back.** On open, focus moves to the first field or button in the popup, so people can type at once. On a touch screen the popup itself takes focus instead, so the keyboard doesn't jump up. On close, focus returns to the trigger.
+
+**Grow from the trigger.** The popup fades in and grows from 98%, from the side of the trigger, so it reads as coming out of it.
+
+**Move between triggers instead of closing.** When several triggers share one popover through a handle, the popup slides and resizes from one to the next, as in the Animated popovers example. People see one panel change, not two panels blink.
+
+**Open on hover only as an extra.** `openOnHover` opens the popover after 300 ms of hover. A press still opens it, because touch screens have no hover and keyboard users need a key.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Popup',
+      description:
+        'Radius 10 px (radius-lg), a 1 px edge, the popover surface, shadow-lg at 5%. 16 px padding.',
+    },
+    {
+      name: 'Tooltip style',
+      description:
+        'Radius 8 px (radius-md), shadow-md at 5%. 4 px above and below, 8 px at the sides, 12 px text.',
+    },
+    {
+      name: 'With a calendar',
+      description: 'Radius 14 px (radius-xl) and 8 px padding, so the calendar keeps its corners.',
+    },
+    { name: 'Title', description: '18 px semibold. Description 14 px in muted ink.' },
+    {
+      name: 'Position',
+      description:
+        'Below the trigger and centered. 4 px from the trigger, at least 5 px from the screen edge.',
+    },
+    {
+      name: 'Height',
+      description: 'Never past the space to the screen edge. Longer content scrolls inside.',
+    },
+    {
+      name: 'Motion',
+      description:
+        'Opacity from 0 and scale from 0.98, from the trigger side. Size changes animate between triggers. Reduced motion: opacity only.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the popover, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="popover" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. Set the width on `PopoverPopup`, and put a `PopoverClose` inside when people should have a button to close it.
+
+<Snippet name="popover-usage" title="stock-level.tsx" highlight={[14, 19]} />
+
+## Anatomy
+
+The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'popover-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'popover-positioner',
+        note: 'places the popup',
+        children: [
+          {
+            tag: 'div',
+            slot: 'popover-popup',
+            note: 'role="dialog"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'popover-viewport',
+                note: 'padding and scroll',
+                children: [
+                  { tag: 'h2', slot: 'popover-title', note: 'optional' },
+                  { tag: 'p', slot: 'popover-description', note: 'optional' },
+                  { tag: 'button', slot: 'popover-close', note: 'optional' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `Popover.Trigger`. It opens and closes the popover, and gets focus back when it closes.
+- **Positioner.** Places the popup next to the trigger and flips it near the screen edge.
+- **Popup.** The Base UI `Popover.Popup`. It carries the surface, the edge and the shadow.
+- **Viewport.** Holds your content with the padding. It scrolls when the content is taller than the space, and cross-fades the content when one popover moves between triggers.
+- **Title and description.** Base UI links them to the popup, so a screen reader reads them when it opens.
+- **Close.** The Base UI `Popover.Close`. Pass `render={<Button />}` to give it a look.
+
+## API reference
+
+### Popover
+
+The root. It renders nothing and holds the open state. It is the Base UI `Popover.Root`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the popover is open. Use it with onOpenChange to control the popover.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the popover starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Popover.Root.ChangeEventDetails) => void',
+      description: 'Called when the popover opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'modal',
+      type: "boolean | 'trap-focus'",
+      default: 'false',
+      description:
+        'false leaves the page usable. true traps focus, locks page scroll and blocks clicks outside. trap-focus only traps focus.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Popover.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+    {
+      name: 'handle',
+      type: 'Popover.Handle<Payload>',
+      description:
+        'Links the popover to triggers elsewhere in the tree. Make it with PopoverCreateHandle.',
+    },
+    {
+      name: 'triggerId',
+      type: 'string | null',
+      description:
+        'The trigger the popover belongs to, when you control it and have several triggers.',
+    },
+    {
+      name: 'defaultTriggerId',
+      type: 'string | null',
+      description: 'The trigger the popover belongs to when it starts open.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode | PayloadChildRenderFunction<Payload>',
+      description:
+        'The trigger and the popup, or a function that gets the payload of the trigger that opened it.',
+    },
+  ]}
+/>
+
+### PopoverTrigger
+
+The button that opens the popover. Renders the Base UI `Popover.Trigger` on a `<button>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Button, with the trigger behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+    {
+      name: 'openOnHover',
+      type: 'boolean',
+      default: 'false',
+      description: 'Also opens the popover on hover. A press still opens it.',
+    },
+    {
+      name: 'delay',
+      type: 'number',
+      default: '300',
+      description:
+        'How long the pointer rests on the trigger before the popover opens, in ms. Needs openOnHover.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      default: '0',
+      description:
+        'How long the popover waits before it closes after hover ends, in ms. Needs openOnHover.',
+    },
+    {
+      name: 'handle',
+      type: 'Popover.Handle<Payload>',
+      description: 'Links this trigger to a popover elsewhere in the tree.',
+    },
+    {
+      name: 'payload',
+      type: 'Payload',
+      description: 'Data passed to the popover when this trigger opens it.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'popover-trigger.' },
+    { name: 'data-popup-open', description: 'While its popover is open.' },
+    { name: 'data-pressed', description: 'While the trigger is pressed.' },
+    { name: 'data-disabled', description: 'While the trigger is disabled.' },
+  ]}
+/>
+
+### PopoverPopup
+
+The popover itself. Renders the portal, the positioner, the Base UI `Popover.Popup` on a `<div>` and the viewport around your content. Also exported as `PopoverContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'bottom'",
+      description: 'The side of the trigger the popup prefers. It flips when there is no room.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'center'",
+      description: 'How the popup lines up with the trigger along that side.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | OffsetFunction',
+      default: '4',
+      description: 'The gap between the trigger and the popup, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | OffsetFunction',
+      default: '0',
+      description: 'A shift along the side, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null',
+      description: 'Places the popup next to another element than the trigger.',
+    },
+    {
+      name: 'tooltipStyle',
+      type: 'boolean',
+      default: 'false',
+      description: 'The smaller, quieter look of a tooltip, as Variants explains.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Popover.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((openType) => boolean | void | HTMLElement | null)',
+      description:
+        'Where focus goes on open. By default, the first element that takes focus, or the popup on touch.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close. By default, the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the popup, merged after its own. Set the width here.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'popover-popup. popover-positioner and popover-viewport on the parts around it.',
+    },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-starting-style, data-ending-style', description: 'While the popup animates.' },
+    { name: 'data-side', description: 'The side it ended up on, after any flip.' },
+    { name: 'data-align', description: "'start', 'center' or 'end'." },
+    {
+      name: 'data-instant',
+      description: 'When the popup should not animate, such as on focus or dismiss.',
+    },
+    {
+      name: '--available-width, --available-height',
+      description:
+        'CSS variables on the positioner: the space between the trigger and the screen edge.',
+    },
+    {
+      name: '--transform-origin',
+      description: 'A CSS variable: the point on the trigger the popup grows from.',
+    },
+  ]}
+/>
+
+### PopoverTitle
+
+Renders the Base UI `Popover.Title` on an `<h2>`, which names the popup for screen readers. 18 px semibold.
+
+### PopoverDescription
+
+Renders the Base UI `Popover.Description` on a `<p>`, which describes the popup for screen readers. 14 px in muted ink.
+
+### PopoverClose
+
+A button that closes the popover. Renders the Base UI `Popover.Close` on a `<button>` and takes `render` and `nativeButton`.
+
+### PopoverCreateHandle
+
+`Popover.createHandle` from Base UI. Call it once, outside the component, and pass the handle to the popover and to every trigger that shares it. Each trigger can pass its own `payload`, and the popover's children function shows it.
+
+## Examples
+
+### With close button
+
+<Example name="popover-2" />
+
+### Tooltip style
+
+Hover over or press the info button. The popover opens on both, so the hint reaches touch screens too.
+
+<Example name="input-group-7" />
+
+### Open on hover
+
+Rest the pointer on the button. The popover opens after 300 ms, and a press still opens it for touch and the keyboard.
+
+<Example name="popover-4" />
+
+### Detached trigger
+
+The trigger and the popover sit in different places in the tree and share a handle. Use it when the button lives in a toolbar or a header, far from where the popover is defined.
+
+<Example name="popover-5" />
+
+### Controlled, with several triggers
+
+Your state holds both whether the popover is open and which trigger it belongs to. The last button opens it on the south warehouse from your own code.
+
+<Example name="popover-6" />
+
+### Animated popovers
+
+Open one, then move to the other button. One popover moves and resizes between the two triggers.
+
+<Example name="popover-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Tooltip', href: '/docs/tooltip' },
+        { label: 'Preview card', href: '/docs/preview-card' },
+        { label: 'Dialog', href: '/docs/dialog' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Popover',
+          href: 'https://base-ui.com/react/components/popover',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the popover with its trigger, popup, title, description and close parts, and the tooltip style.',
+    },
+  ]}
+/>

@@ -1,0 +1,268 @@
+---
+title: Input
+description: An input takes one line of text that people type.
+---
+
+import { Input } from '../../registry/default/ui/input';
+import { Label } from '../../registry/default/ui/label';
+
+<Example name="input-1" />
+
+People meet inputs everywhere they type: a name, an order number, a search. Every input is made of two parts.
+
+- **Frame.** The box with its edge, shadow and focus ring. It shows where to type and what state the input is in.
+- **Text.** The native `<input>` inside, with the value people type or a gray placeholder before they start.
+
+Every input comes in three sizes, 28, 32 and 36 px tall.
+
+## Best practices
+
+**Always give an input a visible label.** A placeholder is gone as soon as people type, and with it the name of the box. Put the input in a `Field` with a `FieldLabel`, so the name stays above it and screen readers read it.
+
+**Use the placeholder for an example, not for instructions.** e.g. 5CD1234XYZ shows the shape of a serial number. Rules people must follow belong in the field's description, where they stay visible.
+
+<DoDont>
+  <Dont>
+    <Input aria-label="Serial number" placeholder="Serial number" />
+  </Dont>
+  <Do>
+    <div className="flex w-full flex-col gap-2">
+      <Label htmlFor="serial-do">Serial number</Label>
+      <Input id="serial-do" placeholder="e.g. 5CD1234XYZ" />
+    </div>
+  </Do>
+</DoDont>
+
+**Pick the type that fits the value.** `type="email"`, `tel` and `url` bring up the right keyboard on a phone and give the browser a check for free. Use `inputMode="numeric"` when the value is digits but not an amount, such as an account number. For amounts people count or nudge, use a [number field](/docs/number-field).
+
+**Turn off corrections for codes.** A phone capitalises the first letter and swaps a serial number for a word it knows, and people rarely notice. Set `autoCapitalize="off"`, `autoCorrect="off"` and `spellCheck={false}` on serial numbers, order numbers and user names.
+
+**Size the input to the value people expect.** A postcode box as wide as the page suggests a long answer. A short box tells people the answer is short before they type.
+
+**Hide passwords, and let people paste them.** Others can read a screen over a shoulder, so `type="password"` shows dots as people type. Many people keep passwords in a manager and paste them in. Blocking paste makes them type a long password by hand, and they get it wrong.
+
+<Callout tone="developer">
+  Set `autoComplete="current-password"` on sign-in and `autoComplete="new-password"` where people
+  choose one. Password managers then fill the first and offer to save the second.
+</Callout>
+
+## Content
+
+**Write placeholders as an example value.** Start with e.g. so nobody mistakes it for a value already filled in.
+
+**Don't put the unit in the label when you can show it.** Weight with kg after the box is easier to read than Weight (kg). Use an input group for the unit.
+
+**Help the browser fill in.** Set `autoComplete` to the right token, such as `email` or `postal-code`, so people fill a form with little typing.
+
+**Name the Enter key on phones.** A phone's Enter key can read Search, Next or Done. When it says what happens, people know whether it sends the form or moves on. Set `enterKeyHint`, such as `search` in a search box. It changes only the word, so make sure the key does what it says.
+
+## Variants
+
+**Pick the size by the space around it.** All three sizes look the same and behave the same.
+
+- **Small.** 28 px tall. For filters in a toolbar or dense table headers.
+- **Default.** 32 px tall. For most forms and dialogs.
+- **Large.** 36 px tall. For a form that stands on its own, such as sign-in.
+
+**Use the file type for uploads.** `type="file"` shows a Choose file button inside the same frame, so a file picker sits in a form like any other field.
+
+## Behavior
+
+**Show focus on the frame.** When the input has focus, its edge turns to the ring color with a 3 px soft ring around it. People see at once which box they are typing in.
+
+**Show a problem on the frame.** When a `Field` marks the input invalid, the edge turns red. The message sits under it, in the field.
+
+**Dim what people can't use.** A disabled input fades to 64%, so it never pretends to take text.
+
+**Grow on small screens.** A fingertip needs a bigger target, and iOS zooms the page into any text under 16 px. Below 640 px every size grows by 4 px, to 32, 36 and 40 px, and the text grows to 16 px.
+
+**Keep autofill calm.** When the browser fills the box in, the frame takes a light gray tint instead of the browser's yellow.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Heights',
+      description: '28, 32 and 36 px. Below 640 px: 32, 36 and 40 px.',
+    },
+    { name: 'Frame', description: '1 px input edge, background fill, radius lg, a soft shadow.' },
+    {
+      name: 'Text',
+      description: '14 px. Below 640 px: 16 px. Placeholder in muted foreground at 72%.',
+    },
+    { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
+    { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
+    { name: 'Disabled', description: 'Opacity 64%.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the input, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="input" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Put the input in a field with a label. It joins the field by itself.
+
+<Snippet name="input-usage" title="serial-number-field.tsx" highlight={[7]} />
+
+## Anatomy
+
+An input renders a `<span>` frame with the native `<input>` inside. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'span',
+    slot: 'input-control',
+    note: 'the frame',
+    children: [{ tag: 'input', slot: 'input', note: 'Base UI Input' }],
+  }}
+/>
+
+- **Frame.** A `<span>` that draws the edge, the shadow, the focus ring and the invalid state. It reads the state of the input inside with `:has()`, so you style one element. `className` goes here.
+- **Input.** The Base UI `Input` on a native `<input>`. It joins a `Field` by itself, so the label, the description and the error are linked without any props. Every other prop goes here.
+
+## API reference
+
+### Input
+
+The whole component. Renders the Base UI `Input`, so it takes every native input prop too, such as `type`, `placeholder` and `required`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg' | number",
+      default: "'default'",
+      description:
+        'sm 28, default 32, lg 36 px tall, one step up below 640 px. A number goes to the native size attribute instead.',
+    },
+    {
+      name: 'unstyled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Drops the frame: no edge, shadow or ring. For inputs inside another frame.',
+    },
+    {
+      name: 'nativeInput',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Renders a plain input instead of the Base UI Input. It then does not join a Field by itself.',
+    },
+    {
+      name: 'value',
+      type: 'string | number | readonly string[]',
+      description: 'The value, when you control it.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string | number | readonly string[]',
+      description: 'The value it starts with, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: string, eventDetails: Input.ChangeEventDetails) => void',
+      description: 'Called with the new text on every change.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes for the frame, not the input.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. input-control on the frame, input on the input.' },
+    { name: 'data-size', description: 'On the frame. sm, default, lg or the number.' },
+    { name: 'data-disabled', description: 'On the input, while disabled.' },
+    { name: 'data-valid', description: 'On the input, inside a Field, when the value passes.' },
+    { name: 'data-invalid', description: 'On the input, inside a Field, when the value fails.' },
+    {
+      name: 'data-touched',
+      description: 'On the input, inside a Field, after people have left it.',
+    },
+    {
+      name: 'data-dirty',
+      description: 'On the input, inside a Field, after the value has changed.',
+    },
+    { name: 'data-filled', description: 'On the input, inside a Field, while it has a value.' },
+    { name: 'data-focused', description: 'On the input, inside a Field, while it has focus.' },
+  ]}
+/>
+
+## Examples
+
+For a label that screen readers announce and a message when the value is wrong, wrap the input in a `Field`. The Field page has more examples.
+
+### Small
+
+<Example name="input-2" />
+
+### Large
+
+<Example name="input-3" />
+
+### Disabled
+
+<Example name="input-4" />
+
+### File
+
+<Example name="input-5" />
+
+### With a label
+
+<Example name="input-6" />
+
+### With a button
+
+<Example name="input-7" />
+
+### In a form
+
+<Example name="form-1" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Input group', href: '/docs/input-group' },
+        { label: 'Textarea', href: '/docs/textarea' },
+        { label: 'Number field', href: '/docs/number-field' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Input', href: 'https://base-ui.com/react/components/input', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Input.',
+    },
+  ]}
+/>

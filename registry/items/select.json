@@ -1,0 +1,14 @@
+{
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "A select lets people pick one option from a short list that opens over the page.",
+  "dependencies": ["@base-ui/react", "class-variance-authority", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/select.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

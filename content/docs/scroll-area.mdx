@@ -1,0 +1,348 @@
+---
+title: Scroll area
+description: A scroll area lets content scroll inside a fixed space, with a thin scrollbar that shows only while people use it.
+---
+
+import { ScrollArea } from '../../registry/default/ui/scroll-area';
+
+<Example name="scroll-area-1" />
+
+People meet scroll areas inside a dialog, a sidebar, a menu or a card, wherever a list is longer than the space it gets. A scroll area is made of three parts.
+
+- **Viewport.** The window onto the content. It scrolls the way the browser always does, with a wheel, a finger or the keyboard.
+- **Scrollbar.** A thin bar along the edge, one for each direction that overflows. It shows while people point at the area or scroll.
+- **Thumb.** The handle inside the scrollbar. Its length shows how much of the content is in view.
+
+## Best practices
+
+**Scroll the part, not the page, only when the part has a fixed size.** A dialog or a sidebar has a set height, so its content scrolls inside it. Content in the flow of a page should grow and let the page scroll instead. Two scrollbars side by side make people guess which one moves what.
+
+**Show that there is more.** A scrollbar that is hidden until people point can hide the fact that the content goes on. A frame, a fade at the edge or a row cut in half at the bottom tells people to scroll.
+
+<DoDont>
+  <Dont>
+    <ScrollArea className="h-29 w-40">
+      <div className="flex flex-col gap-1 text-sm">
+        <span>Cables</span>
+        <span>Chargers</span>
+        <span>Docks</span>
+        <span>Headsets</span>
+        <span>Keyboards</span>
+        <span>Monitors</span>
+        <span>Mice</span>
+        <span>Webcams</span>
+      </div>
+    </ScrollArea>
+  </Dont>
+  <Do>
+    <ScrollArea className="h-32 w-40 rounded-lg border" scrollFade>
+      <div className="flex flex-col gap-1 px-3 py-2 text-sm">
+        <span>Cables</span>
+        <span>Chargers</span>
+        <span>Docks</span>
+        <span>Headsets</span>
+        <span>Keyboards</span>
+        <span>Monitors</span>
+        <span>Mice</span>
+        <span>Webcams</span>
+      </div>
+    </ScrollArea>
+  </Do>
+</DoDont>
+
+**Avoid scrolling in two directions.** People scroll down without thinking, but sideways only when they know there is more. Let wide content such as a table scroll sideways only when its columns can't wrap.
+
+**Don't put a scroll area inside another that scrolls the same way.** The inner one catches the wheel, and people get stuck halfway down the outer one.
+
+## Behavior
+
+A scroll area should feel like the browser's own scrolling, because it is. Only the scrollbar is drawn by us.
+
+**Scroll the native way.** The viewport is a normal scrolling box. Wheel, trackpad, touch, momentum and the keyboard all work as people expect on their device.
+
+**Show the scrollbar only while it helps.** The bar fades in within 100 ms when people point at the area or scroll, and fades out 300 ms after they stop. At rest the content has the space to itself.
+
+**Work with a keyboard.** When the content overflows, the viewport joins the Tab order. Arrow keys, Page Up, Page Down, Home and End scroll it, and a ring shows where focus is.
+
+**Keep focus rings inside the edge.** The area clips anything drawn past its edge. A ring around a row that touches the edge is cut off, and keyboard users lose their place.
+
+<Callout tone="developer">
+  Give rows that fill the width `focus-visible:ring-inset`, as the [sidebar](/docs/sidebar) does, or
+  pad the content by at least the width of the ring and its gap.
+</Callout>
+
+**Fade the edges when asked.** With `scrollFade`, the content fades over 24 px at every edge that has more to scroll. The fade shrinks to nothing as people reach the end, so the last row is never dimmed.
+
+**Keep the layout still.** With `scrollbarGutter`, the area keeps 10 px free for the bar as soon as the content overflows, so the content doesn't shift when the bar shows.
+
+**Stop at the edge.** With `overscrollContain`, a scroll that reaches the end of the area stops there instead of moving the page behind it. Dialog, Sheet, Drawer, Sidebar, Combobox and Autocomplete already turn it on.
+
+**Contain sideways scrolling.** On a trackpad, a sideways swipe that runs past the end of a row can take the browser back a page, and people lose their place. Turn on `overscrollContain` for every area that scrolls sideways.
+
+<Callout tone="developer">
+  `clampContentMinWidth` is on by default and sets `min-width: 0` on the content, which stops a
+  stray horizontal scrollbar in vertical lists. Content with its own width, such as `w-max`, still
+  scrolls sideways. Turn it off only if horizontal scrolling stops working.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Scrollbar', description: '6 px thick, 4 px from the edge.' },
+    { name: 'Thumb', description: 'Fully round, the foreground color at 20%.' },
+    {
+      name: 'Motion',
+      description: 'The bar fades in over 100 ms at once, and fades out over 150 ms after 300 ms.',
+    },
+    { name: 'Fade', description: '24 px at each edge that has more to scroll.' },
+    {
+      name: 'Gutter',
+      description: '10 px on the side of each scrollbar, only while content overflows.',
+    },
+    {
+      name: 'Focus',
+      description: 'A 2 px Azure ring with a 1 px gap. The viewport takes the radius of the area.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the scroll area, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="scroll-area" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the scroll area and give it a height. It fills its parent, so the height can also come from a flex layout.
+
+<Snippet name="scroll-area-usage" title="order-lines.tsx" highlight={[6]} />
+
+## Anatomy
+
+A scroll area renders a `<div>` with the viewport, both scrollbars and the corner inside. Each part but the root has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Base UI ScrollArea.Root',
+    children: [
+      {
+        tag: 'div',
+        slot: 'scroll-area-viewport',
+        children: [{ tag: 'div', slot: 'scroll-area-content', note: 'your children' }],
+      },
+      {
+        tag: 'div',
+        slot: 'scroll-area-scrollbar',
+        note: 'vertical',
+        children: [{ tag: 'div', slot: 'scroll-area-thumb' }],
+      },
+      {
+        tag: 'div',
+        slot: 'scroll-area-scrollbar',
+        note: 'horizontal',
+        children: [{ tag: 'div', slot: 'scroll-area-thumb' }],
+      },
+      { tag: 'div', slot: 'scroll-area-corner', note: 'where the bars meet' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `ScrollArea.Root`. It fills its parent and holds the scroll state.
+- **Viewport.** The Base UI `ScrollArea.Viewport`, the box that scrolls. It hides the native scrollbar and takes focus when the content overflows.
+- **Content.** The Base UI `ScrollArea.Content` around your children. Base UI measures it to size the thumbs.
+- **Scrollbar.** The Base UI `ScrollArea.Scrollbar`, once for each direction. Base UI renders it only while that direction overflows.
+- **Thumb.** The Base UI `ScrollArea.Thumb`. People can drag it, and a press on the bar jumps to that place.
+- **Corner.** The Base UI `ScrollArea.Corner`, the square where both bars meet.
+
+## API reference
+
+### ScrollArea
+
+The whole component. Renders the Base UI `ScrollArea.Root` on a `<div>`, with the viewport, the content, both scrollbars and the corner inside.
+
+<PropsTable
+  rows={[
+    {
+      name: 'scrollFade',
+      type: 'boolean',
+      default: 'false',
+      description: 'Fades the content at each edge that has more to scroll.',
+    },
+    {
+      name: 'scrollbarGutter',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps room for the scrollbar while the content overflows, so nothing shifts.',
+    },
+    {
+      name: 'fill',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Makes the content fill the viewport, for a flex column with a footer pinned by mt-auto.',
+    },
+    {
+      name: 'clampContentMinWidth',
+      type: 'boolean',
+      default: 'true',
+      description: 'Sets min-width: 0 on the content, so vertical lists never scroll sideways.',
+    },
+    {
+      name: 'overscrollContain',
+      type: 'boolean',
+      default: 'false',
+      description: 'Stops a scroll at the edge instead of passing it on to the page behind.',
+    },
+    {
+      name: 'overflowEdgeThreshold',
+      type: 'number | Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number }>',
+      default: '0',
+      description:
+        'How many pixels from an edge count as reaching it, for the overflow attributes.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description:
+        'Extra classes on the root, merged after size-full min-h-0. Set the height here.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-has-overflow-x, data-has-overflow-y',
+      description: 'On the root, the viewport and the content while they overflow that way.',
+    },
+    {
+      name: 'data-overflow-x-start, -x-end, -y-start, -y-end',
+      description: 'While there is more to scroll towards that edge.',
+    },
+    { name: 'data-scrolling', description: 'While people scroll.' },
+    {
+      name: '--scroll-area-overflow-y-start and the other edges',
+      description: 'CSS variables on the viewport: how far it is from each edge, in pixels.',
+    },
+  ]}
+/>
+
+### ScrollBar
+
+One scrollbar with its thumb. `ScrollArea` renders both for you. Use it to build an area of your own from `ScrollAreaPrimitive`. Renders the Base UI `ScrollArea.Scrollbar` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'orientation',
+      type: "'vertical' | 'horizontal'",
+      default: "'vertical'",
+      description: 'The direction the bar scrolls.',
+    },
+    {
+      name: 'keepMounted',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps the bar in the page while there is nothing to scroll.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the scrollbar classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'scroll-area-scrollbar. The thumb has scroll-area-thumb.' },
+    { name: 'data-orientation', description: 'Always. vertical or horizontal.' },
+    { name: 'data-hovering', description: 'While the pointer is over the area.' },
+    { name: 'data-scrolling', description: 'While people scroll.' },
+    {
+      name: '--scroll-area-thumb-height, --scroll-area-thumb-width',
+      description: 'CSS variables: the size of the thumb.',
+    },
+  ]}
+/>
+
+### ScrollAreaPrimitive
+
+The Base UI `ScrollArea` namespace, to build an area of your own.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'scroll-area-viewport, -content, -scrollbar, -thumb and -corner. The root has none.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Scroll fade
+
+The edges fade while there is more to scroll, a hint that costs no extra space.
+
+<Example name="scroll-area-4" />
+
+### Horizontal
+
+<Example name="scroll-area-2" />
+
+### Scrollbar gutter
+
+The area keeps room for the bar, so the items don't move when it shows.
+
+<Example name="scroll-area-5" />
+
+### Both directions
+
+<Example name="scroll-area-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'Table', href: '/docs/table' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Scroll Area',
+          href: 'https://base-ui.com/react/components/scroll-area',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the scroll area with fade, gutter, fill and overscroll options, and its scrollbar.',
+    },
+  ]}
+/>

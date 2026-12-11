@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="skeleton-static-cc-skeleton-title" aria-describedby="skeleton-static-cc-skeleton-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="skeleton-static-cc-skeleton-title">The same edges before and after</title>
+  <desc id="skeleton-static-cc-skeleton-desc">A list row drawn flat, first as a skeleton, then loaded. Each skeleton block has the exact box of the content that replaces it: the avatar, the two lines of text and the button. When the data arrives only the fill changes, and every edge stays where it was. While it waits, one band of light, fixed to the window, crosses all the blocks at once.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/skeleton.tsx: rounded-sm, bg muted with a 120° light band on a fixed 200% background, animate-skeleton 2 s linear. Row 300 px: avatar 40, title bar 140 × 14, subtitle 96 × 10, button 72 × 32 R10. Blocks drawn as region highlights with dashed edges. Loaded content as outlines and text lines in the same boxes. The band’s edges lean 30° (perpendicular to the 120° gradient) and are clipped to the blocks, one band for all. Scale 1 px = 1.3 units. Still: loading. References: INT-01 The exploded interface (projections onto a shared frame).</metadata>
+  <g>
+    <defs>
+      <clipPath id="skeleton-static-blocks">
+        <circle cx="111" cy="220" r="26" />
+        <rect x="152.6" y="201.8" width="182" height="18.2" rx="5.2" />
+        <rect x="152.6" y="227.8" width="124.8" height="13" rx="5.2" />
+        <rect x="381.4" y="199.2" width="93.6" height="41.6" rx="13" />
+      </clipPath>
+    </defs>
+    <g>
+      <circle cx="111" cy="220" r="26" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <circle cx="111" cy="220" r="26" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+      <rect x="152.6" y="201.8" width="182" height="18.2" rx="5.2" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <rect x="152.6" y="201.8" width="182" height="18.2" rx="5.2" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+      <rect x="152.6" y="227.8" width="124.8" height="13" rx="5.2" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <rect x="152.6" y="227.8" width="124.8" height="13" rx="5.2" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+      <rect x="381.4" y="199.2" width="93.6" height="41.6" rx="13" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <rect x="381.4" y="199.2" width="93.6" height="41.6" rx="13" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    </g>
+    <g clip-path="url(#skeleton-static-blocks)">
+      <g>
+        <path d="M15 250l34.64 -60M55 250l34.64 -60" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      </g>
+    </g>
+    <path d="M85 186V168M85 254V268M137 186V168M137 254V268M152.6 186V168M152.6 254V268M277.4 186V168M277.4 254V268M334.6 186V168M334.6 254V268M381.4 186V168M381.4 254V268M475 186V168M475 254V268" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+    <g>
+      <path d="M77 194H55M77 246H55" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M63 194V246M59 198l8 -8M59 250l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="55" y="223.5" font-size="10" opacity="0.5" text-anchor="end">40</text>
+      </g>
+    </g>
+    <g>
+      <path d="M152.6 160H232.6M254.6 160H334.6M148.6 164l8 -8M330.6 164l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="243.6" y="163.5" font-size="10" opacity="0.5" text-anchor="middle">140</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="292" font-size="11" opacity="0.72" text-anchor="middle">Loading</text>
+      </g>
+    </g>
+  </g>
+</svg>

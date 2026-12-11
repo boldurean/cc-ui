@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 156 464 128" width="420" height="116" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-labelledby="loader-matrix-compact-title" aria-describedby="loader-matrix-compact-desc"><title id="loader-matrix-compact-title">The loader’s dot grid</title><desc id="loader-matrix-compact-desc">Two rows of cells on a 6 px pitch. Lit cells hold one 3 px dot and off cells hold nothing. Each dot flashes on, holds, fades out, and stays off on its own rhythm.</desc><style>
+svg:root{color:#011749}
+@keyframes plotter-loader-compact-k710{0%,25.352%{opacity:1;animation-timing-function:ease-in-out}53.521%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k720{0%,25%{opacity:1;animation-timing-function:ease-in-out}52.778%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k740{0%,24.324%{opacity:1;animation-timing-function:ease-in-out}51.351%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k760{0%,23.684%{opacity:1;animation-timing-function:ease-in-out}50%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k770{0%,23.377%{opacity:1;animation-timing-function:ease-in-out}49.351%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k780{0%,23.077%{opacity:1;animation-timing-function:ease-in-out}48.718%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k790{0%,22.785%{opacity:1;animation-timing-function:ease-in-out}48.101%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k800{0%,22.5%{opacity:1;animation-timing-function:ease-in-out}47.5%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k810{0%,22.222%{opacity:1;animation-timing-function:ease-in-out}46.914%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k820{0%,21.951%{opacity:1;animation-timing-function:ease-in-out}46.341%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k830{0%,21.687%{opacity:1;animation-timing-function:ease-in-out}45.783%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k840{0%,21.429%{opacity:1;animation-timing-function:ease-in-out}45.238%,100%{opacity:0}}
+@keyframes plotter-loader-compact-k850{0%,21.176%{opacity:1;animation-timing-function:ease-in-out}44.706%,100%{opacity:0}}
+.plotter-loader-compact-c0r0{animation:plotter-loader-compact-k800 800ms linear -760ms infinite}
+.plotter-loader-compact-c1r0{animation:plotter-loader-compact-k820 820ms linear -127ms infinite}
+.plotter-loader-compact-c2r0{animation:plotter-loader-compact-k790 790ms linear -726ms infinite}
+.plotter-loader-compact-c3r0{animation:plotter-loader-compact-k810 810ms linear -750ms infinite}
+.plotter-loader-compact-c4r0{animation:plotter-loader-compact-k710 710ms linear -81ms infinite}
+.plotter-loader-compact-c5r0{animation:plotter-loader-compact-k770 770ms linear -498ms infinite}
+.plotter-loader-compact-c6r0{animation:plotter-loader-compact-k780 780ms linear -526ms infinite}
+.plotter-loader-compact-c7r0{animation:plotter-loader-compact-k760 760ms linear -87ms infinite}
+.plotter-loader-compact-c0r1{animation:plotter-loader-compact-k760 760ms linear -129ms infinite}
+.plotter-loader-compact-c1r1{animation:plotter-loader-compact-k720 720ms linear -540ms infinite}
+.plotter-loader-compact-c2r1{animation:plotter-loader-compact-k830 830ms linear -131ms infinite}
+.plotter-loader-compact-c3r1{animation:plotter-loader-compact-k790 790ms linear -610ms infinite}
+.plotter-loader-compact-c4r1{animation:plotter-loader-compact-k790 790ms linear -522ms infinite}
+.plotter-loader-compact-c5r1{animation:plotter-loader-compact-k840 840ms linear -58ms infinite}
+.plotter-loader-compact-c6r1{animation:plotter-loader-compact-k850 850ms linear -786ms infinite}
+.plotter-loader-compact-c7r1{animation:plotter-loader-compact-k740 740ms linear -451ms infinite}
+@media (prefers-reduced-motion:reduce){.plotter-loader-compact-dot{animation:none}}
+</style><g data-part="cells" opacity="0.14"><path d="M88 172V268 M136 172V268 M184 172V268 M232 172V268 M280 172V268 M328 172V268 M376 172V268 M424 172V268 M472 172V268" vector-effect="non-scaling-stroke" /><path d="M64 172H496 M64 220H496 M64 268H496" vector-effect="non-scaling-stroke" /></g><g data-part="dots"><circle cx="112" cy="196" r="12" data-cell="c0r0" class="plotter-loader-compact-dot plotter-loader-compact-c0r0" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="160" cy="196" r="12" data-cell="c1r0" class="plotter-loader-compact-dot plotter-loader-compact-c1r0" vector-effect="non-scaling-stroke" /><circle cx="208" cy="196" r="12" data-cell="c2r0" class="plotter-loader-compact-dot plotter-loader-compact-c2r0" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="256" cy="196" r="12" data-cell="c3r0" class="plotter-loader-compact-dot plotter-loader-compact-c3r0" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="304" cy="196" r="12" data-cell="c4r0" class="plotter-loader-compact-dot plotter-loader-compact-c4r0" vector-effect="non-scaling-stroke" /><circle cx="352" cy="196" r="12" data-cell="c5r0" class="plotter-loader-compact-dot plotter-loader-compact-c5r0" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="400" cy="196" r="12" data-cell="c6r0" class="plotter-loader-compact-dot plotter-loader-compact-c6r0" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="448" cy="196" r="12" data-cell="c7r0" class="plotter-loader-compact-dot plotter-loader-compact-c7r0" vector-effect="non-scaling-stroke" /><circle cx="112" cy="244" r="12" data-cell="c0r1" class="plotter-loader-compact-dot plotter-loader-compact-c0r1" vector-effect="non-scaling-stroke" /><circle cx="160" cy="244" r="12" data-cell="c1r1" class="plotter-loader-compact-dot plotter-loader-compact-c1r1" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="208" cy="244" r="12" data-cell="c2r1" class="plotter-loader-compact-dot plotter-loader-compact-c2r1" vector-effect="non-scaling-stroke" /><circle cx="256" cy="244" r="12" data-cell="c3r1" class="plotter-loader-compact-dot plotter-loader-compact-c3r1" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="304" cy="244" r="12" data-cell="c4r1" class="plotter-loader-compact-dot plotter-loader-compact-c4r1" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="352" cy="244" r="12" data-cell="c5r1" class="plotter-loader-compact-dot plotter-loader-compact-c5r1" vector-effect="non-scaling-stroke" /><circle cx="400" cy="244" r="12" data-cell="c6r1" class="plotter-loader-compact-dot plotter-loader-compact-c6r1" opacity="0" vector-effect="non-scaling-stroke" /><circle cx="448" cy="244" r="12" data-cell="c7r1" class="plotter-loader-compact-dot plotter-loader-compact-c7r1" opacity="0" vector-effect="non-scaling-stroke" /></g></svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="separator-static-cc-separator-title" aria-describedby="separator-static-cc-separator-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="separator-static-cc-separator-title">One thin line between groups</title>
+  <desc id="separator-static-cc-separator-desc">A short list of actions and a row of links drawn flat. Without separators the groups run together. A horizontal separator between Rename and Archive splits the list into two groups, and vertical separators between Docs, Support and Status split the row. One line between groups, not under every item.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/separator.tsx and the page anatomy (horizontal, vertical): a 1 px line in the border color, a vertical one as tall as its row. Still: with separators, parts named.</metadata>
+  <g>
+    <g fill="#011749" stroke="none">
+      <text x="150" y="150" font-size="11" opacity="0.72" text-anchor="start">Edit</text>
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="150" y="176" font-size="11" opacity="0.72" text-anchor="start">Duplicate</text>
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="150" y="202" font-size="11" opacity="0.72" text-anchor="start">Rename</text>
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="150" y="236" font-size="11" opacity="0.72" text-anchor="start">Archive</text>
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="150" y="262" font-size="11" opacity="0.72" text-anchor="start">Delete</text>
+    </g>
+    <g>
+      <path d="M144 219H270" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="326" y="168" font-size="11" opacity="0.72" text-anchor="start">Docs</text>
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="382.64" y="168" font-size="11" opacity="0.72" text-anchor="start">Support</text>
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="457.76" y="168" font-size="11" opacity="0.72" text-anchor="start">Status</text>
+    </g>
+    <g>
+      <path d="M366.64 156V172M441.76 156V172" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M136 136H132V215H136" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="126" y="181" font-size="10" opacity="0.5" text-anchor="end">Group</text>
+      </g>
+      <path d="M136 223H132V266H136" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="126" y="246" font-size="10" opacity="0.5" text-anchor="end">Group</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="284" y="222.5" font-size="10" opacity="0.5" text-anchor="start">Horizontal</text>
+      </g>
+      <path d="M280 219H274" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="366.64" y="198" font-size="10" opacity="0.5" text-anchor="middle">Vertical</text>
+      </g>
+      <path d="M366.64 188V176" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+  </g>
+</svg>

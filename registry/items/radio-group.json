@@ -1,0 +1,14 @@
+{
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "Radio Group",
+  "description": "Lets people pick exactly one option from a short list, with arrow keys between the options.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/radio-group.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

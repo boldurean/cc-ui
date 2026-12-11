@@ -1,0 +1,373 @@
+---
+title: Slider
+description: A slider sets a value inside a range when people drag a handle along a track.
+---
+
+<Example name="slider-1" />
+
+People meet sliders where the place in a range matters more than the exact number, such as volume, opacity or a price range. Every slider is made of three parts.
+
+- **Track.** The pill that stands for the whole range, from `min` to `max`.
+- **Indicator.** The filled part of the track, up to the value or between two values.
+- **Thumb.** The handle people drag. A range has two, one for each end.
+
+A label and a readout of the value can sit above the track. The look follows the Paper inspector: a 12 px track, a white pill thumb that sits flush with both ends, and a gray fill up to the value.
+
+## Best practices
+
+**Use a slider when a rough value is good enough.** People drag until it looks or sounds right. When they need an exact number, such as a quantity, use a [number field](/docs/number-field). It takes typing, and a slider does not.
+
+**Pair a wide range with a number field.** On a range such as 0 to 5,000, a slider gets people close and a [number field](/docs/number-field) beside it takes the exact value. Keep both on one value, so each follows the other.
+
+**Show the value.** Dragging without a number is guesswork. Put a `SliderValue` next to the label, so people see the value change as they move.
+
+**Use two thumbs for a range.** A minimum and a maximum price on one track read as one choice. People see the gap between the ends at a glance.
+
+**Keep the step big enough to hit.** A range of 0 to 1,000 in steps of 1, on a track 200 px long, puts five values under every pixel. Pick a step people can land on, and let the keyboard do the fine work.
+
+<Callout tone="developer">
+  Inside a `Field`, a `FieldLabel` names the thumb for you. Without one, pass `getAriaLabel` and
+  name each end of a range, such as Minimum price and Maximum price. An `aria-label` on the root
+  does not name the thumbs.
+</Callout>
+
+## Content
+
+**Name the setting in the label.** Volume, Opacity, Price. The label is a noun people can scan.
+
+**Show the unit with the value.** `format` writes 50% or €120 in the way people expect in their language. A bare 50 makes people guess.
+
+**Mark the scale when the ends are not obvious.** Small labels under the track, such as 5 GB, 20 GB and 35 GB, tell people what the range covers before they drag.
+
+## Variants
+
+- **Single.** One thumb and one value.
+- **Range.** Two thumbs, with the indicator between them. Pass an array to `defaultValue`.
+- **Vertical.** `orientation="vertical"` stands the track up, for an equaliser or a control next to a tall preview.
+- **With value.** A label and a `SliderValue` above the track.
+- **With reference labels or ticks.** Small marks under the track that show the scale.
+
+**Prefer a slider that runs across.** People drag sideways more easily. On a touch screen an upright drag fights the scroll of the page. Stand the track up only when the layout asks for it, such as an equaliser.
+
+## Behavior
+
+A slider should feel like a physical fader. It follows the finger and lands where people let go.
+
+**Jump on a press.** A press anywhere on the track moves the nearest thumb there. People don't have to find the thumb first.
+
+**Grow the thumb while dragging.** The thumb scales to 120% while people drag it, so it stays visible under a finger.
+
+**Step with the keyboard.** The arrow keys move the thumb by one step. Shift with an arrow, or Page Up and Page Down, move by `largeStep`, 10 by default. Home and End jump to `min` and `max`.
+
+**Keep the ends of a range in order.** When one thumb reaches the other, it pushes it along. Set `thumbCollisionBehavior` to `swap` to let them pass, or to `none` to stop them, and `minStepsBetweenValues` to keep a gap.
+
+**Commit when people let go.** `onValueChange` fires on every move. `onValueCommitted` fires once, when the drag or the key press ends, so a slow request runs only for the final value.
+
+**Dim what people can't use.** A disabled slider fades to 64% and ignores presses.
+
+**Grow on small screens.** Below 640 px the thumb grows from 20 × 14 to 24 × 18 px, so a finger finds it.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Track', description: '12 px thick, fully round, in the input edge color.' },
+    {
+      name: 'Indicator',
+      description:
+        'The text color at 16%, fully round. Gray, not Cobalt, so a long fill never outweighs the main button.',
+    },
+    {
+      name: 'Thumb',
+      description:
+        'A 20 × 14 px pill, 24 × 18 px below 640 px. White fill, 1 px input edge, a soft shadow. It sits flush with the ends of the track. An invisible 24 × 24 px area around it takes the press, 44 × 44 px under a touch pointer.',
+    },
+    { name: 'Dragging', description: 'The thumb scales to 120%.' },
+    {
+      name: 'Focus',
+      description: 'A 2 px Azure ring with a 1 px gap around the thumb. Keyboard only.',
+    },
+    { name: 'Length', description: 'At least 176 px, across or up.' },
+    { name: 'Disabled', description: 'Opacity 64%.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the slider, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="slider" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Put the label and the value inside the slider. They render above the track.
+
+<Snippet name="slider-usage" title="stock-alert.tsx" highlight={[6, 7, 8, 9, 10, 11]} />
+
+## Anatomy
+
+A slider renders your children first, then the control with the track and one thumb per value. Each part of the control has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Base UI Slider.Root',
+    children: [
+      { tag: 'div', note: 'your children: a label and SliderValue' },
+      {
+        tag: 'div',
+        slot: 'slider-control',
+        children: [
+          {
+            tag: 'div',
+            slot: 'slider-track',
+            children: [
+              { tag: 'div', slot: 'slider-indicator' },
+              {
+                tag: 'div',
+                slot: 'slider-thumb',
+                note: 'one per value',
+                children: [{ tag: 'input', note: 'type="range", hidden' }],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Slider.Root`. It holds the value, the range and the steps, and sends the value with the form.
+- **Control.** The Base UI `Slider.Control`. The area people press and drag on.
+- **Track and indicator.** The Base UI `Slider.Track` and `Slider.Indicator`. The indicator fills the track up to the value.
+- **Thumb.** The Base UI `Slider.Thumb`. It holds a hidden `<input type="range">`, so screen readers and the keyboard treat it as a native slider.
+
+## API reference
+
+### Slider
+
+The whole slider. Renders the Base UI `Slider.Root` with the control, the track, the indicator and one thumb for each value. Your children render above the control.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'number | readonly number[]',
+      description:
+        'The value, or an array for a range. Use it with onValueChange to control the slider.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'number | readonly number[]',
+      description:
+        'The value the slider starts with, when you do not control it. An array makes a range.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value, eventDetails: Slider.Root.ChangeEventDetails) => void',
+      description: 'Called on every move.',
+    },
+    {
+      name: 'onValueCommitted',
+      type: '(value, eventDetails: Slider.Root.CommitEventDetails) => void',
+      description: 'Called once, when people let go or finish a key press.',
+    },
+    { name: 'min', type: 'number', default: '0', description: 'The start of the range.' },
+    { name: 'max', type: 'number', default: '100', description: 'The end of the range.' },
+    {
+      name: 'step',
+      type: 'number',
+      default: '1',
+      description: 'How far one arrow key moves the thumb.',
+    },
+    {
+      name: 'largeStep',
+      type: 'number',
+      default: '10',
+      description: 'How far Shift with an arrow, or Page Up and Page Down, move the thumb.',
+    },
+    {
+      name: 'minStepsBetweenValues',
+      type: 'number',
+      default: '0',
+      description: 'The smallest gap between the ends of a range, in steps.',
+    },
+    {
+      name: 'thumbCollisionBehavior',
+      type: "'push' | 'swap' | 'none'",
+      default: "'push'",
+      description: 'What happens when one thumb of a range reaches the other.',
+    },
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'Which way the track runs.',
+    },
+    {
+      name: 'getAriaLabel',
+      type: '(index: number) => string',
+      description: 'Names each thumb for screen readers, when there is no label.',
+    },
+    {
+      name: 'format',
+      type: 'Intl.NumberFormatOptions',
+      description: 'How SliderValue and screen readers write the value, such as a percentage.',
+    },
+    {
+      name: 'locale',
+      type: 'Intl.LocalesArgument',
+      description: 'The language for the format. By default, the browser language.',
+    },
+    {
+      name: 'thumbAlignment',
+      type: "'center' | 'edge' | 'edge-client-only'",
+      default: "'edge'",
+      description:
+        'edge keeps the thumbs inside the ends of the track. center lets them hang over.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the value is sent under when the form is submitted.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the slider and dims it to 64%.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      description: 'A label and a SliderValue, rendered above the track.',
+    },
+  ]}
+/>
+
+It also takes `form` from Base UI.
+
+<AttributesTable
+  rows={[
+    { name: 'data-orientation', description: 'horizontal or vertical.' },
+    { name: 'data-dragging', description: 'While people drag a thumb.' },
+    { name: 'data-disabled', description: 'While disabled.' },
+    {
+      name: 'data-valid, data-invalid, data-touched, data-dirty, data-focused',
+      description: 'Inside a Field, by validation and focus state.',
+    },
+  ]}
+/>
+
+### SliderValue
+
+The value as text. Renders the Base UI `Slider.Value` on an `<output>`, so a screen reader can read it.
+
+<PropsTable
+  rows={[
+    {
+      name: 'children',
+      type: '(formattedValues: readonly string[], values: readonly number[]) => ReactNode',
+      description: 'Your own way to write the value, such as €20 – €80 for a range.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the value classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'On the parts. slider-control, -track, -indicator, -thumb and -value. The root has none.',
+    },
+    { name: 'data-index', description: 'On each thumb. Its place in the value array.' },
+  ]}
+/>
+
+## Examples
+
+For a label that screen readers announce, wrap the slider in a `Field` with a `FieldLabel`. The [Field page](/docs/field#slider) shows how.
+
+### With label and value
+
+<Example name="slider-2" />
+
+### Range
+
+<Example name="slider-7" />
+
+### Steps
+
+Boxes hold 10 units, so the value moves in tens with `step`. `largeStep` sets the jump for Page Up, Page Down and Shift with an arrow key, here a pallet of 50.
+
+<Example name="slider-24" />
+
+### Vertical
+
+<Example name="slider-17" />
+
+### In a form
+
+Move the thumbs and press Submit to see what the form sends.
+
+<Example name="slider-23" />
+
+### Disabled
+
+<Example name="slider-3" />
+
+### With reference labels
+
+<Example name="slider-4" />
+
+### With ticks
+
+<Example name="slider-5" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Number field', href: '/docs/number-field' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Meter', href: '/docs/meter' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Slider',
+          href: 'https://base-ui.com/react/components/slider',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'The Paper inspector look: a 12 px pill track, a 20 × 14 pill thumb and a gray fill instead of a blue one. Earlier the same day: first release, with the slider, its track, indicator, thumbs and value.',
+    },
+  ]}
+/>

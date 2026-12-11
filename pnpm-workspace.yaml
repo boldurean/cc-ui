@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+  # Cloudflare's Workers runtime: its install script sets up the local binary the Vite plugin runs.
+  workerd: true
+minimumReleaseAge: 4320 # 3 days
+# Official Cloudflare packages for the Vite plugin 2 and cf, newer than three days when added
+# (owner, 10 December 2026). Every other package still waits three days.
+minimumReleaseAgeExclude:
+  - '@cloudflare/*'
+  - miniflare
+  - workerd
+  - cf

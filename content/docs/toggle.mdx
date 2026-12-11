@@ -1,0 +1,316 @@
+---
+title: Toggle
+description: A toggle is a button that stays pressed until people press it again.
+---
+
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from 'lucide-react';
+import { Toggle } from '../../registry/default/ui/toggle';
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+  ToggleGroupSeparator,
+} from '../../registry/default/ui/toggle-group';
+
+<Example name="toggle-1" />
+
+People meet toggles in toolbars, editors and filter rows, where one press turns a view or a format on. Every toggle is made of three parts.
+
+- **Variant.** Whether the toggle has an edge. Default has none, outline has one.
+- **Label.** A word or an icon that names what is on while the toggle is pressed.
+- **State.** Pressed or not. The pressed toggle keeps a gray fill, so people see at a glance what is on.
+
+Every variant comes in three sizes, 28, 32 and 36 px tall.
+
+## Best practices
+
+**Use a toggle for something people see change at once.** Bold text, a pinned order, a grid view. The toggle and the thing it changes sit side by side, so the press explains itself. For a setting that is saved, use a switch. For a choice that is sent with a form, use a checkbox.
+
+**Use a button for a one-off action.** Refresh and Export are done the moment they run. A toggle that stays pressed after them tells people a mode is now on, and they look for what changed.
+
+**Keep the label the same in both states.** The gray fill shows that the toggle is on, and a screen reader says pressed. When the label flips from Show to Hide, people can't tell whether the word names the state or the action.
+
+**Give an icon toggle a name.** An icon has no words for a screen reader to read. Pass `aria-label`, and add a tooltip when the icon is not one that everyone knows.
+
+**Use a toggle group when only one can be on.** Three loose toggles for left, center and right can all be pressed at once, which makes no sense. A toggle group lets the press on one release the others.
+
+<DoDont>
+  <Dont>
+    <div className="flex items-center gap-1">
+      <Toggle aria-label="Align left" variant="outline" defaultPressed>
+        <AlignLeftIcon />
+      </Toggle>
+      <Toggle aria-label="Align center" variant="outline" defaultPressed>
+        <AlignCenterIcon />
+      </Toggle>
+      <Toggle aria-label="Align right" variant="outline">
+        <AlignRightIcon />
+      </Toggle>
+    </div>
+  </Dont>
+  <Do>
+    <ToggleGroup defaultValue={['left']} variant="outline">
+      <ToggleGroupItem aria-label="Align left" value="left">
+        <AlignLeftIcon />
+      </ToggleGroupItem>
+      <ToggleGroupSeparator />
+      <ToggleGroupItem aria-label="Align center" value="center">
+        <AlignCenterIcon />
+      </ToggleGroupItem>
+      <ToggleGroupSeparator />
+      <ToggleGroupItem aria-label="Align right" value="right">
+        <AlignRightIcon />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  </Do>
+</DoDont>
+
+## Content
+
+People read the label to know what is on. A clear label saves them a press to find out.
+
+**Name what becomes true.** Bold, Pinned, In stock only. People press to turn that thing on, so the label reads as the state, not as a command.
+
+**Keep labels to one or two words.** Toggles sit in rows. A short label keeps the row on one line, even on a phone.
+
+**Pick icons people already know.** A bold B, a pin, a grid. If you have to explain the icon, use a word instead, or add a tooltip.
+
+**Use sentence case and no full stop.** A label is a name, not a sentence.
+
+## Variants
+
+The variant tells people whether the toggle belongs to a row of tools or stands on its own.
+
+- **Default.** No edge, and no fill until it is pressed or hovered. Use it in toolbars, where an edge around every tool would turn the row into noise.
+- **Outline.** A 1 px edge and a light shadow, like an outline button. Use it when the toggle stands alone, so people see that it can be pressed.
+
+**Pick the size by the space around it.** Small fits dense tables and toolbars, the default fits most rows, large sits next to large inputs and buttons.
+
+## Behavior
+
+A toggle should feel like a light switch. It changes the moment people press it and stays that way.
+
+**Change on press, with no delay.** The fill appears in the same frame as the press. Space and Enter press it from the keyboard, because it is a native button.
+
+**Keep the pressed state in view.** A pressed toggle keeps a gray fill until it is pressed again. Hover shows a lighter gray, so people never confuse hovering with pressing.
+
+**Show focus only to keyboard users.** People who move with Tab need to see where they are. Keyboard focus draws a 2 px Azure ring with a 1 px gap.
+
+**Dim what people can't use.** A disabled toggle fades to 64% and ignores the pointer, so it never pretends to work.
+
+**Grow on small screens.** Below 640 px every size goes one step up, to 32, 36 and 40 px tall, and the label grows to 16 px, so iOS never zooms the page.
+
+<Callout>
+  On touch screens every toggle has an invisible hit area of at least 44 × 44 px, even the small
+  one. It looks the same, but a thumb finds it the first time.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Default',
+      description: 'No edge and no fill at rest. Accent fill on hover.',
+    },
+    {
+      name: 'Outline',
+      description: '1 px input edge on the background, a light shadow and a 1 px inner edge below.',
+    },
+    {
+      name: 'Pressed',
+      description: 'Input fill at 64%. The outline shadow drops away.',
+    },
+    { name: 'Radius', description: '10 px, 8 px on the small size.' },
+    {
+      name: 'Focus',
+      description: '2 px Azure ring with a 1 px gap in the background color. Keyboard only.',
+    },
+    { name: 'Disabled', description: 'Opacity 64%. Ignores the pointer.' },
+    {
+      name: 'Heights',
+      description:
+        '28, 32 and 36 px. Below 640 px: 32, 36 and 40 px. Touch hit area at least 44 × 44 px.',
+    },
+    {
+      name: 'Icon',
+      description: '16 px, 18 px below 640 px, at 80% opacity.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the toggle, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="toggle" dependencies={['@base-ui/react', 'class-variance-authority', 'cn']} />
+
+## Usage
+
+Import the toggle and give it a label or an icon with `aria-label`.
+
+<Snippet name="toggle-usage" title="pin-order.tsx" highlight={[5]} />
+
+## Anatomy
+
+A toggle renders one native `<button>`. It has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'toggle',
+    note: 'Base UI Toggle, your label or icon inside',
+  }}
+/>
+
+- **Root.** The Base UI `Toggle` on a native `<button>` with `aria-pressed`. Space, Enter, focus and the pressed state come from it.
+- **Content.** Your `children`: a label, an icon, or both. The toggle sizes an icon to 16 px, 18 px below 640 px.
+
+## API reference
+
+### Toggle
+
+The whole component. Renders the Base UI `Toggle`, so it takes every Base UI and native button prop too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'outline'",
+      default: "'default'",
+      description: 'Whether the toggle has an edge. Variants says when to use each.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: 'sm 28, default 32, lg 36 px tall, one step up below 640 px.',
+    },
+    {
+      name: 'pressed',
+      type: 'boolean',
+      description: 'Whether the toggle is on. Use it with onPressedChange to control the toggle.',
+    },
+    {
+      name: 'defaultPressed',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the toggle starts on, when you do not control it.',
+    },
+    {
+      name: 'onPressedChange',
+      type: '(pressed: boolean, eventDetails: Toggle.ChangeEventDetails) => void',
+      description: 'Called when the toggle is pressed or released.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      description: 'Names the toggle inside a toggle group. Outside a group it does nothing.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the toggle and dims it to 64%.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with toggle behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Set to false when render gives something that is not a button. Base UI then adds the role and the keyboard.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the variant classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. toggle on the root.' },
+    { name: 'data-pressed', description: 'While the toggle is on. Set by Base UI.' },
+    { name: 'data-disabled', description: 'While disabled. Set by Base UI.' },
+  ]}
+/>
+
+### toggleVariants
+
+The look of the toggle without its behavior. It takes `variant` and `size`, with the same values and defaults as Toggle. Toggle group uses it through Toggle, so the two always match.
+
+## Examples
+
+### Outline
+
+<Example name="toggle-2" />
+
+### With icon
+
+<Example name="toggle-3" />
+
+### Small size
+
+<Example name="toggle-4" />
+
+### Large size
+
+<Example name="toggle-5" />
+
+### Disabled
+
+<Example name="toggle-6" />
+
+### Icon group
+
+Three toggles that each stand on their own. Any of them can be on, so they need no group.
+
+<Example name="toggle-7" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Toggle group', href: '/docs/toggle-group' },
+        { label: 'Switch', href: '/docs/switch' },
+        { label: 'Checkbox', href: '/docs/checkbox' },
+        { label: 'Button', href: '/docs/button' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Toggle',
+          href: 'https://base-ui.com/react/components/toggle',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Toggle.',
+    },
+  ]}
+/>

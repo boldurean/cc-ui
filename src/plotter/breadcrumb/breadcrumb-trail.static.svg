@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="breadcrumb-static-cc-breadcrumb-title" aria-describedby="breadcrumb-static-cc-breadcrumb-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="breadcrumb-static-cc-breadcrumb-title">Where this page sits, and the way back up</title>
+  <desc id="breadcrumb-static-cc-breadcrumb-desc">A breadcrumb drawn flat above its page: Home, Orders, Order 4821, Parts. The steps above are links in muted ink, chevrons separate them, and the last step, Parts, is the current page and not a link. A press on Orders goes back up: Orders becomes the page, and the trail ends there.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/breadcrumb.tsx and the page anatomy (link, separator, current page, ellipsis). Links rest in muted ink, the current page in the full text color. The page under the trail is drawn as its title and placeholder rows. Still: the deep trail with its parts named.</metadata>
+  <g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="150" y="172" font-size="11" opacity="0.5" text-anchor="start">Home</text>
+      </g>
+      <path d="M184.14 165L187.14 168L184.14 171" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="196.64" y="172" font-size="11" opacity="0.5" text-anchor="start">Orders</text>
+      </g>
+      <path d="M243.1 165L246.1 168L243.1 171" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="255.6" y="172" font-size="11" opacity="0.5" text-anchor="start">Order 4821</text>
+      </g>
+      <path d="M320.54 165L323.54 168L320.54 171" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="333.04" y="172" font-size="11" opacity="0.72" text-anchor="start">Parts</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="150" y="206" font-size="12" opacity="0.72" text-anchor="start">Parts</text>
+      </g>
+      <path d="M150 228H410" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M150 250H370" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M150 272H390" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="215.12" y="138" font-size="10" opacity="0.5" text-anchor="middle">Link</text>
+      </g>
+      <path d="M215.12 143V158" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="244.6" y="124" font-size="10" opacity="0.5" text-anchor="middle">Separator</text>
+      </g>
+      <path d="M244.6 129V158" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="348.44" y="138" font-size="10" opacity="0.5" text-anchor="middle">Current page</text>
+      </g>
+      <path d="M348.44 143V158" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+  </g>
+</svg>

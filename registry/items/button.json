@@ -1,0 +1,14 @@
+{
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Starts an action. Seven variants, three sizes and a pending state.",
+  "dependencies": ["class-variance-authority", "cn"],
+  "registryDependencies": ["@cc/style", "@cc/engine", "@cc/loader"],
+  "files": [
+    {
+      "path": "registry/default/ui/button.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+---
+title: Breadcrumb
+description: A breadcrumb shows where a page sits in the site and leads back up in one press.
+---
+
+<Example name="breadcrumb-1" />
+
+People meet breadcrumbs at the top of a page deep in a hierarchy, such as one order's parts. Every breadcrumb is made of four parts.
+
+- **Link.** A page above this one. Choosing it goes back there.
+- **Separator.** The mark between two steps, a chevron by default.
+- **Current page.** The last step. It names the page people are on and is not a link.
+- **Ellipsis.** An optional stand-in for steps in the middle, when the trail is too long to show in full.
+
+## Best practices
+
+**Use a breadcrumb when pages nest three levels or more.** Deep in a hierarchy people lose track of where they are. The trail tells them, and each step takes them back up without the browser's Back button.
+
+**Don't use a breadcrumb for steps in a task.** A breadcrumb shows where a page sits, not what people did before it. A checkout or a wizard needs its own step indicator.
+
+**Put it at the top, above the page title.** People look there first when they land on a page from a search or a link. The last step and the title then read as one.
+
+**Make every step a link except the last.** People expect each name above the current page to take them there. The current page is already open, so it stays plain text.
+
+**Collapse the middle of a long trail.** Keep the first step and the last two in view, and put the rest behind an ellipsis that opens a [menu](/docs/menu). The trail stays on one line and people can still reach every level.
+
+**Collapse sooner on a phone.** A trail that wraps onto two lines reads as two trails. On a narrow screen, keep the first step and the current page in view, and put every step between them behind the ellipsis.
+
+<Callout tone="developer">
+  The breadcrumb never collapses by itself. You choose which steps sit behind `BreadcrumbEllipsis`
+  at each width, and which stay in the list.
+</Callout>
+
+## Content
+
+**Use the page titles as they are.** When the step says Order 4821 and the page heading says Order 4821, people know they landed where they meant to.
+
+**Keep each step short.** One to three words. A long trail wraps to a second line on a phone, and people then read it as two trails.
+
+## Variants
+
+- **Chevron.** The default separator. It points down the hierarchy, and flips in right-to-left languages.
+- **Custom separator.** Pass any children to `BreadcrumbSeparator`, such as a slash. Keep one separator style across the product.
+- **Collapsed.** An ellipsis in a ghost icon button stands in for the middle steps and opens them in a menu.
+
+## Behavior
+
+**Darken a link under the pointer.** Steps rest in muted ink so the page title stays the loudest text. A link turns to the full text color on hover, so people see it is a link before they press.
+
+**Wrap instead of cutting.** On a narrow screen the trail wraps onto a new line. Every step stays readable, and long words break rather than spill out.
+
+**Read as one list.** A screen reader announces the breadcrumb as a navigation landmark with an ordered list, and the current page with `aria-current="page"`. Separators are hidden from it, so people hear the steps and not the marks between them.
+
+<Callout tone="important">
+  `BreadcrumbEllipsis` hides its own More label from screen readers. When it sits in a menu trigger,
+  give the trigger an `aria-label`, such as Show hidden pages in the first example, or the button
+  has no name.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Text',
+      description: '14 px. Steps in muted ink, the current page in the full text color.',
+    },
+    {
+      name: 'Gap',
+      description: '6 px between steps and separators, 10 px from 640 px wide.',
+    },
+    { name: 'Separator', description: 'A 16 px chevron at 80% opacity.' },
+    { name: 'Ellipsis', description: 'A 16 px three-dot icon.' },
+    {
+      name: 'Hover',
+      description: 'Links change to the full text color, with a color transition.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the breadcrumb, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="breadcrumb" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. Put a `BreadcrumbSeparator` between items, and end with a `BreadcrumbPage`.
+
+<Snippet name="breadcrumb-usage" title="order-trail.tsx" highlight={[22]} />
+
+## Anatomy
+
+The breadcrumb renders plain HTML: a landmark, an ordered list and one item per step. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'nav',
+    slot: 'breadcrumb',
+    note: 'aria-label="breadcrumb"',
+    children: [
+      {
+        tag: 'ol',
+        slot: 'breadcrumb-list',
+        children: [
+          {
+            tag: 'li',
+            slot: 'breadcrumb-item',
+            children: [{ tag: 'a', slot: 'breadcrumb-link' }],
+          },
+          { tag: 'li', slot: 'breadcrumb-separator', note: 'aria-hidden' },
+          {
+            tag: 'li',
+            slot: 'breadcrumb-item',
+            children: [{ tag: 'span', slot: 'breadcrumb-ellipsis', note: 'optional' }],
+          },
+          {
+            tag: 'li',
+            slot: 'breadcrumb-item',
+            children: [{ tag: 'span', slot: 'breadcrumb-page', note: 'aria-current="page"' }],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Root.** A `<nav>` with `aria-label="breadcrumb"`, so screen readers list it with the page's landmarks.
+- **List.** An `<ol>`, because the order of the steps carries meaning.
+- **Item.** One `<li>` per step. It holds a link, the current page or the ellipsis.
+- **Link.** An `<a>` by default. Pass `render` to use your router's link.
+- **Separator.** Its own `<li>` with `role="presentation"`, hidden from screen readers.
+- **Current page.** A `<span>` with `aria-current="page"`.
+
+## API reference
+
+The breadcrumb is plain HTML, not a Base UI component. Every part takes the native props of the element it renders, and `className`, merged after its own classes.
+
+### Breadcrumb
+
+The landmark. Renders a `<nav>` with `aria-label="breadcrumb"`. Pass your own `aria-label` to name it in another language.
+
+### BreadcrumbList
+
+The trail. Renders an `<ol>` that wraps on narrow screens.
+
+### BreadcrumbItem
+
+One step. Renders an `<li>`.
+
+### BreadcrumbLink
+
+A step above the current page. Renders an `<a>` with the Base UI `useRender` hook, so it can become your router's link.
+
+<PropsTable
+  rows={[
+    {
+      name: 'href',
+      type: 'string',
+      description: 'Where the step leads.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: "Renders another element with the link's look, such as your router's Link.",
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the link classes.',
+    },
+  ]}
+/>
+
+### BreadcrumbPage
+
+The page people are on. Renders a `<span>` with `aria-current="page"`, in the full text color.
+
+### BreadcrumbSeparator
+
+The mark between two steps. Renders an `<li>` with `role="presentation"` and `aria-hidden`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'children',
+      type: 'ReactNode',
+      default: '<ChevronRight />',
+      description:
+        'The mark. A chevron that flips in right-to-left languages, unless you pass another.',
+    },
+  ]}
+/>
+
+### BreadcrumbEllipsis
+
+A stand-in for hidden steps. Renders a `<span>` with a 16 px three-dot icon. It is hidden from screen readers, so label the button around it.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. breadcrumb, breadcrumb-list, breadcrumb-item, breadcrumb-link, breadcrumb-page, breadcrumb-separator and breadcrumb-ellipsis.',
+    },
+  ]}
+/>
+
+## Examples
+
+### With custom separator
+
+<Example name="breadcrumb-2" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Menu', href: '/docs/menu' },
+        { label: 'Pagination', href: '/docs/pagination' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'useRender',
+          href: 'https://base-ui.com/react/utils/use-render',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the breadcrumb with its list, item, link, page, separator and ellipsis parts.',
+    },
+  ]}
+/>

@@ -1,0 +1,14 @@
+{
+  "name": "fieldset",
+  "type": "registry:ui",
+  "title": "Fieldset",
+  "description": "Groups related fields under one legend, and can disable them all at once.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/fieldset.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

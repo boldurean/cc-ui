@@ -1,0 +1,14 @@
+{
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "A table lines up records in rows and columns, so people can scan and compare them.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/table.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Holds the shape of content while it loads, with a soft shimmer that moves across every block at once.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/skeleton.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

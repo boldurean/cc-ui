@@ -1,0 +1,14 @@
+{
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Divides content into groups with a thin line that screen readers announce.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/separator.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

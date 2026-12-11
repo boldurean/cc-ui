@@ -1,0 +1,579 @@
+---
+title: Select
+description: A select lets people pick one option from a short list that opens over the page.
+---
+
+<Example name="select-1" />
+
+People meet selects in forms and settings, wherever a value comes from a short, fixed list, such as a priority or a country. Every select is made of three parts.
+
+- **Trigger.** The button that shows the current value and opens the list.
+- **Popup.** The list of options. By default it opens with the current option right over the trigger.
+- **Item.** One option, with a tick while it is picked.
+
+Long lists can split into groups with small gray labels. The trigger comes in three sizes, 28, 32 and 36 px tall.
+
+## Best practices
+
+**Use a select for a short, fixed list.** People open it, see every option and pick one. For two to five options that people should compare, a [radio group](/docs/radio-group) shows them all without a press. For a list too long to scan, a [combobox](/docs/combobox) lets people type.
+
+**Show a value from the start.** When one answer is the usual one, make it the default. When there is no good default, show a placeholder that asks, such as Select a priority, so people see the field is still open.
+
+**Give the select a visible label.** Put it in a `Field` with a `FieldLabel`, or give it a `SelectLabel`. A trigger that only shows Normal does not say what is normal.
+
+**Use a menu for actions.** A select holds a value. When the options do something, such as Export or Delete, use a [menu](/docs/menu).
+
+**Don't use a select to switch between views.** A select hides its choices until people press it. When a few views fit side by side, [tabs](/docs/tabs) show them all and switch in one press.
+
+<Callout tone="developer">
+  Pass the options to `items` on the root as well. `SelectValue` then shows the label of the picked
+  option, such as Normal, and not its raw value, before the popup has ever opened.
+</Callout>
+
+## Content
+
+**Name the setting in the label.** Priority, Country, Delivery. The label is a noun people can scan.
+
+**Keep options short and alike.** Low, Normal, High, Urgent. Options of the same shape are easier to compare, and they fit the trigger without being cut off.
+
+**Order options the way people think of them.** From low to high, from small to large, or from A to Z. Put the most common first only when there is no natural order.
+
+**Use sentence case and no full stops.** An option is a name, not a sentence.
+
+**Explain the options under the select, not inside them.** When people need help to choose, add one short line in a `FieldDescription` below the trigger. The options stay short enough to compare, and the help stays in view while the list is closed.
+
+## Variants
+
+- **Over the trigger.** The default. The list opens with the picked option right where the trigger was, so people's eyes do not move.
+- **Under the trigger.** `alignItemWithTrigger={false}` on `SelectPopup` opens the list below the trigger, as a dropdown. Use it for several picks and for selects near the bottom of a page.
+- **Multiple.** `multiple` lets people pick several options. Show them in the trigger with a function as the children of `SelectValue`.
+- **With icons.** An icon in the trigger or in each option, when it helps people tell options apart faster than words.
+- **Grouped.** `SelectGroup` with a `SelectGroupLabel`, and a `SelectSeparator` between groups, for a list that mixes kinds of things.
+
+**Pick the size by the space, not by importance.** Set `size` on `SelectTrigger`. Small fits toolbars and dense tables, default fits forms, large fits one choice on its own.
+
+## Behavior
+
+A select should feel like a native menu. It opens where people look and closes as soon as they pick.
+
+**Open on a press or from the keyboard.** A press on the trigger opens the list. With focus on the trigger, Enter, Space and the arrow keys open it too.
+
+**Find an option by typing.** While the list is open, typing the first letters jumps to the option that starts with them. Up and Down move one option at a time. Enter or Space picks, Escape closes without a change.
+
+**Close on a pick.** A single select closes as soon as people pick, and focus goes back to the trigger. A multiple select stays open, so people can pick several options in a row.
+
+**Keep the page still while the list is open.** The page behind does not scroll, and a press outside only closes the list. Set `modal={false}` to keep the page usable.
+
+**Scroll a long list with arrows.** When the list is taller than the screen, arrows at the top and the bottom scroll it while the pointer rests on them.
+
+**Grow on small screens.** Below 640 px the trigger is one step taller, items grow from 28 to 32 px, and the text grows to 16 px, so iOS never zooms the page.
+
+<Callout>
+  On touch screens the trigger has an invisible hit area of at least 44 px high, even at the small
+  size.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Trigger',
+      description:
+        '28, 32 and 36 px tall, at least 144 px wide. Below 640 px: 32, 36 and 40 px. 1 px input edge, radius lg (10 px), a soft shadow.',
+    },
+    {
+      name: 'Popup',
+      description:
+        'Popover fill, 1 px edge, radius lg (10 px), a large soft shadow, 4 px of padding. At least as wide as the trigger.',
+    },
+    {
+      name: 'Item',
+      description:
+        '28 px tall, 32 px below 640 px. Radius sm (6 px). A 16 px column for the tick. Accent fill while highlighted.',
+    },
+    { name: 'Group label', description: '12 px, medium weight, muted foreground.' },
+    {
+      name: 'Focus',
+      description: 'Edge in the ring color and a 3 px ring at 24%. Keyboard only.',
+    },
+    { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
+    { name: 'Disabled', description: 'Opacity 64%.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the select, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install
+  item="select"
+  dependencies={['@base-ui/react', 'class-variance-authority', 'cn', 'lucide-react']}
+/>
+
+## Usage
+
+Import the parts. Pass the options to `items` on the root and render a `SelectItem` for each in the popup.
+
+<Snippet
+  name="select-usage"
+  title="ticket-priority.tsx"
+  highlight={[20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}
+/>
+
+## Anatomy
+
+The root renders nothing. The trigger renders in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'select-trigger',
+    note: 'in place',
+    children: [
+      { tag: 'span', slot: 'select-value' },
+      { tag: 'span', slot: 'select-icon', note: 'the chevrons' },
+    ],
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'select-positioner',
+    note: 'in a portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'select-popup',
+        children: [
+          { tag: 'div', slot: 'select-scroll-up-arrow', note: 'only when it can scroll' },
+          {
+            tag: 'div',
+            slot: 'select-list',
+            note: 'role="listbox", inside the popup frame',
+            children: [
+              {
+                tag: 'div',
+                slot: 'select-group',
+                note: 'optional',
+                children: [
+                  { tag: 'div', slot: 'select-group-label' },
+                  { tag: 'div', slot: 'select-item', note: 'role="option"' },
+                ],
+              },
+              { tag: 'div', slot: 'select-separator', note: 'optional' },
+            ],
+          },
+          { tag: 'div', slot: 'select-scroll-down-arrow', note: 'only when it can scroll' },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `Select.Trigger` on a `<button>`. It shows the value and carries a hidden input that sends the value with the form.
+- **Value.** The Base UI `Select.Value`. It shows the label of the picked option, or the placeholder in a muted color.
+- **Popup.** The Base UI `Select.Popup` in a positioner that keeps it over or under the trigger and inside the screen.
+- **List.** The Base UI `Select.List` inside the popup frame. It scrolls when it is long.
+- **Item.** The Base UI `Select.Item`, with a `Select.ItemIndicator` that draws the tick and a `Select.ItemText` for the label.
+
+## API reference
+
+### Select
+
+The root. It renders nothing and holds the value and the open state. It is the Base UI `Select.Root`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'items',
+      type: 'readonly { label: ReactNode, value: any }[] | Record<string, ReactNode>',
+      description: 'The options, so SelectValue can show the label of the picked one.',
+    },
+    {
+      name: 'value',
+      type: 'any | any[] | null',
+      description:
+        'The picked value, or values with multiple. Use it with onValueChange to control the select.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'any | any[] | null',
+      description: 'The value the select starts with, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value, eventDetails: Select.Root.ChangeEventDetails) => void',
+      description: 'Called when people pick an option.',
+    },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description: 'Lets people pick several options. The value becomes an array.',
+    },
+    {
+      name: 'itemToStringLabel',
+      type: '(value) => string',
+      description: 'Turns an object value into the text in the trigger.',
+    },
+    {
+      name: 'itemToStringValue',
+      type: '(value) => string',
+      description: 'Turns an object value into the text sent with the form.',
+    },
+    {
+      name: 'isItemEqualToValue',
+      type: '(itemValue, value) => boolean',
+      description: 'Tells whether an option is the picked one, when they are not the same object.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the list is open. Use it with onOpenChange to control it.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the list starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Select.Root.OpenChangeEventDetails) => void',
+      description: 'Called when the list opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'modal',
+      type: 'boolean',
+      default: 'true',
+      description: 'Locks page scroll and blocks presses outside while the list is open.',
+    },
+    {
+      name: 'highlightItemOnHover',
+      type: 'boolean',
+      default: 'true',
+      description: 'Moves the highlight with the pointer.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the value is sent under when the form is submitted.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the select and dims it to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the value but does not open.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit until an option is picked.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Select.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+  ]}
+/>
+
+It also takes `id`, `form`, `autoComplete` and `inputRef` from Base UI.
+
+### SelectTrigger
+
+The button that opens the list. Renders the Base UI `Select.Trigger` on a `<button>`, with the chevrons after the children.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: '28, 32 or 36 px tall, one step up below 640 px.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks only the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the trigger classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-popup-open', description: 'While the list is open.' },
+    { name: 'data-popup-side', description: 'The side the list opened on.' },
+    { name: 'data-placeholder', description: 'While no option is picked.' },
+    { name: 'data-pressed', description: 'While the trigger is pressed.' },
+    { name: 'data-disabled, data-readonly, data-required', description: 'By state.' },
+    {
+      name: 'data-valid, data-invalid, data-touched, data-dirty, data-filled, data-focused',
+      description: 'Inside a Field, by validation and focus state.',
+    },
+  ]}
+/>
+
+### SelectValue
+
+The current value in the trigger. Renders the Base UI `Select.Value` on a `<span>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'placeholder',
+      type: 'ReactNode',
+      description: 'What the trigger shows while no option is picked.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode | ((value) => ReactNode)',
+      description:
+        'Your own way to show the value, such as an icon with the label or a count of picks.',
+    },
+  ]}
+/>
+
+### SelectPopup
+
+The list. Renders the portal, the positioner, the Base UI `Select.Popup` and the scroll arrows. Also exported as `SelectContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'alignItemWithTrigger',
+      type: 'boolean',
+      default: 'true',
+      description: 'Opens the list with the picked option over the trigger. false opens it below.',
+    },
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'bottom'",
+      description: 'Where the list opens when it is not over the trigger.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'start'",
+      description: 'How the list lines up with the trigger.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | ((data) => number)',
+      default: '4',
+      description: 'The gap between the trigger and the list, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | ((data) => number)',
+      default: '0',
+      description: 'Moves the list along the trigger, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | RefObject<Element | null> | VirtualElement | (() => Element | VirtualElement | null) | null',
+      description: 'Another element to place the list against.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Select.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes for the list inside the popup frame.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-open, data-closed', description: 'By state.' },
+    {
+      name: 'data-side, data-align',
+      description: 'Where the list sits. data-side is none while it is over the trigger.',
+    },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'While the list animates in or out.',
+    },
+  ]}
+/>
+
+### SelectItem
+
+One option. Renders the Base UI `Select.Item` on a `<div role="option">`, with a tick in front of the children.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description: 'The value this option stands for.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description:
+        'The text people type to jump to the option, when the children are not plain text.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Skips the option with the keyboard and ignores presses.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-selected', description: 'While the option is picked.' },
+    { name: 'data-highlighted', description: 'While the option is highlighted.' },
+    { name: 'data-disabled', description: 'While disabled.' },
+  ]}
+/>
+
+### SelectGroup, SelectGroupLabel and SelectSeparator
+
+`SelectGroup` holds a group of options and `SelectGroupLabel` names it in small gray text. `SelectSeparator` draws a 1 px line between groups.
+
+### SelectLabel
+
+A label for the select, for when it is not in a `Field`. Renders the Base UI `Select.Label`, which names the trigger for screen readers.
+
+### SelectButton and selectTriggerVariants
+
+`SelectButton` is the look of the trigger without its behavior, a `<button>` with the chevrons. Pass it to `render` on a [combobox](/docs/combobox) trigger to make it look like a select. It takes `size` and `render`. `selectTriggerVariants` gives the trigger classes for `size`, and `selectTriggerIconClassName` the chevron classes.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. select-trigger, -value, -icon, -positioner, -popup, -list, -scroll-up-arrow, -scroll-down-arrow, -item, -group, -group-label, -separator, -label and -button.',
+    },
+  ]}
+/>
+
+## Examples
+
+For a label that screen readers announce and a message when the value is wrong, wrap the select in a `Field`. The [Field page](/docs/field#select) shows how.
+
+### Small size
+
+<Example name="select-2" />
+
+### Large size
+
+<Example name="select-3" />
+
+### Disabled
+
+<Example name="select-4" />
+
+### Under the trigger
+
+<Example name="select-5" />
+
+### With groups
+
+<Example name="select-6" />
+
+### With label
+
+<Example name="select-23" />
+
+### Multiple
+
+<Example name="select-7" />
+
+### With icon
+
+<Example name="select-8" />
+
+### Options with icons
+
+<Example name="select-9" />
+
+### With object values
+
+<Example name="select-10" />
+
+### Select button with a combobox
+
+`SelectButton` as the `render` of `ComboboxTrigger` makes a combobox that looks like a select.
+
+<Example name="combobox-18" />
+
+### In a form
+
+`Field` gives the select its label and its error message, and `Form` sends the value. Press Submit to see what the form sends.
+
+<Example name="select-11" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Combobox', href: '/docs/combobox' },
+        { label: 'Radio group', href: '/docs/radio-group' },
+        { label: 'Menu', href: '/docs/menu' },
+        { label: 'Field', href: '/docs/field' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Select',
+          href: 'https://base-ui.com/react/components/select',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the select with its trigger, value, popup, item, group, label and button parts.',
+    },
+  ]}
+/>

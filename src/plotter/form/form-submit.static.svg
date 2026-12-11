@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="form-static-cc-form-title" aria-describedby="form-static-cc-form-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="form-static-cc-form-title">Checked on submit, focus to the first problem</title>
+  <desc id="form-static-cc-form-desc">A form drawn flat: three fields and a submit button, 16 px apart. Pressing submit checks every field at once. The first and the third fail: each adds its error row under its control, which pushes everything below it down, and focus moves up to the first field that failed.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/form.tsx (Base UI Form, validationMode onSubmit by default, focus to the first invalid field) and the page’s layout advice (flex-col gap-4). Field: label text-sm/4, gap-2, input 36 R10. Error gap 8 + text-xs/4. Focus ring drawn as a secondary outline 3 px out, R13. The arrow shows where focus moves. It is not a pointer path. Form 280 px wide. Scale 1 px = 0.7 units. Still: ready to send. References: the Field hero (the error joins the column).</metadata>
+  <g>
+    <g>
+      <path d="M182 112.83h50.4" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M182 119.96h50.4" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="182" y="127.6" width="196" height="25.2" rx="7" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M191.1 136.63h84" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M191.1 143.76h84" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M182 166.03h39.2" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M182 173.16h39.2" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="182" y="180.8" width="196" height="25.2" rx="7" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M191.1 189.83h67.2" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M191.1 196.96h67.2" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M182 219.23h61.6" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M182 226.36h61.6" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="182" y="234" width="196" height="25.2" rx="7" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M191.1 243.03h44.8" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M191.1 250.16h44.8" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <rect x="182" y="270.4" width="92.4" height="25.2" rx="7" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M193.2 279.43h70" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M193.2 286.56h70" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M386 152.8H406M386 164H406M386 206H406M386 217.2H406M386 259.2H406M282.4 270.4H406" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M398 152.8V164M394 156.8l8 -8M394 168l8 -8M398 206V217.2M394 210l8 -8M394 221.2l8 -8M398 259.2V270.4M394 263.2l8 -8M394 274.4l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="406" y="161.9" font-size="10" opacity="0.5" text-anchor="start">16</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="406" y="215.1" font-size="10" opacity="0.5" text-anchor="start">16</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="406" y="268.3" font-size="10" opacity="0.5" text-anchor="start">16</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="286.4" y="286.8" font-size="11" opacity="0.72" text-anchor="start">Ready to send</text>
+      </g>
+    </g>
+  </g>
+</svg>

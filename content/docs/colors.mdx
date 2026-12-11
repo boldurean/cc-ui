@@ -1,0 +1,147 @@
+---
+title: Colors
+description: The colors of CC UI, and the one job each of them does.
+---
+
+CC UI is calm on purpose. Surfaces and text are neutral grays, and one accent, Cobalt, fills the main button and marks what is chosen. Every color has one job, and a part asks for it by that job, never by its shade.
+
+- **Roles.** Named jobs, such as `--foreground` for text or `--primary` for the main action. Parts use roles only.
+- **Palette.** The shades behind the roles: Gray, Cobalt, Azure and Navy in steps from 50 to 950, and Danger from 300 to 700.
+- **Themes.** Light and dark fill the same roles with different shades.
+
+## Best practices
+
+**Fill one button per view.** The main button is the only filled Cobalt button on the screen. When a second button fills, people stop knowing where to press.
+
+**Mark what is chosen in the same Cobalt.** A ticked checkbox, the chosen day, the active tab and a progress fill use the main button's color. One accent across the app reads as one idea, the way a system accent color does. In dark mode the accent is the text color.
+
+**Don't add a second accent.** A different blue for links or highlights makes people ask which blue means what.
+
+**Never say it with color alone.** Some people can't tell red from green, and a screen reader hears no color at all. A red field has an error in words, a green badge has a word in it.
+
+**Keep red for loss.** Danger red marks a delete and an error, nothing else. A red that also means "new" or "brand" teaches people to ignore it.
+
+**Ask for a role, never a shade.** A role turns dark in dark mode and changes with a theme. A hex value or a palette step in a part stays wrong in both.
+
+## Roles
+
+Each role in light, then dark.
+
+<Roles
+  samples={[
+    { role: 'background', kind: 'ground' },
+    { role: 'foreground', kind: 'text' },
+    { role: 'muted-foreground', kind: 'text' },
+    { role: 'card', kind: 'fill' },
+    { role: 'popover', kind: 'fill' },
+    { role: 'border', kind: 'edge' },
+    { role: 'input', kind: 'edge' },
+    { role: 'primary', kind: 'fill' },
+    { role: 'ring', kind: 'ring' },
+    { role: 'destructive', kind: 'tone' },
+    { role: 'success', kind: 'tone' },
+    { role: 'warning', kind: 'tone' },
+  ]}
+/>
+
+<FactsTable
+  columns={['Role', 'Job']}
+  rows={[
+    { name: 'background', description: 'The page. White, gray-950 in dark.' },
+    {
+      name: 'foreground',
+      description: 'Text. gray-900, gray-50 in dark.',
+    },
+    {
+      name: 'muted-foreground',
+      description: 'Quieter text: descriptions and hints. About gray-600, gray-500 in dark.',
+    },
+    {
+      name: 'card',
+      description:
+        'A gray surface, gray-950 at 4% on white. White fields and buttons stand on it as plates.',
+    },
+    {
+      name: 'popover',
+      description: 'Menus, popovers and tooltips. White, so small plates read well.',
+    },
+    {
+      name: 'border, input',
+      description:
+        'Edges: gray-950 at 8% for surfaces, 10% for fields. White at 6% and 8% in dark.',
+    },
+    {
+      name: 'primary',
+      description:
+        'The one accent: the main button and what is chosen, such as ticks, the chosen day, the active tab, meter and progress fills and the default badge. cobalt-800 with a white label. In dark, gray-50 with a navy-950 label.',
+    },
+    { name: 'ring', description: 'Keyboard focus. azure-500, azure-400 in dark.' },
+    {
+      name: 'destructive',
+      description:
+        'Delete and errors. danger-500 for fills, danger-700 for text, danger-300 in dark.',
+    },
+    {
+      name: 'success, warning, info',
+      description:
+        'Status tones for badges and alerts: green, amber and blue at step 500, their text at 700, 400 in dark.',
+    },
+  ]}
+/>
+
+## Palette
+
+- **Gray.** Every surface, edge and text, in 11 steps from `gray-50` to `gray-950`.
+- **Cobalt.** The one accent. `cobalt-800` fills the main button and marks selected states, `cobalt-600` colors the Paper Loader on white.
+- **Azure.** Keyboard focus, and nothing else.
+- **Navy.** The tint behind code in text, and the label of the main button in dark mode.
+- **Danger.** A clear interface red, from `danger-300` to `danger-700`.
+
+<Palette names={['gray', 'cobalt', 'azure', 'navy', 'danger']} />
+
+The brand colors of the logo and of marketing pages stay out of the app. Built from them, screens looked heavy.
+
+## Contrast
+
+**Measure text on the color it sits on.** Text needs 4.5:1 against its real background, not against white. Gray 600 on gray 100 is only 4.46:1, so labels on gray surfaces use gray 700 or darker.
+
+**Pick the step by its job.** Steps 600 and darker carry text on white. Step 500 carries icons, control edges and focus rings, at 3:1. Steps 50 to 400 are fills only.
+
+**Make a control stand out from its surface.** A field, a track or a tab differs from the ground around it by at least 1.2:1. Never put two grays one step apart where they must read as different: skip a step, such as 100 with 300.
+
+<Callout>
+  Field edges stay light, about 1.2:1 on white, so forms look calm. The label above every field
+  carries the meaning. Empty fields and checkboxes read faintly on gray pages as a result.
+</Callout>
+
+## Dark mode
+
+Dark is designed on its own, not inverted. The ground is `gray-950`, text `gray-50`, and edges and fills are white at 4 to 8%. Raised surfaces, such as cards and popovers, are a touch lighter than the page. The main button turns light, `gray-50` with a Navy label, so it still stands out. Quieter text is `gray-500`, 5.1:1 on a card. Red text lightens to `danger-300`, focus to `azure-400`.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Theming', href: '/docs/theming' },
+        { label: 'Accessibility', href: '/docs/accessibility' },
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Badge', href: '/docs/badge' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First version. Cobalt is the one accent: the main button and selected states.',
+    },
+  ]}
+/>

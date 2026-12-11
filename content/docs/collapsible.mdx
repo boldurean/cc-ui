@@ -1,0 +1,292 @@
+---
+title: Collapsible
+description: A collapsible hides extra content behind a button until people ask for it.
+---
+
+import { ChevronDownIcon } from 'lucide-react';
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from '../../registry/default/ui/collapsible';
+
+<Example name="collapsible-1" />
+
+People meet collapsibles where a page keeps a detail out of the way, such as recovery keys, advanced settings or the notes on an order. A collapsible is made of two parts.
+
+- **Trigger.** A button that shows or hides the panel. It says what it will show.
+- **Panel.** The hidden content. It opens under the trigger and pushes the content below it down.
+
+A collapsible has no look of its own. You style the trigger, so it fits where it sits.
+
+## Best practices
+
+**Hide what most people don't need.** A collapsible keeps a page short for the many and gives the few one press to the detail. If most people open it, show the content instead.
+
+**Use an accordion for a list of sections.** A collapsible is one panel on its own. When there are several, one under the other, an [accordion](/docs/accordion) lines them up and can keep one open at a time.
+
+**Keep what people must see in view.** Content behind a press is easy to miss. A required field or a warning never goes in a closed panel.
+
+**Show the state on the trigger.** A chevron that turns over, or a label that changes from Show to Hide, tells people whether the panel is open before they look below.
+
+## Content
+
+**Say what the trigger reveals.** Show recovery keys, Show delivery notes. A label that names the content lets people decide without opening it. More and Details only say that something is hidden.
+
+<DoDont>
+  <Dont>
+    <Collapsible>
+      <CollapsibleTrigger className="inline-flex items-center gap-2 text-sm font-medium">
+        More
+        <ChevronDownIcon className="size-4" />
+      </CollapsibleTrigger>
+    </Collapsible>
+  </Dont>
+  <Do>
+    <Collapsible>
+      <CollapsibleTrigger className="inline-flex items-center gap-2 text-sm font-medium">
+        Show delivery notes
+        <ChevronDownIcon className="size-4" />
+      </CollapsibleTrigger>
+    </Collapsible>
+  </Do>
+</DoDont>
+
+**Start the label with a verb.** Show and Hide say what the press does. People know it acts in place, not that it takes them to another page.
+
+## Behavior
+
+A collapsible opens in place. People stay where they pressed and see the content grow under the trigger.
+
+**Open smoothly, without a jump.** The panel grows from nothing to its full height in 200 ms, and the content below slides down to make room. Closing runs the same way back.
+
+**Let people change their mind.** A second press while the panel is still moving turns it round from where it is. Nothing waits for the motion to end.
+
+**Work the same with a keyboard.** The trigger is a button in the Tab order. Enter and Space open and close the panel. Screen readers hear whether it is expanded, because the trigger carries `aria-expanded`.
+
+<Callout tone="developer">
+  `CollapsibleTrigger` has no classes of its own, so keyboard focus shows the browser's outline.
+  Render it as a [button](/docs/button) with `render`, or add the focus ring classes yourself.
+</Callout>
+
+**Let the browser find hidden text.** A closed panel is not on the page, so find in page skips it.
+
+<Callout tone="developer">
+  Pass `hiddenUntilFound` to the panel to keep it in the page with `hidden="until-found"`. Find in
+  page then searches it and opens the collapsible when it finds a match.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Trigger',
+      description: 'No styles of its own. Style it with className and the data-panel-open state.',
+    },
+    {
+      name: 'Panel',
+      description:
+        'Clips its content and animates its height from 0, 200 ms with the default ease.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the collapsible, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="collapsible" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the three parts. Style the trigger yourself. `data-panel-open` is on it while the panel is open, so the chevron can turn.
+
+<Snippet name="collapsible-usage" title="delivery-notes.tsx" highlight={[10]} />
+
+## Anatomy
+
+A collapsible renders a `<div>` with a `<button>` and the panel inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'collapsible',
+    note: 'Base UI Collapsible.Root',
+    children: [
+      { tag: 'button', slot: 'collapsible-trigger' },
+      { tag: 'div', slot: 'collapsible-panel', note: 'only while open' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Collapsible.Root`. It holds the open state.
+- **Trigger.** The Base UI `Collapsible.Trigger` on a `<button>`. It carries `aria-expanded` and points to the panel.
+- **Panel.** The Base UI `Collapsible.Panel`. It animates its height and leaves the page when closed, unless you keep it mounted.
+
+## API reference
+
+### Collapsible
+
+The root. Renders the Base UI `Collapsible.Root` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the panel is open. Use it with onOpenChange to control it.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the panel starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Collapsible.Root.ChangeEventDetails) => void',
+      description: 'Called when the panel opens or closes.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the trigger, so the panel keeps its state.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same behavior.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'collapsible.' },
+    { name: 'data-open, data-closed', description: 'By state.' },
+  ]}
+/>
+
+### CollapsibleTrigger
+
+The button that shows and hides the panel. Renders the Base UI `Collapsible.Trigger` on a `<button>`, with no classes of its own.
+
+<PropsTable
+  rows={[
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Button, with the trigger behavior.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'The classes of the trigger. It has none by default.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'collapsible-trigger.' },
+    { name: 'data-panel-open', description: 'While the panel is open.' },
+  ]}
+/>
+
+### CollapsiblePanel
+
+The hidden content. Renders the Base UI `Collapsible.Panel` on a `<div>`. Also exported as `CollapsibleContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'hiddenUntilFound',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Keeps the closed panel in the page with hidden="until-found", so find in page can open it. Overrides keepMounted.',
+    },
+    {
+      name: 'keepMounted',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps the closed panel in the page, hidden.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the panel classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'collapsible-panel.' },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'While the panel animates in and out.',
+    },
+    {
+      name: '--collapsible-panel-height',
+      description: 'A CSS variable: the height of the content. The panel animates to it.',
+    },
+  ]}
+/>
+
+### CollapsiblePrimitive
+
+The Base UI `Collapsible` namespace. Every part is wrapped above, so use it for types, such as `CollapsiblePrimitive.Root.ChangeEventDetails`.
+
+## Examples
+
+### Found by search
+
+Press Ctrl+F (⌘F on a Mac) and search the page for "pallet". The browser opens the closed panel that holds it. Set `hiddenUntilFound` on the panel when its text is something people look for.
+
+<Example name="collapsible-2" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [{ label: 'Accordion', href: '/docs/accordion' }],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Collapsible',
+          href: 'https://base-ui.com/react/components/collapsible',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: the collapsible with its trigger and panel.',
+    },
+  ]}
+/>

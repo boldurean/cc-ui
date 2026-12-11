@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="tabs-static-cc-tabs-title" aria-describedby="tabs-static-cc-tabs-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="tabs-static-cc-tabs-title">The underline and the panel follow one tab</title>
+  <desc id="tabs-static-cc-tabs-desc">Tabs drawn flat, underline variant: Details, Parts and History. The underline takes the box of the active tab, its left and its width, 62, 52 or 64 px, and sits on the list’s bottom line. The panel 8 px under that line shows only that tab’s content. The other panels are not on the page.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/tabs.tsx, underline variant, and the p-tabs-2 example (a border-b under the list). Tabs h-7.5 (30 px at sm and up), px 9 px with a 1 px border, gap 2 px, list py 4 px. The 2 px indicator covers the list’s last pixel and the 1 px border, as measured in the browser. Tab widths from Inter Tight 500 at 14 px. Panel content drawn as placeholder lines. The indicator moves and resizes in 200 ms ease-in-out, slowed here for reading, and the panel swaps at once. Scale 1 px = 2 units. Still: Details. References: the Segmented control hero (the thumb takes the chosen box), SRV-07 Rules that resize.</metadata>
+  <g>
+    <rect x="80" y="226" width="400" height="112" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+    <g>
+      <rect x="80" y="140" width="123.66" height="60" rx="16" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <rect x="207.66" y="140" width="104.64" height="60" rx="16" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <rect x="316.3" y="140" width="128.66" height="60" rx="16" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="141.83" y="173.8" font-size="11" opacity="0.72" text-anchor="middle">Details</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="259.98" y="173.8" font-size="11" opacity="0.72" text-anchor="middle">Parts</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="380.63" y="173.8" font-size="11" opacity="0.72" text-anchor="middle">History</text>
+      </g>
+    </g>
+    <path d="M80 210H480" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <g>
+      <rect x="80" y="206" width="123.66" height="4" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <path d="M80 210V206H203.66V210" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M456 210V226M452 214l8 -8M452 230l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="464" y="221.5" font-size="10" opacity="0.5" text-anchor="start">8</text>
+      </g>
+    </g>
+    <g>
+      <path d="M104 252H164M200 252H350" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M104 282H164M200 282H310" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M104 312H164M200 312H380" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g>
+        <path d="M80 132V106M203.66 132V106" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+        <path d="M80 114H132.23M151.43 114H203.66M76 118l8 -8M199.66 118l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+        <g fill="#011749" stroke="none">
+          <text x="141.83" y="117.5" font-size="10" opacity="0.5" text-anchor="middle">62</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

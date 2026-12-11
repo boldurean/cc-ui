@@ -1,0 +1,14 @@
+{
+  "name": "empty",
+  "type": "registry:ui",
+  "title": "Empty",
+  "description": "Tells people why a list or a page is empty and what to do next.",
+  "dependencies": ["class-variance-authority", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/empty.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

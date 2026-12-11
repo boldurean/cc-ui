@@ -1,0 +1,288 @@
+---
+title: Card
+description: A card keeps the content and actions about one thing together on one surface.
+---
+
+<Example name="card-1" />
+
+People meet cards on dashboards, on settings pages and around small forms that stand on their own, such as Create project. A card says: everything in here belongs to one thing. It is made of up to three parts.
+
+- **Header.** A title, a description and an optional action in the top-right corner.
+- **Panel.** The content. A form, a list, a few numbers.
+- **Footer.** The action that finishes the task, or a note about what happens next.
+
+A second layout, the card frame, puts a tinted frame with its own header around one or more cards.
+
+## Best practices
+
+**Give each card one subject.** One project, one order, one group of settings. People read a card as a unit, and expect every field and button in it to act on the same thing.
+
+**Use a table for many records of one kind.** Thirty orders read faster as rows than as thirty cards, because people scan a column from top to bottom. Keep cards for a few subjects of different kinds, and put long lists in a [table](/docs/table).
+
+**Group cards in a frame, never in another card.** A card inside a card draws a second edge and a second shadow, and people lose track of which level they are on. A card frame removes the inner shadows and lines up the corners, so the group reads as one object.
+
+**Don't wrap a whole page in a card.** A card tells people that a few things belong together. One that fills the page groups nothing, and only draws an edge around everything.
+
+**Put the card's main action where people finish.** A form ends with its submit button at the bottom of the panel or in the footer. An action on the whole card, such as Add or Edit, goes in the header action, where people look for it before they start.
+
+**Keep the edge and the shadow as they are.** The card is already lifted from the page by a 1 px edge and a soft shadow. A heavier shadow or a colored edge makes every card on the page compete for the eye.
+
+## Content
+
+The header is read first. It should tell people what the card is about before they read anything else.
+
+**Name the subject in the title.** Billing, Create project, Warehouses. One to three words, in sentence case, without a full stop.
+
+<Callout tone="developer">
+  `CardTitle` renders a `div`, so screen readers don't hear it as a heading. Pass `render={<h2 />}`,
+  or the level that fits the page, so people can jump from card to card.
+</Callout>
+
+**Use the description for what the title can't say.** One sentence: why the card is here, or what changes when people act. Skip it when the title says enough.
+
+**Use the footer note to set expectations.** If the action takes time or cannot be undone, say so next to it, as in This will take a few seconds to complete.
+
+## Variants
+
+A card has no variant prop. It comes in two layouts.
+
+- **Card.** One gray surface with a 1 px edge and a soft shadow, so white fields and buttons stand on it as plates. The default for a single subject.
+- **Card frame.** A tinted frame with a header, around one or more cards. Use it when several cards belong together, or around a table, where the frame's header names the list and holds its action.
+
+## Behavior
+
+A card adjusts its own spacing, so people see clear sections without extra lines.
+
+**Close the gap between parts, keep the edges wide.** The outer padding is 24 px. Between header, panel and footer the gap drops to 16 px, so the parts read as one block inside a generous edge.
+
+<Callout tone="developer">
+  Add `border-b` to `CardHeader` or `border-t` to `CardFooter` to draw a line between sections. The
+  panel then keeps its full padding on that side, so the line gets room around it.
+</Callout>
+
+**Keep the header action in its corner.** `CardAction` sits in the top-right and spans the title and the description, so it stays in the same place however long the description runs.
+
+**Line up corners in a frame.** Cards in a card frame lose their own shadow and light edge, and take the frame's edge instead. The last card shares the frame's 18 px bottom corners. Where a card meets the frame's header or another card, its corners drop to 14 px.
+
+**Keep the card in place while it loads.** An empty gap looks broken, and the page jumps when the card arrives. Show the card and its title at once, with a [skeleton](/docs/skeleton) where the content will be.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Radius',
+      description: '18 px (radius-2xl). In a frame, inner corners are 14 px (radius-xl).',
+    },
+    {
+      name: 'Padding',
+      description: '24 px on every side. 16 px between header, panel and footer.',
+    },
+    {
+      name: 'Edge',
+      description:
+        '1 px border, a soft shadow at 5% and a bottom edge 4% darker. In dark mode a top edge of white at 6%.',
+    },
+    {
+      name: 'Title',
+      description: '18 px, semibold, line height 1. Description 14 px in the muted color.',
+    },
+    {
+      name: 'Card frame',
+      description:
+        'The muted color at 72% behind the cards. Header 16 px top and bottom, 24 px sides, title 14 px semibold.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the card, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="card" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts you need. Every part is optional, so a card can be a panel alone.
+
+<Snippet name="card-usage" title="billing-card.tsx" />
+
+To group cards or give a list a header with an action, wrap them in a card frame. The action sits in the header's top-right.
+
+<Snippet name="card-frame-usage" title="warehouses-card.tsx" highlight={[18, 19, 20, 21, 22]} />
+
+## Anatomy
+
+A card renders a `<div>` with up to three sections inside. A card frame renders a `<div>` around its header and the cards. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'card',
+    note: 'Card',
+    children: [
+      {
+        tag: 'div',
+        slot: 'card-header',
+        note: 'CardHeader',
+        children: [
+          { tag: 'div', slot: 'card-title' },
+          { tag: 'div', slot: 'card-description' },
+          { tag: 'div', slot: 'card-action', note: 'optional' },
+        ],
+      },
+      { tag: 'div', slot: 'card-panel', note: 'CardPanel' },
+      { tag: 'div', slot: 'card-footer', note: 'CardFooter' },
+    ],
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'card-frame',
+    note: 'CardFrame',
+    children: [
+      {
+        tag: 'div',
+        slot: 'card-frame-header',
+        note: 'CardFrameHeader',
+        children: [
+          { tag: 'div', slot: 'card-frame-title' },
+          { tag: 'div', slot: 'card-frame-description' },
+          { tag: 'div', slot: 'card-frame-action', note: 'optional' },
+        ],
+      },
+      { tag: 'div', slot: 'card', note: 'one or more cards' },
+      { tag: 'div', slot: 'card-frame-footer', note: 'optional' },
+    ],
+  }}
+/>
+
+- **Root.** A `<div>` built with the Base UI `useRender` hook. It sets the surface, the edge and the radius.
+- **Header.** A grid. With an action, it gets a second column on the right.
+- **Panel.** The content area. It takes the free height, so footers line up across cards of different length.
+- **Footer.** A row, with its items centered vertically.
+
+## API reference
+
+Every part renders a `<div>` with the Base UI `useRender` hook, so each one takes the same props, plus every native `<div>` prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description:
+        'Renders another element, such as a section, a form or a link, with the same look.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the part classes.',
+    },
+  ]}
+/>
+
+### Card
+
+The surface. Rounded 18 px, with the edge, the shadow and the card colors.
+
+### CardHeader
+
+The top section. Holds `CardTitle`, `CardDescription` and an optional `CardAction`.
+
+### CardTitle
+
+The title. 18 px semibold.
+
+### CardDescription
+
+One sentence under the title, in the muted color.
+
+### CardAction
+
+An action in the header's top-right. It spans the title and the description.
+
+### CardPanel
+
+The content area. Also exported as `CardContent`, for code that comes from shadcn/ui.
+
+### CardFooter
+
+The bottom section, a row with its items centered vertically.
+
+### CardFrame
+
+A tinted frame around a header and one or more cards. It removes the cards' own shadow and lines up their corners. A table with `variant="card"` fits inside it too.
+
+### CardFrameHeader
+
+The frame's header. Holds `CardFrameTitle`, `CardFrameDescription` and an optional `CardFrameAction`.
+
+### CardFrameTitle
+
+The frame's title. 14 px semibold.
+
+### CardFrameDescription
+
+One sentence under the frame's title, in the muted color.
+
+### CardFrameAction
+
+An action in the frame header's top-right, such as Add. Put it after the title and the description.
+
+### CardFrameFooter
+
+The frame's bottom section, under the cards.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. card, card-header, card-title, card-description, card-action, card-panel and card-footer. In a frame: card-frame, card-frame-header, card-frame-title, card-frame-description, card-frame-action and card-frame-footer.',
+    },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Frame', href: '/docs/frame' },
+        { label: 'Empty', href: '/docs/empty' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'useRender',
+          href: 'https://base-ui.com/react/utils/use-render',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: Card and its parts, and the CardFrame layout.',
+    },
+  ]}
+/>

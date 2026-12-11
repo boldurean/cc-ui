@@ -1,0 +1,604 @@
+---
+title: Dialog
+description: A dialog opens a short task over the page and returns people to it when they finish.
+---
+
+<Example name="dialog-1" />
+
+People meet dialogs when a short task needs their full attention for a moment, such as editing a profile or renaming an order. Every dialog is made of four parts.
+
+- **Trigger.** The button that opens the dialog. Its label ends with an ellipsis, because more input follows.
+- **Header.** A title that names the task and an optional description.
+- **Panel.** The content: a form, a summary or text to read. It scrolls when it is long.
+- **Footer.** The actions: a way out and the main action.
+
+A close button sits in the top-right corner by default. The page behind dims, and a press on it closes the dialog.
+
+## Best practices
+
+**Use a dialog for a short task people finish and leave.** A dialog hides the page behind it. That suits a task of a few fields, done in a minute. A task with many steps, or one people need to check against the page, belongs on a page or in a sheet.
+
+**Use an alert dialog for a yes-or-no question.** A dialog closes on a press outside, so a stray press would dismiss the question unanswered. An [alert dialog](/docs/alert-dialog) waits for an answer.
+
+**Guard work people have typed.** A press outside or Escape closes the dialog at once. When it holds a draft, ask before the draft is lost, as the Close confirmation example under Examples shows.
+
+**Keep nested dialogs to one level.** Each dialog on top hides the one behind it, and people lose track of where they are. When a second step needs its own dialog, keep it short and bring people straight back.
+
+**Avoid a second scroll area inside the panel.** The panel already scrolls when the content is long. A list that scrolls on its own inside it catches the wheel, and people can't tell which one will move. Let the list grow and the panel scroll it, or move the task to a page.
+
+## Content
+
+**Name the task in the title.** Rename order, Edit profile. A verb and an object tell people what they are doing, even after they look away.
+
+<Callout tone="developer">
+  `DialogTitle` names the dialog for screen readers through `aria-labelledby`, and
+  `DialogDescription` is read after it. Keep a title in every dialog. Without one, people hear only
+  "dialog" and have to explore to learn what it asks.
+</Callout>
+
+**Use the description for what people need to know first.** One sentence, such as where a change will show. Leave it out when the title says it all.
+
+**Label the main button with the action.** Rename and Save changes say what happens. OK and Done make people read the title again to find out.
+
+<DoDont>
+  <Dont>
+    <Button variant="ghost" size="sm">
+      Cancel
+    </Button>
+    <Button size="sm">OK</Button>
+  </Dont>
+  <Do>
+    <Button variant="ghost" size="sm">
+      Cancel
+    </Button>
+    <Button size="sm">Rename</Button>
+  </Do>
+</DoDont>
+
+**End the trigger label with an ellipsis.** Rename… tells people a dialog will ask for more before anything changes.
+
+## Variants
+
+- **Default footer.** A gray band with an edge on top. It sets the actions apart from the content, and fits most dialogs.
+- **Bare footer.** No band and no edge. It suits a short form, where a band would make the dialog look heavier than the task.
+- **Close button.** On by default, in the top-right corner. It gives people a way out without reading the footer. Turn it off when the footer already has Cancel, so the dialog has one clear exit.
+
+**Fit the width to the content.** The dialog is up to 512 px wide. A short form reads better at 384 px (`sm:max-w-sm`), so the fields don't stretch past what they hold.
+
+## Behavior
+
+A dialog is a short stop. It takes the focus while it is open and gets out of the way the moment people are done.
+
+**Close the way people expect.** A press outside, Escape, the close button and Cancel all close the dialog. People who opened it by mistake leave without thinking.
+
+**Close one layer at a time.** People press Escape to back out of the last thing they opened. When a menu, a popover or a second dialog is open inside the dialog, Escape closes that one first, and the dialog behind stays.
+
+**Let Enter do the main action.** People who type in a field expect Enter to finish the task, as it does in a form on a page. Enter in a text field presses the main button, so nobody has to reach for the pointer.
+
+<Callout tone="developer">
+  Wrap the panel and the footer in a `Form` and give the main button `type="submit"`. Close the
+  dialog in `onSubmit` once the work is saved, with a controlled `open`.
+</Callout>
+
+**Keep focus inside while it is open.** Focus moves to the first field or button in the dialog, and Tab stays inside. When the dialog closes, focus returns to the trigger, so keyboard users carry on where they were.
+
+<Callout tone="developer">
+  If you turn off the close button, keep a `DialogClose` in the footer. Touch screen readers need a
+  button inside the popup to leave it.
+</Callout>
+
+**Scroll the content, not the dialog.** The dialog never grows past the screen. The panel scrolls inside it while the header and the footer stay in place, and a soft fade at the edge shows there is more.
+
+**Open quickly and calmly.** The dialog fades in and grows from 98% in 200 ms. With reduced motion on, it only fades.
+
+**Sit at the bottom on phones.** Below 640 px the dialog sticks to the bottom edge, full width, where a thumb reaches the buttons. The buttons stack, with the main action on top.
+
+**Show which dialog is on top.** When a dialog opens another, the one behind shrinks and fades. People always see which task is in front.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Width',
+      description: 'Up to 512 px, with at least 16 px of space to the screen edge.',
+    },
+    {
+      name: 'Position',
+      description:
+        'Above the middle: the free space above the dialog is a third of the space below it. Below 640 px it sticks to the bottom.',
+    },
+    {
+      name: 'Popup',
+      description: 'Radius 18 px (radius-2xl), a 1 px edge, the popover surface, shadow-lg at 5%.',
+    },
+    {
+      name: 'Close button',
+      description:
+        'A ghost icon button, 32 px from 640 px and 36 px below, 8 px from the corner, so its 10 px radius follows the popup.',
+    },
+    { name: 'Backdrop', description: 'Black at 32% with a small blur (backdrop-blur-sm).' },
+    {
+      name: 'Header',
+      description:
+        '24 px padding, 12 px below when a panel follows. Title 20 px bold, description 14 px in muted ink.',
+    },
+    {
+      name: 'Panel',
+      description:
+        '24 px padding, 4 px on top after a header and 4 px at the bottom before a bare footer. Scrolls inside the popup, with a fade at the edges.',
+    },
+    {
+      name: 'Footer',
+      description:
+        'Default: 16 px top and bottom, 24 px sides, muted at 72% with a 1 px edge on top. Bare: 16 px above (12 px after a panel) and 24 px below.',
+    },
+    {
+      name: 'Motion',
+      description:
+        '200 ms ease-in-out. Opacity from 0 and scale from 0.98. Below 640 px it rises 16 px instead. Reduced motion: opacity only.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the dialog, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="dialog" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. Put the fields in `DialogPanel` and the actions in `DialogFooter`. Both buttons are a `DialogClose`, so the dialog closes on either.
+
+<Snippet name="dialog-usage" title="rename-order.tsx" highlight={[27, 28, 29, 30, 31, 32, 33]} />
+
+## Anatomy
+
+The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'dialog-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      { tag: 'div', slot: 'dialog-backdrop', note: 'dims the page' },
+      {
+        tag: 'div',
+        slot: 'dialog-viewport',
+        note: 'places the popup',
+        children: [
+          {
+            tag: 'div',
+            slot: 'dialog-popup',
+            note: 'role="dialog"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'dialog-header',
+                children: [
+                  { tag: 'h2', slot: 'dialog-title' },
+                  { tag: 'p', slot: 'dialog-description', note: 'optional' },
+                ],
+              },
+              { tag: 'div', slot: 'dialog-panel', note: 'inside a ScrollArea' },
+              {
+                tag: 'div',
+                slot: 'dialog-footer',
+                children: [{ tag: 'button', slot: 'dialog-close', note: 'Cancel' }],
+              },
+              { tag: 'button', note: 'close button, unless showCloseButton is false' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `Dialog.Trigger`. It opens the dialog and gets focus back when it closes.
+- **Backdrop.** Dims the page behind. A press on it closes the dialog.
+- **Viewport.** A full-screen grid that places the popup above the middle, or at the bottom on phones.
+- **Popup.** The Base UI `Dialog.Popup`. It traps focus and carries `role="dialog"`.
+- **Header.** A `<div>` around the title and the description. Base UI links both to the popup, so a screen reader reads them when the dialog opens.
+- **Panel.** A `<div>` inside a `ScrollArea`. It takes the space left between the header and the footer, and scrolls.
+- **Footer.** A `<div>` around the actions. A row on wide screens, a stack on phones.
+- **Close button.** A ghost icon Button with the label Close. It comes last in the popup, so Tab reaches the content first.
+
+## API reference
+
+### Dialog
+
+The root. It renders nothing and holds the open state. It is the Base UI `Dialog.Root`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the dialog is open. Use it with onOpenChange to control the dialog.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the dialog starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Dialog.Root.ChangeEventDetails) => void',
+      description:
+        'Called when the dialog opens or closes. eventDetails.reason says why, such as outside-press or escape-key.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'modal',
+      type: "boolean | 'trap-focus'",
+      default: 'true',
+      description:
+        'true traps focus, locks page scroll and blocks presses outside. trap-focus only traps focus. false leaves the page usable.',
+    },
+    {
+      name: 'disablePointerDismissal',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps the dialog open on a press outside.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Dialog.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+    {
+      name: 'handle',
+      type: 'Dialog.Handle<Payload>',
+      description:
+        'Links the dialog to triggers elsewhere in the tree. Make it with DialogCreateHandle.',
+    },
+    {
+      name: 'triggerId',
+      type: 'string | null',
+      description:
+        'The trigger the dialog belongs to, when you control it and have several triggers.',
+    },
+    {
+      name: 'defaultTriggerId',
+      type: 'string | null',
+      description: 'The trigger the dialog belongs to when it starts open.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode | PayloadChildRenderFunction<Payload>',
+      description:
+        'The trigger and the popup, or a function that gets the payload of the trigger that opened it.',
+    },
+  ]}
+/>
+
+### DialogTrigger
+
+The button that opens the dialog. Renders the Base UI `Dialog.Trigger` on a `<button>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Button, with the trigger behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+    {
+      name: 'handle',
+      type: 'Dialog.Handle<Payload>',
+      description: 'Links this trigger to a dialog elsewhere in the tree.',
+    },
+    {
+      name: 'payload',
+      type: 'Payload',
+      description: 'Data passed to the dialog when this trigger opens it.',
+    },
+  ]}
+/>
+
+### DialogPopup
+
+The dialog itself. Renders the portal, the backdrop, the viewport, the Base UI `Dialog.Popup` on a `<div>` and the close button. Also exported as `DialogContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'bare'",
+      default: "'default'",
+      description:
+        'bare keeps the motion, the focus and the layout and drops the surface: no background, edge, shadow or width. Draw your own surface inside, as Elements outside the popup shows.',
+    },
+    {
+      name: 'showCloseButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Shows the close button in the top-right corner.',
+    },
+    {
+      name: 'closeProps',
+      type: 'Dialog.Close.Props',
+      description: 'Props for the close button, such as a translated aria-label.',
+    },
+    {
+      name: 'bottomStickOnMobile',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Sticks the dialog to the bottom edge below 640 px. Set to false to keep it in place.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Dialog.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'viewportProps',
+      type: 'Dialog.Viewport.Props',
+      description:
+        'Props for the viewport around the popup, such as a className that lets it scroll, as Scroll the page shows.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((openType) => boolean | void | HTMLElement | null)',
+      description:
+        'Where focus goes on open. By default, the first element that takes focus, or the popup itself when opened by touch.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close. By default, the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the popup classes. Set a narrower width here.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'dialog-popup.' },
+    { name: 'data-open', description: 'While the dialog is open.' },
+    { name: 'data-closed', description: 'While the dialog is closed.' },
+    { name: 'data-starting-style', description: 'While the dialog animates in.' },
+    { name: 'data-ending-style', description: 'While the dialog animates out.' },
+    { name: 'data-nested', description: 'When the dialog sits inside another dialog.' },
+    { name: 'data-nested-dialog-open', description: 'While a dialog nested in this one is open.' },
+    {
+      name: '--nested-dialogs',
+      description: 'A CSS variable: how many dialogs are open on top of this one.',
+    },
+  ]}
+/>
+
+### DialogHeader
+
+A `<div>` for the title and the description. Takes every native `<div>` prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a <header>, with the same classes.',
+    },
+  ]}
+/>
+
+### DialogPanel
+
+The content. A `<div>` inside a `ScrollArea`, so long content scrolls inside the popup.
+
+<PropsTable
+  rows={[
+    {
+      name: 'scrollFade',
+      type: 'boolean',
+      default: 'true',
+      description: 'Fades the content at an edge while there is more to scroll.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same classes.',
+    },
+  ]}
+/>
+
+### DialogFooter
+
+A `<div>` for the actions. A row from 640 px with the buttons on the right, a stack below with the last button on top.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'bare'",
+      default: "'default'",
+      description: 'default adds a gray band with an edge on top. bare has neither.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same classes.',
+    },
+  ]}
+/>
+
+### DialogTitle
+
+The name of the task. Renders the Base UI `Dialog.Title` on an `<h2>`, which names the popup for screen readers.
+
+### DialogDescription
+
+A sentence under the title. Renders the Base UI `Dialog.Description` on a `<p>`, which describes the popup for screen readers.
+
+### DialogClose
+
+A button that closes the dialog. Renders the Base UI `Dialog.Close` on a `<button>`. Pass `render={<Button />}` to draw it as a Button.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Button, with the close behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+  ]}
+/>
+
+### DialogCreateHandle
+
+`Dialog.createHandle` from Base UI. Call it once to get a handle, then pass the handle to the dialog and to triggers anywhere in the tree.
+
+### DialogPortal, DialogBackdrop and DialogViewport
+
+The parts `DialogPopup` renders for you. Use them only to build a popup of your own. `DialogBackdrop` is also exported as `DialogOverlay`.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. dialog-trigger, -backdrop, -viewport, -popup, -header, -panel, -footer, -title, -description and -close.',
+    },
+    { name: 'data-popup-open', description: 'On the trigger while its dialog is open.' },
+    { name: 'data-disabled', description: 'On the trigger and on Close while disabled.' },
+    {
+      name: 'data-open, data-closed',
+      description: 'On the backdrop and the popup, by state.',
+    },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'On the backdrop and the popup while they animate.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Open from a menu
+
+A menu item opens the dialog. The dialog is controlled with `open` and `onOpenChange`, and the item sets it open in `onClick`.
+
+<Example name="dialog-2" />
+
+### Bare footer
+
+<Example name="dialog-6" />
+
+### Scroll inside
+
+<Example name="dialog-5" />
+
+### Nested dialogs
+
+<Example name="dialog-3" />
+
+### Close confirmation
+
+Type something, then try to close the dialog. An alert dialog asks before the draft is lost.
+
+<Example name="dialog-4" />
+
+### Choose where focus goes
+
+The name is already filled in, so focus skips to the problem field when the dialog opens. When it closes, focus goes to View my reports instead of the trigger. Set `initialFocus` and `finalFocus` on `DialogPopup` when the default spot makes people press Tab first.
+
+<Example name="dialog-9" />
+
+### Detached trigger
+
+The trigger and the dialog sit in different places in the tree and share a handle. Use it when the button lives in a header or a toolbar, far from where the dialog is defined.
+
+<Example name="dialog-7" />
+
+### Controlled, with several triggers
+
+Every row has its own Edit… button, and one dialog serves them all. Your state holds whether the dialog is open and which row it belongs to. The last button opens it on the newest person from your own code.
+
+<Example name="dialog-8" />
+
+### Scroll the page
+
+A long dialog runs past the bottom of the screen, and the page behind it scrolls instead of the dialog. People read it top to bottom like a page, with no second scroll bar inside. Let the viewport scroll with `viewportProps` and lift the height limits with `max-h-none min-h-auto`.
+
+<Example name="dialog-10" />
+
+### Elements outside the popup
+
+The close button sits above the card, outside it. `variant="bare"` drops the surface, so the card inside draws its own and anything else can sit around it.
+
+<Example name="dialog-11" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Alert dialog', href: '/docs/alert-dialog' },
+        { label: 'Sheet', href: '/docs/sheet' },
+        { label: 'Drawer', href: '/docs/drawer' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Dialog',
+          href: 'https://base-ui.com/react/components/dialog',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the dialog with its trigger, popup, header, panel, footer, title, description and close parts. Added variant="bare" to DialogPopup, for a popup without a surface, and viewportProps, for a viewport that scrolls. The default look is unchanged.',
+    },
+  ]}
+/>

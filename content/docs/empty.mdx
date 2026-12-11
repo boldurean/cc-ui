@@ -1,0 +1,249 @@
+---
+title: Empty
+description: An empty state tells people why there is nothing here yet and what to do next.
+---
+
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '../../registry/default/ui/empty';
+
+<Example name="empty-1" />
+
+People meet an empty state where a list, a table or a search would show results, but there are none. It fills the space with a reason and a way forward. Every empty state is made of up to four parts.
+
+- **Media.** An icon or a picture that hints at what belongs here.
+- **Title.** What is missing, in a few words.
+- **Description.** Why it is missing, or how to fill it.
+- **Content.** The actions that fill the space, such as Create meeting.
+
+## Best practices
+
+**Always offer a way forward.** A blank list with no action is a dead end, and people leave to look for help. Give them the action that fills it, right where they are looking.
+
+**Tell a first visit apart from no results.** No orders yet asks for a Create order button. No results for "bolt" asks for a way to change the search. The same message for both leaves people unsure whether something is wrong.
+
+**Keep one main action.** When two actions sit side by side, make the second one outline, such as View docs beside Create meeting. People see at once which one moves them forward.
+
+**Never use an empty state for an error.** If the list failed to load, say so and offer to try again. An empty state tells people there is nothing, and they act on that.
+
+**Wait for the data before you say there is none.** An empty state that flashes while the list loads tells people there is nothing, and they act on it, such as creating the same order again. Show a [skeleton](/docs/skeleton) or the [Paper Loader](/docs/paper-loader) until the answer is in.
+
+**Keep the empty place, and explain it there.** Don't hide or disable a tab or a panel because it has nothing in it yet. Places that come and go make the page feel unstable, and the empty state inside tells people how to fill it.
+
+## Content
+
+People read an empty state top to bottom, once. Each line should answer the question the one before it raises.
+
+**Name what is missing in the title.** No upcoming meetings, No orders yet. People recognize the place by the word they came for. Nothing here or No data says nothing about where they are.
+
+<DoDont>
+  <Dont>
+    <Empty className="p-0">
+      <EmptyHeader>
+        <EmptyTitle>Nothing here</EmptyTitle>
+        <EmptyDescription>There is no data to show.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  </Dont>
+  <Do>
+    <Empty className="p-0">
+      <EmptyHeader>
+        <EmptyTitle>No upcoming meetings</EmptyTitle>
+        <EmptyDescription>Create a meeting to get started.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  </Do>
+</DoDont>
+
+**Keep the description to one sentence.** Say what fills this space, or why it is empty. The longer story belongs in the docs, behind a link.
+
+**Start the action with the verb that fills the space.** Create meeting under No upcoming meetings. The title and the button then read as one thought.
+
+**Keep it plain.** People see the same empty state again and again. A joke wears thin by the third visit and often reads wrong in another language. Say what is missing and what to do.
+
+## Variants
+
+An empty state has no variant prop. The media has two.
+
+- **Icon.** A small tile with an icon, stacked on two tilted copies like a pile of cards. Use it on most empty states. It is quiet, and it fits a panel as well as a page.
+- **Default.** No frame at all. Use it for your own picture, an illustration or an avatar.
+
+## Behavior
+
+An empty state sits where the content would be, so it should feel like part of the page, not a message on top of it.
+
+**Fill the space it replaces.** The empty state grows to fill its parent and centers its content, so it sits in the middle of the list or panel it stands in for.
+
+**Keep lines short and even.** The header and the content stop at 384 px and balance their lines, so a two-line description never ends on one lonely word.
+
+**Give more room on wide screens.** There is 48 px above and below on phones, 80 px from 768 px, so the empty state doesn't float in a sea of white on a large screen.
+
+**Hide the decoration from screen readers.** The two tilted tiles behind the icon are drawn for the eye only, so screen readers skip them.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Padding',
+      description: '24 px on the sides. 48 px top and bottom, 80 px from 768 px.',
+    },
+    { name: 'Width', description: 'Header and content at most 384 px, centered, lines balanced.' },
+    {
+      name: 'Icon tile',
+      description:
+        '36 px, radius 8 px (radius-md), 1 px edge, icon 18 px. Two copies behind, scaled to 84% and turned ±10°. 24 px below it.',
+    },
+    {
+      name: 'Text',
+      description:
+        'Title 20 px bold in the heading font. Description 14 px in the muted color, 4 px under the title.',
+    },
+    { name: 'Gaps', description: '24 px between header and content, 16 px between content items.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the empty state, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="empty" dependencies={['class-variance-authority', 'cn']} />
+
+## Usage
+
+Import the parts, then give the empty state a title that names what is missing and an action that fills it.
+
+<Snippet name="empty-usage" title="no-orders.tsx" highlight={[18, 22]} />
+
+## Anatomy
+
+An empty state renders a `<div>` with a header and the content inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'empty',
+    note: 'Empty',
+    children: [
+      {
+        tag: 'div',
+        slot: 'empty-header',
+        note: 'EmptyHeader',
+        children: [
+          {
+            tag: 'div',
+            slot: 'empty-media',
+            note: 'EmptyMedia',
+            children: [
+              { tag: 'div', note: 'two tilted tiles, only with icon' },
+              { tag: 'div', note: 'the tile with your icon' },
+            ],
+          },
+          { tag: 'div', slot: 'empty-title' },
+          { tag: 'div', slot: 'empty-description' },
+        ],
+      },
+      { tag: 'div', slot: 'empty-content', note: 'EmptyContent' },
+    ],
+  }}
+/>
+
+- **Root.** A `<div>` that fills its parent and centers everything inside.
+- **Header.** The media, the title and the description, at most 384 px wide.
+- **Media.** A wrapper with your icon or picture inside. The icon variant adds the two tilted tiles behind it.
+- **Content.** Your actions, in a column at most 384 px wide.
+
+## API reference
+
+Every part renders a `<div>` and takes every native `<div>` prop, `className` included.
+
+### Empty
+
+The root. Grows to fill its parent and centers its content.
+
+### EmptyHeader
+
+Holds the media, the title and the description.
+
+### EmptyMedia
+
+The icon or picture above the title.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'icon'",
+      default: "'default'",
+      description: 'icon puts your icon on a stacked tile. default shows your media as it is.',
+    },
+  ]}
+/>
+
+<Callout tone="developer">
+  `EmptyMedia` passes its props to both its wrapper and the inner tile. Don't give it an `id` or
+  event handlers, or they appear twice. Put them on your icon instead.
+</Callout>
+
+### EmptyTitle
+
+The title. 20 px bold in the heading font. It renders a `<div>` unless you pass a heading, such as `render={<h2 />}`, so screen readers can find the empty state.
+
+### EmptyDescription
+
+One sentence under the title. Links inside it are underlined and turn to the primary color on hover.
+
+### EmptyContent
+
+The actions, in a column.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. empty, empty-header, empty-media, empty-title, empty-description and empty-content.',
+    },
+    { name: 'data-variant', description: 'On EmptyMedia. default or icon.' },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Card', href: '/docs/card' },
+        { label: 'Skeleton', href: '/docs/skeleton' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Empty',
+          href: 'https://ui.shadcn.com/docs/components/empty',
+          source: 'shadcn/ui',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription and EmptyContent.',
+    },
+  ]}
+/>

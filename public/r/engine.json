@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "engine",
+  "title": "Engine adapter",
+  "description": "The one place CC UI components reach their behavior engine (Base UI today).",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/lib/engine.ts",
+      "content": "export { Button as EngineButton } from '@base-ui/react/button';\nexport type { ButtonProps as EngineButtonProps } from '@base-ui/react/button';\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

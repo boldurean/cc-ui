@@ -1,0 +1,431 @@
+---
+title: Toast
+description: A toast confirms an action with a short message that slides in and leaves on its own.
+---
+
+import { AnchoredToastProvider, ToastProvider } from '../../registry/default/ui/toast';
+
+<ToastProvider />
+
+<AnchoredToastProvider />
+
+<Example name="toast-1" />
+
+People meet toasts right after they act: an order sent, a draft saved, an upload that failed. A toast slides in at the edge of the screen, says what happened and leaves after a few seconds. Every toast is made of up to four parts.
+
+- **Icon.** An optional symbol for the type: success, error, info, warning or loading.
+- **Title.** A short line that says what happened.
+- **Description.** An optional sentence with the detail.
+- **Action.** An optional button, such as Undo.
+
+Toasts stack in a corner. A second toast slides in front of the first, which peeks out behind it. Anchored toasts appear next to the control people pressed instead.
+
+## Best practices
+
+**Use a toast to confirm what people just did.** A toast answers the question Did it work? without taking people away from their task. Messages about a page that stay true while people read belong in an [alert](/docs/alert). A question that needs an answer belongs in an [alert dialog](/docs/alert-dialog).
+
+**Skip the toast when the result is in view.** A new row in the list people are reading already says the save worked. A toast on top of it is noise, and people learn to ignore the corner. Keep toasts for results that happen out of sight.
+
+**Don't put the only copy of important news in a toast.** A toast leaves after 5 seconds, and people may be looking elsewhere. When people must act on something, such as a failed payment, show it on the page too.
+
+**Offer an undo instead of asking first.** For actions that are easy to reverse, such as archiving, act at once and show a toast with Undo. People keep their pace, and still have a way back.
+
+**Anchor a toast to its control when the link matters.** A short confirmation next to a Copy or Save button, such as Copied, shows exactly which press it answers. Use the stacked toast for everything else.
+
+**Keep toasts few.** Three toasts in a row make people read the corner instead of their work. Show one toast per action, and update it when the same action runs again.
+
+## Content
+
+People read a toast in passing. A clear title lets them glance and move on.
+
+**Say what happened in the title.** Order sent, Draft saved. A title such as Success! names the kind of message, which the icon already shows.
+
+**Add a description only when it helps.** Order 4821 is on its way to the supplier says which order. A description that repeats the title makes the toast taller and slower to read.
+
+**Keep private details out.** A toast appears wherever people are looking, even on a screen shared in a meeting. Name the thing, such as Order 4821, and leave prices, names and notes on the page.
+
+**Write errors as a way forward.** Couldn't send the order. Try again in a minute. People need to know what to do, not only that something broke.
+
+**Label the action with a verb.** Undo, Retry, View. One word is best. The action button is small and the toast is narrow.
+
+## Variants
+
+The type tells people what kind of news it is. Pick it by meaning.
+
+- **Default.** No icon. A neutral confirmation.
+- **Success.** A green tick. The action worked.
+- **Error.** A red circle. The action failed.
+- **Info.** A blue i. Something useful to know.
+- **Warning.** An amber triangle. The action worked, but something needs attention.
+- **Loading.** A spinning circle. Work is running. Update the toast when it ends, or use `toastManager.promise`, which does it for you.
+
+**Stacked or anchored.** Stacked toasts sit in a corner of the screen, at the bottom right by default. Anchored toasts sit next to an element you pass, and a tooltip style shows the title alone in a small bubble.
+
+## Behavior
+
+A toast should feel like a nod: brief, out of the way, and gone without a press.
+
+**Leave on its own.** A toast closes after 5 seconds. The timer stops while the pointer is over the toasts, while one of them has focus and while the window is in the background, so a toast never leaves while people read it.
+
+**Give a toast with an action time to be used.** Someone on a keyboard or a screen reader needs F6 and Tab to reach Undo, and 5 seconds go fast. Keep a toast with an action on screen until people press it or dismiss the toast.
+
+<Callout tone="developer">
+  Pass a long `timeout` to `toastManager.add` for a toast with an action, as in the With action
+  example.
+</Callout>
+
+**Stack, and open on hover.** New toasts slide in front. Up to three show, each one behind 12 px higher and 10% smaller. Point at the stack, or move focus to it, and the toasts spread out so each one can be read.
+
+**Swipe away.** People can swipe a toast towards the nearest edge to dismiss it.
+
+**Update instead of stacking.** Add a toast with an `id` that is already on screen and it changes in place, and its timer starts again. It nods once to show it changed: a small shake for an error, a short grow for every other type.
+
+**Reach toasts with the keyboard.** F6 moves focus to the toasts from anywhere on the page. Tab then reaches the action buttons.
+
+**Let Escape dismiss a toast.** A toast has no close button. People who move into the toasts with F6 need a quick way out of the one they have read, so Escape closes the toast that has focus.
+
+**Speak politely.** Screen readers read a toast when it appears, after what they are reading now. Pass `priority: 'high'` for news that must interrupt.
+
+**Slide in, or fade with reduced motion.** A toast slides in from the edge in 500 ms with an ease-out. With reduced motion on, it fades in place instead.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Position',
+      description:
+        'Bottom right by default, 16 px from the edges, 32 px from 640 px. Up to 360 px wide.',
+    },
+    {
+      name: 'Toast',
+      description: 'Radius 10 px (radius-lg), a 1 px edge, the popover surface, shadow-lg at 5%.',
+    },
+    {
+      name: 'Content',
+      description:
+        '12 px above and below, 14 px at the sides. 14 px text, the title in medium, the description in muted foreground.',
+    },
+    { name: 'Icon', description: '16 px, in the color of its type. Loading spins.' },
+    {
+      name: 'Action',
+      description: 'An extra-small default Button, 24 px tall, 28 px below 640 px.',
+    },
+    {
+      name: 'Stack',
+      description:
+        'Up to 3 toasts. Each one behind peeks 12 px out and shrinks by 10%. Spread out, they sit 12 px apart.',
+    },
+    {
+      name: 'Motion',
+      description:
+        '500 ms, cubic-bezier(.22, 1, .36, 1) for the slide, 500 ms for the fade. Update: grow to 102.5% in 320 ms, or shake 3 px in 280 ms for an error. Reduced motion: fade only.',
+    },
+    {
+      name: 'Anchored',
+      description:
+        'Up to 256 px wide, 4 px from the anchor by default. Tooltip style: radius 8 px (radius-md), 12 px text.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install toasts, how to show one, and every option they take.
+</Part>
+
+## Installation
+
+<Install item="toast" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+Then add both providers once, near the root of your app. They draw the toasts, so a toast shows wherever it is added from.
+
+<Snippet name="toast-provider-usage" title="providers.tsx" highlight={[7, 8]} />
+
+## Usage
+
+Import `toastManager` and call `add` with a title. It returns the id of the toast, which you can pass to `close` or `update` later.
+
+<Snippet name="toast-usage" title="send-order.tsx" highlight={[5, 6, 7, 8, 9]} />
+
+<Callout tone="developer">
+  `toastManager` is a plain object, not a hook. You can call it from an event handler, a mutation
+  callback or a module outside React.
+</Callout>
+
+## Anatomy
+
+The providers render their toasts in a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'toast-portal',
+    note: 'Portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'toast-viewport',
+        note: 'one corner of the screen',
+        children: [
+          {
+            tag: 'div',
+            note: 'Toast.Root, one per toast',
+            children: [
+              { tag: 'div', slot: 'toast-icon', note: 'only with a type' },
+              { tag: 'h2', slot: 'toast-title' },
+              { tag: 'p', slot: 'toast-description' },
+              { tag: 'button', slot: 'toast-action', note: 'only with actionProps' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Portal.** The Base UI `Toast.Portal`. It puts the toasts at the end of the page, above everything else.
+- **Viewport.** The Base UI `Toast.Viewport`. It holds the stack in its corner and pauses the timers while people point at it.
+- **Toast.** The Base UI `Toast.Root`. It carries the type and the swipe gesture.
+- **Icon, title and description.** The icon for the type, then the Base UI `Toast.Title` and `Toast.Description` with your text.
+- **Action.** The Base UI `Toast.Action`, a Button that takes your `actionProps`.
+
+Anchored toasts render the same parts inside a `Toast.Positioner` with `data-slot="toast-positioner"`, in their own portal (`toast-portal-anchored`).
+
+## API reference
+
+### ToastProvider
+
+Draws stacked toasts. Renders the Base UI `Toast.Provider` with `toastManager` and the viewport in a portal.
+
+<PropsTable
+  rows={[
+    {
+      name: 'position',
+      type: "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      default: "'bottom-right'",
+      description: 'The corner, or the middle of the top or bottom edge, where toasts stack.',
+    },
+    {
+      name: 'timeout',
+      type: 'number',
+      default: '5000',
+      description:
+        'How long a toast stays, in milliseconds. 0 keeps toasts until people dismiss them.',
+    },
+    {
+      name: 'limit',
+      type: 'number',
+      default: '3',
+      description: 'How many toasts show at once. Older ones hide until there is room.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Toast.Portal.Props',
+      description: 'Props for the portal, such as container.',
+    },
+    { name: 'children', type: 'ReactNode', description: 'Your app.' },
+  ]}
+/>
+
+### AnchoredToastProvider
+
+Draws anchored toasts. Renders the Base UI `Toast.Provider` with `anchoredToastManager` and a portal. Takes `timeout`, `limit`, `portalProps` and `children` like `ToastProvider`, and no `position`.
+
+### toastManager and anchoredToastManager
+
+The objects you call to show toasts. `toastManager` feeds `ToastProvider`, `anchoredToastManager` feeds `AnchoredToastProvider`. Both are made with the Base UI `Toast.createToastManager`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'add',
+      type: '(options) => string',
+      description:
+        'Shows a toast and returns its id. An id that is already on screen updates that toast.',
+    },
+    {
+      name: 'close',
+      type: '(toastId?: string) => void',
+      description: 'Closes one toast, or all of them without an id.',
+    },
+    {
+      name: 'update',
+      type: '(toastId: string, options) => void',
+      description: 'Changes a toast on screen, such as from loading to success.',
+    },
+    {
+      name: 'promise',
+      type: '(promise, { loading, success, error }) => Promise',
+      description:
+        'Shows the loading toast, then turns it into success or error when the promise settles. Returns the promise.',
+    },
+  ]}
+/>
+
+### Toast options
+
+What `add` and `update` take.
+
+<PropsTable
+  rows={[
+    { name: 'title', type: 'ReactNode', description: 'What happened.' },
+    { name: 'description', type: 'ReactNode', description: 'The detail, in muted foreground.' },
+    {
+      name: 'type',
+      type: "'success' | 'error' | 'info' | 'warning' | 'loading' | string",
+      description: 'Picks the icon and its color. Without it, the toast has no icon.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      description: 'Names the toast. Adding it again updates it in place.',
+    },
+    {
+      name: 'timeout',
+      type: 'number',
+      default: '5000',
+      description:
+        'How long this toast stays. 0 keeps it until people dismiss it with a swipe or Escape.',
+    },
+    {
+      name: 'priority',
+      type: "'low' | 'high'",
+      default: "'low'",
+      description: 'low is read politely by screen readers, high interrupts.',
+    },
+    {
+      name: 'actionProps',
+      type: "ComponentPropsWithoutRef<'button'>",
+      description: 'Adds the action button. Pass children for the label and onClick.',
+    },
+    {
+      name: 'positionerProps',
+      type: 'ToastManagerPositionerProps',
+      description:
+        'Anchored toasts only. anchor is the element to sit next to, sideOffset the gap. Takes the Base UI positioner props too.',
+    },
+    {
+      name: 'data',
+      type: '{ tooltipStyle?: boolean; rootProps?: Toast.Root.Props }',
+      description:
+        'tooltipStyle shows an anchored toast as a small bubble with the title only. rootProps go to the toast root.',
+    },
+    { name: 'onClose', type: '() => void', description: 'Called when the toast starts to close.' },
+    {
+      name: 'onRemove',
+      type: '() => void',
+      description: 'Called when the toast has left, after its animation.',
+    },
+  ]}
+/>
+
+### ToastPrimitive
+
+The Base UI `Toast` namespace, for parts this file does not wrap.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'toast-portal, toast-viewport, toast-icon, toast-title, toast-description and toast-action. Anchored: toast-portal-anchored, toast-viewport-anchored, toast-positioner and toast-popup.',
+    },
+    { name: 'data-type', description: 'On the toast. Its type, such as success.' },
+    { name: 'data-position', description: 'On the viewport and each stacked toast.' },
+    { name: 'data-expanded', description: 'While the stack is spread out.' },
+    { name: 'data-limited', description: 'On a toast hidden by the limit.' },
+    { name: 'data-swiping, data-swipe-direction', description: 'While and after people swipe.' },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'While the toast animates in and out.',
+    },
+    {
+      name: '--toast-index, --toast-height, --toast-offset-y',
+      description: 'CSS variables on the toast: its place in the stack, its height and its offset.',
+    },
+  ]}
+/>
+
+## Examples
+
+### With status
+
+<Example name="toast-2" />
+
+### Loading
+
+<Example name="toast-3" />
+
+### With action
+
+The toast stays until people press Undo or dismiss it with a swipe or Escape, because `timeout` is very long.
+
+<Example name="toast-4" />
+
+### Promise
+
+The toast shows Loading… for 2 seconds, then turns into success or, about one time in three, an error.
+
+<Example name="toast-5" />
+
+### Varying heights
+
+<Example name="toast-6" />
+
+### One toast, updated
+
+Press the button several times. The toast changes in place instead of stacking.
+
+<Example name="toast-10" />
+
+### Anchored, tooltip style
+
+Press Save. Draft saved shows next to the button as a small bubble.
+
+<Example name="toast-12" />
+
+### Copy button with anchored toast
+
+Not here yet. The planned example copies with a `useCopyToClipboard` hook, which this registry doesn't have yet.
+
+### Submit button with error toast
+
+Press Submit. After 2 seconds the error shows next to the button.
+
+<Example name="toast-8" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Alert', href: '/docs/alert' },
+        { label: 'Alert dialog', href: '/docs/alert-dialog' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Toast', href: 'https://base-ui.com/react/components/toast', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: stacked and anchored toasts with their providers, managers and five types.',
+    },
+  ]}
+/>

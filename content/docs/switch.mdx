@@ -1,0 +1,297 @@
+---
+title: Switch
+description: A switch turns a setting on or off, and the change applies at once.
+---
+
+import { Checkbox } from '../../registry/default/ui/checkbox';
+import { Label } from '../../registry/default/ui/label';
+import { Switch } from '../../registry/default/ui/switch';
+
+<Example name="switch-1" />
+
+People meet switches in settings, where each line is one thing they can turn on or off. Every switch is made of three parts.
+
+- **Track.** The pill that shows the state: Cobalt when on, a gray when off.
+- **Thumb.** The white circle that slides to the end of the track that is on.
+- **Label.** The name of the setting, next to the switch. Pressing it flips the switch too.
+
+## Best practices
+
+**Use a switch when the change applies at once.** A switch works like a light switch: people flip it and the light comes on. When the change waits for a Save button, use a checkbox, which records a choice instead.
+
+<DoDont>
+  <Dont>
+    <div className="flex flex-col items-start gap-3">
+      <Label>
+        <Switch defaultChecked />
+        Include archived orders
+      </Label>
+    </div>
+  </Dont>
+  <Do>
+    <div className="flex flex-col items-start gap-3">
+      <Label>
+        <Checkbox defaultChecked />
+        Include archived orders
+      </Label>
+    </div>
+  </Do>
+</DoDont>
+
+**Show the result right away.** If flipping the switch changes something people can see, change it in the same moment. If the change takes a while, show that it is on its way, and flip the switch back if it fails.
+
+**Always give the switch a label.** A track alone says on or off, but not what is on. Wrap the switch in `Label`, or a `FieldLabel`, and the whole line becomes the target.
+
+**Don't use a switch for a choice between two things.** Grid or List is two options, not on and off. Use a segmented control or a radio group.
+
+**Keep one kind of control in a list of settings.** A switch applies at once and a checkbox waits for Save. When both sit in one list, people can't tell which lines have already changed. Use switches for the whole list, or checkboxes with one Save button.
+
+## Content
+
+**Name the setting, not the state.** Low stock alerts. The track already says on or off, so a label like Enable low stock alerts says it twice.
+
+**Don't change the label when the switch flips.** A label that turns from Alerts on to Alerts off makes people wonder whether the label shows the state or the action.
+
+**Put the detail in a description.** One short gray line under the label says what the setting changes.
+
+## Variants
+
+A switch has one look. Its size and layout change with the space around it.
+
+- **Inline.** A switch and its label on one line, for lists of settings.
+- **With description.** A label and a gray line under it, when a setting needs explaining.
+- **Card.** The whole card is the label. Use it for a few settings that each need room.
+- **Custom size.** Set the `--thumb-size` variable to make the switch smaller or larger. The track follows.
+
+## Behavior
+
+A switch should feel like a real one: it answers at once and moves the way people expect.
+
+**Slide, don't jump.** The thumb slides across in 150 ms, and the track fades to its new color in 200 ms. The motion tells people which way the setting went.
+
+**Stretch under the finger.** While people press, the thumb widens to 110%, like a soft key under a fingertip. It settles back when they let go.
+
+**Flip from the keyboard.** Space and Enter both flip the switch.
+
+**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap around the track.
+
+**Grow on small screens.** Below 640 px the thumb grows from 16 to 20 px, and the track with it.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Track',
+      description:
+        '30 × 18 px, round, 1 px inside padding. Below 640 px: 38 × 22 px. Primary fill when on, input fill when off.',
+    },
+    { name: 'Thumb', description: '16 px, background fill, soft shadow. Below 640 px: 20 px.' },
+    {
+      name: 'Size',
+      description:
+        'Set by --thumb-size. Track height is the thumb + 2 px, width twice the thumb − 2 px.',
+    },
+    {
+      name: 'Motion',
+      description: 'Thumb slides in 150 ms, track color in 200 ms. Pressed thumb 110% wide.',
+    },
+    {
+      name: 'Focus',
+      description: '2 px Azure ring with a 1 px gap in the background color. Keyboard only.',
+    },
+    { name: 'Disabled', description: 'Opacity 64%, not-allowed cursor.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the switch, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="switch" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Wrap the switch in a label, and apply the setting in `onCheckedChange`.
+
+<Snippet name="switch-usage" title="low-stock-alerts.tsx" highlight={[10]} />
+
+## Anatomy
+
+A switch renders a `<span>` track with the thumb inside and a hidden native input next to it. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'span',
+    slot: 'switch',
+    note: 'Base UI Switch.Root',
+    children: [{ tag: 'span', slot: 'switch-thumb', note: 'Switch.Thumb' }],
+  }}
+/>
+
+- **Track.** The Base UI `Switch.Root` on a `<span role="switch">`. Space, Enter, focus, the checked state and the hidden `<input type="checkbox">` come from it.
+- **Thumb.** The Base UI `Switch.Thumb`. It slides to the far end of the track when the switch is on.
+
+## API reference
+
+### Switch
+
+The whole component. Renders `Switch.Root` with the thumb built in, so it takes every Base UI prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'checked',
+      type: 'boolean',
+      description: 'Whether the switch is on. Use it with onCheckedChange to control it.',
+    },
+    {
+      name: 'defaultChecked',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the switch starts on, when you do not control it.',
+    },
+    {
+      name: 'onCheckedChange',
+      type: '(checked: boolean, eventDetails: Switch.Root.ChangeEventDetails) => void',
+      description: 'Called when the switch flips. Apply the setting here.',
+    },
+    { name: 'name', type: 'string', description: 'The name the value is sent under.' },
+    {
+      name: 'value',
+      type: 'string',
+      description: 'The value sent when the switch is on. Without it the form sends on.',
+    },
+    {
+      name: 'uncheckedValue',
+      type: 'string',
+      description: 'The value sent when the switch is off. By default an off switch sends nothing.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the switch and dims it to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the state but ignores presses.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit until the switch is on.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      description: 'The id of the hidden input, for a label with htmlFor.',
+    },
+    {
+      name: 'form',
+      type: 'string',
+      description: 'The id of the form that owns the switch, when it sits outside that form.',
+    },
+    { name: 'inputRef', type: 'Ref<HTMLInputElement>', description: 'A ref to the hidden input.' },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'false',
+      description: 'Set to true when render gives a native button.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes for the track. Set --thumb-size here to resize the switch.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+These sit on the track, and the thumb gets the same ones. CC UI sets `data-slot`, Base UI sets the rest.
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. switch on the track, switch-thumb on the thumb.' },
+    { name: 'data-checked', description: 'While the switch is on.' },
+    { name: 'data-unchecked', description: 'While the switch is off.' },
+    { name: 'data-disabled', description: 'While disabled.' },
+    { name: 'data-readonly', description: 'While read only.' },
+    { name: 'data-required', description: 'While required.' },
+    { name: 'data-valid', description: 'Inside a Field, when the switch passes validation.' },
+    { name: 'data-invalid', description: 'Inside a Field, when the switch fails validation.' },
+    { name: 'data-touched', description: 'Inside a Field, after people have left the switch.' },
+    {
+      name: 'data-dirty',
+      description: 'Inside a Field, after the state has changed from the start.',
+    },
+    { name: 'data-filled', description: 'Inside a Field, while the switch is on.' },
+    { name: 'data-focused', description: 'Inside a Field, while the switch has focus.' },
+  ]}
+/>
+
+## Examples
+
+For a label that screen readers announce and a message when the setting is required, wrap the switch in a `Field`. The Field page shows how.
+
+### Disabled
+
+<Example name="switch-2" />
+
+### With description
+
+<Example name="switch-3" />
+
+### Custom size
+
+The switch reads its size from `--thumb-size`. By default it is `--spacing(5)` below 640 px and `--spacing(4)` above. Set it with a spacing step or a fixed unit, such as `1rem`, and the track follows.
+
+<Example name="switch-6" />
+
+### Card
+
+<Example name="switch-4" />
+
+### In a form
+
+<Example name="switch-5" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Checkbox', href: '/docs/checkbox' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Toggle', href: '/docs/toggle' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Switch', href: 'https://base-ui.com/react/components/switch', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Switch.',
+    },
+  ]}
+/>

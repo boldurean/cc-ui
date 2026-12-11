@@ -1,0 +1,75 @@
+---
+title: Writing
+description: How CC UI words its labels, messages and help, so people know what happens before they press.
+---
+
+The words in an interface are part of the design. A clear label saves a wasted press, a clear error saves a call. CC UI writes short, plain and the same way everywhere.
+
+- **Labels.** The names of buttons, fields, menu items and tabs.
+- **Messages.** Errors, confirmations and empty states.
+- **Help.** Descriptions under fields, tooltips and hints.
+
+## Best practices
+
+**Write in American English.** Color, behavior, center, license, gray. The code, CSS and Base UI spell it that way, so the words on the page match what people type.
+
+**Use sentence case everywhere.** Page titles, dialog titles, buttons, menu items, tabs and labels: Save draft, not Save Draft. Names keep their capitals, such as Paper Loader. One case across every screen lets people read the words, not the styling.
+
+**Start a button with a verb.** Book transfer, Move pieces, Delete pieces. People should know what happens before they press.
+
+**End with an ellipsis when more is asked first.** Move pieces… opens a dialog. Move pieces, inside it, does the move.
+
+**Name the result, not OK or Yes.** People guess what Yes agrees to. Delete order and Keep order leave nothing to guess.
+
+**Use verbs that fit every device.** Choose, select, open, press. Not click or tap: people use a mouse, a finger and a keyboard, often on the same screen. A context menu opens with "Right-click or press and hold".
+
+**Speak to "you".** Not "the user", and no "we" unless it is the team speaking. Keep jokes and idioms out of labels and messages: they wear thin and translate badly.
+
+## Content
+
+**Say what went wrong and how to fix it.** Enter a delivery date after today says both. Invalid date says neither. Never blame people for the mistake.
+
+**Use the placeholder for an example.** e.g. PO-48213 shows the format. The label above the field names it, because the placeholder goes as soon as people type.
+
+**Write numbers as digits.** 7, not seven. Format amounts, numbers and dates with `Intl` and the person's locale, so 1,234.50 and 1.234,50 each read right where they are used.
+
+**Keep it short.** One idea per message, and as few words as the job needs. Read it out loud: what sounds clumsy reads clumsy.
+
+## One word per action
+
+People read two words as two actions. Use one word for each, everywhere.
+
+<FactsTable
+  columns={['Word', 'Means']}
+  rows={[
+    { name: 'Delete', description: "Gone for good. Ask first when it can't be undone." },
+    { name: 'Remove', description: 'Taken out of a list or a group. The thing itself stays.' },
+    { name: 'Cancel', description: 'Stop and keep nothing of what was typed.' },
+    { name: 'Close', description: 'Leave a view. Nothing is lost.' },
+    { name: 'Add', description: 'Put in something that already exists.' },
+    { name: 'Create', description: 'Make something new.' },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Alert dialog', href: '/docs/alert-dialog' },
+        { label: 'Empty', href: '/docs/empty' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+/>

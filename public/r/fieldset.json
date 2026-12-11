@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fieldset",
+  "title": "Fieldset",
+  "description": "Groups related fields under one legend, and can disable them all at once.",
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.boldurean.com/r/style.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/fieldset.tsx",
+      "content": "'use client';\n\nimport { Fieldset as FieldsetPrimitive } from '@base-ui/react/fieldset';\nimport type React from 'react';\nimport { cn } from 'cn';\n\nexport function Fieldset({\n  className,\n  ...props\n}: FieldsetPrimitive.Root.Props): React.ReactElement {\n  return <FieldsetPrimitive.Root className={className} data-slot=\"fieldset\" {...props} />;\n}\nexport function FieldsetLegend({\n  className,\n  ...props\n}: FieldsetPrimitive.Legend.Props): React.ReactElement {\n  return (\n    <FieldsetPrimitive.Legend\n      className={cn('font-semibold text-foreground', className)}\n      data-slot=\"fieldset-legend\"\n      {...props}\n    />\n  );\n}\n\nexport { FieldsetPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

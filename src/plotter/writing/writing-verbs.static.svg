@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="writing-static-cc-writing-title" aria-describedby="writing-static-cc-writing-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="writing-static-cc-writing-title">The same words lead to the same action</title>
+  <desc id="writing-static-cc-writing-desc">A button drawn flat, Move pieces…, its label a verb that names the result. The ellipsis says more is asked first: the button opens a dialog, Move 3 pieces to Plant 2? Inside it, Move pieces, the same words without the ellipsis, does the move, next to Cancel. Never OK or Yes, which leave people guessing.</desc>
+  <metadata>Mode: conceptual diagram, plan view. Source: content/docs/writing.mdx (Start a button with a verb, End with an ellipsis when more is asked first, Name the result, not OK or Yes). The two buttons that share their words are lit. Still: the dialog open.</metadata>
+  <g>
+    <g>
+      <rect x="70" y="150" width="108" height="28" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="124" y="167.5" font-size="10" opacity="0.72" text-anchor="middle">Move pieces…</text>
+      </g>
+    </g>
+    <g>
+      <path d="M184 164H232" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" />
+      <path d="M227.76 159.76L232 164L227.76 168.24" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" style="stroke-dasharray:none" />
+    </g>
+    <g>
+      <rect x="238" y="136" width="238" height="132" rx="14" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="256" y="168" font-size="11" opacity="0.72" text-anchor="start">Move 3 pieces to Plant 2?</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="256" y="188" font-size="10" opacity="0.5" text-anchor="start">They leave Plant 1 now.</text>
+      </g>
+      <path d="M238 216H476" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="296" y="228" width="60" height="28" rx="8" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="326" y="245.5" font-size="10" opacity="0.72" text-anchor="middle">Cancel</text>
+      </g>
+      <rect x="364" y="228" width="96" height="28" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="412" y="245.5" font-size="10" opacity="0.72" text-anchor="middle">Move pieces</text>
+      </g>
+    </g>
+    <g>
+      <rect x="70" y="150" width="108" height="28" rx="8" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+      <rect x="364" y="228" width="96" height="28" rx="8" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="172" y="140" font-size="10" opacity="0.5" text-anchor="start">Ellipsis: a question follows</text>
+      </g>
+      <path d="M168 136.5H162V156" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="306" font-size="11" opacity="0.72" text-anchor="middle">Inside, the same words without the ellipsis do the move. Never OK or Yes</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "include": ["**/*.ts", "**/*.tsx", ".cloudflare/types"],
+  "exclude": ["node_modules", "dist", ".output", "public/r"],
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "types": ["vite/client", "vitest/importMeta"],
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "target": "ES2023",
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@/registry/*": ["./registry/*"],
+      "@/*": ["./src/*"]
+    },
+    "noEmit": true
+  }
+}

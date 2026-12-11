@@ -1,0 +1,14 @@
+{
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Tabs split related content into panels and show one at a time, so people switch without leaving the page.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style", "@cc/segmented-control"],
+  "files": [
+    {
+      "path": "registry/default/ui/tabs.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

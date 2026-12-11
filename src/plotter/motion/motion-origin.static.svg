@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="motion-static-cc-motion-title" aria-describedby="motion-static-cc-motion-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="motion-static-cc-motion-title">Every motion has a job</title>
+  <desc id="motion-static-cc-motion-desc">A Filter button and its popover drawn flat. The popover grows out of the point under the button, through the two dashed frames on the way, so people see where it came from. Open, it holds its options and Apply, and closing, it shrinks back into the same point. Motion with no job like this would only make people wait.</desc>
+  <metadata>Mode: conceptual diagram, plan view. Source: content/docs/motion.mdx (Give every motion a job: a popover grows out of the button that opened it). Dashed frames: the popup at a third and two thirds of its growth, scaled about the origin, sharing its top edge. The options sit inside the popup and shrink with it, and they fade out first when it closes. The growth is slowed for reading. Still: the growth shown.</metadata>
+  <g>
+    <g>
+      <rect x="238" y="112" width="84" height="26" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="128.5" font-size="10" opacity="0.72" text-anchor="middle">Filter</text>
+      </g>
+    </g>
+    <g>
+      <rect x="196" y="142" width="168" height="150" rx="10" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M252.28 142V188.2A3.3 3.3 0 0 0 255.58 191.5H304.42A3.3 3.3 0 0 0 307.72 188.2V142" data-plotter-role="proposed" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+      <path d="M224.56 142V234.4A6.6 6.6 0 0 0 231.16 241H328.84A6.6 6.6 0 0 0 335.44 234.4V142" data-plotter-role="proposed" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+      <path d="M280 142L204 284" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" />
+      <path d="M209.74 282.26L204 284L202.26 278.26" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" style="stroke-dasharray:none" />
+      <path d="M280 142L356 284" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" />
+      <path d="M357.74 278.26L356 284L350.26 282.26" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" style="stroke-dasharray:none" />
+      <circle cx="280" cy="142" r="2.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="316" font-size="11" opacity="0.72" text-anchor="middle">It grows out of the point under the button that opened it</text>
+      </g>
+    </g>
+  </g>
+</svg>

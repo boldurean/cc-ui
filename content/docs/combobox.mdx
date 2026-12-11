@@ -1,0 +1,777 @@
+---
+title: Combobox
+description: A combobox lets people find and pick items from a long list by typing a few letters.
+---
+
+<Example name="combobox-1" />
+
+People meet comboboxes where a list is too long to scroll, such as a country, a site or a set of tags. Every combobox is made of four parts.
+
+- **Input.** Where people type to filter. After a pick, it shows the label of the item.
+- **Trigger.** The chevron at the end. It opens the whole list for people who would rather browse.
+- **Popup.** The list of items, filtered by what people typed.
+- **Item.** One option, with a tick while it is picked.
+
+For several picks, the input becomes a box of chips, one per item, each with an × to remove it. Every input comes in three sizes, 28, 32 and 36 px tall.
+
+## Best practices
+
+**Use a combobox when the value must come from the list.** People type to find an item, but only items count. When any text is a valid answer, use an [autocomplete](/docs/autocomplete).
+
+**Use a select for a short list.** Under about ten items, people read the whole list faster than they type. A [select](/docs/select) opens with one press and shows every option.
+
+**Give the combobox a visible label.** The placeholder is gone as soon as people type. Put the combobox in a `Field` with a `FieldLabel`, so the name stays above it and screen readers read it.
+
+**Show every pick in a multiple combobox.** With `multiple`, each pick becomes a chip in the box. People see what they chose without opening the list, and remove a pick with one press.
+
+**Say when nothing matches.** `ComboboxEmpty` shows a line such as No sites match. A list that simply vanishes looks like a fault.
+
+<Callout tone="developer">
+  Items shaped `{ value, label }` work as they are. For other shapes, pass `itemToStringLabel`
+  for the text in the input and `isItemEqualToValue` when your value is a copy of the item, not the
+  same object.
+</Callout>
+
+## Content
+
+People scan the list for the words they have in mind. Clear items let them pick without reading every row.
+
+**Put the word people type first.** Newcastle upon Tyne, not NCL – Newcastle upon Tyne. The list filters on what people type, so the first word decides whether they find it.
+
+**Sort the list the way people look for things.** Names from A to Z, sizes from small to large. People who browse with the trigger read from the top.
+
+**Use the placeholder for an example.** e.g. Bristol shows what kind of value fits. Instructions belong in the field's description, where they stay visible.
+
+**Say what was not found.** No sites match tells people to try other words. No results, error suggests that something broke.
+
+## Variants
+
+- **Input.** The default. People type to filter, and the chevron opens the whole list.
+- **With clear button.** `showClear` adds an × once an item is picked. Use it when the field may be left empty.
+- **Multiple.** `multiple` with `ComboboxChips` shows each pick as a chip in the box. Use it for tags, recipients and filters.
+- **With start icon.** `startAddon` puts an icon, such as a magnifier, at the start of the input or the chips box.
+- **Input in the popup.** A button shows the value and opens a popup with a search field on top. Use it where the closed field should look like a [select](/docs/select). `SelectButton` gives the trigger that look.
+- **Grouped.** Items under small gray labels, when the list mixes kinds of things.
+
+**Pick the size by the space, not by importance.** Small fits toolbars and dense tables, medium fits forms, large fits one field on its own.
+
+## Behavior
+
+A combobox should feel like a list that comes to meet people. It filters on every key and only ever holds a real item.
+
+**Open on a press or on the first key.** The list opens when people press the input or start to type. The chevron opens it too, with every item in view.
+
+**Keep the keyboard in the input.** Focus stays in the input while Up and Down move the highlight through the list. Enter picks the highlighted item, Escape closes the list.
+
+<Callout tone="developer">
+  Set `autoHighlight` to highlight the first match as people type. Enter then picks it, so people
+  who type a few letters never have to press Down first.
+</Callout>
+
+**Hold only real items.** When the list closes, the input shows the label of the picked item again. Text that matches nothing never stands in for a value.
+
+**Mark the pick.** A tick sits in front of each picked item, so people see the current value when they open the list again.
+
+**Say what the list is doing.** People who use a screen reader cannot see the list load or shrink. Put a short line in `ComboboxStatus`, such as Loading sites… or 12 sites, and it is read out each time it changes.
+
+**Remove chips from the keyboard.** In a multiple combobox, Backspace in the empty input removes the last chip. Each chip also has its own remove button.
+
+**Grow on small screens.** Below 640 px the input is one step taller, items grow from 28 to 32 px, and the text grows to 16 px, so iOS never zooms the page.
+
+<Callout>
+  On touch screens the clear and trigger buttons have an invisible hit area of at least 44 × 44 px.
+  They look small, but a thumb finds them the first time.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Input heights',
+      description:
+        '28, 32 and 36 px. Below 640 px: 32, 36 and 40 px. A chips box starts at the same height and grows a row at a time.',
+    },
+    {
+      name: 'Popup',
+      description:
+        'Popover fill, 1 px edge, radius lg (10 px) and a large soft shadow. 4 px under the input, at least as wide, at most 368 px tall.',
+    },
+    {
+      name: 'Item',
+      description:
+        '28 px tall, 32 px below 640 px. Radius sm (6 px). A 16 px column for the tick. Accent fill while highlighted.',
+    },
+    {
+      name: 'Chip',
+      description:
+        'Accent fill, radius 6 px, 3 px inside the box. 24 px tall with 12 px medium text. Below 640 px: 28 px with 14 px text.',
+    },
+    {
+      name: 'Clear and trigger',
+      description: '28 px square, 32 px below 640 px. Touch hit area at least 44 × 44 px.',
+    },
+    { name: 'Disabled', description: 'Opacity 64% on the whole input.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the combobox, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="combobox" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts and pass the items to `items`. The list gets each one back in a function and renders an item for it.
+
+<Snippet
+  name="combobox-usage"
+  title="delivery-site.tsx"
+  highlight={[21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]}
+/>
+
+## Anatomy
+
+The root renders nothing. The input renders in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'combobox-input-group',
+    note: 'in place',
+    children: [
+      { tag: 'div', slot: 'combobox-start-addon', note: 'only with startAddon' },
+      {
+        tag: 'span',
+        slot: 'input-control',
+        note: 'the Input frame',
+        children: [{ tag: 'input', slot: 'combobox-input', note: 'role="combobox"' }],
+      },
+      { tag: 'button', slot: 'combobox-trigger', note: 'unless showTrigger is false' },
+      { tag: 'button', slot: 'combobox-clear', note: 'only with showClear' },
+    ],
+  }}
+/>
+
+With `multiple`, a chips box takes the place of the input group.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'combobox-chips',
+    note: 'in place',
+    children: [
+      { tag: 'div', slot: 'combobox-start-addon', note: 'only with startAddon' },
+      {
+        tag: 'div',
+        slot: 'combobox-chip',
+        note: 'one per pick',
+        children: [{ tag: 'button', slot: 'combobox-chip-remove' }],
+      },
+      { tag: 'input', slot: 'combobox-chips-input', note: 'role="combobox"' },
+    ],
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'combobox-positioner',
+    note: 'in a portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'combobox-popup',
+        note: 'inside the popup frame',
+        children: [
+          { tag: 'div', slot: 'combobox-empty', note: 'only when nothing matches' },
+          {
+            tag: 'div',
+            slot: 'combobox-list',
+            note: 'role="listbox", inside a ScrollArea',
+            children: [
+              {
+                tag: 'div',
+                slot: 'combobox-group',
+                note: 'optional',
+                children: [
+                  { tag: 'div', slot: 'combobox-group-label' },
+                  { tag: 'div', slot: 'combobox-item', note: 'role="option"' },
+                ],
+              },
+            ],
+          },
+          { tag: 'div', slot: 'combobox-status', note: 'optional, role="status"' },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Input group.** The Base UI `Combobox.InputGroup`. It holds the input and its buttons, and dims everything to 64% while disabled.
+- **Input.** The Base UI `Combobox.Input`, drawn with our `Input`. It carries `role="combobox"` and points at the highlighted item, so focus never leaves it.
+- **Trigger and clear.** The Base UI `Combobox.Trigger` and `Combobox.Clear`, at the end of the input. When both are on, the clear button takes the place of the trigger while an item is picked.
+- **Chips.** The Base UI `Combobox.Chips`, a box drawn like an input. Each `Combobox.Chip` holds a label and a remove button. The popup lines up with the whole box.
+- **Popup.** The Base UI `Combobox.Popup` in a positioner that keeps it next to the input and inside the screen.
+- **List.** The Base UI `Combobox.List` inside a `ScrollArea`, so long lists scroll with a fade at the edge.
+- **Item.** The Base UI `Combobox.Item`, with a `Combobox.ItemIndicator` that draws the tick.
+
+## API reference
+
+### Combobox
+
+The root. It renders nothing and holds the value, the text and the open state. It is the Base UI `Combobox.Root`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'items',
+      type: 'readonly Item[] | readonly Group[] | ComboboxItemCollection',
+      description:
+        'The items, flat or in groups of { value, items }, or a collection from createComboboxItems.',
+    },
+    {
+      name: 'value',
+      type: 'Item | Item[] | null',
+      description:
+        'The picked item, or items with multiple. Use it with onValueChange to control the combobox.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'Item | Item[] | null',
+      description: 'The item the combobox starts with, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: Item | Item[] | null, eventDetails: Combobox.Root.ChangeEventDetails) => void',
+      description: 'Called when people pick or remove an item.',
+    },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Lets people pick several items. Render ComboboxChips in place of ComboboxInput.',
+    },
+    {
+      name: 'inputValue',
+      type: 'string',
+      description: 'The text in the input. Use it with onInputValueChange to control the text.',
+    },
+    {
+      name: 'defaultInputValue',
+      type: 'string',
+      description: 'The text the input starts with, when you do not control it.',
+    },
+    {
+      name: 'onInputValueChange',
+      type: '(inputValue: string, eventDetails: Combobox.Root.ChangeEventDetails) => void',
+      description: 'Called on every key, and when the text follows a pick.',
+    },
+    {
+      name: 'itemToStringLabel',
+      type: '(item: Item) => string',
+      description:
+        'Turns an item into the text for the input. Items shaped { value, label } need none.',
+    },
+    {
+      name: 'itemToStringValue',
+      type: '(item: Item) => string',
+      description: 'Turns an item into the value sent with the form.',
+    },
+    {
+      name: 'isItemEqualToValue',
+      type: '(item: Item, value: Item) => boolean',
+      description: 'Tells whether an item is the picked one, when they are not the same object.',
+    },
+    {
+      name: 'autoHighlight',
+      type: 'boolean',
+      default: 'false',
+      description: 'Highlights the first match as people type, so Enter picks it.',
+    },
+    {
+      name: 'limit',
+      type: 'number',
+      default: '-1',
+      description: 'The most items to show. -1 shows every match.',
+    },
+    {
+      name: 'filter',
+      type: '((item, query, itemToString) => boolean) | null',
+      description: 'Your own matching rule. null turns filtering off.',
+    },
+    {
+      name: 'filteredItems',
+      type: 'readonly Item[] | readonly Group[]',
+      description: 'Items you filtered yourself, for example with useComboboxFilter.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the list is open. Use it with onOpenChange to control it.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the list starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Combobox.Root.OpenChangeEventDetails) => void',
+      description: 'Called when the list opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'openOnInputClick',
+      type: 'boolean',
+      default: 'true',
+      description: 'Opens the list when people press the input.',
+    },
+    {
+      name: 'onItemHighlighted',
+      type: '(item: Item | undefined, eventDetails) => void',
+      description:
+        'Called when the highlight moves. eventDetails.reason is keyboard, pointer or none.',
+    },
+    {
+      name: 'loopFocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Moves from the last item to the first with the arrow keys, and back.',
+    },
+    {
+      name: 'modal',
+      type: 'boolean',
+      default: 'false',
+      description: 'Locks page scroll and blocks the page while the list is open.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the value is sent under when the form is submitted.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the combobox and dims it to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the value but ignores typing and picks.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit until an item is picked.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Combobox.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+  ]}
+/>
+
+It also takes `id`, `form`, `inputRef`, `autoComplete`, `keepHighlight`, `highlightItemOnHover`, `submitOnItemClick`, `locale`, `grid`, `inline` and `virtualized` from Base UI.
+
+### ComboboxInput
+
+The text box for one pick. Renders the Base UI `Combobox.Input` with our `Input`, inside `Combobox.InputGroup`. Takes every native input prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg' | number",
+      default: "'default'",
+      description: '28, 32 or 36 px tall, one step up below 640 px. A number sets the native size.',
+    },
+    {
+      name: 'showTrigger',
+      type: 'boolean',
+      default: 'true',
+      description: 'Shows the chevron button that opens the list.',
+    },
+    {
+      name: 'showClear',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows a button that clears the pick.',
+    },
+    {
+      name: 'startAddon',
+      type: 'ReactNode',
+      description: 'An icon at the start of the input. It is hidden from screen readers.',
+    },
+    {
+      name: 'triggerProps',
+      type: 'Combobox.Trigger.Props',
+      description: 'Props for the trigger button, such as a translated aria-label.',
+    },
+    {
+      name: 'clearProps',
+      type: 'Combobox.Clear.Props',
+      description: 'Props for the clear button, such as a translated aria-label.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes for the input frame.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-popup-open', description: 'While the list is open.' },
+    { name: 'data-popup-side', description: 'The side the list opened on, such as bottom.' },
+    { name: 'data-list-empty', description: 'While no item matches.' },
+    { name: 'data-disabled, data-readonly, data-required', description: 'By state.' },
+    {
+      name: 'data-valid, data-invalid, data-touched, data-dirty, data-filled, data-focused',
+      description: 'Inside a Field, by validation and focus state.',
+    },
+  ]}
+/>
+
+### ComboboxChips
+
+The box for several picks. Renders the Base UI `Combobox.Chips` on a `<div>`, drawn like an input. The popup lines up with it.
+
+<PropsTable
+  rows={[
+    {
+      name: 'startAddon',
+      type: 'ReactNode',
+      description: 'An icon at the start of the box. It is hidden from screen readers.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes for the box.',
+    },
+  ]}
+/>
+
+### ComboboxChip
+
+One pick in the box. Renders the Base UI `Combobox.Chip` on a `<div>` with a remove button after its children. Give it an `aria-label` with the label of the item.
+
+<PropsTable
+  rows={[
+    {
+      name: 'removeProps',
+      type: 'Combobox.ChipRemove.Props',
+      description: 'Props for the remove button, such as a translated aria-label.',
+    },
+  ]}
+/>
+
+### ComboboxChipsInput
+
+The text box inside the chips box. Renders the Base UI `Combobox.Input` on a plain `<input>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg' | number",
+      default: "'default'",
+      description: 'Sets the height of the box around it. A number sets the native size.',
+    },
+  ]}
+/>
+
+### ComboboxPopup
+
+The list frame. Renders the portal, the positioner and the Base UI `Combobox.Popup`. With chips, it lines up with the chips box.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'bottom'",
+      description: 'Where the list opens. It flips when there is no room.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'start'",
+      description: 'How the list lines up with the input.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | ((data) => number)',
+      default: '4',
+      description: 'The gap between the input and the list, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | ((data) => number)',
+      description: 'Moves the list along the input, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | RefObject<Element | null> | VirtualElement | (() => Element | VirtualElement | null) | null',
+      description:
+        'Another element to place the list against. By default, the input or the chips box.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Combobox.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((openType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on open, for a popup with its own input.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes for the popup frame.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-side, data-align', description: 'Where the list sits next to the input.' },
+    { name: 'data-empty', description: 'While no item matches.' },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'While the list animates in or out.',
+    },
+  ]}
+/>
+
+### ComboboxItem
+
+One option. Renders the Base UI `Combobox.Item` on a `<div role="option">`, with a tick in front of the children.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description: 'The item this row stands for. Pass the same object you put in items.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Skips the row with the keyboard and ignores presses.',
+    },
+    {
+      name: 'index',
+      type: 'number',
+      description: 'The position of the row, needed only with virtualized lists.',
+    },
+    {
+      name: 'onClick',
+      type: 'MouseEventHandler',
+      description: 'Called when people pick the item with a press or with Enter.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-selected', description: 'While the item is picked.' },
+    { name: 'data-highlighted', description: 'While the row is highlighted.' },
+    { name: 'data-disabled', description: 'While disabled.' },
+  ]}
+/>
+
+### ComboboxTrigger
+
+A button that opens the list. `ComboboxInput` renders one for you. Use it on its own for a popup with the input inside, and pass `render={<SelectButton />}` to make it look like a select.
+
+### ComboboxValue
+
+Renders the picked item anywhere inside the root. Takes `placeholder` for when nothing is picked, or a function as children that gets the value, as the multiple examples use to draw chips.
+
+### ComboboxList, ComboboxGroup, ComboboxGroupLabel and ComboboxCollection
+
+The same parts as in [Autocomplete](/docs/autocomplete#autocompletelist). `ComboboxList` takes a function as children. `ComboboxGroup` takes the group's `items`, and `ComboboxCollection` renders them.
+
+### ComboboxEmpty and ComboboxStatus
+
+A line shown only when nothing matches, and a status line, such as 12 sites, that a screen reader reads out each time it changes.
+
+### ComboboxSeparator, ComboboxRow and ComboboxClear
+
+`ComboboxSeparator` draws a 1 px line between items. `ComboboxRow` groups items in a row for a grid. `ComboboxClear` is the button `showClear` renders, unstyled when used on its own.
+
+### createComboboxItems
+
+`Combobox.createItems` from Base UI. Pass your data with `getValue` and `getLabel`, and give the result to `items`. The combobox then keeps a plain value, such as an id, and finds the label for you.
+
+### useComboboxFilter
+
+`Combobox.useFilter` from Base UI. It returns `contains`, `startsWith` and `endsWith` matchers built on `Intl.Collator`, for lists you filter yourself.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. combobox-input-group, -start-addon, -input, -trigger, -icon, -clear, -chips, -chip, -chip-remove, -chips-input, -positioner, -popup, -list, -item, -group, -group-label, -separator, -empty, -status and -row.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Disabled
+
+<Example name="combobox-2" />
+
+### Small size
+
+<Example name="combobox-3" />
+
+### Large size
+
+<Example name="combobox-4" />
+
+### With label
+
+<Example name="combobox-5" />
+
+### Auto highlight
+
+The first match is highlighted as you type, so Enter picks it.
+
+<Example name="combobox-6" />
+
+### With clear button
+
+<Example name="combobox-7" />
+
+### With groups
+
+<Example name="combobox-8" />
+
+### Multiple
+
+<Example name="combobox-9" />
+
+### With start icon
+
+`startAddon` puts an icon at the start of the input.
+
+<Example name="combobox-13" />
+
+### With start icon, multiple
+
+`startAddon` on `ComboboxChips` puts the icon at the start of the chips box.
+
+<Example name="combobox-14" />
+
+### Input in the popup
+
+<Example name="combobox-10" />
+
+### Select-like button
+
+`SelectButton` as the `render` of `ComboboxTrigger` makes the closed combobox look like a select.
+
+<Example name="combobox-18" />
+
+### In a form
+
+`Field` gives the combobox its label and its error message, and `Form` sends the value. Press Submit to see what the form sends.
+
+<Example name="combobox-11" />
+
+### In a form, multiple
+
+<Example name="combobox-12" />
+
+### Values as IDs
+
+Your data stores a warehouse id, and people pick a name. `createComboboxItems` takes `getValue` and `getLabel`, so `value` and `onValueChange` work with the id while the field shows the name.
+
+<Example name="combobox-19" />
+
+### Async search
+
+Type a name or a team. The list comes from a search that takes half a second, and the popup says when it is searching or finds no one. Set `filter={null}` so the combobox shows what the search returns.
+
+<Example name="combobox-20" />
+
+### Create new options
+
+Type a tag that doesn't exist yet. The list offers to create it, and the new tag joins the list for next time.
+
+<Example name="combobox-21" />
+
+### Virtualized
+
+Search 10,000 parts. Only the rows in view are on the page, so the list opens and scrolls as fast as a short one. Set `virtualized` on the combobox, and render the rows with a virtualizer inside `ComboboxPrimitive.List`.
+
+<Example name="combobox-22" />
+
+Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out which rows are in view, so the list renders only those.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Autocomplete', href: '/docs/autocomplete' },
+        { label: 'Select', href: '/docs/select' },
+        { label: 'Field', href: '/docs/field' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Combobox',
+          href: 'https://base-ui.com/react/components/combobox',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the combobox with its input, chips, popup, list, item, group, empty, status and button parts.',
+    },
+  ]}
+/>

@@ -1,0 +1,14 @@
+{
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "description": "A scroll area lets content scroll inside a fixed space, with a thin scrollbar that shows only while people use it.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/scroll-area.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="otp-field-static-cc-otp-field-title" aria-describedby="otp-field-static-cc-otp-field-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="otp-field-static-cc-otp-field-title">One paste fills every box</title>
+  <desc id="otp-field-static-cc-otp-field-desc">A six-box code field drawn flat, split in two groups of three where the message splits the code. People paste 123 456 into any box. The paste spreads over all six: each character takes its own box, in order, and the space is dropped.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/otp-field.tsx (Base UI OTPField, length 6, numeric. A paste into any input fills all. Characters the code cannot hold, the space here, are dropped. OTPFieldSeparator between groups). Boxes 36 px, R10, gap 8, the separator a short line. Characters set as labels and moved from the pasted text into their boxes. Scale 1 px = 1.5 units. Still: the pasted text, before it spreads. References: INT-03 A modular tray (one unit per slot).</metadata>
+  <g>
+    <rect x="73" y="214" width="54" height="54" rx="15" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <rect x="139" y="214" width="54" height="54" rx="15" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <rect x="205" y="214" width="54" height="54" rx="15" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <rect x="301" y="214" width="54" height="54" rx="15" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <rect x="367" y="214" width="54" height="54" rx="15" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <rect x="433" y="214" width="54" height="54" rx="15" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <path d="M271 241h18" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="253" y="147.8" font-size="11" opacity="0.72" text-anchor="middle">1</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="262" y="147.8" font-size="11" opacity="0.72" text-anchor="middle">2</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="271" y="147.8" font-size="11" opacity="0.72" text-anchor="middle">3</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="289" y="147.8" font-size="11" opacity="0.72" text-anchor="middle">4</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="298" y="147.8" font-size="11" opacity="0.72" text-anchor="middle">5</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="307" y="147.8" font-size="11" opacity="0.72" text-anchor="middle">6</text>
+      </g>
+    </g>
+    <g>
+      <path d="M280 154V166" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="178" font-size="10" opacity="0.5" text-anchor="middle">Space dropped</text>
+      </g>
+    </g>
+    <g>
+      <rect x="238.5" y="128" width="83" height="26" rx="6" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+      <g fill="#011749" stroke="none">
+        <text x="230.5" y="147.8" font-size="11" opacity="0.72" text-anchor="end">Pasted</text>
+      </g>
+    </g>
+    <g>
+      <path d="M73 276V300M127 276V300" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M73 292H90.4M109.6 292H127M69 296l8 -8M123 296l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="100" y="295.5" font-size="10" opacity="0.5" text-anchor="middle">36</text>
+      </g>
+    </g>
+  </g>
+</svg>

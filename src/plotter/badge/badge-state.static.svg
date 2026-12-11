@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="badge-static-cc-badge-title" aria-describedby="badge-static-cc-badge-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="badge-static-cc-badge-title">The state of the thing beside it, at a glance</title>
+  <desc id="badge-static-cc-badge-desc">Three invoices drawn flat, each with one badge in its status column: Paid, Due Friday and Draft. A badge is a tone, a label and an optional icon, so people scan the list without opening each invoice. When the second invoice is late, its badge changes from Due Friday to Overdue, with the error tone and an alert icon.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/badge.tsx and the page anatomy (tone, label, icon). Tones are colors in the UI and are named here. Icons after lucide check, clock and circle-alert. Text set as labels. Still: the list with the parts of one badge named.</metadata>
+  <g>
+    <path d="M110 206H450M110 246H450" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="110" y="189.8" font-size="11" opacity="0.72" text-anchor="start">INV-2041</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="110" y="229.8" font-size="11" opacity="0.72" text-anchor="start">INV-2042</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="110" y="269.8" font-size="11" opacity="0.72" text-anchor="start">INV-2043</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="450" y="189.5" font-size="10" opacity="0.5" text-anchor="end">€1,250.00</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="450" y="229.5" font-size="10" opacity="0.5" text-anchor="end">€480.00</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="450" y="269.5" font-size="10" opacity="0.5" text-anchor="end">€96.50</text>
+      </g>
+    </g>
+    <g>
+      <rect x="220" y="176" width="49.6" height="20" rx="6" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="242" y="189.5" font-size="10" opacity="0.72" text-anchor="start">Paid</text>
+      </g>
+      <path d="M229 186L232 189L237 183" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <rect x="220" y="216" width="80.4" height="20" rx="6" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="242" y="229.5" font-size="10" opacity="0.72" text-anchor="start">Due Friday</text>
+      </g>
+      <circle cx="233" cy="226" r="4.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M233 223.5V226H235" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <rect x="220" y="256" width="44" height="20" rx="6" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="228" y="269.5" font-size="10" opacity="0.72" text-anchor="start">Draft</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="233" y="144" font-size="10" opacity="0.5" text-anchor="middle">Icon</text>
+      </g>
+      <path d="M233 149V178" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="256" y="130" font-size="10" opacity="0.5" text-anchor="middle">Label</text>
+      </g>
+      <path d="M256 135V178" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="287.6" y="189.5" font-size="10" opacity="0.5" text-anchor="start">Tone: success</text>
+      </g>
+      <path d="M283.6 186H273.6" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+  </g>
+</svg>

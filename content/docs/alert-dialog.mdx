@@ -1,0 +1,499 @@
+---
+title: Alert dialog
+description: An alert dialog stops the work and asks people to confirm an action before it happens.
+---
+
+<Example name="alert-dialog-1" />
+
+People meet alert dialogs right before an action they can't take back, such as deleting an account or writing off stock. Every alert dialog is made of three parts.
+
+- **Trigger.** The button that opens the dialog. Its label ends with an ellipsis, because the dialog asks before anything happens.
+- **Header.** A title that asks the question and a description that says what happens next.
+- **Footer.** The answers: a way out and the action itself.
+
+The dialog sits over a dimmed page and ignores presses outside it. People leave it only by answering.
+
+## Best practices
+
+**Use an alert dialog only for a choice people must make now.** It stops all other work on the page. If the message only informs, a toast or an inline alert says it without the stop.
+
+**Don't open it while the page loads.** People have done nothing yet, so a question out of nowhere reads as a fault. When something is wrong from the start, such as a lost connection, say it in an inline [alert](/docs/alert) and let people carry on.
+
+**Keep it for actions that are hard to undo.** When every save asks "Are you sure?", people learn to press the confirm button without reading. Then the one dialog that matters gets the same reflex.
+
+**Prefer undo when you can offer it.** An action that one press can reverse needs no question first. Let it happen, and show a way back.
+
+**Always offer a way out.** Cancel closes the dialog and changes nothing, and so does Escape. People who opened it by mistake should never feel trapped.
+
+## Content
+
+People often read only the title and the buttons. A dialog that makes sense from those two alone gets a correct answer fast.
+
+**Ask the question in the title.** Write off 12 parts? names the action and what it touches. A title such as Are you sure? makes people read on to learn what they are agreeing to.
+
+<Callout tone="developer">
+  The popup is `role="alertdialog"`. `AlertDialogTitle` names it and `AlertDialogDescription` is
+  read with it as it opens. Keep the consequence in the description, so screen reader users hear it
+  before they answer.
+</Callout>
+
+**Use the description for the consequence.** One or two sentences: what changes, and whether it can be undone. Don't repeat the title.
+
+**Write calmly, and never blame.** The question often brings bad news. Plain words about what will happen help people decide. A line such as You picked the wrong site makes them anxious and slower to answer.
+
+**Keep it short enough to fit at 200% zoom.** The dialog doesn't scroll. When people enlarge the text, a long title or description pushes the buttons off the screen, and they can't answer at all.
+
+**Label the action button with the action.** Yes and OK make people go back to the title to check what they mean. Write off answers the question by itself.
+
+<DoDont>
+  <Dont>
+    <Button variant="ghost" size="sm">
+      No
+    </Button>
+    <Button size="sm">Yes</Button>
+  </Dont>
+  <Do>
+    <Button variant="ghost" size="sm">
+      Cancel
+    </Button>
+    <Button variant="destructive" size="sm">
+      Write off
+    </Button>
+  </Do>
+</DoDont>
+
+**Call the way out Cancel.** People look for the same word in every dialog. Go back works too when the dialog guards unsaved work, as in the Close confirmation example below.
+
+## Variants
+
+The footer comes in two styles. Pick it by how much the dialog says.
+
+- **Default footer.** A gray band with an edge on top. It sets the answers apart from the question, and fits most dialogs.
+- **Bare footer.** No band and no edge. It suits a short question, where a band would make the dialog look heavier than the choice.
+
+**Match the action button to the action.** A destructive action gets the destructive button, so the red asks people to slow down. A safe action, such as Discard a draft, gets the default Cobalt button.
+
+## Behavior
+
+An alert dialog has one job: get a clear answer. Everything it does keeps people on that answer and makes a wrong one hard.
+
+**Block the page until people answer.** The page behind dims and stops reacting. A press outside does nothing, because a stray press should never count as an answer. Escape and Cancel close the dialog.
+
+**Put Cancel first in the code.** When the dialog opens, focus moves to the first button inside it. With Cancel first, an Enter pressed too early cancels instead of deleting.
+
+<Callout tone="developer">
+  Focus stays inside the dialog while it is open. When it closes, focus returns to the trigger, so
+  keyboard users carry on where they were.
+</Callout>
+
+**Open quickly and calmly.** The dialog fades in and grows from 98% in 200 ms. That is fast enough to feel instant and slow enough to show where the dialog came from.
+
+**Sit at the bottom on phones.** Below 640 px the dialog sticks to the bottom edge, full width, where a thumb reaches the buttons. The buttons stack, with the action on top. The dialog rises 16 px as it opens.
+
+**Show which dialog is on top.** When a dialog opens another, the one behind shrinks and fades out. People always see which question they are answering.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Width',
+      description: 'Up to 512 px, with at least 16 px of space to the screen edge.',
+    },
+    {
+      name: 'Position',
+      description:
+        'Above the middle: the free space above the dialog is a third of the space below it. Below 640 px it sticks to the bottom.',
+    },
+    {
+      name: 'Popup',
+      description: 'Radius 18 px (radius-2xl), a 1 px edge, the popover surface, shadow-lg at 5%.',
+    },
+    { name: 'Backdrop', description: 'Black at 32% with a small blur (backdrop-blur-sm).' },
+    {
+      name: 'Header',
+      description:
+        '24 px padding, 16 px below on phones. Title 20 px bold, description 14 px in muted ink.',
+    },
+    {
+      name: 'Footer',
+      description:
+        'Default: 16 px top and bottom, 24 px sides, muted at 72% with a 1 px edge on top. Bare: 24 px sides and below.',
+    },
+    {
+      name: 'Motion',
+      description:
+        '200 ms ease-in-out. Opacity from 0 and scale from 0.98. Below 640 px it rises 16 px instead of growing. Reduced motion: opacity only.',
+    },
+    {
+      name: 'Nested',
+      description:
+        'Each dialog on top fades the one behind out and, from 640 px, shrinks it by 10%.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the alert dialog, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="alert-dialog" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. Each answer is an `AlertDialogClose` rendered as a Button, so the dialog closes on any answer.
+
+<Snippet name="alert-dialog-usage" title="write-off-parts.tsx" highlight={[26, 27, 28, 29]} />
+
+## Anatomy
+
+The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'alert-dialog-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      { tag: 'div', slot: 'alert-dialog-backdrop', note: 'dims the page' },
+      {
+        tag: 'div',
+        slot: 'alert-dialog-viewport',
+        note: 'places the popup',
+        children: [
+          {
+            tag: 'div',
+            slot: 'alert-dialog-popup',
+            note: 'role="alertdialog"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'alert-dialog-header',
+                children: [
+                  { tag: 'h2', slot: 'alert-dialog-title' },
+                  { tag: 'p', slot: 'alert-dialog-description' },
+                ],
+              },
+              {
+                tag: 'div',
+                slot: 'alert-dialog-footer',
+                children: [{ tag: 'button', slot: 'alert-dialog-close', note: 'one per answer' }],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `AlertDialog.Trigger`. It opens the dialog and gets focus back when the dialog closes.
+- **Backdrop.** Dims the page behind. It takes the presses outside the popup and ignores them.
+- **Viewport.** A full-screen grid that places the popup above the middle, or at the bottom on phones.
+- **Popup.** The Base UI `AlertDialog.Popup`. It traps focus and carries `role="alertdialog"`, so a screen reader announces it as a question.
+- **Header.** A plain `<div>` around the title and the description. Base UI links both to the popup, so a screen reader reads them when the dialog opens.
+- **Footer.** A plain `<div>` around the answers. A row on wide screens, a stack on phones.
+- **Close.** The Base UI `AlertDialog.Close`. Every answer is one, rendered as a Button.
+
+<Callout>
+  Unlike Dialog, which has `DialogPanel`, an alert dialog has no panel. Put any extra content in a
+  plain element between the header and the footer.
+</Callout>
+
+## API reference
+
+### AlertDialog
+
+The root. It renders nothing and holds the open state. It is the Base UI `AlertDialog.Root`, which is always modal and never closes on an outside press.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the dialog is open. Use it with onOpenChange to control the dialog.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the dialog starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: AlertDialog.Root.ChangeEventDetails) => void',
+      description:
+        'Called when the dialog opens or closes. eventDetails.reason says why, such as escape-key or close-press.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<AlertDialog.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+    {
+      name: 'handle',
+      type: 'AlertDialog.Handle<Payload>',
+      description:
+        'Links the dialog to triggers elsewhere in the tree. Make it with AlertDialogCreateHandle.',
+    },
+    {
+      name: 'triggerId',
+      type: 'string | null',
+      description:
+        'The trigger the dialog belongs to, when you control it and have several triggers.',
+    },
+    {
+      name: 'defaultTriggerId',
+      type: 'string | null',
+      description: 'The trigger the dialog belongs to when it starts open.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode | PayloadChildRenderFunction<Payload>',
+      description:
+        'The trigger and the popup, or a function that gets the payload of the trigger that opened it.',
+    },
+  ]}
+/>
+
+### AlertDialogTrigger
+
+The button that opens the dialog. Renders the Base UI `AlertDialog.Trigger` on a `<button>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Button, with the trigger behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+    {
+      name: 'handle',
+      type: 'AlertDialog.Handle<Payload>',
+      description: 'Links this trigger to a dialog elsewhere in the tree.',
+    },
+    {
+      name: 'payload',
+      type: 'Payload',
+      description: 'Data passed to the dialog when this trigger opens it.',
+    },
+  ]}
+/>
+
+### AlertDialogPopup
+
+The dialog itself. Renders the portal, the backdrop, the viewport and the Base UI `AlertDialog.Popup` on a `<div>`. Also exported as `AlertDialogContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'bottomStickOnMobile',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Sticks the dialog to the bottom edge below 640 px. Set to false to keep it in place.',
+    },
+    {
+      name: 'portalProps',
+      type: 'AlertDialog.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((openType) => boolean | void | HTMLElement | null)',
+      description:
+        'Where focus goes on open. By default, the first element that takes focus, or the popup itself when opened by touch.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close. By default, the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the popup classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'alert-dialog-popup.' },
+    { name: 'data-open', description: 'While the dialog is open.' },
+    { name: 'data-closed', description: 'While the dialog is closed.' },
+    { name: 'data-starting-style', description: 'While the dialog animates in.' },
+    { name: 'data-ending-style', description: 'While the dialog animates out.' },
+    { name: 'data-nested', description: 'When the dialog sits inside another dialog.' },
+    { name: 'data-nested-dialog-open', description: 'While a dialog nested in this one is open.' },
+    {
+      name: '--nested-dialogs',
+      description: 'A CSS variable: how many dialogs are open on top of this one.',
+    },
+  ]}
+/>
+
+### AlertDialogHeader
+
+A `<div>` for the title and the description. Centered on phones, left-aligned from 640 px. Takes every native `<div>` prop.
+
+### AlertDialogFooter
+
+A `<div>` for the answers. A row from 640 px with the buttons on the right, a stack below with the last button on top. Takes every native `<div>` prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'bare'",
+      default: "'default'",
+      description: 'default adds a gray band with an edge on top. bare has neither.',
+    },
+  ]}
+/>
+
+### AlertDialogTitle
+
+The question. Renders the Base UI `AlertDialog.Title` on an `<h2>`, which names the popup for screen readers.
+
+### AlertDialogDescription
+
+The consequence. Renders the Base UI `AlertDialog.Description` on a `<p>`, which describes the popup for screen readers.
+
+### AlertDialogClose
+
+A button that closes the dialog. Renders the Base UI `AlertDialog.Close` on a `<button>`. Pass `render={<Button />}` to give it a look.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Button, with the close behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+  ]}
+/>
+
+### AlertDialogCreateHandle
+
+`AlertDialog.createHandle` from Base UI. Call it once to get a handle, then pass the handle to the dialog and to triggers anywhere in the tree.
+
+### AlertDialogPortal, AlertDialogBackdrop and AlertDialogViewport
+
+The parts `AlertDialogPopup` renders for you. Use them only to build a popup of your own. `AlertDialogBackdrop` is also exported as `AlertDialogOverlay`.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. alert-dialog-trigger, -backdrop, -viewport, -popup, -header, -footer, -title, -description and -close.',
+    },
+    { name: 'data-popup-open', description: 'On the trigger while its dialog is open.' },
+    { name: 'data-disabled', description: 'On the trigger and on Close while disabled.' },
+    {
+      name: 'data-open, data-closed',
+      description: 'On the backdrop and the popup, by state.',
+    },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'On the backdrop and the popup while they animate.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Bare footer
+
+<Example name="alert-dialog-2" />
+
+### Close confirmation
+
+Type something, then try to close the dialog. An alert dialog asks before the draft is lost.
+
+<Example name="dialog-4" />
+
+### Open from a menu
+
+A menu item asks before it runs. The alert dialog sits outside the menu and is controlled with `open` and `onOpenChange`, so it stays open when the menu closes.
+
+<Example name="alert-dialog-3" />
+
+### Detached trigger
+
+The trigger and the alert dialog sit in different places in the tree and share a handle. Use it when the button lives in a settings list, far from where the dialog is defined.
+
+<Example name="alert-dialog-4" />
+
+### Controlled, with several triggers
+
+Every draft has its own Discard… button, and one alert dialog serves them all. Your state holds whether it is open and which draft it asks about. The last button opens it on the oldest draft from your own code.
+
+<Example name="alert-dialog-5" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'Button', href: '/docs/button' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Alert Dialog',
+          href: 'https://base-ui.com/react/components/alert-dialog',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the alert dialog with its trigger, popup, header, footer, title, description and close parts.',
+    },
+  ]}
+/>

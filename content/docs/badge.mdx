@@ -1,0 +1,290 @@
+---
+title: Badge
+description: A badge names the state of something in a word or a number.
+---
+
+import { Badge } from '../../registry/default/ui/badge';
+
+<Example name="badge-1" />
+
+People meet badges next to a title, in a table cell, on a tab or in a list row. A badge tells them the state of the thing beside it, so they can scan a page without opening each item. Every badge is made of up to three parts.
+
+- **Tone.** The variant. It says what kind of news this is, from neutral to urgent.
+- **Label.** One or two words, or a number.
+- **Icon.** An optional icon before the label.
+
+Every tone comes in three sizes: small, default and large.
+
+## Best practices
+
+**Use a badge for a state, not for an action.** A badge reads as a label, so people don't expect to press it. When something should happen on a press, use a button.
+
+**Keep one badge per item.** When every row carries three badges, none of them stands out. Show the one state people scan for, and put the rest on the detail page.
+
+<DoDont>
+  <Dont>
+    <Badge variant="success">In stock</Badge>
+    <Badge variant="info">New</Badge>
+    <Badge variant="warning">Popular</Badge>
+    <Badge variant="outline">Sale</Badge>
+  </Dont>
+  <Do>
+    <Badge variant="success">In stock</Badge>
+  </Do>
+</DoDont>
+
+**Pick the tone by meaning, the same way every time.** People learn the colors fast and stop reading the words. If Success once means something that failed, they stop trusting every badge on the page.
+
+**Never rely on color alone.** About one in twelve men cannot tell red from green. The word carries the meaning, and the color only makes it faster to find.
+
+<Callout tone="developer">
+  If a badge must act, such as a tag that opens a filtered list, pass a link or a button to
+  `render`. It then gets a pointer cursor, a hover color, a focus ring and a 44 × 44 px touch area.
+</Callout>
+
+## Content
+
+People read a badge in a glance, next to other text. Every extra word slows them down.
+
+**Use one or two words.** Paid, In stock, Overdue. A short label stays on one line, even in a narrow table column.
+
+**Write the state, not the field name.** Overdue, not Status: overdue. The badge's place already says what it describes.
+
+<DoDont>
+  <Dont>
+    <Badge variant="error">Status: overdue</Badge>
+  </Dont>
+  <Do>
+    <Badge variant="error">Overdue</Badge>
+  </Do>
+</DoDont>
+
+**Write in sentence case, without a full stop.** A badge is a label, not a sentence. Capitals only where a name needs them.
+
+**Show a count as digits.** 7, not seven. Digits are read faster and line up in a list.
+
+**Count only what waits for people.** A number in a badge reads as unread or to do, such as 3 new orders. A count of bins in stock looks like news that is not there. Never let the count be the only sign of something urgent: say it on the page too.
+
+## Variants
+
+The variant tells people how much the state matters. Pick it by meaning, not by look.
+
+- **Default.** A filled Cobalt badge, the loudest. Use it for counts and for news people should notice, such as New.
+- **Secondary.** A light gray wash. A neutral state that should stay in the background, such as Draft.
+- **Outline.** A white badge with an edge. Tags and categories, where many badges sit side by side.
+- **Success.** A light green fill. Something is done or ready, such as Paid or In stock.
+- **Warning.** A light amber fill. Something needs attention soon, such as Low stock.
+- **Error.** A light red fill. Something failed or is late, such as Overdue.
+- **Info.** A light blue fill. Neutral news that is worth a look, such as Updated.
+- **Destructive.** A solid red fill with white text. Keep it for the rare state that needs action now, so it keeps its weight.
+
+**Pick the size by the text next to it.** Small fits dense tables and tabs, default fits list rows, large sits next to a page title.
+
+## Behavior
+
+A badge is a label, so it stays still and never pretends to be a control.
+
+**Never lift or press.** A badge has no shadow and no press state. People can tell it from a button at a glance.
+
+**Grow on small screens.** Text on a phone is read at arm's length and touched with a thumb. Below 640 px every size goes one step up, so the default badge is 22 px tall instead of 18, with 14 px text instead of 12.
+
+**Turn a single character into a square.** The minimum width equals the height, so a count such as 7 makes a square. Add `rounded-full` and it becomes a circle.
+
+**Change the badge where it stands.** When an order turns Paid while people read the list, swap the badge and leave it at that. A toast about the same change is noise. Keep counts in step with the data: a count that lags sends people looking for news that is already gone.
+
+**Answer only when it acts.** A badge rendered as a link or a button shows a focus ring for keyboard users, and the filled and outline tones change a little on hover. A plain badge does neither, so it never looks pressable.
+
+<Callout>
+  On touch screens a badge that is a link or a button has an invisible hit area of at least 44 × 44
+  px. It looks the same, but a thumb finds it the first time.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Heights',
+      description: 'Small 16, default 18, large 22 px. Below 640 px: 20, 22 and 26 px.',
+    },
+    {
+      name: 'Text',
+      description:
+        'Medium weight. Small 11, default 12, large 14 px. Below 640 px: 12, 14 and 16 px.',
+    },
+    { name: 'Radius', description: '6 px (radius-sm). The small size uses 4 px.' },
+    {
+      name: 'Tinted tones',
+      description: 'The tone color at 8% as the fill, 16% in dark mode, and the tone text color.',
+    },
+    { name: 'Icon', description: '14 px, 12 px from 640 px, at 80% opacity.' },
+    {
+      name: 'As a link or button',
+      description:
+        'Pointer cursor, 2 px focus ring, 44 × 44 px touch area. Filled tones go to 90% on hover, outline takes the accent tint.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the badge, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="badge" dependencies={['@base-ui/react', 'class-variance-authority', 'cn']} />
+
+## Usage
+
+Import the badge and pick the variant by what the state means.
+
+<Snippet name="badge-usage" title="payment-status.tsx" highlight={[4]} />
+
+## Anatomy
+
+A badge renders one `<span>` with your label inside. It has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'span',
+    slot: 'badge',
+    note: 'Base UI useRender',
+    children: [{ tag: 'svg', note: 'optional icon, then your label' }],
+  }}
+/>
+
+- **Root.** A `<span>` built with the Base UI `useRender` hook. Pass `render` to make it a link or a button instead.
+- **Icon.** Any icon you put first. The badge sizes it to 14 px, or 12 px from 640 px, unless it has its own size class.
+- **Label.** Your `children`, on one line. It never wraps.
+
+## API reference
+
+### Badge
+
+The whole component. Renders a `<span>` and takes every native `<span>` prop too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'secondary' | 'outline' | 'success' | 'warning' | 'error' | 'info' | 'destructive'",
+      default: "'default'",
+      description: 'What kind of state it is. Pick it by meaning, as Variants explains.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: '16, 18 and 22 px tall, one step up below 640 px.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description:
+        'Renders another element with the badge look, such as a link. It then gets a hover color, a focus ring and a touch area.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the variant classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable rows={[{ name: 'data-slot', description: 'Always. badge.' }]} />
+
+### badgeVariants
+
+The look of the badge as a class string, built with `class-variance-authority`. Use it to give another element the badge look. It takes `variant`, `size` and `className`, with the same values and defaults as Badge.
+
+## Examples
+
+### Outline
+
+<Example name="badge-2" />
+
+### Secondary
+
+<Example name="badge-3" />
+
+### Destructive
+
+<Example name="badge-4" />
+
+### Info
+
+<Example name="badge-5" />
+
+### Success
+
+<Example name="badge-6" />
+
+### Warning
+
+<Example name="badge-7" />
+
+### Error
+
+<Example name="badge-8" />
+
+### Small
+
+<Example name="badge-9" />
+
+### Large
+
+<Example name="badge-10" />
+
+### With icon
+
+<Example name="badge-11" />
+
+### With link
+
+A link with the badge look. It keeps its address and is announced as a link.
+
+<Example name="badge-12" />
+
+### With count
+
+<Example name="badge-13" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Kbd', href: '/docs/kbd' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'useRender',
+          href: 'https://base-ui.com/react/utils/use-render',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release, with eight variants and three sizes. The link example uses a plain link instead of next/link.',
+    },
+  ]}
+/>

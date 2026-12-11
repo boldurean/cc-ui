@@ -1,0 +1,14 @@
+{
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Pagination splits a long list into pages and lets people move between them.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/button"],
+  "files": [
+    {
+      "path": "registry/default/ui/pagination.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

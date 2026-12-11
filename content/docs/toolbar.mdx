@@ -1,0 +1,280 @@
+---
+title: Toolbar
+description: A toolbar groups the controls for one area in a single bar that people move through with the arrow keys.
+---
+
+<Example name="toolbar-1" />
+
+People meet toolbars above an editor, a table or a canvas, where they format, filter or act on what is below. Every toolbar is made of three parts.
+
+- **Bar.** The surface that holds the controls, with a fine edge.
+- **Groups.** Controls that belong together, such as the three alignments.
+- **Separators.** Thin lines between groups.
+
+Inside go the controls you already know: [buttons](/docs/button), toggles, toggle groups, [selects](/docs/select), inputs and links. The toolbar only adds the bar and one shared keyboard path through them.
+
+## Best practices
+
+**Use a toolbar for the controls of one area.** A toolbar belongs to the editor or table it sits on. People look at it when they work on that area, and the page around it keeps its own actions.
+
+**Keep only the tools people use most.** Every extra control makes the others harder to tell apart and to hit. Put the everyday tools in the bar and the rare ones in a [menu](/docs/menu) at the end.
+
+**Group by task and keep the order steady.** Alignment together, number formats together, Save at the end. People learn where each group is and reach for it without reading.
+
+**Prefer icons with a name.** A toolbar is dense, so icons save room. Every icon button needs an `aria-label`, and a [tooltip](/docs/tooltip) with the same words, so people who don't know the icon can learn it.
+
+**Use a toggle, not a switch or a checkbox.** A bar holds tools. A switch there reads as a saved setting and a checkbox as part of a form, so people miss both. A toggle shows on and off the way the other tools do.
+
+**Keep the main action at the end.** Save, or whatever finishes the work, goes last as a filled button. People read the bar from left to right and finish on it, like in a dialog footer.
+
+**Fit the bar on a phone.** A toolbar that wraps onto two lines loses its groups. Move rare controls into a [menu](/docs/menu) at the end on narrow screens.
+
+## Content
+
+**Name icon buttons by what they do.** Align left, Format as currency. The same words go in the `aria-label` and the tooltip.
+
+**Label text buttons with a verb.** Save, Export. A toolbar button runs an action like any other button.
+
+**Name the toolbar when the page has more than one.** An `aria-label` such as Note formatting tells screen reader users which area the bar controls.
+
+## Variants
+
+The toolbar has one look. Its controls bring their own:
+
+- **Toggle group.** One choice out of a few, such as the alignment. Pass `className="border-none p-0"` so it sits flat in the bar.
+- **Toggle.** One setting that is on or off, such as Bold.
+- **Ghost icon button.** A one-off action, such as Format as percent.
+- **Select.** A value from a list, such as the font.
+- **Default button.** The filled button for the action that finishes the work, such as Save.
+
+## Behavior
+
+**Take one Tab stop.** People Tab into the toolbar and Tab out of it again, instead of stopping on every control. Inside, the arrow keys move between controls and wrap around at the ends. The focus stays on the last control used, so Tab back in returns there.
+
+**Keep disabled buttons reachable.** A disabled toolbar button stays in the arrow key path, so screen reader users still hear that it exists and that it is off.
+
+**Run vertical when the bar stands on its side.** With `orientation="vertical"`, up and down arrows move between controls, for a bar along the side of a canvas.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Bar',
+      description:
+        'Radius 14 px (radius-xl), a 1 px edge, the card surface. 4 px padding and 8 px between items.',
+    },
+    {
+      name: 'Controls',
+      description:
+        'Icon buttons at the default size, 36 px square, 32 px from 640 px, with radius 10 px. They sit 4 px inside the bar, so their corners follow it.',
+    },
+    { name: 'Group', description: '4 px between controls.' },
+    {
+      name: 'Separator',
+      description: '1 px line in the border color, full height less 6 px above and below.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the toolbar, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="toolbar" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. Wrap each control in `ToolbarButton` and pass the control to `render`, so the toolbar can move focus to it.
+
+<Snippet name="toolbar-usage" title="note-toolbar.tsx" highlight={[13, 17]} />
+
+<Callout tone="developer">
+  To add a tooltip, pass the `ToolbarButton` to the `TooltipTrigger` render prop, as the example at
+  the top of this page does. Wrap the toolbar in one `TooltipProvider`, so moving between buttons
+  shows the next tooltip at once.
+</Callout>
+
+## Anatomy
+
+The toolbar renders a `<div>` with your controls inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'toolbar',
+    note: 'role="toolbar"',
+    children: [
+      {
+        tag: 'div',
+        slot: 'toolbar-group',
+        note: 'role="group"',
+        children: [
+          { tag: 'button', slot: 'toolbar-button', note: 'or your render element' },
+          { tag: 'button', slot: 'toolbar-button' },
+        ],
+      },
+      { tag: 'div', slot: 'toolbar-separator', note: 'role="separator"' },
+      { tag: 'a', slot: 'toolbar-link', note: 'optional' },
+      { tag: 'input', slot: 'toolbar-input', note: 'optional' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Toolbar.Root` with `role="toolbar"`. It owns the keyboard path between the controls.
+- **Group.** The Base UI `Toolbar.Group` with `role="group"`. It can disable every control in it at once.
+- **Button.** The Base UI `Toolbar.Button`. It has no look of its own, so render a toggle, a button or a select trigger through it.
+- **Separator.** The Base UI `Toolbar.Separator`. It runs across the bar's direction.
+- **Link and input.** The Base UI `Toolbar.Link` and `Toolbar.Input`, for an address or a field in the keyboard path.
+
+## API reference
+
+### Toolbar
+
+The bar. Renders the Base UI `Toolbar.Root` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'Whether left and right or up and down arrows move between controls.',
+    },
+    {
+      name: 'loopFocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Wraps focus from the last control to the first.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Disables every control in the toolbar.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string',
+      description: 'Names the toolbar when the page has more than one.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the bar classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'toolbar.' },
+    { name: 'data-orientation', description: 'horizontal or vertical.' },
+    { name: 'data-disabled', description: 'While the toolbar is disabled.' },
+  ]}
+/>
+
+### ToolbarGroup
+
+Controls that belong together. Renders the Base UI `Toolbar.Group` on a `<div>`, with 4 px between them. Takes `disabled` to turn off the whole group.
+
+### ToolbarButton
+
+A control in the keyboard path. Renders the Base UI `Toolbar.Button` on a `<button>`, with no classes of its own.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'The control to show, such as a Toggle, a Button or a SelectTrigger.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Turns the control off.',
+    },
+    {
+      name: 'focusableWhenDisabled',
+      type: 'boolean',
+      default: 'true',
+      description: 'Keeps a disabled control in the arrow key path.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'toolbar-button.' },
+    { name: 'data-disabled', description: 'While the button is disabled.' },
+    {
+      name: 'data-focusable',
+      description: 'While focusableWhenDisabled is on, which is the default.',
+    },
+    { name: 'data-orientation', description: 'horizontal or vertical.' },
+  ]}
+/>
+
+### ToolbarLink
+
+A link in the keyboard path. Renders the Base UI `Toolbar.Link` on an `<a>`, with no classes of its own.
+
+### ToolbarInput
+
+A text field in the keyboard path. Renders the Base UI `Toolbar.Input` on an `<input>`, with no classes of its own. Takes `disabled`, `focusableWhenDisabled` and `defaultValue`.
+
+### ToolbarSeparator
+
+A line between groups. Renders the Base UI `Toolbar.Separator` on a `<div>` with `role="separator"`. It stands upright in a horizontal toolbar and lies flat in a vertical one.
+
+### ToolbarPrimitive
+
+The whole Base UI `Toolbar`, for parts this file does not wrap.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Tooltip', href: '/docs/tooltip' },
+        { label: 'Segmented control', href: '/docs/segmented-control' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Toolbar',
+          href: 'https://base-ui.com/react/components/toolbar',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the toolbar with its group, button, link, input and separator parts.',
+    },
+  ]}
+/>

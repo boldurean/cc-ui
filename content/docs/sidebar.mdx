@@ -1,0 +1,313 @@
+---
+title: Sidebar
+description: A sidebar holds the main navigation of an app. It folds away or to icons, and becomes a sheet on phones.
+---
+
+<Example name="sidebar-app" />
+
+People meet a sidebar as the frame of an app: the pages it has, the place they are in, and who is signed in. It stays put while the page beside it changes. Every sidebar is made of five parts.
+
+- **Provider.** Holds whether the sidebar is open, on the page and on phones.
+- **Sidebar.** The panel itself, with a header, content and a footer.
+- **Groups.** Labeled lists of pages, one row per page.
+- **Inset.** The page beside the sidebar. In the inset variant it is a card on the sidebar ground.
+- **Trigger.** The button that folds the sidebar and brings it back. ⌘B does the same.
+
+## Best practices
+
+**Name the place people are in.** The current page is the one row that stands on the sidebar as a white plate. People glance at the sidebar to see where they are before they read the page.
+
+**Group pages by the work people do.** Orders, stock and transfers belong together. Reports and settings belong in a group of their own, with a short label above it.
+
+**Put a search field at the top of a long list.** People who know a page's name would rather type it than scroll for it. The field sits in the header, above the groups, with a label for screen readers, such as Search the manual.
+
+**Keep the choice the pages depend on at the top.** When every page works on one customer or one site, put that switch in the sidebar header. People then see at once what the whole app is showing.
+
+**Fold to icons on dense screens.** A table of orders needs the width more than a list of page names. Give every page an icon when the sidebar can fold to icons, and a tooltip names it.
+
+**Swap the whole list for a second level.** A manual or a settings area with its own pages replaces the main list, with a row back at the top. Never nest a whole second tree inside the first.
+
+## Content
+
+**Use one or two words per row.** Orders, Bill of materials, Users. The sidebar is read in a glance, not studied.
+
+**Show a count only for work that waits.** A number beside Approvals tells people how much is waiting for them. Counts on every row turn into noise, and a count that lags behind the page sends people hunting for items that are gone.
+
+**Keep the person and the version at the bottom.** The footer is the place for who is signed in, the manual and what is new.
+
+## Variants
+
+- **Inset.** The page is a card on the sidebar ground. Our docs use it. Use it for apps where the page is the work.
+- **Sidebar.** The sidebar fills its edge with a hairline beside the page.
+- **Floating.** The sidebar is a card of its own, a little away from the edges.
+
+Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slides it away, `icon` folds it to a 48 px rail of icons, `none` keeps it open.
+
+## Behavior
+
+**Fold with the trigger, the rail or ⌘B.** The sidebar slides on the ease-out-circ curve, 500 ms, fast at first and with a long gentle stop. The page beside it grows in the same move.
+
+**Start open.** A folded sidebar hides the map of the app, and people new to it may never find the pages it holds. Leave `defaultOpen` on, and let people fold it themselves.
+
+**Remember the choice.** The open state is kept in the `sidebar_state` cookie, so the server can render it open or closed from the first byte, as our docs do.
+
+**Become a sheet on phones.** Below 800 px the sidebar is a sheet over the page. Choosing a page should close it.
+
+**Mark it as the main navigation.** Screen reader users jump from landmark to landmark. A sidebar marked as navigation is one key away from anywhere on the page.
+
+<Callout tone="developer">
+  The sidebar renders a `nav`. Give `Sidebar` an `aria-label`, such as Main, so screen readers list
+  the landmark by name.
+</Callout>
+
+**Keep focus visible inside the list.** The list scrolls, and a scrolling box clips anything drawn outside its edge. Draw the focus ring inside the row with `focus-visible:ring-inset`, as our docs do.
+
+<Callout tone="developer">
+  The provider writes the `sidebar_state` cookie on every toggle. Two sidebars on one site share it,
+  so give an app one provider at its root.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Width',
+      description: '16 rem open, 3 rem folded to icons, 18 rem as a sheet on phones.',
+    },
+    {
+      name: 'Rows',
+      description: '32 px, text 14 px. 48 px for a row with a picture and two lines (size="lg").',
+    },
+    {
+      name: 'Motion',
+      description:
+        'ease-out-circ, cubic-bezier(0.075, 0.82, 0.165, 1), 500 ms on width and margin. The trigger icon moves its inner panel in 300 ms.',
+    },
+    {
+      name: 'Ground',
+      description: 'gray-950 at 4% on white. One step below the page in dark mode.',
+    },
+    {
+      name: 'Scrolling',
+      description: 'The content scrolls with a fade at its edges and no visible scrollbar.',
+    },
+    { name: 'Shortcut', description: '⌘B or Ctrl B folds and opens the sidebar.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the sidebar, what it renders, and the props that matter.
+</Part>
+
+## Installation
+
+<Install
+  item="sidebar"
+  dependencies={['@base-ui/react', 'class-variance-authority', 'cn', 'lucide-react']}
+/>
+
+## Usage
+
+Wrap the app in the provider. Put the sidebar and the inset side by side inside it. A row renders a link through `render`.
+
+<Snippet name="sidebar-usage" title="app-shell.tsx" highlight={[23, 24, 25, 26, 27]} />
+
+## Anatomy
+
+The provider renders a wrapper around the sidebar and the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'sidebar-wrapper',
+    note: 'SidebarProvider',
+    children: [
+      {
+        tag: 'div',
+        slot: 'sidebar',
+        note: 'Sidebar',
+        children: [
+          { tag: 'div', slot: 'sidebar-header', note: 'product, switcher' },
+          {
+            tag: 'div',
+            slot: 'sidebar-content',
+            note: 'scrolls',
+            children: [
+              {
+                tag: 'div',
+                slot: 'sidebar-group',
+                note: 'one per group',
+                children: [
+                  { tag: 'div', slot: 'sidebar-group-label' },
+                  { tag: 'ul', slot: 'sidebar-menu', note: 'one row per page' },
+                ],
+              },
+            ],
+          },
+          { tag: 'div', slot: 'sidebar-footer', note: 'person, version' },
+        ],
+      },
+      { tag: 'main', slot: 'sidebar-inset', note: 'the page' },
+    ],
+  }}
+/>
+
+## API reference
+
+### SidebarProvider
+
+<PropsTable
+  rows={[
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Whether the sidebar starts open. Pass the value of the sidebar_state cookie to render it right on the server.',
+    },
+    { name: 'open', type: 'boolean', description: 'The open state, when you control it.' },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      description: 'Called when the sidebar folds or opens.',
+    },
+  ]}
+/>
+
+### Sidebar
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'sidebar' | 'floating' | 'inset'",
+      default: "'sidebar'",
+      description: 'How the sidebar sits beside the page. Variants explains each one.',
+    },
+    {
+      name: 'collapsible',
+      type: "'offcanvas' | 'icon' | 'none'",
+      default: "'offcanvas'",
+      description: 'How it folds: away, to a rail of icons, or not at all.',
+    },
+    {
+      name: 'side',
+      type: "'left' | 'right'",
+      default: "'left'",
+      description: 'The edge it sits on.',
+    },
+  ]}
+/>
+
+### SidebarMenuButton
+
+<PropsTable
+  rows={[
+    {
+      name: 'isActive',
+      type: 'boolean',
+      default: 'false',
+      description: 'Marks the current page. Set aria-current on the link as well.',
+    },
+    {
+      name: 'tooltip',
+      type: 'string | React.ComponentProps<typeof TooltipPopup>',
+      description: 'Names the row when the sidebar is folded to icons.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: '28, 32 or 48 px tall.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement',
+      description: 'Renders the row as your element, such as a router link.',
+    },
+  ]}
+/>
+
+### useSidebar
+
+<PropsTable
+  rows={[
+    {
+      name: 'state',
+      type: "'expanded' | 'collapsed'",
+      description: 'Whether the sidebar is open on the page.',
+    },
+    {
+      name: 'toggleSidebar',
+      type: '() => void',
+      description: 'Folds or opens it, on the page or as the sheet on phones.',
+    },
+    {
+      name: 'setOpenMobile',
+      type: '(open: boolean) => void',
+      description: 'Opens or closes the sheet on phones. Close it when people choose a page.',
+    },
+    {
+      name: 'isMobile',
+      type: 'boolean',
+      description:
+        'True below 800 px, where the sidebar is a sheet. useMediaQuery sets this breakpoint, a little above the 768 px of Tailwind md.',
+    },
+  ]}
+/>
+
+The other parts, from `SidebarHeader` to `SidebarMenuSubButton`, take the props of the element they render.
+
+## Examples
+
+### Fold to icons
+
+<Example name="sidebar-icons" />
+
+### A customer and sub-menus
+
+<Example name="sidebar-customer" />
+
+### A second level that slides
+
+<Example name="sidebar-levels" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Sheet', href: '/docs/sheet' },
+        { label: 'Tooltip', href: '/docs/tooltip' },
+        { label: 'Menu', href: '/docs/menu' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Sidebar',
+          href: 'https://ui.shadcn.com/docs/components/sidebar',
+          source: 'shadcn/ui',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the sidebar with its motion, the ease-out-circ curve, the moving trigger icon and a hidden scrollbar. Our docs are built on it. The current page is a white plate on the gray sidebar.',
+    },
+  ]}
+/>

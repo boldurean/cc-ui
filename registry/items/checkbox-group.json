@@ -1,0 +1,14 @@
+{
+  "name": "checkbox-group",
+  "type": "registry:ui",
+  "title": "Checkbox Group",
+  "description": "Keeps a list of related checkboxes in one value, with an optional parent box that turns them all on or off.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/checkbox-group.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+---
+title: Number field
+description: A number field takes a number that people type, or nudge up and down with buttons.
+---
+
+import { Input } from '../../registry/default/ui/input';
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+} from '../../registry/default/ui/number-field';
+
+<Example name="number-field-1" />
+
+People meet number fields where they set an amount: how many parts, how many seats, how many days. Every number field is made of three parts.
+
+- **Input.** The number itself, in the middle. People can type it.
+- **Decrement.** The minus button on the left. Each press takes one step off.
+- **Increment.** The plus button on the right. Each press adds one step.
+
+A label above can also work as a scrub area: people drag it sideways to change the value. Every number field comes in three sizes, 28, 32 and 36 px tall.
+
+## Best practices
+
+**Use a number field for amounts people nudge.** A quantity of 3 often becomes 4. The buttons make that one press, on a phone too. Numbers that only name something, such as an order number or a postcode, belong in an [input](/docs/input). Nobody adds one to an order number.
+
+<DoDont>
+  <Dont>
+    <NumberField defaultValue={48213}>
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <NumberFieldInput aria-label="Order number" />
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberField>
+  </Dont>
+  <Do>
+    <Input aria-label="Order number" placeholder="e.g. 48213" inputMode="numeric" />
+  </Do>
+</DoDont>
+
+**Set the limits the value really has.** With `min` and `max`, the buttons stop at the edge and a typed value is pulled back inside when people leave the field. People never have to learn the range from an error.
+
+<Callout tone="developer">
+  `min` also picks the keyboard on iPhones. Their number pad has no minus key, so without a `min` of
+  0 or more the field asks for the full keyboard. Give every count a `min`, such as `min={0}`.
+</Callout>
+
+**Pick a step that matches the value.** Parts go up by 1, a budget by 100, a weight by 0.1. One press should make one change people would want.
+
+**Show the unit.** Let `format` write it into the value, such as €12.00 or 12 kg, so the unit sits where people look. A bare 12 makes people guess.
+
+<Callout tone="developer">
+  For a label people can drag, use `NumberFieldScrubArea`. It renders the label for you and links it
+  to the input. For a plain label, pass the same `id` to `NumberField` and to the label's `htmlFor`.
+</Callout>
+
+## Content
+
+**Name what is counted.** Quantity, Seats, Days. The label is a noun people can scan.
+
+**Name the buttons after the value.** A screen reader on a phone reads the buttons on their own, as Increase and Decrease. In a form with Quantity, Seats and Days, people can't tell which value a button changes. Say it in the name, such as Increase quantity.
+
+<Callout tone="developer">
+  Pass `aria-label` to `NumberFieldIncrement` and `NumberFieldDecrement`. Their own names are
+  Increase and Decrease, in English, whatever the language of the page.
+</Callout>
+
+**Start at a value that makes sense.** 1 for a quantity people order, 0 only when nothing is a valid answer. A good default saves a press.
+
+**Use `format` for money and percentages.** It writes the currency and the decimals the way people expect in their language, so they read the value without doing sums.
+
+## Variants
+
+The parts stay the same. The root changes the size, and the label can turn into a scrub area.
+
+- **Buttons on both sides.** The default. Minus on the left, plus on the right, the number in the middle.
+- **With a scrub label.** `NumberFieldScrubArea` turns the label into a handle. People drag it left or right to change the value, which is quick for big jumps.
+- **Formatted.** `format` takes `Intl.NumberFormatOptions` for currency, units or percent.
+
+**Pick the size by the space, not by importance.** Set `size` on `NumberField`. Small fits tables and toolbars, the default fits forms, large fits one value on its own.
+
+## Behavior
+
+A number field should feel like a dial with a keypad. Every way in lands on a valid number.
+
+**Step with the keyboard.** Up and Down change the value by one step. Shift moves by `largeStep`, 10 by default. Alt moves by `smallStep`, 0.1 by default. Home and End jump to `min` and `max` when they are set.
+
+**Hold a button to keep counting.** A press changes the value once. Held down, the button repeats until people let go.
+
+**Commit when people leave.** People can type freely, even a value out of range. When the input loses focus, the value is parsed, rounded to the format and pulled inside `min` and `max`. `onValueCommitted` fires then, once.
+
+**Stop at the limits.** At `max` the plus button turns off, and at `min` the minus button does. People see that there is no further step.
+
+**Drag the label to scrub.** On a scrub area the pointer turns into a two-way arrow. Dragging changes the value by one step for every 2 px moved.
+
+**Dim what people can't use.** A disabled number field fades to 64% and ignores presses.
+
+**Grow on small screens.** Below 640 px the field is one step taller, icons grow from 16 to 18 px, and the text grows to 16 px, so iOS never zooms the page.
+
+<Callout>
+  On touch screens the minus and plus buttons have an invisible hit area of at least 44 × 44 px.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Heights',
+      description: '28, 32 and 36 px. Below 640 px: 32, 36 and 40 px.',
+    },
+    {
+      name: 'Frame',
+      description: '1 px input edge, background fill, radius lg (10 px), a soft shadow.',
+    },
+    {
+      name: 'Buttons',
+      description:
+        '11 px side padding, 9 px at the small size. Outer corners follow the frame. Accent fill on hover.',
+    },
+    { name: 'Number', description: 'Centered, with tabular figures, so the digits stay in place.' },
+    { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
+    { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
+    { name: 'Disabled', description: 'Opacity 64%.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the number field, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="number-field" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Put the input between the two buttons inside the group. Pass the same `id` to the root and to the label.
+
+<Snippet
+  name="number-field-usage"
+  title="part-quantity.tsx"
+  highlight={[16, 17, 18, 19, 20, 21, 22, 23]}
+/>
+
+## Anatomy
+
+A number field renders a column with an optional scrub area and the group below it. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'number-field',
+    note: 'Base UI NumberField.Root',
+    children: [
+      {
+        tag: 'span',
+        slot: 'number-field-scrub-area',
+        note: 'optional',
+        children: [{ tag: 'label', slot: 'label' }],
+      },
+      {
+        tag: 'div',
+        slot: 'number-field-group',
+        children: [
+          { tag: 'button', slot: 'number-field-decrement' },
+          { tag: 'input', slot: 'number-field-input' },
+          { tag: 'button', slot: 'number-field-increment' },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `NumberField.Root`. It holds the value, the limits and the steps, and passes its `id` to the input.
+- **Scrub area.** The Base UI `NumberField.ScrubArea` around a `Label`. Dragging it changes the value, and a custom cursor shows while people drag.
+- **Group.** The Base UI `NumberField.Group`. It draws the frame, the focus ring and the invalid and disabled states.
+- **Decrement and increment.** The Base UI buttons. They hide from the Tab order, because the arrow keys already step the value.
+- **Input.** The Base UI `NumberField.Input`. A text input that only takes numbers, with `inputMode` set for a number keypad on phones.
+
+## API reference
+
+### NumberField
+
+The root. Renders the Base UI `NumberField.Root` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: '28, 32 or 36 px tall, one step up below 640 px.',
+    },
+    {
+      name: 'value',
+      type: 'number | null',
+      description: 'The number. Use it with onValueChange to control the field.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'number',
+      description: 'The number the field starts with, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: number | null, eventDetails: NumberField.Root.ChangeEventDetails) => void',
+      description: 'Called on every change, while people type, press or drag.',
+    },
+    {
+      name: 'onValueCommitted',
+      type: '(value: number | null, eventDetails: NumberField.Root.CommitEventDetails) => void',
+      description: 'Called once a change is final: on blur, after a press or at the end of a drag.',
+    },
+    { name: 'min', type: 'number', description: 'The lowest value people can reach.' },
+    { name: 'max', type: 'number', description: 'The highest value people can reach.' },
+    {
+      name: 'step',
+      type: "number | 'any'",
+      default: '1',
+      description: 'How much one press or one arrow key changes the value.',
+    },
+    {
+      name: 'largeStep',
+      type: 'number',
+      default: '10',
+      description: 'The step while Shift is held.',
+    },
+    {
+      name: 'smallStep',
+      type: 'number',
+      default: '0.1',
+      description: 'The step while Alt is held.',
+    },
+    {
+      name: 'snapOnStep',
+      type: 'boolean',
+      default: 'false',
+      description: 'Rounds the value to the nearest step when it changes.',
+    },
+    {
+      name: 'allowOutOfRange',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps a typed value outside min and max, so a Field can flag it.',
+    },
+    {
+      name: 'format',
+      type: 'Intl.NumberFormatOptions',
+      description: 'How the number is written, such as { style: "currency", currency: "EUR" }.',
+    },
+    {
+      name: 'locale',
+      type: 'Intl.LocalesArgument',
+      description: 'The language for the format. By default, the browser language.',
+    },
+    {
+      name: 'allowWheelScrub',
+      type: 'boolean',
+      default: 'false',
+      description: 'Lets the mouse wheel change the value while the input has focus.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      description:
+        'The id of the input, for a label with htmlFor. A new one is made if you leave it out.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the value is sent under when the form is submitted.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the field and dims it to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the value but ignores typing and presses.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit while the field is empty.',
+    },
+    {
+      name: 'inputRef',
+      type: 'Ref<HTMLInputElement>',
+      description: 'A ref to the input.',
+    },
+  ]}
+/>
+
+It also takes `form` from Base UI.
+
+### NumberFieldGroup
+
+The frame around the buttons and the input. Renders the Base UI `NumberField.Group` on a `<div>`.
+
+### NumberFieldInput
+
+The number. Renders the Base UI `NumberField.Input` on an `<input>`. Give it an `aria-label` when there is no label.
+
+<PropsTable
+  rows={[
+    {
+      name: 'aria-roledescription',
+      type: 'string',
+      default: "'Number field'",
+      description: 'What a screen reader calls the control. Translate it with the page.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, such as text-start to move the number to the start.',
+    },
+  ]}
+/>
+
+### NumberFieldDecrement and NumberFieldIncrement
+
+The minus and plus buttons. Render the Base UI `NumberField.Decrement` and `NumberField.Increment` on a `<button>`, with the icon inside. They take `render` and `nativeButton` like any Base UI button.
+
+### NumberFieldScrubArea
+
+A label people drag to change the value. Renders the Base UI `NumberField.ScrubArea` with a `Label` and a custom cursor. It must sit inside `NumberField`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'label',
+      type: 'string',
+      description: 'The text of the label. Required. It is linked to the input.',
+    },
+    {
+      name: 'direction',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'Which way people drag.',
+    },
+    {
+      name: 'pixelSensitivity',
+      type: 'number',
+      default: '2',
+      description: 'How many pixels of movement make one step.',
+    },
+    {
+      name: 'teleportDistance',
+      type: 'number',
+      description: 'How far the cursor can move before it jumps back to the other side.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+These sit on the root and on every part inside. The state attributes come from Base UI.
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'Always. number-field, -group, -input, -decrement, -increment and -scrub-area.',
+    },
+    { name: 'data-size', description: 'On the root. sm, default or lg.' },
+    { name: 'data-scrubbing', description: 'While people drag the scrub area.' },
+    { name: 'data-disabled, data-readonly, data-required', description: 'By state.' },
+    {
+      name: 'data-valid, data-invalid, data-touched, data-dirty, data-filled, data-focused',
+      description: 'Inside a Field, by validation and focus state.',
+    },
+  ]}
+/>
+
+## Examples
+
+For a label that screen readers announce and a message when the value is wrong, wrap the number field in a `Field`. The [Field page](/docs/field#number-field) shows how.
+
+### Small size
+
+<Example name="number-field-2" />
+
+### Large size
+
+<Example name="number-field-3" />
+
+### Disabled
+
+<Example name="number-field-4" />
+
+### With external label
+
+<Example name="number-field-5" />
+
+### With scrub
+
+Drag the label left or right.
+
+<Example name="number-field-6" />
+
+### With range
+
+The value stays between 0 and 10.
+
+<Example name="number-field-7" />
+
+### With formatted value
+
+<Example name="number-field-8" />
+
+### With step
+
+<Example name="number-field-9" />
+
+### In a form
+
+Not here yet. This example validates with Zod, and Zod is not a dependency of this site yet.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Input group', href: '/docs/input-group' },
+        { label: 'Slider', href: '/docs/slider' },
+        { label: 'Field', href: '/docs/field' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Number Field',
+          href: 'https://base-ui.com/react/components/number-field',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: the number field with its group, input, buttons and scrub area.',
+    },
+  ]}
+/>

@@ -1,0 +1,14 @@
+{
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Names the state of something in a word or a number, in eight tones and three sizes.",
+  "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/badge.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

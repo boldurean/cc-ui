@@ -1,0 +1,169 @@
+---
+title: Paper Loader
+description: An implementation of the Paper Loader, the working indicator of the Paper design tool. Two rows of dots that shimmer while content is on its way.
+---
+
+<Example name="loader-demo" />
+
+## Best practices
+
+**Say what is loading.** The label is Loading unless you change it, and a screen reader says only that. Loading 142 bins tells people what is on its way and that it is worth the wait.
+
+**Prefer a skeleton when you know the shape.** The strip suits space whose content you can't draw in advance. A list or a card you can draw reads faster as a [skeleton](/docs/skeleton), and nothing moves when the data lands.
+
+**Never let it run forever.** Dots that keep going after the work has stopped read as a page that hangs. When the work stalls or fails, swap the loader for a short message in its place and a way to try again.
+
+## Behavior
+
+- Two rows of round dots on a 6 px grid. Each dot is 3 px.
+- Every dot keeps its own rhythm. It lights up at once, holds about 190 ms, fades out over about 240 ms and rests about 370 ms. About 4 in 10 dots are lit at any moment.
+- There is no shared beat, so the strip shimmers instead of flashing. A dot that is off is not drawn at all.
+- Two widths, one engine: `compact` (3 × 2 dots) for small places, `strip` (32 × 2 dots) for containers.
+- The compact loader has its own rhythm, measured from the Paper sidebar: each dot cycles in 750–925 ms, stays lit about 220 ms and fades out over about 100 ms. With only six dots, all of them are sometimes dark at once, as in Paper.
+- The loader is an `<output>` element, so screen readers treat it as a status. Its label is read once.
+- With reduced motion the dots switch with no fade, at a third of the speed.
+
+## Installation
+
+<Install item="loader" dependencies={['cn']} />
+
+## Usage
+
+```tsx
+import { Loader } from '@/components/ui/loader';
+
+<Loader label="Loading 142 bins" showLabel />;
+```
+
+## When to show it
+
+Wait 300 ms before showing a loader, so fast loads never flash. Once it is shown, keep it at least 500 ms. `useLoaderVisible` does both.
+
+```tsx
+const loaderVisible = useLoaderVisible(isLoading);
+
+return loaderVisible ? <Loader label="Loading" showLabel /> : <Content />;
+```
+
+Press Fast request and Slow request in the example below. The fast one shows no loader. The slow one shows it for at least 500 ms.
+
+<Example name="loader-timing" />
+
+## Clear space
+
+The strip needs air to read as working, not as noise. Like a logo's clear space, it carries its own measure: 12 px, two rows of its 6 px grid. Keep that much clear on every side: from text, from other controls and from the edge of its container.
+
+**Step down, never squeeze.** The strip keeps its own width. Pick the widest one that fits with 12 px at each end, and never stretch it to fill.
+
+| Width                       | Drawn  | Needs  | Where                          |
+| --------------------------- | ------ | ------ | ------------------------------ |
+| 32 columns, `size="strip"`  | 189 px | 213 px | Panels and card bodies         |
+| 16 columns, `columns={16}`  | 93 px  | 117 px | Card headers and value cells   |
+| 3 columns, `size="compact"` | 15 px  | 39 px  | Buttons, fields and navigation |
+
+<DoDont>
+  <Dont caption="The full strip squeezed against the title and the edge.">
+    <Demo name="loader-header-dont" />
+  </Dont>
+  <Do caption="The same card: 16 columns at the end, 16 px from the edge.">
+    <Demo name="loader-header-do" />
+  </Do>
+</DoDont>
+
+**Sit where the content will be.** Centered in an empty body, at the end of a header, in the value lane of a row. The layout keeps its lanes while the strip runs.
+
+<DoDont>
+  <Dont caption="Stretched edge to edge and stuck to the top.">
+    <Demo name="loader-body-dont" />
+  </Dont>
+  <Do caption="Its own width, centered where the content will be.">
+    <Demo name="loader-body-do" />
+  </Do>
+</DoDont>
+
+## API reference
+
+### Loader
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'compact' | 'strip'",
+      default: "'strip'",
+      description: '3 or 32 columns.',
+    },
+    {
+      name: 'columns',
+      type: 'number',
+      default: 'from size',
+      description: 'Any width. Width = 6 × columns − 3.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      default: "'Loading'",
+      description: 'What is loading. Read by screen readers.',
+    },
+    {
+      name: 'showLabel',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the label under the dots.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  columns={['Hook', 'Returns']}
+  rows={[
+    {
+      name: 'useLoaderVisible(active, { delay = 300, minimum = 500 })',
+      description: 'True while the loader should be on screen.',
+    },
+  ]}
+/>
+
+Color: the strip uses `--loader` (`cobalt-600`, 5.3:1 on white). The compact loader uses the text color of its place.
+
+## Examples
+
+### Compact loader in a button
+
+<Example name="loader-1" />
+
+### Compact loader in an input
+
+<Example name="loader-2" />
+
+### Card body
+
+<Example name="loader-3" />
+
+### Value slot, 16 columns
+
+<Example name="loader-4" />
+
+### Card header, refreshing in the background
+
+<Example name="loader-5" />
+
+### Surfaces
+
+On a dark surface in the light theme, such as Navy, set `--loader` to `cobalt-400` (6.8:1 on Navy). The dark theme sets it for you.
+
+<Example name="loader-surfaces" className="bg-white" />
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'Moved under P as Paper Loader. Added the clear space rule and centered the dots in every slot.',
+    },
+    { name: '9 December 2026', description: 'First version: compact and strip, one engine.' },
+  ]}
+/>

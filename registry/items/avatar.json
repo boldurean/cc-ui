@@ -1,0 +1,14 @@
+{
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Shows who a person is with their photo or initials, alone or in an overlapping group.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/avatar.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="pagination-static-cc-pagination-title" aria-describedby="pagination-static-cc-pagination-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="pagination-static-cc-pagination-title">Seven slots, the current page in the middle</title>
+  <desc id="pagination-static-cc-pagination-desc">A pagination row drawn flat: page 1, an ellipsis, the pages around the current one, an ellipsis and page 10, between Previous and Next. It is always seven slots. Pressing Next moves the numbers, not the slots: 4, then 5, then 6 sit in the middle slot, which keeps the outline of the current page.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/pagination.tsx and the page rule: keep the first, the last and the pages around the current one, an ellipsis in each gap. The current link is the outline button, R10. The others are ghost buttons, drawn dashed as slots without an edge. Links 36 px from 640 px, gap 4. Page numbers set as labels. Scale 1 px = 1.15 units. Still: page 4 of 10. References: INT-03 A modular tray (fixed slots, changing contents).</metadata>
+  <g>
+    <rect x="121.3" y="200" width="41.4" height="41.4" rx="11.5" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <rect x="167.3" y="200" width="41.4" height="41.4" rx="11.5" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <rect x="213.3" y="200" width="41.4" height="41.4" rx="11.5" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <rect x="305.3" y="200" width="41.4" height="41.4" rx="11.5" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <rect x="351.3" y="200" width="41.4" height="41.4" rx="11.5" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <rect x="397.3" y="200" width="41.4" height="41.4" rx="11.5" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <rect x="259.3" y="200" width="41.4" height="41.4" rx="11.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="142" y="224.5" font-size="11" opacity="0.72" text-anchor="middle">1</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="188" y="224.5" font-size="11" opacity="0.72" text-anchor="middle">…</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="372" y="224.5" font-size="11" opacity="0.72" text-anchor="middle">…</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="418" y="224.5" font-size="11" opacity="0.72" text-anchor="middle">10</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="234" y="224.5" font-size="11" opacity="0.72" text-anchor="middle">3</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="224.5" font-size="11" opacity="0.72" text-anchor="middle">4</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="326" y="224.5" font-size="11" opacity="0.72" text-anchor="middle">5</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="107.3" y="224.5" font-size="11" opacity="0.5" text-anchor="end">‹ Previous</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="452.7" y="224.5" font-size="11" opacity="0.5" text-anchor="start">Next ›</text>
+      </g>
+    </g>
+    <g>
+      <path d="M121.3 192V170M438.7 192V170" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M121.3 178H438.7M117.3 182l8 -8M434.7 182l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="172" font-size="10" opacity="0.5" text-anchor="middle">Always seven slots</text>
+      </g>
+    </g>
+    <g>
+      <path d="M280 249.4V269.4" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="283.4" font-size="11" opacity="0.72" text-anchor="middle">Current: the middle slot</text>
+      </g>
+    </g>
+    <g>
+      <path d="M121.3 249.4V271.4M162.7 249.4V271.4" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M121.3 263.4H132.4M151.6 263.4H162.7M117.3 267.4l8 -8M158.7 267.4l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="142" y="266.9" font-size="10" opacity="0.5" text-anchor="middle">36</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,262 @@
+---
+title: Alert
+description: An alert tells people about something that matters on the page they are on.
+---
+
+import { CircleAlertIcon } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '../../registry/default/ui/alert';
+
+<Example name="alert-1" />
+
+People meet alerts at the top of a form, above a table or inside a card, when something there needs their attention. An alert stays on the page until the reason for it is gone. Every alert is made of up to four parts.
+
+- **Icon.** An optional symbol on the left that says what kind of message it is.
+- **Title.** A short line that says what happened.
+- **Description.** One or two sentences that say what people can do about it.
+- **Action.** Optional buttons on the right, such as Dismiss or Try again.
+
+## Best practices
+
+**Use an alert for a message about this page.** An alert sits next to the content it is about, and stays there while people read. A message about something that just happened somewhere else, such as a saved draft, belongs in a [toast](/docs/toast). A question that needs an answer before people go on belongs in an [alert dialog](/docs/alert-dialog).
+
+**Keep alerts rare.** When every section has an alert, people stop reading them. Show one alert for the most important thing, and fold smaller notes into the content.
+
+**Put the alert where the problem is.** An alert above a form explains the form. An alert above the page header makes people search for what it is about.
+
+**Pair the color with an icon.** Red, amber, green and blue mean nothing to people who can't tell them apart. The icon and the title carry the meaning, the color only backs it up.
+
+## Content
+
+People read the title first and often stop there. A clear title tells them enough to decide whether to read on.
+
+**Say what happened in the title.** Payment failed, Only 3 parts left. A title such as Error or Warning names the kind of message, which the color and the icon already show.
+
+<DoDont>
+  <Dont>
+    <Alert variant="error" className="w-full">
+      <CircleAlertIcon />
+      <AlertTitle>Error</AlertTitle>
+      <AlertDescription>Something went wrong.</AlertDescription>
+    </Alert>
+  </Dont>
+  <Do>
+    <Alert variant="error" className="w-full">
+      <CircleAlertIcon />
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>The card was declined. Try another card.</AlertDescription>
+    </Alert>
+  </Do>
+</DoDont>
+
+**Say what to do next in the description.** The title names the problem, the description gives the way out. One or two sentences are enough. More belongs on its own page.
+
+**Keep references as text people can copy.** People paste an order number or an error code into a ticket or a chat. Put it in the description as plain text, never only in an image or a tooltip, so they can select it instead of typing it again.
+
+**Don't blame people.** The card was declined reads as a fact. You entered a wrong card reads as a fault, even when it is one.
+
+**Label actions with a verb.** Try again and Update card say what the button does. OK only says that the message was read.
+
+## Variants
+
+The variant tells people what kind of message it is. Pick it by meaning, not by look.
+
+- **Default.** A neutral note, such as a change to how a page works. A plain frame with a muted icon.
+- **Info.** Something useful to know that needs no action, such as a planned outage.
+- **Success.** Something finished well and the result stays on the page, such as an import that is done.
+- **Warning.** Something may go wrong if people don't act, such as low stock.
+- **Error.** Something went wrong and people need to act, such as a failed payment.
+
+Every colored variant tints the frame and the fill with its color and draws the icon in it. The text stays in the normal ink, so it reads the same in every variant.
+
+## Behavior
+
+An alert is calm. It doesn't move, fade or close on its own, so people can read it at their own pace.
+
+**Stay until the reason is gone.** An alert that disappears on a timer can vanish while people still read it. Remove it when the problem is solved, or give people a Dismiss button.
+
+<Callout tone="developer">
+  When Dismiss removes the alert, move focus to the content it was about, or to the next control.
+  Otherwise focus goes with the alert, and keyboard and screen reader users must find their place
+  again.
+</Callout>
+
+**Speak up for screen readers.** By default every alert has `role="alert"`, so screen readers read it out the moment it appears, even in the middle of something else.
+
+<Callout tone="developer">
+  For a message that is not urgent, pass `role="status"`. Screen readers then wait until they finish
+  what they are reading.
+</Callout>
+
+**Line up the text.** The icon sits beside the first line of the title. The title and the description share one column, so the left edge of the text stays straight.
+
+**Move the actions on small screens.** From 640 px the actions sit on the right, centered on the text. Below 640 px they move under the description, so the text keeps the full width.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Frame',
+      description:
+        'Radius 14 px (radius-xl), a 1 px edge, 12 px above and below, 14 px at the sides.',
+    },
+    {
+      name: 'Color',
+      description:
+        'Default: no fill, the border color, a muted icon. Info, success, warning and error: the edge at 32% and the fill at 4% of the role color, the icon in the role color.',
+    },
+    { name: 'Icon', description: '16 px wide, as tall as one line of text, 8 px before the text.' },
+    {
+      name: 'Text',
+      description: '14 px. The title in medium, the description in muted ink, 2 px below it.',
+    },
+    {
+      name: 'Action',
+      description:
+        'A row of buttons, 4 px apart. On the right from 640 px, under the text with 8 px above it below 640 px.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the alert, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="alert" dependencies={['class-variance-authority', 'cn']} />
+
+## Usage
+
+Import the parts. Put an icon first, then the title and the description. The alert lines them up for you.
+
+<Snippet name="alert-usage" title="low-stock.tsx" highlight={[5, 6]} />
+
+## Anatomy
+
+An alert is a grid of plain `<div>` elements. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'alert',
+    note: 'role="alert"',
+    children: [
+      { tag: 'svg', note: 'optional icon' },
+      { tag: 'div', slot: 'alert-title' },
+      { tag: 'div', slot: 'alert-description' },
+      { tag: 'div', slot: 'alert-action', note: 'optional' },
+    ],
+  }}
+/>
+
+- **Root.** A `<div>` with `role="alert"`. It makes a grid with one column for the text, plus one for the icon and one for the action when they are there.
+- **Icon.** Any `<svg>` you put first, such as a Lucide icon. The alert sizes it and colors it by variant.
+- **Title.** A `<div>` in medium weight.
+- **Description.** A `<div>` in muted ink. It stacks several paragraphs 10 px apart.
+- **Action.** A `<div>` for buttons. It finds its own place in the grid, on the right or under the text.
+
+## API reference
+
+### Alert
+
+The frame. Renders a `<div>` with `role="alert"` and takes every native `<div>` prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'error' | 'info' | 'success' | 'warning'",
+      default: "'default'",
+      description: 'What kind of message it is. Pick it by meaning, as Variants explains.',
+    },
+    {
+      name: 'role',
+      type: 'AriaRole',
+      default: "'alert'",
+      description: 'Pass status for a message that should not interrupt a screen reader.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the variant classes.',
+    },
+  ]}
+/>
+
+### AlertTitle
+
+What happened. Renders a `<div>` and takes every native `<div>` prop.
+
+### AlertDescription
+
+What to do about it. Renders a `<div>` and takes every native `<div>` prop. Put several `<p>` inside for more than one paragraph.
+
+### AlertAction
+
+The buttons. Renders a `<div>` and takes every native `<div>` prop. Use extra-small buttons (`size="xs"`), so the alert keeps its height.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'Always. alert, alert-title, alert-description and alert-action.',
+    },
+  ]}
+/>
+
+## Examples
+
+### With icon
+
+<Example name="alert-2" />
+
+### With icon and actions
+
+<Example name="alert-3" />
+
+### Info
+
+<Example name="alert-4" />
+
+### Success
+
+<Example name="alert-5" />
+
+### Warning
+
+<Example name="alert-6" />
+
+### Error
+
+<Example name="alert-7" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Toast', href: '/docs/toast' },
+        { label: 'Alert dialog', href: '/docs/alert-dialog' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the alert with five variants and its title, description and action parts.',
+    },
+  ]}
+/>

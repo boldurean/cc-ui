@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="accordion-static-cc-accordion-title" aria-describedby="accordion-static-cc-accordion-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="accordion-static-cc-accordion-title">Open one section, the one before closes</title>
+  <desc id="accordion-static-cc-accordion-desc">An accordion of three questions drawn flat. Each item is a trigger, the question with a chevron, and a panel with the answer, hidden until the trigger opens it. The first is open and its chevron points up. A press on the second opens its answer and closes the first, so only one section is open at a time.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/accordion.tsx and the page anatomy (trigger, panel, a 1 px line between items). Single mode, the default. The chevron turns over in 200 ms with the panel, slowed here. Text set as labels. Still: the first section open, parts named.</metadata>
+  <g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="140" y="173.8" font-size="11" opacity="0.72" text-anchor="start">When do the parts arrive?</text>
+      </g>
+      <g>
+        <path d="M425 167.5L430 172.5L435 167.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="140" y="207.5" font-size="10" opacity="0.5" text-anchor="start">Within two working days of the order.</text>
+      </g>
+    </g>
+    <g>
+      <path d="M140 230H440" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="140" y="253.8" font-size="11" opacity="0.72" text-anchor="start">Can I return a part?</text>
+      </g>
+    </g>
+    <g>
+      <path d="M425 247.5L430 252.5L435 247.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M140 270H440" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="140" y="293.8" font-size="11" opacity="0.72" text-anchor="start">Is there a warranty?</text>
+      </g>
+      <path d="M425 287.5L430 292.5L435 287.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="124" y="173.5" font-size="10" opacity="0.5" text-anchor="end">Trigger</text>
+      </g>
+      <path d="M128 170H134" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="124" y="207.5" font-size="10" opacity="0.5" text-anchor="end">Panel</text>
+      </g>
+      <path d="M128 204H134" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="456" y="173.5" font-size="10" opacity="0.5" text-anchor="start">Open</text>
+      </g>
+      <path d="M452 170H439" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="456" y="233.5" font-size="10" opacity="0.5" text-anchor="start">Divider</text>
+      </g>
+      <path d="M452 230H444" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="456" y="293.5" font-size="10" opacity="0.5" text-anchor="start">Closed</text>
+      </g>
+      <path d="M452 290H439" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+  </g>
+</svg>

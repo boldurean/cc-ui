@@ -1,0 +1,14 @@
+{
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "A slider sets a value inside a range when people drag a handle along a track.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/slider.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

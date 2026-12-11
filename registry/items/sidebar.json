@@ -1,0 +1,24 @@
+{
+  "name": "sidebar",
+  "type": "registry:ui",
+  "title": "Sidebar",
+  "description": "A sidebar holds the main navigation of an app. It collapses to icons or slides away, and turns into a sheet on phones.",
+  "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+  "registryDependencies": [
+    "@cc/style",
+    "@cc/button",
+    "@cc/input",
+    "@cc/scroll-area",
+    "@cc/separator",
+    "@cc/sheet",
+    "@cc/skeleton",
+    "@cc/tooltip",
+    "@cc/use-media-query"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/sidebar.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

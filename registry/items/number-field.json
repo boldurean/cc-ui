@@ -1,0 +1,14 @@
+{
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "Number Field",
+  "description": "A number field takes a number that people type, or nudge up and down with buttons.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/label"],
+  "files": [
+    {
+      "path": "registry/default/ui/number-field.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

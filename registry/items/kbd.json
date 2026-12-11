@@ -1,0 +1,14 @@
+{
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Shows people which key to press, alone or as a shortcut.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/kbd.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

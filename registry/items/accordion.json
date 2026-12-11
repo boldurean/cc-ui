@@ -1,0 +1,14 @@
+{
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "An accordion stacks sections under headings, so people open only the ones they need.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/accordion.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

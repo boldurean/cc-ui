@@ -1,0 +1,14 @@
+{
+  "name": "meter",
+  "type": "registry:ui",
+  "title": "Meter",
+  "description": "A meter shows how much of something there is, as a bar filled between a low and a high value.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/meter.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

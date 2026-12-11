@@ -1,0 +1,435 @@
+---
+title: Accordion
+description: An accordion stacks sections under headings, so people open only the ones they need.
+---
+
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from '../../registry/default/ui/accordion';
+
+<Example name="accordion-1" />
+
+People meet accordions in help pages, settings and long forms, where most sections can stay closed. An accordion is a list of items, and every item is made of two parts.
+
+- **Trigger.** A heading people press to open or close the section. A chevron on the right turns over while the section is open.
+- **Panel.** The content under the heading. It stays hidden until the trigger opens it.
+
+A thin line runs between the items, so the list reads as one block.
+
+## Best practices
+
+**Use an accordion when people need only part of the content.** In a page of questions, people look for their one question and skip the rest. When people need to read every section, show the sections open. A closed section costs a press, and a reader who needs all of them pays it every time.
+
+**Keep what people must see out of a closed panel.** A required field or a warning inside a closed section is easy to miss. Put it above the accordion, where nobody has to open anything to find it.
+
+**Let one section open at a time by default.** Opening a section closes the one before, so the list stays short and people keep their place. Allow several open sections only when people compare them side by side.
+
+**Don't nest accordions.** A section inside a section hides content two presses deep, and people lose track of what is open. Split the content into more items at one level instead.
+
+## Content
+
+People scan the headings to decide what to open. A clear heading saves them from opening every section to find out.
+
+**Name what is inside.** Delivery times, Returns, Warranty. A heading that names the content tells people whether to open it. More or Details says only that something is hidden.
+
+<DoDont>
+  <Dont>
+    <Accordion className="w-full">
+      <AccordionItem value="1">
+        <AccordionTrigger>Details</AccordionTrigger>
+        <AccordionPanel>Most orders arrive within 2 working days.</AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="2">
+        <AccordionTrigger>More</AccordionTrigger>
+        <AccordionPanel>Send a part back within 30 days.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  </Dont>
+  <Do>
+    <Accordion className="w-full">
+      <AccordionItem value="1">
+        <AccordionTrigger>Delivery times</AccordionTrigger>
+        <AccordionPanel>Most orders arrive within 2 working days.</AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="2">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionPanel>Send a part back within 30 days.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  </Do>
+</DoDont>
+
+**Ask the question people would ask.** In a help page, write the heading as the question itself, such as When do the parts arrive? People recognize their own words faster than a topic name.
+
+**Keep headings short.** A heading that wraps still works, and the chevron stays on its first line. But a column of two-line headings is slow to scan.
+
+**Answer first in the panel.** People open a section for one fact. Put that fact in the first sentence and the detail after it.
+
+## Variants
+
+An accordion has one look. What changes is how many sections can be open, and who opens them.
+
+- **Single.** The default. Opening a section closes the one that was open.
+- **Multiple.** With `multiple`, every section opens and closes on its own. Use it when people compare sections.
+- **Controlled.** With `value` and `onValueChange`, your code decides which sections are open, for example to open an answer when people follow a link to it.
+
+## Behavior
+
+An accordion should feel like turning a page in place. It opens where people pressed and never takes them somewhere else.
+
+**Open in place.** The heading people pressed stays where it is. The panel grows from nothing to its full height in 200 ms, and the items below slide down to make room. The chevron turns over at the same pace.
+
+**Let people change their mind.** A second press on a section that is still opening closes it from where it is. Nothing waits for the motion to end, so a quick reader is never held up.
+
+**Work the same with a keyboard.** Every trigger is a button in the Tab order. Enter and Space open and close it, and focus stays on the trigger, so people can open the next section right away.
+
+<Callout tone="developer">
+  Every trigger sits inside an `h3`, so screen reader users can jump from section to section by
+  heading. Place the accordion under an `h2`, so the outline of the page stays in order.
+</Callout>
+
+**Let the browser find hidden text.** A closed panel is not on the page, so find in page skips it.
+
+<Callout tone="developer">
+  Pass `hiddenUntilFound` to keep closed panels in the page with `hidden="until-found"`. Find in
+  page then searches them and opens the section that matches.
+</Callout>
+
+**Dim what people can't open.** A disabled item, or a whole disabled accordion, dims its triggers to 64% and ignores presses.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Trigger',
+      description:
+        '14 px medium, left aligned, 16 px above and below. The chevron is 16 px at 80% opacity, aligned to the first line.',
+    },
+    { name: 'Item', description: 'A 1 px line below every item but the last.' },
+    {
+      name: 'Panel',
+      description: '14 px in muted ink, 16 px below the text.',
+    },
+    {
+      name: 'Motion',
+      description:
+        'The panel height and the chevron turn both take 200 ms ease-in-out. The chevron turns 180°.',
+    },
+    {
+      name: 'Focus',
+      description: 'A 2 px Azure ring with a 1 px gap, radius 8 px (radius-md). Keyboard only.',
+    },
+    { name: 'Disabled', description: 'Opacity 64%. Presses do nothing.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the accordion, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="accordion" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the four parts. Give every item a `value`, so you can open it from code or list it in `defaultValue` to start open.
+
+<Snippet name="accordion-usage" title="delivery-questions.tsx" highlight={[9]} />
+
+## Anatomy
+
+An accordion renders a `<div>` with one `<div>` per item. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'accordion',
+    note: 'Base UI Accordion.Root',
+    children: [
+      {
+        tag: 'div',
+        slot: 'accordion-item',
+        children: [
+          {
+            tag: 'h3',
+            note: 'Accordion.Header',
+            children: [
+              {
+                tag: 'button',
+                slot: 'accordion-trigger',
+                children: [{ tag: 'svg', slot: 'accordion-indicator', note: 'chevron' }],
+              },
+            ],
+          },
+          {
+            tag: 'div',
+            slot: 'accordion-panel',
+            note: 'only while open',
+            children: [{ tag: 'div', note: 'your children' }],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Accordion.Root`. It holds which items are open.
+- **Item.** The Base UI `Accordion.Item`. It joins a trigger to its panel and draws the line below.
+- **Header.** An `<h3>` around the trigger, so screen reader users can jump between sections by heading.
+- **Trigger.** The Base UI `Accordion.Trigger` on a `<button>`. It carries `aria-expanded` and points to its panel.
+- **Indicator.** The chevron. It turns over while the panel is open.
+- **Panel.** The Base UI `Accordion.Panel`. It animates its height and holds a `<div>` with your content and the padding.
+
+## API reference
+
+### Accordion
+
+The root. Renders the Base UI `Accordion.Root` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'Value[]',
+      description:
+        'The values of the open items. Use it with onValueChange to control the accordion.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'Value[]',
+      description: 'The values of the items that start open, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: Value[], eventDetails: Accordion.Root.ChangeEventDetails) => void',
+      description: 'Called when an item opens or closes, with the values of the open items.',
+    },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description: 'Lets several items stay open. Without it, opening one closes the others.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks every item and dims every trigger to 64%.',
+    },
+    {
+      name: 'hiddenUntilFound',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Keeps closed panels in the page with hidden="until-found", so find in page can open them. Overrides keepMounted.',
+    },
+    {
+      name: 'keepMounted',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps closed panels in the page, hidden. Ignored with hiddenUntilFound.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same behavior.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the root.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'accordion.' },
+    { name: 'data-disabled', description: 'While the accordion is disabled.' },
+    { name: 'data-orientation', description: 'Always. vertical, unless you set orientation.' },
+  ]}
+/>
+
+### AccordionItem
+
+One section. Renders the Base UI `Accordion.Item` on a `<div>`, with a line below unless it is the last.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description:
+        'Names the item, so value and defaultValue can open it. Generated when you leave it out.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Accordion.Item.ChangeEventDetails) => void',
+      description: 'Called when this item opens or closes.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks this item and dims its trigger to 64%.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the item classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'accordion-item.' },
+    { name: 'data-open', description: 'While the item is open.' },
+    { name: 'data-disabled', description: 'While the item is disabled.' },
+    { name: 'data-index', description: 'Always. The position of the item, from 0.' },
+  ]}
+/>
+
+### AccordionTrigger
+
+The heading people press. Renders the Base UI `Accordion.Header` as an `<h3>` with the `Accordion.Trigger` inside, on a `<button>`, and adds the chevron after your children. `className` goes on the button.
+
+<PropsTable
+  rows={[
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the trigger behavior.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the trigger classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'accordion-trigger. The chevron has accordion-indicator.' },
+    { name: 'data-panel-open', description: 'While its panel is open.' },
+    { name: 'data-disabled', description: 'While the item is disabled.' },
+    { name: 'data-index', description: 'Always. The position of the item, from 0.' },
+  ]}
+/>
+
+### AccordionPanel
+
+The content of a section. Renders the Base UI `Accordion.Panel` on a `<div>`, with an inner `<div>` around your children. `className` goes on the inner `<div>`, so you can change the padding. Also exported as `AccordionContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'hiddenUntilFound',
+      type: 'boolean',
+      default: 'false',
+      description: 'The same as on the root, for this panel only.',
+    },
+    {
+      name: 'keepMounted',
+      type: 'boolean',
+      default: 'false',
+      description: 'The same as on the root, for this panel only.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes on the inner <div>, merged after pt-0 pb-4.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'accordion-panel.' },
+    { name: 'data-open', description: 'While the panel is open.' },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'While the panel animates in and out.',
+    },
+    { name: 'data-disabled', description: 'While the item is disabled.' },
+    { name: 'data-index', description: 'Always. The position of the item, from 0.' },
+    {
+      name: '--accordion-panel-height',
+      description: 'A CSS variable: the height of the content. The panel animates to it.',
+    },
+  ]}
+/>
+
+### AccordionPrimitive
+
+The Base UI `Accordion` namespace, for parts this file does not wrap.
+
+## Examples
+
+### Single
+
+Open a section. The one that was open closes.
+
+<Example name="accordion-2" />
+
+### Multiple
+
+<Example name="accordion-3" />
+
+### Controlled
+
+Press Open first two. The button sets `value`, and the Open items line reads it back.
+
+<Example name="accordion-4" />
+
+### Found by search
+
+Press Ctrl+F (⌘F on a Mac) and search the page for "restocking". The browser opens the closed section that holds it. Set `hiddenUntilFound` on the accordion for questions and answers that people look for with find in page.
+
+<Example name="accordion-5" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [{ label: 'Collapsible', href: '/docs/collapsible' }],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Accordion',
+          href: 'https://base-ui.com/react/components/accordion',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: the accordion with its item, trigger and panel parts.',
+    },
+  ]}
+/>

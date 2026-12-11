@@ -1,0 +1,444 @@
+---
+title: Tooltip
+description: A tooltip names a control when the pointer rests on it or the keyboard moves to it.
+---
+
+<Example name="tooltip-1" />
+
+People meet tooltips on icon buttons and other small controls. They rest the pointer on the control, or Tab to it, and a short label says what it does. Every tooltip is made of two parts.
+
+- **Trigger.** The control the tooltip names, usually an icon button.
+- **Popup.** A small label above the trigger.
+
+A provider can group the tooltips of a toolbar, so once one is open the next one opens at once.
+
+## Best practices
+
+**Use a tooltip to name an icon button.** An icon saves space, but not every icon is clear on its own. The tooltip gives people who hesitate the word they need, without a label taking room for everyone else.
+
+**Always give the trigger its own name.** People on a touch screen never see a tooltip, and a screen reader doesn't read it as the name. Set an `aria-label` on the trigger with the same words as the tooltip.
+
+<Callout tone="important">
+  A tooltip is not a label. A trigger without an `aria-label` has no name for a screen reader, even
+  with a tooltip on it.
+</Callout>
+
+**Never put something people need only in a tooltip.** A rule for a password, a warning, a price: if people need it to finish a task, show it on the page. For a hint that must open on a touch screen, use a [popover](/docs/popover) with `tooltipStyle`.
+
+**Don't put links or buttons in a tooltip.** People can't reach them with Tab. A panel people act in is a popover.
+
+**Group the tooltips of a toolbar.** Wrap the row in `TooltipProvider`. After the first tooltip opens, the next ones open at once while people move along the row, so they can scan the names without waiting at each button.
+
+## Content
+
+**Use a few words.** Print label, Bold, Filter. A tooltip is read in a glance on the way to a press.
+
+**Use the same words as the trigger's label.** People who use a screen reader and people who see the tooltip should hear and read one name for one control.
+
+**Keep the name the same when a toggle turns on.** The pressed look already shows the state. A name that flips, such as Mute and Unmute, makes a screen reader announce a new control each time, and people lose track of which one they are on.
+
+**Add the shortcut when there is one.** People learn a shortcut where they already look, and a toolbar tooltip is that place. Put it after the name as a [key](/docs/kbd), such as Bold ⌘B.
+
+<Callout tone="developer">
+  Screen readers don't read the tooltip, so put the shortcut on the trigger as well, with
+  `aria-keyshortcuts`, such as `aria-keyshortcuts="Meta+B"`.
+</Callout>
+
+**Write a label, not a sentence.** Sentence case and no full stop. A full stop turns a name into a message and makes people read it as one.
+
+<DoDont>
+  <Dont>
+    <Button variant="outline" size="sm">
+      Click here to print the label.
+    </Button>
+  </Dont>
+  <Do>
+    <Button variant="outline" size="sm">
+      Print label
+    </Button>
+  </Do>
+</DoDont>
+
+## Behavior
+
+A tooltip is a quiet helper. It shows up when people hesitate and stays out of the way when they don't.
+
+**Wait before opening.** The tooltip opens after the pointer rests on the trigger for 600 ms. A pointer on its way to somewhere else doesn't flash labels. Keyboard focus opens it too.
+
+**Open the next one at once.** Inside a `TooltipProvider`, a tooltip that opens within 400 ms of the last one closing appears at once, with no animation.
+
+**Get out of the way on a press.** Pressing the trigger closes its tooltip, so the label never covers the result of the press. Escape closes it too.
+
+**Stay while people read it.** The pointer can move from the trigger onto the tooltip without closing it. People who zoom the screen can then read a label that sits under the pointer.
+
+**Sit above the trigger.** The tooltip opens 4 px above the trigger, centered, and flips below near the top of the screen.
+
+**Move between triggers instead of closing.** When triggers share one tooltip through a handle, the tooltip slides to the next trigger and cross-fades its text, as in the Animated tooltips example.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Popup',
+      description: 'Radius 8 px (radius-md), a 1 px edge, the popover surface, shadow-md at 5%.',
+    },
+    { name: 'Padding', description: '4 px above and below, 8 px at the sides.' },
+    { name: 'Text', description: '12 px, balanced across lines.' },
+    {
+      name: 'Position',
+      description:
+        'Above the trigger and centered, 4 px from it. Flips below near the screen edge.',
+    },
+    {
+      name: 'Timing',
+      description:
+        'Opens after 600 ms of hover. In a provider, the next one opens at once within 400 ms.',
+    },
+    {
+      name: 'Motion',
+      description:
+        'Opacity from 0 and scale from 0.98. No animation when it opens at once. Reduced motion: opacity only.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the tooltip, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="tooltip" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. Render the trigger as your button, and give it an `aria-label` with the same words as the tooltip.
+
+<Snippet name="tooltip-usage" title="print-label.tsx" highlight={[7, 10]} />
+
+## Anatomy
+
+The root renders nothing. The trigger renders in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'tooltip-trigger',
+    note: 'in place, needs aria-label',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'tooltip-positioner',
+        note: 'places the popup',
+        children: [
+          {
+            tag: 'div',
+            slot: 'tooltip-popup',
+            children: [{ tag: 'div', slot: 'tooltip-viewport', note: 'your text' }],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `Tooltip.Trigger`. Render it as your button with `render`.
+- **Positioner.** Places the popup above the trigger and flips it near the screen edge.
+- **Popup.** The Base UI `Tooltip.Popup`. It carries the surface, the edge and the shadow.
+- **Viewport.** Holds the text with the padding, and cross-fades it when one tooltip moves between triggers.
+
+## API reference
+
+### TooltipProvider
+
+Groups tooltips, so the next one opens at once after the first. It is the Base UI `Tooltip.Provider` and renders nothing.
+
+<PropsTable
+  rows={[
+    {
+      name: 'delay',
+      type: 'number',
+      description: 'How long the pointer rests on a trigger before the first tooltip opens, in ms.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      description: 'How long a tooltip waits before it closes, in ms.',
+    },
+    {
+      name: 'timeout',
+      type: 'number',
+      default: '400',
+      description: 'How soon after one tooltip closes the next opens at once, in ms.',
+    },
+  ]}
+/>
+
+### Tooltip
+
+The root. It renders nothing and holds the open state. It is the Base UI `Tooltip.Root`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the tooltip is open. Use it with onOpenChange to control the tooltip.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the tooltip starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Tooltip.Root.ChangeEventDetails) => void',
+      description: 'Called when the tooltip opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Stops the tooltip from opening.',
+    },
+    {
+      name: 'disableHoverablePopup',
+      type: 'boolean',
+      default: 'false',
+      description: 'Closes the tooltip when the pointer moves from the trigger onto it.',
+    },
+    {
+      name: 'trackCursorAxis',
+      type: "'none' | 'x' | 'y' | 'both'",
+      default: "'none'",
+      description: 'Makes the tooltip follow the pointer along an axis.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Tooltip.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+    {
+      name: 'handle',
+      type: 'Tooltip.Handle<Payload>',
+      description:
+        'Links the tooltip to triggers elsewhere in the tree. Make it with TooltipCreateHandle.',
+    },
+    {
+      name: 'triggerId',
+      type: 'string | null',
+      description:
+        'The trigger the tooltip belongs to, when you control it and have several triggers.',
+    },
+    {
+      name: 'defaultTriggerId',
+      type: 'string | null',
+      description: 'The trigger the tooltip belongs to when it starts open.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode | PayloadChildRenderFunction<Payload>',
+      description:
+        'The trigger and the popup, or a function that gets the payload of the trigger that opened it.',
+    },
+  ]}
+/>
+
+### TooltipTrigger
+
+The control the tooltip names. Renders the Base UI `Tooltip.Trigger` on a `<button>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description:
+        'Renders your control, such as a Button or a ToggleGroupItem, with the trigger behavior.',
+    },
+    {
+      name: 'delay',
+      type: 'number',
+      default: '600',
+      description: 'How long the pointer rests on the trigger before the tooltip opens, in ms.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      default: '0',
+      description: 'How long the tooltip waits before it closes, in ms.',
+    },
+    {
+      name: 'closeOnClick',
+      type: 'boolean',
+      default: 'true',
+      description: 'Closes the tooltip when the trigger is pressed.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Stops this trigger from opening the tooltip. It does not disable the control itself.',
+    },
+    {
+      name: 'handle',
+      type: 'Tooltip.Handle<Payload>',
+      description: 'Links this trigger to a tooltip elsewhere in the tree.',
+    },
+    {
+      name: 'payload',
+      type: 'Payload',
+      description: 'Data passed to the tooltip when this trigger opens it.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'tooltip-trigger.' },
+    { name: 'data-popup-open', description: 'While its tooltip is open.' },
+    { name: 'data-trigger-disabled', description: 'While the trigger cannot open the tooltip.' },
+  ]}
+/>
+
+### TooltipPopup
+
+The label. Renders the portal, the positioner, the Base UI `Tooltip.Popup` on a `<div>` and the viewport around your text. Also exported as `TooltipContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'top'",
+      description: 'The side of the trigger the tooltip prefers. It flips when there is no room.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'center'",
+      description: 'How the tooltip lines up with the trigger along that side.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | OffsetFunction',
+      default: '4',
+      description: 'The gap between the trigger and the tooltip, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null',
+      description: 'Places the tooltip next to an element other than the trigger.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Tooltip.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the popup, merged after its own.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'tooltip-popup. tooltip-positioner and tooltip-viewport on the parts around it.',
+    },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-starting-style, data-ending-style', description: 'While the tooltip animates.' },
+    { name: 'data-side', description: 'The side it ended up on, after any flip.' },
+    { name: 'data-align', description: "'start', 'center' or 'end'." },
+    {
+      name: 'data-instant',
+      description:
+        "'delay', 'dismiss' or 'focus' when the tooltip opens or closes without animation.",
+    },
+  ]}
+/>
+
+### TooltipCreateHandle
+
+`Tooltip.createHandle` from Base UI. Call it once, outside the component, and pass the handle to the tooltip and to every trigger that shares it. Each trigger can pass its own `payload`, and the tooltip's children function shows it.
+
+## Examples
+
+### Grouped tooltips
+
+Move the pointer along the row. After the first tooltip, the next ones open at once.
+
+<Example name="tooltip-2" />
+
+### Detached trigger
+
+The trigger and the tooltip sit in different places in the tree and share a handle. Use it when the button and the place you define its tooltip are far apart.
+
+<Example name="tooltip-4" />
+
+### Controlled, with several triggers
+
+Your state holds both whether the tooltip is open and which trigger it belongs to. The Where is Delete? button opens it on the Delete button from your own code, to point people to a control.
+
+<Example name="tooltip-5" />
+
+### Animated tooltips
+
+One tooltip moves between the buttons and cross-fades its text.
+
+<Example name="tooltip-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Popover', href: '/docs/popover' },
+        { label: 'Preview card', href: '/docs/preview-card' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Tooltip',
+          href: 'https://base-ui.com/react/components/tooltip',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: the tooltip with its provider, trigger and popup.',
+    },
+  ]}
+/>

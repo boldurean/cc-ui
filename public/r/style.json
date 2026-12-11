@@ -1,0 +1,354 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "style",
+  "title": "CC UI theme",
+  "description": "Palette, roles, fonts, radius and motion. The CLI writes them into your CSS file, over the default colors.",
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter Tight', ui-sans-serif, system-ui, sans-serif",
+      "font-mono": "'JetBrains Mono', ui-monospace, monospace",
+      "opacity-disabled": "64%",
+      "radius-sm": "calc(var(--radius) * 0.6)",
+      "radius-md": "calc(var(--radius) * 0.8)",
+      "radius-lg": "var(--radius)",
+      "radius-xl": "calc(var(--radius) * 1.4)",
+      "radius-2xl": "calc(var(--radius) * 1.8)",
+      "radius-3xl": "calc(var(--radius) * 2.2)",
+      "radius-4xl": "calc(var(--radius) * 2.6)",
+      "color-background": "var(--background)",
+      "color-foreground": "var(--foreground)",
+      "color-muted": "var(--muted)",
+      "color-muted-foreground": "var(--muted-foreground)",
+      "color-border": "var(--border)",
+      "color-input": "var(--input)",
+      "color-ring": "var(--ring)",
+      "color-primary": "var(--primary)",
+      "color-primary-foreground": "var(--primary-foreground)",
+      "color-secondary": "var(--secondary)",
+      "color-secondary-foreground": "var(--secondary-foreground)",
+      "color-destructive": "var(--destructive)",
+      "color-destructive-foreground": "var(--destructive-foreground)",
+      "color-success": "var(--success)",
+      "color-success-foreground": "var(--success-foreground)",
+      "color-warning": "var(--warning)",
+      "color-warning-foreground": "var(--warning-foreground)",
+      "color-info": "var(--info)",
+      "color-info-foreground": "var(--info-foreground)",
+      "color-loader": "var(--loader)",
+      "color-card": "var(--card)",
+      "color-card-foreground": "var(--card-foreground)",
+      "color-popover": "var(--popover)",
+      "color-popover-foreground": "var(--popover-foreground)",
+      "color-accent": "var(--accent)",
+      "color-accent-foreground": "var(--accent-foreground)",
+      "color-sidebar": "var(--sidebar)",
+      "color-sidebar-foreground": "var(--sidebar-foreground)",
+      "color-sidebar-primary": "var(--sidebar-primary)",
+      "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+      "color-sidebar-accent": "var(--sidebar-accent)",
+      "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+      "color-sidebar-border": "var(--sidebar-border)",
+      "color-sidebar-ring": "var(--sidebar-ring)",
+      "ease-out-circ": "cubic-bezier(0.075, 0.82, 0.165, 1)",
+      "animate-skeleton": "skeleton 2s -1s infinite linear",
+      "animate-caret-blink": "caret-blink 1s ease-out infinite",
+      "animate-toast-success-odd": "toast-success-odd 0.32s cubic-bezier(0.5, 1, 0.89, 1)",
+      "animate-toast-success-even": "toast-success-even 0.32s cubic-bezier(0.5, 1, 0.89, 1)",
+      "animate-toast-error-odd": "toast-error-odd 0.28s cubic-bezier(0.5, 1, 0.89, 1)",
+      "animate-toast-error-even": "toast-error-even 0.28s cubic-bezier(0.5, 1, 0.89, 1)",
+      "animate-loader-dot": "cc-loader-dot var(--dot-cycle, 800ms) linear var(--dot-delay, 0ms) infinite",
+      "animate-loader-dot-compact": "cc-loader-dot-compact var(--dot-cycle, 840ms) linear var(--dot-delay, 0ms) infinite",
+      "animate-loader-dot-reduced": "cc-loader-dot-reduced calc(var(--dot-cycle, 800ms) * 3) steps(1, end) calc(var(--dot-delay, 0ms) * 3) infinite"
+    }
+  },
+  "css": {
+    ":root": {
+      "--color-cobalt-50": "#f3f7ff",
+      "--color-cobalt-100": "#e5edff",
+      "--color-cobalt-200": "#cbdbfe",
+      "--color-cobalt-300": "#a5c0fd",
+      "--color-cobalt-400": "#7aa1fd",
+      "--color-cobalt-500": "#527ffb",
+      "--color-cobalt-600": "#3761e0",
+      "--color-cobalt-700": "#2649bf",
+      "--color-cobalt-800": "#0d21a0",
+      "--color-cobalt-900": "#0d2272",
+      "--color-cobalt-950": "#04114c",
+      "--color-azure-50": "#f0f8ff",
+      "--color-azure-100": "#dcf0ff",
+      "--color-azure-200": "#b9e1fe",
+      "--color-azure-300": "#85c9fa",
+      "--color-azure-400": "#49abeb",
+      "--color-azure-500": "#2a92d0",
+      "--color-azure-600": "#0176b0",
+      "--color-azure-700": "#045e8d",
+      "--color-azure-800": "#03476c",
+      "--color-azure-900": "#01314d",
+      "--color-azure-950": "#011d2f",
+      "--color-navy-50": "#f2f7ff",
+      "--color-navy-100": "#e4edfe",
+      "--color-navy-200": "#c9dcfc",
+      "--color-navy-300": "#a7c2f1",
+      "--color-navy-400": "#84a5df",
+      "--color-navy-500": "#6889c5",
+      "--color-navy-600": "#4e6ea8",
+      "--color-navy-700": "#3a578c",
+      "--color-navy-800": "#29416e",
+      "--color-navy-900": "#1a2d50",
+      "--color-navy-950": "#011749",
+      "--color-scarlet-50": "#fff4f3",
+      "--color-scarlet-100": "#fee6e4",
+      "--color-scarlet-200": "#ffcdc8",
+      "--color-scarlet-300": "#fea69f",
+      "--color-scarlet-400": "#fe726e",
+      "--color-scarlet-500": "#f12938",
+      "--color-scarlet-600": "#cd1128",
+      "--color-scarlet-700": "#a7011c",
+      "--color-scarlet-800": "#810113",
+      "--color-scarlet-900": "#5c000a",
+      "--color-scarlet-950": "#3a0104",
+      "--color-danger-300": "#f47b74",
+      "--color-danger-400": "#e5493e",
+      "--color-danger-500": "#dc3a2f",
+      "--color-danger-600": "#ca3027",
+      "--color-danger-700": "#b8261e",
+      "--color-iris-50": "#f6f6ff",
+      "--color-iris-100": "#eceafe",
+      "--color-iris-200": "#d9d5fe",
+      "--color-iris-300": "#bfb6fd",
+      "--color-iris-400": "#a492fe",
+      "--color-iris-500": "#8b6cf7",
+      "--color-iris-600": "#7a59e2",
+      "--color-iris-700": "#5c38b7",
+      "--color-iris-800": "#462493",
+      "--color-iris-900": "#31156d",
+      "--color-iris-950": "#1d0748",
+      "--color-jade-50": "#eefbef",
+      "--color-jade-100": "#dbf5dc",
+      "--color-jade-200": "#b6ebb9",
+      "--color-jade-300": "#87d78e",
+      "--color-jade-400": "#54c664",
+      "--color-jade-500": "#2ba342",
+      "--color-jade-600": "#0f852e",
+      "--color-jade-700": "#026b21",
+      "--color-jade-800": "#015117",
+      "--color-jade-900": "#01390d",
+      "--color-jade-950": "#012206",
+      "--color-ember-50": "#fff4ef",
+      "--color-ember-100": "#ffe8db",
+      "--color-ember-200": "#fecfb6",
+      "--color-ember-300": "#feaa7b",
+      "--color-ember-400": "#ff7900",
+      "--color-ember-500": "#d3650f",
+      "--color-ember-600": "#ab520d",
+      "--color-ember-700": "#8b3f02",
+      "--color-ember-800": "#6a2f01",
+      "--color-ember-900": "#4c1f01",
+      "--color-ember-950": "#2f1101",
+      "--color-citron-50": "#fcf6e8",
+      "--color-citron-100": "#f8ecce",
+      "--color-citron-200": "#f1d99a",
+      "--color-citron-300": "#f2c00c",
+      "--color-citron-400": "#c99f01",
+      "--color-citron-500": "#a7840c",
+      "--color-citron-600": "#876b0b",
+      "--color-citron-700": "#6d5501",
+      "--color-citron-800": "#534001",
+      "--color-citron-900": "#3a2c00",
+      "--color-citron-950": "#231900",
+      "--color-gray-50": "#f6f7f9",
+      "--color-gray-100": "#eff1f4",
+      "--color-gray-200": "#d9dbe0",
+      "--color-gray-300": "#c4c7cc",
+      "--color-gray-400": "#a5a8ab",
+      "--color-gray-500": "#8c8c8f",
+      "--color-gray-600": "#6c6f73",
+      "--color-gray-700": "#585b5f",
+      "--color-gray-800": "#494a4d",
+      "--color-gray-900": "#2a2a2b",
+      "--color-gray-950": "#151618",
+      "--color-cobalt": "var(--color-cobalt-800)",
+      "--color-azure": "var(--color-azure-400)",
+      "--color-navy": "var(--color-navy-950)",
+      "--color-scarlet": "var(--color-scarlet-500)",
+      "--color-iris": "var(--color-iris-600)",
+      "--color-jade": "var(--color-jade-400)",
+      "--color-ember": "var(--color-ember-400)",
+      "--color-citron": "var(--color-citron-300)",
+      "color-scheme": "light",
+      "--radius": "10px",
+      "--background": "#ffffff",
+      "--foreground": "var(--color-gray-900)",
+      "--muted": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+      "--muted-foreground": "color-mix(in srgb, var(--color-gray-600) 90%, var(--color-black))",
+      "--border": "color-mix(in srgb, var(--color-gray-950) 8%, transparent)",
+      "--input": "color-mix(in srgb, var(--color-gray-950) 10%, transparent)",
+      "--ring": "var(--color-azure-500)",
+      "--primary": "var(--color-cobalt-800)",
+      "--primary-foreground": "var(--color-white)",
+      "--secondary": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+      "--secondary-foreground": "var(--foreground)",
+      "--destructive": "var(--color-danger-500)",
+      "--destructive-foreground": "var(--color-danger-700)",
+      "--success": "var(--color-emerald-500)",
+      "--success-foreground": "var(--color-emerald-700)",
+      "--warning": "var(--color-amber-500)",
+      "--warning-foreground": "var(--color-amber-700)",
+      "--info": "var(--color-blue-500)",
+      "--info-foreground": "var(--color-blue-700)",
+      "--loader": "var(--color-cobalt-600)",
+      "--card": "color-mix(in srgb, var(--color-gray-950) 4%, var(--color-white))",
+      "--card-foreground": "var(--foreground)",
+      "--popover": "#ffffff",
+      "--popover-foreground": "var(--foreground)",
+      "--accent": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+      "--accent-foreground": "var(--foreground)",
+      "--sidebar": "color-mix(in srgb, var(--color-gray-950) 4%, var(--color-white))",
+      "--sidebar-foreground": "color-mix(in srgb, var(--foreground) 64%, var(--sidebar))",
+      "--sidebar-primary": "var(--primary)",
+      "--sidebar-primary-foreground": "var(--primary-foreground)",
+      "--sidebar-accent": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+      "--sidebar-accent-foreground": "var(--foreground)",
+      "--sidebar-border": "color-mix(in srgb, var(--color-gray-950) 6%, transparent)",
+      "--sidebar-ring": "var(--ring)"
+    },
+    ".dark": {
+      "color-scheme": "dark",
+      "--background": "var(--color-gray-950)",
+      "--foreground": "var(--color-gray-50)",
+      "--card": "color-mix(in srgb, var(--background) 98%, var(--color-white))",
+      "--card-foreground": "var(--foreground)",
+      "--popover": "color-mix(in srgb, var(--background) 98%, var(--color-white))",
+      "--popover-foreground": "var(--foreground)",
+      "--muted": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+      "--muted-foreground": "var(--color-gray-500)",
+      "--accent": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+      "--accent-foreground": "var(--foreground)",
+      "--border": "color-mix(in srgb, var(--color-white) 6%, transparent)",
+      "--input": "color-mix(in srgb, var(--color-white) 8%, transparent)",
+      "--ring": "var(--color-azure-400)",
+      "--primary": "var(--color-gray-50)",
+      "--primary-foreground": "var(--color-navy-950)",
+      "--secondary": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+      "--secondary-foreground": "var(--foreground)",
+      "--destructive": "var(--color-danger-500)",
+      "--destructive-foreground": "var(--color-danger-300)",
+      "--success": "var(--color-emerald-500)",
+      "--success-foreground": "var(--color-emerald-400)",
+      "--warning": "var(--color-amber-500)",
+      "--warning-foreground": "var(--color-amber-400)",
+      "--info": "var(--color-blue-500)",
+      "--info-foreground": "var(--color-blue-400)",
+      "--loader": "var(--color-cobalt-400)",
+      "--sidebar": "color-mix(in srgb, var(--color-gray-950) 80%, var(--color-black))",
+      "--sidebar-foreground": "color-mix(in srgb, var(--foreground) 64%, var(--sidebar))",
+      "--sidebar-accent": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+      "--sidebar-border": "color-mix(in srgb, var(--color-white) 5%, transparent)"
+    },
+    "@keyframes cc-loader-dot": {
+      "0%": {
+        "opacity": "1"
+      },
+      "24%": {
+        "opacity": "1",
+        "animation-timing-function": "cubic-bezier(0.45, 0, 0.55, 1)"
+      },
+      "54%": {
+        "opacity": "0"
+      },
+      "100%": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes cc-loader-dot-compact": {
+      "0%": {
+        "opacity": "1"
+      },
+      "26%": {
+        "opacity": "1",
+        "animation-timing-function": "cubic-bezier(0.45, 0, 0.55, 1)"
+      },
+      "38%": {
+        "opacity": "0"
+      },
+      "100%": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes cc-loader-dot-reduced": {
+      "0%": {
+        "opacity": "1"
+      },
+      "35%": {
+        "opacity": "0"
+      },
+      "100%": {
+        "opacity": "0"
+      }
+    },
+    "@layer base": {
+      "*, ::after, ::before, ::backdrop, ::file-selector-button": {
+        "border-color": "var(--color-border)"
+      }
+    },
+    "@keyframes skeleton": {
+      "to": {
+        "background-position": "-200% 0"
+      }
+    },
+    "@keyframes caret-blink": {
+      "0%, 70%, to": {
+        "opacity": "1"
+      },
+      "20%, 50%": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes toast-success-odd": {
+      "0%, 100%": {
+        "scale": "1"
+      },
+      "30%": {
+        "scale": "1.025"
+      },
+      "60%": {
+        "scale": "0.99"
+      }
+    },
+    "@keyframes toast-success-even": {
+      "0%, 100%": {
+        "scale": "1"
+      },
+      "30%": {
+        "scale": "1.025"
+      },
+      "60%": {
+        "scale": "0.99"
+      }
+    },
+    "@keyframes toast-error-odd": {
+      "0%, 100%": {
+        "translate": "0 0"
+      },
+      "25%, 75%": {
+        "translate": "-3px 0"
+      },
+      "50%": {
+        "translate": "3px 0"
+      }
+    },
+    "@keyframes toast-error-even": {
+      "0%, 100%": {
+        "translate": "0 0"
+      },
+      "25%, 75%": {
+        "translate": "-3px 0"
+      },
+      "50%": {
+        "translate": "3px 0"
+      }
+    }
+  },
+  "type": "registry:style"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "calendar",
+  "type": "registry:ui",
+  "title": "Calendar",
+  "description": "Shows a month as a grid to pick one day, several days or a range, built on DayPicker.",
+  "dependencies": ["@daypicker/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/calendar.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

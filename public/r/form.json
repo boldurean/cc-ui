@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form",
+  "title": "Form",
+  "description": "Checks every field on submit, focuses the first error and shows server errors on their fields.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://ui.boldurean.com/r/style.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/form.tsx",
+      "content": "'use client';\n\nimport { Form as FormPrimitive } from '@base-ui/react/form';\nimport type React from 'react';\n\nexport function Form({ className, ...props }: FormPrimitive.Props): React.ReactElement {\n  return <FormPrimitive className={className} data-slot=\"form\" {...props} />;\n}\n\nexport { FormPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

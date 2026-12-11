@@ -1,0 +1,666 @@
+---
+title: Autocomplete
+description: An autocomplete suggests matches while people type, and still takes any text they write.
+---
+
+<Example name="autocomplete-1" />
+
+People meet autocompletes in search boxes and in fields where most answers are known, such as a part name or a site. Every autocomplete is made of three parts.
+
+- **Input.** The box people type in. What they type is the value, whether it matches a suggestion or not.
+- **Popup.** The list of suggestions under the input. It filters on every key people press.
+- **Item.** One suggestion. Picking it fills the input with its label.
+
+The input comes in three sizes, 28, 32 and 36 px tall. It can carry a clear button, a button that opens the list, and an icon at the start.
+
+## Best practices
+
+**Use an autocomplete when any text is a valid answer.** A search, a note, a name that may be new. The suggestions save typing but never limit it. When the answer must be one of the items, use a [combobox](/docs/combobox). It keeps only what is in the list.
+
+**Give the input a visible label.** The placeholder is gone as soon as people type, and with it the name of the box. Put the autocomplete in a `Field` with a `FieldLabel`, or give it a `Label`.
+
+**Keep the list short.** People read the first few suggestions and type more when they don't see their answer. Set `limit` to show the first matches, and say how many more there are in `AutocompleteStatus`.
+
+**Say when nothing matches.** `AutocompleteEmpty` shows a line such as No parts match. A list that simply vanishes looks like a fault.
+
+**Show that results are loading.** When the suggestions come from a server, put Searching… in `AutocompleteStatus`. People then know the list is not final yet.
+
+<Callout tone="developer">
+  For a search that runs on the server, pass the results in `items` and turn off the built-in filter
+  with `filter={null}`. The Async search example shows the whole pattern.
+</Callout>
+
+## Content
+
+People scan the suggestions for the words they have in mind. Clear suggestions let them pick without reading every row.
+
+**Write suggestions the way people say them.** USB-C dock, not Dock, USB-C (Type C). People match on the first word, so put the word they type first.
+
+**Put the likeliest suggestions first.** People read the top few and stop. The list keeps the order of `items`, and `limit` shows only the first matches, so a rare item near the top can push a common one out of view.
+
+**Use the placeholder for an example.** e.g. dock shows what kind of text fits. Instructions belong in the field's description, where they stay visible.
+
+**Say what was not found, not that something failed.** No parts match tells people to try other words. No results found, error suggests that the search broke.
+
+**Use sentence case for items and group labels.** A suggestion is a name, not a heading.
+
+## Variants
+
+The parts stay the same. Props add buttons and icons to the input, and change how the list follows the text.
+
+- **Plain.** The input and its list. Use it for search boxes and free text.
+- **With clear button.** `showClear` adds an × once there is text. Use it when people often start over.
+- **With trigger.** `showTrigger` adds a chevron that opens the full list. Use it when people may want to browse before they type.
+- **With start icon.** `startAddon` puts an icon, such as a magnifier, at the start. It says search without a word.
+- **Grouped.** Items under small gray labels, when the list mixes kinds of things, such as status, priority and team.
+
+**Pick the mode by how much the input should follow the list.** In `list`, the default, the list filters and the input keeps what people typed. In `both`, the input also shows the highlighted item while people move with the arrow keys, as in the Inline autocomplete example.
+
+**Pick the size by the space, not by importance.** Small fits toolbars and dense tables, the default fits forms, large fits one search on its own.
+
+## Behavior
+
+An autocomplete should feel like a helper that types ahead. It answers on every key and never takes the text away.
+
+**Open as people type.** The list opens on the first character and filters on every key. It does not open when people press the input, so it never covers the form for people who only pass through. Set `openOnInputClick` to change that.
+
+**Keep the keyboard in the input.** Focus stays in the input while Up and Down move the highlight through the list. People can keep typing at any point. Enter picks the highlighted item, Escape closes the list.
+
+**Highlight the first match when people know the list.** With `autoHighlight`, the first match is ready as people type, so Enter picks it at once.
+
+**Leave the text alone.** Picking an item fills the input. Typing after that changes it again. Nothing is rejected, because any text is a valid value.
+
+**Grow on small screens.** Below 640 px the input is one step taller, items grow from 28 to 32 px, and the text grows to 16 px, so iOS never zooms the page.
+
+<Callout>
+  On touch screens the clear and trigger buttons have an invisible hit area of at least 44 × 44 px.
+  They look small, but a thumb finds them the first time.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Input heights',
+      description: '28, 32 and 36 px. Below 640 px: 32, 36 and 40 px.',
+    },
+    {
+      name: 'Popup',
+      description:
+        'Popover fill, 1 px edge, radius lg (10 px) and a large soft shadow. 4 px under the input, at least as wide, at most 368 px tall.',
+    },
+    {
+      name: 'Item',
+      description:
+        '28 px tall, 32 px below 640 px. Radius sm (6 px). Accent fill while highlighted.',
+    },
+    { name: 'Group label', description: '12 px, medium weight, muted foreground.' },
+    {
+      name: 'Clear and trigger',
+      description: '28 px square, 32 px below 640 px. Touch hit area at least 44 × 44 px.',
+    },
+    { name: 'Disabled', description: 'Opacity 64% on the whole input.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the autocomplete, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="autocomplete" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts and pass the suggestions to `items`. `AutocompleteList` takes a function, called with each suggestion, that returns an `AutocompleteItem`.
+
+<Snippet
+  name="autocomplete-usage"
+  title="part-search.tsx"
+  highlight={[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]}
+/>
+
+## Anatomy
+
+The root renders nothing. The input renders in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'autocomplete-input-group',
+    note: 'in place',
+    children: [
+      { tag: 'div', slot: 'autocomplete-start-addon', note: 'only with startAddon' },
+      {
+        tag: 'span',
+        slot: 'input-control',
+        note: 'the Input frame',
+        children: [{ tag: 'input', slot: 'autocomplete-input', note: 'role="combobox"' }],
+      },
+      { tag: 'button', slot: 'autocomplete-trigger', note: 'only with showTrigger' },
+      { tag: 'button', slot: 'autocomplete-clear', note: 'only with showClear' },
+    ],
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'autocomplete-positioner',
+    note: 'in a portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'autocomplete-popup',
+        note: 'inside the popup frame',
+        children: [
+          { tag: 'div', slot: 'autocomplete-empty', note: 'only when nothing matches' },
+          {
+            tag: 'div',
+            slot: 'autocomplete-list',
+            note: 'role="listbox", inside a ScrollArea',
+            children: [
+              {
+                tag: 'div',
+                slot: 'autocomplete-group',
+                note: 'optional',
+                children: [
+                  { tag: 'div', slot: 'autocomplete-group-label' },
+                  { tag: 'div', slot: 'autocomplete-item', note: 'role="option"' },
+                ],
+              },
+            ],
+          },
+          { tag: 'div', slot: 'autocomplete-status', note: 'optional, role="status"' },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Input group.** The Base UI `Autocomplete.InputGroup`. It holds the input and its buttons, and dims everything to 64% while disabled.
+- **Input.** The Base UI `Autocomplete.Input`, drawn with our `Input`. It carries `role="combobox"` and points at the highlighted item, so focus never leaves it.
+- **Trigger and clear.** The Base UI `Autocomplete.Trigger` and `Autocomplete.Clear`. Both sit at the end of the input. When both are on, the clear button takes the place of the trigger while there is text.
+- **Popup.** The Base UI `Autocomplete.Popup` in a positioner that keeps it next to the input and inside the screen.
+- **List.** The Base UI `Autocomplete.List` inside a `ScrollArea`, so long lists scroll with a fade at the edge.
+- **Item.** The Base UI `Autocomplete.Item`. A row people pick with a press or with Enter.
+- **Empty and status.** A line for no matches, and a line for live news, such as a search in progress. A screen reader announces the status when it changes.
+
+## API reference
+
+### Autocomplete
+
+The root. It renders nothing and holds the text, the open state and the items. It is the Base UI `Autocomplete.Root`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'items',
+      type: 'readonly Item[] | readonly Group[]',
+      description:
+        'The suggestions, flat or in groups of { value, items }. The list and the empty line need them.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      description: 'The text in the input. Use it with onValueChange to control the autocomplete.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string',
+      description: 'The text the input starts with, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: string, eventDetails: Autocomplete.Root.ChangeEventDetails) => void',
+      description: 'Called on every key and when people pick an item.',
+    },
+    {
+      name: 'mode',
+      type: "'list' | 'both' | 'inline' | 'none'",
+      default: "'list'",
+      description:
+        'list filters the items. both also shows the highlighted item in the input. inline shows it without filtering. none does neither.',
+    },
+    {
+      name: 'autoHighlight',
+      type: "boolean | 'always'",
+      default: 'false',
+      description:
+        'Highlights the first match as people type, so Enter picks it. always keeps the first item highlighted.',
+    },
+    {
+      name: 'limit',
+      type: 'number',
+      default: '-1',
+      description: 'The most items to show. -1 shows every match.',
+    },
+    {
+      name: 'filter',
+      type: '((item, query, itemToString) => boolean) | null',
+      description:
+        'Your own matching rule. null turns filtering off, for results you filter on a server.',
+    },
+    {
+      name: 'filteredItems',
+      type: 'readonly Item[] | readonly Group[]',
+      description: 'Items you filtered yourself, for example with useAutocompleteFilter.',
+    },
+    {
+      name: 'itemToStringValue',
+      type: '(item: Item) => string',
+      description:
+        'Turns an object item into the text for the input. Items shaped { value, label } use the label without it.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the list is open. Use it with onOpenChange to control it.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the list starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Autocomplete.Root.OpenChangeEventDetails) => void',
+      description: 'Called when the list opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'openOnInputClick',
+      type: 'boolean',
+      default: 'false',
+      description: 'Opens the list when people press the input, before they type.',
+    },
+    {
+      name: 'onItemHighlighted',
+      type: '(item: Item | undefined, eventDetails) => void',
+      description:
+        'Called when the highlight moves. eventDetails.reason is keyboard, pointer or none.',
+    },
+    {
+      name: 'keepHighlight',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps the highlight when the pointer leaves the list.',
+    },
+    {
+      name: 'highlightItemOnHover',
+      type: 'boolean',
+      default: 'true',
+      description: 'Moves the highlight with the pointer.',
+    },
+    {
+      name: 'loopFocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Moves from the last item to the first with the arrow keys, and back.',
+    },
+    {
+      name: 'submitOnItemClick',
+      type: 'boolean',
+      default: 'false',
+      description: 'Submits the form when people pick an item. Useful for a search box on its own.',
+    },
+    {
+      name: 'modal',
+      type: 'boolean',
+      default: 'false',
+      description: 'Locks page scroll and blocks the page while the list is open.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the text is sent under when the form is submitted.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the input and dims it to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the text but ignores typing.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit while the input is empty.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Autocomplete.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+  ]}
+/>
+
+It also takes `id`, `form`, `inputRef`, `locale`, `grid`, `inline` and `virtualized` from Base UI.
+
+### AutocompleteInput
+
+The text box. Renders the Base UI `Autocomplete.Input` with our `Input`, inside `Autocomplete.InputGroup`. Takes every native input prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg' | number",
+      default: "'default'",
+      description: '28, 32 or 36 px tall, one step up below 640 px. A number sets the native size.',
+    },
+    {
+      name: 'startAddon',
+      type: 'ReactNode',
+      description: 'An icon at the start of the input. It is hidden from screen readers.',
+    },
+    {
+      name: 'showClear',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows a button that empties the input, while there is text.',
+    },
+    {
+      name: 'showTrigger',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows a chevron button that opens the list.',
+    },
+    {
+      name: 'clearProps',
+      type: 'Autocomplete.Clear.Props',
+      description: 'Props for the clear button, such as a translated aria-label.',
+    },
+    {
+      name: 'triggerProps',
+      type: 'Autocomplete.Trigger.Props',
+      description: 'Props for the trigger button, such as a translated aria-label.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes for the input frame.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-popup-open', description: 'While the list is open.' },
+    { name: 'data-popup-side', description: 'The side the list opened on, such as bottom.' },
+    { name: 'data-list-empty', description: 'While no item matches.' },
+    { name: 'data-disabled, data-readonly, data-required', description: 'By state.' },
+    {
+      name: 'data-valid, data-invalid, data-touched, data-dirty, data-filled, data-focused',
+      description: 'Inside a Field, by validation and focus state.',
+    },
+  ]}
+/>
+
+### AutocompletePopup
+
+The list frame. Renders the portal, the positioner and the Base UI `Autocomplete.Popup`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'bottom'",
+      description: 'Where the list opens. It flips when there is no room.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'start'",
+      description: 'How the list lines up with the input.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | ((data) => number)',
+      default: '4',
+      description: 'The gap between the input and the list, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | ((data) => number)',
+      description: 'Moves the list along the input, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | RefObject<Element | null> | VirtualElement | (() => Element | VirtualElement | null) | null',
+      description: 'Another element to place the list against.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Autocomplete.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes for the popup frame.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-side, data-align', description: 'Where the list sits next to the input.' },
+    { name: 'data-empty', description: 'While no item matches.' },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'While the list animates in or out.',
+    },
+  ]}
+/>
+
+### AutocompleteList
+
+The list of items. Renders the Base UI `Autocomplete.List` on a `<div role="listbox">` inside a `ScrollArea`. Pass a function as children to get each item, or render items yourself.
+
+### AutocompleteItem
+
+One suggestion. Renders the Base UI `Autocomplete.Item` on a `<div role="option">`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description: 'The item this row stands for. Pass the same object you put in items.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Skips the row with the keyboard and ignores presses.',
+    },
+    {
+      name: 'index',
+      type: 'number',
+      description: 'The position of the row, needed only with virtualized lists.',
+    },
+    {
+      name: 'onClick',
+      type: 'MouseEventHandler',
+      description: 'Called when people pick the item with a press or with Enter.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-highlighted', description: 'While the row is highlighted.' },
+    { name: 'data-disabled', description: 'While disabled.' },
+  ]}
+/>
+
+### AutocompleteGroup and AutocompleteGroupLabel
+
+A group of items with a small gray label. Pass the group's items to `AutocompleteGroup` in `items`, and render them with `AutocompleteCollection`.
+
+### AutocompleteCollection
+
+Renders the items of the group around it. Takes a function as children, called with each item and its index.
+
+### AutocompleteEmpty
+
+A line shown only when nothing matches. It needs `items` on the root.
+
+### AutocompleteStatus
+
+A line for live news, such as Searching… or +12 more. It carries `role="status"`, so a screen reader announces every change.
+
+### AutocompleteSeparator, AutocompleteRow and AutocompleteValue
+
+`AutocompleteSeparator` draws a 1 px line between items. `AutocompleteRow` groups items in a row for a grid. `AutocompleteValue` renders the current text anywhere inside the root.
+
+### AutocompleteClear and AutocompleteTrigger
+
+The buttons that `showClear` and `showTrigger` render. Use them on their own only to build an input of your own. `AutocompleteClear` takes `keepMounted` to stay in the page when the input is empty.
+
+### useAutocompleteFilter
+
+`Autocomplete.useFilter` from Base UI. It returns `contains`, `startsWith` and `endsWith` matchers built on `Intl.Collator`, for lists you filter yourself. Pass options such as `sensitivity` to set how strict they are.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. autocomplete-input-group, -start-addon, -input, -trigger, -icon, -clear, -positioner, -popup, -list, -item, -group, -group-label, -separator, -empty, -status and -row.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Disabled
+
+<Example name="autocomplete-2" />
+
+### Small size
+
+<Example name="autocomplete-3" />
+
+### Large size
+
+<Example name="autocomplete-4" />
+
+### With label
+
+<Example name="autocomplete-5" />
+
+### Inline autocomplete
+
+Move through the list with the arrow keys. The input fills with the highlighted item.
+
+<Example name="autocomplete-6" />
+
+### Auto highlight
+
+The first match is highlighted as you type, so Enter picks it.
+
+<Example name="autocomplete-7" />
+
+### With clear button
+
+<Example name="autocomplete-8" />
+
+### With trigger and clear buttons
+
+<Example name="autocomplete-9" />
+
+### With start icon
+
+`startAddon` puts an icon at the start of the input.
+
+<Example name="autocomplete-14" />
+
+### With groups
+
+<Example name="autocomplete-10" />
+
+### With limited results
+
+<Example name="autocomplete-11" />
+
+### Async search
+
+<Example name="autocomplete-12" />
+
+### In a form
+
+`Field` gives the autocomplete its label and its error message, and `Form` sends the value. Press Submit to see what the form sends.
+
+<Example name="autocomplete-13" />
+
+### Fuzzy matching
+
+Type "dck" or "mntr". The list keeps every part whose name has those letters in that order, and bolds them. Pass your own `filter` when people type shorthand or skip letters, such as in part names and codes.
+
+<Example name="autocomplete-15" />
+
+### Virtualized
+
+Search 10,000 orders. Only the rows in view are on the page, so the list opens and scrolls as fast as a short one. Set `virtualized` on the autocomplete, and render the rows with a virtualizer inside `AutocompletePrimitive.List`.
+
+<Example name="autocomplete-16" />
+
+Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out which rows are in view, so the list renders only those.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Combobox', href: '/docs/combobox' },
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Field', href: '/docs/field' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Autocomplete',
+          href: 'https://base-ui.com/react/components/autocomplete',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the autocomplete with its input, popup, list, item, group, empty, status and button parts.',
+    },
+  ]}
+/>

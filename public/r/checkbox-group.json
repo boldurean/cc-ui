@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-group",
+  "title": "Checkbox Group",
+  "description": "Keeps a list of related checkboxes in one value, with an optional parent box that turns them all on or off.",
+  "dependencies": [
+    "@base-ui/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.boldurean.com/r/style.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/checkbox-group.tsx",
+      "content": "'use client';\n\nimport { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox-group';\nimport type React from 'react';\nimport { cn } from 'cn';\n\nexport function CheckboxGroup({\n  className,\n  ...props\n}: CheckboxGroupPrimitive.Props): React.ReactElement {\n  return (\n    <CheckboxGroupPrimitive\n      className={cn('flex flex-col items-start gap-3', className)}\n      {...props}\n    />\n  );\n}\n\nexport { CheckboxGroupPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

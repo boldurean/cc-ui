@@ -1,0 +1,492 @@
+---
+title: Command
+description: A command palette lets people type to find a page or an action and run it from the keyboard.
+---
+
+<Example name="command-1" />
+
+People meet the command palette when they press a shortcut or a button and want to get somewhere fast, without the mouse. Every palette is made of four parts.
+
+- **Input.** A search field with a magnifier. The list filters as people type.
+- **List.** The matches, one item per page or action, in optional groups with a label.
+- **Panel.** Holds the list, and the empty message when nothing matches.
+- **Footer.** An optional strip with key hints, such as Navigate, Open and Close.
+
+Most palettes live in a dialog. The same parts also work on the page, without one.
+
+## Best practices
+
+**Use a palette for people who know what they want.** It is the fastest way to a page or an action when people can name it. It doesn't replace the navigation, because people who don't know the names yet need something to browse.
+
+**Open it with a shortcut and a button.** A shortcut such as ⌘J is quick for people who use the palette every day. A visible button with the shortcut on it lets everyone else find the palette and learn the keys.
+
+**Pick a shortcut the browser doesn't own.** ⌘K, ⌘F and ⌘L already do something in most browsers and on this site. A clash either blocks the browser or opens two things at once.
+
+**Group the results when they mix kinds.** Pages, recent items and actions read as one list until a label splits them. With Suggestions and Commands on top, people scan only the group they need.
+
+**Show recent items before people type.** An empty palette is a blank page. The last few pages and actions people used let them go back with one key. Let them clear the list, because anyone who sees the screen sees it too.
+
+**Close the palette when an item runs.** People picked what they wanted. Leaving the palette open hides the result of their choice.
+
+## Content
+
+**Name items the way people would type them.** Clipboard history, not History (clipboard). The filter matches what people type against the label, so the first word should be the one they think of first.
+
+**Write a placeholder that says what to search.** Search for apps and commands… tells people what the list holds before they type.
+
+<Callout tone="developer">
+  A placeholder is a hint, and it goes away as people type. Pass `aria-label` to `CommandInput` too,
+  such as Search pages and actions, so a screen reader always has a name for the field.
+</Callout>
+
+**Say plainly when nothing matches.** No results found. Keep it short. The input above already shows what they typed.
+
+**Offer a next step when you can.** An empty list leaves people stuck. One item such as Search all orders for the typed words, or a line on what the palette can find, keeps them moving.
+
+**Show the shortcut next to an item when it has one.** People who see ⌥N next to Create snippet learn to skip the palette next time.
+
+## Variants
+
+- **Dialog.** The usual palette. It opens over the page with a dimmed, blurred backdrop. You close it in the item's `onClick` when an item runs.
+- **On the page.** `Command` without a dialog. For a search that is part of the page, such as a start screen. Pass `autoFocus={false}` to `CommandInput`, so the page does not jump to it on load.
+- **Grouped.** Pass groups to `items`, each with its own `items`, and render a `CommandGroup` per group.
+
+## Behavior
+
+**Type at once.** The input takes focus when the palette opens, so the first key people press already filters.
+
+**Keep one item highlighted.** The first match is always highlighted, so Enter runs it without an arrow key. The highlight stays where it is when the pointer leaves the list, so people never lose their place.
+
+**Highlight calmly.** The highlighted item takes a Cobalt wash at 8% and its icon turns Cobalt, while the text stays dark. The highlight only says what Enter runs. A solid fill would read as a choice already made, and filled Cobalt belongs to the main button.
+
+<Callout tone="developer">
+  The list filters without a word to screen readers, and only `CommandEmpty` is read out. Add an
+  `AutocompleteStatus` inside `Command` that says how many items match, such as 12 results.
+</Callout>
+
+**Move with the keyboard.** Up and down arrows move the highlight, Enter runs the item, Escape closes the palette and focus goes back to the button that opened it.
+
+**Grow out of the page.** The palette opens near the top of the screen, where people's eyes already are. It fades in and grows from 97% in 200 ms, and fades out in 150 ms. People who ask for less motion get the fade only. The backdrop dims the page to 32% black and blurs it.
+
+**Scroll inside, never the page.** The palette is at most 480 px tall. Longer lists scroll inside the panel and fade at the edge, so people see there is more.
+
+<Callout tone="developer">
+  The shortcut is yours to add. The main example listens for ⌘J or Ctrl J on the document and
+  toggles the controlled `open` state, as the With keyboard shortcut example shows.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Popup',
+      description:
+        'Up to 600 px wide and 480 px tall. Radius 22 px (radius-3xl) around an 8 px inset, so the field and items inside take 14 px (22 = 14 + 8). The gray card surface, so the field stands on it as a white plate. A 1 px edge and shadow-lg at 5%.',
+    },
+    {
+      name: 'Position',
+      description:
+        '10% of the screen height from the top from 640 px. On phones 4%, at least 16 px.',
+    },
+    { name: 'Backdrop', description: 'Black at 32% with a small blur.' },
+    {
+      name: 'Input',
+      description:
+        '48 px tall, radius 14 px (radius-xl). A white plate with the input edge and a small shadow, the input fill at 8% in dark mode. A 20 px search icon at the start, 16 px text that starts 42 px in.',
+    },
+    {
+      name: 'Panel',
+      description: 'A plain wrapper with no surface of its own. The list scrolls inside it.',
+    },
+    {
+      name: 'Item',
+      description:
+        '44 px tall, 40 px from 640 px. Radius 14 px (radius-xl), 4 px apart, 12 px side padding, 16 px text, 14 px from 640 px. Highlighted: primary at 8% behind the item, the icon in primary, the text stays foreground.',
+    },
+    { name: 'Group label', description: '12 px medium in muted ink, in a 28 px row, 12 px in.' },
+    {
+      name: 'Shortcut',
+      description:
+        '12 px medium with the widest tracking (0.1 em), muted foreground at 72%, pushed to the end.',
+    },
+    {
+      name: 'Footer',
+      description:
+        '40 px tall, a 1 px top edge, 12 px muted text that starts 42 px in, on the line of the item labels.',
+    },
+    {
+      name: 'Motion',
+      description:
+        'Opacity from 0 and scale from 0.97, 200 ms ease-out, from the top edge. Out in 150 ms to 0.98. Reduced motion: opacity only.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the command palette, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="command" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+The palette builds on [Autocomplete](/docs/autocomplete), so the CLI adds the autocomplete component too.
+
+## Usage
+
+Import the parts. Pass your items to `Command`, and render each one in the function you pass to `CommandList`.
+
+<Snippet name="command-usage" title="go-to.tsx" highlight={[26, 31]} />
+
+## Anatomy
+
+The dialog parts render the trigger in place and the popup in a portal. Inside, `Command` renders no element of its own. The input, list and items come from Autocomplete. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'command-dialog-popup',
+    note: 'role="dialog"',
+    children: [
+      { tag: 'input', slot: 'autocomplete-input', note: 'CommandInput' },
+      {
+        tag: 'div',
+        note: 'CommandPanel',
+        children: [
+          { tag: 'div', slot: 'command-empty', note: 'only when nothing matches' },
+          {
+            tag: 'div',
+            slot: 'command-list',
+            note: 'role="listbox"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'command-group',
+                note: 'role="group"',
+                children: [
+                  { tag: 'div', slot: 'command-group-label' },
+                  {
+                    tag: 'div',
+                    slot: 'command-item',
+                    note: 'role="option"',
+                    children: [{ tag: 'kbd', slot: 'command-shortcut', note: 'optional' }],
+                  },
+                ],
+              },
+              { tag: 'div', slot: 'command-separator' },
+            ],
+          },
+        ],
+      },
+      { tag: 'div', slot: 'command-footer', note: 'optional' },
+    ],
+  }}
+/>
+
+- **Popup.** The Base UI `Dialog.Popup`, in a portal with a backdrop and a viewport that places it near the top.
+- **Input.** The Autocomplete input with a search icon. It controls the list with `aria-controls` and the highlighted item with `aria-activedescendant`.
+- **Panel.** A plain `<div>` that holds the list and the empty message.
+- **List.** The Autocomplete list, in a scroll area with a fade at the edge.
+- **Group and label.** The label names the group for screen readers.
+- **Item.** One option. It reads as highlighted while the input keeps focus, so typing never stops.
+
+## API reference
+
+### Command
+
+The palette's logic. It is the Base UI `Autocomplete.Root`, set to show its list inline and always open. It renders no element.
+
+<PropsTable
+  rows={[
+    {
+      name: 'items',
+      type: 'readonly Item[] | readonly { items: readonly Item[] }[]',
+      description: 'The items to filter. A flat list, or groups that each have their own items.',
+    },
+    {
+      name: 'autoHighlight',
+      type: "boolean | 'always'",
+      default: "'always'",
+      description: 'Whether the first match is highlighted. always keeps one item highlighted.',
+    },
+    {
+      name: 'keepHighlight',
+      type: 'boolean',
+      default: 'true',
+      description: 'Keeps the highlight when the pointer leaves the list.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'true',
+      description: 'Whether the list shows. Leave it on for a palette.',
+    },
+    {
+      name: 'inline',
+      type: 'boolean',
+      default: 'true',
+      description: 'Renders the list in place, not in a popup of its own.',
+    },
+    {
+      name: 'mode',
+      type: "'list' | 'both' | 'inline' | 'none'",
+      default: "'list'",
+      description:
+        'list filters as people type. none keeps every item. both and inline also fill the input with the highlighted item.',
+    },
+    {
+      name: 'filter',
+      type: '(itemValue, query, itemToString) => boolean',
+      description: 'Your own match rule. By default, the label contains the query.',
+    },
+    {
+      name: 'filteredItems',
+      type: 'readonly Item[] | readonly Group[]',
+      description: 'Items you filtered yourself, such as results from a server.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      description: 'The text in the input. Use it with onValueChange to control it.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string',
+      description: 'The text in the input at first, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: string, eventDetails) => void',
+      description: 'Called when the text in the input changes.',
+    },
+    {
+      name: 'onItemHighlighted',
+      type: '(value: Item | undefined, eventDetails) => void',
+      description:
+        'Called when the highlight moves. eventDetails.reason says keyboard, pointer or none.',
+    },
+    {
+      name: 'itemToStringValue',
+      type: '(item: Item) => string',
+      description:
+        'Turns an object item into the text the filter matches. Not needed for { value, label }.',
+    },
+    {
+      name: 'highlightItemOnHover',
+      type: 'boolean',
+      default: 'true',
+      description: 'Whether the pointer moves the highlight.',
+    },
+  ]}
+/>
+
+### CommandDialog
+
+The dialog root. It renders nothing and holds the open state. It is the Base UI `Dialog.Root`, so it takes the same props as [Dialog](/docs/dialog): `open`, `defaultOpen`, `onOpenChange`, `modal`, `handle` and the rest.
+
+### CommandDialogTrigger
+
+The button that opens the palette. Renders the Base UI `Dialog.Trigger` on a `<button>`. Pass `render={<Button />}` to give it a look.
+
+### CommandDialogPopup
+
+The palette's window. Renders the portal, the backdrop, the viewport and the Base UI `Dialog.Popup` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'portalProps',
+      type: 'Dialog.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((openType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on open. CommandInput takes it by default.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close. By default, the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the popup, merged after its own.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'command-dialog-popup. command-dialog-backdrop and command-dialog-viewport on the parts around it.',
+    },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-starting-style, data-ending-style', description: 'While the popup animates.' },
+    { name: 'data-nested, data-nested-dialog-open', description: 'When dialogs stack.' },
+  ]}
+/>
+
+### CommandInput
+
+The search field. Renders the Autocomplete input 48 px tall, as a white plate with 14 px corners and a search icon at the start. On the gray panel it reads as the place to type, in light and dark. Its text starts on the same 42 px line as the item labels and the footer. It takes focus when it mounts.
+
+<PropsTable
+  rows={[
+    {
+      name: 'placeholder',
+      type: 'string',
+      description: 'What people can search for.',
+    },
+    {
+      name: 'autoFocus',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Takes focus on mount. Turn it off for a palette on the page, so the page does not jump.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes on the input, merged after its own.',
+    },
+  ]}
+/>
+
+### CommandPanel
+
+The part that holds the list and the empty message. Renders a plain `<div>` that lets the list shrink and scroll inside the popup.
+
+### CommandList
+
+The list of matches. Renders the Autocomplete list in a scroll area. Pass a function as `children`: it gets each item, or each group, and its index.
+
+### CommandEmpty
+
+The message when nothing matches. Renders the Autocomplete empty part, which shows only while the list is empty.
+
+### CommandGroup
+
+A group of items. Renders the Autocomplete group with `role="group"`. Pass the group's own items to `items`.
+
+### CommandGroupLabel
+
+The group's name. Renders the Autocomplete group label, 12 px medium in muted ink, in a 28 px row.
+
+### CommandCollection
+
+Renders a group's items. Put it inside `CommandGroup` and pass a function as `children`, as in the main example. It is the Autocomplete `Collection`.
+
+### CommandItem
+
+One page or action. Renders the Autocomplete item with `role="option"`, 40 px tall (44 px on phones) with 14 px corners. An icon placed first gets a 20 px slot, so labels share one line.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'Item',
+      description: 'The item this option stands for. It must match an entry in items.',
+    },
+    {
+      name: 'onClick',
+      type: 'MouseEventHandler',
+      description: 'Runs the action. Enter on the highlighted item calls it too.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dims the item to 64% and skips it.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the item classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'command-item.' },
+    { name: 'data-highlighted', description: 'While the item is highlighted.' },
+    { name: 'data-disabled', description: 'While the item is disabled.' },
+  ]}
+/>
+
+### CommandSeparator
+
+A line between groups. Renders the Autocomplete separator, inset 12 px, with 4 px above and below. A separator at the end of the list is hidden. Group labels and the gap between groups usually say enough without one.
+
+### CommandShortcut
+
+The key for an item. Renders a `<kbd>` pushed to the end of the item.
+
+### CommandFooter
+
+A strip under the panel for key hints. Renders a `<div>` 40 px tall with a hairline on top. Its text starts on the 42 px line.
+
+### CommandDialogPrimitive and CommandCreateHandle
+
+`CommandDialogPrimitive` is the Base UI `Dialog`, for parts this file does not wrap. `CommandCreateHandle` is `Dialog.createHandle`, to open one palette from triggers elsewhere in the tree.
+
+## Examples
+
+### With keyboard shortcut
+
+The main example opens with ⌘J or Ctrl J. Listen on the document and toggle the `open` state you pass to `CommandDialog`.
+
+<Snippet name="command-shortcut" title="use-command-shortcut.tsx" highlight={[8]} />
+
+### With grouped items
+
+<Example name="command-grouped" />
+
+### Standalone command (without dialog)
+
+<Example name="command-standalone" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'Menu', href: '/docs/menu' },
+        { label: 'Kbd', href: '/docs/kbd' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Autocomplete',
+          href: 'https://base-ui.com/react/components/autocomplete',
+          source: 'Base UI',
+        },
+        { label: 'Dialog', href: 'https://base-ui.com/react/components/dialog', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the palette with its dialog, input, panel, list, group, item, shortcut and footer parts. Then the look of the Rex palette: a 22 px window with an 8 px inset, a filled 48 px search field, 40 px items with 14 px corners, and a Cobalt wash at 8% on the highlighted item instead of a solid fill. The panel is the gray card surface with the field as a white plate, so the nesting reads in dark mode too. Inside the dialog the list hides its scrollbar and the gutter it kept, the scroll fade shows there is more. Text in the field, the items and the footer share one line. The examples use plain app names and shortcuts the browser does not own.',
+    },
+  ]}
+/>

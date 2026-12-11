@@ -1,0 +1,232 @@
+---
+title: Checkbox group
+description: A checkbox group keeps a list of related options in one value.
+---
+
+<Example name="checkbox-group-1" />
+
+People meet checkbox groups when they pick several things from one list, such as the channels for an alert or the roles of a user. A group is made of three parts.
+
+- **Group.** The column that holds the boxes. It keeps one value, the list of boxes that are on, and tells screen readers the boxes belong together.
+- **Checkboxes.** One per option. Each one names itself with `value`.
+- **Parent.** An optional box at the top that turns every box below it on or off at once.
+
+## Best practices
+
+**Use a group when the options answer one question.** Which channels, which roles, which sites. One group with one name is easier to read, and to send, than a row of loose boxes.
+
+**Give the group a name people can see.** A list of boxes with no heading leaves people to guess what they pick. Put the question above the list, in a `Fieldset` legend or a label the group points to.
+
+<Callout tone="developer">
+  Without a visible name, pass `aria-label` to `CheckboxGroup`. With one, give the heading an `id`
+  and pass `aria-labelledby`. Inside a `Field` with a `Fieldset`, the legend names the group for
+  you.
+</Callout>
+
+**Add a parent box only for a long list.** With three options people tick them one by one. With eight, a parent that turns them all on saves seven presses.
+
+**Keep the list short enough to scan.** Past about 10 options, people stop reading and start searching. Use a combobox with several values, or split the list under two headings.
+
+## Content
+
+**Write the heading as the question the list answers.** Shipping alerts, Sites, Permissions. People read the heading once and then only the options.
+
+**Keep option labels short and parallel.** Email, Text message, Push. When every label has the same shape, people compare them at a glance.
+
+**Order the options so people find theirs.** Put the most common first, or sort them A to Z when no order stands out. Never shuffle them between visits.
+
+**Name the parent after the whole list.** All sites, or the heading itself. It says what one press turns on.
+
+## Variants
+
+A checkbox group has one look, a column of boxes 12 px apart. The layout changes with the parts you add.
+
+- **Plain.** A list of boxes under a heading.
+- **With disabled options.** A box that people can't change stays in place, dimmed, so the list keeps its shape.
+- **With a parent.** One box above the list, and the children indented 16 px under it.
+- **Nested.** A child that is itself a parent of a smaller list, such as Manage users inside User permissions.
+
+## Behavior
+
+**Keep one value for the whole list.** The group's value is the list of boxes that are on, in one array. People's choice goes out with the form as one field, under the field's `name`.
+
+**Show the parent as mixed when only some children are on.** The parent's dash tells people the list is partly on without making them count.
+
+**Cycle the parent in three steps.** When the children are a mix, the first press turns them all on, the second turns them all off, and the third brings back the mix people made. No press ever throws their own choice away.
+
+**Never change a disabled box.** The parent skips disabled children. A disabled box that is on stays on, and one that is off stays off.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Layout', description: 'A column, aligned to the start, 12 px between boxes.' },
+    { name: 'Children under a parent', description: 'Indented 16 px, ms-4.' },
+    { name: 'Group', description: 'role="group", named by aria-label or aria-labelledby.' },
+    { name: 'Checkbox', description: 'As on the Checkbox page.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the checkbox group, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="checkbox-group" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Wrap the checkboxes in a group and give each one a `value`. The group keeps the list of values that are on.
+
+<Snippet name="checkbox-group-usage" title="shipping-alerts.tsx" highlight={[6]} />
+
+## Anatomy
+
+A checkbox group renders one `<div>` with your checkboxes inside.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Base UI CheckboxGroup, role="group"',
+    children: [
+      { tag: 'Checkbox', slot: 'checkbox', note: 'parent, optional' },
+      { tag: 'Checkbox', slot: 'checkbox', note: 'one per option' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `CheckboxGroup` on a `<div role="group">`. It holds the value, and gives every checkbox inside its checked state. It has no `data-slot`.
+- **Checkboxes.** Each `Checkbox` with a `value` joins the group. A checkbox with `parent` controls the others.
+
+## API reference
+
+### CheckboxGroup
+
+The whole group. Renders the Base UI `CheckboxGroup` in a column, so it takes every Base UI prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'string[]',
+      description:
+        'The values of the boxes that are on. Use it with onValueChange to control the group.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string[]',
+      description: 'The values of the boxes that start on, when you do not control the group.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: string[], eventDetails: CheckboxGroup.ChangeEventDetails) => void',
+      description: 'Called with the new list when a box is ticked or unticked.',
+    },
+    {
+      name: 'allValues',
+      type: 'string[]',
+      description: 'The values of every child box. Needed when the group has a parent box.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks every box in the group.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the div.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the column classes.',
+    },
+  ]}
+/>
+
+The parent box is a normal `Checkbox` with `parent`. Its props are on the Checkbox page.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-disabled', description: 'While the group is disabled.' },
+    { name: 'data-valid', description: 'Inside a Field, when the group passes validation.' },
+    { name: 'data-invalid', description: 'Inside a Field, when the group fails validation.' },
+    { name: 'data-touched', description: 'Inside a Field, after people have left the group.' },
+    {
+      name: 'data-dirty',
+      description: 'Inside a Field, after the value has changed from the start.',
+    },
+    { name: 'data-filled', description: 'Inside a Field, while at least one box is on.' },
+    { name: 'data-focused', description: 'Inside a Field, while a box in the group has focus.' },
+  ]}
+/>
+
+## Examples
+
+For a heading that screen readers announce and a message when the choice is wrong, wrap the group in a `Field` and a `Fieldset`. The Field page shows how.
+
+### With a disabled option
+
+<Example name="checkbox-group-2" />
+
+### Parent checkbox
+
+The parent turns every framework on or off. Tick one child, then press the parent three times to see the cycle.
+
+<Example name="checkbox-group-3" />
+
+### Nested parents
+
+Manage users is a parent of its own list and a child of User permissions.
+
+<Example name="checkbox-group-4" />
+
+### In a form
+
+`Field` and `Fieldset` give the group its legend, and `Form` sends every value under one name. Press Submit to see what the form sends.
+
+<Example name="checkbox-group-5" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Checkbox', href: '/docs/checkbox' },
+        { label: 'Fieldset', href: '/docs/fieldset' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Radio group', href: '/docs/radio-group' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Checkbox Group',
+          href: 'https://base-ui.com/react/components/checkbox-group',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Checkbox Group.',
+    },
+  ]}
+/>

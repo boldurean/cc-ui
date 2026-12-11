@@ -1,0 +1,405 @@
+---
+title: Toggle group
+description: A toggle group keeps a row of related toggles in step, so one press can release the others.
+---
+
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from 'lucide-react';
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+  ToggleGroupSeparator,
+} from '../../registry/default/ui/toggle-group';
+
+<Example name="toggle-group-1" />
+
+People meet toggle groups in editors and toolbars, where a few tools act on the same thing. Every toggle group is made of three parts.
+
+- **Group.** The row that holds the toggles and knows which are on. It sets the variant and the size for all of them.
+- **Items.** The toggles. Each has a value, and the group presses and releases them.
+- **Separators.** Thin lines between the items of an outline group.
+
+A group lets one item be on at a time, or any number with `multiple`. It comes in the same three sizes as Toggle: 28, 32 and 36 px tall.
+
+## Best practices
+
+**Group tools that act on the same thing.** Bold, italic and underline all change the selected text. Alignment changes the paragraph. A group tells people that its items belong together, so keep unrelated tools in their own group.
+
+**Keep actions out of a toggle group.** Every item in a group stays pressed or released. Clear formatting, put among them, looks like one more thing to turn on. Give it its own button beside the group.
+
+**Pick one or many by what the options mean.** Text can only be aligned one way, so an alignment group lets one item be on. Text can be bold and italic at once, so a format group takes `multiple`.
+
+**Name the group.** Pass `aria-label` to the group, such as Text alignment. A screen reader says the name when focus enters, so people know what the items choose between.
+
+**Put a separator between outline items.** The outline group joins its items into one frame and drops the edges between them. Without a separator, the items run together and people can't see where one ends.
+
+<DoDont>
+  <Dont>
+    <ToggleGroup aria-label="Text alignment" defaultValue={['left']} variant="outline">
+      <ToggleGroupItem aria-label="Align left" value="left">
+        <AlignLeftIcon />
+      </ToggleGroupItem>
+      <ToggleGroupItem aria-label="Align center" value="center">
+        <AlignCenterIcon />
+      </ToggleGroupItem>
+      <ToggleGroupItem aria-label="Align right" value="right">
+        <AlignRightIcon />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  </Dont>
+  <Do>
+    <ToggleGroup aria-label="Text alignment" defaultValue={['left']} variant="outline">
+      <ToggleGroupItem aria-label="Align left" value="left">
+        <AlignLeftIcon />
+      </ToggleGroupItem>
+      <ToggleGroupSeparator />
+      <ToggleGroupItem aria-label="Align center" value="center">
+        <AlignCenterIcon />
+      </ToggleGroupItem>
+      <ToggleGroupSeparator />
+      <ToggleGroupItem aria-label="Align right" value="right">
+        <AlignRightIcon />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  </Do>
+</DoDont>
+
+**Use a segmented control when one option must always be on.** In a toggle group people can press the item that is on and release it, so none is on. That suits tools. To switch between views, where there is always one, a segmented control fits better.
+
+<Callout tone="developer">
+  To keep one item on in a toggle group, control `value` and call `eventDetails.cancel()` in
+  `onValueChange` when the new value is empty.
+</Callout>
+
+## Content
+
+People read the items to know what each one turns on. The rules for a toggle label apply to every item.
+
+**Give every icon item a name.** Pass `aria-label` to each item, and add a tooltip when the icon is not one that everyone knows.
+
+**Keep the order people expect.** Left, center, right. Bold, italic, underline. People find a tool by where it was last time, so don't sort by use.
+
+**Use icons or words, not both.** A row that is half pictures and half words looks like two controls pushed together. If one item needs a word, give every item one.
+
+**Keep groups short.** Two to five items. A longer row is hard to scan, and on a phone it wraps or overflows. Move the rest into a menu.
+
+## Variants
+
+The variant tells people whether the group belongs to a toolbar or stands on its own.
+
+- **Default.** Items sit 2 px apart, with no fill until one is pressed or hovered. Use it in toolbars, next to other tools.
+- **Outline.** Items share one frame, with a thin line between each. Use it when the group stands alone, so people see one control with several parts.
+
+**Lay a group out by the space.** A group runs across by default. Set `orientation="vertical"` to stack it in a side panel, and turn the separators to `orientation="horizontal"`.
+
+**Pick the size on the group.** The group passes its size to every item, so the row always lines up.
+
+## Behavior
+
+A toggle group should feel like a row of keys that know about each other. A press on one shows its effect on the others in the same frame.
+
+**Release the others on press.** In a group that allows one, pressing an item turns it on and releases the item that was on before. Pressing the item that is on releases it too.
+
+**Let each item stand alone with `multiple`.** Every item turns on and off by itself, like separate toggles that share a frame.
+
+**Take one Tab stop.** Tab moves into the group and out again. Arrow keys move between items, Home and End jump to the first and last, and focus loops from the end back to the start. Space and Enter press the item in focus.
+
+**Show focus only to keyboard users.** Keyboard focus draws a 2 px ring with a 1 px gap. The item in focus rises above its neighbors, so the ring is never cut off.
+
+**Dim what people can't use.** A disabled group fades every item to 64%. A single disabled item fades alone, and the rest keep working.
+
+**Grow on small screens.** Below 640 px every size goes one step up, to 32, 36 and 40 px tall, as Toggle does.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Default group', description: 'Items 2 px apart, each like a default toggle.' },
+    {
+      name: 'Outline group',
+      description:
+        'One 1 px input edge around all items. Outer corners 10 px, 8 px on the small size, inner corners square.',
+    },
+    {
+      name: 'Separator',
+      description: '1 px line in the input color, the full height of the row.',
+    },
+    { name: 'Pressed', description: 'Input fill at 64%, as on Toggle.' },
+    {
+      name: 'Focus',
+      description: '2 px ring with a 1 px gap. The item in focus sits above its neighbors.',
+    },
+    { name: 'Disabled', description: 'Opacity 64% on each disabled item.' },
+    {
+      name: 'Heights',
+      description:
+        '28, 32 and 36 px. Below 640 px: 32, 36 and 40 px. On touch screens each item keeps a hit area at least 44 px tall.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the toggle group, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="toggle-group" dependencies={['@base-ui/react', 'cn']} />
+
+The CLI adds Toggle and Separator too. The group is built from them.
+
+## Usage
+
+Import the parts. Name the group, give every item a `value`, and put a separator between outline items.
+
+<Snippet name="toggle-group-usage" title="note-alignment.tsx" highlight={[9, 13]} />
+
+## Anatomy
+
+A toggle group renders a `<div role="group">` with the items and the separators inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'toggle-group',
+    note: 'Base UI ToggleGroup, role="group"',
+    children: [
+      { tag: 'button', slot: 'toggle', note: 'ToggleGroupItem' },
+      { tag: 'div', slot: 'separator', note: 'ToggleGroupSeparator, optional' },
+      { tag: 'button', slot: 'toggle', note: 'ToggleGroupItem' },
+    ],
+  }}
+/>
+
+- **Group.** The Base UI `ToggleGroup`. It holds the value, moves focus with the arrow keys, and passes the variant and size to the items.
+- **Item.** A Toggle with a `value`. The group presses and releases it.
+- **Separator.** A Separator in the input color. It is drawn only, and the arrow keys skip it.
+
+## API reference
+
+### ToggleGroup
+
+The root. Renders the Base UI `ToggleGroup` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'outline'",
+      default: "'default'",
+      description: 'The look of every item. Variants says when to use each.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: 'The size of every item: sm 28, default 32, lg 36 px tall.',
+    },
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description:
+        'Lays the items across or stacks them. It also sets which arrow keys move focus.',
+    },
+    {
+      name: 'value',
+      type: 'string[]',
+      description:
+        'The values of the items that are on. Use it with onValueChange to control the group.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string[]',
+      description: 'The values of the items that start on, when you do not control the group.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: string[], eventDetails: ToggleGroup.ChangeEventDetails) => void',
+      description:
+        'Called when an item is pressed or released. Call eventDetails.cancel() to keep the old value.',
+    },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description: 'Lets any number of items be on. Without it, pressing one releases the others.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks every item and dims it to 64%.',
+    },
+    {
+      name: 'loopFocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Moves focus from the last item back to the first with the arrow keys.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the div.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the group classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. toggle-group on the root.' },
+    { name: 'data-variant', description: 'Always. default or outline.' },
+    { name: 'data-size', description: 'Always. sm, default or lg.' },
+    { name: 'data-orientation', description: 'Always. horizontal or vertical. Set by Base UI.' },
+    { name: 'data-multiple', description: 'While multiple is true. Set by Base UI.' },
+    { name: 'data-disabled', description: 'While the group is disabled. Set by Base UI.' },
+  ]}
+/>
+
+### ToggleGroupItem
+
+One toggle in the group. Renders a Toggle, so it takes the Toggle props too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'string',
+      description: 'Names the item. The group lists it in value while the item is on.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks this item alone and dims it to 64%.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string',
+      description: 'The name a screen reader says. Needed when the item shows only an icon.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the toggle classes.',
+    },
+  ]}
+/>
+
+The item takes its variant and size from the group. A `variant` or `size` on the item itself has no effect.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. toggle on each item.' },
+    { name: 'data-variant', description: 'Always. The variant from the group.' },
+    { name: 'data-size', description: 'Always. The size from the group.' },
+    { name: 'data-pressed', description: 'While the item is on. Set by Base UI.' },
+    {
+      name: 'data-disabled',
+      description: 'While the item or the group is disabled. Set by Base UI.',
+    },
+  ]}
+/>
+
+### ToggleGroupSeparator
+
+A thin line between two items. Renders a Separator.
+
+<PropsTable
+  rows={[
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'vertical'",
+      description: 'The direction of the line. Use horizontal in a vertical group.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the separator classes.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Small toggles
+
+<Example name="toggle-group-2" />
+
+### Large toggles
+
+<Example name="toggle-group-3" />
+
+### With outline toggles
+
+<Example name="toggle-group-4" />
+
+### Vertical
+
+<Example name="toggle-group-5" />
+
+### Disabled
+
+<Example name="toggle-group-6" />
+
+### With a disabled toggle
+
+<Example name="toggle-group-7" />
+
+### Multiple selection
+
+<Example name="toggle-group-8" />
+
+### With tooltips
+
+Each item is the trigger of its own tooltip, through `render`. Hover or focus an item to read its name.
+
+<Example name="toggle-group-9" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Toggle', href: '/docs/toggle' },
+        { label: 'Segmented control', href: '/docs/segmented-control' },
+        { label: 'Group', href: '/docs/group' },
+        { label: 'Toolbar', href: '/docs/toolbar' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Toggle Group',
+          href: 'https://base-ui.com/react/components/toggle-group',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Toggle Group.',
+    },
+  ]}
+/>

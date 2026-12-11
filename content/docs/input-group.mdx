@@ -1,0 +1,354 @@
+---
+title: Input group
+description: An input group joins an input with the icons, text and buttons that belong to it, in one frame.
+---
+
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from '../../registry/default/ui/input-group';
+import { Label } from '../../registry/default/ui/label';
+
+<Example name="input-group-1" />
+
+People meet input groups in search boxes, in fields with a unit or a prefix, and in message boxes with their own buttons. Every input group is made of three parts.
+
+- **Frame.** One box with one edge and one focus ring around everything inside. It reads as a single field.
+- **Control.** The input or textarea people type in.
+- **Addons.** Icons, text, badges and buttons at the start, at the end, above or below the control.
+
+The frame takes the height of its input, 28, 32 or 36 px. With a textarea, or an addon above or below, it grows to fit.
+
+## Best practices
+
+**Use an addon for what belongs to the value.** A unit, a currency, the start of an address. People read the addon as part of the field, so it should finish the sentence the value starts.
+
+**Keep the label outside.** Addon text sits in nearly the same gray as a placeholder and is easy to miss. Put the name of the field above the group, in a `Label` or a `FieldLabel`, and keep addons for units and hints.
+
+<DoDont>
+  <Dont>
+    <InputGroup>
+      <InputGroupInput aria-label="Weight" placeholder="e.g. 2.4" />
+      <InputGroupAddon>
+        <InputGroupText>Weight</InputGroupText>
+      </InputGroupAddon>
+    </InputGroup>
+  </Dont>
+  <Do>
+    <div className="flex w-full flex-col gap-2">
+      <Label htmlFor="weight-do">Weight</Label>
+      <InputGroup>
+        <InputGroupInput id="weight-do" placeholder="e.g. 2.4" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>kg</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  </Do>
+</DoDont>
+
+**Put one action in the group at most.** A Search button or a copy button belongs to the value and sits well inside. Two or three buttons turn the field into a toolbar, and people stop seeing where to type.
+
+**Let people clear a search in one press.** The Delete key takes one press per letter. A clear button at the end empties the box at once, so show it as soon as the box holds text. After it clears, keep the cursor in the box, so people can type the next search right away.
+
+<Callout tone="developer">
+  With `type="search"` the input hides the browser's own clear button, so the group shows none by
+  itself. Add a ghost icon `Button` in an `inline-end` addon with `aria-label="Clear search"`, and
+  call `focus()` on the input after it clears.
+</Callout>
+
+**Show work in the field it belongs to.** While a search runs, a spinner at the end of the input tells people the result is on its way, right where they look.
+
+<Callout tone="developer">
+  Put every addon after the control in your code, whatever its `align`. The group moves it into
+  place with CSS, screen readers read the control first, and the small size trims the addon padding
+  only when the addon follows the input.
+</Callout>
+
+## Content
+
+**Keep addon text short.** €, kg, https://. One word or a symbol is read at a glance. A sentence belongs in the field's description.
+
+**Give icon buttons a name.** A copy button with only an icon needs an `aria-label` and a tooltip that say what it does, such as Copy to clipboard.
+
+**Use the placeholder for an example.** e.g. PO-48213 shows the shape of an order number. It disappears as people type, so it never holds anything they need later.
+
+**Say what a search box searches.** A search box may go without a label above it, because the magnifier already says what it is for. Its placeholder then names the scope, such as Search orders, so people know they are not searching the whole app. Give the input an `aria-label` with the same words, since the placeholder goes as soon as they type.
+
+## Variants
+
+The addon's `align` decides where it sits. The look of the frame stays the same.
+
+- **Start.** `inline-start`, the default. Icons and prefixes such as a magnifier or https://.
+- **End.** `inline-end`. Units, a keyboard shortcut, a spinner or one button.
+- **Above.** `block-start`. A label and a hint inside the frame, for a dense form where every line counts.
+- **Below.** `block-end`. A row of actions under a textarea, as in a message box.
+
+The control comes in three sizes, 28, 32 and 36 px tall. Set `size` on the `InputGroupInput`.
+
+## Behavior
+
+An input group should feel like one field. People press anywhere on it and type.
+
+**Focus the input from anywhere.** A press on an icon or on addon text puts the cursor in the input, so the whole frame is a target. A press on a button in an addon goes to the button instead.
+
+**Light the whole frame.** When the control has focus, the frame shows the 3 px ring, not the input alone. People see one field, not two.
+
+**Show a problem on the frame.** When the control is invalid, the frame's edge turns red, and the ring turns red with focus.
+
+**Dim the whole group when the control is off.** A disabled input fades the frame, the addons and all, to 64%.
+
+**Grow on small screens.** Below 640 px the control is one step taller, icons grow from 16 to 18 px, and the text grows to 16 px, so iOS never zooms the page.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Heights',
+      description:
+        '28, 32 and 36 px. Below 640 px: 32, 36 and 40 px. Auto with a textarea or a block addon.',
+    },
+    {
+      name: 'Frame',
+      description: '1 px input edge, background fill, radius lg (10 px), a soft shadow.',
+    },
+    {
+      name: 'Addon',
+      description:
+        '11 px from the edge, 9 px at the small size. Icons 16 px, 18 px below 640 px, at 80% opacity.',
+    },
+    { name: 'Text', description: 'Muted foreground, cut short with an ellipsis.' },
+    {
+      name: 'Textarea',
+      description: 'At least 82 px tall, 94 px below 640 px. It does not resize.',
+    },
+    { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
+    { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
+    { name: 'Disabled', description: 'Opacity 64% on the whole group.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the input group, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="input-group" dependencies={['class-variance-authority', 'cn']} />
+
+## Usage
+
+Put the input first, then the addons. Set `align` on an addon to move it.
+
+<Snippet
+  name="input-group-usage"
+  title="order-search.tsx"
+  highlight={[7, 8, 9, 10, 11, 12, 13, 14, 15]}
+/>
+
+## Anatomy
+
+An input group renders one `<div role="group">` with the control and the addons inside. The control's own frame is switched off, so the group draws the only edge. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'input-group',
+    note: 'role="group"',
+    children: [
+      {
+        tag: 'span',
+        slot: 'input-control',
+        note: 'display: contents',
+        children: [{ tag: 'input', slot: 'input' }],
+      },
+      {
+        tag: 'div',
+        slot: 'input-group-addon',
+        note: 'one per addon',
+        children: [{ tag: 'span', note: 'InputGroupText, an icon or a button' }],
+      },
+    ],
+  }}
+/>
+
+- **Group.** A `<div role="group">` that draws the edge, the shadow, the focus ring and the invalid and disabled states for everything inside.
+- **Control.** Our `Input` or `Textarea` with `unstyled`, so the frame around it is gone. Its wrapper uses `display: contents`, and the native element sits straight in the group.
+- **Addon.** A `<div>` placed by `align`. A press on it focuses the control, unless the press lands on something interactive.
+- **Text.** A `<span>` in the muted color that cuts long text short.
+
+## API reference
+
+### InputGroup
+
+The frame. Renders a `<div role="group">` and takes every native `<div>` prop. Give it an `aria-label` when the group needs a name of its own.
+
+### InputGroupAddon
+
+A slot for icons, text, badges and buttons. Renders a `<div>` and takes every native `<div>` prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'align',
+      type: "'inline-start' | 'inline-end' | 'block-start' | 'block-end'",
+      default: "'inline-start'",
+      description:
+        'Where the addon sits: at the start, at the end, above or below the control. Block addons take the full width.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the addon classes.',
+    },
+  ]}
+/>
+
+### InputGroupText
+
+Muted text in an addon, such as a unit or a prefix. Renders a `<span>` and takes every native `<span>` prop.
+
+### InputGroupInput
+
+The input. Renders our `Input` with `unstyled` and takes every Input prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg' | number",
+      default: "'default'",
+      description:
+        '28, 32 or 36 px tall, one step up below 640 px. The small size also trims the addon padding.',
+    },
+    {
+      name: 'nativeInput',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Renders a plain <input> in place of the Base UI Input, for use in other components.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes for the input wrapper.',
+    },
+  ]}
+/>
+
+### InputGroupTextarea
+
+The textarea. Renders our `Textarea` with `unstyled` and takes every Textarea prop. It does not resize, and is at least 82 px tall, 94 px below 640 px.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'Always. input-group on the frame, input-group-addon on each addon.',
+    },
+    {
+      name: 'data-align',
+      description: 'On each addon. Its align value, such as inline-end.',
+    },
+  ]}
+/>
+
+## Examples
+
+### With end icon
+
+<Example name="input-group-2" />
+
+### With start text
+
+<Example name="input-group-3" />
+
+### With end text
+
+<Example name="input-group-4" />
+
+### With start and end text
+
+<Example name="input-group-5" />
+
+### With tooltip
+
+<Example name="input-group-7" />
+
+### With icon button
+
+Not here yet. The example copies the value with a `useCopyToClipboard` hook, and that hook is not in this registry yet.
+
+### With button
+
+<Example name="input-group-9" />
+
+### With badge
+
+<Example name="input-group-10" />
+
+### With keyboard shortcut
+
+<Example name="input-group-11" />
+
+### With inner label
+
+<Example name="input-group-12" />
+
+### Small size
+
+<Example name="input-group-13" />
+
+### Large size
+
+<Example name="input-group-14" />
+
+### Disabled
+
+<Example name="input-group-15" />
+
+### Loading
+
+<Example name="input-group-16" />
+
+### With number field
+
+<Example name="input-group-6" />
+
+### With textarea
+
+<Example name="input-group-17" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Textarea', href: '/docs/textarea' },
+        { label: 'Number field', href: '/docs/number-field' },
+        { label: 'Kbd', href: '/docs/kbd' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: the group with its addon, text, input and textarea parts.',
+    },
+  ]}
+/>

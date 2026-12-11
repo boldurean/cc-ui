@@ -1,0 +1,179 @@
+---
+title: Label
+description: A label names a control, so people know what to enter or choose.
+---
+
+import { Label } from '../../registry/default/ui/label';
+
+<Example name="input-6" />
+
+People meet labels above fields and next to checkboxes, switches and radio buttons. A label is the question a control answers, and screen readers read it as the control's name. It is one element with up to two parts.
+
+- **Text.** The name of the control, such as Email.
+- **Control.** Optional. A checkbox or a switch placed inside the label, so a press on the text toggles it.
+
+## Best practices
+
+**Give every control a visible label.** A placeholder disappears as soon as people type, and then they forget what the field was for. A label stays.
+
+**Connect the label to its control.** Point `htmlFor` at the control's `id`, or put the control inside the label. A press on the label then focuses the field or toggles the checkbox, which gives people a much bigger target.
+
+**Keep the name people hear the same as the words they see.** People who steer by voice say the label out loud, such as Click Email. If the control carries a different name, the command finds nothing.
+
+<Callout tone="developer">
+  Don't add `aria-label` to a control that has a visible label. It replaces the label as the name.
+  If screen readers need more words, start with the visible text.
+</Callout>
+
+**Prefer `FieldLabel` inside a form.** `Field` connects the label, the description and the error message for you, and shows the validation state. Use `Label` on its own for a control outside a form, such as a single checkbox in a toolbar.
+
+**Use a label only to name a control.** A section title or a hint is not a label. Screen readers announce a label together with its control, so text that names nothing confuses them.
+
+## Content
+
+People read the label first, then decide what to type. A clear label saves them a wrong first try.
+
+**Name the value, not the action.** Email, Delivery date, Quantity. The label reads as the question the field answers.
+
+**Write in sentence case, without a colon.** Email, not Email: and not EMAIL. The layout already shows that the label belongs to the field.
+
+<DoDont>
+  <Dont>
+    <Label>EMAIL ADDRESS:</Label>
+  </Dont>
+  <Do>
+    <Label>Email</Label>
+  </Do>
+</DoDont>
+
+**Keep the label short and move rules to a description.** Password, with At least 12 characters under the field. A long label is hard to scan in a column of fields.
+
+**Say what becomes true for a checkbox.** Accept terms and conditions, Email me when the order ships. People read a checked box as a yes to that sentence.
+
+## Behavior
+
+**Pass a press to the control.** A press on a connected label focuses its field, or toggles its checkbox or switch. The browser does this, with no code of your own.
+
+**Grow on small screens.** Below 640 px the text is 16 px, from 640 px it is 14 px. It matches the field text at both sizes, so the label and the value read as one pair.
+
+**Line up a control inside.** A checkbox or switch inside the label sits 8 px from the text, centered on its line.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Text',
+      description:
+        'Medium weight in the text color. 16 px on 18 px below 640 px, 14 px on 16 px from 640 px.',
+    },
+    { name: 'Gap', description: '8 px between a control inside the label and the text.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the label, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="label" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the label and point `htmlFor` at the control's `id`. `useId` gives you an id that is unique on the page.
+
+<Snippet name="label-usage" title="email-field.tsx" highlight={[10, 11]} />
+
+## Anatomy
+
+A label renders one `<label>`. It has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'label',
+    slot: 'label',
+    note: 'Base UI useRender',
+    children: [{ tag: 'Checkbox', note: 'optional control, then your text' }],
+  }}
+/>
+
+## API reference
+
+### Label
+
+The whole component. Renders a `<label>` with the Base UI `useRender` hook, so it takes every native `<label>` prop too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'htmlFor',
+      type: 'string',
+      description:
+        'The id of the control it names. Leave it out when the control sits inside the label.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description:
+        'Renders another element with the label look, such as a span inside a custom control.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the label classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable rows={[{ name: 'data-slot', description: 'Always. label.' }]} />
+
+## Examples
+
+For labels in a form, with a description and validation, use `FieldLabel` on the [Field](/docs/field) page.
+
+### With checkbox
+
+A checkbox inside the label. A press on the text toggles it.
+
+<Example name="checkbox-1" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Checkbox', href: '/docs/checkbox' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'useRender',
+          href: 'https://base-ui.com/react/utils/use-render',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release. The With checkbox example comes from the Checkbox page.',
+    },
+  ]}
+/>

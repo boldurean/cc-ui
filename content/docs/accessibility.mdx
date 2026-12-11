@@ -1,0 +1,75 @@
+---
+title: Accessibility
+description: What CC UI does for people who use a keyboard, a screen reader or larger text, and what your app still has to do.
+---
+
+Every CC UI part is built on Base UI, so roles, keys and focus come with it. Some things only your app can do: name things, write the words and keep the order. This page says which is which.
+
+- **What the parts do.** Keyboard, focus, overlays, touch, status and text size, out of the box.
+- **What your app does.** Names, labels, order and words.
+- **How to check.** A short list to run before a screen ships.
+
+## What the parts do for you
+
+- **Keyboard.** Every control works with Tab, Enter, Space and the arrow keys. Menus, tabs and toolbars take one Tab stop and move with the arrows inside.
+- **Focus.** Buttons and other controls draw a 2 px Azure ring with a 1 px gap when the keyboard reaches them, never when people press them with a mouse or a finger. A field turns its edge Azure while people type in it.
+- **Overlays.** Dialogs, sheets and drawers keep focus inside, close with Escape and give focus back to the control that opened them.
+- **Touch.** Buttons, toggles, selects, checkboxes, radios, switches and slider thumbs grow an invisible area of at least 44 × 44 px on touch screens, so a thumb finds them the first time.
+- **Status.** The Paper Loader and toasts tell screen readers once, without moving focus.
+- **Text size.** Sizes are in `rem`, so every part grows with the text size people set in the browser.
+
+## What your app must do
+
+**Name every icon-only control.** A bin icon means nothing to a screen reader, so people hear only "button". Give it an `aria-label` with the words its tooltip shows, such as Delete order.
+
+**Put a label on every field.** Wrap the control in a [Field](/docs/field) with a label. A placeholder is an example, not a name: it goes as soon as people type.
+
+**Keep the name people hear the same as the words they see.** People who steer by voice say the label they see. An `aria-label` with other words breaks their command.
+
+**Never show a state with color alone.** A red edge or a green badge needs a word or an icon too. Some people can't tell red from green, and a screen reader hears no color.
+
+**Keep the order on screen and in the code the same.** People who use Tab or a screen reader move in source order. Never reorder with CSS `order` or a positive `tabIndex`.
+
+**Let Enter send a form.** Give the main button `type="submit"`. A button renders `type="button"` unless you say so, and then neither Enter nor a press sends the form.
+
+**Move focus only when people do.** When the focused row, tag or toast goes away, send focus to the next one, never to the top of the page.
+
+**Give every page its own title.** Screen readers, tabs and history all read it. Name the page people are on, then the app.
+
+## How to check a screen
+
+Run these before a screen ships. Each one finds problems the others miss.
+
+1. **Keyboard only.** Put the mouse away and do the whole task. In Safari, turn on Press Tab to highlight each item first, or Tab skips buttons.
+2. **A screen reader.** VoiceOver with Safari, and NVDA with Firefox or Chrome. Every control says what it is, and every change is read once.
+3. **Big text.** Zoom to 200% and set the largest text size. Nothing clips, nothing overlaps.
+4. **A narrow window.** 320 px wide. Everything still fits and works.
+5. **Dark mode.** Every word and edge still reads.
+
+<Callout tone="developer">
+  Base UI's `DirectionProvider` and `dir="rtl"` on `html` turn on right to left. Check each screen
+  with them once if your app ships in Arabic or Hebrew.
+</Callout>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Colors', href: '/docs/colors' },
+        { label: 'Writing', href: '/docs/writing' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Tooltip', href: '/docs/tooltip' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+/>

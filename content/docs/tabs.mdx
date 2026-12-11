@@ -1,0 +1,393 @@
+---
+title: Tabs
+description: Tabs split related content into panels and show one at a time, so people switch without leaving the page.
+---
+
+<Example name="tabs-1" />
+
+People meet tabs on a page that holds more than one view of the same thing, such as an order's details, parts and history. Every set of tabs is made of three parts.
+
+- **Tab list.** The row of tabs, on a gray track or above a line.
+- **Tabs.** One per panel, each a short word, with an optional icon.
+- **Panels.** The content. Only the panel of the active tab shows.
+
+## Best practices
+
+**Use tabs for views of one thing.** Details, Parts and History all describe the same order. People switch between them and stay in place. Content that has nothing in common belongs on its own pages.
+
+**Don't use tabs to move between pages.** A tab changes what shows here. A link takes people somewhere else. For a row of links with the same look, use a [segmented control](/docs/segmented-control) with links.
+
+**Don't use tabs for steps.** People can open tabs in any order. A task that must go in order, such as a checkout, needs a step indicator.
+
+**Keep the number small.** Two to six tabs fit on a phone and can be read at a glance. More than that is a sign the content wants its own navigation.
+
+**Don't hide or disable a tab because its panel is empty.** People learn where each tab sits, and a tab that comes and goes breaks that. Keep it, and let the panel say why it's empty and what to do next, with an [empty state](/docs/empty).
+
+**Keep each panel to itself.** A control in one panel should change only that panel. People see one panel at a time, so a change in a tab they can't see looks like nothing happened, then surprises them later.
+
+**Pick the variant by weight.** The default track is a compact switch for a card or a panel. The underline marks the active tab with a line and suits a page or a large section. Give its wrapper a `border-b` for a base line under the tabs, as the Underline variant example does.
+
+## Content
+
+**Use one or two words per tab.** Details, Parts, History. Short labels keep the row on one line and make the tabs easy to compare.
+
+**Use nouns.** A tab names a view. It doesn't run an action. Settings, not Change settings.
+
+**Keep the order steady.** People learn where a tab is. Never reorder or hide tabs based on what people did last.
+
+**Give icon-only tabs a name.** When a tab shows only an icon, add an `aria-label` and a [tooltip](/docs/tooltip), so screen readers and people new to the page know what it opens.
+
+## Variants
+
+- **Default.** A gray track with a white thumb on the active tab, the same look as a [segmented control](/docs/segmented-control).
+- **Underline.** No track. A 2 px Cobalt line marks the active tab, and hover gives the others a light fill.
+
+Both come in three sizes, small, default and large, and both work in a row or in a vertical list next to the panel.
+
+## Behavior
+
+**Slide the marker to the new tab.** People see which tab they picked. The thumb or the underline moves and resizes in 200 ms, ease-in-out. With reduced motion it jumps.
+
+**Keep the label's weight.** The active label turns to the full text color, the others stay muted. Nothing turns bold, so the tabs never change width.
+
+**Move with the keyboard.** Tab moves focus into the list and on to the panel. Inside the list, the arrow keys move focus between tabs and wrap at the ends, and Enter or Space opens the focused one. Keyboard focus draws a 2 px Azure ring.
+
+<Callout tone="developer">
+  Arrow keys move focus without opening a tab. `activateOnFocus` on `TabsList` opens each tab as
+  focus lands on it. Turn it on only when each panel shows straight away, with nothing to load.
+</Callout>
+
+**Show one panel, keep the rest out of the way.** Hidden panels leave the page, so their content isn't read or searched. Pass `keepMounted` to keep a panel's state, such as a half-filled form, while people look at another tab.
+
+**Bring people back to the tab they left.** People often come back to the same view of an order, such as its history. After a reload or from a shared link, open the tab they had, not the first one again.
+
+<Callout tone="developer">
+  Control the tabs with `value` and `onValueChange` on `Tabs`, and keep the value in the URL, so a
+  reload or a shared link opens the same tab.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Track (default)',
+      description: 'Radius 10 px (radius-lg), the muted fill, 2 px padding and 2 px between tabs.',
+    },
+    {
+      name: 'Thumb (default)',
+      description: 'Radius 8 px (radius-md), the background fill and shadow-sm at 5%. No edge.',
+    },
+    {
+      name: 'Underline',
+      description:
+        'A 2 px Cobalt (primary) line under the active tab, or at its side when vertical.',
+    },
+    {
+      name: 'Tab heights',
+      description: 'Small 30 px, default 34 px, large 38 px. From 640 px: 26, 30 and 34 px.',
+    },
+    {
+      name: 'Label',
+      description: '16 px medium, 14 px from 640 px. Muted ink, the full text color when active.',
+    },
+    { name: 'Icon', description: '18 px, 16 px from 640 px, at 80% opacity.' },
+    { name: 'Gap', description: '8 px between the list and the panel.' },
+    { name: 'Focus', description: 'A 2 px Azure ring (ring), no gap. Keyboard only.' },
+    {
+      name: 'Motion',
+      description: 'The marker moves and resizes in 200 ms, ease-in-out. None with reduced motion.',
+    },
+  ]}
+/>
+
+<Part title="For developers">How to install tabs, what they render, and every prop they take.</Part>
+
+## Installation
+
+<Install item="tabs" dependencies={['@base-ui/react', 'cn']} />
+
+The CLI adds the [segmented control](/docs/segmented-control) too, because tabs share its sizes and thumb.
+
+## Usage
+
+Import the parts. Give each tab and its panel the same `value`, and set `defaultValue` on `Tabs`.
+
+<Snippet name="tabs-usage" title="order-tabs.tsx" highlight={[4, 6, 10]} />
+
+## Anatomy
+
+Tabs render a `<div>` with the list and the panels inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'tabs',
+    children: [
+      {
+        tag: 'div',
+        slot: 'tabs-list',
+        note: 'role="tablist"',
+        children: [
+          { tag: 'button', slot: 'tabs-tab', note: 'role="tab"' },
+          { tag: 'button', slot: 'tabs-tab', note: 'role="tab"' },
+          { tag: 'span', slot: 'tab-indicator', note: 'thumb or underline' },
+        ],
+      },
+      { tag: 'div', slot: 'tabs-content', note: 'role="tabpanel"' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Tabs.Root`. It holds the active value and the orientation, and lays the list and the panels out in a column, or a row when vertical.
+- **List.** The Base UI `Tabs.List` with `role="tablist"`. It moves focus between the tabs with the arrow keys.
+- **Tab.** The Base UI `Tabs.Tab` on a `<button>` with `role="tab"`, linked to its panel with `aria-controls`.
+- **Indicator.** The Base UI `Tabs.Indicator`. It reads the active tab's size and place and draws the thumb or the underline there.
+- **Panel.** The Base UI `Tabs.Panel` with `role="tabpanel"`, labeled by its tab.
+
+## API reference
+
+### Tabs
+
+The root. Renders the Base UI `Tabs.Root` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description:
+        'The active tab. Use it with onValueChange to control the tabs. null shows none.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'any',
+      default: '0',
+      description: 'The tab that starts active, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: any, eventDetails: Tabs.Root.ChangeEventDetails) => void',
+      description: 'Called when people pick another tab.',
+    },
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'A row of tabs above the panel, or a column next to it.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the root classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'tabs.' },
+    { name: 'data-orientation', description: 'horizontal or vertical.' },
+    {
+      name: 'data-activation-direction',
+      description:
+        'left, right, up, down or none: where the newly active tab sits from the last one.',
+    },
+  ]}
+/>
+
+### TabsList
+
+The row of tabs with its indicator. Renders the Base UI `Tabs.List` on a `<div>` and the Base UI `Tabs.Indicator` after the tabs.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'underline'",
+      default: "'default'",
+      description: 'A gray track with a white thumb, or a line under the active tab.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: 'The height and side padding of every tab.',
+    },
+    {
+      name: 'activateOnFocus',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Opens a tab as soon as the arrow keys move focus to it. Otherwise Enter or Space opens it.',
+    },
+    {
+      name: 'loopFocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Wraps focus from the last tab to the first.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the list classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'tabs-list. tab-indicator on the indicator.' },
+    { name: 'data-size', description: 'sm, default or lg.' },
+    { name: 'data-orientation', description: 'horizontal or vertical.' },
+    {
+      name: '--active-tab-left, --active-tab-right, --active-tab-top, --active-tab-bottom, --active-tab-width, --active-tab-height',
+      description: 'CSS variables on the indicator: the place and size of the active tab.',
+    },
+  ]}
+/>
+
+### TabsTab
+
+One tab. Renders the Base UI `Tabs.Tab` on a `<button>`. Also exported as `TabsTrigger`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description: 'Links the tab to the panel with the same value. Required.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      description: 'Overrides the size from TabsList.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dims the tab to 64% and skips it.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the tab behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'tabs-tab.' },
+    { name: 'data-size', description: 'sm, default or lg.' },
+    { name: 'data-active', description: 'While the tab is active.' },
+    { name: 'data-disabled', description: 'While the tab is disabled.' },
+    { name: 'data-orientation', description: 'horizontal or vertical.' },
+  ]}
+/>
+
+### TabsPanel
+
+The content of one tab. Renders the Base UI `Tabs.Panel` on a `<div>`. It fills the space next to or under the list. Also exported as `TabsContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description: 'Shows the panel while the tab with the same value is active. Required.',
+    },
+    {
+      name: 'keepMounted',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps the panel in the page while hidden, so its state stays.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the panel classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'tabs-content.' },
+    { name: 'data-hidden', description: 'While the panel is hidden.' },
+    { name: 'data-orientation', description: 'horizontal or vertical.' },
+  ]}
+/>
+
+### TabsPrimitive
+
+The whole Base UI `Tabs`. Every part is wrapped above, the indicator inside `TabsList`, so use it for types, such as `TabsPrimitive.Root.ChangeEventDetails`. The types `TabsSize` and `TabsVariant` are exported too.
+
+## Examples
+
+### Small
+
+<Example name="tabs-14" />
+
+### Large
+
+<Example name="tabs-15" />
+
+### Underline variant
+
+<Example name="tabs-2" />
+
+### Vertical orientation
+
+<Example name="tabs-3" />
+
+### Underline with vertical orientation
+
+<Example name="tabs-4" />
+
+### Animated panels
+
+Move from Orders to Billing and back. The new panel slides in from the side of the tab people picked, so the row of tabs reads like a row of pages. Base UI marks each panel with `data-activation-direction`, and the classes in the example do the rest.
+
+<Example name="tabs-16" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Segmented control', href: '/docs/segmented-control' },
+        { label: 'Toolbar', href: '/docs/toolbar' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Tabs', href: 'https://base-ui.com/react/components/tabs', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: tabs with the default and underline variants, three sizes and vertical lists, sharing the segmented control look.',
+    },
+  ]}
+/>

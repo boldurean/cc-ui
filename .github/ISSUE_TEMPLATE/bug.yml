@@ -1,0 +1,29 @@
+name: Report a bug
+description: Something in a component or on the docs site does not work as described.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or component
+      description: The docs page, such as https://ui.boldurean.com/docs/button
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code sample
+      description: The smallest code that shows the problem, if you have one.
+      render: tsx
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      description: Such as Safari 26 on macOS, or Chrome on Android.

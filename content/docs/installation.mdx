@@ -1,0 +1,87 @@
+---
+title: Installation
+description: Add every CC UI component with one command, or one at a time with the shadcn CLI.
+---
+
+The shadcn CLI copies CC UI components into your app. From then on the code is yours to read and change.
+
+## Start a new app
+
+One command creates a Vite app with React 19, Tailwind CSS 4 and Base UI, and adds every CC UI component:
+
+```bash
+npx shadcn@latest init -t vite -b base https://ui.boldurean.com/r/ui.json
+```
+
+Then finish the setup below, from [Load the fonts](#load-the-fonts).
+
+## Add to an app you have
+
+Your app needs:
+
+- React 19
+- Tailwind CSS 4
+- The `@/` path alias pointing at your source folder. The CLI writes imports with it.
+
+Set up the CLI once. This writes `components.json`, which tells the CLI where components and helpers go.
+
+```bash
+npx shadcn@latest init
+```
+
+Then add every component at once:
+
+```bash
+npx shadcn@latest add https://ui.boldurean.com/r/ui.json
+```
+
+Or add only what you need. Every component page has its own command:
+
+```bash
+npx shadcn@latest add https://ui.boldurean.com/r/button.json
+```
+
+Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's default colors, and brings the helpers the components use. Components you add later reuse them.
+
+## Load the fonts
+
+CC UI sets text in Inter Tight and code in JetBrains Mono. Load both in your page head, for example from Google Fonts:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+```
+
+Without them, text falls back to the system fonts.
+
+## Set up the layout for popups
+
+Menus, dialogs, popovers and toasts render at the end of `body`, outside your app. Two styles keep them right:
+
+- **Popups stay on top.** Wrap your app in an element with `isolation: isolate`. A `z-index` inside your app can then never cover a popup.
+- **Backdrops cover the whole screen on iPhone.** From iOS 26, Safari shows the page under its toolbars. Set `position: relative` on `body`, so a dialog backdrop still covers the screen after people scroll.
+
+```tsx
+<body className="relative">
+  <div className="isolate">{children}</div>
+</body>
+```
+
+## Turn on dark mode
+
+The dark theme applies under a `dark` class, usually on `html`. Add the class when the system is set to dark, or when people pick dark in your app. [Theming](/docs/theming) says how to set it before the page paints.
+
+## Check it works
+
+Render a button:
+
+```tsx
+import { Button } from '@/components/ui/button';
+
+export const Example = () => <Button>Save changes</Button>;
+```
+
+It should be filled Cobalt with white text, set in Inter Tight. If it has no color, your CSS file has no CC UI colors under `:root`: run the add command again. If the text is in the system font, the fonts are not loaded.

@@ -1,0 +1,559 @@
+---
+title: Context menu
+description: A context menu opens at the pointer on a right-click or a long press, with actions for the thing under it.
+---
+
+<Example name="context-menu-1" />
+
+People meet context menus when they right-click a row, a card or a file, or press and hold it on a touch screen. Every context menu is made of three parts.
+
+- **Trigger area.** The element people right-click. It can be a whole card, a table row or a canvas.
+- **Popup.** A small panel that opens where the pointer is.
+- **Items.** The actions, with optional icons, shortcuts, groups, checkboxes, radio items and submenus.
+
+## Best practices
+
+**Use a context menu as a shortcut, never as the only way.** People who don't know about right-click, and most people on touch screens, never find it. Every action in it must also be reachable from a visible button or a [menu](/docs/menu).
+
+**Offer it on every item of a kind, or on none.** When some rows open a menu and others don't, people think the page broke and stop trying.
+
+**Show only actions for the thing under the pointer.** People right-click a row to act on that row. Page-wide actions such as Settings belong in the page's own menu.
+
+**Leave out what doesn't apply.** A context menu is about one thing. A faded Paste on a row with nothing to paste is noise, so drop the item. Fading belongs in a [menu](/docs/menu), where people learn what sits where.
+
+**Keep it short.** Five to seven items, the most used ones first. A long context menu covers the thing people wanted to act on.
+
+**Put destructive actions last, after a separator.** A slip of the pointer should never land on Delete. The `destructive` variant colors the item red, so people slow down.
+
+**Mark the trigger area when it isn't obvious.** A dashed edge and a hint such as Right-click or press and hold here, as in the examples, tell people the area holds a menu. On real content, such as a row, the hover state is enough.
+
+**Leave text fields to the browser.** People right-click a field to paste or fix a spelling. An input inside a trigger area opens your menu instead, and the browser's paste and spelling fixes are gone.
+
+## Content
+
+**Start each item with a verb.** Rename, Duplicate, Send copy. People scan for the action, not the object, because they already picked the object with the right-click.
+
+**Add an ellipsis when the item asks for more.** Rename… opens a field first, Delete acts at once. The three dots tell people they can still look before anything happens.
+
+**Show the shortcut when there is one.** ⌘C next to Copy teaches people to skip the menu next time.
+
+**Name groups only when the menu mixes kinds.** File and Share labels help a long menu. A menu of four items reads fine without them.
+
+## Variants
+
+- **Items.** Plain actions. Add an icon before the label, and `inset` on items without one, so the labels line up.
+- **Link items.** `ContextMenuLinkItem` renders a real `<a>`, so the address shows in the status bar and people can open it in a new tab.
+- **Checkbox items.** On and off settings, such as Show hidden files. A check mark shows the on state.
+- **Switch items.** The same, with a small switch at the end instead of a check. For settings that take effect at once.
+- **Radio items.** One choice out of a few, such as Light, Dark or System.
+- **Submenus.** A trigger item with a chevron that opens a second popup to the side.
+
+## Behavior
+
+**Open where people are looking.** The popup opens at the pointer, so the first item is right under the finger or the cursor. Near the edge of the screen it flips or slides to stay in view.
+
+**Keep the target marked while the menu is open.** People want proof that Delete hits the row they meant. Keep the row highlighted until the menu closes.
+
+<Callout tone="developer">
+  The trigger area carries `data-popup-open` while its menu is open. When each row is its own
+  trigger, style the row with it.
+</Callout>
+
+**Open on a long press on touch.** Touch screens have no right-click. Holding a finger on the trigger area opens the same menu.
+
+**Appear at once.** The menu has no open animation. People asked for it on purpose, and any delay feels slow.
+
+**Close after an action.** Choosing an item, pressing outside or pressing Escape closes the menu. Checkbox, switch and radio items stay open, so people can change several settings in a row.
+
+**Move with the keyboard.** Arrow keys move the highlight and wrap around at the ends. Typing a letter jumps to the next item that starts with it. Enter or Space runs the item. Right arrow opens a submenu, left arrow closes it.
+
+**Grow on small screens.** Below 640 px items are 32 px tall with 16 px text, so a fingertip hits the right one. From 640 px they are 28 px with 14 px text.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Popup',
+      description:
+        'Radius 14 px (radius-xl), a 1 px edge, the popover surface and shadow-lg at 5%. 4 px padding, at least 128 px wide.',
+    },
+    {
+      name: 'Item',
+      description:
+        '32 px tall with 16 px text, 28 px with 14 px text from 640 px. Radius 10 px (radius-lg), so it follows the popup 4 px inside it. 8 px side padding.',
+    },
+    {
+      name: 'Highlight',
+      description:
+        'The accent fill under the pointer or the keyboard focus. Disabled items fade to 64%.',
+    },
+    {
+      name: 'Icon',
+      description: '18 px, 16 px from 640 px, at 80% opacity. Inset items leave 32 px for it.',
+    },
+    { name: 'Group label', description: '12 px medium in muted ink.' },
+    { name: 'Separator', description: '1 px line, 8 px from the sides, 4 px above and below.' },
+    {
+      name: 'Shortcut',
+      description: '12 px medium with wide tracking, muted ink at 72%, pushed to the end.',
+    },
+    {
+      name: 'Submenu',
+      description: 'Opens to the inline end of its trigger, lined up with the trigger item.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the context menu, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="context-menu" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. Wrap the area people right-click in `ContextMenuTrigger`, and put the items in `ContextMenuPopup`.
+
+<Snippet name="context-menu-usage" title="order-card.tsx" highlight={[11]} />
+
+## Anatomy
+
+The root renders nothing. The trigger area is a `<div>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'context-menu-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'context-menu-positioner',
+        note: 'at the pointer',
+        children: [
+          {
+            tag: 'div',
+            slot: 'context-menu-popup',
+            note: 'role="menu"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'context-menu-group',
+                note: 'role="group"',
+                children: [
+                  { tag: 'div', slot: 'context-menu-label' },
+                  {
+                    tag: 'div',
+                    slot: 'context-menu-item',
+                    note: 'role="menuitem"',
+                    children: [{ tag: 'kbd', slot: 'context-menu-shortcut', note: 'optional' }],
+                  },
+                ],
+              },
+              { tag: 'div', slot: 'context-menu-separator', note: 'role="separator"' },
+              { tag: 'div', slot: 'context-menu-checkbox-item', note: 'role="menuitemcheckbox"' },
+              { tag: 'div', slot: 'context-menu-sub-trigger', note: 'opens a submenu' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger area.** The Base UI `ContextMenu.Trigger`. It listens for right-click and long press on everything inside it.
+- **Positioner.** Places the popup at the pointer and keeps it on screen.
+- **Popup.** The Base UI `ContextMenu.Popup` with `role="menu"`. It carries the surface, the edge and the shadow, and scrolls when the menu is taller than the space.
+- **Items.** Each item is a `<div>` with a menu role. Base UI moves the highlight between them and runs them on Enter or Space.
+
+## API reference
+
+### ContextMenu
+
+The root. It renders nothing and holds the open state. It is the Base UI `ContextMenu.Root`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the menu is open. Use it with onOpenChange to control the menu.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the menu starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: ContextMenu.Root.ChangeEventDetails) => void',
+      description: 'Called when the menu opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the menu has opened or closed.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ignores right-click and long press.',
+    },
+    {
+      name: 'loopFocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Wraps the keyboard highlight from the last item to the first.',
+    },
+    {
+      name: 'highlightItemOnHover',
+      type: 'boolean',
+      default: 'true',
+      description: 'Whether the pointer moves the highlight.',
+    },
+    {
+      name: 'orientation',
+      type: "'vertical' | 'horizontal'",
+      default: "'vertical'",
+      description: 'Whether up and down or left and right arrows move the highlight.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<ContextMenu.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+  ]}
+/>
+
+### ContextMenuTrigger
+
+The area people right-click. Renders the Base UI `ContextMenu.Trigger` on a `<div>`. Give it the size and look of the thing it stands for, or pass `render` to make an existing element the trigger.
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'context-menu-trigger.' },
+    { name: 'data-popup-open', description: 'While its menu is open.' },
+  ]}
+/>
+
+### ContextMenuPopup
+
+The menu itself. Renders the portal, the positioner and the Base UI `ContextMenu.Popup` on a `<div>`, with a scrolling inner `<div>` around your items.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'bottom'",
+      description: 'The side of the pointer the popup prefers. It flips when there is no room.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'center'",
+      description: 'How the popup lines up with the pointer along that side.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | OffsetFunction',
+      default: '4',
+      description: 'The gap between the pointer and the popup, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | OffsetFunction',
+      description: 'A shift along the side, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null',
+      description: 'Places the popup next to an element instead of the pointer.',
+    },
+    {
+      name: 'portalProps',
+      type: 'ContextMenu.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the popup, merged after its own. Set a width here.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'context-menu-popup. context-menu-positioner on the part around it.',
+    },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-side', description: 'The side it ended up on, after any flip.' },
+    { name: 'data-align', description: "'start', 'center' or 'end'." },
+    {
+      name: '--available-height',
+      description:
+        'A CSS variable on the positioner. The popup never grows past it and scrolls instead.',
+    },
+  ]}
+/>
+
+### ContextMenuItem
+
+An action. Renders the Base UI `ContextMenu.Item` on a `<div>` with `role="menuitem"`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'onClick',
+      type: 'MouseEventHandler',
+      description: 'Runs the action. Enter and Space call it too.',
+    },
+    {
+      name: 'variant',
+      type: "'default' | 'destructive'",
+      default: "'default'",
+      description: 'destructive colors the label red, for actions that delete or cannot be undone.',
+    },
+    {
+      name: 'inset',
+      type: 'boolean',
+      description: 'Leaves room for an icon, so the label lines up with items that have one.',
+    },
+    {
+      name: 'closeOnClick',
+      type: 'boolean',
+      default: 'true',
+      description: 'Closes the menu after the click.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dims the item to 64%. The keyboard still highlights it, but it does not run.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description: 'The text typeahead matches, when the item holds more than text.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'context-menu-item.' },
+    { name: 'data-variant', description: 'default or destructive.' },
+    { name: 'data-inset', description: 'When inset is set.' },
+    { name: 'data-highlighted', description: 'While the pointer or the keyboard is on the item.' },
+    { name: 'data-disabled', description: 'While the item is disabled.' },
+  ]}
+/>
+
+### ContextMenuLinkItem
+
+A link that looks like an item. Renders the Base UI `ContextMenu.LinkItem` on an `<a>`. Pass `href` for a plain link, or `render` for your router's link. It takes `variant` and `inset` like an item, and `closeOnClick`, which is `true` here.
+
+### ContextMenuCheckboxItem
+
+A setting that is on or off. Renders the Base UI `ContextMenu.CheckboxItem` with `role="menuitemcheckbox"`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'checked',
+      type: 'boolean',
+      description: 'Whether it is on. Use it with onCheckedChange to control it.',
+    },
+    {
+      name: 'defaultChecked',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether it starts on, when you do not control it.',
+    },
+    {
+      name: 'onCheckedChange',
+      type: '(checked: boolean, eventDetails) => void',
+      description: 'Called when people turn it on or off.',
+    },
+    {
+      name: 'variant',
+      type: "'default' | 'switch'",
+      default: "'default'",
+      description: 'default shows a check before the label. switch shows a switch after it.',
+    },
+    {
+      name: 'closeOnClick',
+      type: 'boolean',
+      default: 'false',
+      description: 'Closes the menu after the click.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'context-menu-checkbox-item.' },
+    { name: 'data-checked, data-unchecked', description: 'By state.' },
+    { name: 'data-highlighted, data-disabled', description: 'As on an item.' },
+  ]}
+/>
+
+### ContextMenuRadioGroup
+
+Holds radio items, of which one is chosen. Renders the Base UI `ContextMenu.RadioGroup` with `role="group"`. Takes `value`, `defaultValue`, `onValueChange` and `disabled`.
+
+### ContextMenuRadioItem
+
+One choice in a radio group. Renders the Base UI `ContextMenu.RadioItem` with `role="menuitemradio"` and a check before the label when chosen. Its `value` is required. It keeps the menu open on click.
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'context-menu-radio-item.' },
+    { name: 'data-checked, data-unchecked', description: 'By state.' },
+    { name: 'data-highlighted, data-disabled', description: 'As on an item.' },
+  ]}
+/>
+
+### ContextMenuGroup
+
+Groups related items. Renders the Base UI `ContextMenu.Group` with `role="group"`.
+
+### ContextMenuGroupLabel
+
+The name of a group. Renders the Base UI `ContextMenu.GroupLabel`, which labels the group for screen readers. Takes `inset`.
+
+### ContextMenuSeparator
+
+A line between items or groups. Renders the Base UI `ContextMenu.Separator` with `role="separator"`.
+
+### ContextMenuShortcut
+
+A key hint at the end of an item. Renders a `<kbd>`. It only shows the shortcut, so bind the keys yourself.
+
+### ContextMenuSub
+
+A submenu. Renders nothing. It is the Base UI `ContextMenu.SubmenuRoot` and takes `open`, `defaultOpen`, `onOpenChange` and `disabled`.
+
+### ContextMenuSubTrigger
+
+The item that opens a submenu, with a chevron at the end. Renders the Base UI `ContextMenu.SubmenuTrigger`. It opens on hover after 100 ms, on press and on the right arrow. Takes `inset`, `delay`, `closeDelay` and `openOnHover`.
+
+### ContextMenuSubPopup
+
+The submenu's popup. Renders a `ContextMenuPopup` on the inline-end side of its trigger.
+
+<PropsTable
+  rows={[
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'start'",
+      description: 'How the submenu lines up with its trigger.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | OffsetFunction',
+      default: '0',
+      description: 'The gap between the trigger and the submenu, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | OffsetFunction',
+      default: '-5',
+      description: 'Lines the first item up with the trigger. Only when align is not center.',
+    },
+  ]}
+/>
+
+### ContextMenuPortal and ContextMenuPrimitive
+
+`ContextMenuPortal` is the Base UI `ContextMenu.Portal`, used inside `ContextMenuPopup`. `ContextMenuPrimitive` is the whole Base UI `ContextMenu`, for parts this file does not wrap.
+
+## Examples
+
+### With a menu button
+
+Right-click the file, or press the ⋯ button. Both open the same actions. A context menu is a shortcut, so put its actions in a visible menu too, for people on touch screens and keyboards.
+
+<Example name="context-menu-9" />
+
+### With link
+
+<Example name="context-menu-2" />
+
+### Nested menu
+
+<Example name="context-menu-3" />
+
+### With checkbox
+
+<Example name="context-menu-4" />
+
+### With group label
+
+<Example name="context-menu-5" />
+
+### With icons
+
+<Example name="context-menu-6" />
+
+### With radio group
+
+<Example name="context-menu-7" />
+
+### With switch
+
+<Example name="context-menu-8" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Menu', href: '/docs/menu' },
+        { label: 'Popover', href: '/docs/popover' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Context Menu',
+          href: 'https://base-ui.com/react/components/context-menu',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the context menu with items, link items, checkbox and switch items, radio items, groups, shortcuts and submenus.',
+    },
+  ]}
+/>

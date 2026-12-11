@@ -1,0 +1,68 @@
+---
+title: Theming
+description: How CC UI is themed through color roles, and what a theme may change.
+---
+
+Every CC UI part takes its colors from a small set of roles, such as `--background`, `--foreground` and `--primary`. A theme fills those roles. Light and dark are two themes, and your app can bring its own.
+
+- **Roles.** CSS variables named by their job. See [Colors](/docs/colors) for the full list.
+- **Light and dark.** The same roles with different values. Dark mode switches on with a `dark` class on the `html` element.
+- **Radius.** One base value, `--radius`, from which the corner ladder is built.
+
+## Best practices
+
+**Change color, never behavior.** A theme may change what a part looks like. It never changes its size, its place or what it does, so a select in a themed app works the way people learned it everywhere else.
+
+**Theme by role.** Set `--primary` to change the accent, `--ring` to change focus. Every part that plays that role follows at once, and nothing else changes.
+
+**Check contrast after every change.** A new `--primary` needs a label at 4.5:1 on it, and a new `--ring` needs 3:1 against the page. A theme that looks right can still fail people with low vision.
+
+**Keep one accent.** `--primary` fills the main button and marks what is chosen. A second accent, for links or highlights, makes people ask which color means what.
+
+**Follow the system by default.** Start in light or dark as the person's system is set, and set the class before the page paints, so it never flashes white. Offer a switch with System as its default if you offer one at all.
+
+**Leave the radius at 10 px.** From 10 px up the ladder steps by 4 px, so a padding of 4 px moves one step and nested corners line up. Another base scales every step and breaks those pairs.
+
+## What dark changes
+
+<FactsTable
+  columns={['Role', 'Light, then dark']}
+  rows={[
+    { name: 'background', description: 'White, then gray-950.' },
+    { name: 'foreground', description: 'gray-900, then gray-50.' },
+    { name: 'muted-foreground', description: 'About gray-600, then gray-500.' },
+    { name: 'border and input', description: 'gray-950 at 8 and 10%, then white at 6 and 8%.' },
+    {
+      name: 'primary',
+      description: 'cobalt-800 with a white label, then gray-50 with a navy-950 label.',
+    },
+    { name: 'ring', description: 'azure-500, then azure-400.' },
+    { name: 'destructive text', description: 'danger-700, then danger-300.' },
+  ]}
+/>
+
+<Callout tone="developer">
+  Dark mode follows the `dark` class on `html`, the way shadcn and the docs site set it. Read the
+  person's setting with `prefers-color-scheme`, and write the class before the first paint.
+</Callout>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Colors', href: '/docs/colors' },
+        { label: 'Layout and radius', href: '/docs/layout' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+/>

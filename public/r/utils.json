@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "title": "cn",
+  "description": "Joins class names and resolves Tailwind conflicts.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/default/lib/utils.ts",
+      "content": "export { cn } from 'cn';\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

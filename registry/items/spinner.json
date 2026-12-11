@@ -1,0 +1,14 @@
+{
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Shows that something is working when you cannot tell how long it will take. It draws the compact Paper Loader.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["@cc/style", "@cc/loader"],
+  "files": [
+    {
+      "path": "registry/default/ui/spinner.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

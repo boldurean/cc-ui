@@ -1,0 +1,14 @@
+{
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "Names a control, so people know what to enter or choose.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/label.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

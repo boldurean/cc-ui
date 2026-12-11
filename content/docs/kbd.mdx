@@ -1,0 +1,159 @@
+---
+title: Kbd
+description: A key shows people which key to press, alone or as part of a shortcut.
+---
+
+<Example name="kbd-1" />
+
+People meet keys in menus, tooltips, search fields and help text, next to the action they trigger. A key looks like a small keycap, so people know at once that it means the keyboard. It comes in two parts.
+
+- **Key.** One key, such as K, ⌘ or Enter.
+- **Group.** Keys pressed together, side by side, such as ⌘ K.
+
+## Best practices
+
+**Show a shortcut next to the action it triggers.** In a menu item, a tooltip or at the end of a search field. People learn shortcuts by seeing them where they already act, not on a help page.
+
+**Never show a key the browser owns.** ⌘ P prints the page and ⌘ W closes the tab before the page hears them. A hint for one of them promises something that never happens.
+
+**Make a shortcut a bonus, never the only way.** Every action with a shortcut also needs a control people can see and press. People on a phone or a tablet often have no keyboard at all.
+
+**Use the keys printed on people's keyboards.** On a Mac that is ⌘, ⌥, ⇧ and ⌃. On Windows it is Ctrl, Alt and Shift. People find a key faster when it looks the same on screen and under their fingers.
+
+<Callout tone="developer">
+  `Kbd` shows exactly the text you pass it. It never swaps ⌘ for Ctrl, so check the platform and
+  pass the keys for it.
+</Callout>
+
+**Keep keys quiet.** A key is small and muted on purpose. It is a hint for the people who want it, and it should never pull the eye away from the label next to it.
+
+## Content
+
+**Write a key as it is printed on the keycap.** K, Enter, Esc, Delete. Letters in capitals, names in the short form people see on the key.
+
+**Split a shortcut into keys when there is room.** ⌘ and K are two keys. As two keys in a group, they read as two things to press. In a tight spot, such as the end of a search field, one key reading ⌘K is enough.
+
+**Put the modifiers in the platform's order.** On a Mac: ⌃, ⌥, ⇧, ⌘, then the key. On Windows: Ctrl, Alt, Shift, then the key. People read the shortcut the same way they press it.
+
+**Show the character, not Shift and its key.** People know that a question mark needs Shift. ⌘ ? reads at a glance, while ⇧ ⌘ / makes them work out which key carries it.
+
+## Variants
+
+A key has no variant prop. Use a single key for one key, and a group for keys pressed together. The group only adds a 4 px gap between the keys.
+
+## Behavior
+
+A key is a label that looks like a keycap. It never acts like one.
+
+**Never take a press.** A key ignores the pointer, and its text cannot be selected. A press on a key in a menu item lands on the menu item, as people expect.
+
+**Turn a single character into a square.** The minimum width equals the height, so K and ⌘ make square keys, and Delete grows to fit.
+
+<Callout tone="developer">
+  Screen readers say symbols such as ⌘ in different ways. When the shortcut matters, also put it on
+  the control itself with `aria-keyshortcuts`, such as `aria-keyshortcuts="Meta+K"`.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Size', description: '20 px tall, at least 20 px wide, 4 px padding on the sides.' },
+    { name: 'Radius', description: '6 px (radius-sm).' },
+    {
+      name: 'Text',
+      description: '12 px, medium weight, in the sans font and the muted text color.',
+    },
+    { name: 'Fill', description: 'The muted color, with no edge and no shadow.' },
+    { name: 'Icon', description: '12 px.' },
+    { name: 'Group', description: '4 px between keys.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the key, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="kbd" dependencies={['cn']} />
+
+## Usage
+
+Import the key and put one key in each. Wrap keys that are pressed together in a group.
+
+<Snippet name="kbd-usage" title="search-hint.tsx" highlight={[6, 7, 8, 9]} />
+
+## Anatomy
+
+A key renders one `<kbd>`. A group renders a `<kbd>` around the keys, which HTML reads as keys pressed together. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'kbd',
+    slot: 'kbd-group',
+    note: 'KbdGroup',
+    children: [
+      { tag: 'kbd', slot: 'kbd', note: 'Kbd, one per key' },
+      { tag: 'kbd', slot: 'kbd', note: 'Kbd' },
+    ],
+  }}
+/>
+
+## API reference
+
+Both parts render a `<kbd>` and take every native `<kbd>` prop, `className` included. Neither adds props of its own.
+
+### Kbd
+
+One key. Your `children` are the key's label or icon.
+
+### KbdGroup
+
+Keys pressed together, in a row with a 4 px gap.
+
+**Data attributes**
+
+<AttributesTable rows={[{ name: 'data-slot', description: 'Always. kbd or kbd-group.' }]} />
+
+## Examples
+
+### Input group
+
+A shortcut at the end of a search field.
+
+<Example name="input-group-11" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [{ label: 'Badge', href: '/docs/badge' }],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'aria-keyshortcuts',
+          href: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-keyshortcuts',
+          source: 'MDN',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release: Kbd and KbdGroup.',
+    },
+  ]}
+/>

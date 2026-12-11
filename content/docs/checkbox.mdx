@@ -1,0 +1,334 @@
+---
+title: Checkbox
+description: A checkbox turns one option on or off.
+---
+
+import { Checkbox } from '../../registry/default/ui/checkbox';
+import { Label } from '../../registry/default/ui/label';
+
+<Example name="checkbox-1" />
+
+People meet checkboxes in forms, settings and lists where they pick more than one thing. Every checkbox is made of three parts.
+
+- **Box.** The square people tick. It comes with a hidden native input, so the choice goes out with the form.
+- **Indicator.** The mark inside the box: a tick when the option is on, a dash when it is partly on.
+- **Label.** The words that say what becomes true when the box is ticked. Pressing the label ticks the box too.
+
+A checkbox has three states: off, on and mixed. Mixed is only for a parent box whose children are partly on.
+
+## Best practices
+
+**Use a checkbox for a choice that stands on its own.** People can tick any number of boxes, and each one means the same thing whatever the others say. When only one option of several can be true, use a radio group.
+
+**Don't act the moment the box is ticked.** A checkbox records a choice, and a button sends it later. People expect to change their mind before anything happens. When a setting must apply at once, use a switch.
+
+**Don't tick a box that signs people up.** A box that sends people mail or agrees to terms starts empty. A tick they did not make is not their yes, and many never notice it is there.
+
+**Always give the box a label people can press.** A 16 px square is a small target. Wrap the box in `Label`, or in a `Field`, and the whole line becomes the target.
+
+<DoDont>
+  <Dont>
+    <div className="flex items-center gap-2 text-sm">
+      <Checkbox aria-label="Email me when the parts arrive" defaultChecked />
+      <span>Email me when the parts arrive</span>
+    </div>
+  </Dont>
+  <Do>
+    <Label>
+      <Checkbox defaultChecked />
+      Email me when the parts arrive
+    </Label>
+  </Do>
+</DoDont>
+
+**Name a box that has no words beside it.** In a table row, people see what the box picks from the row around it. A screen reader only hears "checkbox". Give it an `aria-label` that names the row, such as Select order 1042.
+
+**Use the mixed state only for a parent.** A dash tells people that some of the boxes below are on and some are off. On a box with no children it reads as an error.
+
+<Callout tone="developer">
+  For a parent box, render a `CheckboxGroup` and pass `parent` to the checkbox that controls it.
+  Base UI works out the mixed state for you. See [Checkbox group](/docs/checkbox-group).
+</Callout>
+
+## Content
+
+People read the label to know what they agree to. A clear label saves them a second guess.
+
+**Say what becomes true when the box is on.** Email me when the parts arrive. People tick to say yes, so the label reads as the thing they say yes to.
+
+**Don't write the label as a negative.** Don't email me makes people tick to say no, and they have to read it twice to be sure. Turn it around so that on always means yes.
+
+**Keep the label to one line.** Put the detail in a short description under it, in a smaller gray line. People scan the labels and read the description only when they need it.
+
+**Use sentence case and no full stop.** A label is a name for a choice, not a sentence about it.
+
+## Variants
+
+A checkbox has one look. It changes with the layout around it, not with a prop.
+
+- **Inline.** The box and a short label on one line, for most forms and lists.
+- **With description.** A label and a gray line under it, when the choice needs a reason or a warning.
+- **Card.** The whole card is the label. When the box is on, its edge turns Cobalt and it takes a light fill. Use it for a few big choices that people compare, such as notification channels.
+
+## Behavior
+
+A checkbox should feel like ticking a box on paper. It answers at once and shows the result right where people looked.
+
+**Tick on press, with no delay.** The tick appears in the same frame as the press. Space ticks the box from the keyboard. Enter does not, so it never ticks a box by accident while people submit a form.
+
+**Show focus only to keyboard users.** People who move with Tab need to see where they are. Keyboard focus draws a 2 px Azure ring with a 1 px gap around the box.
+
+**Show a problem on the box itself.** When a `Field` marks the checkbox as invalid, the edge turns red. The message sits in the field, under the label.
+
+**Dim what people can't use.** A disabled checkbox fades to 64% and shows the not-allowed cursor, so it never pretends to work.
+
+**Grow on small screens.** Below 640 px the box grows from 16 to 18 px, and the tick from 12 to 14 px, so a thumb finds it.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Box', description: '16 × 16 px. Below 640 px: 18 × 18 px. Radius 6 px.' },
+    {
+      name: 'Off',
+      description: 'Background fill, 1 px input edge and a 1 px shadow under the box.',
+    },
+    { name: 'On', description: 'Cobalt fill with a white tick, 12 px, stroke 3. No edge.' },
+    { name: 'Mixed', description: 'A dash in the text color on the background fill.' },
+    {
+      name: 'Focus',
+      description: '2 px azure-500 ring with a 1 px gap in the background color. Keyboard only.',
+    },
+    {
+      name: 'Invalid',
+      description: 'Destructive edge at 36%. With keyboard focus, the edge darkens to 64%.',
+    },
+    { name: 'Disabled', description: 'Opacity 64%, not-allowed cursor.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the checkbox, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="checkbox" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Import the checkbox and wrap it in a label that says what becomes true.
+
+<Snippet name="checkbox-usage" title="arrival-alert.tsx" highlight={[6]} />
+
+## Anatomy
+
+A checkbox renders a `<span>` with the indicator inside and a hidden native input next to it. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'span',
+    slot: 'checkbox',
+    note: 'Base UI Checkbox.Root',
+    children: [{ tag: 'span', slot: 'checkbox-indicator', note: 'only when on or mixed' }],
+  }}
+/>
+
+- **Root.** The Base UI `Checkbox.Root` on a `<span role="checkbox">`. Space, focus, the checked state and the hidden `<input type="checkbox">` come from it.
+- **Indicator.** The Base UI `Checkbox.Indicator`. It draws the primary fill and the tick, or the dash when the box is mixed. It is hidden while the box is off.
+
+## API reference
+
+### Checkbox
+
+The whole component. Renders `Checkbox.Root` with the indicator built in, so it takes every Base UI prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'checked',
+      type: 'boolean',
+      description: 'Whether the box is on. Use it with onCheckedChange to control the box.',
+    },
+    {
+      name: 'defaultChecked',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the box starts on, when you do not control it.',
+    },
+    {
+      name: 'onCheckedChange',
+      type: '(checked: boolean, eventDetails: Checkbox.Root.ChangeEventDetails) => void',
+      description: 'Called when the box is ticked or unticked.',
+    },
+    {
+      name: 'indeterminate',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the mixed state, neither on nor off. Use it only on a parent box.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name the value is sent under when the form is submitted.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      description:
+        'The value sent when the box is on. Without it the form sends on. Inside a checkbox group it names the box.',
+    },
+    {
+      name: 'uncheckedValue',
+      type: 'string',
+      description: 'The value sent when the box is off. By default an unticked box sends nothing.',
+    },
+    {
+      name: 'parent',
+      type: 'boolean',
+      default: 'false',
+      description: 'Makes the box control a checkbox group. Use it only inside CheckboxGroup.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the box and dims it to 64%.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Shows the state but ignores presses.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'The form will not submit until the box is on.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      description: 'The id of the hidden input, for a label with htmlFor.',
+    },
+    {
+      name: 'form',
+      type: 'string',
+      description: 'The id of the form that owns the box, when it sits outside that form.',
+    },
+    {
+      name: 'inputRef',
+      type: 'Ref<HTMLInputElement>',
+      description: 'A ref to the hidden input.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the span.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'false',
+      description: 'Set to true when render gives a native button.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the box classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+Base UI sets these on the box. The indicator gets the same ones.
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'Always. checkbox on the root, checkbox-indicator on the mark.',
+    },
+    { name: 'data-checked', description: 'While the box is on.' },
+    { name: 'data-unchecked', description: 'While the box is off.' },
+    {
+      name: 'data-indeterminate',
+      description: 'While the box is mixed. Then neither checked nor unchecked is set.',
+    },
+    { name: 'data-disabled', description: 'While disabled.' },
+    { name: 'data-readonly', description: 'While read only.' },
+    { name: 'data-required', description: 'While required.' },
+    { name: 'data-valid', description: 'Inside a Field, when the box passes validation.' },
+    { name: 'data-invalid', description: 'Inside a Field, when the box fails validation.' },
+    { name: 'data-touched', description: 'Inside a Field, after people have left the box.' },
+    {
+      name: 'data-dirty',
+      description: 'Inside a Field, after the state has changed from the start.',
+    },
+    { name: 'data-filled', description: 'Inside a Field, while the box is on.' },
+    { name: 'data-focused', description: 'Inside a Field, while the box has focus.' },
+  ]}
+/>
+
+## Examples
+
+For a label that screen readers announce and a message when the box is wrong, wrap the checkbox in a `Field`. The [Field](/docs/field) page shows how.
+
+### Disabled
+
+<Example name="checkbox-2" />
+
+### With description
+
+<Example name="checkbox-3" />
+
+### Card
+
+<Example name="checkbox-4" />
+
+### In a form
+
+`Field` gives the box its label and its error message, and `Form` sends the value. Press Submit to see what the form sends.
+
+<Example name="checkbox-5" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Checkbox group', href: '/docs/checkbox-group' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Radio group', href: '/docs/radio-group' },
+        { label: 'Switch', href: '/docs/switch' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Checkbox',
+          href: 'https://base-ui.com/react/components/checkbox',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Checkbox.',
+    },
+  ]}
+/>

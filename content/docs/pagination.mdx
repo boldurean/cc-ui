@@ -1,0 +1,260 @@
+---
+title: Pagination
+description: Pagination splits a long list into pages and lets people move between them.
+---
+
+<Example name="pagination-1" />
+
+People meet pagination under a long table or list, such as all orders of a year. Every pagination is made of four parts.
+
+- **Previous and Next.** Links one page back and one page on, with a chevron. On a phone only the chevron shows.
+- **Page links.** One link per page number. The current page has an edge, the others are quiet.
+- **Ellipsis.** A stand-in for page numbers left out, so the row stays short.
+- **Current page.** The page people are on, marked for screen readers with `aria-current="page"`.
+
+## Best practices
+
+**Use pagination when people need to find their place again.** Page 4 is a place people can return to, share in a link or mention to a colleague. A feed people only scroll through is better as one long list that loads more at the end.
+
+**Put it below the list, centered.** People reach the end of the page and look for a way on. The row sits there, under the last item.
+
+**Keep the first, the last and the pages around the current one.** People jump to the start, to the end or a step either way. Put an ellipsis in each gap, so the row never grows past 7 or so links.
+
+**Don't color the current page.** The edge already sets it apart from the quiet links around it. A filled page number would look like a button to press, and compete with the main action of the view.
+
+**Make every page a real link.** Each page has its own address, such as `?page=4`. People can open a page in a new tab, and the browser's Back button returns to the page before.
+
+## Content
+
+**Use numbers for pages.** 1, 2, 3. People know what comes next without reading.
+
+**Leave Previous and Next as they are.** The words and chevrons are built in. Screen readers hear Go to previous page and Go to next page.
+
+**Say what the pages hold nearby, when it helps.** A line such as Orders 31 to 40 of 118 next to the row tells people how far they are.
+
+## Variants
+
+- **Numbers.** The usual row: Previous, page links with ellipses, Next.
+- **Previous and Next only.** For lists where the number of pages is unknown, or doesn't matter, such as search results.
+
+## Behavior
+
+**Mark the current page.** It has the outline look of a [button](/docs/button), a white fill with a fine edge. The other pages are ghost buttons with no edge. People find the current page at a glance.
+
+**Show the link under the pointer.** Hover gives a page link a light gray fill at once, the same as a ghost button.
+
+**Grow on small screens.** Below 640 px the links are 36 px square and Previous and Next drop their words. The row fits a phone, and each link is a fair target for a thumb. From 640 px the links are 32 px.
+
+**Follow the reading direction.** In a right-to-left language the row starts on the right and the chevrons turn round, so Next still points the way people read.
+
+**Read as one list.** A screen reader announces the row as a navigation landmark with a list of links. The ellipsis is hidden from it, so people hear only links they can follow.
+
+<Callout tone="developer">
+  `PaginationLink` with `render` keeps only your `className` and drops the button look. Give the
+  element you render its own classes, for example with `buttonVariants`.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Page link',
+      description:
+        '36 × 36 px, 32 × 32 px from 640 px. Radius 10 px (radius-lg). The ghost button look, the outline look when current.',
+    },
+    {
+      name: 'Previous and Next',
+      description:
+        'The default button height with a chevron and a label. Square and icon only below 640 px.',
+    },
+    { name: 'Gap', description: '4 px between links.' },
+    { name: 'Ellipsis', description: 'At least 28 px wide, a 20 px icon, 16 px from 640 px.' },
+    { name: 'Position', description: 'Centered in the full width of its container.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install pagination, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="pagination" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+The CLI adds the [button](/docs/button) too, because the links borrow its look.
+
+## Usage
+
+Import the parts. Give every link its page's address, and set `isActive` on the current one.
+
+<Snippet name="pagination-usage" title="orders-pages.tsx" highlight={[24]} />
+
+## Anatomy
+
+Pagination renders plain HTML: a landmark, a list and one item per link. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'nav',
+    slot: 'pagination',
+    note: 'aria-label="pagination"',
+    children: [
+      {
+        tag: 'ul',
+        slot: 'pagination-content',
+        children: [
+          {
+            tag: 'li',
+            slot: 'pagination-item',
+            children: [{ tag: 'a', slot: 'pagination-link', note: 'Previous' }],
+          },
+          {
+            tag: 'li',
+            slot: 'pagination-item',
+            children: [
+              { tag: 'a', slot: 'pagination-link', note: 'aria-current="page" when active' },
+            ],
+          },
+          {
+            tag: 'li',
+            slot: 'pagination-item',
+            children: [{ tag: 'span', slot: 'pagination-ellipsis', note: 'aria-hidden' }],
+          },
+          {
+            tag: 'li',
+            slot: 'pagination-item',
+            children: [{ tag: 'a', slot: 'pagination-link', note: 'Next' }],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Root.** A `<nav>` with `aria-label="pagination"`, so screen readers list it with the page's landmarks.
+- **Content.** A `<ul>` that lays the items out in a row.
+- **Item.** One `<li>` per link or ellipsis.
+- **Link.** An `<a>` with the look of a ghost or outline button. Previous and Next are links too, with their own labels.
+- **Ellipsis.** A `<span>` with a three-dot icon, hidden from screen readers.
+
+## API reference
+
+Pagination is plain HTML, not a Base UI component. Every part takes the native props of the element it renders, and `className`, merged after its own classes.
+
+### Pagination
+
+The landmark. Renders a `<nav>` with `aria-label="pagination"`, centered in the full width. Pass your own `aria-label` to name it in another language.
+
+### PaginationContent
+
+The row. Renders a `<ul>` with 4 px between items.
+
+### PaginationItem
+
+One place in the row. Renders an `<li>`.
+
+### PaginationLink
+
+A page. Renders an `<a>` with the Base UI `useRender` hook and the button look.
+
+<PropsTable
+  rows={[
+    {
+      name: 'href',
+      type: 'string',
+      description: "The page's address, such as ?page=4.",
+    },
+    {
+      name: 'isActive',
+      type: 'boolean',
+      description: 'Marks the current page: the outline look, aria-current="page" and data-active.',
+    },
+    {
+      name: 'size',
+      type: "'xs' | 'sm' | 'default' | 'lg' | 'xl' | 'icon-xs' | 'icon-sm' | 'icon' | 'icon-lg' | 'icon-xl'",
+      default: "'icon'",
+      description: 'A button size. icon makes a square link for a number.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description:
+        "Renders another element, such as your router's Link. It then keeps only your className.",
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the button classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'pagination-link.' },
+    { name: 'data-active', description: 'When isActive is true.' },
+  ]}
+/>
+
+### PaginationPrevious
+
+A link one page back. Renders a `PaginationLink` at the default size, with a chevron and the word Previous, and `aria-label="Go to previous page"`. Below 640 px it is square, with the chevron only. Takes the same props as `PaginationLink`.
+
+### PaginationNext
+
+A link one page on. Renders a `PaginationLink` at the default size, with the word Next and a chevron, and `aria-label="Go to next page"`. Below 640 px it is square, with the chevron only. Takes the same props as `PaginationLink`.
+
+### PaginationEllipsis
+
+A stand-in for pages left out. Renders a `<span>` with a three-dot icon, hidden from screen readers.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. pagination, pagination-content, pagination-item, pagination-link and pagination-ellipsis.',
+    },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Breadcrumb', href: '/docs/breadcrumb' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'useRender',
+          href: 'https://base-ui.com/react/utils/use-render',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: pagination with its content, item, link, previous, next and ellipsis parts.',
+    },
+  ]}
+/>

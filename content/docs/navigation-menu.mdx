@@ -1,0 +1,469 @@
+---
+title: Navigation menu
+description: A navigation menu groups the links of a site under a few headings, with one panel that moves between them.
+---
+
+<Example name="navigation-menu-1" />
+
+People meet navigation menus at the top of a site or an app: Orders, Help, Status. A heading opens a panel of links, and moving to the next heading moves the same panel along. Every navigation menu is made of four parts.
+
+- **List.** The row of headings. Each one is a trigger with a panel, or a plain link.
+- **Trigger.** A heading that opens its panel on hover, on a press and with the keyboard.
+- **Content.** The links behind one heading, with a title and a short line on each.
+- **Popup.** The one panel all contents appear in. It slides and resizes as people move from heading to heading.
+
+## Best practices
+
+**Use a navigation menu to move between pages.** Every link in it goes somewhere. Actions such as Export or Delete belong in a [menu](/docs/menu), which runs them in place.
+
+**Keep the headings few.** Three to six words people already use, such as Orders and Help. A long row wraps or scrolls on narrow screens and people stop reading it.
+
+**Give a heading a panel only when it holds several links.** A single destination is a plain link in the bar, like Status in the example. A panel with one link is an extra step for nothing.
+
+**Keep panels one level deep, or nest inside the panel.** A second level that opens to the side asks people to steer the pointer along a path. When a heading holds groups, show them side by side in the same panel, as the inline submenus example does.
+
+**Mark the page people are on.** Set `active` on the link to the current page. It turns Cobalt and tells a screen reader it is the current page.
+
+**Show a different menu on phones.** A row of headings with panels needs a wide screen and a pointer. Below 800 px, put the same links in a [drawer](/docs/drawer) behind a menu button.
+
+## Content
+
+**Name headings after what people look for.** Orders, not Order management. Short nouns scan fast and fit on a row.
+
+**Give each link a title and one line.** Track an order: See where a parcel is right now. The line helps people pick between links that sound alike.
+
+**Keep link titles as names, not actions.** Order history, Invoices. The panel is a map of places, so it reads as a list of places.
+
+## Behavior
+
+A navigation menu should feel like one surface that follows the pointer along the bar.
+
+**Open on hover after a short rest.** The panel opens 50 ms after the pointer rests on a heading, and closes 50 ms after it leaves both. A press and the keyboard open it too, so touch and keyboard users reach every link.
+
+**Move the panel, don't swap it.** When people move to the next heading, the same panel slides over, resizes to the new content, and the content slides in from the side people moved to. People see one panel change, not two panels blink.
+
+**Bridge the gap.** An invisible strip fills the 8 px between the heading and the panel, so the pointer can cross it without the panel closing.
+
+**Move with the keyboard.** Tab reaches each heading. Enter, Space or the down arrow opens its panel, and Tab moves on into its links. Escape closes the panel and returns focus to the heading.
+
+**Keep the motion calm.** The panel fades in and grows from 98%. With reduced motion on, it only fades, and the content changes without sliding.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Trigger',
+      description:
+        '32 px tall from 640 px, 36 px below, radius 10 px (radius-lg), 14 px medium text. The accent wash on hover and while its panel is open.',
+    },
+    {
+      name: 'Popup',
+      description:
+        'Radius 14 px (radius-xl), a 1 px edge, the popover surface, shadow-lg at 5%. 8 px below the heading.',
+    },
+    {
+      name: 'Content',
+      description:
+        '4 px padding. Links inside take radius 10 px, so their corners follow the popup.',
+    },
+    {
+      name: 'Link',
+      description:
+        '8 px by 12 px padding, radius 10 px. The accent wash on hover. The current page in Cobalt.',
+    },
+    { name: 'Timing', description: 'Opens 50 ms after hover rests, closes 50 ms after it leaves.' },
+    {
+      name: 'Motion',
+      description:
+        'Position and size 350 ms on cubic-bezier(0.22, 1, 0.36, 1). Content fades in 175 ms and slides a third of its width. Reduced motion: opacity only.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the navigation menu, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="navigation-menu" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. Put a `NavigationMenuContent` next to each trigger, and one `NavigationMenuPopup` after the list. The popup shows the content of whichever trigger is open.
+
+<Snippet name="navigation-menu-usage" title="site-navigation.tsx" highlight={[20, 26]} />
+
+## Anatomy
+
+The root renders a `<nav>`. The list and its triggers stay in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'nav',
+    slot: 'navigation-menu',
+    note: 'in place',
+    children: [
+      {
+        tag: 'ul',
+        slot: 'navigation-menu-list',
+        children: [
+          {
+            tag: 'li',
+            slot: 'navigation-menu-item',
+            children: [
+              {
+                tag: 'button',
+                slot: 'navigation-menu-trigger',
+                children: [{ tag: 'span', slot: 'navigation-menu-icon', note: 'optional' }],
+              },
+              { tag: 'div', slot: 'navigation-menu-content', note: 'moves into the popup' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'navigation-menu-positioner',
+        note: 'places the popup',
+        children: [
+          {
+            tag: 'div',
+            slot: 'navigation-menu-popup',
+            children: [{ tag: 'div', slot: 'navigation-menu-viewport', note: 'shows the content' }],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `NavigationMenu.Root` on a `<nav>`. It holds which item is open.
+- **List and item.** The Base UI `NavigationMenu.List` and `NavigationMenu.Item`, on a `<ul>` and `<li>`.
+- **Trigger and icon.** The Base UI `NavigationMenu.Trigger` and `NavigationMenu.Icon`. The icon is a chevron unless you pass your own.
+- **Content.** The Base UI `NavigationMenu.Content`. Base UI moves it into the viewport while its item is open.
+- **Popup and viewport.** The positioner, the Base UI `NavigationMenu.Popup` with the surface, and the `NavigationMenu.Viewport` that shows the content.
+
+## API reference
+
+### NavigationMenu
+
+The root. Renders the Base UI `NavigationMenu.Root` on a `<nav>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'Value | null',
+      description:
+        'The value of the open item, or null when none is open. Use it with onValueChange.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'Value | null',
+      default: 'null',
+      description: 'The item open at the start, when you do not control it.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: Value | null, eventDetails: NavigationMenu.Root.ChangeEventDetails) => void',
+      description: 'Called when an item opens, or when the menu closes with null.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<NavigationMenu.Root.Actions | null>',
+      description: 'Gives you close() to call from your own code.',
+    },
+    {
+      name: 'delay',
+      type: 'number',
+      default: '50',
+      description: 'How long the pointer rests on a trigger before its panel opens, in ms.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      default: '50',
+      description: 'How long the panel waits before it closes after hover ends, in ms.',
+    },
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'The direction of the list. Vertical for a submenu inside a panel.',
+    },
+  ]}
+/>
+
+### NavigationMenuList
+
+The row of items. Renders the Base UI `NavigationMenu.List` on a `<ul>`, in a row, or a column when the root is vertical.
+
+### NavigationMenuItem
+
+One heading and its content. Renders the Base UI `NavigationMenu.Item` on a `<li>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'any',
+      description:
+        'The value that names this item in value and onValueChange. Generated when you leave it out.',
+    },
+  ]}
+/>
+
+### NavigationMenuTrigger
+
+The heading that opens its content. Renders the Base UI `NavigationMenu.Trigger` on a `<button>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the trigger behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ignores hover and presses.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'navigation-menu-trigger.' },
+    { name: 'data-popup-open', description: 'While its content is open.' },
+    { name: 'data-pressed', description: 'While the trigger is pressed.' },
+    { name: 'data-disabled', description: 'While the trigger is disabled.' },
+  ]}
+/>
+
+### NavigationMenuIcon
+
+A chevron in the trigger. Renders the Base UI `NavigationMenu.Icon` on a `<span>`. It turns over while the panel is open, and points to the side in a vertical list. Pass children for another icon.
+
+### NavigationMenuContent
+
+The links behind one trigger. Renders the Base UI `NavigationMenu.Content` on a `<div>` with 4 px padding. Set its width and layout with `className`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'keepMounted',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Keeps the content in the page while it is closed, for search engines and find in page.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'navigation-menu-content.' },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    {
+      name: 'data-activation-direction',
+      description: "'left' or 'right': the side of the trigger people moved to. Drives the slide.",
+    },
+    { name: 'data-starting-style, data-ending-style', description: 'While the content animates.' },
+  ]}
+/>
+
+### NavigationMenuLink
+
+A link in a panel, or in the bar. Renders the Base UI `NavigationMenu.Link` on an `<a>`.
+
+<PropsTable
+  rows={[
+    { name: 'href', type: 'string', description: 'Where the link goes.' },
+    {
+      name: 'active',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Marks the link to the current page. It turns Cobalt and gets aria-current="page".',
+    },
+    {
+      name: 'closeOnClick',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Closes the menu when the link is pressed, for links that stay on the same page.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: "Renders your router's link component with the link behavior.",
+    },
+  ]}
+/>
+
+### NavigationMenuPopup
+
+The panel. Renders the portal, the positioner with the gap bridge, the Base UI `NavigationMenu.Popup` on a `<div>` and, unless you pass children, a `NavigationMenuViewport`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'bottom'",
+      description: 'The side of the trigger the panel opens on. Right for a submenu.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'start'",
+      description: 'How the panel lines up with the trigger.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number',
+      default: '8',
+      description: 'The gap to the trigger, in px. The bridge fills it.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | OffsetFunction',
+      default: '0',
+      description: 'A shift along the side, in px.',
+    },
+    {
+      name: 'collisionPadding',
+      type: 'Padding',
+      default: '8',
+      description: 'The space kept from the screen edge, in px.',
+    },
+    {
+      name: 'collisionAvoidance',
+      type: 'CollisionAvoidance',
+      default: "{ side: 'none' }",
+      description:
+        'How the panel avoids the screen edge. By default it never flips, so it stays under the bar.',
+    },
+    {
+      name: 'portalProps',
+      type: 'NavigationMenu.Portal.Props',
+      description: 'Props for the portal, such as container.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the panel.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'navigation-menu-popup. navigation-menu-positioner and navigation-menu-viewport on the parts around it.',
+    },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-starting-style, data-ending-style', description: 'While the panel animates.' },
+    { name: 'data-side, data-align', description: 'Where the panel ended up.' },
+    { name: 'data-instant', description: 'On the positioner, when it should not animate.' },
+    {
+      name: '--popup-width, --popup-height',
+      description: 'CSS variables: the size of the current content, which the panel animates to.',
+    },
+  ]}
+/>
+
+### NavigationMenuViewport
+
+Where the open content shows. Renders the Base UI `NavigationMenu.Viewport`. Use it on its own inside a panel for second-level links that stay in the same panel.
+
+### navigationMenuTriggerStyle
+
+A function that returns the classes of a trigger, merged with yours. Pass it to a `NavigationMenuLink` that sits in the bar, so it looks like the headings around it.
+
+## Examples
+
+### Nested submenus
+
+Open Orders, then rest on Help with orders. A second navigation menu sits in the first panel, in a vertical list, and its panel opens to the right. Keep it to one extra level.
+
+<Example name="navigation-menu-2" />
+
+### Nested inline submenus
+
+Open Catalog and move down the list on the left. The second level stays in the same panel: a vertical list and a `NavigationMenuViewport`, with no popup of their own, and `defaultValue` shows the first group at once.
+
+<Example name="navigation-menu-3" />
+
+### Links for your router
+
+`NavigationMenuLink` renders an `<a>`. Pass `render` with your router's link component, so links change the page without a reload and keep the menu's focus and close behavior.
+
+### Large menus
+
+When a panel can be taller than the screen, cap it with `max-h-(--available-height)` on `NavigationMenuContent` and the popup, and let the content scroll inside a [scroll area](/docs/scroll-area). Better still, split it into two headings.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Menu', href: '/docs/menu' },
+        { label: 'Sidebar', href: '/docs/sidebar' },
+        { label: 'Drawer', href: '/docs/drawer' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Navigation Menu',
+          href: 'https://base-ui.com/react/components/navigation-menu',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the navigation menu with its list, item, trigger, icon, content, link, popup and viewport parts.',
+    },
+  ]}
+/>

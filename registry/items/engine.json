@@ -1,0 +1,13 @@
+{
+  "name": "engine",
+  "type": "registry:lib",
+  "title": "Engine adapter",
+  "description": "The one place CC UI components reach their behavior engine (Base UI today).",
+  "dependencies": ["@base-ui/react"],
+  "files": [
+    {
+      "path": "registry/default/lib/engine.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

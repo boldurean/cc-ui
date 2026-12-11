@@ -1,0 +1,14 @@
+{
+  "name": "loader",
+  "type": "registry:ui",
+  "title": "Paper Loader",
+  "description": "An implementation of the Paper Loader: two rows of dots that shimmer. Compact for small places, strip for containers.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/loader.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

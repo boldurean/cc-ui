@@ -1,0 +1,353 @@
+---
+title: Preview card
+description: A preview card shows a glimpse of what is behind a link while the pointer rests on it.
+---
+
+<Example name="preview-card-1" />
+
+People meet preview cards on links to things they may want to check without leaving the page: a part number, a person, an order. A short rest of the pointer on the link shows a card with the main facts. Every preview card is made of two parts.
+
+- **Trigger.** The link. It works as a normal link, with or without the card.
+- **Popup.** A small card under the link with a few facts about what is behind it.
+
+The card only adds to the link. Everything in it is also on the page the link opens.
+
+## Best practices
+
+**Use a preview card to save a click.** People who only want to check a fact, such as the stock of a part, read it on the card and stay where they are. People who want more still follow the link.
+
+**Keep the trigger a real link.** Give it an `href`. A screen reader announces it as a link, a click opens the page, and a middle click opens a new tab, just like any other link.
+
+**Never put something only in the card.** The card is a shortcut for people with a mouse. It never opens on a touch screen, and a keyboard or a screen reader can't move into it. Anything people need must be on the linked page too.
+
+**Don't put actions in the card.** People can't reach a button in it with Tab, and the card closes when the pointer leaves. Use a [popover](/docs/popover) for a panel people act in.
+
+## Content
+
+**Lead with the name of the thing.** USB-C dock, 100 W. People check first that the card is about what they expected.
+
+**Show the two or three facts people check most.** Stock and next delivery for a part, role and team for a person. The card is 256 px wide, so a few short lines are all it holds.
+
+**Keep it the same for every link of a kind.** When every part number shows the same facts in the same order, people learn where to look.
+
+## Behavior
+
+A preview card should feel like a glance. It never gets in the way of reading or pressing.
+
+**Wait before opening.** The card opens after the pointer rests on the link for 600 ms. A pointer that only crosses a list of links on its way somewhere else doesn't flash cards.
+
+**Open on keyboard focus too.** People who Tab through links should get the same glance. When the link takes focus, the card opens after the same 600 ms. Escape closes it, so a card that covers the next line goes away without moving focus.
+
+**Stay a moment after the pointer leaves.** The card waits 300 ms before it closes, so people can move the pointer from the link onto the card.
+
+**Leave the page alone.** Focus stays where it was, and people can keep scrolling and pressing things on the page. The card is never modal.
+
+**Open under the link.** The card sits 4 px below the link, centered, and flips above it near the bottom of the screen. It fades in and grows from 98%, from the side of the link.
+
+**Move between links instead of closing.** When several links share one card through a handle, the card slides to the next link, resizes and cross-fades its facts. People read along a sentence and see one card follow them, not cards blinking in and out.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Popup',
+      description:
+        '256 px wide, 16 px padding, radius 10 px (radius-lg), a 1 px edge, the popover surface, shadow-lg at 5%.',
+    },
+    { name: 'Text', description: '14 px, balanced across lines.' },
+    {
+      name: 'Position',
+      description: 'Below the link and centered, 4 px from it. Flips above near the screen edge.',
+    },
+    {
+      name: 'Timing',
+      description: 'Opens after 600 ms of hover. Closes 300 ms after the pointer leaves.',
+    },
+    {
+      name: 'Motion',
+      description:
+        'Opacity from 0 and scale from 0.98, from the side of the link. Position and height animate between links. Reduced motion: opacity only.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the preview card, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="preview-card" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. Give the trigger an `href`, and put a few facts in the popup.
+
+<Snippet name="preview-card-usage" title="part-link.tsx" highlight={[9]} />
+
+## Anatomy
+
+The root renders nothing. The trigger is an `<a>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'a',
+    slot: 'preview-card-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'preview-card-positioner',
+        note: 'places the card',
+        children: [
+          {
+            tag: 'div',
+            slot: 'preview-card-content',
+            note: 'the card',
+            children: [
+              { tag: 'div', slot: 'preview-card-viewport', note: 'padding and your content' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `PreviewCard.Trigger` on an `<a>`. It keeps every link behavior and opens the card on hover and on keyboard focus.
+- **Positioner.** Places the card under the link and flips it near the screen edge.
+- **Popup.** The Base UI `PreviewCard.Popup`. Note its slot name: `preview-card-content`. A screen reader doesn't move into it.
+- **Viewport.** Holds your content with the padding, and cross-fades it when one card moves between links.
+
+## API reference
+
+### PreviewCard
+
+The root. It renders nothing and holds the open state. It is the Base UI `PreviewCard.Root`. Also exported as `HoverCard`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the card is open. Use it with onOpenChange to control the card.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the card starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: PreviewCard.Root.ChangeEventDetails) => void',
+      description: 'Called when the card opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the open or close animation ends.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<PreviewCard.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+    {
+      name: 'handle',
+      type: 'PreviewCard.Handle<Payload>',
+      description:
+        'Links the card to triggers elsewhere in the tree. Make it with PreviewCard.createHandle().',
+    },
+    {
+      name: 'triggerId',
+      type: 'string | null',
+      description:
+        'The trigger the card belongs to, when you control it and have several triggers.',
+    },
+    {
+      name: 'defaultTriggerId',
+      type: 'string | null',
+      description: 'The trigger the card belongs to when it starts open.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode | PayloadChildRenderFunction<Payload>',
+      description:
+        'The trigger and the popup, or a function that gets the payload of the trigger that opened it.',
+    },
+  ]}
+/>
+
+### PreviewCardTrigger
+
+The link. Renders the Base UI `PreviewCard.Trigger` on an `<a>` and takes every native link prop. Also exported as `HoverCardTrigger`.
+
+<PropsTable
+  rows={[
+    { name: 'href', type: 'string', description: 'The address of the page the card previews.' },
+    {
+      name: 'delay',
+      type: 'number',
+      default: '600',
+      description: 'How long the pointer rests on the link before the card opens, in ms.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      default: '300',
+      description: 'How long the card stays after the pointer leaves, in ms.',
+    },
+    {
+      name: 'handle',
+      type: 'PreviewCard.Handle<Payload>',
+      description: 'Links this trigger to a card elsewhere in the tree.',
+    },
+    {
+      name: 'payload',
+      type: 'Payload',
+      description: 'Data passed to the card when this trigger opens it.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the trigger behavior, such as your router link.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'preview-card-trigger.' },
+    { name: 'data-popup-open', description: 'While its card is open.' },
+  ]}
+/>
+
+### PreviewCardPopup
+
+The card. Renders the portal, the positioner and the Base UI `PreviewCard.Popup` on a `<div>`. Also exported as `HoverCardContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'center'",
+      description: 'How the card lines up with the link.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | OffsetFunction',
+      default: '4',
+      description: 'The gap between the link and the card, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null',
+      description: 'Places the card next to an element other than the link.',
+    },
+    {
+      name: 'portalProps',
+      type: 'PreviewCard.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the card, merged after its own. Set another width here.',
+    },
+  ]}
+/>
+
+<Callout tone="developer">
+  `PreviewCardPopup` passes no `side` to the positioner, so the card always prefers the bottom and
+  only flips when there is no room.
+</Callout>
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'preview-card-content. preview-card-positioner and preview-card-viewport on the parts around it.',
+    },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-starting-style, data-ending-style', description: 'While the card animates.' },
+    { name: 'data-side', description: 'The side it ended up on, after any flip.' },
+    { name: 'data-align', description: "'start', 'center' or 'end'." },
+    {
+      name: '--transform-origin',
+      description: 'A CSS variable: the point on the link the card grows from.',
+    },
+  ]}
+/>
+
+### PreviewCardCreateHandle
+
+`PreviewCard.createHandle` from Base UI. Call it once, outside the component, and pass the handle to the card and to every link that shares it. Each link can pass its own `payload`, and the card's children function shows it.
+
+## Examples
+
+### Detached trigger
+
+The link and the card sit in different places in the tree and share a handle. Use it when the link sits in running text and the card is defined elsewhere.
+
+<Example name="preview-card-2" />
+
+### Controlled, with several triggers
+
+Your state holds both whether the card is open and which link it belongs to. Preview the monitor opens it on the second link from your own code.
+
+<Example name="preview-card-3" />
+
+### Animated cards
+
+Rest the pointer on one link, then move to the next. One card follows along the sentence, resizes and cross-fades to the new facts.
+
+<Example name="preview-card-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Popover', href: '/docs/popover' },
+        { label: 'Tooltip', href: '/docs/tooltip' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Preview Card',
+          href: 'https://base-ui.com/react/components/preview-card',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the preview card with its trigger and popup. Added PreviewCardCreateHandle and a viewport inside the popup, so one card can move between links, resize and cross-fade, as in Base UI.',
+    },
+  ]}
+/>

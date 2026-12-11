@@ -1,0 +1,296 @@
+---
+title: Segmented control
+description: A segmented control shows a few related choices side by side, with a white thumb on the one that is on.
+---
+
+<Example name="radio-group-8" />
+
+People meet segmented controls when they switch between a few views, filters or values, such as Monthly and Yearly billing. Every segmented control is made of three parts.
+
+- **Track.** The gray surface that holds the segments.
+- **Segments.** 2 to 5 choices of the same kind, each a short word or an icon.
+- **Thumb.** The white pill behind the chosen segment. It slides to the new one when the choice changes.
+
+A segmented control is a look, not a behavior. You pass it the element that does the work: a radio group, a list of links, a toggle group or [tabs](/docs/tabs).
+
+## Best practices
+
+**Pick the behavior first, then give it this look.** The look is the same for all of them, but people with a screen reader or a keyboard meet the behavior underneath.
+
+- **A value in a form.** Use a [radio group](/docs/radio-group). It holds one value and sends it with the form.
+- **A move to another page.** Use links. They keep the address, the browser history and `aria-current`.
+- **A filter or mode that can be cleared.** Use a toggle group. It holds the pressed state of an action.
+- **Panels of related content.** Use [tabs](/docs/tabs). Each segment then belongs to a panel.
+
+**Use 2 to 5 segments.** People take in a few choices at a glance. More than 5 don't fit on a phone and turn the control into a list. Use a [select](/docs/select) for more.
+
+**Keep actions out of the track.** A segment stays chosen after a press, so Refresh or Export there looks like a view that is now on. Put actions in a [group](/docs/group) of buttons beside the control.
+
+**Make the segments equal.** The same kind of thing, the same length of word. A segment that is much longer than the others pulls the eye and looks like a different control.
+
+**Start with one segment on.** The thumb shows the current state, and a track with no thumb looks broken. Only a filter in a toggle group may be cleared, and the thumb then hides.
+
+<Callout tone="developer">
+  Never pass `multiple` to a toggle group under this look. The thumb sits behind the first pressed
+  segment only, so a second choice shows no pill and looks off.
+</Callout>
+
+## Content
+
+**Use one or two words, or an icon.** List, Map. Monthly, Yearly. Segments are short by nature, and long labels wrap or squeeze the others.
+
+**Use words or icons, not a mix.** A track with one word and two icons reads as two controls pushed together. Pick one kind for every segment.
+
+**Name the control for screen readers.** The segments say what each choice is, not what the choice is about. Pass an `aria-label` such as Billing period to the control.
+
+**Name every icon segment.** An icon can be read in more than one way, and a screen reader has no words for it. Give each icon segment an `aria-label`, and show the same words in a tooltip on hover.
+
+**Use sentence case in every segment.** Day, Week, Month. One case across the library lets people read the control as part of the page around it.
+
+## Variants
+
+Every segmented control comes in three sizes. The track is a little taller than a button of the same size, so the inset thumb looks balanced next to it.
+
+- **Small.** A 34 px track, 30 px from 640 px. For toolbars and dense rows.
+- **Default.** A 38 px track, 34 px from 640 px. For forms and page headers.
+- **Large.** A 42 px track, 38 px from 640 px. For a control that stands on its own.
+
+## Behavior
+
+**Slide the thumb to the new choice.** People see where their choice went. The thumb moves and resizes in 200 ms with an ease-in-out curve. With reduced motion it jumps.
+
+**Keep the label's weight.** The chosen label turns to the full text color, the others stay muted. Nothing turns bold, so the segments never change width.
+
+**Show the thumb before the page wakes up.** Before JavaScript runs, the chosen segment paints its own white pill. Once the page is ready, the sliding thumb takes over, so nothing jumps.
+
+**Answer hover with color.** Hover takes a muted label from 72% to the full muted color, so people see what they point at without a second thumb.
+
+**Move with the keyboard.** The behavior underneath sets the keys. A radio group moves the choice with the arrow keys, links take Tab and Enter. Keyboard focus draws a 2 px ring around the segment.
+
+<Callout tone="developer">
+  Links move the thumb only when the control stays on screen across pages, such as in a shared
+  layout. On a page that renders the control anew, the thumb appears in place.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Track',
+      description:
+        'Radius 10 px (radius-lg), the muted fill, 2 px padding and 2 px between segments.',
+    },
+    {
+      name: 'Thumb',
+      description: 'Radius 8 px (radius-md), the background fill and shadow-sm at 5%. No edge.',
+    },
+    {
+      name: 'Segment heights',
+      description: 'Small 30 px, default 34 px, large 38 px. From 640 px: 26, 30 and 34 px.',
+    },
+    {
+      name: 'Label',
+      description:
+        '16 px medium, 14 px from 640 px. Muted ink at 72%, the full text color when chosen.',
+    },
+    { name: 'Icon', description: '18 px, 16 px from 640 px, at 80% opacity.' },
+    { name: 'Focus', description: 'A 2 px ring in the focus color around the segment.' },
+    { name: 'Disabled', description: 'Opacity 64%. No pointer events.' },
+    {
+      name: 'Motion',
+      description: 'The thumb moves and resizes in 200 ms, ease-in-out. None with reduced motion.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the segmented control, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="segmented-control" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts and the behavior you need. Put behavior props such as `defaultValue`, `value`, `onValueChange` or `href` on the element you pass to `render`.
+
+<Snippet name="segmented-control-usage" title="stock-view.tsx" highlight={[5, 6]} />
+
+<Callout tone="developer">
+  Use `RadioGroupPrimitive` and `RadioPrimitive.Root` from the radio group, not `RadioGroup` and
+  `Radio`. The primitives have no round radio mark, so only the segment shows.
+</Callout>
+
+## Anatomy
+
+The control renders the element you pass, with its segments and the thumb after them. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'segmented-control',
+    note: 'or your render element',
+    children: [
+      { tag: 'button', slot: 'segmented-control-item', note: 'or your render element' },
+      { tag: 'button', slot: 'segmented-control-item' },
+      { tag: 'span', slot: 'segmented-control-indicator', note: 'the thumb, aria-hidden' },
+    ],
+  }}
+/>
+
+- **Track.** A `<div>` by default. With a radio group it becomes the group, with `role="radiogroup"`. With `render={<nav />}` it becomes a navigation landmark.
+- **Segment.** A `<button type="button">` by default. With a radio it becomes a radio, with a link an `<a>`.
+- **Thumb.** A `<span>` hidden from screen readers. It finds the active segment by `data-checked`, `aria-current="page"` or `data-pressed`, and follows it as it moves or resizes. It is hidden when no segment is active.
+
+## API reference
+
+### SegmentedControl
+
+The track. Renders a `<div>` with the Base UI `useRender` hook, adds the thumb after its children and passes its size to the segments.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: 'The height and side padding of every segment.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'The element with the behavior, such as RadioGroupPrimitive or <nav />.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string',
+      description: 'What the choice is about, such as Billing period.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the track classes.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'segmented-control.' },
+    { name: 'data-size', description: 'sm, default or lg.' },
+  ]}
+/>
+
+### SegmentedControlItem
+
+One segment. Renders a `<button type="button">` with the Base UI `useRender` hook.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      description: 'Overrides the size from SegmentedControl.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'The element with the behavior, such as RadioPrimitive.Root or a link.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description:
+        'Extra classes, merged after the segment classes. grow makes the segments share the width.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'segmented-control-item.' },
+    { name: 'data-size', description: 'sm, default or lg.' },
+    {
+      name: 'data-checked, aria-current="page", data-pressed',
+      description: 'Set by the behavior you render. Any of them makes the segment the active one.',
+    },
+    { name: 'data-disabled', description: 'Set by the behavior you render while disabled.' },
+  ]}
+/>
+
+### Shared class names
+
+The file also exports `segmentedControlItemSizeClassNames`, `segmentedControlItemLayoutClassName` and `segmentedControlIndicatorSurfaceClassName`. [Tabs](/docs/tabs) use them, so a tab list and a segmented control look the same.
+
+## Examples
+
+### Small radio group
+
+<Example name="radio-group-7" />
+
+### Default radio group
+
+<Example name="radio-group-8" />
+
+### Large radio group
+
+<Example name="radio-group-9" />
+
+### Small navigation
+
+<Example name="navigation-2" />
+
+### Default navigation
+
+<Example name="navigation-1" />
+
+### Large navigation
+
+<Example name="navigation-3" />
+
+### Tabs with the same look
+
+When each segment shows its own panel, use [tabs](/docs/tabs). They keep the Base UI indicator and add panels and vertical lists, with the same sizes and thumb.
+
+<Example name="tabs-1" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Tabs', href: '/docs/tabs' },
+        { label: 'Radio group', href: '/docs/radio-group' },
+        { label: 'Toolbar', href: '/docs/toolbar' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'useRender',
+          href: 'https://base-ui.com/react/utils/use-render',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the segmented control with its segments, three sizes and the sliding thumb.',
+    },
+  ]}
+/>

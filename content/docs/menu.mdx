@@ -1,0 +1,671 @@
+---
+title: Menu
+description: A menu opens a short list of actions or settings from a button, so they stay out of the way until people need them.
+---
+
+<Example name="menu-1" />
+
+People meet menus behind a button such as Actions, a more button in a table row, or their account name. Every menu is made of three parts.
+
+- **Trigger.** The button that opens the menu. A second press closes it.
+- **Popup.** A small panel anchored to the trigger.
+- **Items.** The actions, with optional icons, shortcuts, groups, checkboxes, radio items and submenus.
+
+## Best practices
+
+**Use a menu when actions don't fit as buttons.** A row of six buttons is hard to scan, and a narrow screen can't hold it. One trigger keeps the view calm and the actions one press away.
+
+**Keep the main action outside the menu.** People should never have to open a menu for the thing they came to do. Put Save on a button and the rest behind Actions.
+
+**Keep it short.** Five to seven items, the most used ones first. Use groups with a label when the list mixes kinds, and a submenu only for a set that belongs together, such as playlists.
+
+**Give a menu at least three items.** One or two actions are not worth opening a menu for. Show them as buttons beside the rest, or as a toggle when it is one setting.
+
+**Keep submenus one level deep.** Each level makes people steer the pointer along a narrow path and press more keys to get back. When a set grows past about five items, give it its own menu.
+
+**Put destructive actions last, after a separator.** A slip of the pointer should never land on Delete. The `destructive` variant colors the item red, so people slow down.
+
+**Open on hover only as an extra.** `openOnHover` suits a menu bar, where people move from menu to menu. A press still opens it, because touch screens have no hover and keyboard users need a key.
+
+**Use a select for a value in a form.** A menu runs actions. When people pick a value that a form sends, a [select](/docs/select) shows the current value on the trigger.
+
+## Content
+
+**Label the trigger with what's inside.** Actions, Sort, Share. A plain more icon works in a dense row, with an `aria-label` that says what it holds, such as More actions.
+
+**Start each item with a verb.** Edit order, Duplicate, Cancel order. People scan for the action.
+
+**Add an ellipsis when the item asks for more.** Cancel order… opens a dialog first, Duplicate acts at once. The three dots tell people they can still look before anything happens.
+
+**Show the shortcut when there is one.** ⌘P next to Play teaches people to skip the menu next time.
+
+## Variants
+
+- **Items.** Plain actions. Add an icon before the label, and `inset` on items without one, so the labels line up.
+- **Link items.** `MenuLinkItem` renders a real `<a>`, so the address shows in the status bar and people can open it in a new tab.
+- **Checkbox items.** On and off settings, such as Shuffle. A check mark shows the on state.
+- **Switch items.** The same, with a small switch at the end instead of a check. For settings that take effect at once.
+- **Radio items.** One choice out of a few, such as sort by Artist, Album or Title.
+- **Submenus.** A trigger item with a chevron that opens a second popup to the side. Submenus can nest.
+
+## Behavior
+
+**Open next to the trigger.** The popup opens below the trigger, 4 px away, centered by default. Near the edge of the screen it flips or slides to stay in view, and a long menu scrolls inside.
+
+**Appear at once, then glide.** The menu has no open animation. People asked for it with a press, and any delay feels slow. When one menu serves several triggers, such as File, Edit and View, it glides to the next trigger, resizes and cross-fades its items, so people see it is the same menu moving.
+
+**Close after an action.** A press on an item, a press outside, Escape or a second press on the trigger closes the menu, and focus returns to the trigger. Checkbox, switch and radio items stay open, so people can change several settings in a row.
+
+**Dim an item that can't run now.** People learn a menu by where things sit. An item that vanishes moves the others and looks gone for good. Keep it in place, faded, and keep the trigger working even when every item is off, so people can still look inside.
+
+**Move with the keyboard.** Enter, Space or the down arrow on the trigger opens the menu with the first item highlighted. Arrow keys move the highlight and wrap around at the ends. Typing a letter jumps to the next item that starts with it. Right arrow opens a submenu, left arrow closes it.
+
+**Grow on small screens.** Below 640 px items are 32 px tall with 16 px text, so a fingertip hits the right one. From 640 px they are 28 px with 14 px text.
+
+<Callout tone="developer">
+  To open a dialog from a menu item, control the dialog with state and set it in the item's
+  `onClick`, as Open a dialog shows. A dialog nested in the popup would close with the menu.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Popup',
+      description:
+        'Radius 14 px (radius-xl), a 1 px edge, the popover surface and shadow-lg at 5%. 4 px padding, at least 128 px wide.',
+    },
+    {
+      name: 'Position',
+      description:
+        'Below the trigger and centered, 4 px away. Never taller than the space to the screen edge.',
+    },
+    {
+      name: 'Item',
+      description:
+        '32 px tall with 16 px text, 28 px with 14 px text from 640 px. Radius 10 px (radius-lg), so it follows the popup 4 px inside it. 8 px side padding.',
+    },
+    {
+      name: 'Highlight',
+      description:
+        'The accent fill under the pointer or the keyboard focus. Disabled items fade to 64%.',
+    },
+    {
+      name: 'Icon',
+      description: '18 px, 16 px from 640 px, at 80% opacity. Inset items leave 32 px for it.',
+    },
+    { name: 'Group label', description: '12 px medium in muted foreground.' },
+    { name: 'Separator', description: '1 px line, 8 px from the sides, 4 px above and below.' },
+    {
+      name: 'Shortcut',
+      description: '12 px medium with wide tracking, muted foreground at 72%, pushed to the end.',
+    },
+    {
+      name: 'Submenu',
+      description:
+        'Opens to the inline end of its trigger after 100 ms of hover, lined up with the trigger item.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the menu, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="menu" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. Pass `render={<Button />}` to the trigger for its look, and put the items in `MenuPopup`.
+
+<Snippet name="menu-usage" title="order-actions.tsx" highlight={[6, 7]} />
+
+<Callout tone="developer">
+  Every part except `MenuLinkItem` is also exported with a `DropdownMenu` name, such as
+  `DropdownMenuTrigger` and `DropdownMenuContent`, so code from shadcn/ui moves over without
+  renaming.
+</Callout>
+
+## Anatomy
+
+The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'menu-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      {
+        tag: 'div',
+        slot: 'menu-positioner',
+        note: 'places the popup',
+        children: [
+          {
+            tag: 'div',
+            slot: 'menu-popup',
+            note: 'role="menu"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'menu-group',
+                note: 'role="group"',
+                children: [
+                  { tag: 'div', slot: 'menu-label' },
+                  {
+                    tag: 'div',
+                    slot: 'menu-item',
+                    note: 'role="menuitem"',
+                    children: [{ tag: 'kbd', slot: 'menu-shortcut', note: 'optional' }],
+                  },
+                ],
+              },
+              { tag: 'div', slot: 'menu-separator', note: 'role="separator"' },
+              { tag: 'div', slot: 'menu-checkbox-item', note: 'role="menuitemcheckbox"' },
+              { tag: 'div', slot: 'menu-sub-trigger', note: 'opens a submenu' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `Menu.Trigger`. It opens and closes the menu, sets `aria-expanded`, and gets focus back when the menu closes.
+- **Positioner.** Places the popup next to the trigger and keeps it on screen.
+- **Popup.** The Base UI `Menu.Popup` with `role="menu"`. It carries the surface, the edge and the shadow, and scrolls when the menu is taller than the space.
+- **Items.** Each item is a `<div>` with a menu role. Base UI moves the highlight between them and runs them on Enter or Space.
+
+## API reference
+
+### Menu
+
+The root. It renders nothing and holds the open state. It is the Base UI `Menu.Root`. Also exported as `DropdownMenu`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Whether the menu is open. Use it with onOpenChange to control the menu.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the menu starts open, when you do not control it.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean, eventDetails: Menu.Root.ChangeEventDetails) => void',
+      description: 'Called when the menu opens or closes. eventDetails.reason says why.',
+    },
+    {
+      name: 'onOpenChangeComplete',
+      type: '(open: boolean) => void',
+      description: 'Called after the menu has opened or closed.',
+    },
+    {
+      name: 'modal',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Locks page scroll and blocks presses outside while the menu is open. Menus opened on hover are never modal.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ignores presses on the trigger.',
+    },
+    {
+      name: 'loopFocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Wraps the keyboard highlight from the last item to the first.',
+    },
+    {
+      name: 'highlightItemOnHover',
+      type: 'boolean',
+      default: 'true',
+      description: 'Whether the pointer moves the highlight.',
+    },
+    {
+      name: 'orientation',
+      type: "'vertical' | 'horizontal'",
+      default: "'vertical'",
+      description: 'Whether up and down or left and right arrows move the highlight.',
+    },
+    {
+      name: 'actionsRef',
+      type: 'RefObject<Menu.Root.Actions | null>',
+      description: 'Gives you close() and unmount() to call from your own code.',
+    },
+    {
+      name: 'handle',
+      type: 'Menu.Handle<Payload>',
+      description:
+        'Links the menu to triggers elsewhere in the tree. Make it with MenuCreateHandle.',
+    },
+    {
+      name: 'triggerId',
+      type: 'string | null',
+      description:
+        'The trigger the menu belongs to, when you control it and have several triggers.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode | PayloadChildRenderFunction<Payload>',
+      description:
+        'The trigger and the popup, or a function that gets the payload of the trigger that opened it.',
+    },
+  ]}
+/>
+
+### MenuTrigger
+
+The button that opens the menu. Renders the Base UI `Menu.Trigger` on a `<button>`. Also exported as `DropdownMenuTrigger`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Button, with the trigger behavior.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Set to false when render gives something that is not a button.',
+    },
+    {
+      name: 'openOnHover',
+      type: 'boolean',
+      default: 'false',
+      description: 'Also opens the menu on hover. A press still opens it.',
+    },
+    {
+      name: 'delay',
+      type: 'number',
+      default: '100',
+      description:
+        'How long the pointer rests on the trigger before the menu opens, in ms. Needs openOnHover.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      default: '0',
+      description:
+        'How long the menu waits before it closes after hover ends, in ms. Needs openOnHover.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the trigger.',
+    },
+    {
+      name: 'handle',
+      type: 'Menu.Handle<Payload>',
+      description: 'Links this trigger to a menu elsewhere in the tree.',
+    },
+    {
+      name: 'payload',
+      type: 'Payload',
+      description: 'Data passed to the menu when this trigger opens it.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'menu-trigger.' },
+    { name: 'data-popup-open', description: 'While its menu is open.' },
+    { name: 'data-pressed', description: 'While the trigger is pressed.' },
+    { name: 'data-disabled', description: 'While the trigger is disabled.' },
+  ]}
+/>
+
+### MenuPopup
+
+The menu itself. Renders the portal, the positioner and the Base UI `Menu.Popup` on a `<div>`, with a scrolling inner `<div>` around your items. Also exported as `DropdownMenuContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+      default: "'bottom'",
+      description: 'The side of the trigger the popup prefers. It flips when there is no room.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'center'",
+      description: 'How the popup lines up with the trigger along that side.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | OffsetFunction',
+      default: '4',
+      description: 'The gap between the trigger and the popup, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | OffsetFunction',
+      description: 'A shift along the side, in px.',
+    },
+    {
+      name: 'anchor',
+      type: 'Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null',
+      description: 'Places the popup next to another element than the trigger.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Menu.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close. By default, the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes on the popup, merged after its own. Set a width here.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'menu-popup. menu-positioner on the part around it.' },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-side', description: 'The side it ended up on, after any flip.' },
+    { name: 'data-align', description: "'start', 'center' or 'end'." },
+    {
+      name: '--available-height',
+      description:
+        'A CSS variable on the positioner. The popup never grows past it and scrolls instead.',
+    },
+    {
+      name: '--transform-origin',
+      description: 'A CSS variable: the point on the trigger the popup grows from.',
+    },
+  ]}
+/>
+
+### MenuItem
+
+An action. Renders the Base UI `Menu.Item` on a `<div>` with `role="menuitem"`. Also exported as `DropdownMenuItem`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'onClick',
+      type: 'MouseEventHandler',
+      description: 'Runs the action. Enter and Space call it too.',
+    },
+    {
+      name: 'variant',
+      type: "'default' | 'destructive'",
+      default: "'default'",
+      description: 'destructive colors the label red, for actions that delete or cannot be undone.',
+    },
+    {
+      name: 'inset',
+      type: 'boolean',
+      description: 'Leaves room for an icon, so the label lines up with items that have one.',
+    },
+    {
+      name: 'closeOnClick',
+      type: 'boolean',
+      default: 'true',
+      description: 'Closes the menu after a press on the item.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dims the item to 64%. The keyboard still reaches it, but it does not run.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description: 'The text typeahead matches, when the item holds more than text.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'menu-item.' },
+    { name: 'data-variant', description: 'default or destructive.' },
+    { name: 'data-inset', description: 'When inset is set.' },
+    { name: 'data-highlighted', description: 'While the pointer or the keyboard is on the item.' },
+    { name: 'data-disabled', description: 'While the item is disabled.' },
+  ]}
+/>
+
+### MenuLinkItem
+
+A link that looks like an item. Renders the Base UI `Menu.LinkItem` on an `<a>`. Pass `href` for a plain link, or `render` for your router's link. It takes `variant` and `inset` like an item, and `closeOnClick`, which is `true` here.
+
+### MenuCheckboxItem
+
+A setting that is on or off. Renders the Base UI `Menu.CheckboxItem` with `role="menuitemcheckbox"`. Also exported as `DropdownMenuCheckboxItem`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'checked',
+      type: 'boolean',
+      description: 'Whether it is on. Use it with onCheckedChange to control it.',
+    },
+    {
+      name: 'defaultChecked',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether it starts on, when you do not control it.',
+    },
+    {
+      name: 'onCheckedChange',
+      type: '(checked: boolean, eventDetails) => void',
+      description: 'Called when people turn it on or off.',
+    },
+    {
+      name: 'variant',
+      type: "'default' | 'switch'",
+      default: "'default'",
+      description: 'default shows a check before the label. switch shows a switch after it.',
+    },
+    {
+      name: 'closeOnClick',
+      type: 'boolean',
+      default: 'false',
+      description: 'Closes the menu after a press on the item.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'menu-checkbox-item.' },
+    { name: 'data-checked, data-unchecked', description: 'By state.' },
+    { name: 'data-highlighted, data-disabled', description: 'As on an item.' },
+  ]}
+/>
+
+### MenuRadioGroup
+
+Holds radio items, of which one is chosen. Renders the Base UI `Menu.RadioGroup` with `role="group"`. Takes `value`, `defaultValue`, `onValueChange` and `disabled`. Also exported as `DropdownMenuRadioGroup`.
+
+### MenuRadioItem
+
+One choice in a radio group. Renders the Base UI `Menu.RadioItem` with `role="menuitemradio"` and a check before the label when chosen. Its `value` is required. It keeps the menu open when pressed. Also exported as `DropdownMenuRadioItem`.
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'menu-radio-item.' },
+    { name: 'data-checked, data-unchecked', description: 'By state.' },
+    { name: 'data-highlighted, data-disabled', description: 'As on an item.' },
+  ]}
+/>
+
+### MenuGroup
+
+Groups related items. Renders the Base UI `Menu.Group` with `role="group"`. Also exported as `DropdownMenuGroup`.
+
+### MenuGroupLabel
+
+The name of a group. Renders the Base UI `Menu.GroupLabel`, which labels the group for screen readers. Takes `inset`. Also exported as `DropdownMenuLabel`.
+
+### MenuSeparator
+
+A line between items or groups. Renders the Base UI `Menu.Separator` with `role="separator"`. Also exported as `DropdownMenuSeparator`.
+
+### MenuShortcut
+
+A key hint at the end of an item. Renders a `<kbd>`. It only shows the shortcut, so bind the keys yourself. Also exported as `DropdownMenuShortcut`.
+
+### MenuSub
+
+A submenu. Renders nothing. It is the Base UI `Menu.SubmenuRoot` and takes `open`, `defaultOpen`, `onOpenChange` and `disabled`. Also exported as `DropdownMenuSub`.
+
+### MenuSubTrigger
+
+The item that opens a submenu, with a chevron at the end. Renders the Base UI `Menu.SubmenuTrigger`. It opens on hover after 100 ms, on press and on the right arrow. Takes `inset`, `delay`, `closeDelay` and `openOnHover`. Also exported as `DropdownMenuSubTrigger`.
+
+### MenuSubPopup
+
+The submenu's popup. Renders a `MenuPopup` on the inline-end side of its trigger. Also exported as `DropdownMenuSubContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'start'",
+      description: 'How the submenu lines up with its trigger.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number | OffsetFunction',
+      default: '0',
+      description: 'The gap between the trigger and the submenu, in px.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number | OffsetFunction',
+      default: '-5',
+      description: 'Lines the first item up with the trigger. Only when align is not center.',
+    },
+  ]}
+/>
+
+### MenuCreateHandle, MenuPortal and MenuPrimitive
+
+`MenuCreateHandle` is `Menu.createHandle` from Base UI. Call it once, outside the component, and pass the handle to the menu and to every trigger that shares it. `MenuPortal` is the Base UI `Menu.Portal`, used inside `MenuPopup`. `MenuPrimitive` is the whole Base UI `Menu`, for the parts `menu.tsx` does not wrap.
+
+## Examples
+
+### Open on hover
+
+<Example name="menu-2" />
+
+### With checkbox
+
+<Example name="menu-3" />
+
+### With switch
+
+<Example name="menu-9" />
+
+### With radio group
+
+<Example name="menu-4" />
+
+### With link
+
+<Example name="menu-5" />
+
+### With group label
+
+<Example name="menu-6" />
+
+### Nested menu
+
+<Example name="menu-7" />
+
+### Close on click
+
+<Example name="menu-8" />
+
+### Open a dialog
+
+<Example name="dialog-2" />
+
+### Detached trigger
+
+The trigger and the menu sit in different places in the tree and share a handle. Use it when the button lives in a toolbar or a card header, far from where the menu is defined.
+
+<Example name="menu-10" />
+
+### Controlled, with several triggers
+
+Every row has its own button, and one menu serves them all. Your state holds whether the menu is open and which row it belongs to, so its label names the order. The last button opens it on the newest order from your own code.
+
+<Example name="menu-11" />
+
+### One menu for several triggers
+
+Each trigger passes the name of its menu as the payload, and one popup shows the right items. Open File, then press Edit: the popup moves to Edit and changes its items, with no close and open in between.
+
+<Example name="menu-12" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Context menu', href: '/docs/context-menu' },
+        { label: 'Popover', href: '/docs/popover' },
+        { label: 'Select', href: '/docs/select' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Menu', href: 'https://base-ui.com/react/components/menu', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the menu with items, link items, checkbox and switch items, radio items, groups, shortcuts, submenus and the DropdownMenu names. One menu for several triggers glides between them.',
+    },
+  ]}
+/>

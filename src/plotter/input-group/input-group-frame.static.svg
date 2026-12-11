@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="input-group-static-cc-input-group-title" aria-describedby="input-group-static-cc-input-group-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="input-group-static-cc-input-group-title">The whole frame is one field</title>
+  <desc id="input-group-static-cc-input-group-desc">An input group drawn flat: an addon, https://, and the input inside one frame, 32 px tall. The input’s own box, dashed, is only part of the frame. A press on the addon text puts the cursor in the input, and the 3 px focus ring lights the whole frame, never the input alone, so people see one field.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/input-group.tsx: the group frame takes has-focus-visible ring-[3px], addon clicks focus the control, rounded-lg (R10). Frame 190 × 32 px. The ring is the frame grown by 3, so its corners are R13. Addon text and the value drawn as a label and text lines. The dot marks the press, just before the change. Scale 1 px = 2.0 units. Still: rest. References: the Input hero (the same ring), the Label hero (a press passed to the control).</metadata>
+  <g>
+    <g>
+      <path d="M450 232L464.14 246.14" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M464.14 246.14l10 10h10" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="488.14" y="259.64" font-size="10" opacity="0.5" text-anchor="start">R10</text>
+      </g>
+    </g>
+    <path d="M214 180V172M214 260V268" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+    <rect x="90" y="188" width="380" height="64" rx="20" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <rect x="214" y="192" width="252" height="56" rx="12" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <g fill="#011749" stroke="none">
+      <text x="114" y="223.8" font-size="11" opacity="0.5" text-anchor="start">https://</text>
+    </g>
+    <g>
+      <path d="M222 209.8h140M222 230.16h140" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M150 260V278" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="150" y="290" font-size="11" opacity="0.72" text-anchor="middle">Addon</text>
+      </g>
+      <path d="M334 260V278" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="334" y="290" font-size="11" opacity="0.72" text-anchor="middle">Input</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="162" font-size="11" opacity="0.72" text-anchor="middle">Rest</text>
+      </g>
+    </g>
+    <g>
+      <path d="M82 188H58M82 252H58" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M66 188V252M62 192l8 -8M62 256l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="58" y="223.5" font-size="10" opacity="0.5" text-anchor="end">32</text>
+      </g>
+    </g>
+  </g>
+</svg>

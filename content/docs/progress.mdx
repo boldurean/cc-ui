@@ -1,0 +1,285 @@
+---
+title: Progress
+description: A progress bar shows how far a task has come and how much is left.
+---
+
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from '../../registry/default/ui/progress';
+
+<Example name="progress-1" />
+
+People meet progress bars while a task runs that takes more than a moment, such as an export, an upload or an import. A progress bar is made of four parts.
+
+- **Label.** What is happening, such as Export data.
+- **Value.** How far it has come, as a percentage or in its own unit.
+- **Track.** The whole task, from start to finish.
+- **Indicator.** The filled part of the track. It grows as the task runs.
+
+Pass no children and the progress bar draws the track and the indicator alone.
+
+## Best practices
+
+**Use a progress bar for a task you can measure.** People wait more calmly when they see how much is left. When you know the number of rows or bytes, show it with a progress bar. When you don't, a [spinner](/docs/spinner) says that work is running without promising an end.
+
+**Use a meter for a level.** A progress bar only moves forward, towards done. A value that can go up and down, such as storage used, belongs in a [meter](/docs/meter).
+
+**Never move the bar backwards.** A bar that shrinks tells people the work got undone. When a step fails and starts again, say so in the label instead.
+
+**Keep people free to do something else.** A long task doesn't need to block the page. Put the bar where the task lives, such as a row in a table or a card, and let people carry on.
+
+**Offer a way out of a long task.** People change their minds, or notice they picked the wrong file. Put Cancel beside the bar when stopping is safe. When stopping throws work away, ask first in an [alert dialog](/docs/alert-dialog), with Keep going as the safe answer.
+
+## Content
+
+**Say what is happening.** Exporting orders, Uploading invoice.pdf. A label such as Loading or Please wait says that something runs, not what.
+
+<DoDont>
+  <Dont>
+    <Progress value={60} className="w-full">
+      <div className="flex items-center justify-between gap-2">
+        <ProgressLabel>Loading</ProgressLabel>
+        <ProgressValue />
+      </div>
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+    </Progress>
+  </Dont>
+  <Do>
+    <Progress value={60} className="w-full">
+      <div className="flex items-center justify-between gap-2">
+        <ProgressLabel>Exporting orders</ProgressLabel>
+        <ProgressValue />
+      </div>
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+    </Progress>
+  </Do>
+</DoDont>
+
+**Write the value in the unit people think in.** A percentage suits most tasks. For files, 502 / 512 MB tells people more. Pass a function as the `children` of `ProgressValue` to write it your way.
+
+**Keep the label to one line.** The value sits on the same line, at the right, and the bar stays right under them.
+
+## Behavior
+
+A progress bar should feel steady. It moves only forward, and only as fast as the work.
+
+**Move smoothly.** Each new value slides the indicator to its new length in 500 ms. Small jumps blend into one even movement, so the bar never seems to stall and leap.
+
+**Show when the task is done.** When the value reaches `max`, the parts get `data-complete`. Use it to change the label or the color, or replace the bar with a result.
+
+**Say so when the work stops.** A bar that stands still reads as a frozen page, and people reload and lose the task. When the work stalls or fails, swap the bar for what went wrong and what to do next, such as Try again.
+
+**Read the same to a screen reader.** The bar has the `progressbar` role, the label as its name and the formatted value as its text, so a screen reader says Export data, 60%.
+
+<Callout tone="developer">
+  Pass `value={null}` while the size of the task is still unknown. The bar is then indeterminate and
+  gets `data-indeterminate`. The default look draws nothing moving for it, so show a spinner beside
+  it or style `data-indeterminate` yourself.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Track', description: '6 px tall, full width, fully round ends, the input color.' },
+    { name: 'Indicator', description: 'Cobalt, the primary color. Moves in 500 ms.' },
+    {
+      name: 'Label and value',
+      description:
+        '14 px. The label in medium, the value with tabular figures, 8 px above the track.',
+    },
+    {
+      name: 'Range',
+      description:
+        'min 0 and max 100 by default. The value is a percentage of the range unless you pass format.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the progress bar, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="progress" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. Pass the work done as `value` and the whole task as `max`. The value shows as a percentage of the range.
+
+<Snippet name="progress-usage" title="export-progress.tsx" highlight={[12]} />
+
+## Anatomy
+
+A progress bar renders a `<div>` with the label, the value and the track inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'progress',
+    note: 'role="progressbar"',
+    children: [
+      { tag: 'span', slot: 'progress-label' },
+      { tag: 'span', slot: 'progress-value' },
+      {
+        tag: 'div',
+        slot: 'progress-track',
+        children: [{ tag: 'div', slot: 'progress-indicator' }],
+      },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Progress.Root`. It carries the `progressbar` role and the `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` attributes. It stacks its children 8 px apart.
+- **Label.** The Base UI `Progress.Label` on a `<span>`. It names the bar for screen readers.
+- **Value.** The Base UI `Progress.Value` on a `<span>`. It shows the formatted value.
+- **Track.** The Base UI `Progress.Track`. The whole task.
+- **Indicator.** The Base UI `Progress.Indicator`. Its width is the value as a share of the range.
+
+## API reference
+
+### Progress
+
+The root. Renders the Base UI `Progress.Root` on a `<div>`. Without children it renders a track with an indicator.
+
+<Callout tone="developer">
+  If you pass children, pass the track and the indicator too. Without them the bar doesn't show.
+</Callout>
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'number | null',
+      description: 'The work done. Required. null makes the bar indeterminate.',
+    },
+    { name: 'min', type: 'number', default: '0', description: 'The start of the task.' },
+    { name: 'max', type: 'number', default: '100', description: 'The end of the task.' },
+    {
+      name: 'format',
+      type: 'Intl.NumberFormatOptions',
+      description:
+        'How to write the value, such as a unit or a number of decimals. Without it, the value is written as a percentage of the range.',
+    },
+    {
+      name: 'locale',
+      type: 'Intl.LocalesArgument',
+      description: 'The locale used to write the value. Defaults to the locale of the browser.',
+    },
+    {
+      name: 'getAriaValueText',
+      type: '(formattedValue: string, value: number | null) => string',
+      description: 'Returns the text a screen reader says for the value.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after flex w-full flex-col gap-2.',
+    },
+  ]}
+/>
+
+### ProgressLabel
+
+The name of the task. Renders the Base UI `Progress.Label` on a `<span>`, 14 px medium.
+
+### ProgressValue
+
+The number. Renders the Base UI `Progress.Value` on a `<span>`, 14 px with tabular figures.
+
+<PropsTable
+  rows={[
+    {
+      name: 'children',
+      type: '(formattedValue: string | null, value: number | null) => ReactNode',
+      description:
+        'Writes the value your way, such as 502 / 512. Without it, the formatted value shows.',
+    },
+  ]}
+/>
+
+### ProgressTrack
+
+The whole task. Renders the Base UI `Progress.Track` on a `<div>`, 6 px tall with round ends.
+
+### ProgressIndicator
+
+The work done. Renders the Base UI `Progress.Indicator` on a `<div>`. Base UI sets its width from the value.
+
+### ProgressPrimitive
+
+The Base UI `Progress` namespace, for parts this file does not wrap.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. progress, progress-label, progress-value, progress-track and progress-indicator.',
+    },
+    { name: 'data-progressing', description: 'On every part while the task runs.' },
+    { name: 'data-complete', description: 'On every part once the value reaches max.' },
+    { name: 'data-indeterminate', description: 'On every part while the value is null.' },
+  ]}
+/>
+
+## Examples
+
+### With label and value
+
+<Example name="progress-2" />
+
+### Formatted value
+
+`ProgressValue` takes a function, so the upload reads 502 / 512 instead of 98%.
+
+<Example name="progress-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Meter', href: '/docs/meter' },
+        { label: 'Spinner', href: '/docs/spinner' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Progress',
+          href: 'https://base-ui.com/react/components/progress',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the progress bar with its label, value, track and indicator parts.',
+    },
+  ]}
+/>

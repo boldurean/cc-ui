@@ -1,0 +1,473 @@
+---
+title: Button
+description: A button starts an action right away.
+---
+
+<Example name="button-orders" />
+
+People meet buttons in page headers, toolbars, table rows, forms and dialog footers. On a screen like the one above, only one of them is filled: the action the page exists for. Every button is made of three parts.
+
+- **Variant.** How loud the action is, from the filled main action to a plain link.
+- **Label.** One to three words that say what happens, with an optional icon before them.
+- **State.** What the button is doing now: at rest, hovered, pressed, focused, disabled or loading.
+
+Every variant comes in five sizes, from 24 to 40 px tall.
+
+## Best practices
+
+**Fill one button per view.** Only the main action is a filled Cobalt button, so people see at once where to press. The same Cobalt marks what is chosen, such as a ticked box, never a second button. Export, Filter and Save draft stay outline or ghost beside it.
+
+**Put the main action last.** People read a row from left to right and finish on the action that moves them forward. A way out, such as Discard or Cancel, comes first.
+
+**Keep row actions small.** A table row repeats its actions on every line. Use the xs size, outline for the one named action and a ghost icon button for the rest, so the rows read as data first.
+
+**Ask before a delete, and fill red only there.** An everyday delete is red text on a quiet button. The red fill appears once, inside the question that asks before anything is gone.
+
+<DoDont>
+  <Dont>
+    <Button>Save draft</Button>
+    <Button>Book transfer</Button>
+  </Dont>
+  <Do>
+    <Button variant="outline">Save draft</Button>
+    <Button>Book transfer</Button>
+  </Do>
+</DoDont>
+
+<Example name="button-form" />
+
+## Content
+
+**Start with a verb.** Book transfer, Move pieces, Delete pieces. People should know what happens before they press.
+
+**Name the thing when it helps.** Delete pieces is clearer than Delete in a dialog that could mean the order, the site or the pieces.
+
+**Avoid Yes, No and OK.** A dialog that asks about a delete and offers Yes leaves people to guess what Yes does. Name the result, such as Delete pieces, and keep Cancel for the way out.
+
+**End with an ellipsis when more is asked first.** Move pieces… opens a dialog. Move pieces, inside it, does the move.
+
+**Name every icon button.** An icon alone can mean several things, and a screen reader reads it as just "button". Give it a short name, such as Copy link, and show the same words in a tooltip on hover.
+
+<Callout tone="developer">
+  An icon-only button gets its name from `aria-label`. Wrap it in a [Tooltip](/docs/tooltip) with
+  the same words, so what people hear and what they see match.
+</Callout>
+
+## Variants
+
+- **Default.** Cobalt with a white label. The main action of the view.
+- **Secondary.** A gray wash. A helpful action that never competes, on a white surface. On a gray card or toolbar it melts into the ground, so use outline there.
+- **Outline.** A white button with an edge. The other actions of the page, such as Export, Filter and Save draft, and every quiet action on a gray card, such as View bays.
+- **Ghost.** No surface until hover. Actions in toolbars and rows, and Cancel in a dialog.
+- **Destructive outline.** Red text on a quiet button. Everyday delete.
+- **Destructive.** A red fill. Only the confirm button of a question that asks before a delete.
+- **Link.** Text that underlines on hover. Help beside a main action, such as Read the guide.
+
+<Example name="button-card" />
+
+<Example name="button-empty" />
+
+## Behavior
+
+**Answer the moment people press.** On pointer-down the button drops its small shadow and takes a faint inner shade, with no delay. Hover changes the fill at once.
+
+**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap, the same on every variant.
+
+**Block a second press while work runs.** A double press can send the same order twice. While `loading` is on, the button is disabled and dimmed to 64%, and the compact Paper Loader sits over the label. The label stays in place, hidden, so the button keeps its width.
+
+<Example name="button-saving" />
+
+**Confirm in a dialog, not in the button.** A button that changes its label to Are you sure? moves under the pointer. Open a dialog that asks, and keep the answer in its footer.
+
+<Example name="button-dialog" />
+
+<Example name="button-delete" />
+
+**Let Enter send the form.** People who type into a form expect Enter to finish it. Make the main action the form's submit button, so Enter presses it.
+
+<Callout tone="developer">
+  The button renders `type="button"` by default, so it never sends a form by accident. Set
+  `type="submit"` on the main action of a form.
+</Callout>
+
+**Grow on small screens.** Below 640 px every size goes one step up, and the label grows one step, to 16 px at the default size, so iOS never zooms the page.
+
+<Callout>
+  On touch screens every button has an invisible hit area of at least 44 × 44 px, even the smallest.
+  It looks the same, but a thumb finds it the first time.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Default',
+      description:
+        'Cobalt (cobalt-800) with a white label, a 1 px light top edge at 16% and a small shadow of its own color.',
+    },
+    {
+      name: 'Outline',
+      description:
+        'White with the input edge, gray-950 at 10%, a small shadow and a faint bottom line.',
+    },
+    {
+      name: 'Destructive',
+      description: 'danger-500 with a white label. Destructive outline: danger-700 text.',
+    },
+    {
+      name: 'Press',
+      description: 'No scale. The shadow goes and an inner shade of black at 8% comes in.',
+    },
+    {
+      name: 'Focus',
+      description: '2 px azure-500 ring with a 1 px gap in the background color. Keyboard only.',
+    },
+    {
+      name: 'Disabled and loading',
+      description: 'Opacity 64%. Loading adds the compact Paper Loader, 3 × 2 dots, shown at once.',
+    },
+    {
+      name: 'Heights',
+      description:
+        '24, 28, 32, 36 and 40 px. Below 640 px: 28, 32, 36, 40 and 44 px. Touch hit area at least 44 × 44 px.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the button, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="button" dependencies={['@base-ui/react', 'class-variance-authority', 'cn']} />
+
+## Usage
+
+Import the button and give it a label that says what happens. Pass `loading` while the work runs.
+
+<Snippet name="button-usage" title="save-button.tsx" highlight={[4]} />
+
+## Anatomy
+
+A button renders one native element with up to three parts inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'button',
+    note: 'Base UI Button',
+    children: [
+      { tag: 'span', slot: 'button-icon', note: 'only with icon' },
+      { tag: 'span', slot: 'button-label', note: 'your children' },
+      { tag: 'Loader', slot: 'button-loading-indicator', note: 'only while loading' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Button` on a native `<button>`. Enter, Space, focus and the disabled state come from it, so the button works the same with a mouse, a keyboard and a screen reader.
+- **Icon.** Whatever you pass to `icon`. The button sizes it to 18 px on phones and 16 px from 640 px (2 px less at xs, 2 px more at xl), and pulls it 2 px toward the edge.
+- **Label.** Your `children`, on one line. It never wraps.
+- **Loading indicator.** The compact Paper Loader. It exists only while `loading` is true and sits over the hidden icon and label.
+
+## API reference
+
+### Button
+
+The whole component. Renders the Base UI `Button`, so it takes every Base UI and native button prop too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'destructive-outline' | 'link'",
+      default: "'default'",
+      description: 'How loud the action is. Pick it by role, as the Variants section explains.',
+    },
+    {
+      name: 'size',
+      type: "'xs' | 'sm' | 'default' | 'lg' | 'xl' | 'icon-xs' | 'icon-sm' | 'icon' | 'icon-lg' | 'icon-xl'",
+      default: "'default'",
+      description:
+        'xs 24, sm 28, default 32, lg 36, xl 40 px tall, one step up below 640 px. The icon sizes are square at the same heights.',
+    },
+    {
+      name: 'icon',
+      type: 'ReactNode',
+      description:
+        'An icon before the label. The button sizes it and trims the padding on that side.',
+    },
+    {
+      name: 'loading',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the button while work runs. The list below says what changes.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks the button and dims it to 64%. Hover and press stop.',
+    },
+    {
+      name: 'focusableWhenDisabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps a disabled button in the Tab order, so a hint can say why it is blocked.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description:
+        'Renders another element with button behavior, such as a div. Never a link: use buttonVariants for that.',
+    },
+    {
+      name: 'nativeButton',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Set to false when render gives something that is not a button. Base UI then adds the role and the keyboard.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the variant classes.',
+    },
+  ]}
+/>
+
+When `loading` is true, the button:
+
+- sets the native `disabled`, so a second press never fires
+- sets `aria-disabled` and `data-loading`
+- hides the icon and label but keeps their space, so the width stays
+- shows the compact Paper Loader over them at once, with no delay
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. button on the root. button-icon, button-label and button-loading-indicator on the parts.',
+    },
+    { name: 'data-variant', description: 'Always. The variant name, such as default.' },
+    { name: 'data-disabled', description: 'While disabled or loading. Set by Base UI.' },
+    { name: 'data-loading', description: 'While loading is true.' },
+  ]}
+/>
+
+### buttonVariants
+
+The look of the button without its behavior. Put it on a link that should look like a button. The link keeps its address, can open in a new tab and is announced as a link.
+
+<Example name="button-17" />
+
+It takes `variant` and `size`, with the same values and defaults as Button.
+
+## Examples
+
+Every button example, grouped by what it shows. The link rendered as a button is under `buttonVariants` above.
+
+### Variants
+
+**Default button.**
+
+<Example name="button-1" />
+
+**Secondary button.**
+
+<Example name="button-3" />
+
+**Outline button.**
+
+<Example name="button-2" />
+
+**Ghost button.**
+
+<Example name="button-6" />
+
+**Destructive outline button.**
+
+<Example name="button-5" />
+
+**Destructive button.**
+
+<Example name="button-4" />
+
+**Link button.**
+
+<Example name="button-7" />
+
+### Sizes
+
+**Extra-small button.**
+
+<Example name="button-8" />
+
+**Small button.**
+
+<Example name="button-9" />
+
+**Large button.**
+
+<Example name="button-10" />
+
+**Extra-large button.**
+
+<Example name="button-11" />
+
+### Icons
+
+**Button with icon.**
+
+<Example name="button-16" />
+
+**Icon button.**
+
+<Example name="button-13" />
+
+**Small icon button.**
+
+<Example name="button-14" />
+
+**Large icon button.**
+
+<Example name="button-15" />
+
+### States
+
+**Disabled button.**
+
+<Example name="button-12" />
+
+**Button using the built-in `loading` prop.**
+
+<Example name="button-41" />
+
+**A loading button with the Paper Loader placed by hand.**
+
+<Example name="button-18" />
+
+### Use cases
+
+**Paired buttons (Cancel/Save).**
+
+<Example name="button-33" />
+
+**Button with keyboard shortcut indicator.**
+
+<Example name="button-31" />
+
+**Button with notification badge.**
+
+<Example name="button-32" />
+
+**Button with avatar.**
+
+<Example name="button-28" />
+
+**Outline Like button with count.**
+
+<Example name="button-23" />
+
+**Star button with count badge.**
+
+<Example name="button-26" />
+
+**Back link button with chevron.**
+
+<Example name="button-20" />
+
+**Expandable show more/less toggle button.**
+
+<Example name="button-19" />
+
+**Pill-shaped button with `rounded-full` styling.**
+
+<Example name="button-29" />
+
+**Button with animated arrow on hover.**
+
+<Example name="button-30" />
+
+**Button with animated status dot.**
+
+<Example name="button-34" />
+
+**Icon-only copy button with feedback.**
+
+<Example name="button-35" />
+
+**Copy button with feedback.**
+
+<Example name="button-36" />
+
+**Rotating icon button (FAB-style toggle).**
+
+<Example name="button-37" />
+
+**Hamburger menu button with animated icon.**
+
+<Example name="button-39" />
+
+**Card-style button with heading and description.**
+
+<Example name="button-21" />
+
+**Directional pad control buttons.**
+
+<Example name="button-22" />
+
+**Social login icon buttons.**
+
+<Example name="button-24" />
+
+**Social login buttons (Google, X, GitHub).**
+
+<Example name="button-38" />
+
+**Button group with QR code icon and sign in.**
+
+<Example name="button-27" />
+
+**Download button with progress and cancel action.**
+
+<Example name="button-40" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Alert dialog', href: '/docs/alert-dialog' },
+        { label: 'Toggle', href: '/docs/toggle' },
+        { label: 'Paper Loader', href: '/docs/paper-loader' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Button', href: 'https://base-ui.com/react/components/button', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'Rebuilt. Cobalt marks the main action, text is neutral, and the page shows every variant in the place it is used.',
+    },
+  ]}
+/>

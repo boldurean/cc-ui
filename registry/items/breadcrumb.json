@@ -1,0 +1,14 @@
+{
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "A breadcrumb shows where a page sits in the site and leads back up in one click.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/breadcrumb.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

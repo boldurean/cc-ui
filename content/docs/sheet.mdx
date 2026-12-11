@@ -1,0 +1,375 @@
+---
+title: Sheet
+description: A sheet slides a full-height panel over the side of the page, for details or a task that needs room.
+---
+
+<Example name="sheet-1" />
+
+People meet sheets when they open the details of a row in a table, or edit something that needs more room than a dialog. The sheet covers one side of the page and leaves the rest in view behind it. Every sheet is made of four parts.
+
+- **Trigger.** The button that opens the sheet.
+- **Header.** A title and an optional description.
+- **Panel.** The content. It scrolls when it is long.
+- **Footer.** The actions, at the bottom of the sheet.
+
+A close button sits in the top-right corner by default. The page behind dims, and a press on it closes the sheet.
+
+## Best practices
+
+**Use a sheet for details and longer tasks.** A sheet is as tall as the screen, so it fits a list of order lines or a form with several sections. People still see the edge of the page they came from, so they know where they will return.
+
+**Prefer the right side.** People read from left to right and look for details after the list. A sheet from the right keeps the start of each row in view, so people see which row they opened.
+
+**Use a dialog for a short task.** A sheet across the side of a wide screen is a lot of space for two fields. A [dialog](/docs/dialog) keeps a short task in the middle, where people already look.
+
+**Use a drawer on touch screens.** A sheet does not follow a finger. On phones, a [drawer](/docs/drawer) from the bottom can be swiped away, which people expect there.
+
+**Guard work people have typed.** A press outside or Escape closes the sheet at once, and a sheet often holds a longer form than a dialog. When it holds a draft, ask before the draft is lost, as in the Close confirmation example on the [Dialog](/docs/dialog) page.
+
+**Don't use a sheet for tools that change the page live.** Filters that apply as people pick them, or settings they tune while they watch the result, need the page in view. The sheet dims the very content they are trying to check. Keep those tools on the page, beside what they change. A filter sheet with an Apply button is fine.
+
+## Content
+
+**Name the thing in the title.** Order 40-1187, Edit profile. People who opened the sheet from a table check the title to make sure they picked the right row.
+
+<Callout tone="developer">
+  `SheetTitle` names the sheet for screen readers through `aria-labelledby`. Keep a title in every
+  sheet. Without one, people hear only "dialog" and have to explore to learn what opened.
+</Callout>
+
+**Use the description for the key facts.** Placed on 8 December, 14 parts. One line that answers the first question people have.
+
+**Keep the actions in the footer.** The footer stays at the bottom while the panel scrolls, so Save is always in the same place.
+
+## Variants
+
+- **Default.** Flush with the screen edge, with square corners. It reads as part of the page frame.
+- **Inset.** From 640 px the sheet floats 16 px away from the screen edges with round 18 px corners. It reads as a card over the page. On phones it looks like the default.
+
+**Pick the side by the content.** Right for details and edits, left for navigation and filters, top and bottom for short content that runs the full width, such as a search bar or a notice.
+
+## Behavior
+
+**Slide in from its side.** The sheet fades in and moves 32 px from its edge in 200 ms. That is enough to show where it came from without a long slide across the screen.
+
+**Close the way people expect.** A press outside, Escape, the close button and `SheetClose` all close the sheet.
+
+**Keep focus inside while it is open.** Focus moves to the first field or button in the sheet, and Tab stays inside. When the sheet closes, focus returns to the trigger.
+
+<Callout tone="developer">
+  A sheet is a Base UI Dialog with its own popup. If you set `showCloseButton` to false, keep a
+  `SheetClose` in the footer. Touch screen readers need a button inside the popup to leave it.
+</Callout>
+
+**Scroll the content, not the sheet.** The panel scrolls while the header and the footer stay in place, and a soft fade at the edge shows there is more.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Size',
+      description:
+        'Left and right: up to 448 px wide, and always at least 48 px narrower than the screen. Top and bottom: full width, at least 48 px short of the far edge.',
+    },
+    {
+      name: 'Popup',
+      description:
+        'The popover surface, shadow-lg at 5%, a 1 px edge on the side that faces the page.',
+    },
+    {
+      name: 'Inset',
+      description:
+        'From 640 px: 16 px from the screen edges, radius 18 px (radius-2xl) and an edge all round.',
+    },
+    {
+      name: 'Close button',
+      description: 'A 32 px ghost icon button, 36 px on phones, 8 px from the corner.',
+    },
+    { name: 'Backdrop', description: 'Black at 32% with a small blur (backdrop-blur-sm).' },
+    {
+      name: 'Header, panel, footer',
+      description:
+        '24 px padding, tighter where two parts meet, as in Dialog. Default footer: 16 px top and bottom. Title 20 px bold, description 14 px in muted ink.',
+    },
+    {
+      name: 'Motion',
+      description:
+        '200 ms ease-in-out. Opacity from 0 and a 32 px slide from its side. Reduced motion: opacity only.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the sheet, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="sheet" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. The sheet opens from the right by default. Set `side` on `SheetPopup` for another edge.
+
+<Snippet name="sheet-usage" title="order-details.tsx" highlight={[18]} />
+
+## Anatomy
+
+The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'button',
+    slot: 'sheet-trigger',
+    note: 'in place',
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    note: 'Portal',
+    children: [
+      { tag: 'div', slot: 'sheet-backdrop', note: 'dims the page' },
+      {
+        tag: 'div',
+        slot: 'sheet-viewport',
+        note: 'places the popup at its side',
+        children: [
+          {
+            tag: 'div',
+            slot: 'sheet-popup',
+            note: 'role="dialog"',
+            children: [
+              {
+                tag: 'div',
+                slot: 'sheet-header',
+                children: [
+                  { tag: 'h2', slot: 'sheet-title' },
+                  { tag: 'p', slot: 'sheet-description', note: 'optional' },
+                ],
+              },
+              { tag: 'div', slot: 'sheet-panel', note: 'inside a ScrollArea' },
+              {
+                tag: 'div',
+                slot: 'sheet-footer',
+                children: [{ tag: 'button', slot: 'sheet-close' }],
+              },
+              { tag: 'button', note: 'close button, unless showCloseButton is false' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Trigger.** The Base UI `Dialog.Trigger`. It opens the sheet and gets focus back when the sheet closes.
+- **Backdrop.** Dims the page behind. A press on it closes the sheet.
+- **Viewport.** A full-screen box that places the popup at its side.
+- **Popup.** The Base UI `Dialog.Popup`. It traps focus and carries `role="dialog"`.
+- **Header, panel and footer.** Plain `<div>`s, as in Dialog. The panel scrolls inside a ScrollArea.
+- **Close button.** A ghost icon Button named Close through `aria-label`. It comes last in the popup, so Tab reaches the content first.
+
+## API reference
+
+### Sheet
+
+The root. It renders nothing and holds the open state. It is the Base UI `Dialog.Root`, so it takes the same props as [Dialog](/docs/dialog): `open`, `defaultOpen`, `onOpenChange`, `onOpenChangeComplete`, `modal`, `disablePointerDismissal`, `actionsRef`, `handle`, `triggerId` and `defaultTriggerId`.
+
+### SheetTrigger
+
+The button that opens the sheet. Renders the Base UI `Dialog.Trigger` on a `<button>`. It takes `render`, `nativeButton`, `handle` and `payload`, as `DialogTrigger` does.
+
+### SheetPopup
+
+The sheet itself. Renders the portal, the backdrop, the viewport, the Base UI `Dialog.Popup` on a `<div>` and the close button. Also exported as `SheetContent`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'side',
+      type: "'right' | 'left' | 'top' | 'bottom'",
+      default: "'right'",
+      description: 'The edge the sheet opens from.',
+    },
+    {
+      name: 'variant',
+      type: "'default' | 'inset'",
+      default: "'default'",
+      description:
+        'default sits flush with the edge. inset floats 16 px away from 640 px, with round corners.',
+    },
+    {
+      name: 'showCloseButton',
+      type: 'boolean',
+      default: 'true',
+      description: 'Shows the close button in the top-right corner.',
+    },
+    {
+      name: 'closeProps',
+      type: 'Dialog.Close.Props',
+      description: 'Props for the close button, such as a translated aria-label.',
+    },
+    {
+      name: 'portalProps',
+      type: 'Dialog.Portal.Props',
+      description: 'Props for the portal, such as container or keepMounted.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((openType) => boolean | void | HTMLElement | null)',
+      description:
+        'Where focus goes on open. By default, the first element that takes focus, or the popup itself when opened by touch.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description: 'Where focus goes on close. By default, the trigger.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the popup classes. Set another width here.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'sheet-popup.' },
+    { name: 'data-open, data-closed', description: 'By state.' },
+    { name: 'data-starting-style, data-ending-style', description: 'While the sheet animates.' },
+    {
+      name: 'data-nested, data-nested-dialog-open',
+      description: 'When the sheet sits inside, or holds, another dialog.',
+    },
+  ]}
+/>
+
+### SheetHeader
+
+A `<div>` for the title and the description. Takes `render` and every native `<div>` prop.
+
+### SheetPanel
+
+The content. A `<div>` inside a ScrollArea, so long content scrolls inside the sheet.
+
+<PropsTable
+  rows={[
+    {
+      name: 'scrollFade',
+      type: 'boolean',
+      default: 'true',
+      description: 'Fades the content at an edge while there is more to scroll.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same classes.',
+    },
+  ]}
+/>
+
+### SheetFooter
+
+A `<div>` for the actions. A row from 640 px with the buttons on the right, a stack below with the last button on top.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'bare'",
+      default: "'default'",
+      description: 'default adds a gray band with an edge on top. bare has neither.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element with the same classes.',
+    },
+  ]}
+/>
+
+### SheetTitle and SheetDescription
+
+The Base UI `Dialog.Title` on an `<h2>` and `Dialog.Description` on a `<p>`. They name and describe the popup for screen readers.
+
+### SheetClose
+
+A button that closes the sheet. Renders the Base UI `Dialog.Close` on a `<button>`. Pass `render={<Button />}` to give it a look.
+
+### SheetPortal, SheetBackdrop and SheetViewport
+
+The parts `SheetPopup` renders for you. Use them only to build a popup of your own. `SheetBackdrop` is also exported as `SheetOverlay`.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. sheet-trigger, -backdrop, -viewport, -popup, -header, -panel, -footer, -title, -description and -close.',
+    },
+    { name: 'data-popup-open', description: 'On the trigger while its sheet is open.' },
+    { name: 'data-disabled', description: 'On the trigger and on Close while disabled.' },
+    {
+      name: 'data-open, data-closed',
+      description: 'On the backdrop and the popup, by state.',
+    },
+    {
+      name: 'data-starting-style, data-ending-style',
+      description: 'On the backdrop and the popup while they animate.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Inset
+
+<Example name="sheet-2" />
+
+### Side sheets
+
+<Example name="sheet-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'Drawer', href: '/docs/drawer' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Dialog',
+          href: 'https://base-ui.com/react/components/dialog',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the sheet with its trigger, popup, header, panel, footer, title, description and close parts.',
+    },
+  ]}
+/>

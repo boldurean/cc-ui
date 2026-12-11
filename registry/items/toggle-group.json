@@ -1,0 +1,14 @@
+{
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "Toggle Group",
+  "description": "Keeps a row of related toggles in step, with one or any number on at a time.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style", "@cc/separator", "@cc/toggle"],
+  "files": [
+    {
+      "path": "registry/default/ui/toggle-group.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

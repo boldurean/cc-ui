@@ -1,0 +1,14 @@
+{
+  "name": "group",
+  "type": "registry:ui",
+  "title": "Group",
+  "description": "Joins a few related buttons, inputs and menus into one row that reads as one tool.",
+  "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+  "registryDependencies": ["@cc/style", "@cc/separator"],
+  "files": [
+    {
+      "path": "registry/default/ui/group.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

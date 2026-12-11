@@ -1,0 +1,231 @@
+---
+title: Textarea
+description: A textarea takes text that runs over more than one line.
+---
+
+<Example name="textarea-1" />
+
+People meet textareas when they write more than a few words: a delivery note, a reason for a return, a comment. Every textarea is made of two parts.
+
+- **Frame.** The box with its edge, shadow and focus ring, the same as on an input.
+- **Text.** The native `<textarea>` inside, which grows with what people write.
+
+Every textarea comes in three sizes, which differ in padding and starting height.
+
+## Best practices
+
+**Use a textarea when the answer can run over one line.** A one-line input hides the start of a long sentence as people type. A textarea shows all of it, so people can read back what they wrote.
+
+**Always give it a visible label.** As with an input, the placeholder goes away when people type. Put the textarea in a `Field` with a `FieldLabel`.
+
+**Say how much people may write.** When there is a limit, put it in the description and set `maxLength`, so the browser stops at the limit instead of the server refusing the form.
+
+**Show what is left as people near the limit.** At the limit the box stops taking letters and says nothing, so people think it is stuck. Once they get close, let the description count down, such as 40 characters left.
+
+<Callout tone="important">
+  `maxLength` also cuts a longer paste at the limit, with no message. People who paste a long note
+  lose its end without noticing. Show the count, or check the length with `validate` on the `Field`
+  instead.
+</Callout>
+
+**Let it grow.** The textarea starts at about three lines and grows with the text, so people never scroll inside a small box. In a tight space, cap it with `className="[&_textarea]:max-h-40"`, and the text scrolls inside from there.
+
+## Content
+
+**Use the placeholder for an example.** e.g. Ring the bell at gate 3 shows the kind of note that helps. Rules belong in the description.
+
+**Ask a clear question in the label.** Reason for the return tells people what to write. Comments leaves them to guess.
+
+## Variants
+
+**Pick the size by the space around it.** All three look the same and only change their padding and starting height.
+
+- **Small.** Tighter padding, for a comment box in a dense list.
+- **Default.** For most forms and dialogs.
+- **Large.** More padding, for a form where writing is the main task.
+
+## Behavior
+
+**Grow with the text.** The textarea uses `field-sizing: content`, so it grows one line at a time as people type, in browsers that support it. Elsewhere it keeps its starting height and scrolls.
+
+**Show focus on the frame.** When the textarea has focus, its edge turns to the ring color with a 3 px soft ring around it.
+
+**Show a problem on the frame.** When a `Field` marks the textarea invalid, the edge turns red and the message sits under it.
+
+**Dim what people can't use.** A disabled textarea fades to 64%.
+
+**Grow on small screens.** Below 640 px the text grows to 16 px so iOS never zooms the page, and the starting height grows with it.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Starting height',
+      description: 'Small 68, default 72, large 76 px. Below 640 px: 80, 84 and 88 px.',
+    },
+    { name: 'Frame', description: '1 px input edge, background fill, radius lg, a soft shadow.' },
+    {
+      name: 'Text',
+      description: '14 px. Below 640 px: 16 px. Placeholder in muted foreground at 72%.',
+    },
+    { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
+    { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
+    { name: 'Disabled', description: 'Opacity 64%.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the textarea, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="textarea" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Put the textarea in a field with a label. It joins the field by itself.
+
+<Snippet name="textarea-usage" title="delivery-note.tsx" highlight={[7]} />
+
+## Anatomy
+
+A textarea renders a `<span>` frame with the native `<textarea>` inside. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'span',
+    slot: 'textarea-control',
+    note: 'the frame',
+    children: [{ tag: 'textarea', slot: 'textarea', note: 'Base UI Field.Control' }],
+  }}
+/>
+
+- **Frame.** A `<span>` that draws the edge, the shadow, the focus ring and the invalid state from the textarea inside. `className` goes here.
+- **Text.** A native `<textarea>` rendered through the Base UI `Field.Control`. Base UI has no textarea of its own, so this is how it joins a `Field`: the label, the description and the error are linked with no extra props.
+
+## API reference
+
+### Textarea
+
+The whole component. It takes every native textarea prop too, such as `rows`, `maxLength` and `required`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg' | number",
+      default: "'default'",
+      description:
+        'The padding and starting height. The type takes a number, but the source does not pass it on. Use rows for a line count.',
+    },
+    {
+      name: 'unstyled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Drops the frame: no edge, shadow or ring.',
+    },
+    {
+      name: 'value',
+      type: 'string | number | readonly string[]',
+      description: 'The text, when you control it.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string | number | readonly string[]',
+      description: 'The text it starts with, when you do not control it.',
+    },
+    {
+      name: 'ref',
+      type: 'Ref<HTMLTextAreaElement>',
+      description: 'A ref to the native textarea.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes for the frame, not the textarea.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'Always. textarea-control on the frame, textarea on the textarea.',
+    },
+    { name: 'data-size', description: 'On the frame. sm, default, lg or the number.' },
+    { name: 'data-disabled', description: 'On the textarea, while disabled.' },
+    { name: 'data-valid', description: 'On the textarea, inside a Field, when the text passes.' },
+    { name: 'data-invalid', description: 'On the textarea, inside a Field, when the text fails.' },
+    {
+      name: 'data-touched',
+      description: 'On the textarea, inside a Field, after people have left it.',
+    },
+    {
+      name: 'data-dirty',
+      description: 'On the textarea, inside a Field, after the text has changed.',
+    },
+    { name: 'data-filled', description: 'On the textarea, inside a Field, while it has text.' },
+    { name: 'data-focused', description: 'On the textarea, inside a Field, while it has focus.' },
+  ]}
+/>
+
+## Examples
+
+### Small
+
+<Example name="textarea-2" />
+
+### Large
+
+<Example name="textarea-3" />
+
+### Disabled
+
+<Example name="textarea-4" />
+
+### With a label
+
+<Example name="textarea-5" />
+
+### In a form
+
+<Example name="textarea-6" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Form', href: '/docs/form' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        { label: 'Field', href: 'https://base-ui.com/react/components/field', source: 'Base UI' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the native textarea through Base UI Field.Control.',
+    },
+  ]}
+/>

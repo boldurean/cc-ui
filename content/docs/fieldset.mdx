@@ -1,0 +1,193 @@
+---
+title: Fieldset
+description: A fieldset groups related fields under one heading.
+---
+
+<Example name="fieldset-1" />
+
+People meet fieldsets in long forms, where a heading splits the form into parts they can take one at a time, such as Billing details and Delivery address. A fieldset is made of two parts.
+
+- **Legend.** The heading of the group, in semibold. Screen readers read it when people move into the group.
+- **Fields.** The fields that belong under that heading, each with its own label.
+
+A fieldset is also the frame around a checkbox group or a radio group, where its legend is the question the options answer.
+
+## Best practices
+
+**Group fields that people fill in together.** An address is one thing to people, even though it takes four boxes. A legend above the four tells them where it starts and where it ends.
+
+**Use a fieldset for every checkbox group and radio group.** The legend is the question, and each option is an answer. Without the legend, a screen reader announces Yes with no question in front of it.
+
+**Don't nest fieldsets more than one level.** A group inside a group inside a group turns the form into a tree people have to climb. When a form needs that much structure, split it into steps.
+
+**Tuck rarely used groups away.** A form that shows every option at once buries the few fields most people fill in. Put a group only some people need, such as Customs details, inside a [Collapsible](/docs/collapsible), and keep the common fields in view.
+
+**Disable a whole group at once.** When a choice makes a part of the form not apply, such as Same as billing address, disable its fieldset. Every field inside goes off together, and people see which part no longer counts.
+
+**Keep the reason a group is off in view.** A group that dims for no visible cause looks broken, and a disabled field can't show a tooltip. Put the choice that turns it off right above the legend, so people see why and how to turn it back on.
+
+## Content
+
+**Write the legend as a short noun phrase.** Delivery address, Contact details. People scan the legends to find the part of the form they need.
+
+**Write the legend as a question for a group of options.** Which sites should get the report? The options under it are then the answers.
+
+**Keep the legend different from the labels.** A legend Address above a label Address says the same thing twice. Name the group and let the labels name the parts.
+
+## Behavior
+
+**Name the group for screen readers.** The fieldset points to its legend with `aria-labelledby`, so moving into the first field reads the legend first.
+
+**Pass `disabled` down to every field.** A disabled fieldset disables every Field inside it, and each Field dims its own label and control.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Fieldset',
+      description:
+        'No border, no padding and no layout of its own. Set the layout and the gap with className.',
+    },
+    { name: 'Legend', description: 'Semibold, in the text color.' },
+    { name: 'Disabled', description: 'Every Field inside dims to 64%.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the fieldset, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="fieldset" dependencies={['@base-ui/react']} />
+
+## Usage
+
+Put a legend first and the fields after it. Set the spacing with `className`, because the fieldset has none of its own.
+
+<Snippet name="fieldset-usage" title="delivery-address.tsx" highlight={[6, 7]} />
+
+## Anatomy
+
+A fieldset renders a native `<fieldset>` with a `<div>` legend inside. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'fieldset',
+    slot: 'fieldset',
+    note: 'Base UI Fieldset.Root',
+    children: [
+      { tag: 'div', slot: 'fieldset-legend', note: 'Fieldset.Legend' },
+      { tag: 'Field', slot: 'field', note: 'your fields' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Fieldset.Root` on a native `<fieldset>`. It names itself after the legend and shares its disabled state with every field inside.
+- **Legend.** The Base UI `Fieldset.Legend` on a `<div>`, not a native `<legend>`, so it lays out like any other block.
+
+## API reference
+
+### Fieldset
+
+The group. Renders `Fieldset.Root`, so it takes every Base UI and native fieldset prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Blocks every field inside and dims them.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the fieldset.',
+    },
+    { name: 'className', type: 'string | ((state) => string)', description: 'Extra classes.' },
+  ]}
+/>
+
+### FieldsetLegend
+
+The heading. Renders `Fieldset.Legend` on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element in place of the div.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the semibold text classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description: 'Always. fieldset on the root, fieldset-legend on the legend.',
+    },
+    { name: 'data-disabled', description: 'On both parts, while the fieldset is disabled.' },
+  ]}
+/>
+
+## Examples
+
+Fieldset has one example of its own, at the top of this page. The two below come from the Field page: a fieldset around a checkbox group and around a radio group.
+
+### Around a checkbox group
+
+<Example name="field-13" />
+
+### Around a radio group
+
+<Example name="field-14" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Form', href: '/docs/form' },
+        { label: 'Checkbox group', href: '/docs/checkbox-group' },
+        { label: 'Radio group', href: '/docs/radio-group' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Fieldset',
+          href: 'https://base-ui.com/react/components/fieldset',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on the Base UI Fieldset.',
+    },
+  ]}
+/>

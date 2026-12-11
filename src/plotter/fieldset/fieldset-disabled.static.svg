@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="fieldset-static-cc-fieldset-title" aria-describedby="fieldset-static-cc-fieldset-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="fieldset-static-cc-fieldset-title">One switch for the whole group</title>
+  <desc id="fieldset-static-cc-fieldset-desc">A fieldset drawn flat: a legend and two fields, 24 px apart, inside the fieldset’s box, which draws no edge of its own and is shown dashed. Disabling the fieldset disables every field inside it, and each field dims its label and control to 64%. The legend stays at full strength.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/fieldset.tsx (Fieldset, FieldsetLegend font-semibold) and p-fieldset-1 (flex-col gap-6). Field: label text-sm/4, gap-2, input 36 R10, description text-xs. Disabled: Base UI passes disabled to each Field. FieldLabel data-disabled:opacity-64 and the control’s disabled:opacity-64, so the field draws at the component’s own 0.64, not a Plotter role. The legend has no disabled style. Fieldset 300 px wide. Scale 1 px = 0.9 units. Text drawn as cap line and baseline. Still: enabled. References: the Button hero (64% dim), the Field hero.</metadata>
+  <g>
+    <rect x="137.8" y="104.8" width="284.4" height="230.4" data-plotter-role="hidden" stroke-width="1" opacity="0.32" stroke-dasharray="3 5" />
+    <g>
+      <path d="M145 119.02h106.2" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M145 129.46h106.2" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M145 157.81h54" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M145 166.97h54" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="145" y="176.8" width="270" height="32.4" rx="9" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M156.7 188.41h135" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M156.7 197.57h135" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M145 219.67h176.4" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M145 227.52h176.4" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M145 255.01h39.6" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M145 264.17h39.6" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="145" y="274" width="270" height="32.4" rx="9" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M156.7 285.61h135" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M156.7 294.77h135" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M145 316.87h192.6" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M145 324.72h192.6" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M259.2 133.6H449M423 155.2H449M423 230.8H449M423 252.4H449" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M441 133.6V155.2M441 230.8V252.4M437 137.6l8 -8M437 159.2l8 -8M437 234.8l8 -8M437 256.4l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="449" y="147.9" font-size="10" opacity="0.5" text-anchor="start">24</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="449" y="245.1" font-size="10" opacity="0.5" text-anchor="start">24</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="129" y="126.6" font-size="11" opacity="0.72" text-anchor="end">Legend</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="129" y="196.8" font-size="11" opacity="0.72" text-anchor="end">Field</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="129" y="294" font-size="11" opacity="0.72" text-anchor="end">Field</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="129" y="331.8" font-size="11" opacity="0.72" text-anchor="end">Enabled</text>
+      </g>
+    </g>
+  </g>
+</svg>

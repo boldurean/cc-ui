@@ -1,0 +1,343 @@
+---
+title: Group
+description: A group joins a few related controls into one row, so people read them as one tool.
+---
+
+import { Button } from '../../registry/default/ui/button';
+import { Group, GroupSeparator } from '../../registry/default/ui/group';
+
+<Example name="group-1" />
+
+People meet groups in page headers, toolbars and forms, wherever a few controls work on the same thing. Every group is made of three parts.
+
+- **Group.** The row that joins the controls. It squares the corners where two controls meet, so the row has one outline.
+- **Controls.** The buttons, inputs, selects and menus inside. Each keeps its own look and behavior.
+- **Separators.** Thin lines between the controls. A group needs one between every two.
+
+A group can also hold fixed text, such as https:// in front of an input, and other groups, which it spaces 8 px apart.
+
+## Best practices
+
+**Group controls that act on the same thing.** Files, Media and a menu of more file actions belong together. A group tells people that its controls are one tool, so keep unrelated actions apart.
+
+**Use a group for actions and a toggle group for states.** A button in a group does something once. When the controls turn something on and off, such as bold and italic, use a toggle group, which also knows which one is on.
+
+**Put a separator between every two controls.** The group drops the edges where two controls meet. A separator draws the line back, so people see where one control ends, even between outline buttons.
+
+<DoDont>
+  <Dont>
+    <Group aria-label="Order actions">
+      <Button variant="outline" size="sm">
+        Print
+      </Button>
+      <Button variant="outline" size="sm">
+        Export
+      </Button>
+    </Group>
+  </Dont>
+  <Do>
+    <Group aria-label="Order actions">
+      <Button variant="outline" size="sm">
+        Print
+      </Button>
+      <GroupSeparator />
+      <Button variant="outline" size="sm">
+        Export
+      </Button>
+    </Group>
+  </Do>
+</DoDont>
+
+**Name the group.** Pass `aria-label`, such as File actions. A screen reader says the name when focus enters the group, so people know what the controls are for.
+
+**Keep one variant and one size in a group.** A group reads as one control. When one part is filled and the next is outlined, or one is taller, the row looks broken.
+
+**Keep the main action out of the group.** Save or Book transfer finishes the work, so it stands alone at the end of the row. Joined to Print and Export, it reads as one more everyday action.
+
+**Put fixed text in a group text.** When part of a value never changes, such as https:// or .com, show it next to the input in `GroupText`. People see the whole value but only type the part that changes.
+
+<Callout tone="developer">
+  Render the group text as the input's label with `render={<Label htmlFor="domain" />}`. Pressing
+  the text then puts the cursor in the input.
+</Callout>
+
+## Content
+
+The controls in a group follow their own content rules. The group adds two of its own.
+
+**Write group text as the value reads.** https://, .com, kg. The text is part of the value people build, so write it exactly as it will appear, not as an instruction such as Enter a domain.
+
+**Give every icon button a name.** In a row of icons, people tell them apart by shape alone. Pass `aria-label` to each, and add a tooltip when the icon is not one that everyone knows.
+
+## Variants
+
+A group has no variants of its own. It takes the look of the controls inside it.
+
+- **Horizontal.** The default. Controls sit side by side.
+- **Vertical.** Set `orientation="vertical"` to stack controls, such as zoom in and zoom out on a map. Turn the separators to `orientation="horizontal"`.
+- **Nested.** A group of groups, such as page numbers next to previous and next. The outer group spaces the inner ones 8 px apart.
+
+**Pick the size on the controls.** Give every control in a group the same size. The group follows them.
+
+## Behavior
+
+A group should feel like one control with several keys. It changes how the controls look together, never how each one works.
+
+**Keep every control its own Tab stop.** Tab moves from one control to the next, in reading order. Each button, input or menu answers the keyboard as it would on its own.
+
+**Use a toolbar for a long row.** Eight icon buttons in a group are eight Tab stops, and keyboard users press Tab eight times to get past them. A [toolbar](/docs/toolbar) makes the row one stop, with the arrow keys inside.
+
+**Show the whole focus ring.** The control in focus rises above its neighbors, so its ring is never cut off by the next control.
+
+**Keep the edge whole around a focused input.** When an input, select or number field next to a separator has focus, the separator takes the ring color and moves 1 px. The focus edge then runs unbroken around the field.
+
+**Dim only what people can't use.** A disabled control fades alone. The others in the group keep working.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Joins',
+      description:
+        'Inner corners square, inner edges removed. Outer corners keep the radius of each control.',
+    },
+    {
+      name: 'Separator',
+      description: '1 px line in the input color, the full height of the row.',
+    },
+    {
+      name: 'Separator next to focus',
+      description: 'Takes the ring color beside a focused input, select or number field.',
+    },
+    { name: 'Nested groups', description: '8 px between the inner groups.' },
+    {
+      name: 'Group text',
+      description:
+        'Muted fill, 1 px input edge, muted text, 12 px each side. 16 px text, 14 px from 640 px.',
+    },
+    { name: 'Focus', description: 'The focused control sits above its neighbors.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the group, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="group" dependencies={['@base-ui/react', 'class-variance-authority', 'cn']} />
+
+The CLI adds Separator too. The group separator is built on it.
+
+## Usage
+
+Import the group and the separator. Name the group, and put a separator between every two controls.
+
+<Snippet name="group-usage" title="order-actions.tsx" highlight={[5, 7]} />
+
+## Anatomy
+
+A group renders a `<div role="group">` around your controls. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'group',
+    note: 'role="group"',
+    children: [
+      { tag: 'div', slot: 'group-text', note: 'GroupText, optional' },
+      { tag: 'div', slot: 'separator', note: 'GroupSeparator' },
+      { tag: 'span', slot: 'input-control', note: 'your control, such as Input' },
+      { tag: 'div', slot: 'separator', note: 'GroupSeparator' },
+      { tag: 'button', slot: 'button', note: 'your control' },
+    ],
+  }}
+/>
+
+- **Group.** A `<div role="group">`. It styles its direct children by their `data-slot`, so a control must be a direct child to join the row.
+- **Group text.** A `<div>` with a muted fill. Pass `render` to make it a label.
+- **Separator.** A Separator in the input color. It is drawn only, and Tab skips it.
+- **Controls.** Your buttons, inputs, selects and menu triggers. They keep their own parts and slots.
+
+## API reference
+
+### Group
+
+The row. Renders a `<div role="group">`, so it takes every native div prop too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'Lays the controls across or stacks them.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string',
+      description: 'The name a screen reader says when focus enters the group.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      description: 'The controls, separators, group text and inner groups.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the group classes.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. group on the root.' },
+    {
+      name: 'data-orientation',
+      description: 'Only when you pass orientation. horizontal or vertical.',
+    },
+  ]}
+/>
+
+### GroupSeparator
+
+A thin line between two controls. Renders a Separator.
+
+<PropsTable
+  rows={[
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'vertical'",
+      description: 'The direction of the line. Use horizontal in a vertical group.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description:
+        'Extra classes, merged after the separator classes. Between filled buttons, pass bg-primary/72.',
+    },
+  ]}
+/>
+
+It sets `data-slot="separator"` and `data-orientation`.
+
+### GroupText
+
+Fixed text inside the row, such as https://. Renders a `<div>`, or the element you pass to `render`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element, such as a Label for the input next to it.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      description: 'The text, and an optional icon before it.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes, merged after the group text classes.',
+    },
+  ]}
+/>
+
+It sets `data-slot="group-text"`.
+
+### ButtonGroup
+
+`ButtonGroup`, `ButtonGroupSeparator` and `ButtonGroupText` are the same three parts under the shadcn names. Use them when you move code over from shadcn.
+
+## Examples
+
+### With input
+
+Not here yet. This example copies the address with the `useCopyToClipboard` hook, and this site does not have that hook yet.
+
+### Small size
+
+<Example name="group-3" />
+
+### Large size
+
+<Example name="group-4" />
+
+### With disabled button
+
+<Example name="group-5" />
+
+### With default buttons
+
+Between filled buttons, the separators take the primary color at 72%, so the line shows on the fill.
+
+<Example name="group-6" />
+
+### With start labeled text
+
+<Example name="group-7" />
+
+### With end text
+
+<Example name="group-8" />
+
+### Vertical
+
+<Example name="group-9" />
+
+### Nested groups
+
+<Example name="group-10" />
+
+### With popup
+
+<Example name="group-11" />
+
+### With input group
+
+<Example name="group-12" />
+
+### With menu
+
+<Example name="group-13" />
+
+### With select
+
+<Example name="group-14" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Toggle group', href: '/docs/toggle-group' },
+        { label: 'Input group', href: '/docs/input-group' },
+        { label: 'Separator', href: '/docs/separator' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release.',
+    },
+  ]}
+/>

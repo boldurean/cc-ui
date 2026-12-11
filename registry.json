@@ -1,0 +1,1327 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cc-ui",
+  "homepage": "https://ui.boldurean.com",
+  "items": [
+    {
+      "name": "style",
+      "type": "registry:style",
+      "title": "CC UI theme",
+      "description": "Palette, roles, fonts, radius and motion. The CLI writes them into your CSS file, over the default colors.",
+      "extends": "none",
+      "cssVars": {
+        "theme": {
+          "font-sans": "'Inter Tight', ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "'JetBrains Mono', ui-monospace, monospace",
+          "opacity-disabled": "64%",
+          "radius-sm": "calc(var(--radius) * 0.6)",
+          "radius-md": "calc(var(--radius) * 0.8)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) * 1.4)",
+          "radius-2xl": "calc(var(--radius) * 1.8)",
+          "radius-3xl": "calc(var(--radius) * 2.2)",
+          "radius-4xl": "calc(var(--radius) * 2.6)",
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-loader": "var(--loader)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "ease-out-circ": "cubic-bezier(0.075, 0.82, 0.165, 1)",
+          "animate-skeleton": "skeleton 2s -1s infinite linear",
+          "animate-caret-blink": "caret-blink 1s ease-out infinite",
+          "animate-toast-success-odd": "toast-success-odd 0.32s cubic-bezier(0.5, 1, 0.89, 1)",
+          "animate-toast-success-even": "toast-success-even 0.32s cubic-bezier(0.5, 1, 0.89, 1)",
+          "animate-toast-error-odd": "toast-error-odd 0.28s cubic-bezier(0.5, 1, 0.89, 1)",
+          "animate-toast-error-even": "toast-error-even 0.28s cubic-bezier(0.5, 1, 0.89, 1)",
+          "animate-loader-dot": "cc-loader-dot var(--dot-cycle, 800ms) linear var(--dot-delay, 0ms) infinite",
+          "animate-loader-dot-compact": "cc-loader-dot-compact var(--dot-cycle, 840ms) linear var(--dot-delay, 0ms) infinite",
+          "animate-loader-dot-reduced": "cc-loader-dot-reduced calc(var(--dot-cycle, 800ms) * 3) steps(1, end) calc(var(--dot-delay, 0ms) * 3) infinite"
+        }
+      },
+      "css": {
+        ":root": {
+          "--color-cobalt-50": "#f3f7ff",
+          "--color-cobalt-100": "#e5edff",
+          "--color-cobalt-200": "#cbdbfe",
+          "--color-cobalt-300": "#a5c0fd",
+          "--color-cobalt-400": "#7aa1fd",
+          "--color-cobalt-500": "#527ffb",
+          "--color-cobalt-600": "#3761e0",
+          "--color-cobalt-700": "#2649bf",
+          "--color-cobalt-800": "#0d21a0",
+          "--color-cobalt-900": "#0d2272",
+          "--color-cobalt-950": "#04114c",
+          "--color-azure-50": "#f0f8ff",
+          "--color-azure-100": "#dcf0ff",
+          "--color-azure-200": "#b9e1fe",
+          "--color-azure-300": "#85c9fa",
+          "--color-azure-400": "#49abeb",
+          "--color-azure-500": "#2a92d0",
+          "--color-azure-600": "#0176b0",
+          "--color-azure-700": "#045e8d",
+          "--color-azure-800": "#03476c",
+          "--color-azure-900": "#01314d",
+          "--color-azure-950": "#011d2f",
+          "--color-navy-50": "#f2f7ff",
+          "--color-navy-100": "#e4edfe",
+          "--color-navy-200": "#c9dcfc",
+          "--color-navy-300": "#a7c2f1",
+          "--color-navy-400": "#84a5df",
+          "--color-navy-500": "#6889c5",
+          "--color-navy-600": "#4e6ea8",
+          "--color-navy-700": "#3a578c",
+          "--color-navy-800": "#29416e",
+          "--color-navy-900": "#1a2d50",
+          "--color-navy-950": "#011749",
+          "--color-scarlet-50": "#fff4f3",
+          "--color-scarlet-100": "#fee6e4",
+          "--color-scarlet-200": "#ffcdc8",
+          "--color-scarlet-300": "#fea69f",
+          "--color-scarlet-400": "#fe726e",
+          "--color-scarlet-500": "#f12938",
+          "--color-scarlet-600": "#cd1128",
+          "--color-scarlet-700": "#a7011c",
+          "--color-scarlet-800": "#810113",
+          "--color-scarlet-900": "#5c000a",
+          "--color-scarlet-950": "#3a0104",
+          "--color-danger-300": "#f47b74",
+          "--color-danger-400": "#e5493e",
+          "--color-danger-500": "#dc3a2f",
+          "--color-danger-600": "#ca3027",
+          "--color-danger-700": "#b8261e",
+          "--color-iris-50": "#f6f6ff",
+          "--color-iris-100": "#eceafe",
+          "--color-iris-200": "#d9d5fe",
+          "--color-iris-300": "#bfb6fd",
+          "--color-iris-400": "#a492fe",
+          "--color-iris-500": "#8b6cf7",
+          "--color-iris-600": "#7a59e2",
+          "--color-iris-700": "#5c38b7",
+          "--color-iris-800": "#462493",
+          "--color-iris-900": "#31156d",
+          "--color-iris-950": "#1d0748",
+          "--color-jade-50": "#eefbef",
+          "--color-jade-100": "#dbf5dc",
+          "--color-jade-200": "#b6ebb9",
+          "--color-jade-300": "#87d78e",
+          "--color-jade-400": "#54c664",
+          "--color-jade-500": "#2ba342",
+          "--color-jade-600": "#0f852e",
+          "--color-jade-700": "#026b21",
+          "--color-jade-800": "#015117",
+          "--color-jade-900": "#01390d",
+          "--color-jade-950": "#012206",
+          "--color-ember-50": "#fff4ef",
+          "--color-ember-100": "#ffe8db",
+          "--color-ember-200": "#fecfb6",
+          "--color-ember-300": "#feaa7b",
+          "--color-ember-400": "#ff7900",
+          "--color-ember-500": "#d3650f",
+          "--color-ember-600": "#ab520d",
+          "--color-ember-700": "#8b3f02",
+          "--color-ember-800": "#6a2f01",
+          "--color-ember-900": "#4c1f01",
+          "--color-ember-950": "#2f1101",
+          "--color-citron-50": "#fcf6e8",
+          "--color-citron-100": "#f8ecce",
+          "--color-citron-200": "#f1d99a",
+          "--color-citron-300": "#f2c00c",
+          "--color-citron-400": "#c99f01",
+          "--color-citron-500": "#a7840c",
+          "--color-citron-600": "#876b0b",
+          "--color-citron-700": "#6d5501",
+          "--color-citron-800": "#534001",
+          "--color-citron-900": "#3a2c00",
+          "--color-citron-950": "#231900",
+          "--color-gray-50": "#f6f7f9",
+          "--color-gray-100": "#eff1f4",
+          "--color-gray-200": "#d9dbe0",
+          "--color-gray-300": "#c4c7cc",
+          "--color-gray-400": "#a5a8ab",
+          "--color-gray-500": "#8c8c8f",
+          "--color-gray-600": "#6c6f73",
+          "--color-gray-700": "#585b5f",
+          "--color-gray-800": "#494a4d",
+          "--color-gray-900": "#2a2a2b",
+          "--color-gray-950": "#151618",
+          "--color-cobalt": "var(--color-cobalt-800)",
+          "--color-azure": "var(--color-azure-400)",
+          "--color-navy": "var(--color-navy-950)",
+          "--color-scarlet": "var(--color-scarlet-500)",
+          "--color-iris": "var(--color-iris-600)",
+          "--color-jade": "var(--color-jade-400)",
+          "--color-ember": "var(--color-ember-400)",
+          "--color-citron": "var(--color-citron-300)",
+          "color-scheme": "light",
+          "--radius": "10px",
+          "--background": "#ffffff",
+          "--foreground": "var(--color-gray-900)",
+          "--muted": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+          "--muted-foreground": "color-mix(in srgb, var(--color-gray-600) 90%, var(--color-black))",
+          "--border": "color-mix(in srgb, var(--color-gray-950) 8%, transparent)",
+          "--input": "color-mix(in srgb, var(--color-gray-950) 10%, transparent)",
+          "--ring": "var(--color-azure-500)",
+          "--primary": "var(--color-cobalt-800)",
+          "--primary-foreground": "var(--color-white)",
+          "--secondary": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+          "--secondary-foreground": "var(--foreground)",
+          "--destructive": "var(--color-danger-500)",
+          "--destructive-foreground": "var(--color-danger-700)",
+          "--success": "var(--color-emerald-500)",
+          "--success-foreground": "var(--color-emerald-700)",
+          "--warning": "var(--color-amber-500)",
+          "--warning-foreground": "var(--color-amber-700)",
+          "--info": "var(--color-blue-500)",
+          "--info-foreground": "var(--color-blue-700)",
+          "--loader": "var(--color-cobalt-600)",
+          "--card": "color-mix(in srgb, var(--color-gray-950) 4%, var(--color-white))",
+          "--card-foreground": "var(--foreground)",
+          "--popover": "#ffffff",
+          "--popover-foreground": "var(--foreground)",
+          "--accent": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+          "--accent-foreground": "var(--foreground)",
+          "--sidebar": "color-mix(in srgb, var(--color-gray-950) 4%, var(--color-white))",
+          "--sidebar-foreground": "color-mix(in srgb, var(--foreground) 64%, var(--sidebar))",
+          "--sidebar-primary": "var(--primary)",
+          "--sidebar-primary-foreground": "var(--primary-foreground)",
+          "--sidebar-accent": "color-mix(in srgb, var(--color-gray-950) 4%, transparent)",
+          "--sidebar-accent-foreground": "var(--foreground)",
+          "--sidebar-border": "color-mix(in srgb, var(--color-gray-950) 6%, transparent)",
+          "--sidebar-ring": "var(--ring)"
+        },
+        ".dark": {
+          "color-scheme": "dark",
+          "--background": "var(--color-gray-950)",
+          "--foreground": "var(--color-gray-50)",
+          "--card": "color-mix(in srgb, var(--background) 98%, var(--color-white))",
+          "--card-foreground": "var(--foreground)",
+          "--popover": "color-mix(in srgb, var(--background) 98%, var(--color-white))",
+          "--popover-foreground": "var(--foreground)",
+          "--muted": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+          "--muted-foreground": "var(--color-gray-500)",
+          "--accent": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+          "--accent-foreground": "var(--foreground)",
+          "--border": "color-mix(in srgb, var(--color-white) 6%, transparent)",
+          "--input": "color-mix(in srgb, var(--color-white) 8%, transparent)",
+          "--ring": "var(--color-azure-400)",
+          "--primary": "var(--color-gray-50)",
+          "--primary-foreground": "var(--color-navy-950)",
+          "--secondary": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+          "--secondary-foreground": "var(--foreground)",
+          "--destructive": "var(--color-danger-500)",
+          "--destructive-foreground": "var(--color-danger-300)",
+          "--success": "var(--color-emerald-500)",
+          "--success-foreground": "var(--color-emerald-400)",
+          "--warning": "var(--color-amber-500)",
+          "--warning-foreground": "var(--color-amber-400)",
+          "--info": "var(--color-blue-500)",
+          "--info-foreground": "var(--color-blue-400)",
+          "--loader": "var(--color-cobalt-400)",
+          "--sidebar": "color-mix(in srgb, var(--color-gray-950) 80%, var(--color-black))",
+          "--sidebar-foreground": "color-mix(in srgb, var(--foreground) 64%, var(--sidebar))",
+          "--sidebar-accent": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+          "--sidebar-border": "color-mix(in srgb, var(--color-white) 5%, transparent)"
+        },
+        "@keyframes cc-loader-dot": {
+          "0%": {
+            "opacity": "1"
+          },
+          "24%": {
+            "opacity": "1",
+            "animation-timing-function": "cubic-bezier(0.45, 0, 0.55, 1)"
+          },
+          "54%": {
+            "opacity": "0"
+          },
+          "100%": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes cc-loader-dot-compact": {
+          "0%": {
+            "opacity": "1"
+          },
+          "26%": {
+            "opacity": "1",
+            "animation-timing-function": "cubic-bezier(0.45, 0, 0.55, 1)"
+          },
+          "38%": {
+            "opacity": "0"
+          },
+          "100%": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes cc-loader-dot-reduced": {
+          "0%": {
+            "opacity": "1"
+          },
+          "35%": {
+            "opacity": "0"
+          },
+          "100%": {
+            "opacity": "0"
+          }
+        },
+        "@layer base": {
+          "*, ::after, ::before, ::backdrop, ::file-selector-button": {
+            "border-color": "var(--color-border)"
+          }
+        },
+        "@keyframes skeleton": {
+          "to": {
+            "background-position": "-200% 0"
+          }
+        },
+        "@keyframes caret-blink": {
+          "0%, 70%, to": {
+            "opacity": "1"
+          },
+          "20%, 50%": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes toast-success-odd": {
+          "0%, 100%": {
+            "scale": "1"
+          },
+          "30%": {
+            "scale": "1.025"
+          },
+          "60%": {
+            "scale": "0.99"
+          }
+        },
+        "@keyframes toast-success-even": {
+          "0%, 100%": {
+            "scale": "1"
+          },
+          "30%": {
+            "scale": "1.025"
+          },
+          "60%": {
+            "scale": "0.99"
+          }
+        },
+        "@keyframes toast-error-odd": {
+          "0%, 100%": {
+            "translate": "0 0"
+          },
+          "25%, 75%": {
+            "translate": "-3px 0"
+          },
+          "50%": {
+            "translate": "3px 0"
+          }
+        },
+        "@keyframes toast-error-even": {
+          "0%, 100%": {
+            "translate": "0 0"
+          },
+          "25%, 75%": {
+            "translate": "-3px 0"
+          },
+          "50%": {
+            "translate": "3px 0"
+          }
+        }
+      }
+    },
+    {
+      "name": "engine",
+      "type": "registry:lib",
+      "title": "Engine adapter",
+      "description": "The one place CC UI components reach their behavior engine (Base UI today).",
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/default/lib/engine.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "Joins class names and resolves Tailwind conflicts.",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/default/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "useMediaQuery",
+      "description": "Tracks whether a CSS media query matches, for components that change shape on small screens.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "An accordion stacks sections under headings, so people open only the ones they need.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "An alert tells people about something that matters on the page they are on.",
+      "dependencies": ["class-variance-authority", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "An alert dialog stops the work and asks people to confirm an action before it happens.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "An autocomplete suggests matches while people type, and still takes any text they write.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/input.json",
+        "https://ui.boldurean.com/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Shows who a person is with their photo or initials, alone or in an overlapping group.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Names the state of something in a word or a number, in eight tones and three sizes.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "A breadcrumb shows where a page sits in the site and leads back up in one click.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Starts an action. Seven variants, three sizes and a pending state.",
+      "dependencies": ["class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/engine.json",
+        "https://ui.boldurean.com/r/loader.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Shows a month as a grid to pick one day, several days or a range, built on DayPicker.",
+      "dependencies": ["@daypicker/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Keeps the content and actions about one thing together on one surface, alone or grouped in a frame.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Turns one option on or off, with a mixed state for a parent of a group.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "Keeps a list of related checkboxes in one value, with an optional parent box that turns them all on or off.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A collapsible hides extra content behind a button until people ask for it.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A combobox lets people find and pick items from a long list by typing a few letters.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/input.json",
+        "https://ui.boldurean.com/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A command palette lets people type to find a page or an action and run it from the keyboard.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/autocomplete.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A context menu opens at the pointer on a right click or a long press, with actions for the thing under it.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A dialog opens a short task over the page and returns people to it when they finish.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/button.json",
+        "https://ui.boldurean.com/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A drawer slides a panel in from the edge of the screen, and a swipe sends it back.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/button.json",
+        "https://ui.boldurean.com/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Tells people why a list or a page is empty and what to do next.",
+      "dependencies": ["class-variance-authority", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Ties a label, a hint and an error message to one form control.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Groups related fields under one legend, and can disable them all at once.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/fieldset.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Checks every field on submit, focuses the first error and shows server errors on their fields.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "frame",
+      "type": "registry:ui",
+      "title": "Frame",
+      "description": "Sets a section apart on a tinted ground, with its header outside and its content in white panels.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "group",
+      "type": "registry:ui",
+      "title": "Group",
+      "description": "Joins a few related buttons, inputs and menus into one row that reads as one tool.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Takes one line of text, in three sizes, and joins a Field by itself.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "An input group joins an input with the icons, text and buttons that belong to it, in one frame.",
+      "dependencies": ["class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/input.json",
+        "https://ui.boldurean.com/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Shows people which key to press, alone or as a shortcut.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Names a control, so people know what to enter or choose.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Paper Loader",
+      "description": "An implementation of the Paper Loader: two rows of dots that shimmer. Compact for small places, strip for containers.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A menu opens a short list of actions or settings from a button, so they stay out of the way until people need them.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A meter shows how much of something there is, as a bar filled between a low and a high value.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "A navigation menu groups the links of a site under a few headings, with one panel that moves between them.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number field takes a number that people type, or nudge up and down with buttons.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP Field",
+      "description": "An OTP field takes a short one-time code, one character to a box.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pagination splits a long list into pages and lets people move between them.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A popover opens a small panel next to a button, for a quick task that keeps the page in view.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "A preview card shows a glimpse of what is behind a link while the pointer rests on it.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A progress bar shows how far a task has come and how much is left.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Lets people pick exactly one option from a short list, with arrow keys between the options.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scroll area lets content scroll inside a fixed space, with a thin scrollbar that shows only while people use it.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "A segmented control shows a few related choices side by side, with a white thumb on the one that is on.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A select lets people pick one option from a short list that opens over the page.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn", "lucide-react"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Divides content into groups with a thin line that screen readers announce.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A sheet slides a full-height panel over the side of the page, for details or a task that needs room.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/button.json",
+        "https://ui.boldurean.com/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A sidebar holds the main navigation of an app. It collapses to icons or slides away, and turns into a sheet on phones.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/button.json",
+        "https://ui.boldurean.com/r/input.json",
+        "https://ui.boldurean.com/r/scroll-area.json",
+        "https://ui.boldurean.com/r/separator.json",
+        "https://ui.boldurean.com/r/sheet.json",
+        "https://ui.boldurean.com/r/skeleton.json",
+        "https://ui.boldurean.com/r/tooltip.json",
+        "https://ui.boldurean.com/r/use-media-query.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Holds the shape of content while it loads, with a soft shimmer that moves across every block at once.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A slider sets a value inside a range when people drag a handle along a track.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Shows that something is working when you cannot tell how long it will take. It draws the compact Paper Loader.",
+      "dependencies": ["cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/loader.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns a setting on or off at once, with a thumb that slides and a size set by one CSS variable.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A table lines up records in rows and columns, so people can scan and compare them.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs split related content into panels and show one at a time, so people switch without leaving the page.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Takes text over several lines, grows as people write, and joins a Field by itself.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A toast confirms an action with a short message that slides in and leaves on its own.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed until people press it again, for a format or view that is on or off.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Keeps a row of related toggles in step, with one or any number on at a time.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/style.json",
+        "https://ui.boldurean.com/r/separator.json",
+        "https://ui.boldurean.com/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A toolbar groups the controls for one area in a single bar that people move through with the arrow keys.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A tooltip names a control when the pointer rests on it or the keyboard moves to it.",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://ui.boldurean.com/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ui",
+      "type": "registry:ui",
+      "title": "All components",
+      "description": "Every CC UI component, with the theme and the helpers they use.",
+      "registryDependencies": [
+        "https://ui.boldurean.com/r/accordion.json",
+        "https://ui.boldurean.com/r/alert-dialog.json",
+        "https://ui.boldurean.com/r/alert.json",
+        "https://ui.boldurean.com/r/autocomplete.json",
+        "https://ui.boldurean.com/r/avatar.json",
+        "https://ui.boldurean.com/r/badge.json",
+        "https://ui.boldurean.com/r/breadcrumb.json",
+        "https://ui.boldurean.com/r/button.json",
+        "https://ui.boldurean.com/r/calendar.json",
+        "https://ui.boldurean.com/r/card.json",
+        "https://ui.boldurean.com/r/checkbox-group.json",
+        "https://ui.boldurean.com/r/checkbox.json",
+        "https://ui.boldurean.com/r/collapsible.json",
+        "https://ui.boldurean.com/r/combobox.json",
+        "https://ui.boldurean.com/r/command.json",
+        "https://ui.boldurean.com/r/context-menu.json",
+        "https://ui.boldurean.com/r/dialog.json",
+        "https://ui.boldurean.com/r/drawer.json",
+        "https://ui.boldurean.com/r/empty.json",
+        "https://ui.boldurean.com/r/field.json",
+        "https://ui.boldurean.com/r/fieldset.json",
+        "https://ui.boldurean.com/r/form.json",
+        "https://ui.boldurean.com/r/frame.json",
+        "https://ui.boldurean.com/r/group.json",
+        "https://ui.boldurean.com/r/input-group.json",
+        "https://ui.boldurean.com/r/input.json",
+        "https://ui.boldurean.com/r/kbd.json",
+        "https://ui.boldurean.com/r/label.json",
+        "https://ui.boldurean.com/r/loader.json",
+        "https://ui.boldurean.com/r/menu.json",
+        "https://ui.boldurean.com/r/meter.json",
+        "https://ui.boldurean.com/r/navigation-menu.json",
+        "https://ui.boldurean.com/r/number-field.json",
+        "https://ui.boldurean.com/r/otp-field.json",
+        "https://ui.boldurean.com/r/pagination.json",
+        "https://ui.boldurean.com/r/popover.json",
+        "https://ui.boldurean.com/r/preview-card.json",
+        "https://ui.boldurean.com/r/progress.json",
+        "https://ui.boldurean.com/r/radio-group.json",
+        "https://ui.boldurean.com/r/scroll-area.json",
+        "https://ui.boldurean.com/r/segmented-control.json",
+        "https://ui.boldurean.com/r/select.json",
+        "https://ui.boldurean.com/r/separator.json",
+        "https://ui.boldurean.com/r/sheet.json",
+        "https://ui.boldurean.com/r/sidebar.json",
+        "https://ui.boldurean.com/r/skeleton.json",
+        "https://ui.boldurean.com/r/slider.json",
+        "https://ui.boldurean.com/r/spinner.json",
+        "https://ui.boldurean.com/r/switch.json",
+        "https://ui.boldurean.com/r/table.json",
+        "https://ui.boldurean.com/r/tabs.json",
+        "https://ui.boldurean.com/r/textarea.json",
+        "https://ui.boldurean.com/r/toast.json",
+        "https://ui.boldurean.com/r/toggle-group.json",
+        "https://ui.boldurean.com/r/toggle.json",
+        "https://ui.boldurean.com/r/toolbar.json",
+        "https://ui.boldurean.com/r/tooltip.json"
+      ]
+    }
+  ]
+}

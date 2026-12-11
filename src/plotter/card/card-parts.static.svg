@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="card-static-cc-card-title" aria-describedby="card-static-cc-card-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="card-static-cc-card-title">Everything inside belongs to one thing</title>
+  <desc id="card-static-cc-card-desc">A card drawn flat, Create project. Its header holds the title and a description, its panel holds the content, a Name field, and its footer holds the action that finishes the task, Create. People fill in the panel and press Create: one task, in one card.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/card.tsx and the page anatomy (header, panel, footer): rounded-2xl (R18), 1 px border, p-6 sections. The field inside is a stand-in for the panel’s content. Brackets name the three parts. Still: the card with its parts named.</metadata>
+  <g>
+    <g>
+      <rect x="150" y="130" width="260" height="182" rx="18" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="174" y="166" font-size="12" opacity="0.72" text-anchor="start">Create project</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="174" y="184" font-size="10" opacity="0.5" text-anchor="start">Start a project for your team.</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="174" y="213" font-size="10" opacity="0.72" text-anchor="start">Name</text>
+      </g>
+      <rect x="174" y="220" width="212" height="28" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <rect x="322" y="270" width="64" height="28" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="354" y="287.5" font-size="10" opacity="0.72" text-anchor="middle">Create</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="184" y="237.5" font-size="10" opacity="0.5" text-anchor="start">Project name</text>
+      </g>
+    </g>
+    <g>
+      <path d="M158 198H414M158 258H414" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M418 132H423V196H418" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="430" y="167.5" font-size="10" opacity="0.5" text-anchor="start">Header</text>
+      </g>
+      <path d="M418 200H423V256H418" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="430" y="231.5" font-size="10" opacity="0.5" text-anchor="start">Panel</text>
+      </g>
+      <path d="M418 260H423V310H418" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="430" y="288.5" font-size="10" opacity="0.5" text-anchor="start">Footer</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="140" y="165.5" font-size="10" opacity="0.5" text-anchor="end">Title</text>
+      </g>
+      <path d="M144 162H170" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="140" y="184.5" font-size="10" opacity="0.5" text-anchor="end">Description</text>
+      </g>
+      <path d="M144 181H170" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+  </g>
+</svg>

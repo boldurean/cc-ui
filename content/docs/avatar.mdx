@@ -1,0 +1,356 @@
+---
+title: Avatar
+description: An avatar shows who a person is, with their photo or their initials.
+---
+
+import { Avatar, AvatarFallback } from '../../registry/default/ui/avatar';
+
+<Example name="avatar-1" />
+
+People meet avatars next to comments, in assignee fields, in account menus and in team lists. Every avatar is made of up to three parts.
+
+- **Image.** The person's photo. It appears only once it has loaded.
+- **Fallback.** Initials or an icon. It holds the place while the photo loads, when it fails, and when there is no photo.
+- **Group.** Several avatars that overlap, for a team or the people on a task. A count of the rest can end it.
+
+Every avatar takes its size from one value, `--avatar-size`. It is 32 px by default.
+
+## Best practices
+
+**Always give a fallback.** Photos fail: a slow network, a deleted file, a person who never set one. Without a fallback the avatar is an empty space, and people cannot tell who it stands for.
+
+**Show the name next to the avatar when the person matters.** A small photo is a hint, not a proof. Two people can share initials, and a face at 24 px is hard to tell apart. In an assignee field or an approval list, the name next to it removes the doubt.
+
+<DoDont>
+  <Dont>
+    <Avatar>
+      <AvatarFallback>LT</AvatarFallback>
+    </Avatar>
+  </Dont>
+  <Do>
+    <span className="flex items-center gap-2 text-sm">
+      <Avatar>
+        <AvatarFallback>LT</AvatarFallback>
+      </Avatar>
+      Luke Tracy
+    </span>
+  </Do>
+</DoDont>
+
+**Size the group, not each avatar.** The cut that separates avatars in a group is placed from the group's size. An avatar sized on its own lands in the wrong place, and the cut slices into its face.
+
+**Put a status dot on the avatar that stays whole.** In a group every clipped avatar crops what sits on it, so a dot there loses its edge. Keep the dot on the first avatar, or on the last one with `topmost="last"`.
+
+**Make a group one control, not a row of links.** The faces overlap by almost a third, so a press near an edge lands on the neighbor. Let the whole group, or its count, open the list of people, with their names.
+
+## Content
+
+People read an avatar in a glance, so the words around it carry the detail.
+
+**Write the person's name as the image alt.** A screen reader reads the alt as the avatar's name. Luke Tracy says who it is. User avatar or Profile picture says nothing.
+
+**Leave the alt empty when the name sits beside it.** A screen reader would read the name twice, once for the photo and once for the text. The name next to it already says who it is.
+
+<Callout tone="developer">
+  Set `alt=""` on `AvatarImage` and `aria-hidden="true"` on `Avatar` when the name is beside it. The
+  fallback is text, so without `aria-hidden` the initials are read out whenever there is no photo
+  yet.
+</Callout>
+
+**Use two initials.** The first letters of the first and last name, in capitals. One letter is too vague, and three crowd the circle at small sizes.
+
+**Keep the fallback icon neutral.** When there are no initials, use a plain person shape. An icon with a hairstyle or a tie guesses who the person is, and often guesses wrong.
+
+**Name an avatar that acts.** An avatar that is a button or a link needs an accessible name. The image alt gives one. A fallback-only avatar has none, so add `aria-label`.
+
+**End a long group with a count.** Show a few faces and then +2 or +12. People only need to see who is there at a glance, and the count says how many more there are.
+
+## Variants
+
+An avatar has no variant prop. It changes in three ways: size, shape and group order.
+
+- **Size.** Set `--avatar-size` on the avatar, on a group or on any parent. The initials, the overlap and the gap follow it, so one value keeps them in proportion. The Sizes example uses 16, 24, 32, 40 and 48 px.
+- **Shape.** Round by default. Pass a radius class such as `rounded-md` for a rounded square. Prefer the circle for people, and the rounded square for a team, a company or an app, so people can tell the two apart.
+- **Group order.** By default the first avatar sits on top. Set `topmost="last"` when the newest person joins at the end of the row.
+
+## Behavior
+
+An avatar should never show a broken picture or make the row around it move.
+
+**Show the photo only when it is ready.** The image joins the page only after it has loaded, so people never see a half-drawn photo or a broken image icon. The fallback holds the place until then, and nothing moves when the photo arrives.
+
+<Callout tone="developer">
+  With `keepMounted`, the `<img>` stays in the page and loads in place, for `loading="lazy"` and
+  optimized image components. It stays invisible while it loads or after it fails, and the fallback
+  shows through.
+</Callout>
+
+**Wait a moment before initials on fast networks.** When most photos load right away, the initials flash for a split second before the face. Consider a `delay` on the fallback, in milliseconds, so the initials only appear when the photo is really slow.
+
+**Keep a clear gap between grouped avatars.** Each avatar in a group is cut by a circle mask, so the gap is real transparency, not a ring in the page color. It stays right on photos, gradients and tinted panels. The overlap is 30% of the size and the gap is one sixteenth of it.
+
+**Move the initials out of the cut.** On a clipped avatar the initials shift away from the cut edge, so the letters stay whole and read as centered.
+
+<Callout>
+  Chrome and Edge 111 to 119 have no `mask-composite`. There, grouped avatars simply overlap with no
+  gap. Nothing else changes.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Size',
+      description: '--avatar-size, 32 px by default. A size-* class resizes the box only.',
+    },
+    { name: 'Initials', description: '37.5% of the size, medium weight, line height 1.' },
+    { name: 'Shape', description: 'A full circle. The image and the fallback inherit the radius.' },
+    {
+      name: 'Fallback fill',
+      description:
+        'The border color. The group count has the same fill, with its label in the muted text color.',
+    },
+    {
+      name: 'Group',
+      description:
+        'Overlap 30% of the size, gap one sixteenth of it, initials nudged by 30% of overlap plus gap.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the avatar, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="avatar" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts and give the image the person's name as `alt`.
+
+<Snippet name="avatar-usage" title="assignee.tsx" highlight={[7]} />
+
+## Anatomy
+
+An avatar renders one `<span>` with the image and the fallback inside. A group is a `<div>` around avatars. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'span',
+    slot: 'avatar',
+    note: 'Base UI Avatar.Root',
+    children: [
+      { tag: 'img', slot: 'avatar-image', note: 'once the photo has loaded' },
+      { tag: 'span', slot: 'avatar-fallback', note: 'until then' },
+    ],
+  }}
+/>
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'avatar-group',
+    note: 'AvatarGroup',
+    children: [
+      { tag: 'span', slot: 'avatar', note: 'one per person' },
+      { tag: 'span', slot: 'avatar-group-count', note: 'optional, last' },
+    ],
+  }}
+/>
+
+- **Root.** The Base UI `Avatar.Root` on a `<span>`. It tracks whether the photo has loaded and tells the image and the fallback.
+- **Image.** The Base UI `Avatar.Image`. By default it preloads the photo and renders the `<img>` only once it has loaded.
+- **Fallback.** The Base UI `Avatar.Fallback`. Your initials or icon. Base UI removes it once the photo has loaded.
+- **Group.** A plain `<div>` that overlaps its children and cuts the gap between them.
+- **Count.** An avatar with only a fallback, sized and cut like its neighbors.
+
+## API reference
+
+### Avatar
+
+The root. Renders the Base UI `Avatar.Root` on a `<span>`, round and sized from `--avatar-size`. It adds no props of its own, so every Base UI prop passes through.
+
+<PropsTable
+  rows={[
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description:
+        'Renders another element, such as a button or a link, so the avatar acts. It then needs an accessible name.',
+    },
+    {
+      name: 'className',
+      type: 'string | ((state) => string)',
+      description: 'Extra classes, merged after the avatar classes. Set --avatar-size here.',
+    },
+  ]}
+/>
+
+### AvatarImage
+
+The photo. Renders the Base UI `Avatar.Image` on an `<img>` and takes every native image prop.
+
+<PropsTable
+  rows={[
+    { name: 'src', type: 'string', description: 'The photo address.' },
+    {
+      name: 'alt',
+      type: 'string',
+      description: "The person's name. A screen reader reads it as the avatar's name.",
+    },
+    {
+      name: 'keepMounted',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Keeps the <img> in the page and loads it in place, for loading="lazy" and optimized image components.',
+    },
+    {
+      name: 'onLoadingStatusChange',
+      type: '(status: ImageLoadingStatus) => void',
+      description: "Runs when the status changes to 'idle', 'loading', 'loaded' or 'error'.",
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. avatar-image.' },
+    { name: 'data-loading', description: 'While the photo loads. Only with keepMounted.' },
+    { name: 'data-error', description: 'When the photo failed. Only with keepMounted.' },
+    { name: 'data-starting-style', description: 'While the image animates in. Set by Base UI.' },
+    { name: 'data-ending-style', description: 'While the image animates out. Set by Base UI.' },
+  ]}
+/>
+
+### AvatarFallback
+
+What shows without a photo. Renders the Base UI `Avatar.Fallback` on a `<span>`. It inherits its font size from the avatar, so it scales on its own.
+
+<PropsTable
+  rows={[
+    {
+      name: 'delay',
+      type: 'number',
+      default: '0',
+      description: 'Milliseconds to wait before the fallback appears.',
+    },
+    { name: 'children', type: 'ReactNode', description: 'Initials or an icon.' },
+  ]}
+/>
+
+### AvatarGroup
+
+Overlapping avatars. Renders a `<div>` and takes every native `<div>` prop. All avatars inside must share one size, set on the group.
+
+<PropsTable
+  rows={[
+    {
+      name: 'topmost',
+      type: "'first' | 'last'",
+      default: "'first'",
+      description: 'Which end of the stack stays a whole circle.',
+    },
+  ]}
+/>
+
+Four custom properties set the layout. All of them inherit, so you can set them on any parent.
+
+<AttributesTable
+  columns={['Property', 'Default']}
+  rows={[
+    { name: '--avatar-size', description: '32 px. The size of every avatar inside.' },
+    {
+      name: '--avatar-overlap',
+      description: '30% of the size. How far each avatar sits over the one before.',
+    },
+    {
+      name: '--avatar-gap',
+      description: 'One sixteenth of the size. The clear gap between avatars.',
+    },
+    {
+      name: '--avatar-nudge',
+      description:
+        '30% of overlap plus gap. How far the initials move out of the cut. Set 0 to center them.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. avatar-group.' },
+    { name: 'data-topmost', description: 'Always. first or last.' },
+  ]}
+/>
+
+### AvatarGroupCount
+
+The +N chip at the end of a group. It is an avatar with only a fallback, so it is sized, overlapped and cut like its neighbors. It takes the same props as Avatar, and `children` is the label.
+
+### AvatarPrimitive
+
+The Base UI `Avatar` namespace, exported as is, for parts you want to build yourself.
+
+## Examples
+
+### Sizes
+
+Each avatar here sets its own `--avatar-size`, from 16 to 48 px. One value on a parent sizes every avatar inside it.
+
+<Example name="avatar-3" />
+
+### Fallback only
+
+<Example name="avatar-2" />
+
+### Different radius
+
+<Example name="avatar-4" />
+
+### Group
+
+<Example name="avatar-5" />
+
+### Last avatar on top
+
+Set `topmost="last"` so the last avatar stays whole, the usual order when people join at the end.
+
+<Example name="avatar-16" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Avatar',
+          href: 'https://base-ui.com/react/components/avatar',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: Avatar, AvatarImage, AvatarFallback, AvatarGroup and AvatarGroupCount.',
+    },
+  ]}
+/>

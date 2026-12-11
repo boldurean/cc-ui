@@ -1,0 +1,22 @@
+node_modules
+.DS_Store
+.cache
+.output
+.nitro
+.tanstack
+.source
+dist
+implementation-notes.md
+.pnpm-store
+tmp
+public/_tmp
+*.mov
+# Reference documents stay local.
+*.pdf
+.wrangler
+.dev.vars*
+
+!.dev.vars.example
+.env*
+!.env.example
+.cloudflare/

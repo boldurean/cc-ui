@@ -1,0 +1,14 @@
+{
+  "name": "autocomplete",
+  "type": "registry:ui",
+  "title": "Autocomplete",
+  "description": "An autocomplete suggests matches while people type, and still takes any text they write.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/input", "@cc/scroll-area"],
+  "files": [
+    {
+      "path": "registry/default/ui/autocomplete.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

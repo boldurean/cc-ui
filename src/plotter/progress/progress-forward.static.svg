@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="progress-static-cc-progress-title" aria-describedby="progress-static-cc-progress-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="progress-static-cc-progress-title">Forward only</title>
+  <desc id="progress-static-cc-progress-desc">A progress bar drawn flat, Export data. Each new value slides the indicator forward in 500 ms: 25, 50, 75, then done. It never shrinks. When the task is complete, a new task starts on a new bar rather than a bar that moves back.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/progress.tsx (Base UI Progress. The indicator width follows the value with a 500 ms transition. Data-complete at max) and the page rule: never move the bar backwards. Track 300 × 8 px. Holds of 1.2 s and slides of 0.5 s, the real slide time. Fill drawn as the region highlight with a primary end edge. Scale 1 px = 1.3 units. Still: done. References: the Meter hero (the same track, a value that can go both ways).</metadata>
+  <g>
+    <rect x="85" y="222" width="390" height="10.4" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <g>
+      <rect x="85" y="222" width="390" height="10.4" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+    </g>
+    <g>
+      <path d="M475 222V232.4" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="85" y="208" font-size="11" opacity="0.72" text-anchor="start">Export data</text>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="475" y="208" font-size="11" opacity="0.72" text-anchor="end">Done</text>
+      </g>
+    </g>
+    <path d="M182.5 238.4V246.4M280 238.4V246.4M377.5 238.4V246.4" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="182.5" y="260.4" font-size="10" opacity="0.5" text-anchor="middle">25</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="260.4" font-size="10" opacity="0.5" text-anchor="middle">50</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="377.5" y="260.4" font-size="10" opacity="0.5" text-anchor="middle">75</text>
+      </g>
+    </g>
+    <g>
+      <path d="M85 238.4V250.4M475 238.4V250.4" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="79" y="250.4" font-size="10" opacity="0.5" text-anchor="end">0</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="481" y="250.4" font-size="10" opacity="0.5" text-anchor="start">100</text>
+      </g>
+    </g>
+    <g>
+      <path d="M188.5 278.4H377.5" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" />
+      <path d="M373.26 274.16L377.5 278.4L373.26 282.64" data-plotter-role="transfer" stroke-width="1" opacity="0.32" stroke-dasharray="4 6" style="stroke-dasharray:none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="296.4" font-size="11" opacity="0.72" text-anchor="middle">Only forward</text>
+      </g>
+    </g>
+    <g>
+      <path d="M483 222H505M483 232.4H505" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M497 222V232.4M493 226l8 -8M493 236.4l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="505" y="230.7" font-size="10" opacity="0.5" text-anchor="start">8</text>
+      </g>
+    </g>
+    <g>
+      <path d="M85 258.4V330.4M475 258.4V330.4" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M85 322.4H267.6M292.4 322.4H475M81 326.4l8 -8M471 326.4l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="325.9" font-size="10" opacity="0.5" text-anchor="middle">300</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="meter-static-cc-meter-title" aria-describedby="meter-static-cc-meter-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="meter-static-cc-meter-title">The fill is the value’s place in the range</title>
+  <desc id="meter-static-cc-meter-desc">A meter drawn flat, Bandwidth, with a real range of 500 to 1000 Mbps. The indicator fills the value’s place in that range, (value − 500) ÷ (1000 − 500) of the track: 700 Mbps fills 40%, 900 fills 80%. The bar slides to its new length, and the number always agrees with it.</desc>
+  <metadata>Mode: geometric construction of a UI component, plan view. Source: registry/default/ui/meter.tsx (Base UI Meter with min and max. Track h-2 overflow-hidden bg-input. The indicator width is the value’s share of the range. 500 ms transition, slowed here). Track 300 × 8 px, drawn square-ended as in the source. Fill drawn as the region highlight with a primary end edge. Scale 1 px = 1.3 units. Still: 700 Mbps. References: TIM-04 The shape of a time slot (proportional lengths with restrained labels).</metadata>
+  <g>
+    <g>
+      <path d="M483 214H505M483 224.4H505" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M497 214V224.4M493 218l8 -8M493 228.4l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="505" y="222.7" font-size="10" opacity="0.5" text-anchor="start">8</text>
+      </g>
+    </g>
+    <rect x="85" y="214" width="390" height="10.4" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    <g>
+      <rect x="85" y="214" width="156" height="10.4" fill="#011749" fill-opacity="0.055" stroke="none" data-plotter-fill="highlight" />
+    </g>
+    <g>
+      <path d="M241 214V224.4" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+    </g>
+    <g>
+      <path d="M85 232.4V242.4M280 232.4V242.4M475 232.4V242.4" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M124 232.4V236.4M163 232.4V236.4M202 232.4V236.4M241 232.4V236.4M319 232.4V236.4M358 232.4V236.4M397 232.4V236.4M436 232.4V236.4" data-plotter-role="grid" stroke-width="1" opacity="0.06" stroke-dasharray="none" />
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="85" y="254.4" font-size="10" opacity="0.5" text-anchor="middle">500</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="254.4" font-size="10" opacity="0.5" text-anchor="middle">750</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="475" y="254.4" font-size="10" opacity="0.5" text-anchor="middle">1000</text>
+      </g>
+    </g>
+    <g fill="#011749" stroke="none">
+      <text x="85" y="200" font-size="11" opacity="0.72" text-anchor="start">Bandwidth</text>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="475" y="200" font-size="11" opacity="0.72" text-anchor="end">700 Mbps</text>
+      </g>
+      <path d="M85 180V172M241 206V172" data-plotter-role="guide" stroke-width="1" opacity="0.14" stroke-dasharray="none" />
+      <path d="M85 178H241M81 182l8 -8M237 182l8 -8" data-plotter-role="dimension" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="163" y="172" font-size="10" opacity="0.5" text-anchor="middle">40%</text>
+      </g>
+      <path d="M241 244.4V268.4" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="241" y="280.4" font-size="10" opacity="0.5" text-anchor="middle">(700 − 500) ÷ (1000 − 500)</text>
+      </g>
+    </g>
+  </g>
+</svg>

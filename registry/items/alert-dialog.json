@@ -1,0 +1,14 @@
+{
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "Alert Dialog",
+  "description": "An alert dialog stops the work and asks people to confirm an action before it happens.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/alert-dialog.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

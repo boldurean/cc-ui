@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" data-plotter="" fill="none" stroke="#011749" stroke-linecap="butt" stroke-linejoin="round" role="img" aria-labelledby="empty-static-cc-empty-title" aria-describedby="empty-static-cc-empty-desc" style="font-family:Cal Sans,sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400;color:#011749">
+  <title id="empty-static-cc-empty-title">Why there is nothing here yet, and what to do next</title>
+  <desc id="empty-static-cc-empty-desc">An empty Meetings list drawn flat. Its empty state has media, a calendar tile on two tilted copies, a title that says what is missing, No meetings yet, a description that says how to fill it, and the action, Create meeting. A press on the action fills the list, and the empty state gives way to the meetings.</desc>
+  <metadata>Mode: conceptual diagram of a UI component, plan view. Source: registry/default/ui/empty.tsx and the page anatomy (media, title, description, content). Icon media: a tile with two copies tilted 10° about their outer bottom corners. Calendar after lucide calendar. Still: the empty state with its parts named.</metadata>
+  <g>
+    <g>
+      <rect x="140" y="116" width="280" height="202" rx="14" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="156" y="138" font-size="11" opacity="0.72" text-anchor="start">Meetings</text>
+      </g>
+    </g>
+    <g>
+      <path d="M255.75 146.55L291.2 140.3L297.45 175.75L262 182Z" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <path d="M268.8 140.3L304.25 146.55L298 182L262.55 175.75Z" data-plotter-role="secondary" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <rect x="262" y="146" width="36" height="36" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <rect x="273.25" y="158" width="13.5" height="13.5" rx="1.5" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <path d="M277 156.5V159.5M283 156.5V159.5M273.25 162.5H286.75" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="210" font-size="11" opacity="0.72" text-anchor="middle">No meetings yet</text>
+      </g>
+      <g fill="#011749" stroke="none">
+        <text x="280" y="228" font-size="10" opacity="0.5" text-anchor="middle">Create one to invite your team.</text>
+      </g>
+      <rect x="228" y="242" width="104" height="26" rx="8" data-plotter-role="primary" stroke-width="1" opacity="1" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="280" y="258.5" font-size="10" opacity="0.72" text-anchor="middle">Create meeting</text>
+      </g>
+    </g>
+    <g>
+      <g fill="#011749" stroke="none">
+        <text x="130" y="167.5" font-size="10" opacity="0.5" text-anchor="end">Media</text>
+      </g>
+      <path d="M134 164H250" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="130" y="209.5" font-size="10" opacity="0.5" text-anchor="end">Title</text>
+      </g>
+      <path d="M134 206H234.42" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="130" y="228.5" font-size="10" opacity="0.5" text-anchor="end">Description</text>
+      </g>
+      <path d="M134 225H200.4" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+      <g fill="#011749" stroke="none">
+        <text x="130" y="258.5" font-size="10" opacity="0.5" text-anchor="end">Action</text>
+      </g>
+      <path d="M134 255H224" data-plotter-role="leader" stroke-width="1" opacity="0.32" stroke-dasharray="none" />
+    </g>
+  </g>
+</svg>

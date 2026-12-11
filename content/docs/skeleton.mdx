@@ -1,0 +1,148 @@
+---
+title: Skeleton
+description: A skeleton holds the shape of content while it loads.
+---
+
+<Example name="skeleton-1" />
+
+People meet skeletons in lists, cards and profiles, in the moment before the data arrives. The page shows its shape at once, so people can see what is coming and where. A skeleton is made of two parts.
+
+- **Blocks.** One gray shape for each piece of content: a circle for an avatar, a bar for a line of text, a rounded rectangle for a button.
+- **Shimmer.** A soft light that sweeps across every block, so people can see that something is on its way.
+
+## Best practices
+
+**Match the final layout exactly.** Same lines, sizes, padding and widths as the real content. When the data arrives only the color changes and nothing jumps, so people keep their place and never press a button that just moved.
+
+**Use a skeleton when you know the shape.** A list, a card or a profile has a layout you can draw in advance. When you don't know what will come, or when an action is in progress, use the [Paper Loader](/docs/paper-loader) or a [Spinner](/docs/spinner).
+
+**Skip the skeleton for fast loads.** If the data arrives in a moment, a flash of gray blocks is more distracting than the short wait. Consider waiting about 300 ms before you show it, as the Paper Loader does.
+
+**Draw the main shapes only.** An avatar, two lines and a button are enough for a row. Every small icon drawn as a block turns the skeleton into noise.
+
+**Say what is loading, in words too.** People who can't see the page get nothing from gray shapes. A short status, such as Loading orders, tells them what is on its way, as the shapes tell everyone else.
+
+<Callout tone="developer">
+  `aria-busy` alone is not read out. Add a hidden status beside the region, such as an `sr-only`
+  span with `role="status"`, and clear it when the content arrives.
+</Callout>
+
+## Variants
+
+A skeleton has no variant prop. You give each block its shape with classes.
+
+- **Circle.** `rounded-full` with a size, for an avatar.
+- **Line.** A height of 16 px and a width, for a line of text. Vary the widths, as real text does.
+- **Block.** A height and a width, for a button, an image or a chart.
+
+## Behavior
+
+A skeleton should feel calm. It tells people to wait, not to worry.
+
+**Sweep, don't blink.** A soft band of light crosses the block at a steady pace, one pass every 2 seconds. A steady sweep reads as progress. A blink reads as an alarm.
+
+**Move as one.** The light is fixed to the window, not to each block. A page of skeletons shimmers as one surface, instead of a crowd of bars each blinking on its own.
+
+**Swap in each part as it arrives.** A header that is ready shouldn't wait for a slow list. Real content that lands piece by piece makes the page feel quicker, and the skeleton keeps every part in its place.
+
+**Never shimmer forever.** A skeleton that never ends reads as a page that hangs. When the data fails, swap the skeleton for a short message in its place and a way to try again. Don't open a dialog for it: people haven't done anything yet.
+
+**Stay quiet in dark mode.** On a dark page the light drops from 64% to 4% white, so the sweep stays a hint.
+
+<Callout>
+  The shimmer stops when people ask for less motion. The blocks stay, still and gray.
+</Callout>
+
+<Callout tone="developer">
+  A skeleton is an empty `<div>`, so screen readers skip it. Set `aria-busy="true"` on the region
+  that is loading, and remove it when the content arrives.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Fill', description: 'The muted color.' },
+    {
+      name: 'Shimmer',
+      description:
+        'A band of white at 64% (4% in dark mode), at 120°. One pass every 2 s, linear, fixed to the window.',
+    },
+    { name: 'Radius', description: '6 px (radius-sm). Pass rounded-full for a circle.' },
+    { name: 'Size', description: 'None of its own. Set a height and a width on every block.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the skeleton, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="skeleton" dependencies={['cn']} />
+
+## Usage
+
+Import the skeleton and draw one block for each piece of content, at the size the content will have.
+
+<Snippet name="skeleton-usage" title="order-row-skeleton.tsx" />
+
+## Anatomy
+
+A skeleton renders one empty `<div>`. It has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy root={{ tag: 'div', slot: 'skeleton', note: 'one per block' }} />
+
+## API reference
+
+### Skeleton
+
+One block. Renders a `<div>` and takes every native `<div>` prop. It adds no props of its own, so its shape comes from `className`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'className',
+      type: 'string',
+      description: 'The block size and shape, such as h-4 w-40 or size-10 rounded-full.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable rows={[{ name: 'data-slot', description: 'Always. skeleton.' }]} />
+
+## Examples
+
+### Skeleton only
+
+<Example name="skeleton-2" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Paper Loader', href: '/docs/paper-loader' },
+        { label: 'Spinner', href: '/docs/spinner' },
+        { label: 'Empty', href: '/docs/empty' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release.',
+    },
+  ]}
+/>

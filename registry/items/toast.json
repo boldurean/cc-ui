@@ -1,0 +1,14 @@
+{
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "A toast confirms an action with a short message that slides in and leaves on its own.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/button"],
+  "files": [
+    {
+      "path": "registry/default/ui/toast.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

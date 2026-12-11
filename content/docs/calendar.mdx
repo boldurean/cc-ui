@@ -1,0 +1,388 @@
+---
+title: Calendar
+description: A calendar shows a month as a grid, so people can pick a day, several days or a range.
+---
+
+<Example name="calendar-1" />
+
+People meet calendars when the day of the week matters, such as a delivery slot or a booking. Every calendar is made of three parts.
+
+- **Caption.** The month and year, with buttons to the month before and after. It can also show month and year dropdowns, for dates far away.
+- **Weekdays.** One short name per column, so people read each column as a day of the week.
+- **Days.** The grid of dates. Today carries a dot, the chosen day is filled, and days people can't pick are struck through.
+
+A calendar picks one day, any number of days, or a range from one day to another.
+
+## Best practices
+
+**Use a calendar when the week matters.** People choose a delivery day by looking at which days are free and which fall on a weekend. For a date they know by heart, such as a birth date, typing is faster, so add dropdowns or a text field.
+
+**Block the days people can't pick.** Pass `disabled` with the days that will fail, such as weekends when nothing ships. People see them struck through and never pick a day that an error message turns down later.
+
+**Start the week where people expect it.** In the UK the week starts on Monday. Pass a locale, such as `enGB`, and the calendar starts each row on the right day and writes the month names in that language.
+
+<Callout tone="developer">
+  Import locales from `@daypicker/react/locale`. Without one, the calendar uses US English and
+  starts the week on Sunday.
+</Callout>
+
+**Show two months for a range that may cross a month end.** A trip from 28 March to 3 April needs both months in view. Pass `numberOfMonths={2}`. On a phone the months stack.
+
+**Keep the height steady.** The calendar always shows six weeks, even when a month needs five. The grid never jumps when people move between months, and nothing under it moves either.
+
+**Put the calendar in a popover inside a form.** A form field needs to stay one line tall. The date picker opens the calendar from a button and closes it again. See [Date picker](/docs/date-picker).
+
+## Content
+
+The calendar writes its own words from the locale. What is left to you is how the chosen date reads elsewhere.
+
+**Write a chosen date in full next to the calendar.** 14 December 2026. People check the day they picked against a written date, not against a dot in a grid.
+
+**Use the same date format across the product.** Day, month in words and year. A date like 12/11 reads as two different days in the UK and the US.
+
+**Say why a day is blocked when it is not obvious.** Weekends explain themselves. A blocked Wednesday needs a line under the calendar, such as No deliveries on 24 December.
+
+## Variants
+
+The mode sets how many days people can pick. Pick it by what the date means.
+
+- **Single.** One day, such as a delivery date. The default.
+- **Multiple.** Any number of separate days, such as the days a team is on site.
+- **Range.** A start and an end, such as a holiday. The days between get a light fill.
+
+**Pick the caption by how far people go.** The label with arrows fits dates within a few months. `captionLayout="dropdown"` adds month and year dropdowns for dates years away. Set `startMonth` and `endMonth` so the dropdowns list only years that make sense.
+
+## Behavior
+
+A calendar should feel like a paper calendar on a desk. A press on a day marks it, and the rest of the month stays where it was.
+
+**Pick on press.** The day fills in the same frame as the press. In single mode, a press on the chosen day clears it, unless `required` is set.
+
+**Draw a range as it grows.** The first press sets the start, the second sets the end. The ends take the full fill, and the days between take a light fill with square corners, so the range reads as one band.
+
+**Take one Tab stop.** Tab moves to the grid and out again. In the grid, the arrow keys move by a day or a week, Page Up and Page Down by a month, and Home and End to the start and end of the week. Hold Shift with Page Up or Page Down to move by a year. Enter and Space pick the day in focus.
+
+**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap around the day.
+
+**Mark today, whatever is chosen.** A 3 px dot sits under today's number. On a filled day the dot takes the background color, so it stays in view.
+
+**Fade what is outside the month.** Days from the months before and after fade to 72%, so the current month stands out. Blocked days fade too, and a line runs through them.
+
+**Grow on small screens.** Below 640 px each day grows from 36 to 40 px and its number from 14 to 16 px, so a thumb hits the right day.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Day',
+      description: '36 × 36 px. Below 640 px: 40 × 40 px. Set with the --cell-size variable.',
+    },
+    { name: 'Radius', description: '10 px on each day and on the arrow buttons.' },
+    { name: 'Chosen day', description: 'Cobalt (primary) fill with primary foreground text.' },
+    {
+      name: 'Range',
+      description:
+        'Ends in the primary fill, rounded on the outer side only. Days between in the accent fill, square.',
+    },
+    {
+      name: 'Today',
+      description: '3 px dot under the number. Primary, or background on a filled day.',
+    },
+    {
+      name: 'Outside and blocked days',
+      description: 'Muted text at 72%. Blocked days are also dimmed to 64% and struck through.',
+    },
+    { name: 'Weekdays', description: '12 px medium, muted at 72%.' },
+    { name: 'Focus', description: '2 px azure-500 ring with a 1 px gap. Keyboard only.' },
+    { name: 'Rows', description: 'Always six weeks.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the calendar, what it renders, and the props you reach for most.
+</Part>
+
+## Installation
+
+<Install item="calendar" dependencies={['@daypicker/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the calendar, keep the chosen date in state, and pass `selected` and `onSelect`.
+
+<Snippet name="calendar-usage" title="delivery-date.tsx" highlight={[12, 13]} />
+
+## Anatomy
+
+The calendar is DayPicker with our classes. DayPicker draws each month as a table, and every part takes classes through a key in `classNames`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'calendar',
+    note: 'root',
+    children: [
+      {
+        tag: 'div',
+        note: 'months',
+        children: [
+          { tag: 'nav', note: 'nav, button_previous and button_next' },
+          {
+            tag: 'div',
+            note: 'month, one per numberOfMonths',
+            children: [
+              { tag: 'div', note: 'month_caption, caption_label or dropdowns' },
+              {
+                tag: 'table',
+                note: 'month_grid, role="grid"',
+                children: [
+                  { tag: 'thead', note: 'weekdays, one weekday per column' },
+                  {
+                    tag: 'tbody',
+                    note: 'weeks, six rows',
+                    children: [
+                      {
+                        tag: 'td',
+                        note: 'day, role="gridcell"',
+                        children: [{ tag: 'button', note: 'day_button' }],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Nav.** The buttons to the month before and after. The calendar draws them with Lucide chevrons that turn around in right-to-left text.
+- **Caption.** The month and year as text, or as dropdowns with `captionLayout`. Each dropdown is a native select laid over its label, so it opens the system list on a phone.
+- **Grid.** A table with `role="grid"`. A screen reader reads each day with its full date and whether it is chosen.
+- **Day.** A cell with a button. The cell carries the data attributes, the button carries the look.
+
+## API reference
+
+### Calendar
+
+Renders DayPicker from `@daypicker/react`, so it takes every DayPicker prop. These are the ones you reach for most. The DayPicker docs list the rest.
+
+<PropsTable
+  rows={[
+    {
+      name: 'mode',
+      type: "'single' | 'multiple' | 'range'",
+      default: "'single'",
+      description: 'How many days people can pick. Variants says when to use each.',
+    },
+    {
+      name: 'selected',
+      type: 'Date | Date[] | DateRange',
+      description: 'The chosen day, days or range. Its type follows the mode.',
+    },
+    {
+      name: 'onSelect',
+      type: '(selected, triggerDate, modifiers, event) => void',
+      description: 'Called when people pick or clear a day. Store the first argument.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'Keeps a day chosen. A press on the chosen day no longer clears it.',
+    },
+    {
+      name: 'disabled',
+      type: 'Matcher | Matcher[]',
+      description:
+        "Days people can't pick, such as { dayOfWeek: [0, 6] } or { before: new Date() }.",
+    },
+    {
+      name: 'defaultMonth',
+      type: 'Date',
+      description:
+        'The month shown first. Without it, the current month. Pass the chosen date to open on it.',
+    },
+    {
+      name: 'month',
+      type: 'Date',
+      description: 'The month shown. Use it with onMonthChange to control the month.',
+    },
+    {
+      name: 'onMonthChange',
+      type: '(month: Date) => void',
+      description: 'Called when people move to another month.',
+    },
+    {
+      name: 'startMonth',
+      type: 'Date',
+      description: 'The first month people can reach. The dropdowns start here.',
+    },
+    {
+      name: 'endMonth',
+      type: 'Date',
+      description: 'The last month people can reach. The dropdowns end here.',
+    },
+    {
+      name: 'captionLayout',
+      type: "'label' | 'dropdown' | 'dropdown-months' | 'dropdown-years'",
+      default: "'label'",
+      description: 'Shows the month and year as text, or as dropdowns to jump far.',
+    },
+    {
+      name: 'numberOfMonths',
+      type: 'number',
+      default: '1',
+      description: 'How many months to show. They sit side by side from 640 px and stack below.',
+    },
+    {
+      name: 'locale',
+      type: 'Locale',
+      description:
+        'The language and the first day of the week. Import one from @daypicker/react/locale.',
+    },
+    {
+      name: 'weekStartsOn',
+      type: '0 | 1 | 2 | 3 | 4 | 5 | 6',
+      description: 'The first day of each row, 0 for Sunday. Overrides the locale.',
+    },
+    {
+      name: 'showOutsideDays',
+      type: 'boolean',
+      default: 'true',
+      description: 'Shows the days of the months before and after, faded.',
+    },
+    {
+      name: 'fixedWeeks',
+      type: 'boolean',
+      default: 'true',
+      description: 'Always shows six weeks, so the height never changes between months.',
+    },
+    {
+      name: 'showWeekNumber',
+      type: 'boolean',
+      default: 'false',
+      description: 'Adds a column with the number of each week.',
+    },
+    {
+      name: 'classNames',
+      type: 'Partial<ClassNames>',
+      description:
+        'Extra classes per part, by the keys in Anatomy. They are merged after the default classes.',
+    },
+    {
+      name: 'components',
+      type: 'Partial<CustomComponents>',
+      description:
+        'Swaps a part for your own, such as Dropdown for a Select. The default Chevron stays unless you pass one.',
+    },
+    {
+      name: 'formatters',
+      type: 'Partial<Formatters>',
+      description:
+        'Changes how dates are written. The month dropdown shows short names, such as Dec, unless you pass formatMonthDropdown.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description:
+        'Extra classes on the root. Set the day size here, such as [--cell-size:--spacing(11)].',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+DayPicker sets these on the root.
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'Always. calendar on the root.' },
+    { name: 'data-mode', description: 'Always. single, multiple or range.' },
+    { name: 'data-required', description: 'When required is passed.' },
+    { name: 'data-multiple-months', description: 'When numberOfMonths is more than 1.' },
+    { name: 'data-week-numbers', description: 'When showWeekNumber is true.' },
+  ]}
+/>
+
+DayPicker sets these on each day cell.
+
+<AttributesTable
+  rows={[
+    { name: 'data-day', description: 'Always. The date as YYYY-MM-DD.' },
+    { name: 'data-selected', description: 'While the day is chosen.' },
+    { name: 'data-today', description: 'On today.' },
+    { name: 'data-outside', description: 'On days from the month before or after.' },
+    { name: 'data-disabled', description: "On days people can't pick." },
+    { name: 'data-focused', description: 'While the day has keyboard focus.' },
+    { name: 'data-hidden', description: 'On days hidden with the hidden prop.' },
+  ]}
+/>
+
+The range ends and the days between also get the classes `range-start`, `range-end` and `range-middle`.
+
+## Examples
+
+### Larger cells
+
+A bigger `--cell-size` makes every day easier to hit, here 44 px on a phone and 40 px from 640 px.
+
+<Example name="calendar-2" />
+
+### Date range selection
+
+<Example name="calendar-3" />
+
+### Dropdown navigation
+
+Use `captionLayout="dropdown"` with `startMonth` and `endMonth` to jump by month and year.
+
+<Example name="calendar-4" />
+
+### Select dropdown for month and year
+
+The month and year dropdowns swapped for a Select, through `components`.
+
+<Example name="calendar-5" />
+
+### Combobox dropdown for month and year
+
+The month and year dropdowns swapped for a Combobox, so people can type to find a year.
+
+<Example name="calendar-6" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Date picker', href: '/docs/date-picker' },
+        { label: 'Popover', href: '/docs/popover' },
+        { label: 'Select', href: '/docs/select' },
+        { label: 'Combobox', href: '/docs/combobox' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [{ label: 'DayPicker', href: 'https://daypicker.dev/', source: 'DayPicker' }],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description: 'First release on DayPicker 10.',
+    },
+  ]}
+/>

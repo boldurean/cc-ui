@@ -1,0 +1,192 @@
+---
+title: Frame
+description: A frame sets a section apart on a tinted ground, with its content in white panels.
+---
+
+<Example name="frame-1" />
+
+People meet frames around a group of settings, a summary or a preview, where a title and a note sit outside the content they describe. A frame is made of three parts.
+
+- **Frame.** The tinted ground, with 18 px corners.
+- **Panel.** A white surface inside the frame, 4 px from its edge. A frame can hold several.
+- **Header and footer.** A title, a description or a note, set on the tint outside the panels.
+
+## Best practices
+
+**Use a frame to label a section, a card to hold one thing.** In a frame the title sits on the tint, outside the white panel, so it reads as a label for what is inside. A card puts its title on the same surface as its content.
+
+**Separate panels with the frame, not with lines.** Two panels in one frame sit 4 px apart. The strip of tint between them already reads as a divider, so a line on top would only add noise.
+
+**Don't put a frame inside a panel.** A second tint and a second set of edges make people work out which level they are on, and the frame's corners would be rounder than the panel around them. Inside a panel, group with space or a [separator](/docs/separator).
+
+**Keep the 4 px gap.** The panel's 14 px corners follow the frame's 18 px corners because the gap is exactly 4 px. Change the padding and the corners no longer share a center, which the eye reads as sloppy.
+
+**Keep the header and footer short.** Text on the tint is secondary to the panels. A title, one sentence of description and a short note are enough.
+
+## Content
+
+The header names the section, the panels hold it, and the footer adds what people may want to check.
+
+**Name the section in the title.** Shipping, Billing address, Notifications. A plain noun lets people scan a page of frames like a table of contents.
+
+<Callout tone="developer">
+  `FrameTitle` renders a `<div>` unless you pass a heading. Pass `render={<h2 />}`, or the level that
+  fits the page, so screen readers can jump to the section.
+</Callout>
+
+**Use the description for scope.** One sentence on what the section covers, such as Where orders leave from.
+
+**Use the footer for a note, not the main action.** When it changed, who changed it, or where to read more. Actions that change the content belong in the panel, next to what they change.
+
+## Variants
+
+A frame has no variant prop. It changes with how many panels it holds.
+
+- **One panel.** A section with a single surface, framed by its header and footer.
+- **Separated panels.** Several panels, 4 px apart, for parts of one section that people read one by one.
+
+## Behavior
+
+A frame is still. Its job is to make a group of panels read as one object.
+
+**Nest the corners.** The frame's corners are 18 px and the panel's are 14 px, 4 px inside. The two corners share one center, like a button in a sheet on iOS, so the panel looks cut from the same shape.
+
+**Lift the panels a little.** Each panel has a 1 px edge, a soft shadow and a bottom edge 4% darker, so it sits on the tint like paper on a desk. In dark mode a faint light line on the top edge does the same work.
+
+**Stack panels with the same gap.** Every panel after the first gets 4 px above it, so the gaps match the frame's own padding.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Frame',
+      description: 'Radius 18 px (radius-2xl), padding 4 px, the muted color at 72%.',
+    },
+    {
+      name: 'Panel',
+      description:
+        'Radius 14 px (radius-xl), padding 20 px, 1 px edge, the page color, a soft shadow at 5%.',
+    },
+    { name: 'Header and footer', description: '20 px on the sides, 16 px top and bottom.' },
+    { name: 'Gap', description: '4 px between panels.' },
+    { name: 'Text', description: 'Title 14 px semibold. Description 14 px in the muted color.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the frame, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="frame" dependencies={['cn']} />
+
+## Usage
+
+Import the parts, then put the content in a panel and the title in the header.
+
+<Snippet name="frame-usage" title="shipping-section.tsx" />
+
+## Anatomy
+
+A frame renders a `<div>` with a header, one or more panels and a footer inside, each a `<div>`. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'frame',
+    note: 'Frame',
+    children: [
+      {
+        tag: 'div',
+        slot: 'frame-panel-header',
+        note: 'FrameHeader',
+        children: [
+          { tag: 'div', slot: 'frame-panel-title' },
+          { tag: 'div', slot: 'frame-panel-description' },
+        ],
+      },
+      { tag: 'div', slot: 'frame-panel', note: 'one or more' },
+      { tag: 'div', slot: 'frame-panel-footer', note: 'optional' },
+    ],
+  }}
+/>
+
+- **Root.** A `<div>` with the tint and 4 px of padding.
+- **Header.** A `<div>` with the title and the description in a column.
+- **Panel.** A `<div>`, the white surface. Panels after the first get 4 px above them.
+- **Footer.** A `<div>` for a note.
+
+## API reference
+
+Every part takes every native prop of the element it renders, `className` included. Only `FrameTitle` adds a prop of its own: `render`, such as `render={<h2 />}`.
+
+### Frame
+
+The tinted ground. Renders a `<div>`.
+
+### FramePanel
+
+A white surface inside the frame. Renders a `<div>`.
+
+### FrameHeader
+
+The section's header, on the tint. Renders a `<div>`.
+
+### FrameTitle
+
+The section's title. Renders a `<div>`, 14 px semibold.
+
+### FrameDescription
+
+One sentence under the title. Renders a `<div>` in the muted color.
+
+### FrameFooter
+
+A note under the panels, on the tint. Renders a `<div>`.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. frame, frame-panel, frame-panel-header, frame-panel-title, frame-panel-description and frame-panel-footer.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Separated panels
+
+Several panels in one frame sit 4 px apart.
+
+<Example name="frame-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [{ label: 'Card', href: '/docs/card' }],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: Frame, FramePanel, FrameHeader, FrameTitle, FrameDescription and FrameFooter.',
+    },
+  ]}
+/>

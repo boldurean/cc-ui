@@ -1,0 +1,330 @@
+---
+title: Table
+description: A table lines up records in rows and columns, so people can scan and compare them.
+---
+
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../../registry/default/ui/table';
+
+<Example name="table-1" />
+
+People meet tables wherever they compare many records of one kind, such as orders, parts or invoices. A table is made of five parts.
+
+- **Header.** One row of column names at the top.
+- **Body.** The records, one per row.
+- **Footer.** An optional row under the body for totals.
+- **Caption.** An optional line under the table that says what it shows.
+- **Container.** A frame around the table that scrolls sideways when the columns don't fit.
+
+The table comes in two looks: plain rows with a line between them, or a card that sets the body apart from the page.
+
+## Best practices
+
+**Use a table to compare records.** A table lets people run their eye down a column and spot the odd value. When each record has a different shape, or people look at one at a time, a list of cards reads better.
+
+**Never use a table for layout.** Screen readers announce a table with its rows and columns. Content placed in a grid only for looks becomes a puzzle to them. Use CSS grid or flex for layout.
+
+**Keep a column to one kind of value.** A column of prices that also holds Not priced yet can't be compared or sorted. Leave the cell empty, or show a dash, and explain it once in the caption.
+
+**Right-align numbers.** Amounts and quantities that end on the same edge line up digit by digit, so people compare them at a glance. The table sets tabular figures, so every digit takes the same width.
+
+<DoDont>
+  <Dont>
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Part</TableHead>
+          <TableHead>Price</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Dock</TableCell>
+          <TableCell>£1,240.00</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Cable</TableCell>
+          <TableCell>£8.50</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Dont>
+  <Do>
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Part</TableHead>
+          <TableHead className="text-right">Price</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Dock</TableCell>
+          <TableCell className="text-right">£1,240.00</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Cable</TableCell>
+          <TableCell className="text-right">£8.50</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Do>
+</DoDont>
+
+**Show the most useful column first.** People read a row from left to right and stop early. Put the column that names the record first, and the details people need less often at the end.
+
+**Keep a table's controls right above it.** A search field, filters and a column menu on top of the table clearly change that table and nothing else. Sent to a settings page, they pull people out of the task and hide the result.
+
+## Content
+
+**Name columns with short nouns.** Part, Status, Budget. A header is read once and remembered, so one or two words are enough.
+
+**Put the unit in the header.** Weight (kg) once at the top is easier to read than kg in every cell.
+
+**Keep cells to one line.** Cells don't wrap, so every row has the same height and the eye can follow it across. Shorten long values, and show the full text on the record's own page.
+
+**When you shorten a value, keep the part that tells rows apart.** Order numbers and file names often differ only at the end. Cut the end, and ten rows read the same. Cut the middle instead, such as ORD-2026…0412, and show the full value on the record's page.
+
+**Use a caption to say what the table shows.** A list of current projects. People who arrive with a screen reader hear it first.
+
+## Variants
+
+- **Default.** Plain rows with a thin line between them, on the page. It suits a table inside a card or a panel that already has a frame.
+- **Card.** The body sits on the background color with an edge, rounded corners and a light shadow, and the header stays on the page. It suits a table that stands on its own, such as the main table of a page. Put it in a [frame](/docs/frame) or a [card](/docs/card) for a full shell.
+
+## Behavior
+
+A table is calm. It moves only to show where the pointer is and which rows are chosen.
+
+**Show the row under the pointer.** The row darkens by 2% on hover, so people keep their place when they move across a wide row.
+
+**Mark chosen rows.** A row with `data-state="selected"` takes a light wash of the accent, Cobalt at 8%, like every chosen thing. Pair it with a checkbox in the first cell, so the choice is also clear without color.
+
+**Scroll sideways, not the page.** When the columns are wider than the space, the container scrolls on its own. The page keeps its width and its layout.
+
+**Sort from the column header.** People know this from spreadsheets: press a header to sort by it, press it again to reverse. An arrow beside the name shows the order, so nobody has to guess which way the rows run.
+
+<Callout tone="developer">
+  The table does not sort on its own. Sort the rows in your data, put a button inside the
+  `TableHead`, and set `aria-sort` to `ascending` or `descending` on the sorted header only.
+</Callout>
+
+**Keep the table's shape while rows load.** A blank space under the header looks broken, and rows that arrive late push everything below them down. Show the header at once and fill the body with [skeleton](/docs/skeleton) rows of the real height, then swap in the records.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Header cell',
+      description: '40 px tall, 10 px at the sides, 14 px medium in muted ink, one line.',
+    },
+    {
+      name: 'Body cell',
+      description: '10 px on every side, 14 px, one line, centered vertically.',
+    },
+    {
+      name: 'Rows',
+      description:
+        'A 1 px line below every row but the last. Hover: 2% darker. Selected: 4% darker.',
+    },
+    {
+      name: 'Footer',
+      description:
+        'Medium weight, a 1 px line above, 14 px above and below the text. Default: a 2% gray fill.',
+    },
+    { name: 'Caption', description: 'Under the table, 14 px in muted ink, 16 px above.' },
+    {
+      name: 'Card',
+      description:
+        'The body cells on the background color, a 1 px edge, radius 14 px (radius-xl), shadow-xs at 5%.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the table, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="table" dependencies={['@base-ui/react', 'cn']} />
+
+## Usage
+
+Import the parts. They map one to one to the native table elements, so the table keeps its meaning for screen readers.
+
+<Snippet name="table-usage" title="order-lines-table.tsx" highlight={[19, 20, 27, 28]} />
+
+## Anatomy
+
+A table renders a `<div>` that scrolls, with a native `<table>` inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'table-container',
+    note: 'scrolls sideways',
+    children: [
+      {
+        tag: 'table',
+        slot: 'table',
+        children: [
+          { tag: 'caption', slot: 'table-caption', note: 'optional' },
+          {
+            tag: 'thead',
+            slot: 'table-header',
+            children: [
+              { tag: 'tr', slot: 'table-row', children: [{ tag: 'th', slot: 'table-head' }] },
+            ],
+          },
+          {
+            tag: 'tbody',
+            slot: 'table-body',
+            children: [
+              { tag: 'tr', slot: 'table-row', children: [{ tag: 'td', slot: 'table-cell' }] },
+            ],
+          },
+          { tag: 'tfoot', slot: 'table-footer', note: 'optional' },
+        ],
+      },
+    ],
+  }}
+/>
+
+- **Container.** A `<div>` around the table. It carries `data-variant` and scrolls sideways when the table is too wide.
+- **Table.** The native `<table>`. It takes the full width.
+- **Caption.** The native `<caption>`. It shows under the table but comes first for screen readers.
+- **Header, body and footer.** The native `<thead>`, `<tbody>` and `<tfoot>`.
+- **Row.** The native `<tr>`. It shows hover and the selected state.
+- **Head and cell.** The native `<th>` and `<td>`. A cell that holds only a checkbox shrinks to fit it.
+
+## API reference
+
+### Table
+
+The container and the table. Renders a `<div>` with a `<table>` inside. Every native `<table>` prop goes to the table.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'card'",
+      default: "'default'",
+      description:
+        'The look. card puts the body on a rounded card, as the Variants section explains.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement | ((props, state) => ReactElement)',
+      description: 'Renders another element as the container, in place of the <div>.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: 'Extra classes on the <table>, not on the container.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-slot', description: 'table-container on the <div>, table on the <table>.' },
+    { name: 'data-variant', description: 'On the container. default or card.' },
+  ]}
+/>
+
+### TableHeader, TableBody and TableFooter
+
+The native `<thead>`, `<tbody>` and `<tfoot>`. Each takes every native prop of its element.
+
+### TableRow
+
+The native `<tr>`. Takes every native `<tr>` prop.
+
+<PropsTable
+  rows={[
+    {
+      name: 'data-state',
+      type: "'selected'",
+      description: 'Marks the row as chosen and darkens it by 4%.',
+    },
+  ]}
+/>
+
+### TableHead and TableCell
+
+The native `<th>` and `<td>`. Each takes every native prop of its element, such as `colSpan` or `scope`.
+
+### TableCaption
+
+The native `<caption>`. Takes every native `<caption>` prop.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    {
+      name: 'data-slot',
+      description:
+        'Always. table-container, table, table-caption, table-header, table-body, table-footer, table-row, table-head and table-cell.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Card
+
+`variant="card"` sets the body apart as one rounded card. It suits a table that stands on its own.
+
+<Example name="table-5" />
+
+### In a card frame
+
+The table sits inside a `CardFrame`, which gives it a border, a radius and clips the corners.
+
+<Example name="table-7" />
+
+### In a frame
+
+<Example name="table-2" />
+
+### Data table with TanStack
+
+Not here yet. This example builds column definitions, row selection and sorting with TanStack Table, and `@tanstack/react-table` is not a dependency of this site yet.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Frame', href: '/docs/frame' },
+        { label: 'Card', href: '/docs/card' },
+        { label: 'Checkbox', href: '/docs/checkbox' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '10 December 2026',
+      description:
+        'First release: the table with a default and a card look, and its header, body, footer, row, head, cell and caption parts. Selected rows take a light Cobalt wash.',
+    },
+  ]}
+/>

@@ -1,0 +1,14 @@
+{
+  "name": "menu",
+  "type": "registry:ui",
+  "title": "Menu",
+  "description": "A menu opens a short list of actions or settings from a button, so they stay out of the way until people need them.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/menu.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

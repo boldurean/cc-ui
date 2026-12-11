@@ -1,0 +1,14 @@
+{
+  "name": "frame",
+  "type": "registry:ui",
+  "title": "Frame",
+  "description": "Sets a section apart on a tinted ground, with its header outside and its content in white panels.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/frame.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

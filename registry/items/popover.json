@@ -1,0 +1,14 @@
+{
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "A popover opens a small panel next to a button, for a quick task that keeps the page in view.",
+  "dependencies": ["@base-ui/react", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/popover.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

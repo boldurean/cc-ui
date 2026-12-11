@@ -1,0 +1,19 @@
+{
+  "title": "CC UI",
+  "pages": [
+    "index",
+    "installation",
+    "about",
+    "---Foundations---",
+    "colors",
+    "typography",
+    "layout",
+    "icons",
+    "motion",
+    "theming",
+    "accessibility",
+    "writing",
+    "---Components---",
+    "..."
+  ]
+}

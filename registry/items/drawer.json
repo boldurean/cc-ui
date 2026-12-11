@@ -1,0 +1,14 @@
+{
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "Drawer",
+  "description": "A drawer slides a panel in from the edge of the screen, and a swipe sends it back.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/button", "@cc/scroll-area"],
+  "files": [
+    {
+      "path": "registry/default/ui/drawer.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}
