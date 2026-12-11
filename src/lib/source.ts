@@ -1,6 +1,10 @@
 import { llms, loader } from 'fumadocs-core/source';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { markdownComponents } from '@/components/docs/kit/markdown';
+import { absoluteLinks, withoutHeadingIds } from '@/components/docs/kit/markdown-text';
+import site from '@/registry/site.json';
+import { absoluteUrl } from './meta';
 import { docsRoute } from './shared';
 
 export const docs = defineDocs({
@@ -8,7 +12,9 @@ export const docs = defineDocs({
   docs: {
     async: true,
     postprocess: {
-      includeProcessedMarkdown: true,
+      // The Markdown for agents is a component: each docs tag renders its own Markdown form
+      // (src/components/docs/kit/markdown.tsx), so examples come out as code and tables as tables.
+      includeProcessedMarkdown: { output: 'function' },
     },
   },
 });
@@ -21,8 +27,14 @@ export const source = loader({
   pageTree: { sort: { by: 'name' } },
 });
 
-export const docsLlms = llms(source, {
-  renderPage: async (page) => `# ${page.data.title} (${page.url})
+const agentMarkdown = (text: string) => withoutHeadingIds(absoluteLinks(text, site.url));
 
-${await page.data.getText('processed')}`,
+export const docsLlms = llms(source, {
+  renderPage: async (page) => `# ${page.data.title}
+
+${page.data.description ?? ''}
+
+Page: ${absoluteUrl(page.url)}
+
+${agentMarkdown(await page.data.getText('processed', { components: markdownComponents }))}`,
 });

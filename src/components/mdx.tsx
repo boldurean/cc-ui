@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/registry/default/ui/table';
+import { AnchoredToastProvider, ToastProvider } from '@/registry/default/ui/toast';
 
 type SnippetProps = { name: string; title?: string; highlight?: readonly number[] };
 
@@ -158,6 +159,9 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Step,
     Palette,
     Roles,
+    // The Toast page mounts both providers for its live examples.
+    ToastProvider,
+    AnchoredToastProvider,
     ...components,
   }) satisfies MDXComponents;
 
