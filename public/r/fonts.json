@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fonts",
+  "title": "Fonts",
+  "description": "Inter Tight for text and JetBrains Mono for code. Add them once, or skip this item to keep your own fonts.",
+  "registryDependencies": [
+    "https://cc-ui.dev/r/font-inter-tight.json",
+    "https://cc-ui.dev/r/font-jetbrains-mono.json"
+  ],
+  "type": "registry:item"
+}

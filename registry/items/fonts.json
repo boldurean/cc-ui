@@ -1,0 +1,7 @@
+{
+  "name": "fonts",
+  "type": "registry:item",
+  "title": "Fonts",
+  "description": "Inter Tight for text and JetBrains Mono for code. Add them once, or skip this item to keep your own fonts.",
+  "registryDependencies": ["@cc/font-inter-tight", "@cc/font-jetbrains-mono"]
+}

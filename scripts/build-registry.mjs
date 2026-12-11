@@ -69,7 +69,7 @@ const everyComponent = (items) => ({
   type: 'registry:ui',
   title: 'All components',
   description: 'Every CC UI component, with the theme and the helpers they use.',
-  docs: `Finish the setup with the layout for popups: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
+  docs: `Add the fonts and finish the setup: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
   registryDependencies: items
     .filter((item) => item.type === 'registry:ui')
     .map((item) => toUrl(`@cc/${item.name}`)),

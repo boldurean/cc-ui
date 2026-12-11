@@ -7,10 +7,10 @@ The shadcn CLI copies CC UI components into your app. From then on the code is y
 
 ## Start a new app
 
-One command creates a Vite app with React 19, Tailwind CSS 4 and Base UI, and adds every CC UI component:
+One command creates a Vite app with React 19, Tailwind CSS 4 and Base UI, and adds every CC UI component and the fonts:
 
 ```bash title="Terminal"
-npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/ui.json
+npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/ui.json https://cc-ui.dev/r/fonts.json
 ```
 
 Then finish the setup below, from [Set up the layout for popups](#set-up-the-layout-for-popups).
@@ -41,16 +41,20 @@ Or add only what you need. Every component page has its own command:
 npx shadcn@latest add https://cc-ui.dev/r/button.json
 ```
 
-Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's default colors, installs the fonts, and brings the helpers the components use. Components you add later reuse them.
+Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's default colors, and brings the helpers the components use. Components you add later reuse them.
 
-## Fonts
+## Add the fonts
 
-CC UI sets text in Inter Tight and code in JetBrains Mono. The add command installs both, so there is nothing to load by hand:
+CC UI sets text in Inter Tight and code in JetBrains Mono. Add both once:
 
-- **In Next.js**, it loads them with `next/font` in `app/layout.tsx`.
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/fonts.json
+```
+
+- **In Next.js**, the CLI loads them with `next/font` in `app/layout.tsx`.
 - **In other apps**, it installs the Fontsource packages `@fontsource-variable/inter-tight` and `@fontsource-variable/jetbrains-mono` and imports them at the top of your CSS file. Your bundler serves the font files with your app.
 
-To load the fonts another way, such as from Google Fonts, remove the two imports. The theme names both the Fontsource and the Google versions, so either one works.
+Skip this step to keep your own fonts. Components and updates never add the fonts again. To load ours another way, such as from Google Fonts, skip it too: the theme names both the Fontsource and the Google versions.
 
 ## Set up the layout for popups
 
@@ -79,4 +83,4 @@ import { Button } from '@/components/ui/button';
 export const Example = () => <Button>Save changes</Button>;
 ```
 
-It should be filled Cobalt with white text, set in Inter Tight. If it has no color, your CSS file has no CC UI colors under `:root`: run the add command again. If the text is in the system font, the fonts did not load: look for them in `app/layout.tsx` in Next.js, or at the top of your CSS file elsewhere.
+It should be filled Cobalt with white text, set in Inter Tight. If it has no color, your CSS file has no CC UI colors under `:root`: run the add command again. If the text is in the system font, the fonts are not there yet: [add the fonts](#add-the-fonts).
