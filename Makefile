@@ -19,7 +19,7 @@ build: ## Build the registry into public/r, then the docs site
 preview: ## Serve the production build
 	pnpm preview
 
-deploy: ## Build the registry, then build and publish the site to cc-ui.dev (needs pnpm cf auth login once)
+deploy: ## Publish to cc-ui.dev by hand, the fallback: merges into main deploy by themselves (needs pnpm cf auth login once)
 	pnpm registry:build
 	pnpm run deploy
 
