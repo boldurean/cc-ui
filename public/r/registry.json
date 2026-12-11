@@ -9,10 +9,6 @@
       "title": "CC UI theme",
       "description": "Palette, roles, fonts, radius and motion. The CLI writes them into your CSS file, over the default colors.",
       "extends": "none",
-      "registryDependencies": [
-        "https://cc-ui.dev/r/font-inter-tight.json",
-        "https://cc-ui.dev/r/font-jetbrains-mono.json"
-      ],
       "cssVars": {
         "theme": {
           "font-sans": "'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif",
@@ -1341,7 +1337,7 @@
       "type": "registry:ui",
       "title": "All components",
       "description": "Every CC UI component, with the theme and the helpers they use.",
-      "docs": "Finish the setup with the layout for popups: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
+      "docs": "Add the fonts and finish the setup: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
       "registryDependencies": [
         "https://cc-ui.dev/r/accordion.json",
         "https://cc-ui.dev/r/alert-dialog.json",
@@ -1400,6 +1396,16 @@
         "https://cc-ui.dev/r/toggle.json",
         "https://cc-ui.dev/r/toolbar.json",
         "https://cc-ui.dev/r/tooltip.json"
+      ]
+    },
+    {
+      "name": "fonts",
+      "type": "registry:item",
+      "title": "Fonts",
+      "description": "Inter Tight for text and JetBrains Mono for code. Add them once, or skip this item to keep your own fonts.",
+      "registryDependencies": [
+        "https://cc-ui.dev/r/font-inter-tight.json",
+        "https://cc-ui.dev/r/font-jetbrains-mono.json"
       ]
     }
   ]
