@@ -9,10 +9,14 @@
       "title": "CC UI theme",
       "description": "Palette, roles, fonts, radius and motion. The CLI writes them into your CSS file, over the default colors.",
       "extends": "none",
+      "registryDependencies": [
+        "https://cc-ui.dev/r/font-inter-tight.json",
+        "https://cc-ui.dev/r/font-jetbrains-mono.json"
+      ],
       "cssVars": {
         "theme": {
-          "font-sans": "'Inter Tight', ui-sans-serif, system-ui, sans-serif",
-          "font-mono": "'JetBrains Mono', ui-monospace, monospace",
+          "font-sans": "'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace",
           "opacity-disabled": "64%",
           "radius-sm": "calc(var(--radius) * 0.6)",
           "radius-md": "calc(var(--radius) * 0.8)",
@@ -354,6 +358,35 @@
             "translate": "3px 0"
           }
         }
+      }
+    },
+    {
+      "name": "font-inter-tight",
+      "type": "registry:font",
+      "title": "Inter Tight",
+      "description": "The text font. Next.js loads it with next/font, other apps get the Fontsource package.",
+      "font": {
+        "family": "'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Inter_Tight",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/inter-tight"
+      }
+    },
+    {
+      "name": "font-jetbrains-mono",
+      "type": "registry:font",
+      "title": "JetBrains Mono",
+      "description": "The code font. Next.js loads it with next/font, other apps get the Fontsource package.",
+      "font": {
+        "family": "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace",
+        "provider": "google",
+        "import": "JetBrains_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/jetbrains-mono",
+        "selector": "code, kbd, samp, pre"
       }
     },
     {
@@ -1308,7 +1341,7 @@
       "type": "registry:ui",
       "title": "All components",
       "description": "Every CC UI component, with the theme and the helpers they use.",
-      "docs": "Finish the setup, with the fonts and the layout for popups: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
+      "docs": "Finish the setup with the layout for popups: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
       "registryDependencies": [
         "https://cc-ui.dev/r/accordion.json",
         "https://cc-ui.dev/r/alert-dialog.json",

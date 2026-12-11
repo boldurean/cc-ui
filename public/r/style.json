@@ -4,10 +4,14 @@
   "name": "style",
   "title": "CC UI theme",
   "description": "Palette, roles, fonts, radius and motion. The CLI writes them into your CSS file, over the default colors.",
+  "registryDependencies": [
+    "https://cc-ui.dev/r/font-inter-tight.json",
+    "https://cc-ui.dev/r/font-jetbrains-mono.json"
+  ],
   "cssVars": {
     "theme": {
-      "font-sans": "'Inter Tight', ui-sans-serif, system-ui, sans-serif",
-      "font-mono": "'JetBrains Mono', ui-monospace, monospace",
+      "font-sans": "'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif",
+      "font-mono": "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace",
       "opacity-disabled": "64%",
       "radius-sm": "calc(var(--radius) * 0.6)",
       "radius-md": "calc(var(--radius) * 0.8)",

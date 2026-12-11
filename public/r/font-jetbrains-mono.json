@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-jetbrains-mono",
+  "title": "JetBrains Mono",
+  "description": "The code font. Next.js loads it with next/font, other apps get the Fontsource package.",
+  "type": "registry:font",
+  "font": {
+    "family": "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace",
+    "provider": "google",
+    "import": "JetBrains_Mono",
+    "variable": "--font-mono",
+    "subsets": [
+      "latin"
+    ],
+    "selector": "code, kbd, samp, pre",
+    "dependency": "@fontsource-variable/jetbrains-mono"
+  }
+}

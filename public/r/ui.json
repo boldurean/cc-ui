@@ -62,6 +62,6 @@
     "https://cc-ui.dev/r/toolbar.json",
     "https://cc-ui.dev/r/tooltip.json"
   ],
-  "docs": "Finish the setup, with the fonts and the layout for popups: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
+  "docs": "Finish the setup with the layout for popups: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
   "type": "registry:ui"
 }

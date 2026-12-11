@@ -4,7 +4,13 @@ import { themeFields } from './registry-theme.mjs';
 import { installItem } from './skill-index.mjs';
 
 const itemsDir = new URL('../registry/items/', import.meta.url);
-const typeOrder = { 'registry:style': 0, 'registry:lib': 1, 'registry:hook': 2, 'registry:ui': 3 };
+const typeOrder = {
+  'registry:style': 0,
+  'registry:font': 1,
+  'registry:lib': 2,
+  'registry:hook': 3,
+  'registry:ui': 4,
+};
 
 const site = JSON.parse(await readFile(new URL('../registry/site.json', import.meta.url), 'utf8'));
 
@@ -63,7 +69,7 @@ const everyComponent = (items) => ({
   type: 'registry:ui',
   title: 'All components',
   description: 'Every CC UI component, with the theme and the helpers they use.',
-  docs: `Finish the setup, with the fonts and the layout for popups: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
+  docs: `Finish the setup with the layout for popups: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
   registryDependencies: items
     .filter((item) => item.type === 'registry:ui')
     .map((item) => toUrl(`@cc/${item.name}`)),
