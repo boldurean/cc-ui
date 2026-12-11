@@ -15,7 +15,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",
-    "registry:build": "node scripts/build-registry.mjs && node scripts/build-skill.mjs && oxfmt registry.json skills && shadcn build",
+    "registry:build": "node scripts/build-registry.mjs && node scripts/build-skill.mjs && node scripts/build-changelog.mjs && oxfmt registry.json skills content/docs/changelog.mdx && shadcn build",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
   },
   "dependencies": {

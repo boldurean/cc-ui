@@ -7,6 +7,12 @@ import type { ReactNode } from 'react';
 import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
 import { calloutTones } from '@/components/docs/kit/callout';
 import { pickRamps, rampsOf, themesOf } from '@/components/docs/kit/color-values';
+import {
+  aliasColumns,
+  aliasRows,
+  partColumns,
+  partRows,
+} from '@/components/docs/kit/primitive-tables';
 import type { RoleSample } from '@/components/docs/kit/colors';
 import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
@@ -88,6 +94,10 @@ const FactsTable = ({ rows, columns = ['', ''] }: TwoColumnProps) => {
   asMarkdown();
   return twoColumns(rows, columns, (text) => text);
 };
+
+const PrimitivesTable = () => AttributesTable({ rows: partRows, columns: partColumns });
+
+const AliasesTable = () => AttributesTable({ rows: aliasRows, columns: aliasColumns });
 
 const Anatomy = ({ root }: { root: AnatomyPart }) => {
   asMarkdown();
@@ -197,6 +207,8 @@ export const markdownComponents = {
   PropsTable,
   AttributesTable,
   FactsTable,
+  PrimitivesTable,
+  AliasesTable,
   Anatomy,
   Part,
   Resources,
