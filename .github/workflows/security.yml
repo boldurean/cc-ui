@@ -1,11 +1,11 @@
-# Scans every pull request and every push to main for keys and tokens with gitleaks.
-# main only takes pull requests where this check passes. Same hardening as ci.yml.
+# Scans every pull request for keys and tokens with gitleaks, and every merge into main through
+# deploy.yml, which deploys only when this check passes. main only takes pull requests where it
+# passes. Same hardening as ci.yml.
 name: Security
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read

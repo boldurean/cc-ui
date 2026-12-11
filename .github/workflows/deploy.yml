@@ -1,0 +1,67 @@
+# Deploys the docs site and the registry to Cloudflare after every merge into main.
+# It runs the pull request checks again on the merged code (ci.yml and security.yml) and deploys
+# only when check, build and gitleaks all pass. `make deploy` stays the manual fallback.
+#
+# The Cloudflare token lives in the production environment, which only main may use, so pull
+# requests and forks never reach it. The site is built in a step without the token, and only
+# the upload step sees it. Same hardening as ci.yml: read-only repository token, actions pinned
+# to full commit SHAs, no pull_request_target, no dependency cache.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One deploy at a time, in merge order. A newer merge that is waiting replaces an older one.
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: ci
+    uses: ./.github/workflows/ci.yml
+
+  security:
+    name: security
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      pull-requests: read
+
+  deploy:
+    name: deploy
+    needs: [ci, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://cc-ui.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install pnpm
+        run: npm install --global pnpm@12.26.0
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build the registry, the same as make deploy
+        run: pnpm registry:build
+      - name: Build the site
+        run: pnpm exec cf build
+      - name: Publish to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::The production environment needs the secret CLOUDFLARE_API_TOKEN and the variable CLOUDFLARE_ACCOUNT_ID."
+            exit 1
+          fi
+          pnpm exec cf deploy --prebuilt --message "main $GITHUB_SHA"

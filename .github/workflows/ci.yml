@@ -1,12 +1,12 @@
-# Types, lint, format, tests and the builds on every pull request and every push to main.
+# Types, lint, format, tests and the builds on every pull request. After a merge into main,
+# deploy.yml calls this workflow again and deploys only when it passes.
 # Hardened against the 2026 Actions supply-chain attacks: a read-only token, no secrets at all,
 # no pull_request_target, actions pinned to full commit SHAs, and no dependency cache to poison.
 name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -51,5 +51,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: The committed registry matches its sources
         run: pnpm registry:build && git diff --exit-code
+      # cf build is the same build deploy.yml publishes, with the Cloudflare Build Output.
       - name: Build the site
-        run: pnpm build
+        run: pnpm exec cf build
