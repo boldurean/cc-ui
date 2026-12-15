@@ -263,6 +263,46 @@ The switch reads its size from `--thumb-size`. By default it is `--spacing(5)` b
 
 <Example name="switch-5" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### A setting with text
+
+`Field` ties the label and the line of text to the switch. The text says what happens now, so it changes with the switch.
+
+<Example name="switch-7" scene />
+
+### Where alerts go
+
+One switch per channel in a [frame](/docs/frame). The line under each name says when the alert comes, and the title bar counts what is on.
+
+<Example name="switch-8" scene />
+
+### Locked by the lead
+
+A `disabled` switch still shows its state. The card says who locked it, why, and when it opens again.
+
+<Example name="switch-9" scene />
+
+### Off with a warning
+
+While the alarm is off, an [alert](/docs/alert) says what can go wrong. The line below tells when it turns back on.
+
+<Example name="switch-10" scene />
+
+### Saves at once
+
+There is no Save button. The word Saved appears next to the switch that changed last, in an `aria-live` element.
+
+<Example name="switch-11" scene />
+
+### A parent and children
+
+When the parent is off, `disabled` on each `Field` makes the children quiet. Their choices come back when the parent is on again.
+
+<Example name="switch-12" scene />
+
 ## Resources
 
 <Resources
