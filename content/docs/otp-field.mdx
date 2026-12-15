@@ -308,6 +308,40 @@ Each box is a real `<input>`, so `placeholder` and CSS work as usual. The box th
 
 <Example name="otp-field-10" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Sign in with a code
+
+Two halves with an `OTPFieldSeparator` between them. The button wakes up when all six digits are in.
+
+<Example name="otp-field-11" scene />
+
+### A wrong code
+
+The [field](/docs/field) is `invalid` until people change a digit, and the message says how many tries are left.
+
+<Example name="otp-field-12" scene />
+
+### Pair a scanner
+
+`validationType="alphanumeric"` lets letters in, and `normalizeValue` makes them capital.
+
+<Example name="otp-field-13" scene />
+
+### Open a door
+
+`mask` hides the digits, `size="lg"` makes them easy to hit.
+
+<Example name="otp-field-14" scene />
+
+### Confirm by typing
+
+People read the number before they wipe, so the code field works as a slow, safe button.
+
+<Example name="otp-field-15" scene />
+
 ## Resources
 
 <Resources
