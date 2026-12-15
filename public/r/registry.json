@@ -506,7 +506,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Names the state of something in a word or a number, in eight tones and three sizes.",
+      "description": "Names the state of something in a word or a number, in eight tones, six colors for kinds and three sizes.",
       "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
