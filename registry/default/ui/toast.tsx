@@ -1,24 +1,37 @@
 'use client';
 
 import { Toast } from '@base-ui/react/toast';
-import {
-  CircleAlertIcon,
-  CircleCheckIcon,
-  InfoIcon,
-  LoaderCircleIcon,
-  TriangleAlertIcon,
-} from 'lucide-react';
+import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from 'lucide-react';
 import type React from 'react';
 import { cn } from 'cn';
 import { buttonVariants } from '@/registry/default/ui/button';
+import { Loader } from '@/registry/default/ui/loader';
 
 const TOAST_ICONS = {
   error: CircleAlertIcon,
   info: InfoIcon,
-  loading: LoaderCircleIcon,
   success: CircleCheckIcon,
   warning: TriangleAlertIcon,
 } as const;
+
+// Waiting looks the same everywhere: a loading toast shows the compact Loader, not a round spinner.
+const ToastIcon = ({ type }: { type: string | undefined }): React.ReactElement | null => {
+  if (type === 'loading') {
+    return <Loader aria-hidden="true" className="h-lh w-4" data-slot="toast-icon" size="compact" />;
+  }
+
+  const Icon = TOAST_ICONS[type as keyof typeof TOAST_ICONS];
+  if (!Icon) return null;
+
+  return (
+    <div
+      className="[&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+      data-slot="toast-icon"
+    >
+      <Icon className="in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning" />
+    </div>
+  );
+};
 
 type SwipeDirection = 'up' | 'down' | 'left' | 'right';
 
@@ -85,7 +98,6 @@ function Toasts({
         data-slot="toast-viewport"
       >
         {toasts.map((toast) => {
-          const Icon = toast.type ? TOAST_ICONS[toast.type as keyof typeof TOAST_ICONS] : null;
           const toastData = toast.data as ToastData | undefined;
 
           return (
@@ -143,14 +155,7 @@ function Toasts({
             >
               <Toast.Content className="pointer-events-auto flex items-center justify-between gap-1.5 overflow-hidden px-3.5 py-3 text-sm transition-opacity duration-250 data-behind:not-data-expanded:pointer-events-none data-behind:opacity-0 data-expanded:opacity-100">
                 <div className="flex gap-2">
-                  {Icon && (
-                    <div
-                      className="[&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
-                      data-slot="toast-icon"
-                    >
-                      <Icon className="in-data-[type=loading]:animate-spin in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
-                    </div>
-                  )}
+                  <ToastIcon type={toast.type} />
 
                   <div className="flex flex-col gap-0.5">
                     <Toast.Title className="font-medium wrap-anywhere" data-slot="toast-title" />
@@ -185,7 +190,6 @@ function AnchoredToasts({
     <Toast.Portal data-slot="toast-portal-anchored" {...portalProps}>
       <Toast.Viewport className="outline-hidden" data-slot="toast-viewport-anchored">
         {toasts.map((toast) => {
-          const Icon = toast.type ? TOAST_ICONS[toast.type as keyof typeof TOAST_ICONS] : null;
           const toastData = toast.data as ToastData | undefined;
           const tooltipStyle = toastData?.tooltipStyle ?? false;
           const positionerProps = toast.positionerProps;
@@ -221,14 +225,7 @@ function AnchoredToasts({
                 ) : (
                   <Toast.Content className="pointer-events-auto flex items-center justify-between gap-1.5 overflow-hidden px-3.5 py-3 text-sm">
                     <div className="flex gap-2">
-                      {Icon && (
-                        <div
-                          className="[&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
-                          data-slot="toast-icon"
-                        >
-                          <Icon className="in-data-[type=loading]:animate-spin in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
-                        </div>
-                      )}
+                      <ToastIcon type={toast.type} />
 
                       <div className="flex flex-col gap-0.5">
                         <Toast.Title

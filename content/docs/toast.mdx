@@ -105,7 +105,10 @@ A toast should feel like a nod: brief, out of the way, and gone without a press.
       description:
         '12 px above and below, 14 px at the sides. 14 px text, the title in medium, the description in muted foreground.',
     },
-    { name: 'Icon', description: '16 px, in the color of its type. Loading spins.' },
+    {
+      name: 'Icon',
+      description: '16 px, in the color of its type. Loading shows the compact loader.',
+    },
     {
       name: 'Action',
       description: 'An extra-small default Button, 24 px tall, 28 px below 640 px.',
@@ -420,6 +423,13 @@ Press Submit. After 2 seconds the error shows next to the button.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'A loading toast shows our compact loader instead of a round spinner, so waiting looks the same everywhere.',
+      pr: 42,
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description:

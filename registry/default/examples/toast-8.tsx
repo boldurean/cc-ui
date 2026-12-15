@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
-import { Spinner } from '@/registry/default/ui/spinner';
 import { anchoredToastManager } from '@/registry/default/ui/toast';
 
 export function Toast8() {
@@ -39,15 +38,8 @@ export function Toast8() {
   }
 
   return (
-    <Button disabled={isSubmitting} onClick={handleSubmit} ref={submitRef} variant="outline">
-      {isSubmitting ? (
-        <>
-          <Spinner />
-          Submitting…
-        </>
-      ) : (
-        'Submit'
-      )}
+    <Button loading={isSubmitting} onClick={handleSubmit} ref={submitRef} variant="outline">
+      Submit
     </Button>
   );
 }
