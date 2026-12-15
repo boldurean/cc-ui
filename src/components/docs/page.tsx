@@ -131,7 +131,8 @@ type HeroProps = { title: ReactNode; description?: ReactNode; plotter?: Plotter 
 export const Hero = ({ title, description, plotter }: HeroProps) => (
   <header className="rounded-xl bg-muted p-5 lg:py-8 lg:pr-8 lg:pl-10">
     <div className={cn(pageColumn, 'flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10')}>
-      <div className="flex flex-1 flex-col gap-3">
+      {/* In a narrow window the sheet gives way first, so a long title keeps its words whole. */}
+      <div className="flex flex-1 flex-col gap-3 lg:min-w-80">
         <h1 className="text-4xl leading-10 font-bold tracking-[-0.01em] text-foreground lg:text-5xl lg:leading-[52px]">
           {title}
         </h1>
@@ -141,7 +142,7 @@ export const Hero = ({ title, description, plotter }: HeroProps) => (
           </p>
         ) : null}
       </div>
-      <div className="flex h-32 items-center justify-center rounded-lg bg-linear-to-b from-blueprint-top to-blueprint-bottom lg:h-[258px] lg:w-[480px] lg:shrink-0">
+      <div className="flex h-32 items-center justify-center rounded-lg bg-linear-to-b from-blueprint-top to-blueprint-bottom lg:h-[258px] lg:w-[480px] lg:min-w-0">
         {plotter ? <Drawing {...plotter} /> : <GlassDots className="w-32 lg:w-60" />}
       </div>
     </div>
