@@ -233,6 +233,82 @@ For a label that screen readers announce and a message when the value is wrong, 
 
 <Example name="form-1" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest one
+
+A [field](/docs/field) holds the `Input`, its `FieldLabel` and a `FieldDescription` that says how to read the value.
+
+<Example name="input-13" scene />
+
+### A rule and an error
+
+`invalid` on the `Field` turns the edge red. `FieldError` says what is wrong and goes away once the number is complete.
+
+<Example name="input-14" scene />
+
+### A counter
+
+`maxLength` stops the text at 40 characters. A `FieldDescription` next to the label counts them.
+
+<Example name="input-15" scene />
+
+### An optional field
+
+The word “Optional” sits inside the `FieldLabel`, so screen readers say it together with the name of the field.
+
+<Example name="input-16" scene />
+
+### A new password
+
+Each rule ticks off while people type. The eye switches `type` between `password` and `text`.
+
+<Example name="input-17" scene />
+
+### Labels on the left
+
+`flex-row` on the `Field` puts the label next to the `Input`. The footer of the [frame](/docs/frame) counts what is not saved yet.
+
+<Example name="input-18" scene />
+
+### Search a list
+
+An `Input` of `type="search"` marks the hits and dims the rest. The button in the footer hides what does not match.
+
+<Example name="input-19" scene />
+
+### Saved while typing
+
+An `InputGroupAddon` at the end of the field shows a [spinner](/docs/spinner) while the note is saved, then a check.
+
+<Example name="input-20" scene />
+
+### Copy a link
+
+`readOnly` keeps the link as it is, and focus selects all of it. The [button](/docs/button) says when it is copied.
+
+<Example name="input-21" scene />
+
+### Date and time
+
+People type the date or pick it in a [calendar](/docs/calendar). A time outside the opening hours turns the hint into an error.
+
+<Example name="input-22" scene />
+
+### A scanned barcode
+
+A scanner types like a keyboard, so a plain `Input` takes the code. The row below shows the device it belongs to.
+
+<Example name="input-23" scene />
+
+### A name in place
+
+The `Input` looks like a heading until people press it. Return saves the new name and Esc brings the old one back.
+
+<Example name="input-24" scene />
+
 ## Resources
 
 <Resources
