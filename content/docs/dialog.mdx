@@ -22,11 +22,11 @@ A close button sits in the top-right corner by default. The page behind dims, an
 
 **Guard work people have typed.** A press outside or Escape closes the dialog at once. When it holds a draft, ask before the draft is lost, as the Close confirmation example under Examples shows.
 
-**Don't put a [Frame](/docs/frame) inside a dialog.** The dialog is a frame already, and one inside another gives people four grounds to look through. Part a list with lines, as in A list to approve under Examples.
+**Group a part of the content with a [Frame](/docs/frame).** Order lines or a few settings can have a frame of their own inside the dialog, with a title and a note on top. For a short list, lines between the rows are enough. Order lines in a frame and A list to approve, both under Examples, show the two side by side.
 
-**Keep nested dialogs to one level.** Each dialog on top hides the one behind it, and people lose track of where they are. When a second step needs its own dialog, keep it short and bring people straight back.
+**Open a second dialog for a quick step.** Ask for a confirmation, or for one more email address, without leaving the first task. The first dialog steps back, the second comes up over it, and closing it brings people right where they were. Keep the second one short. When it would need a third, the task has outgrown a dialog and belongs on a page.
 
-**Avoid a second scroll area inside the panel.** The panel already scrolls when the content is long. A list that scrolls on its own inside it catches the wheel, and people can't tell which one will move. Let the list grow and the panel scroll it, or move the task to a page.
+**Avoid a second scroll area inside the panel.** A long dialog needs nothing extra: the title and the actions stay in view, and the panel between them scrolls by itself. A list that scrolls on its own inside the panel catches the wheel, and people can't tell which one will move. Let the list grow and the panel scroll it, or move the task to a page.
 
 ## Content
 
@@ -518,7 +518,7 @@ The parts `DialogPopup` renders for you. Use them only to build a popup of your 
 
 ## Examples
 
-The first eight show our other components at work inside a dialog. The rest show what the dialog itself can do.
+The first ten show our other components at work inside a dialog. The rest show what the dialog itself can do.
 
 ### Calendar and time slots
 
@@ -551,6 +551,16 @@ The first eight show our other components at work inside a dialog. The rest show
 ### A list to approve
 
 <Example name="dialog-19" />
+
+### Order lines in a frame
+
+<Example name="dialog-20" />
+
+### Add someone in a second dialog
+
+Invite by email opens over the list and steps aside again. The new person is there when it closes.
+
+<Example name="dialog-21" />
 
 ### Open from a menu
 
@@ -636,6 +646,12 @@ The close button sits above the card, outside it. `variant="bare"` drops the sur
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'The guidelines now say when a frame inside a dialog and a second dialog over the first one help. Two new examples show them.',
+      pr: 37,
+    },
     {
       name: '15 December 2026',
       description:
