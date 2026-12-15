@@ -28,32 +28,32 @@ html > body[data-scroll-locked] {
   --code-chip-foreground: var(--color-navy-200);
 }
 
-/* The home page is the mark's tile in Cobalt. The ground around it, such as the scrollbar's gutter
-   and the bounce at the page's ends, takes the same color. */
+/* The home page is one plain surface. The ground around it, such as the scrollbar's gutter and the
+   bounce at the page's ends, takes the same color. */
 html:has([data-home]),
 html:has([data-home]) body {
-  background-color: var(--color-cobalt);
+  background-color: var(--background);
 }
 
-/* One dot of the home page: dim in the first and the third of five steps, with a 400 ms fade. */
-@keyframes home-dot {
+/* A dot of the glass mark comes and goes as the loader's dots do, and softly on both sides. */
+@keyframes glass-dot {
   0%,
-  17.4%,
-  40%,
-  57.4%,
-  100% {
-    opacity: 0.24;
+  34% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
-  20%,
-  37.4%,
-  60%,
-  97.4% {
+  56%,
+  84% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  100% {
     opacity: 1;
   }
 }
 
 @theme inline {
-  --animate-home-dot: home-dot 15s linear var(--dot-delay, 0s) infinite;
+  --animate-glass-dot: glass-dot var(--dot-cycle, 2.5s) linear var(--dot-delay, 0s) infinite;
   --color-canvas: var(--canvas);
   --color-code-chip: var(--code-chip);
   --color-code-chip-foreground: var(--code-chip-foreground);
