@@ -68,8 +68,8 @@ People often read only the title and the buttons. A dialog that makes sense from
 
 The footer comes in two styles. Pick it by how much the dialog says.
 
-- **Default footer.** A gray band with an edge on top. It sets the answers apart from the question, and fits most dialogs.
-- **Bare footer.** No band and no edge. It suits a short question, where a band would make the dialog look heavier than the choice.
+- **Default footer.** The dialog becomes a white sheet in a gray frame, and the answers stand on the frame, 8 px from its edges. It sets the answers apart from the question, and fits most dialogs.
+- **Bare footer.** No frame. The answers stand on the same white as the question. It suits a short question, where a frame would make the dialog look heavier than the choice.
 
 **Match the action button to the action.** A destructive action gets the destructive button, so the red asks people to slow down. A safe action, such as Discard a draft, gets the default Cobalt button.
 
@@ -119,7 +119,7 @@ An alert dialog has one job: get a clear answer. Everything it does keeps people
     {
       name: 'Footer',
       description:
-        'Default: 16 px top and bottom, 24 px sides, muted at 72% with a 1 px edge on top. Bare: 24 px sides and below.',
+        'Default: 8 px on every side, on a gray frame that is 4 px wide around the white sheet. Bare: 24 px sides and below.',
     },
     {
       name: 'Motion',
@@ -368,7 +368,7 @@ A `<div>` for the answers. A row from 640 px with the buttons on the right, a st
       name: 'variant',
       type: "'default' | 'bare'",
       default: "'default'",
-      description: 'default adds a gray band with an edge on top. bare has neither.',
+      description: 'default frames the dialog in gray and stands on the frame. bare has no frame.',
     },
   ]}
 />
@@ -490,6 +490,13 @@ Every draft has its own Discard… button, and one alert dialog serves them all.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'The dialog is now a white sheet in a gray frame, and the answers stand on the frame, as in Dialog. The bare footer looks as before.',
+      pr: 35,
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description:

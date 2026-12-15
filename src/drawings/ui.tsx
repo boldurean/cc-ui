@@ -87,6 +87,24 @@ export const Btn = ({ x, y, w, h = 32, look = 'outline', className, children }: 
 
 type RingProps = At & { w: number; h: number; r?: number };
 
+type FramedProps = { x: number; y: number; w: number; h: number; sheet: number };
+
+/** A dialog: a white sheet in a gray frame, 4 px wide, with room for the buttons below it. `sheet` is
+ *  how tall the white part is. */
+export const Framed = ({ x, y, w, h, sheet }: FramedProps) => (
+  <>
+    <rect
+      x={x + 0.5}
+      y={y + 0.5}
+      width={w - 1}
+      height={h - 1}
+      rx={14}
+      className="fill-[color-mix(in_srgb,var(--popover),var(--foreground)_10%)] stroke-border dark:fill-[color-mix(in_srgb,var(--popover),var(--foreground)_7%)]"
+    />
+    <rect x={x + 4} y={y + 4} width={w - 8} height={sheet} rx={10} className="fill-popover" />
+  </>
+);
+
 /** Focus on a field: its edge and the soft ring around it. */
 export const Ring = ({ x, y, w, h, r = 10, className }: RingProps) => (
   <g className={className}>

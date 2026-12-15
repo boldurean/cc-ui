@@ -4,6 +4,7 @@ import {
   Backdrop,
   Box,
   Btn,
+  Framed,
   Icon,
   Label,
   Quiet,
@@ -55,33 +56,33 @@ export const { Hero, Compact } = makeDrawing({
       </Text>
       <g className="dialog-open">
         <Backdrop w={340} h={168} />
-        <Box x={30} y={10} w={280} h={148} look="popup" r={14} />
-        <Label x={48} y={34} size={16} className="font-semibold">
+        <Framed x={30} y={6} w={280} h={150} sheet={98} />
+        <Label x={48} y={30} size={16} className="font-semibold">
           Rename order
         </Label>
-        <Icon of={XIcon} x={290} y={34} />
-        <Quiet x={48} y={56} size={13}>
+        <Icon of={XIcon} x={290} y={30} />
+        <Quiet x={48} y={52} size={13}>
           People see this name in the list.
         </Quiet>
-        <Box x={48} y={70} w={244} h={32} look="field" />
-        <Ring x={48} y={70} w={244} h={32} />
+        <Box x={48} y={66} w={244} h={32} look="field" />
+        <Ring x={48} y={66} w={244} h={32} />
         <g className="dialog-before">
-          <Typed x={60} y={86}>
+          <Typed x={60} y={82}>
             Pumps for line 2
           </Typed>
         </g>
         <g className="dialog-after">
-          <Typed x={60} y={86}>
+          <Typed x={60} y={82}>
             Pumps for line 3
           </Typed>
         </g>
-        <Btn x={154} y={116} w={72}>
+        <Btn x={164} y={116} w={72}>
           Cancel
         </Btn>
-        <Btn x={234} y={116} w={58} look="main">
+        <Btn x={244} y={116} w={58} look="main">
           Save
         </Btn>
-        <Tap x={263} y={134} className="dialog-tap" />
+        <Tap x={273} y={132} className="dialog-tap" />
       </g>
     </Window>
   ),
