@@ -134,19 +134,20 @@ const chains: readonly Chain[] = [
   },
 ];
 
-// Everything shows first. Then each chain takes a turn: the others step back, its line runs from
-// the part to the role and on to the step.
+// Everything shows first. Then each chain takes a turn: its line runs from the part to the role and
+// on to the step. The others rest at a strength people can still read, with their lines gray.
+const resting = 0.6;
 const lead = 1.6;
 const turn = 2.8;
 const loop = lead + turn * chains.length + 0.4;
 
-const isolate = (at: number): Stop[] =>
+const isolate = (at: number, rest: number): Stop[] =>
   opacity(
     [0, 1],
     [lead, 1],
     ...chains.flatMap((_, index) => {
       const start = lead + turn * index;
-      const value = index === at ? 1 : 0.2;
+      const value = index === at ? 1 : rest;
       return [
         [start + 0.3, value],
         [start + turn, value],
@@ -169,7 +170,8 @@ const run = (at: number, from: number, to: number): Stop[] => {
 
 const tracks = Object.fromEntries(
   chains.flatMap(({ key }, index) => [
-    [key, isolate(index)],
+    [key, isolate(index, resting)],
+    [`${key}-link`, isolate(index, 0)],
     [`${key}-ask`, run(index, 0.2, 0.6)],
     [`${key}-pick`, run(index, 0.7, 1.3)],
     [
@@ -186,10 +188,14 @@ const tracks = Object.fromEntries(
   ])
 );
 
-const Line = ({ d, className }: { d: string; className: string }) => (
+type LineProps = { d: string; link: string; className: string };
+
+const Line = ({ d, link, className }: LineProps) => (
   <>
     <path d={d} className="stroke-draw-faint" />
-    <path d={d} pathLength="1" strokeDasharray="1" strokeWidth="1.25" className={className} />
+    <g className={link}>
+      <path d={d} pathLength="1" strokeDasharray="1" strokeWidth="1.25" className={className} />
+    </g>
   </>
 );
 
@@ -251,20 +257,36 @@ export const Hero = () => (
       return (
         <g key={key} className={`colors-${key}`}>
           {part}
-          <Line d={`M${partEnd} ${y}H${chip.x}`} className={cn(line, `colors-${key}-ask`)} />
+          <Line
+            link={`colors-${key}-link`}
+            d={`M${partEnd} ${y}H${chip.x}`}
+            className={cn(line, `colors-${key}-ask`)}
+          />
           <Role x={chip.x} y={y}>
             {role}
           </Role>
           <g className="dark:hidden">
-            <Line d={pathTo(index, light)} className={cn(line, `colors-${key}-pick`)} />
-            <g className={`colors-${key}-step`}>
-              <Mark {...light} />
+            <Line
+              link={`colors-${key}-link`}
+              d={pathTo(index, light)}
+              className={cn(line, `colors-${key}-pick`)}
+            />
+            <g className={`colors-${key}-link`}>
+              <g className={`colors-${key}-step`}>
+                <Mark {...light} />
+              </g>
             </g>
           </g>
           <g className="hidden dark:inline">
-            <Line d={pathTo(index, dark)} className={cn(line, `colors-${key}-pick`)} />
-            <g className={`colors-${key}-step`}>
-              <Mark {...dark} />
+            <Line
+              link={`colors-${key}-link`}
+              d={pathTo(index, dark)}
+              className={cn(line, `colors-${key}-pick`)}
+            />
+            <g className={`colors-${key}-link`}>
+              <g className={`colors-${key}-step`}>
+                <Mark {...dark} />
+              </g>
             </g>
           </g>
         </g>
@@ -284,20 +306,24 @@ export const Compact = () => (
       {chains.map(({ key, role, part, partEnd, line, swatch: fill }, index) => {
         const y = rows.at(index) ?? 0;
         return (
-          <g
-            key={key}
-            className={`colors-${key}`}
-            transform={`translate(0 ${(1 - index) * 12 + 0})`}
-          >
-            {part}
-            <Line d={`M${partEnd} ${y}H${smallChip}`} className={cn(line, `colors-${key}-ask`)} />
-            <Role x={smallChip} y={y}>
-              {role}
-            </Role>
-            <Line
-              d={`M${smallChip + chip.width} ${y}H${swatch.x - 6}`}
-              className={cn(line, `colors-${key}-pick`)}
-            />
+          <g key={key} transform={`translate(0 ${(1 - index) * 12})`}>
+            <g className={`colors-${key}`}>
+              {part}
+              <Line
+                link={`colors-${key}-link`}
+                d={`M${partEnd} ${y}H${smallChip}`}
+                className={cn(line, `colors-${key}-ask`)}
+              />
+              <Role x={smallChip} y={y}>
+                {role}
+              </Role>
+              <Line
+                link={`colors-${key}-link`}
+                d={`M${smallChip + chip.width} ${y}H${swatch.x - 6}`}
+                className={cn(line, `colors-${key}-pick`)}
+              />
+            </g>
+            {/* The color itself never fades, or it would be another color. */}
             <rect
               x={swatch.x}
               y={y - swatch.size / 2}
