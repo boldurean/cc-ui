@@ -369,6 +369,52 @@ Move from Orders to Billing and back. The new panel slides in from the side of t
 
 <Example name="tabs-16" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest tabs
+
+The default `TabsList` has a gray track, `variant="underline"` has a line. Use the track to switch a view and the line to move between parts of a page.
+
+<Example name="tabs-18" scene />
+
+### Orders by state
+
+Each `TabsTab` holds a [badge](/docs/badge) with a count. The list takes the full width of the [frame](/docs/frame) with `className="min-w-full"`, and the sum below belongs to the open tab.
+
+<Example name="tabs-19" scene />
+
+### One site
+
+The underline stands on the border between the header and the list. Every `TabsPanel` has the same row height, so the card keeps its size.
+
+<Example name="tabs-20" scene />
+
+### Settings
+
+With `orientation="vertical"` the tabs stand on the left, and on a phone they move to the top. `keepMounted` on every `TabsPanel` keeps what you typed when you switch.
+
+<Example name="tabs-21" scene />
+
+### In a card
+
+The tabs come right after the `CardHeader`, so the [card](/docs/card) keeps one title for all of them. The footer stays the same on every tab.
+
+<Example name="tabs-22" scene />
+
+### Ways to share
+
+Three ways to do one job, so they fit on a track in a [card](/docs/card). `value` and `onValueChange` tell the footer which button to show.
+
+<Example name="tabs-23" scene />
+
+### Tabs you can close
+
+`value` and the list of open orders live in state. Close a tab with its cross or with the Delete key, and its neighbor opens. The plus brings the next order.
+
+<Example name="tabs-24" scene />
+
 ## Resources
 
 <Resources
