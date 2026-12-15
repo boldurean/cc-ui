@@ -78,6 +78,12 @@ The variant tells people how much the state matters. Pick it by meaning, not by 
 - **Info.** A light blue fill. Neutral news that is worth a look, such as Updated.
 - **Destructive.** A solid red fill with white text. Keep it for the rare state that needs action now, so it keeps its weight.
 
+Six more colors tell kinds apart: `cobalt`, `azure`, `iris`, `jade`, `ember` and `citron`. Use them when people need to see at a glance which group an item belongs to, such as where stock came from.
+
+**Keep kinds and states apart.** A color for a kind is neither good nor bad news. A green Recycling next to a green Paid makes people read both twice. Show kinds in one column and states in another, and give each kind one color everywhere.
+
+**Use as few colors as you can.** Outline is enough for most tags. Past four colors people stop matching them to a meaning and read the words.
+
 **Pick the size by the text next to it.** Small fits dense tables and tabs, default fits list rows, large sits next to a page title.
 
 ## Behavior
@@ -117,6 +123,11 @@ A badge is a label, so it stays still and never pretends to be a control.
     {
       name: 'Tinted tones',
       description: 'The tone color at 8% as the fill, 16% in dark mode, and the tone text color.',
+    },
+    {
+      name: 'Colors for kinds',
+      description:
+        'The color at 12% as the fill, 16% in dark mode. Text at 5.5:1 or more on white, on gray and in dark mode.',
     },
     { name: 'Icon', description: '14 px, 12 px from 640 px, at 80% opacity.' },
     {
@@ -168,9 +179,10 @@ The whole component. Renders a `<span>` and takes every native `<span>` prop too
   rows={[
     {
       name: 'variant',
-      type: "'default' | 'secondary' | 'outline' | 'success' | 'warning' | 'error' | 'info' | 'destructive'",
+      type: "'default' | 'secondary' | 'outline' | 'success' | 'warning' | 'error' | 'info' | 'destructive' | 'cobalt' | 'azure' | 'iris' | 'jade' | 'ember' | 'citron'",
       default: "'default'",
-      description: 'What kind of state it is. Pick it by meaning, as Variants explains.',
+      description:
+        'What state it is, or a color that tells its kind. Pick it by meaning, as Variants explains.',
     },
     {
       name: 'size',
@@ -230,6 +242,10 @@ The look of the badge as a class string, built with `class-variance-authority`. 
 
 <Example name="badge-8" />
 
+### Colors for kinds
+
+<Example name="badge-14" />
+
 ### Small
 
 <Example name="badge-9" />
@@ -281,6 +297,11 @@ A link with the badge look. It keeps its address and is announced as a link.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'Added six colors that tell kinds apart: cobalt, azure, iris, jade, ember and citron. States keep their own tones.',
+    },
     {
       name: '10 December 2026',
       description:

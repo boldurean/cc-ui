@@ -30,6 +30,18 @@ export const badgeVariants = cva(
         secondary: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
         success: 'bg-success/8 text-success-foreground dark:bg-success/16',
         warning: 'bg-warning/8 text-warning-foreground dark:bg-warning/16',
+        // Colors that only tell kinds apart, such as where stock came from. They carry no meaning of
+        // good or bad, so states keep the tones above.
+        cobalt:
+          'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300 [button&,a&]:hover:bg-cobalt-500/20 dark:[button&,a&]:hover:bg-cobalt-400/24',
+        azure:
+          'bg-azure-500/12 text-azure-700 dark:bg-azure-400/16 dark:text-azure-300 [button&,a&]:hover:bg-azure-500/20 dark:[button&,a&]:hover:bg-azure-400/24',
+        iris: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300 [button&,a&]:hover:bg-iris-500/20 dark:[button&,a&]:hover:bg-iris-400/24',
+        jade: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300 [button&,a&]:hover:bg-jade-500/20 dark:[button&,a&]:hover:bg-jade-400/24',
+        ember:
+          'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300 [button&,a&]:hover:bg-ember-400/20 dark:[button&,a&]:hover:bg-ember-300/24',
+        citron:
+          'bg-citron-400/12 text-citron-700 dark:bg-citron-300/16 dark:text-citron-300 [button&,a&]:hover:bg-citron-400/20 dark:[button&,a&]:hover:bg-citron-300/24',
       },
     },
   }
