@@ -49,7 +49,7 @@ export function Table9() {
   const different = parts.filter(({ id, expected }) => counts[id] !== expected).length;
 
   return (
-    <Frame className="w-full max-w-2xl">
+    <Frame className="@container w-full max-w-2xl">
       <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">
         <FrameTitle>Count, shelf B4</FrameTitle>
         <p className="text-muted-foreground text-sm">Vasilii Boldurean</p>
@@ -60,8 +60,8 @@ export function Table9() {
             <TableRow>
               <TableHead>Part</TableHead>
               <TableHead className="text-right">Expected</TableHead>
-              <TableHead className="w-32 text-right">Counted</TableHead>
-              <TableHead className="w-28 text-right">Difference</TableHead>
+              <TableHead className="w-28 text-right">Counted</TableHead>
+              <TableHead className="w-24 text-right">Difference</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -95,8 +95,8 @@ export function Table9() {
           </TableBody>
         </Table>
       </FramePanel>
-      <FrameFooter className="flex items-center gap-2 ps-4 pe-1 pt-2 pb-1">
-        <p aria-live="polite" className="flex-1 text-muted-foreground text-sm">
+      <FrameFooter className="flex flex-wrap items-center justify-end gap-2 ps-4 pe-1 pt-2 pb-1">
+        <p aria-live="polite" className="flex-1 text-muted-foreground text-sm @max-xs:basis-full">
           {different === 0
             ? 'Every count fits'
             : `${different} ${different === 1 ? 'count differs' : 'counts differ'}`}

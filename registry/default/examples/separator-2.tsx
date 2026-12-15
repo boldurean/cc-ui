@@ -66,7 +66,7 @@ type ToolsProps = { active: Look[]; onToggle: (look: Look) => void; onUndo?: () 
 const Tools = ({ active, onToggle, onUndo }: ToolsProps) => (
   <Toolbar
     aria-label="Formatting"
-    className="gap-1 rounded-none border-0 bg-transparent px-3 py-2.5"
+    className="gap-1 rounded-none border-0 bg-transparent px-3 py-2.5 @max-2xs:gap-0 @max-2xs:px-1"
   >
     <Tool Icon={UndoIcon} disabled={onUndo === undefined} name="Undo" onClick={onUndo} />
     <Line />
@@ -110,7 +110,7 @@ export function Separator2() {
   const undo = steps.length > 1 ? () => setSteps(steps.slice(0, -1)) : undefined;
 
   return (
-    <Frame className="w-full max-w-82">
+    <Frame className="@container w-full max-w-82">
       <Tools active={active} onToggle={toggle} onUndo={undo} />
       <FramePanel className="flex flex-col gap-3 p-4 text-sm leading-5">
         <p className="font-semibold text-base leading-5">Visit to Dublin</p>

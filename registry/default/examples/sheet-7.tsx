@@ -195,7 +195,12 @@ const DayButton = ({ name, value, disabled, onChange }: DayButtonProps) => {
     <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger
         aria-label={`${name}, ${text}`}
-        render={<Button className="min-w-0 flex-1 justify-start font-normal" variant="outline" />}
+        render={
+          <Button
+            className="min-w-0 flex-1 justify-start font-normal max-[22.5rem]:px-1.5 max-[22.5rem]:text-sm"
+            variant="outline"
+          />
+        }
       >
         {text}
       </PopoverTrigger>

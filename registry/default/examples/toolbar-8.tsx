@@ -160,7 +160,9 @@ type ToolsProps = { edit: Edit; onChange: (change: Partial<Edit>) => void };
 
 const ShapeMenu = ({ edit, onChange }: ToolsProps) => (
   <Menu>
-    <ToolbarButton render={<MenuTrigger render={<Button variant="ghost" />} />}>
+    <ToolbarButton
+      render={<MenuTrigger render={<Button className="@max-2xs:px-1.5" variant="ghost" />} />}
+    >
       <span className="sr-only">Shape, </span>
       <span className="tabular-nums">{shapes[edit.shape].name}</span>
       <ChevronDownIcon aria-hidden="true" />
@@ -210,7 +212,7 @@ export function Toolbar8() {
     <div className="@container flex w-full max-w-md flex-col gap-2 rounded-3xl border bg-background p-2 shadow-xs/5">
       <Photo done={done} edit={edit} />
       <TooltipProvider>
-        <Toolbar aria-label="Photo" className="@max-sm:gap-1">
+        <Toolbar aria-label="Photo" className="@max-sm:gap-1 @max-2xs:p-0.5">
           <EditTools
             disabled={done}
             edit={edit}

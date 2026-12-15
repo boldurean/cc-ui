@@ -48,7 +48,7 @@ const RunningRow = () => {
             className="flex-row items-center justify-end gap-4 @max-sm:gap-2"
             value={45}
           >
-            <ProgressTrack className="w-34 @max-sm:w-8">
+            <ProgressTrack className="w-34 @max-md:w-28 @max-sm:w-8">
               <ProgressIndicator />
             </ProgressTrack>
             <ProgressValue className="font-medium" />

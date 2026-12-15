@@ -117,7 +117,7 @@ const SignForm = ({ onSign }: { onSign: () => void }) => {
       <DrawerPanel>
         <SignField onChange={setSignature} signature={signature} />
       </DrawerPanel>
-      <DrawerFooter className="flex-row *:flex-1" variant="bare">
+      <DrawerFooter className="flex-row flex-wrap *:grow *:basis-34" variant="bare">
         <DrawerClose render={<Button size="lg" variant="outline" />}>Report a problem</DrawerClose>
         <DrawerClose disabled={!isSigned(signature)} onClick={onSign} render={<Button size="lg" />}>
           Sign for 14 boxes
