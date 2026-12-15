@@ -422,6 +422,12 @@ Press Find order. A Zod schema checks the value, and `errors` takes its issues a
     {
       name: '15 December 2026',
       description:
+        'FieldError without text of its own shows the message from the browser, from validate or from the form again. It was empty since the change below.',
+      pr: 29,
+    },
+    {
+      name: '15 December 2026',
+      description:
         'Added errors to FieldError, for messages from a form library or a schema, and FieldRequired, the asterisk after a label.',
       pr: 18,
     },

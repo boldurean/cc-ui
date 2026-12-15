@@ -77,16 +77,17 @@ export function FieldError({
   const messages = [...new Set(errors?.map(textOf))].filter((text) => text !== '');
   const outside = errors !== undefined;
   if (outside && messages.length === 0) return null;
+  const content = children ?? (outside ? <FieldMessages messages={messages} /> : undefined);
 
   return (
     <FieldPrimitive.Error
       className={cn('text-destructive-foreground text-xs', className)}
       data-slot="field-error"
       match={outside ? true : undefined}
+      // Without children Base UI writes the message itself. An undefined one would replace it.
+      {...(content === undefined ? {} : { children: content })}
       {...props}
-    >
-      {children ?? (outside ? <FieldMessages messages={messages} /> : undefined)}
-    </FieldPrimitive.Error>
+    />
   );
 }
 
