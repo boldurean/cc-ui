@@ -52,7 +52,7 @@ export function Fieldset6() {
       <div className="grid grid-cols-[minmax(0,1fr)_8.75rem] gap-x-3 gap-y-5 @max-sm:grid-cols-1">
         <Field>
           <FieldLabel>Name</FieldLabel>
-          <Input autoComplete="off" defaultValue="Ana Costa" />
+          <Input autoComplete="off" defaultValue="Fergal Coffey" />
         </Field>
         <RelationField />
       </div>

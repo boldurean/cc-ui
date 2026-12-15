@@ -60,7 +60,7 @@ export function ToggleGroup12() {
           aria-labelledby={id}
           className={`grid min-h-38 content-start gap-0.5 px-4 pt-3.5 pb-4 text-sm ${picked.includes('list') ? 'list-disc ps-8' : ''}`}
         >
-          <li>Omar, please use gate 2 in Dublin.</li>
+          <li>Tim, please use gate 2 in Dublin.</li>
           <li>
             <MarkedText picked={picked}>The lift is broken.</MarkedText> Bring a second person.
           </li>

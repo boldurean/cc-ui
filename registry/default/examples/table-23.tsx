@@ -18,11 +18,11 @@ const people = [
     shifts: { Mon: 'Early', Tue: 'Early', Wed: 'Early', Thu: 'Off', Fri: 'Late' },
   },
   {
-    name: 'Omar Haddad',
+    name: 'Tim Collins',
     shifts: { Mon: 'Off', Tue: 'Late', Wed: 'Late', Thu: 'Early', Fri: 'Early' },
   },
   {
-    name: 'Lena Brook',
+    name: 'Michael Lever',
     shifts: { Mon: 'Late', Tue: 'Off', Wed: 'Early', Thu: 'Late', Fri: 'Off' },
   },
 ] as const;

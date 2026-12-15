@@ -6,26 +6,26 @@ const people = {
     name: 'Vasilii Boldurean',
     tone: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
-  OH: {
-    name: 'Omar Haddad',
+  TC: {
+    name: 'Tim Collins',
     tone: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
-  LB: {
-    name: 'Lena Brook',
+  ML: {
+    name: 'Michael Lever',
     tone: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
-  AC: {
-    name: 'Ana Costa',
+  FC: {
+    name: 'Fergal Coffey',
     tone: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
 };
 
 const jobs = [
-  { time: '7:30', who: 'OH', what: 'Load the van' },
-  { time: '8:00', who: 'LB', what: 'Set up 2 laptops' },
-  { time: '9:40', who: 'OH', what: 'Swap a disk in Cork' },
-  { time: '10:30', who: 'AC', what: 'Order 12 docking stations' },
-  { time: '11:15', who: 'OH', what: 'Build a rack in Dublin' },
+  { time: '7:30', who: 'TC', what: 'Load the van' },
+  { time: '8:00', who: 'ML', what: 'Set up 2 laptops' },
+  { time: '9:40', who: 'TC', what: 'Swap a disk in Cork' },
+  { time: '10:30', who: 'FC', what: 'Order 12 docking stations' },
+  { time: '11:15', who: 'TC', what: 'Build a rack in Dublin' },
   { time: '14:00', who: 'VB', what: 'Show Hall 1 to a customer' },
 ] as const;
 

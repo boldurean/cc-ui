@@ -26,19 +26,19 @@ import {
 import { Switch } from '@/registry/default/ui/switch';
 
 const people = {
-  omar: {
-    name: 'Omar Haddad',
-    initials: 'OH',
+  tim: {
+    name: 'Tim Collins',
+    initials: 'TC',
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
-  lena: {
-    name: 'Lena Brook',
-    initials: 'LB',
+  michael: {
+    name: 'Michael Lever',
+    initials: 'ML',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
-  ana: {
-    name: 'Ana Costa',
-    initials: 'AC',
+  fergal: {
+    name: 'Fergal Coffey',
+    initials: 'FC',
     color: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
 } as const;
@@ -176,7 +176,7 @@ export function Form11() {
   const [ready, setReady] = useState(false);
   const [laptop, setLaptop] = useState<Laptop>({
     serial: 'LT-140-0231',
-    person: 'omar',
+    person: 'tim',
     name: null,
     pin: true,
     apps: ['Email and calendar', 'Tickets'],

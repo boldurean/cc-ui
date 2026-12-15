@@ -32,14 +32,14 @@ const sites: Site[] = [
     free: 120,
     share: 20,
     title: 'In Cork on 16 December',
-    note: 'Omar leaves Dublin at 9:00 and has space for 8 boxes',
+    note: 'Tim leaves Dublin at 9:00 and has space for 8 boxes',
   },
   {
     label: 'Galway',
     free: 210,
     share: 30,
     title: 'In Galway on 17 December',
-    note: 'Omar leaves Dublin at 8:00 and has space for 12 boxes',
+    note: 'Tim leaves Dublin at 8:00 and has space for 12 boxes',
   },
   {
     label: 'Limerick',

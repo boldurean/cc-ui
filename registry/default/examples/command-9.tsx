@@ -34,7 +34,7 @@ const firstThings: Thing[] = [
   { label: 'Fiber cable, 3 m', kind: 'item', note: '96 left' },
   { label: 'PO-48202, 40 fiber cables', kind: 'order', note: 'Arrived' },
   { label: 'Rail kit, 2U', kind: 'item', note: '12 left' },
-  { label: 'Omar Haddad', kind: 'person', note: 'Field engineer' },
+  { label: 'Tim Collins', kind: 'person', note: 'Field engineer' },
 ];
 
 const knownWords = ['patch cable', 'fiber cable', 'rail kit'];

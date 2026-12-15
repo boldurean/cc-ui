@@ -43,7 +43,7 @@ export function Input20() {
               <SavedMark saved={note === stored} />
             </InputGroupAddon>
           </InputGroup>
-          <FieldDescription>Omar sees it on his phone right away</FieldDescription>
+          <FieldDescription>Tim sees it on the phone right away</FieldDescription>
         </Field>
       </CardPanel>
     </Card>

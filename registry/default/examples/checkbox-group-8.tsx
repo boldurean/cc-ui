@@ -15,9 +15,9 @@ import {
 } from '@/registry/default/ui/frame';
 import { Label } from '@/registry/default/ui/label';
 
-const omar = {
-  name: 'Omar',
-  initials: 'OH',
+const tim = {
+  name: 'Tim',
+  initials: 'TC',
   color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
 };
 const vasilii = {
@@ -34,16 +34,16 @@ const jobs = [
   { id: 'labels', name: 'Print device labels', size: '14 labels', later: 'After the scan' },
 ];
 
-type Tick = { person: typeof omar; at: string };
+type Tick = { person: typeof tim; at: string };
 type Ticks = Record<string, Tick | undefined>;
 
 const firstTicks: Ticks = {
-  count: { person: omar, at: '9:12' },
-  damage: { person: omar, at: '9:20' },
+  count: { person: tim, at: '9:12' },
+  damage: { person: tim, at: '9:20' },
   note: { person: vasilii, at: '9:34' },
 };
 
-// Vasilii is signed in, so a new tick is his.
+// Vasilii is signed in, so a new tick carries that name.
 const newTick: Tick = { person: vasilii, at: 'just now' };
 
 type RowProps = { job: (typeof jobs)[number]; next: boolean; tick: Tick | undefined };

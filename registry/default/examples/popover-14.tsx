@@ -48,7 +48,7 @@ export function Popover14() {
       <FrameHeader className="flex-row items-center justify-between gap-3 py-1.5 ps-3 pe-2">
         <div className="min-w-0">
           <FrameTitle className="leading-5">PO-48221 to Dublin</FrameTitle>
-          <FrameDescription className="text-xs leading-4">6 boxes, Omar Haddad</FrameDescription>
+          <FrameDescription className="text-xs leading-4">6 boxes, Tim Collins</FrameDescription>
         </div>
         <Popover>
           <PopoverTrigger

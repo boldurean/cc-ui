@@ -19,7 +19,7 @@ import { Input } from '@/registry/default/ui/input';
 type Address = { street: string; town: string; postcode: string };
 
 const addresses: Address[] = [
-  { street: '12 Canal Road', town: 'Dublin', postcode: 'D02 0AA0' },
+  { street: '8 Dock Road', town: 'Dublin', postcode: 'D02 0AA0' },
   { street: '7 Station Road', town: 'Dublin', postcode: 'D08 0AA0' },
   { street: '3 Canal Street', town: 'Cork', postcode: 'T12 0AA0' },
 ];
@@ -73,7 +73,7 @@ const FilledField = ({ label, value = '' }: { label: string; value?: string }) =
 );
 
 export function Autocomplete19() {
-  const [street, setStreet] = useState('12 Canal Road');
+  const [street, setStreet] = useState('8 Dock Road');
   const [saved, setSaved] = useState(false);
   const address = addressOf(street);
 

@@ -118,7 +118,7 @@ const StockChoice = ({ onSave }: { onSave: () => void }) => {
 
 const address = [
   ['Name', 'Dublin'],
-  ['Street', '12 Canal Road'],
+  ['Street', '8 Dock Road'],
   ['Gate', 'Ring the bell'],
 ] as const;
 

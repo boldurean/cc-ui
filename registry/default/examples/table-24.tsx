@@ -10,8 +10,8 @@ import {
 
 const sites = [
   { name: 'Dublin', lead: 'Vasilii Boldurean', orders: 18, space: '28%' },
-  { name: 'Bristol', lead: 'Ana Costa', orders: 11, space: '46%' },
-  { name: 'Cork', lead: 'Lena Brook', orders: 6, space: '9%' },
+  { name: 'Bristol', lead: 'Fergal Coffey', orders: 11, space: '46%' },
+  { name: 'Cork', lead: 'Michael Lever', orders: 6, space: '9%' },
 ];
 
 export function Table24() {

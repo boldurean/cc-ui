@@ -31,7 +31,11 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-const colleagues = ['lena.brook@example.com', 'ana.costa@example.com', 'omar.haddad@example.com'];
+const colleagues = [
+  'michael.lever@example.com',
+  'fergal.coffey@example.com',
+  'tim.collins@example.com',
+];
 
 const sites = ['Dublin', 'Cork', 'Leeds', 'Bristol'];
 
@@ -150,7 +154,7 @@ const RoleField = () => (
 );
 
 export function Form6() {
-  const [emails, setEmails] = useState(['lena.brook@example.com', 'ana.costa@example.com']);
+  const [emails, setEmails] = useState(['michael.lever@example.com', 'fergal.coffey@example.com']);
   const [site, setSite] = useState('Dublin');
   const [answer, setAnswer] = useState('');
   const [round, setRound] = useState(0);

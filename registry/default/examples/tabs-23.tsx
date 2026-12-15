@@ -98,7 +98,7 @@ const EmailFields = () => (
   <>
     <Field>
       <FieldLabel>To</FieldLabel>
-      <Input defaultValue="omar@example.com" type="email" />
+      <Input defaultValue="tim@example.com" type="email" />
     </Field>
     <Field>
       <FieldLabel>Note</FieldLabel>

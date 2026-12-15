@@ -4,8 +4,8 @@ import { Btn, Label, Quiet } from '@/drawings/ui';
 // The same edges before and after: each block has the box of what replaces it.
 const loop = 7;
 const rows = [
-  { name: 'Mira Kade', role: 'Buyer, Leeds', initials: 'MK', title: 68, line: 78 },
-  { name: 'Ana Ruiz', role: 'Engineer, Derby', initials: 'AR', title: 56, line: 96 },
+  { name: 'Fergal Coffey', role: 'Buyer, Dublin', initials: 'FC', title: 68, line: 78 },
+  { name: 'Tim Collins', role: 'Engineer, Cork', initials: 'TC', title: 56, line: 96 },
 ];
 
 export const { Hero, Compact } = makeDrawing({

@@ -33,8 +33,8 @@ const sections = [
     open: false,
     facts: [
       { name: 'Access', value: 'Vasilii Boldurean' },
-      { name: 'Devices', value: 'Lena Brook' },
-      { name: 'Racks', value: 'Omar Haddad' },
+      { name: 'Devices', value: 'Michael Lever' },
+      { name: 'Racks', value: 'Tim Collins' },
     ],
   },
   {
@@ -83,7 +83,7 @@ export function Frame11() {
     <Frame className="w-full max-w-md">
       <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">
         <FrameTitle>Visiting Dublin</FrameTitle>
-        <p className="text-muted-foreground text-sm">12 Canal Road</p>
+        <p className="text-muted-foreground text-sm">8 Dock Road</p>
       </FrameHeader>
       {sections.map((section) => (
         <SectionPanel key={section.title} section={section} />

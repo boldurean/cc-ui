@@ -18,8 +18,8 @@ type Person = { name: string; initials: string; jobs: number; color: string };
 
 const people: Person[] = [
   {
-    name: 'Lena Brook',
-    initials: 'LB',
+    name: 'Michael Lever',
+    initials: 'ML',
     jobs: 0,
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
@@ -30,8 +30,8 @@ const people: Person[] = [
     color: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
   {
-    name: 'Omar Haddad',
-    initials: 'OH',
+    name: 'Tim Collins',
+    initials: 'TC',
     jobs: 5,
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },

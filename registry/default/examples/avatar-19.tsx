@@ -26,24 +26,24 @@ const you = {
 
 const others = [
   {
-    name: 'Omar Haddad',
-    initials: 'OH',
+    name: 'Tim Collins',
+    initials: 'TC',
     tone: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
   {
-    name: 'Lena Brook',
-    initials: 'LB',
+    name: 'Michael Lever',
+    initials: 'ML',
     tone: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
   {
-    name: 'Ana Costa',
-    initials: 'AC',
+    name: 'Fergal Coffey',
+    initials: 'FC',
     tone: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
 ];
 
-const more = ['Tomas Berg', 'Ines Duarte', 'Paul Shaw'];
-const places = 8;
+const more = ['Anthony Quane', 'Anton Klymko'];
+const places = 7;
 
 // The span keeps the count the last child of the group, also while the list is open.
 const MorePeople = () => (

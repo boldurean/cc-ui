@@ -47,7 +47,7 @@ export function Field18() {
         <FieldLabel>
           Full Name <FieldRequired />
         </FieldLabel>
-        <Input placeholder="John Doe" required type="text" />
+        <Input placeholder="Tim Collins" required type="text" />
         <FieldError>Please enter a valid name.</FieldError>
       </Field>
 

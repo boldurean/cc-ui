@@ -37,10 +37,10 @@ export function Frame9() {
           <Fact name="Field engineer">
             <Avatar aria-hidden="true" className="[--avatar-size:--spacing(6)]">
               <AvatarFallback className="bg-jade-500/12 text-[.625rem] text-jade-700 dark:bg-jade-400/16 dark:text-jade-300">
-                OH
+                TC
               </AvatarFallback>
             </Avatar>
-            Omar Haddad
+            Tim Collins
           </Fact>
         </dl>
       </FramePanel>

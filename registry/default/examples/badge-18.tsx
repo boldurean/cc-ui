@@ -34,27 +34,27 @@ const vasilii: Reader = {
   initials: 'VB',
   color: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
 };
-const omar: Reader = {
-  name: 'Omar Haddad',
-  note: 'omar.haddad@example.com',
-  initials: 'OH',
+const tim: Reader = {
+  name: 'Tim Collins',
+  note: 'tim.collins@example.com',
+  initials: 'TC',
   color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
 };
-const lena: Reader = {
-  name: 'Lena Brook',
-  note: 'lena.brook@example.com',
-  initials: 'LB',
+const michael: Reader = {
+  name: 'Michael Lever',
+  note: 'michael.lever@example.com',
+  initials: 'ML',
   color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
 };
-const ana: Reader = {
-  name: 'Ana Costa',
-  note: 'ana.costa@example.com',
-  initials: 'AC',
+const fergal: Reader = {
+  name: 'Fergal Coffey',
+  note: 'fergal.coffey@example.com',
+  initials: 'FC',
   color: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
 };
 const dublin: Reader = { name: 'Everyone in Dublin', note: '14 people' };
 
-const readers = [lena, omar, vasilii, ana, dublin];
+const readers = [michael, tim, vasilii, fergal, dublin];
 
 // A site has no initials, so it gets a pin in a square.
 const Face = ({ reader: { initials, color }, size }: { reader: Reader; size: string }) =>
@@ -128,7 +128,7 @@ const ReaderField = ({ id }: { id: string }) => (
 
 export function Badge18() {
   const id = useId();
-  const [picked, setPicked] = useState([vasilii, omar]);
+  const [picked, setPicked] = useState([vasilii, tim]);
   const [query, setQuery] = useState('');
 
   return (

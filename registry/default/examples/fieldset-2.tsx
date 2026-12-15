@@ -57,7 +57,7 @@ export function Fieldset2() {
       </div>
       <Field>
         <FieldLabel>Street and number</FieldLabel>
-        <Input autoComplete="off" defaultValue="12 Canal Road" />
+        <Input autoComplete="off" defaultValue="8 Dock Road" />
       </Field>
       <div className="grid grid-cols-[8.75rem_minmax(0,1fr)] items-start gap-x-3 gap-y-5 @max-sm:grid-cols-1">
         <Field>

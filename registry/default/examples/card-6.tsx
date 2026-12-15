@@ -10,7 +10,7 @@ const steps = [
 
 const facts = [
   { name: 'Arrives', value: 'Today, 14:00 – 16:00' },
-  { name: 'Driver', value: 'Omar Haddad' },
+  { name: 'Driver', value: 'Tim Collins' },
 ];
 
 export function Card6() {

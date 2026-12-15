@@ -27,7 +27,7 @@ const NoAccess = () => (
       </EmptyMedia>
       <EmptyTitle className="font-semibold text-base">No access to prices</EmptyTitle>
       <EmptyDescription>
-        You can see items and stock. Ask Ana if you need prices too.
+        You can see items and stock. Ask Fergal if you need prices too.
       </EmptyDescription>
     </EmptyHeader>
   </Empty>
@@ -37,11 +37,11 @@ const Decider = ({ note }: { note: string }) => (
   <div className="flex items-center gap-3 border-t px-4 py-3">
     <Avatar aria-hidden="true" className="[--avatar-size:--spacing(7)]">
       <AvatarFallback className="bg-ember-400/12 text-[.625rem] text-ember-700 dark:bg-ember-300/16 dark:text-ember-300">
-        AC
+        FC
       </AvatarFallback>
     </Avatar>
     <div className="min-w-0">
-      <p className="font-medium text-sm leading-5">Ana Costa</p>
+      <p className="font-medium text-sm leading-5">Fergal Coffey</p>
       <p aria-live="polite" className="text-muted-foreground text-xs leading-4">
         {note}
       </p>
@@ -67,7 +67,7 @@ export function Empty6() {
           onClick={() => setAsked(!asked)}
           variant={asked ? 'outline' : 'default'}
         >
-          {asked ? 'Take it back' : 'Ask Ana'}
+          {asked ? 'Take it back' : 'Ask Fergal'}
         </Button>
       </FrameFooter>
     </Frame>

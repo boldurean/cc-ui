@@ -18,7 +18,7 @@ export function Fieldset4() {
       <div className="flex flex-col gap-0.5">
         <FieldsetLegend>Pickup on Thursday</FieldsetLegend>
         <p aria-live="polite" className="text-muted-foreground text-sm" id={noteId}>
-          {other ? 'Someone else' : 'Omar Haddad'} takes the old laptops back
+          {other ? 'Someone else' : 'Tim Collins'} takes the old laptops back
         </p>
       </div>
       <Field className="flex-row gap-2">

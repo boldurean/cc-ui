@@ -22,7 +22,7 @@ import { Toggle } from '@/registry/default/ui/toggle';
 const facts = [
   { name: 'Where', value: 'Dublin, rack B4' },
   { name: 'Opened', value: 'Today, 9:12' },
-  { name: 'Works on it', value: 'Omar Haddad' },
+  { name: 'Works on it', value: 'Tim Collins' },
 ];
 
 const me = {
@@ -31,11 +31,11 @@ const me = {
 };
 const others = [
   {
-    initials: 'OH',
+    initials: 'TC',
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
   {
-    initials: 'LB',
+    initials: 'ML',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
 ];

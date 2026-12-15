@@ -9,7 +9,7 @@ import { Input } from '@/registry/default/ui/input';
 import { Label } from '@/registry/default/ui/label';
 
 const fields = [
-  { name: 'street', label: 'Street', example: '12 Canal Road' },
+  { name: 'street', label: 'Street', example: '8 Dock Road' },
   { name: 'town', label: 'Town', example: 'Cork' },
 ];
 

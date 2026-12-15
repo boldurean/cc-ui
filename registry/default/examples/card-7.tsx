@@ -15,11 +15,11 @@ export function Card7() {
       <CardHeader className="flex items-center gap-3">
         <Avatar className="[--avatar-size:--spacing(9)]">
           <AvatarFallback className="bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300">
-            LB
+            ML
           </AvatarFallback>
         </Avatar>
         <div>
-          <CardTitle className="text-sm">Lena asks for 12 docks</CardTitle>
+          <CardTitle className="text-sm">Michael asks for 12 docks</CardTitle>
           <CardDescription className="text-xs">Floor 2 · 20 minutes ago</CardDescription>
         </div>
       </CardHeader>

@@ -29,18 +29,18 @@ const people = {
     role: 'Site lead',
     color: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
-  OH: {
-    name: 'Omar Haddad',
+  TC: {
+    name: 'Tim Collins',
     role: 'Field engineer',
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
-  LB: {
-    name: 'Lena Brook',
+  ML: {
+    name: 'Michael Lever',
     role: 'Service desk',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
-  AC: {
-    name: 'Ana Costa',
+  FC: {
+    name: 'Fergal Coffey',
     role: 'Purchasing',
     color: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
@@ -48,7 +48,7 @@ const people = {
 
 type Person = keyof typeof people;
 
-const onDuty: Person = 'OH';
+const onDuty: Person = 'TC';
 
 const PersonRow = ({ label, person }: { label: string; person: Person }) => (
   <div className="flex items-center justify-between gap-4">

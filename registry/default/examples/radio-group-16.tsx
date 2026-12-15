@@ -28,18 +28,18 @@ const rights = {
 
 const people = {
   vasilii: { first: 'Vasilii', last: 'Boldurean', role: 'Site lead' },
-  omar: { first: 'Omar', last: 'Haddad', role: 'Field engineer' },
-  lena: { first: 'Lena', last: 'Brook', role: 'Service desk' },
-  ana: { first: 'Ana', last: 'Costa', role: 'Purchasing' },
+  tim: { first: 'Tim', last: 'Haddad', role: 'Field engineer' },
+  michael: { first: 'Michael', last: 'Brook', role: 'Service desk' },
+  fergal: { first: 'Fergal', last: 'Costa', role: 'Purchasing' },
 };
 
-const ids = ['vasilii', 'omar', 'lena', 'ana'] as const;
+const ids = ['vasilii', 'tim', 'michael', 'fergal'] as const;
 
 type Right = keyof typeof rights;
 type PersonId = keyof typeof people;
 type Given = Record<PersonId, Right>;
 
-const start: Given = { vasilii: 'approve', omar: 'see', lena: 'order', ana: 'approve' };
+const start: Given = { vasilii: 'approve', tim: 'see', michael: 'order', fergal: 'approve' };
 
 type RowProps = {
   person: (typeof people)[PersonId];
@@ -78,7 +78,7 @@ type Change = { id: PersonId; before: Right };
 
 export function RadioGroup16() {
   const [given, setGiven] = useState(start);
-  const [change, setChange] = useState<Change | null>({ id: 'lena', before: 'see' });
+  const [change, setChange] = useState<Change | null>({ id: 'michael', before: 'see' });
 
   const give = (id: PersonId, right: Right) => {
     setChange({ id, before: given[id] });

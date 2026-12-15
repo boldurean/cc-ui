@@ -29,19 +29,19 @@ import {
 } from '@/registry/default/ui/select';
 
 const people = {
-  ana: {
-    name: 'Ana Costa',
-    initials: 'AC',
+  fergal: {
+    name: 'Fergal Coffey',
+    initials: 'FC',
     color: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
-  lena: {
-    name: 'Lena Brook',
-    initials: 'LB',
+  michael: {
+    name: 'Michael Lever',
+    initials: 'ML',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
-  omar: {
-    name: 'Omar Haddad',
-    initials: 'OH',
+  tim: {
+    name: 'Tim Collins',
+    initials: 'TC',
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
 } as const;
@@ -78,7 +78,7 @@ const Person = ({ id }: { id: PersonId }) => {
 const ContactField = () => (
   <Field name="contact">
     <FieldLabel>Purchasing contact</FieldLabel>
-    <Select defaultValue="ana">
+    <Select defaultValue="fergal">
       <SelectTrigger>
         <SelectValue>{(id: PersonId) => <Person id={id} />}</SelectValue>
       </SelectTrigger>

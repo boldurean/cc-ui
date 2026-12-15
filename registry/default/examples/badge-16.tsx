@@ -3,7 +3,7 @@ import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/u
 
 const states = [
   { name: 'Draft', tone: 'secondary', meaning: 'Only you see it', orders: 2 },
-  { name: 'Needs a yes', tone: 'warning', meaning: 'Ana has to approve it', orders: 3 },
+  { name: 'Needs a yes', tone: 'warning', meaning: 'Fergal has to approve it', orders: 3 },
   { name: 'Ordered', tone: 'secondary', meaning: 'The supplier packs it', orders: 5 },
   { name: 'On its way', tone: 'info', meaning: 'A truck has it', orders: 5 },
   { name: 'Received', tone: 'success', meaning: 'Counted and on the shelf', orders: 26 },

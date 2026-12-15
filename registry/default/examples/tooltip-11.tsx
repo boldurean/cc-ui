@@ -14,7 +14,7 @@ const tones = {
 } as const;
 
 const events = [
-  { who: 'OH', tone: 'jade', what: 'Omar left Cork for Dublin', ago: '1 minute ago', at: '11:41' },
+  { who: 'TC', tone: 'jade', what: 'Tim left Cork for Dublin', ago: '1 minute ago', at: '11:41' },
   {
     who: 'VB',
     tone: 'cobalt',
@@ -23,13 +23,13 @@ const events = [
     at: '11:37',
   },
   {
-    who: 'LB',
+    who: 'ML',
     tone: 'iris',
-    what: 'Lena asked for 12 docking stations',
+    what: 'Michael asked for 12 docking stations',
     ago: '1 hour ago',
     at: '10:40',
   },
-  { who: 'AC', tone: 'ember', what: 'Ana signed for 14 boxes', ago: '2 hours ago', at: '9:40' },
+  { who: 'FC', tone: 'ember', what: 'Fergal signed for 14 boxes', ago: '2 hours ago', at: '9:40' },
 ] as const;
 
 const Ago = ({ ago, at }: { ago: string; at: string }) => {

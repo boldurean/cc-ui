@@ -18,12 +18,12 @@ export function Select27() {
     <div className="flex w-full max-w-82 items-center gap-3">
       <Avatar aria-hidden="true" className="[--avatar-size:--spacing(7)]">
         <AvatarFallback className="bg-ember-400/12 text-[.625rem] text-ember-700 dark:bg-ember-300/16 dark:text-ember-300">
-          AC
+          FC
         </AvatarFallback>
       </Avatar>
-      <p className="min-w-0 flex-1 truncate font-medium text-sm">Ana Costa</p>
+      <p className="min-w-0 flex-1 truncate font-medium text-sm">Fergal Coffey</p>
       <Select defaultValue="purchasing" items={roles}>
-        <SelectTrigger aria-label="Role of Ana Costa" className="w-fit min-w-0">
+        <SelectTrigger aria-label="Role of Fergal Coffey" className="w-fit min-w-0">
           <SelectValue />
         </SelectTrigger>
         <SelectPopup align="end" alignItemWithTrigger={false}>

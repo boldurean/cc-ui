@@ -40,12 +40,12 @@ export function PreviewCard5() {
     <div className="flex w-full max-w-82 gap-2.5">
       <Avatar aria-hidden="true" className="[--avatar-size:--spacing(7)]">
         <AvatarFallback className="bg-iris-500/12 text-[.625rem] text-iris-700 dark:bg-iris-400/16 dark:text-iris-300">
-          LB
+          ML
         </AvatarFallback>
       </Avatar>
       <div className="min-w-0 text-sm">
         <p className="flex items-baseline gap-2 font-medium">
-          Lena Brook
+          Michael Lever
           <time
             className="font-normal text-muted-foreground text-xs tabular-nums"
             dateTime="2026-12-15T11:20"

@@ -24,7 +24,7 @@ type Site = Record<Line['id'], string>;
 
 const site: Site = {
   name: 'Dublin',
-  street: '12 Canal Road',
+  street: '8 Dock Road',
   open: '8:00 – 16:00',
   email: 'dublin@example.com',
 };

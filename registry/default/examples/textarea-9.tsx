@@ -9,12 +9,12 @@ import { InputGroup, InputGroupAddon, InputGroupTextarea } from '@/registry/defa
 import { Toggle } from '@/registry/default/ui/toggle';
 
 const people = {
-  LB: {
-    name: 'Lena Brook',
+  ML: {
+    name: 'Michael Lever',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
-  AC: {
-    name: 'Ana Costa',
+  FC: {
+    name: 'Fergal Coffey',
     color: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
   VB: {
@@ -32,8 +32,8 @@ type Comment = {
 };
 
 const firstComments: Comment[] = [
-  { id: 'c1', from: 'LB', time: '9:12', text: 'Will the SSDs be here on Thursday?' },
-  { id: 'c2', from: 'AC', time: '9:40', text: 'Yes, Northlink says before noon.' },
+  { id: 'c1', from: 'ML', time: '9:12', text: 'Will the SSDs be here on Thursday?' },
+  { id: 'c2', from: 'FC', time: '9:40', text: 'Yes, Northlink says before noon.' },
 ];
 
 const plan = 'floor-2.pdf';

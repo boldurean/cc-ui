@@ -13,7 +13,7 @@ const files = [
   { id: 'invoice', name: 'Invoice INV-2041.pdf', size: '184 KB' },
   { id: 'drawing', name: 'Drawing PC-204.pdf', size: '2.4 MB' },
   { id: 'damage', name: 'Damage report.pdf', size: '2 MB' },
-  { id: 'packing-list', name: 'Packing list PO-48213, signed by Ana Costa.pdf', size: '96 KB' },
+  { id: 'packing-list', name: 'Packing list PO-48213, signed by Fergal Coffey.pdf', size: '96 KB' },
 ];
 
 const isCut = (element?: Element) =>

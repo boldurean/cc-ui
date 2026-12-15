@@ -13,9 +13,9 @@ import { Meter, MeterIndicator, MeterTrack } from '@/registry/default/ui/meter';
 
 const laptops = [
   { owner: 'Vasilii', charge: 92, low: false },
-  { owner: 'Omar', charge: 64, low: false },
-  { owner: 'Ana', charge: 41, low: false },
-  { owner: 'Lena', charge: 8, low: true },
+  { owner: 'Tim', charge: 64, low: false },
+  { owner: 'Fergal', charge: 41, low: false },
+  { owner: 'Michael', charge: 8, low: true },
 ];
 
 type Laptop = (typeof laptops)[number];
@@ -71,10 +71,10 @@ export function Meter14() {
       </FramePanel>
       <FrameFooter className="flex items-center justify-between gap-4 ps-4 pe-1 pt-2 pb-1">
         <p aria-live="polite" className="text-muted-foreground text-sm">
-          {told ? 'Lena knows she has to charge it' : 'Lena’s laptop lasts about 40 minutes'}
+          {told ? 'Michael knows and will charge it' : 'Michael’s laptop lasts about 40 minutes'}
         </p>
         <Button onClick={() => setTold(!told)} variant="outline">
-          {told ? 'Undo' : 'Tell Lena'}
+          {told ? 'Undo' : 'Tell Michael'}
         </Button>
       </FrameFooter>
     </Frame>

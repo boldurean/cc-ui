@@ -78,7 +78,7 @@ export function Progress14() {
   return (
     <Card className="@container w-full max-w-md">
       <CardHeader className="pb-4">
-        <CardTitle>Omar’s tablet is back online</CardTitle>
+        <CardTitle>Tim’s tablet is back online</CardTitle>
         <CardDescription>It was offline on the road for two hours</CardDescription>
       </CardHeader>
       <div className="grid grid-cols-2 gap-3 px-5 pb-4 @max-sm:grid-cols-1">

@@ -10,7 +10,7 @@ const sections = [
     facts: [
       { term: 'Site', value: 'Dublin' },
       { term: 'Phone', value: 'Extension 214' },
-      { term: 'Email', value: 'lena.brook@example.com' },
+      { term: 'Email', value: 'michael.lever@example.com' },
     ],
   },
   {
@@ -48,11 +48,11 @@ const Person = () => (
   <div className="flex items-center gap-4 px-5 pt-3 pb-4">
     <Avatar aria-hidden="true" className="font-semibold [--avatar-size:--spacing(14)]">
       <AvatarFallback className="bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300">
-        LB
+        ML
       </AvatarFallback>
     </Avatar>
     <div className="min-w-0">
-      <CardTitle className="text-xl leading-7">Lena Brook</CardTitle>
+      <CardTitle className="text-xl leading-7">Michael Lever</CardTitle>
       <CardDescription>Service desk, floor 2</CardDescription>
     </div>
   </div>
@@ -70,7 +70,7 @@ export function Avatar20() {
       <Person />
       <Tabs className="gap-0" defaultValue="About">
         <div className="border-b px-2.5">
-          <TabsList aria-label="Lena Brook" variant="underline">
+          <TabsList aria-label="Michael Lever" variant="underline">
             {sections.map(({ name }) => (
               <TabsTab key={name} value={name}>
                 {name}

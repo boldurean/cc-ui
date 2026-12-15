@@ -42,12 +42,12 @@ const AnsweredToday = () => (
       <li className="flex items-center gap-3">
         <Avatar aria-hidden="true" className="[--avatar-size:--spacing(7)]">
           <AvatarFallback className="bg-iris-500/12 text-[.625rem] text-iris-700 dark:bg-iris-400/16 dark:text-iris-300">
-            LB
+            ML
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">
           <p className="font-medium text-sm leading-5">
-            <span className="sr-only">Lena Brook, </span>12 docking stations, floor 2
+            <span className="sr-only">Michael Lever, </span>12 docking stations, floor 2
           </p>
           <p className="text-muted-foreground text-xs leading-4">You said yes</p>
         </div>

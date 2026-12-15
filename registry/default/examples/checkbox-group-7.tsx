@@ -89,7 +89,7 @@ export function CheckboxGroup7() {
   return (
     <Frame className="w-full max-w-82">
       <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">
-        <FrameTitle>What Lena can do</FrameTitle>
+        <FrameTitle>What Michael can do</FrameTitle>
         <p aria-live="polite" className="text-muted-foreground text-sm tabular-nums">
           {given.length} of {total}
         </p>

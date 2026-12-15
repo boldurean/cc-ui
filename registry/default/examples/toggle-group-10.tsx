@@ -48,7 +48,7 @@ export function ToggleGroup10() {
   return (
     <div className="grid w-full max-w-82 gap-3">
       <p className="font-medium text-sm" id={id}>
-        Omar drives to Dublin on
+        Tim drives to Dublin on
       </p>
       <ToggleGroup
         aria-labelledby={id}

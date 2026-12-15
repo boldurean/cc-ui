@@ -20,13 +20,13 @@ const orders = [
   {
     id: 'PO-48207',
     short: '80 rail kits for Cork',
-    facts: { From: 'Hartmann', To: 'Cork', Arrives: '17 December', 'Ordered by': 'Ana Costa' },
+    facts: { From: 'Hartmann', To: 'Cork', Arrives: '17 December', 'Ordered by': 'Fergal Coffey' },
     part: { name: 'Rail kit, 1U', id: 'RK-300', pieces: 80, price: 12.5 },
   },
   {
     id: 'PO-48198',
     short: '65 fiber cables for Cork',
-    facts: { From: 'Hartmann', To: 'Cork', Arrives: '18 December', 'Ordered by': 'Ana Costa' },
+    facts: { From: 'Hartmann', To: 'Cork', Arrives: '18 December', 'Ordered by': 'Fergal Coffey' },
     part: { name: 'Fiber cable, 3 m', id: 'FC-210', pieces: 65, price: 6 },
   },
 ];

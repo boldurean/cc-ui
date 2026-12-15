@@ -11,7 +11,7 @@ const linkClassName =
 
 const contacts = [
   { icon: PhoneIcon, name: 'Phone', value: '0113 496 0142' },
-  { icon: MailIcon, name: 'Email', value: 'omar.haddad@example.com' },
+  { icon: MailIcon, name: 'Email', value: 'tim.collins@example.com' },
   { icon: ClockIcon, name: 'Now', value: 'On the road until 15:00' },
 ];
 
@@ -20,11 +20,11 @@ const PersonCard = () => (
     <div className="flex items-center gap-3">
       <Avatar aria-hidden="true" className="[--avatar-size:--spacing(11)]">
         <AvatarFallback className="bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300">
-          OH
+          TC
         </AvatarFallback>
       </Avatar>
       <div>
-        <p className="font-semibold text-base leading-5">Omar Haddad</p>
+        <p className="font-semibold text-base leading-5">Tim Collins</p>
         <p className="text-muted-foreground">Field engineer, Dublin</p>
       </div>
     </div>
@@ -53,8 +53,8 @@ export function PreviewCard6() {
         <dt className="text-muted-foreground">Field engineer</dt>
         <dd>
           <PreviewCard>
-            <PreviewCardTrigger className={linkClassName} href="#omar-haddad">
-              Omar Haddad
+            <PreviewCardTrigger className={linkClassName} href="#tim-collins">
+              Tim Collins
             </PreviewCardTrigger>
             <PreviewCardPopup align="end" className="w-68" sideOffset={8}>
               <PersonCard />

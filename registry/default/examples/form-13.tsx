@@ -24,16 +24,16 @@ const people = {
     name: 'Vasilii Boldurean',
     color: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
-  OH: {
-    name: 'Omar Haddad',
+  TC: {
+    name: 'Tim Collins',
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
-  LB: {
-    name: 'Lena Brook',
+  ML: {
+    name: 'Michael Lever',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
-  AC: {
-    name: 'Ana Costa',
+  FC: {
+    name: 'Fergal Coffey',
     color: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
 } as const;
@@ -42,7 +42,7 @@ type PersonId = keyof typeof people;
 type Alerts = { warnAt: number | null; orderTo: number | null; tell: PersonId };
 
 const savedAlerts: Alerts = { warnAt: 80, orderTo: 400, tell: 'VB' };
-const draftAlerts: Alerts = { warnAt: 120, orderTo: 400, tell: 'LB' };
+const draftAlerts: Alerts = { warnAt: 120, orderTo: 400, tell: 'ML' };
 
 const changesBetween = (saved: Alerts, draft: Alerts) =>
   (Object.keys(saved) as (keyof Alerts)[]).filter((key) => saved[key] !== draft[key]).length;

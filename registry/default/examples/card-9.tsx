@@ -19,7 +19,7 @@ export function Card9() {
         <div className="relative">
           <Avatar className="[--avatar-size:--spacing(11)]">
             <AvatarFallback className="bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300">
-              OH
+              TC
             </AvatarFallback>
           </Avatar>
           <span className="absolute end-0 bottom-0 size-3 rounded-full border-2 border-background bg-success">
@@ -27,7 +27,7 @@ export function Card9() {
           </span>
         </div>
         <div>
-          <CardTitle>Omar Haddad</CardTitle>
+          <CardTitle>Tim Collins</CardTitle>
           <CardDescription>Field engineer, Dublin</CardDescription>
         </div>
       </CardHeader>

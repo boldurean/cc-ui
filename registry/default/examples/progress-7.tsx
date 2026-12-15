@@ -70,11 +70,11 @@ export function Progress7() {
         <div className="flex items-center gap-3 border-t px-4 py-2.5">
           <Avatar aria-hidden="true" className="[--avatar-size:--spacing(7)]">
             <AvatarFallback className="bg-jade-500/12 text-[.625rem] text-jade-700 dark:bg-jade-400/16 dark:text-jade-300">
-              OH
+              TC
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="font-medium text-sm leading-5">Omar Haddad</p>
+            <p className="font-medium text-sm leading-5">Tim Collins</p>
             <p className="text-muted-foreground text-xs leading-4">
               Field engineer, 14 servers on board
             </p>
@@ -83,7 +83,7 @@ export function Progress7() {
       </FramePanel>
       <FrameFooter className="flex items-center justify-between gap-4 ps-4 pe-1 pt-2 pb-1">
         <p className="text-muted-foreground text-sm">On time so far</p>
-        <Button variant="outline">Call Omar</Button>
+        <Button variant="outline">Call Tim</Button>
       </FrameFooter>
     </Frame>
   );

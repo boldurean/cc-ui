@@ -17,7 +17,7 @@ const states = {
   on: {
     Icon: BellIcon,
     look: 'border-transparent bg-muted dark:bg-muted',
-    told: 'Omar is told if it gets warm.',
+    told: 'Tim is told if it gets warm.',
     name: 'Stays on',
     until: 'Until you turn it off',
   },

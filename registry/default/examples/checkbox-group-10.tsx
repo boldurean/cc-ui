@@ -25,24 +25,24 @@ const people = [
     color: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
   {
-    id: 'OH',
-    name: 'Omar Haddad',
+    id: 'TC',
+    name: 'Tim Collins',
     role: 'Field engineer',
     hours: 6,
     off: false,
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
   {
-    id: 'LB',
-    name: 'Lena Brook',
+    id: 'ML',
+    name: 'Michael Lever',
     role: 'Service desk',
     hours: 8,
     off: false,
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
   {
-    id: 'AC',
-    name: 'Ana Costa',
+    id: 'FC',
+    name: 'Fergal Coffey',
     role: 'Purchasing',
     hours: 24,
     off: true,
@@ -107,7 +107,7 @@ const ShiftPlaces = ({ crew }: { crew: Person[] }) => (
 );
 
 export function CheckboxGroup10() {
-  const [picked, setPicked] = useState(['VB', 'OH']);
+  const [picked, setPicked] = useState(['VB', 'TC']);
   const [sent, setSent] = useState(false);
   const crew = people.filter(({ id }) => picked.includes(id));
 

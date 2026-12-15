@@ -10,9 +10,9 @@ import { Input } from '@/registry/default/ui/input';
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from '@/registry/default/ui/popover';
 
 const people = {
-  lena: {
-    name: 'Lena Brook',
-    initials: 'LB',
+  michael: {
+    name: 'Michael Lever',
+    initials: 'ML',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
   vasilii: {
@@ -32,7 +32,7 @@ const firstLines: Line[] = [
     name: 'SSD, 960 GB',
     pieces: 4,
     comments: [
-      { id: 'ssd-1', from: 'lena', time: '9:12', text: 'Can we get six? Two broke last night.' },
+      { id: 'ssd-1', from: 'michael', time: '9:12', text: 'Can we get six? Two broke last night.' },
       {
         id: 'ssd-2',
         from: 'vasilii',

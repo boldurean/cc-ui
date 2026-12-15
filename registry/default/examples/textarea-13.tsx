@@ -21,7 +21,7 @@ import { Toolbar, ToolbarButton, ToolbarSeparator } from '@/registry/default/ui/
 type Note = { text: string; start: number; end: number };
 
 const firstText = `**Before 7:00**
-- Open gate 4 for Omar
+- Open gate 4 for Tim
 - Swap the broken disk in rack C2
 - Count the fiber cables on shelf B4 again`;
 

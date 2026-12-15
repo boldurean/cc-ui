@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-const people = ['Vasilii Boldurean', 'Omar Haddad', 'Lena Brook', 'Ana Costa'];
+const people = ['Vasilii Boldurean', 'Tim Collins', 'Michael Lever', 'Fergal Coffey'];
 
 const lines = [
   { id: 'address', label: 'Address', type: 'text', hint: 'Write a street and a number' },
@@ -29,7 +29,7 @@ type Line = (typeof lines)[number];
 type Site = Record<Line['id'], string>;
 
 const dublin: Site = {
-  address: '12 Canal Road',
+  address: '8 Dock Road',
   phone: '+353 20 915 0118',
   email: 'dublin@example.com',
   lead: 'Vasilii Boldurean',

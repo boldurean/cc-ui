@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-const places = ['Dublin, 12 Canal Road', 'Dublin, 8 Dock Road', 'Cork, 4 Harbour Way'];
+const places = ['Dublin, 8 Dock Road', 'Dublin, 8 Dock Road', 'Cork, 4 Harbour Way'];
 
 const today = new Date(2026, 11, 15);
 const tomorrow = new Date(2026, 11, 16);
@@ -39,8 +39,8 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lon
 
 const isWeekend = (date: Date) => date.getDay() % 6 === 0;
 
-// Omar drives from Monday to Wednesday, Ana on the two days after.
-const driverOn = (day: Date) => (day.getDay() < 4 ? 'Omar' : 'Ana');
+// Tim drives from Monday to Wednesday, Fergal on the two days after.
+const driverOn = (day: Date) => (day.getDay() < 4 ? 'Tim' : 'Fergal');
 
 type DayFieldProps = { day: Date; onChange: (day: Date) => void };
 

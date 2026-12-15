@@ -40,9 +40,9 @@ const places = {
     one: 'person',
     many: 'people',
     rows: [
-      { name: 'Omar Haddad', note: 'Field engineer', end: 'Dublin' },
-      { name: 'Lena Brook', note: 'Service desk', end: 'Dublin' },
-      { name: 'Ana Costa', note: 'Purchasing', end: 'Cork' },
+      { name: 'Tim Collins', note: 'Field engineer', end: 'Dublin' },
+      { name: 'Michael Lever', note: 'Service desk', end: 'Dublin' },
+      { name: 'Fergal Coffey', note: 'Purchasing', end: 'Cork' },
     ],
   },
 };

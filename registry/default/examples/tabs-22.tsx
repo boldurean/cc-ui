@@ -12,8 +12,8 @@ import {
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 
 const moves = [
-  { change: '−12', left: 340, name: 'Taken by Lena Brook', when: 'Today, 9:12' },
-  { change: '−8', left: 352, name: 'Taken by Ana Costa', when: 'Yesterday, 15:40' },
+  { change: '−12', left: 340, name: 'Taken by Michael Lever', when: 'Today, 9:12' },
+  { change: '−8', left: 352, name: 'Taken by Fergal Coffey', when: 'Yesterday, 15:40' },
   { change: '+120', left: 360, name: 'Came from Hartmann', when: '10 December, 11:05' },
 ];
 
@@ -94,7 +94,7 @@ export function Tabs22() {
       </Tabs>
       <CardFooter>
         <CardDescription aria-live="polite">
-          {asked ? 'Omar Haddad counts today' : '240 more come today'}
+          {asked ? 'Tim Collins counts today' : '240 more come today'}
         </CardDescription>
         <Button onClick={() => setAsked(!asked)} variant="outline">
           {asked ? 'Undo' : 'Count again'}

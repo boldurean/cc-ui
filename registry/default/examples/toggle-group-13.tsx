@@ -36,7 +36,7 @@ const pins: PinProps[] = [
   { layer: 'sites', name: 'Leeds', left: 70.5, top: 22, label: 'start-full ms-1.5' },
   { layer: 'sites', name: 'Bristol', left: 46, top: 70, label: 'start-full -top-1.5 ms-1.5' },
   { layer: 'sites', name: 'Dublin', left: 18.5, top: 65, label: 'top-full mt-1' },
-  { layer: 'vans', name: 'Omar’s van, from Bristol to Leeds', left: 59, top: 47 },
+  { layer: 'vans', name: 'Tim’s van, from Bristol to Leeds', left: 59, top: 47 },
   { layer: 'roadworks', name: 'Roadworks north of Dublin', left: 15, top: 42 },
   { layer: 'roadworks', name: 'Roadworks east of Bristol', left: 72, top: 75.5 },
 ];

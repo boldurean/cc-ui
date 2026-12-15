@@ -42,7 +42,7 @@ const BigOrder = () => {
   return (
     <div className={cardClass}>
       <Label className="flex items-start gap-3 p-4">
-        <Words name="Ask before a big order" note="The order waits until Ana says yes." />
+        <Words name="Ask before a big order" note="The order waits until Fergal says yes." />
         <Checkbox checked={ask} className="mt-0.5" onCheckedChange={setAsk} />
       </Label>
       <Collapsible open={ask}>

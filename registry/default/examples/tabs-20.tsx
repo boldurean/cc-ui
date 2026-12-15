@@ -13,14 +13,14 @@ const people = [
   },
   {
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
-    initials: 'OH',
-    name: 'Omar Haddad',
+    initials: 'TC',
+    name: 'Tim Collins',
     note: 'Field engineer',
   },
   {
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
-    initials: 'LB',
-    name: 'Lena Brook',
+    initials: 'ML',
+    name: 'Michael Lever',
     note: 'Service desk',
   },
 ];
@@ -69,7 +69,7 @@ const SiteHeader = () => (
     <div className="min-w-0 flex-1">
       <p className="font-heading font-semibold text-xl leading-6">Dublin</p>
       <p className="text-muted-foreground text-xs leading-4">
-        12 Canal Road<span className="@sm:hidden">, open until 16:00</span>
+        8 Dock Road<span className="@sm:hidden">, open until 16:00</span>
       </p>
     </div>
     <p className="@max-sm:hidden text-muted-foreground text-sm">Open until 16:00</p>

@@ -30,28 +30,28 @@ const factsOf = (arrives: string, engineer: string, boxes: number, total: number
 
 const orders: Order[] = [
   {
-    facts: factsOf('Today, 14:00 – 16:00', 'Omar Haddad', 6, 960),
+    facts: factsOf('Today, 14:00 – 16:00', 'Tim Collins', 6, 960),
     id: 'PO-48213',
     route: 'From Hartmann to Dublin',
     state: 'moving',
     title: '240 patch cables',
   },
   {
-    facts: factsOf('17 December, 9:00 – 11:00', 'Omar Haddad', 4, 1000),
+    facts: factsOf('17 December, 9:00 – 11:00', 'Tim Collins', 4, 1000),
     id: 'PO-48207',
     route: 'From Northlink to Cork',
     state: 'moving',
     title: '80 rail kits, 1U',
   },
   {
-    facts: factsOf('21 December, 13:00 – 15:00', 'Omar Haddad', 3, 2340),
+    facts: factsOf('21 December, 13:00 – 15:00', 'Tim Collins', 3, 2340),
     id: 'PO-48190',
     route: 'From Northlink to Dublin',
     state: 'packed',
     title: '6 network switches',
   },
   {
-    facts: factsOf('18 December, 9:00 – 11:00', 'Omar Haddad', 2, 390),
+    facts: factsOf('18 December, 9:00 – 11:00', 'Tim Collins', 2, 390),
     id: 'PO-48198',
     route: 'From Hartmann to Cork',
     state: 'moving',

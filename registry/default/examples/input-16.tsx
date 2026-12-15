@@ -7,7 +7,7 @@ import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field
 import { Input } from '@/registry/default/ui/input';
 
 export function Input16() {
-  const [name, setName] = useState('Lena Brook');
+  const [name, setName] = useState('Michael Lever');
 
   return (
     <Card className="w-full max-w-82">
@@ -25,7 +25,7 @@ export function Input16() {
             <span className="font-normal text-muted-foreground text-xs">Optional</span>
           </FieldLabel>
           <Input autoComplete="off" placeholder="With the country code" type="tel" />
-          <FieldDescription>Omar calls if nobody is at the door</FieldDescription>
+          <FieldDescription>Tim calls if nobody is at the door</FieldDescription>
         </Field>
       </CardPanel>
       <CardFooter className="justify-end">

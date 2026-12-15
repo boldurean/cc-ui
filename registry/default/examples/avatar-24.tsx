@@ -8,8 +8,8 @@ const steps = [
   {
     date: '2026-12-10',
     day: '10 Dec',
-    name: 'Ana Costa',
-    initials: 'AC',
+    name: 'Fergal Coffey',
+    initials: 'FC',
     note: 'Ordered 80, all for Dublin',
     shape: person,
     tone: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',

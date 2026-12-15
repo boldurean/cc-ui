@@ -9,16 +9,16 @@ import { Toggle } from '@/registry/default/ui/toggle';
 const notes = [
   {
     id: 'key',
-    author: 'Omar Haddad',
-    initials: 'OH',
+    author: 'Tim Collins',
+    initials: 'TC',
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
     time: 'Today, 9:40',
     text: 'The key for this rack is with the front desk, not in the box.',
   },
   {
     id: 'cable',
-    author: 'Lena Brook',
-    initials: 'LB',
+    author: 'Michael Lever',
+    initials: 'ML',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
     time: 'Yesterday, 16:05',
     text: 'I changed the cable on port 12. The old one is in the bin.',

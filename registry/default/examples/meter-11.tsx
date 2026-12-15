@@ -6,10 +6,10 @@ import { Meter } from '@/registry/default/ui/meter';
 const daysPerYear = 25;
 
 const people = [
-  { name: 'Omar Haddad', taken: 22 },
+  { name: 'Tim Collins', taken: 22 },
   { name: 'Vasilii Boldurean', taken: 18 },
-  { name: 'Ana Costa', taken: 14 },
-  { name: 'Lena Brook', taken: 9 },
+  { name: 'Fergal Coffey', taken: 14 },
+  { name: 'Michael Lever', taken: 9 },
 ];
 
 type Person = (typeof people)[number];

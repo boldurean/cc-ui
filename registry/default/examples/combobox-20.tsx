@@ -16,14 +16,12 @@ import { Spinner } from '@/registry/default/ui/spinner';
 type Person = { id: string; name: string; team: string };
 
 const directory: Person[] = [
-  { id: 'p1', name: 'Vasilii Boldurean', team: 'Service desk' },
-  { id: 'p2', name: 'Omar Haddad', team: 'Finance' },
-  { id: 'p3', name: 'Lena Brook', team: 'Warehouse' },
-  { id: 'p4', name: 'Jonas Weber', team: 'Purchasing' },
-  { id: 'p5', name: 'Amara Okafor', team: 'Finance' },
-  { id: 'p6', name: 'Theo Marsh', team: 'Service desk' },
-  { id: 'p7', name: 'Ines Duarte', team: 'Warehouse' },
-  { id: 'p8', name: 'Ravi Menon', team: 'Facilities' },
+  { id: 'p1', name: 'Vasilii Boldurean', team: 'Site leads' },
+  { id: 'p2', name: 'Tim Collins', team: 'Field engineers' },
+  { id: 'p3', name: 'Michael Lever', team: 'Service desk' },
+  { id: 'p4', name: 'Fergal Coffey', team: 'Purchasing' },
+  { id: 'p5', name: 'Anthony Quane', team: 'Service desk' },
+  { id: 'p6', name: 'Anton Klymko', team: 'Field engineers' },
 ];
 
 // Stands in for a request to your server.

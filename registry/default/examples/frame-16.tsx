@@ -13,9 +13,9 @@ import {
 import { Input } from '@/registry/default/ui/input';
 
 const people = {
-  ana: {
-    name: 'Ana Costa',
-    initials: 'AC',
+  fergal: {
+    name: 'Fergal Coffey',
+    initials: 'FC',
     color: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
   vasilii: {
@@ -23,9 +23,9 @@ const people = {
     initials: 'VB',
     color: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
-  lena: {
-    name: 'Lena Brook',
-    initials: 'LB',
+  michael: {
+    name: 'Michael Lever',
+    initials: 'ML',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
 };
@@ -35,16 +35,16 @@ type Note = { id: number; from: keyof typeof people; time: string; text: string 
 const firstNotes: Note[] = [
   {
     id: 1,
-    from: 'ana',
+    from: 'fergal',
     time: '9:12',
     text: 'The label on this rack says C3. Is that not the name of the rack next to it?',
   },
   { id: 2, from: 'vasilii', time: '9:20', text: 'Yes, good eye. A new one is in the printer.' },
   {
     id: 3,
-    from: 'lena',
+    from: 'michael',
     time: '9:41',
-    text: 'Dublin has a wrong one too. Can you print one more and send it over with Omar?',
+    text: 'Dublin has a wrong one too. Can you print one more and send it over with Tim?',
   },
 ];
 

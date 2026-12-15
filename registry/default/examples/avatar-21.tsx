@@ -25,18 +25,18 @@ const people = {
     open: 5,
     tone: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
-  OH: {
-    name: 'Omar Haddad',
+  TC: {
+    name: 'Tim Collins',
     open: 1,
     tone: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
-  LB: {
-    name: 'Lena Brook',
+  ML: {
+    name: 'Michael Lever',
     open: 6,
     tone: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
-  AC: {
-    name: 'Ana Costa',
+  FC: {
+    name: 'Fergal Coffey',
     open: 2,
     tone: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
   },
@@ -58,7 +58,7 @@ const Person = ({ id }: { id: PersonId }) => (
 );
 
 export function Avatar21() {
-  const [owner, setOwner] = useState<PersonId>('LB');
+  const [owner, setOwner] = useState<PersonId>('ML');
 
   return (
     <Card className="w-full max-w-82">

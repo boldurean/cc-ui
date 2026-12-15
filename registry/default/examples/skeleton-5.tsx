@@ -35,7 +35,7 @@ export function Skeleton5() {
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-0.5">
           <p className="font-bold font-heading text-xl leading-7">Dublin</p>
-          <p className="text-muted-foreground text-sm">12 Canal Road</p>
+          <p className="text-muted-foreground text-sm">8 Dock Road</p>
         </div>
         <div aria-busy="true" className="flex flex-col gap-4">
           <p className="sr-only">Getting the numbers for Dublin</p>

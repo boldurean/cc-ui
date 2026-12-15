@@ -178,7 +178,7 @@ const DayField = ({ value, onChange }: DayFieldProps) => {
         </PopoverPopup>
       </Popover>
       <p className="text-muted-foreground text-xs" id={`${id}-note`}>
-        Omar Haddad drives that way at 9:30
+        Tim Collins drives that way at 9:30
       </p>
     </div>
   );

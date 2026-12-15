@@ -26,14 +26,14 @@ const atWork: Person[] = [
     note: '1 job today',
   },
   {
-    name: 'Lena Brook',
-    initials: 'LB',
+    name: 'Michael Lever',
+    initials: 'ML',
     tone: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
     note: '3 jobs today',
   },
   {
-    name: 'Omar Haddad',
-    initials: 'OH',
+    name: 'Tim Collins',
+    initials: 'TC',
     tone: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
     note: 'On the road until 16:00',
   },
@@ -41,8 +41,8 @@ const atWork: Person[] = [
 
 const backTomorrow: Person[] = [
   {
-    name: 'Ana Costa',
-    initials: 'AC',
+    name: 'Fergal Coffey',
+    initials: 'FC',
     tone: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
     note: '',
   },

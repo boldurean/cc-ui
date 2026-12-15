@@ -43,7 +43,7 @@ export function Toggle10() {
       </CardPanel>
       <CardFooter className="py-2.5">
         <CardDescription aria-live="polite">
-          {muted ? 'No message for Omar and Lena' : 'Omar and Lena get a message'}
+          {muted ? 'No message for Tim and Michael' : 'Tim and Michael get a message'}
         </CardDescription>
       </CardFooter>
     </Card>

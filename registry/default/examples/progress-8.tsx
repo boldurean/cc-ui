@@ -17,14 +17,14 @@ const vasilii = {
   initials: 'VB',
   ink: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
 };
-const lena = {
-  name: 'Lena Brook',
-  initials: 'LB',
+const michael = {
+  name: 'Michael Lever',
+  initials: 'ML',
   ink: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
 };
-const ana = {
-  name: 'Ana Costa',
-  initials: 'AC',
+const fergal = {
+  name: 'Fergal Coffey',
+  initials: 'FC',
   ink: 'bg-ember-400/12 text-ember-700 dark:bg-ember-300/16 dark:text-ember-300',
 };
 
@@ -33,8 +33,8 @@ type Row = { name: string; counted: number; total: number; person: Person | null
 
 const atStart: Row[] = [
   { name: 'Row A', counted: 40, total: 40, person: vasilii },
-  { name: 'Row B', counted: 28, total: 40, person: lena },
-  { name: 'Row C', counted: 12, total: 32, person: ana },
+  { name: 'Row B', counted: 28, total: 40, person: michael },
+  { name: 'Row C', counted: 12, total: 32, person: fergal },
   { name: 'Row D', counted: 0, total: 24, person: null },
 ];
 

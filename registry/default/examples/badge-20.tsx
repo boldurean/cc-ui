@@ -12,7 +12,7 @@ const pages = [
     Icon: LayoutGridIcon,
     title: 'Tuesday, 15 December',
     rows: [
-      { what: 'Change the fans in rack D1', note: 'Omar Haddad', value: '13:00' },
+      { what: 'Change the fans in rack D1', note: 'Tim Collins', value: '13:00' },
       { what: 'Walk through Hall 2', note: 'Vasilii Boldurean', value: '15:30' },
     ],
   },
@@ -22,8 +22,8 @@ const pages = [
     title: 'Waits for your yes',
     tone: 'default',
     rows: [
-      { what: '12 docking stations', note: 'Lena Brook, today', value: '€1,140' },
-      { what: '1 core switch', note: 'Omar Haddad, today', value: '€2,900' },
+      { what: '12 docking stations', note: 'Michael Lever, today', value: '€1,140' },
+      { what: '1 core switch', note: 'Tim Collins, today', value: '€2,900' },
       { what: '40 power cable sets', note: 'Vasilii Boldurean, yesterday', value: '€500' },
     ],
   },

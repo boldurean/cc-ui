@@ -34,7 +34,7 @@ export const { Hero, Compact } = makeDrawing({
         </g>
       ))}
       <Quiet x={12} y={40} className="form-good">
-        Mira Kade
+        Tim Collins
       </Quiet>
       <g className="form-bad">
         <Ring x={0} y={24} w={166} h={32} />

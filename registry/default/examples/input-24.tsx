@@ -7,10 +7,10 @@ import { Kbd } from '@/registry/default/ui/kbd';
 
 const shelves = [
   { id: 'B1', person: 'Vasilii Boldurean', state: 'Counted' },
-  { id: 'B2', person: 'Ana Costa', state: 'Counted' },
-  { id: 'B3', person: 'Lena Brook', state: 'Today' },
+  { id: 'B2', person: 'Fergal Coffey', state: 'Counted' },
+  { id: 'B3', person: 'Michael Lever', state: 'Today' },
   { id: 'B4', person: 'Vasilii Boldurean', state: 'Tomorrow' },
-  { id: 'B5', person: 'Ana Costa', state: 'Friday' },
+  { id: 'B5', person: 'Fergal Coffey', state: 'Friday' },
 ];
 
 const counted = shelves.filter(({ state }) => state === 'Counted').length;

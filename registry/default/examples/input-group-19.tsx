@@ -68,7 +68,7 @@ export function InputGroup19() {
         />
       </InputGroup>
       <p className="text-muted-foreground text-xs" id={`${id}-note`}>
-        Omar calls it 10 minutes before he arrives
+        Tim calls it 10 minutes before the truck arrives
       </p>
     </div>
   );

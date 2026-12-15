@@ -21,8 +21,8 @@ import {
 
 const ready = [
   { name: 'Orders, November', who: 'Vasilii Boldurean', when: '9:12', size: '1.2 MB' },
-  { name: 'Visits, week 50', who: 'Omar Haddad', when: 'Yesterday', size: '640 KB' },
-  { name: 'Support contracts', who: 'Ana Costa', when: '11 December', size: '48 KB' },
+  { name: 'Visits, week 50', who: 'Tim Collins', when: 'Yesterday', size: '640 KB' },
+  { name: 'Support contracts', who: 'Fergal Coffey', when: '11 December', size: '48 KB' },
 ];
 
 const FileCell = ({ name, who, when }: { name: string; who: string; when: string }) => (

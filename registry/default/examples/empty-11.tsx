@@ -21,10 +21,10 @@ import { SelectButton } from '@/registry/default/ui/select';
 type Engineer = { id: string; name: string; isNew?: boolean };
 
 const team: Engineer[] = [
-  { id: 'omar', name: 'Omar Haddad' },
-  { id: 'theo', name: 'Theo Marsh' },
-  { id: 'ines', name: 'Ines Duarte' },
-  { id: 'ravi', name: 'Ravi Menon' },
+  { id: 'tim', name: 'Tim Collins' },
+  { id: 'anton', name: 'Anton Klymko' },
+  { id: 'anthony', name: 'Anthony Quane' },
+  { id: 'michael', name: 'Michael Lever' },
 ];
 
 const toId = (name: string) => name.toLowerCase().replaceAll(/\s+/g, '-');
