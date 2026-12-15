@@ -86,6 +86,7 @@ export function SheetPopup({
         <SheetPrimitive.Popup
           className={cn(
             'relative flex max-h-full min-h-0 w-full min-w-0 flex-col bg-popover not-dark:bg-clip-padding text-popover-foreground shadow-lg/5 transition-[opacity,translate] duration-200 ease-in-out will-change-transform before:pointer-events-none before:absolute before:inset-0 before:shadow-[0_1px_--theme(--color-black/4%)] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-opacity max-sm:before:hidden dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+            side !== 'top' && 'max-sm:pb-[env(safe-area-inset-bottom,0px)]',
             side === 'bottom' &&
               'row-start-2 border-t motion-safe:data-ending-style:translate-y-8 motion-safe:data-starting-style:translate-y-8',
             side === 'top' &&

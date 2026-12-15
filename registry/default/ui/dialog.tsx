@@ -97,7 +97,7 @@ export function DialogPopup({
               'max-sm:max-w-none max-sm:origin-bottom motion-safe:max-sm:data-ending-style:translate-y-4 motion-safe:max-sm:data-starting-style:translate-y-4',
             bottomStickOnMobile &&
               hasSurface &&
-              'max-sm:rounded-none max-sm:border-x-0 max-sm:border-t max-sm:border-b-0 max-sm:before:hidden max-sm:before:rounded-none',
+              'max-sm:rounded-none max-sm:border-x-0 max-sm:border-t max-sm:border-b-0 max-sm:pb-[env(safe-area-inset-bottom,0px)] max-sm:before:hidden max-sm:before:rounded-none',
             className
           )}
           data-variant={variant}

@@ -4,7 +4,13 @@ import type { FormEvent } from 'react';
 import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
-import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  FieldRequired,
+} from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 import {
@@ -39,7 +45,7 @@ export function Field18() {
     <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
       <Field name="fullName">
         <FieldLabel>
-          Full Name <span className="text-destructive">*</span>
+          Full Name <FieldRequired />
         </FieldLabel>
         <Input placeholder="John Doe" required type="text" />
         <FieldError>Please enter a valid name.</FieldError>
@@ -47,7 +53,7 @@ export function Field18() {
 
       <Field name="email">
         <FieldLabel>
-          Email <span className="text-destructive">*</span>
+          Email <FieldRequired />
         </FieldLabel>
         <Input placeholder="john@example.com" required type="email" />
         <FieldError>Please enter a valid email.</FieldError>
