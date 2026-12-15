@@ -218,6 +218,46 @@ A stand-in for hidden steps. Renders a `<span>` with a 16 px three-dot icon. It 
 
 <Example name="breadcrumb-2" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest one
+
+Two links and the page you are on. `BreadcrumbPage` sets `aria-current="page"`, so a screen reader knows where the path ends.
+
+<Example name="breadcrumb-3" scene />
+
+### Fold the middle
+
+`BreadcrumbEllipsis` sits in the trigger of a [menu](/docs/menu) with the steps in between. On a phone one more step moves into it.
+
+<Example name="breadcrumb-4" scene />
+
+### Switch to a neighbor
+
+One step is a small [button](/docs/button) that opens a [menu](/docs/menu). `MenuRadioGroup` marks the site you are on, and the page follows your pick.
+
+<Example name="breadcrumb-5" scene />
+
+### Steps with icons
+
+Put an icon next to the words in `BreadcrumbLink` and `BreadcrumbPage`. The words stay, so the icon gets `aria-hidden`.
+
+<Example name="breadcrumb-6" scene />
+
+### Cut a long name
+
+The last step keeps the start and the end of the file name. Screen readers hear all of it, and the full name stands below.
+
+<Example name="breadcrumb-7" scene />
+
+### Only the way back
+
+On a phone one `BreadcrumbLink` with an arrow is enough. It leads to the list, and an order in the list leads back here.
+
+<Example name="breadcrumb-8" scene />
+
 ## Resources
 
 <Resources
