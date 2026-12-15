@@ -1259,7 +1259,11 @@
       "title": "Toast",
       "description": "A toast confirms an action with a short message that slides in and leaves on its own.",
       "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-      "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/button.json"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/loader.json"
+      ],
       "files": [
         {
           "path": "registry/default/ui/toast.tsx",
