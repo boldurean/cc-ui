@@ -17,12 +17,12 @@ export function Card2() {
     <Card className="w-full max-w-82">
       <CardHeader>
         <CardTitle className="font-normal text-muted-foreground text-sm">
-          Steel hinges in stock
+          Patch cables in stock
         </CardTitle>
         <CardAction>
           <Menu>
             <MenuTrigger
-              render={<Button aria-label="More for steel hinges" size="icon-sm" variant="ghost" />}
+              render={<Button aria-label="More for patch cables" size="icon-sm" variant="ghost" />}
             >
               <EllipsisIcon aria-hidden="true" />
             </MenuTrigger>

@@ -15,16 +15,7 @@ import { Label } from '@/registry/default/ui/label';
 
 type Part = { id: string; name: string };
 
-const kinds = [
-  'Cable tie',
-  'Hex bolt',
-  'Wall plug',
-  'Hinge',
-  'Fuse',
-  'Washer',
-  'Bracket',
-  'Spring',
-];
+const kinds = ['Patch cable', 'Cage nut', 'Rail kit', 'Laptop', 'Fuse', 'Monitor', 'Server', 'Fan'];
 
 // Ten thousand parts. Only the rows in view are on the page at any time.
 const parts: Part[] = Array.from({ length: 10_000 }, (_, position) => ({

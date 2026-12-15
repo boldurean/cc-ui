@@ -36,8 +36,8 @@ export const { Hero, Compact } = makeDrawing({
       <Rule d="M156 44.5h184" />
       <Box x={156} y={100} w={184} h={48} look="card" />
       {[
-        ['Hinge', 22],
-        ['Bracket', 66],
+        ['Laptop', 22],
+        ['Monitor', 66],
         ['Quote 4480', 124],
       ].map(([name, y]) => (
         <g key={name}>

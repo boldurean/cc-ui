@@ -53,7 +53,7 @@ export const { Hero, Compact } = makeDrawing({
         <Tap x={open + 22} y={22} className="sidebar-unfold" />
         {[
           ['orders', 'Orders', 'PO-48213', 'PO-48212', 'PO-48209'],
-          ['stock', 'Stock', 'Hinge, 40', 'Bracket, 12', 'Cable set, 8'],
+          ['stock', 'Stock', 'Laptop, 40', 'Monitor, 12', 'Dock, 8'],
         ].map(([key, title, ...rows]) => (
           <g key={key} className={`sidebar-${key}`}>
             <Label x={open + 42} y={22}>

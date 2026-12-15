@@ -5,7 +5,7 @@ import { Field, Quiet, Ring, Tap, Text, Typed } from '@/drawings/ui';
 const loop = 8;
 const lines = [
   'Ring at gate B, then drive round to dock 4.',
-  'The pallet goes on the left rack.',
+  'The server goes into rack C4.',
   'Call Mira if nobody is there.',
 ];
 const ends = [3, 4.2, 7.4];

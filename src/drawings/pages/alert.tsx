@@ -24,7 +24,7 @@ export const { Hero, Compact } = makeDrawing({
         <Box x={0} y={0} w={340} h={70} look="line" className="fill-warning/4 stroke-warning/32" />
         <Icon of={TriangleAlertIcon} x={24} y={24} className="text-warning" />
         <Label x={42} y={24}>
-          Only 3 hinges left
+          Only 3 laptops left
         </Label>
         <Quiet x={42} y={46}>
           Order more before Friday.
@@ -36,7 +36,7 @@ export const { Hero, Compact } = makeDrawing({
       </g>
       <Box x={0} y={86} w={340} h={44} look="page" />
       <Text x={16} y={108}>
-        Hinge
+        Laptop
       </Text>
       <Text x={324} y={108} anchor="end" className="alert-low">
         3 in stock

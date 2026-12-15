@@ -4,9 +4,9 @@ import { Box, Quiet, Rule, Text } from '@/drawings/ui';
 // Numbers end on one edge, so units, tens and cents line up and people compare them at a glance.
 const loop = 7;
 const rows = [
-  ['Hinge', '€1,250.00'],
-  ['Bracket', '€86.40'],
-  ['Cable set', '€412.75'],
+  ['Rack', '€1,250.00'],
+  ['Cables', '€86.40'],
+  ['Monitor', '€412.75'],
 ];
 const edge = 304;
 

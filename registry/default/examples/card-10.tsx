@@ -24,7 +24,7 @@ export function Card10() {
   return (
     <Card className="w-full max-w-82">
       <CardHeader>
-        <CardTitle>Parts budget</CardTitle>
+        <CardTitle>Hardware budget</CardTitle>
         <CardAction>
           <SegmentedControl
             aria-label="Period"

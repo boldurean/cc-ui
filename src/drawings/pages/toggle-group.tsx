@@ -4,7 +4,7 @@ import { Box, Icon, Rule, Tap, Text } from '@/drawings/ui';
 
 // One press turns an option on and releases the other. The text under it follows.
 const loop = 9;
-const lines = ['Leave the pallet at gate B.', 'Ring before 9:00.', 'Ask for Mira at reception.'];
+const lines = ['Leave the laptop at gate B.', 'Ring before 9:00.', 'Ask for Mira at reception.'];
 const options = [
   { key: 'start', icon: TextAlignStartIcon, anchor: 'start', x: 16 },
   { key: 'middle', icon: TextAlignCenterIcon, anchor: 'middle', x: 150 },

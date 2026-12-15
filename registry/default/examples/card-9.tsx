@@ -28,12 +28,12 @@ export function Card9() {
         </div>
         <div>
           <CardTitle>Omar Haddad</CardTitle>
-          <CardDescription>Driver, Leeds</CardDescription>
+          <CardDescription>Field engineer, Leeds</CardDescription>
         </div>
       </CardHeader>
       <CardPanel className="flex flex-col gap-2.5">
         <p className="flex justify-between text-sm">
-          <span className="text-muted-foreground">Stops today</span>
+          <span className="text-muted-foreground">Visits today</span>
           <span className="font-medium tabular-nums">
             {done} of {stops.length}
           </span>

@@ -23,7 +23,7 @@ export const { Hero, Compact } = makeDrawing({
       </Label>
       <Rule d="M0 48.5h340M0 88.5h340M0 128.5h340" />
       <Text x={20} y={68}>
-        Hinge
+        Laptop
       </Text>
       <Text x={320} y={68} anchor="end" className="alert-dialog-before">
         12 in stock
@@ -32,7 +32,7 @@ export const { Hero, Compact } = makeDrawing({
         None in stock
       </Quiet>
       <Text x={20} y={108}>
-        Bracket
+        Monitor
       </Text>
       <Text x={320} y={108} anchor="end">
         40 in stock
@@ -41,7 +41,7 @@ export const { Hero, Compact } = makeDrawing({
         <Backdrop w={340} h={164} />
         <Framed x={30} y={18} w={280} h={124} sheet={72} />
         <Label x={48} y={44} size={16} className="font-semibold">
-          Write off 12 hinges?
+          Write off 12 laptops?
         </Label>
         <Quiet x={48} y={70} size={13}>
           They leave the stock count for good.

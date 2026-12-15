@@ -11,7 +11,7 @@ const content = [
     text: 41.83,
     rows: [
       ['Supplier', 'Hartmann'],
-      ['Site', 'Leeds · Bay 3'],
+      ['Site', 'Leeds · Hall 1'],
       ['Due', '18 December'],
     ],
   },
@@ -20,9 +20,9 @@ const content = [
     label: 'Parts',
     text: 32.32,
     rows: [
-      ['Hinge', '40'],
-      ['Bracket', '12'],
-      ['Cable set', '8'],
+      ['Laptop', '40'],
+      ['Monitor', '12'],
+      ['Dock', '8'],
     ],
   },
   {

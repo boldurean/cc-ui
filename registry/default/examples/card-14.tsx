@@ -20,7 +20,7 @@ import { Checkbox } from '@/registry/default/ui/checkbox';
 import { CheckboxGroup } from '@/registry/default/ui/checkbox-group';
 import { Label } from '@/registry/default/ui/label';
 
-const jobs = ['Shelves A to D', 'Shelves E to H', 'Pallets on the floor'];
+const jobs = ['Mount the servers', 'Label the cables', 'Test the power'];
 
 export function Card14() {
   const [done, setDone] = useState(jobs.slice(0, 2));
@@ -28,12 +28,12 @@ export function Card14() {
   return (
     <Card className="w-full max-w-82">
       <CardHeader>
-        <CardTitle id="count-aisle">Count aisle 4</CardTitle>
+        <CardTitle id="build-rack">Build rack C4</CardTitle>
         <CardAction className="text-muted-foreground text-sm">Due 15:00</CardAction>
       </CardHeader>
       <CardPanel>
         <CheckboxGroup
-          aria-labelledby="count-aisle"
+          aria-labelledby="build-rack"
           className="gap-2.5"
           onValueChange={setDone}
           value={done}

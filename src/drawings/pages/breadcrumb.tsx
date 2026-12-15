@@ -14,8 +14,8 @@ const trails = [
       ['Parts', 222],
     ],
     rows: [
-      ['Hinge', '40'],
-      ['Bracket', '12'],
+      ['Laptop', '40'],
+      ['Monitor', '12'],
     ],
   },
   {
