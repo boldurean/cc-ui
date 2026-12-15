@@ -1,8 +1,12 @@
-import { type ComponentType, createElement } from 'react';
+import { type ComponentType, createElement, use } from 'react';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { framedExamples, previewClasses } from '@/components/docs/kit/preview-widths';
-import { exampleComponent, exampleSource, toInstallCode } from '@/components/docs/kit/sources';
+import {
+  loadExampleComponent,
+  loadExampleSource,
+  toInstallCode,
+} from '@/components/docs/kit/sources';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 import { cn } from 'cn';
@@ -60,7 +64,7 @@ type ExampleProps = {
 
 // A bare example, for a Do or Don't panel: the component alone, without the frame and tabs.
 export const Demo = ({ name }: { name: string }) => {
-  const Component = exampleComponent(name);
+  const Component = use(loadExampleComponent(name));
 
   if (!Component) {
     return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
@@ -70,8 +74,8 @@ export const Demo = ({ name }: { name: string }) => {
 };
 
 export const Example = ({ name, scene = false, highlight, className }: ExampleProps) => {
-  const Component = exampleComponent(name);
-  const code = exampleSource(name);
+  const Component = use(loadExampleComponent(name));
+  const code = use(loadExampleSource(name));
 
   if (!Component || code === undefined) {
     return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;

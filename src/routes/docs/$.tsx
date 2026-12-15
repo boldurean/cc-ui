@@ -3,6 +3,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { useFumadocsLoader } from 'fumadocs-core/source/client';
 import { type ReactNode, Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
+import { preloadExamples } from '@/components/docs/kit/sources';
 import { Hero, PageBar, pageColumn, preloadDrawing, Toc } from '@/components/docs/page';
 import { cn } from 'cn';
 import { PageEnd } from '@/components/docs/page-end';
@@ -42,6 +43,7 @@ const Content = ({ path, slug, markdownUrl, section, end }: ContentProps) => {
   const page = docs.getPage(path);
   if (!page) throw new Error(`unknown page: ${path}`);
 
+  void preloadExamples(slug);
   const { toc } = use(page.load());
   const MDX = page.body;
 
@@ -92,7 +94,11 @@ export const Route = createFileRoute('/docs/$')({
     if (target) throw redirect({ to: '/docs/$', params: { _splat: target }, statusCode: 301 });
     const slugs = params._splat?.split('/') ?? [];
     const data = await serverLoader({ data: slugs });
-    await Promise.all([docs.getPage(data.path)?.preload(), preloadDrawing(data.slug)]);
+    await Promise.all([
+      docs.getPage(data.path)?.preload(),
+      preloadDrawing(data.slug),
+      preloadExamples(data.slug),
+    ]);
     return data;
   },
   head: ({ loaderData }) =>
