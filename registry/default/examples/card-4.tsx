@@ -8,7 +8,7 @@ import {
 } from '@/registry/default/ui/card';
 
 const contracts = [
-  { name: 'Firewall license', where: 'Leeds and Bristol', left: '2 days', tone: 'error' },
+  { name: 'Firewall license', where: 'Dublin and Cork', left: '2 days', tone: 'error' },
   { name: 'Backup license', where: '120 users', left: '6 days', tone: 'warning' },
   { name: 'Support contract', where: '14 servers · Hall 1', left: '13 days', tone: 'secondary' },
 ] as const;

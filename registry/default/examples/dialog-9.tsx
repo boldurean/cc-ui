@@ -36,7 +36,7 @@ export const Dialog9 = () => {
             <DialogPanel className="grid gap-4">
               <Field>
                 <FieldLabel>Your name</FieldLabel>
-                <Input defaultValue="Maya Lind" type="text" />
+                <Input defaultValue="Vasilii Boldurean" type="text" />
               </Field>
               <Field>
                 <FieldLabel>What went wrong?</FieldLabel>

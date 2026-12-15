@@ -96,7 +96,7 @@ The table comes in two looks: plain rows with a line between them, or a card tha
 ## Variants
 
 - **Default.** Plain rows with a thin line between them, on the page. It suits a table inside a card or a panel that already has a frame.
-- **Card.** The body sits on the background color with an edge, rounded corners and a light shadow, and the header stays on the page. It suits a table that stands on its own, such as the main table of a page. Put it in a [frame](/docs/frame) or a [card](/docs/card) for a full shell.
+- **Card.** The body sits on the background color with an edge, rounded corners and a light shadow, and the header stays on the page. It suits a table that stands on its own, such as the main table of a page. Put it in a [frame](/docs/frame) or a [card frame](/docs/card) for a full shell.
 
 ## Behavior
 
@@ -133,7 +133,7 @@ A table is calm. It moves only to show where the pointer is and which rows are c
     {
       name: 'Rows',
       description:
-        'A 1 px line below every row but the last. Hover: 2% darker. Selected: 4% darker.',
+        'A 1 px line below every row but the last. Hover: 2% darker. Selected: the accent at 8%.',
     },
     {
       name: 'Footer',
@@ -141,6 +141,11 @@ A table is calm. It moves only to show where the pointer is and which rows are c
         'Medium weight, a 1 px line above, 14 px above and below the text. Default: a 2% gray fill.',
     },
     { name: 'Caption', description: 'Under the table, 14 px in muted ink, 16 px above.' },
+    {
+      name: 'In a frame',
+      description:
+        'The first and the last cell keep 16 px to the edge, so the words line up with the title of the frame.',
+    },
     {
       name: 'Card',
       description:
@@ -254,7 +259,7 @@ The native `<tr>`. Takes every native `<tr>` prop.
     {
       name: 'data-state',
       type: "'selected'",
-      description: 'Marks the row as chosen and darkens it by 4%.',
+      description: 'Marks the row as chosen and gives it a light wash of the accent.',
     },
   ]}
 />
@@ -281,25 +286,143 @@ The native `<caption>`. Takes every native `<caption>` prop.
 
 ## Examples
 
+The looks of the table, with the same four orders in each.
+
+### Default
+
+No `variant`. Rows with a line between them, a `TableCaption` and a `TableFooter` with the total.
+
+<Example name="table-1" />
+
 ### Card
 
-`variant="card"` sets the body apart as one rounded card. It suits a table that stands on its own.
+`variant="card"` sets the body apart as one rounded card. The header and the footer stay on the page.
 
 <Example name="table-5" />
 
-### In a card frame
-
-The table sits inside a `CardFrame`, which gives it a border, a radius and clips the corners.
-
-<Example name="table-7" />
-
 ### In a frame
+
+The card look inside a [Frame](/docs/frame). The gray ground holds the header and the footer.
 
 <Example name="table-2" />
 
-### Data table with TanStack
+### In a card frame
 
-Not here yet. This example builds column definitions, row selection and sorting with TanStack Table, and `@tanstack/react-table` is not a dependency of this site yet.
+The same inside a `CardFrame`, which adds an edge and the darker gray of our cards.
+
+<Example name="table-7" />
+
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Pick rows, then act
+
+A chosen row has `data-state="selected"`. The footer of the frame counts what is picked.
+
+<Example name="table-8" />
+
+### Edit in place
+
+A [number field](/docs/number-field) in each row. The difference follows as people type.
+
+<Example name="table-9" />
+
+### Day by day
+
+One table per day, each in its own panel of the frame.
+
+<Example name="table-10" />
+
+### Answer in the row
+
+Two small [buttons](/docs/button) per row. An answered request moves to the other list.
+
+<Example name="table-11" />
+
+### A menu per row
+
+A [menu](/docs/menu) at the end of each row keeps the table calm.
+
+<Example name="table-12" />
+
+### Rows that open
+
+One `TableBody` per truck. The button in the first cell carries `aria-expanded`.
+
+<Example name="table-13" />
+
+### Rights per role
+
+A [switch](/docs/switch) in each cell, named for its role and its right.
+
+<Example name="table-14" />
+
+### Groups with sums
+
+With `variant="card"` every `TableBody` is a card of its own.
+
+<Example name="table-15" />
+
+### A total in view
+
+`TableHeader` and `TableFooter` stick while the lines scroll. `render` sets the height of the container.
+
+<Example name="table-16" />
+
+### Action on hover
+
+The button takes the place of the state on hover and on keyboard focus. A touch screen always shows it.
+
+<Example name="table-17" />
+
+### Two lines in a cell
+
+The number on top, what it means below.
+
+<Example name="table-18" />
+
+### Sort and pages
+
+Press a column name to sort, press it again to turn the order around. `aria-sort` tells screen readers.
+
+<Example name="table-19" />
+
+### Nothing fits
+
+The header stays, and the [empty](/docs/empty) state says how to get back.
+
+<Example name="table-20" />
+
+### Loading rows
+
+[Skeleton](/docs/skeleton) rows as tall as the real ones, and the compact [loader](/docs/loader) next to what it waits for.
+
+<Example name="table-21" />
+
+### Compare prices
+
+A column per supplier, the delivery time in `TableFooter`.
+
+<Example name="table-22" />
+
+### A week of shifts
+
+`TableHead` with `aria-current="date"` marks the day, a full-width [badge](/docs/badge) marks the shift.
+
+<Example name="table-23" />
+
+### Only lines
+
+No frame, only lines.
+
+<Example name="table-24" />
+
+### Cards on a phone
+
+The same data in another shape. The two things people look for, the order and the money, stay on top.
+
+<Example name="table-25" />
 
 ## Resources
 
@@ -321,6 +444,13 @@ Not here yet. This example builds column definitions, row selection and sorting 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'Eighteen scenes from real work, built only from our own components. Inside a frame the first and the last cell keep 16 px to the edge, so they line up with the title of the frame. A chosen row in the card look takes the wash of the accent, as everywhere else.',
+      pr: 41,
+      notify: true,
+    },
     {
       name: '10 December 2026',
       description:

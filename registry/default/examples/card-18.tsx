@@ -14,9 +14,9 @@ import {
 } from '@/registry/default/ui/card';
 
 const warehouses = [
-  { name: 'Leeds', place: '12 Canal Road', space: '336 free' },
+  { name: 'Dublin', place: '8 Dock Road', space: '336 free' },
   { name: 'Bristol', place: '4 Harbour Way', space: '128 free' },
-  { name: 'Dublin', place: '90 Quay Street', space: 'Full' },
+  { name: 'Cork', place: '31 Mill Street', space: 'Full' },
 ];
 
 export function Card18() {

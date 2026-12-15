@@ -12,7 +12,7 @@ import {
 export const ButtonCard = () => (
   <Card className="w-full">
     <CardHeader>
-      <CardTitle>Leeds is near capacity</CardTitle>
+      <CardTitle>Dublin is near capacity</CardTitle>
       <CardDescription>Bay 3 is 92% full. New transfers wait for the next slot.</CardDescription>
       <CardAction>
         <Button variant="outline">View bays</Button>

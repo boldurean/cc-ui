@@ -262,7 +262,35 @@ The frame's bottom section, under the cards.
 
 ## Examples
 
-Every example is one subject from a working day. Most of them mix the card with our other components.
+The parts of the card, one at a time.
+
+### Header and panel
+
+`CardHeader` with a `CardTitle` and a `CardDescription`, and the content in a `CardPanel`.
+
+<Example name="card-19" />
+
+### Something at the end of the title
+
+`CardAction` takes a button, a [badge](/docs/badge) or a small menu.
+
+<Example name="card-20" />
+
+### The footer
+
+`CardFooter` with a note, with a note and a button, and with two buttons of the same width.
+
+<Example name="card-21" />
+
+### Several cards in one frame
+
+`CardFrame` holds the title and the action. The cards inside give up their own frame and lie on this one.
+
+<Example name="card-18" />
+
+## Scenes
+
+Small pieces of real screens, one subject from a working day each. They are built only from our own components, so you can copy one and change the words.
 
 ### A number and its change
 
@@ -352,12 +380,6 @@ The picture is the first child of the card. The number and the button share the 
 
 <Example name="card-17" />
 
-### Several cards in one frame
-
-The frame holds the title and the action. The cards inside give up their own frame and lie on this one.
-
-<Example name="card-18" />
-
 ## Resources
 
 <Resources
@@ -387,6 +409,12 @@ The frame holds the title and the action. The cards inside give up their own fra
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'The examples now come in two groups: the parts of the card one at a time, then scenes from real work.',
+      pr: 41,
+    },
     {
       name: '15 December 2026',
       description:

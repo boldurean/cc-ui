@@ -10,7 +10,7 @@ import { Field, FieldLabel } from '@/registry/default/ui/field';
 
 const sites = [
   { value: 'bristol', label: 'Bristol' },
-  { value: 'cardiff', label: 'Cardiff' },
+  { value: 'dublin', label: 'Dublin' },
   { value: 'glasgow', label: 'Glasgow' },
   { value: 'newcastle-upon-tyne', label: 'Newcastle upon Tyne' },
 ];

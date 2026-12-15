@@ -50,14 +50,14 @@ export function Card14() {
         </CheckboxGroup>
       </CardPanel>
       <CardFooter className="ps-3">
-        <span className="sr-only">Maya Lind, Omar Haddad and 2 more</span>
+        <span className="sr-only">Vasilii Boldurean, Omar Haddad and 2 more</span>
         <AvatarGroup
           aria-hidden="true"
           className="*:text-[.625rem] [--avatar-overlap:--spacing(1)] [--avatar-size:--spacing(6)]"
         >
           <Avatar>
             <AvatarFallback className="bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300">
-              ML
+              VB
             </AvatarFallback>
           </Avatar>
           <Avatar>

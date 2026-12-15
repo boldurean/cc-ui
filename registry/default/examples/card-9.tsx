@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from '@/registry/default/ui/card';
 
-const stops = ['Bristol', 'Bath', 'Newport', 'Cardiff', 'Barry', 'Bridgend', 'Neath', 'Swansea'];
+const stops = ['Dublin', 'Naas', 'Kildare', 'Portlaoise', 'Cashel', 'Fermoy', 'Mallow', 'Cork'];
 const done = 5;
 
 export function Card9() {
@@ -28,7 +28,7 @@ export function Card9() {
         </div>
         <div>
           <CardTitle>Omar Haddad</CardTitle>
-          <CardDescription>Field engineer, Leeds</CardDescription>
+          <CardDescription>Field engineer, Dublin</CardDescription>
         </div>
       </CardHeader>
       <CardPanel className="flex flex-col gap-2.5">

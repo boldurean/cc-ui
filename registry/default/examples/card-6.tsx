@@ -3,7 +3,7 @@ import { Card, CardAction, CardHeader, CardPanel, CardTitle } from '@/registry/d
 
 const steps = [
   { name: 'Packed at 9:12', reached: true },
-  { name: 'Left Leeds', reached: true, silent: true },
+  { name: 'Left Cork', reached: true, silent: true },
   { name: 'In the truck', reached: true, current: true },
   { name: 'At your door', reached: false },
 ];
