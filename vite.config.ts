@@ -6,6 +6,9 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
 import { defineConfig } from 'vite';
+import { fileGroups, pageExamples } from './scripts/page-examples.mjs';
+
+const root = import.meta.dirname;
 
 export default defineConfig({
   server: {
@@ -16,6 +19,7 @@ export default defineConfig({
     // the theme cookie reaches the server and a pinned Light or Dark shows from the first paint.
     // Unit tests run in Node, not in a Worker.
     ...(process.env.VITEST ? [] : [cloudflare()]),
+    pageExamples(root),
     fumadocsMdx(),
     tailwindcss(),
     tanstackStart(),
@@ -25,6 +29,11 @@ export default defineConfig({
     tsconfigPaths: true,
     alias: {
       tslib: 'tslib/tslib.es6.js',
+    },
+  },
+  environments: {
+    client: {
+      build: { rolldownOptions: { output: { codeSplitting: fileGroups } } },
     },
   },
   test: {

@@ -1,0 +1,112 @@
+// Few files instead of hundreds. Behind some networks a browser gets only six files at a time, so a
+// page of sixty small files takes seconds, however little they weigh. So all examples of a docs page
+// go into one file, and the parts and icons they share into one file each. Which example stands on
+// which page is read from the pages themselves.
+import { readdirSync, readFileSync } from 'node:fs';
+
+const namesIn = (folder, ending) =>
+  readdirSync(folder)
+    .filter((file) => file.endsWith(ending))
+    .map((file) => file.slice(0, -ending.length));
+
+/** The known examples a page names, each one once, in the order of the page. */
+export const examplesIn = (text, examples) => {
+  const known = new Set(examples);
+  return [...new Set([...text.matchAll(/"([\w-]+)"/g)].map((match) => match.at(1)))].filter(
+    (name) => known.has(name)
+  );
+};
+
+// Some examples stand on two pages. They live with the page they are named after.
+const isNamedAfter = (example, page) => example.startsWith(`${page}-`);
+
+/** The page an example lives with, from a map of pages to their examples. */
+export const homeOf = (example, pages) => {
+  const showing = Object.keys(pages)
+    .filter((page) => pages[page].includes(example))
+    .toSorted((a, b) => b.length - a.length);
+
+  return showing.find((page) => isNamedAfter(example, page)) ?? showing.at(0);
+};
+
+export const readPageExamples = (root) => {
+  const examples = namesIn(`${root}/registry/default/examples`, '.tsx');
+
+  return Object.fromEntries(
+    namesIn(`${root}/content/docs`, '.mdx')
+      .map((page) => [
+        page,
+        examplesIn(readFileSync(`${root}/content/docs/${page}.mdx`, 'utf8'), examples),
+      ])
+      .filter(([, names]) => names.length > 0)
+  );
+};
+
+/** Pages to the examples that live with them. Each example stands here once. */
+export const homesOf = (pages) =>
+  Object.groupBy([...new Set(Object.values(pages).flat())], (name) => homeOf(name, pages));
+
+const listId = 'virtual:page-examples';
+const pageId = /^virtual:page-examples\/([\w-]+)$/;
+
+// Which files a page needs, and how to get each of them.
+const listModule = (pages) => {
+  const homes = homesOf(pages);
+  const neededBy = (names) => [...new Set(names.map((name) => homeOf(name, pages)))];
+  const loaders = Object.keys(homes).map(
+    (home) => `${JSON.stringify(home)}: () => import('${listId}/${home}')`
+  );
+  const homeOfEach = Object.entries(homes).flatMap(([home, names]) =>
+    names.map((name) => [name, home])
+  );
+  const needs = Object.entries(pages).map(([page, names]) => [page, neededBy(names)]);
+
+  return [
+    `export const loaders = { ${loaders.join(', ')} };`,
+    `export const homes = ${JSON.stringify(Object.fromEntries(homeOfEach))};`,
+    `export const needs = ${JSON.stringify(Object.fromEntries(needs))};`,
+  ].join('\n');
+};
+
+// The examples of one page: each with its component and its code.
+const pageModule = (names) => {
+  const file = (name) => `/registry/default/examples/${name}.tsx`;
+  const imports = names.flatMap((name, index) => [
+    `import * as module${index} from '${file(name)}';`,
+    `import code${index} from '${file(name)}?raw';`,
+  ]);
+  const entries = names.map(
+    (name, index) =>
+      `${JSON.stringify(name)}: { component: Object.values(module${index})[0], code: code${index} }`
+  );
+
+  return [...imports, `export const examples = { ${entries.join(', ')} };`].join('\n');
+};
+
+/** Gives the app the modules virtual:page-examples and virtual:page-examples/<page>. */
+export const pageExamples = (root) => ({
+  name: 'page-examples',
+  resolveId: (id) => (id === listId || pageId.test(id) ? `\0${id}` : undefined),
+  load(id) {
+    const name = id.startsWith('\0') ? id.slice(1) : '';
+    const page = pageId.exec(name)?.at(1);
+    if (name !== listId && !page) return undefined;
+
+    namesIn(`${root}/content/docs`, '.mdx').forEach((file) =>
+      this.addWatchFile(`${root}/content/docs/${file}.mdx`)
+    );
+    const pages = readPageExamples(root);
+    return page ? pageModule(homesOf(pages)[page] ?? []) : listModule(pages);
+  },
+});
+
+const partPaths = /\/registry\/default\/(ui|lib)\/|\/node_modules\/(@base-ui|@floating-ui)\//;
+
+const groupOf = (id) => {
+  if (id.includes('?raw')) return null;
+  if (id.includes('/node_modules/lucide-react/')) return 'icons';
+  return partPaths.test(id) ? 'parts' : null;
+};
+
+/** The parts and the icons, which nearly every page needs, in one file each. */
+export const fileGroups = { includeDependenciesRecursively: false, groups: [{ name: groupOf }] };

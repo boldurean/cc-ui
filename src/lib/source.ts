@@ -1,24 +1,14 @@
 import { llms, loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { markdownComponents } from '@/components/docs/kit/markdown';
 import { absoluteLinks, withoutHeadingIds } from '@/components/docs/kit/markdown-text';
 import site from '@/registry/site.json';
+import { docs } from './docs';
 import { absoluteUrl } from './meta';
 import { docsRoute } from './shared';
 
-export const docs = defineDocs({
-  dir: 'content/docs',
-  docs: {
-    async: true,
-    postprocess: {
-      // The Markdown for agents is a component: each docs tag renders its own Markdown form
-      // (src/components/docs/kit/markdown.tsx), so examples come out as code and tables as tables.
-      includeProcessedMarkdown: { output: 'function' },
-    },
-  },
-});
-
+// Only the server reads this file. It knows every page and every icon by name, and a browser that
+// loaded it would get all of them.
 export const source = loader({
   source: docs.toFumadocsSource(),
   baseUrl: docsRoute,
