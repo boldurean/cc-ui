@@ -18,13 +18,12 @@ const rootApi = getRouteApi('__root__');
 
 // The docs are built from our own Sidebar, inset variant (owner, 10 December 2026): the page is a
 // card on the sidebar ground. The card keeps our radius ladder: rounded-3xl around an 8 px pad.
-// docs-tint gives the site its hint of Cobalt, see app.css.
 export const DocsShell = ({ tree, children }: ShellProps) => {
   const path = useLocation({ select: (location) => location.pathname.replace(/\/$/, '') });
   const { sidebarOpen } = rootApi.useLoaderData();
 
   return (
-    <SidebarProvider defaultOpen={sidebarOpen} className="docs-tint font-sans text-foreground">
+    <SidebarProvider defaultOpen={sidebarOpen} className="font-sans text-foreground">
       <Sidebar variant="inset">
         <SidebarHeader>
           <Brand />

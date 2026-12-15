@@ -32,7 +32,7 @@ const Preview = ({ name, component, className }: PreviewProps) => {
   return (
     <FramePanel
       className={cn(
-        'docs-plain flex min-h-48 items-center justify-center p-8 font-sans text-foreground max-sm:px-6',
+        'flex min-h-48 items-center justify-center p-8 font-sans text-foreground max-sm:px-6',
         previewClasses[name],
         className
       )}
