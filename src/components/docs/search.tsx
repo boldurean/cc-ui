@@ -38,8 +38,8 @@ const Row = ({ hit, query, onOpen }: { hit: Hit; query: string; onOpen: (hit: Hi
   const highlight = useHighlightQuery(query);
 
   return (
-    <CommandItem value={hit} onClick={() => onOpen(hit)} className="gap-2.5">
-      <span className="flex w-4 shrink-0 justify-center text-muted-foreground">
+    <CommandItem value={hit} onClick={() => onOpen(hit)}>
+      <span className="flex w-5 shrink-0 justify-center text-muted-foreground">
         {icons[hit.type]}
       </span>
       <span

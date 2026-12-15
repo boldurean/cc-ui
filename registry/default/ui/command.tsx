@@ -114,12 +114,12 @@ export function CommandInput({
     <AutocompleteInput
       autoFocus
       className={cn(
-        'h-12 items-center rounded-xl text-base shadow-xs/5! has-focus-visible:border-input has-focus-visible:ring-0 *:data-[slot=autocomplete-input]:ps-10.5! sm:text-base dark:bg-input',
+        'h-12 items-center rounded-xl text-base shadow-xs/5! has-focus-visible:border-input has-focus-visible:ring-0 *:data-[slot=autocomplete-input]:ps-[calc(--spacing(10.5)-1px)]! sm:text-base dark:bg-input',
         className
       )}
       placeholder={placeholder}
       size="lg"
-      startAddon={<SearchIcon className="size-5 text-muted-foreground" />}
+      startAddon={<SearchIcon className="mx-0! size-5 text-muted-foreground" />}
       {...props}
     />
   );
@@ -247,7 +247,9 @@ export function CommandFooter({
   return (
     <div
       className={cn(
-        'flex h-10 shrink-0 items-center justify-between gap-3 border-t ps-10.5 pe-3 text-muted-foreground text-xs',
+        'flex h-11 shrink-0 items-center justify-between gap-3 border-t bg-background px-3 text-muted-foreground text-xs dark:bg-muted',
+        // In the window it fills the bottom edge, so its middle is the real middle.
+        'in-data-[slot=command-dialog-popup]:-mx-2 in-data-[slot=command-dialog-popup]:-mb-2 in-data-[slot=command-dialog-popup]:rounded-b-[calc(var(--radius-3xl)-1px)] in-data-[slot=command-dialog-popup]:px-5',
         className
       )}
       data-slot="command-footer"
