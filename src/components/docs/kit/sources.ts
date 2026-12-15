@@ -1,4 +1,5 @@
 import { homes, loaders, needs } from 'virtual:page-examples';
+import { once } from '@/lib/once';
 
 const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
   eager: true,
@@ -10,19 +11,6 @@ const snippetSources = import.meta.glob<string>('/src/snippets/*.tsx', {
   query: '?raw',
   import: 'default',
 });
-// Keeps the promise of each name, because use() needs the same one on every render.
-const once = <Value>(load: (name: string) => Promise<Value>) => {
-  const started = new Map<string, Promise<Value>>();
-
-  return (name: string) => {
-    const running = started.get(name);
-    if (running) return running;
-
-    const first = load(name);
-    started.set(name, first);
-    return first;
-  };
-};
 
 export const toInstallCode = (code: string) =>
   code

@@ -2,9 +2,9 @@ import { AnchorProvider, ScrollProvider, type TOCItemType, TOCItem } from 'fumad
 import { BugIcon } from 'lucide-react';
 import {
   type ComponentType,
-  lazy,
   type ReactNode,
   type RefObject,
+  use,
   useEffect,
   useRef,
   useState,
@@ -13,6 +13,7 @@ import { GlassMark } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
 import { cn } from 'cn';
 import { absoluteUrl } from '@/lib/meta';
+import { once } from '@/lib/once';
 import { githubRepo } from '@/lib/shared';
 import {
   Breadcrumb,
@@ -104,24 +105,13 @@ export const pageColumn = 'mx-auto w-full max-w-242';
 type DrawingModule = { Hero: ComponentType; Compact: ComponentType };
 const drawingModules = import.meta.glob<DrawingModule>('/src/drawings/pages/*.tsx');
 
-const drawings = Object.fromEntries(
-  Object.entries(drawingModules).map(([file, load]) => [
-    file.replace(/^.*\/|\.tsx$/g, ''),
-    {
-      load,
-      Hero: lazy(async () => ({ default: (await load()).Hero })),
-      Compact: lazy(async () => ({ default: (await load()).Compact })),
-    },
-  ])
+/** Loads the drawing before the page shows, so it never pops in on a click. */
+export const preloadDrawing = once((slug) =>
+  Promise.resolve(drawingModules[`/src/drawings/pages/${slug}.tsx`]?.())
 );
 
-/** Loads the drawing before the page shows, so it never pops in on a click. */
-export const preloadDrawing = async (slug: string) => {
-  await drawings[slug]?.load();
-};
-
 const Art = ({ slug }: { slug: string }) => {
-  const drawing = drawings[slug];
+  const drawing = use(preloadDrawing(slug));
   if (drawing)
     return (
       <>
