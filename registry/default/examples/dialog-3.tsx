@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { Field, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldCard, FieldLabel } from '@/registry/default/ui/field';
 import { Input } from '@/registry/default/ui/input';
 
 export function Dialog3() {
@@ -42,15 +42,17 @@ export function Dialog3() {
                   Make changes to the member&apos;s information.
                 </DialogDescription>
               </DialogHeader>
-              <DialogPanel className="grid gap-4">
-                <Field>
-                  <FieldLabel>Name</FieldLabel>
-                  <Input defaultValue="Bora Baloglu" type="text" />
-                </Field>
-                <Field>
-                  <FieldLabel>Email</FieldLabel>
-                  <Input defaultValue="bora@example.com" type="text" />
-                </Field>
+              <DialogPanel>
+                <FieldCard>
+                  <Field>
+                    <FieldLabel>Name</FieldLabel>
+                    <Input defaultValue="Bora Baloglu" type="text" />
+                  </Field>
+                  <Field>
+                    <FieldLabel>Email</FieldLabel>
+                    <Input defaultValue="bora@example.com" type="text" />
+                  </Field>
+                </FieldCard>
               </DialogPanel>
               <DialogFooter>
                 <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>

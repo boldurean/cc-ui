@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { Field, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldCard, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
@@ -28,15 +28,17 @@ export function Dialog6() {
           </DialogDescription>
         </DialogHeader>
         <Form className="contents" onSubmit={(event) => event.preventDefault()}>
-          <DialogPanel className="grid gap-4">
-            <Field>
-              <FieldLabel>Name</FieldLabel>
-              <Input defaultValue="Margaret Welsh" type="text" />
-            </Field>
-            <Field>
-              <FieldLabel>Username</FieldLabel>
-              <Input defaultValue="@maggie.welsh" type="text" />
-            </Field>
+          <DialogPanel>
+            <FieldCard>
+              <Field>
+                <FieldLabel>Name</FieldLabel>
+                <Input defaultValue="Margaret Welsh" type="text" />
+              </Field>
+              <Field>
+                <FieldLabel>Username</FieldLabel>
+                <Input defaultValue="@maggie.welsh" type="text" />
+              </Field>
+            </FieldCard>
           </DialogPanel>
           <DialogFooter variant="bare">
             <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>

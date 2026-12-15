@@ -22,7 +22,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { Field } from '@/registry/default/ui/field';
+import { Field, FieldCard } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Textarea } from '@/registry/default/ui/textarea';
 
@@ -57,13 +57,15 @@ export function Dialog4() {
           }}
         >
           <DialogPanel>
-            <Field>
-              <Textarea
-                aria-label="Message"
-                onChange={(e) => setValue(e.target.value)}
-                value={value}
-              />
-            </Field>
+            <FieldCard>
+              <Field>
+                <Textarea
+                  aria-label="Message"
+                  onChange={(e) => setValue(e.target.value)}
+                  value={value}
+                />
+              </Field>
+            </FieldCard>
           </DialogPanel>
           <DialogFooter>
             <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>

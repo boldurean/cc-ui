@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { z } from 'zod';
 import { Button } from '@/registry/default/ui/button';
-import { Field, FieldError, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldCard, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { Form, type FormPrimitive } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
@@ -51,17 +51,19 @@ export const Form2 = () => {
   };
 
   return (
-    <Form className="flex w-full max-w-64 flex-col gap-4" errors={errors} onFormSubmit={submit}>
-      <Field name="costCentre">
-        <FieldLabel>Cost center</FieldLabel>
-        <Input placeholder="CC-1234" />
-        <FieldError />
-      </Field>
-      <Field name="quantity">
-        <FieldLabel>Quantity</FieldLabel>
-        <Input inputMode="numeric" placeholder="1 to 500" />
-        <FieldError />
-      </Field>
+    <Form className="flex w-full flex-col gap-4" errors={errors} onFormSubmit={submit}>
+      <FieldCard>
+        <Field name="costCentre">
+          <FieldLabel>Cost center</FieldLabel>
+          <Input placeholder="CC-1234" />
+          <FieldError />
+        </Field>
+        <Field name="quantity">
+          <FieldLabel>Quantity</FieldLabel>
+          <Input inputMode="numeric" placeholder="1 to 500" />
+          <FieldError />
+        </Field>
+      </FieldCard>
       <Button loading={pending} type="submit">
         Request delivery
       </Button>

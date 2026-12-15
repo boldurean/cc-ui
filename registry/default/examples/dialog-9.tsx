@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { Field, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldCard, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 import { Textarea } from '@/registry/default/ui/textarea';
@@ -33,15 +33,17 @@ export const Dialog9 = () => {
             <DialogDescription>The service desk answers within a working day.</DialogDescription>
           </DialogHeader>
           <Form className="contents" onSubmit={(event) => event.preventDefault()}>
-            <DialogPanel className="grid gap-4">
-              <Field>
-                <FieldLabel>Your name</FieldLabel>
-                <Input defaultValue="Maya Lind" type="text" />
-              </Field>
-              <Field>
-                <FieldLabel>What went wrong?</FieldLabel>
-                <Textarea ref={problemRef} />
-              </Field>
+            <DialogPanel>
+              <FieldCard>
+                <Field>
+                  <FieldLabel>Your name</FieldLabel>
+                  <Input defaultValue="Maya Lind" type="text" />
+                </Field>
+                <Field>
+                  <FieldLabel>What went wrong?</FieldLabel>
+                  <Textarea ref={problemRef} />
+                </Field>
+              </FieldCard>
             </DialogPanel>
             <DialogFooter>
               <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
