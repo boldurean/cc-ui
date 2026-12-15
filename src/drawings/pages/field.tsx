@@ -19,7 +19,7 @@ export const { Hero, Compact } = makeDrawing({
       <Field x={0} y={0} w={280} label="Email" />
       <Box x={0} y={24} w={280} h={32} look="line" className="field-bad stroke-destructive/64" />
       <Text x={12} y={40}>
-        mira.kade@
+        tim.collins@
       </Text>
       <Text x={0} y={72} size={12} className="field-bad fill-destructive-foreground">
         Enter a full email address, with a domain.

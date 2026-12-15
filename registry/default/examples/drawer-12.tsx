@@ -41,7 +41,7 @@ const formFields = (
     </Field>
     <Field>
       <FieldLabel>Username</FieldLabel>
-      <Input defaultValue="@maggie.welsh" type="text" />
+      <Input defaultValue="@vasilii" type="text" />
     </Field>
   </>
 );

@@ -43,7 +43,7 @@ export const { Hero, Compact } = makeDrawing({
         </Typed>
       </g>
       <Text x={186} y={40}>
-        mira.kade@
+        tim.collins@
       </Text>
       <g className="form-send">
         <Btn x={0} y={72} w={96} look="main">

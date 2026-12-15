@@ -28,9 +28,9 @@ const rights = {
 
 const people = {
   vasilii: { first: 'Vasilii', last: 'Boldurean', role: 'Site lead' },
-  tim: { first: 'Tim', last: 'Haddad', role: 'Field engineer' },
-  michael: { first: 'Michael', last: 'Brook', role: 'Service desk' },
-  fergal: { first: 'Fergal', last: 'Costa', role: 'Purchasing' },
+  tim: { first: 'Tim', last: 'Collins', role: 'Field engineer' },
+  michael: { first: 'Michael', last: 'Lever', role: 'Service desk' },
+  fergal: { first: 'Fergal', last: 'Coffey', role: 'Purchasing' },
 };
 
 const ids = ['vasilii', 'tim', 'michael', 'fergal'] as const;

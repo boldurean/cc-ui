@@ -74,10 +74,10 @@ const StockTable = ({ rows }: { rows: Row[] }) => (
     <TableHeader>
       <TableRow>
         <TableHead>Part</TableHead>
-        <TableHead className="w-30 @max-md:hidden">Number</TableHead>
-        <TableHead className="w-28 @max-md:w-14">Shelf</TableHead>
-        <TableHead className="w-24 text-right @max-md:w-20">In stock</TableHead>
-        <TableHead className="w-28 text-right @max-md:hidden">Price</TableHead>
+        <TableHead className="w-24 @max-md:hidden">Number</TableHead>
+        <TableHead className="w-16 @max-md:w-14">Shelf</TableHead>
+        <TableHead className="w-20 text-right">In stock</TableHead>
+        <TableHead className="w-24 text-right @max-md:hidden">Price</TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
