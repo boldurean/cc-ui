@@ -249,6 +249,10 @@
           "--sidebar": "color-mix(in srgb, var(--color-gray-950) 80%, var(--color-black))",
           "--sidebar-foreground": "color-mix(in srgb, var(--foreground) 64%, var(--sidebar))",
           "--sidebar-accent": "color-mix(in srgb, var(--color-white) 4%, transparent)",
+          "--sidebar-accent-foreground": "var(--foreground)",
+          "--sidebar-primary": "var(--primary)",
+          "--sidebar-primary-foreground": "var(--primary-foreground)",
+          "--sidebar-ring": "var(--ring)",
           "--sidebar-border": "color-mix(in srgb, var(--color-white) 5%, transparent)"
         },
         "@keyframes cc-loader-dot": {
