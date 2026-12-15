@@ -46,8 +46,6 @@ People meet a form whenever they send something: an order, a search, a change of
 
 **Keep the Tab order the same as the order on screen.** Keyboard users move down the form with Tab. When focus jumps to a field they can't see coming, they type into the wrong box. Follow the source order, and never move fields with grid `order` or a positive `tabIndex`.
 
-**Put two or more fields on a card.** White fields on a white page are easy to miss. A [FieldCard](/docs/field) gives them a gray ground, and the button stays below it on white.
-
 **In a dialog, keep the header outside the form.** Wrap only `DialogPanel` and `DialogFooter` in `<Form className="contents">`. The form then takes no space of its own, and the panel and footer keep the dialog's layout.
 
 **Let Enter send the form.** People finish the last field and press Enter, the way they do on every other site. The browser presses the form's submit button for them, so the main action needs to be one.

@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/registry/default/ui/button';
-import { Field, FieldCard, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 import {
@@ -28,17 +28,15 @@ export function Sheet2() {
           </SheetDescription>
         </SheetHeader>
         <Form className="contents" onSubmit={(event) => event.preventDefault()}>
-          <SheetPanel>
-            <FieldCard>
-              <Field>
-                <FieldLabel>Name</FieldLabel>
-                <Input defaultValue="Margaret Welsh" type="text" />
-              </Field>
-              <Field>
-                <FieldLabel>Username</FieldLabel>
-                <Input defaultValue="@maggie.welsh" type="text" />
-              </Field>
-            </FieldCard>
+          <SheetPanel className="grid gap-4">
+            <Field>
+              <FieldLabel>Name</FieldLabel>
+              <Input defaultValue="Margaret Welsh" type="text" />
+            </Field>
+            <Field>
+              <FieldLabel>Username</FieldLabel>
+              <Input defaultValue="@maggie.welsh" type="text" />
+            </Field>
           </SheetPanel>
           <SheetFooter>
             <SheetClose render={<Button variant="ghost" />}>Cancel</SheetClose>

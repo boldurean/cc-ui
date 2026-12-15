@@ -16,8 +16,6 @@ A fieldset is also the frame around a checkbox group or a radio group, where its
 
 **Group fields that people fill in together.** An address is one thing to people, even though it takes four boxes. A legend above the four tells them where it starts and where it ends.
 
-**Give each group its own card.** The legend stands above a [FieldCard](/docs/field) and the fields stand on it, so a long form reads in parts. Give the legend 16 px on the sides (`px-4`), so it lines up with the labels below it.
-
 **Use a fieldset for every checkbox group and radio group.** The legend is the question, and each option is an answer. Without the legend, a screen reader announces Yes with no question in front of it.
 
 **Don't nest fieldsets more than one level.** A group inside a group inside a group turns the form into a tree people have to climb. When a form needs that much structure, split it into steps.
@@ -67,9 +65,9 @@ A fieldset is also the frame around a checkbox group or a radio group, where its
 
 ## Usage
 
-Put a legend first and the fields after it, on a `FieldCard`. Set the spacing with `className`, because the fieldset has none of its own.
+Put a legend first and the fields after it. Set the spacing with `className`, because the fieldset has none of its own.
 
-<Snippet name="fieldset-usage" title="delivery-address.tsx" highlight={[6, 7, 8]} />
+<Snippet name="fieldset-usage" title="delivery-address.tsx" highlight={[6, 7]} />
 
 ## Anatomy
 
