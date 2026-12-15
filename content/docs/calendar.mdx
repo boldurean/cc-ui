@@ -48,7 +48,7 @@ The mode sets how many days people can pick. Pick it by what the date means.
 
 - **Single.** One day, such as a delivery date. The default.
 - **Multiple.** Any number of separate days, such as the days a team is on site.
-- **Range.** A start and an end, such as a holiday. The days between get a light fill.
+- **Range.** A start and an end, such as a holiday. A light blue band joins the days between.
 
 **Pick the caption by how far people go.** The label with arrows fits dates within a few months. `captionLayout="dropdown"` adds month and year dropdowns for dates years away. Set `startMonth` and `endMonth` so the dropdowns list only years that make sense.
 
@@ -58,7 +58,7 @@ A calendar should feel like a paper calendar on a desk. A press on a day marks i
 
 **Pick on press.** The day fills in the same frame as the press. In single mode, a press on the chosen day clears it, unless `required` is set.
 
-**Draw a range as it grows.** The first press sets the start, the second sets the end. The ends take the full fill, and the days between take a light fill with square corners, so the range reads as one band.
+**Draw a range as it grows.** The first press sets the start, the second sets the end. The ends take the full fill and keep their shape. A light blue band runs under them and the days between, round at the ends of each week, so the range reads as one piece.
 
 **Take one Tab stop.** Tab moves to the grid and out again. In the grid, the arrow keys move by a day or a week, Page Up and Page Down by a month, and Home and End to the start and end of the week. Hold Shift with Page Up or Page Down to move by a year. Enter and Space pick the day in focus.
 
@@ -84,7 +84,7 @@ A calendar should feel like a paper calendar on a desk. A press on a day marks i
     {
       name: 'Range',
       description:
-        'Ends in the primary fill, rounded on the outer side only. Days between in the accent fill, square.',
+        'Ends in the primary fill, 10 px corners. Under them a band in the primary color at 8%, with the same corners at the ends of each week.',
     },
     {
       name: 'Today',
@@ -434,7 +434,8 @@ Small pieces of real screens. Each one is built only from our own components, so
   rows={[
     {
       name: '15 December 2026',
-      description: 'Eight scenes from real work, built only from our own components.',
+      description:
+        'A range is a light blue band now, and its two ends keep their full shape on top of it. Eight scenes from real work, built only from our own components.',
       pr: 43,
     },
     {

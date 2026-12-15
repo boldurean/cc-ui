@@ -1,8 +1,8 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import { makeDrawing, opacity, pressed, shown } from '@/drawings/kit';
+import { makeDrawing, opacity, pressed } from '@/drawings/kit';
 import { Icon, Label, Month, Tap } from '@/drawings/ui';
 
-// A range grows into one band: two filled ends, square where they meet the days between.
+// A range grows as a light band under its days. The two filled ends keep their shape on top of it.
 const loop = 6.8;
 const cell = { w: 40, h: 22 };
 const grid = { x: 0, y: 30 };
@@ -10,9 +10,8 @@ const row = grid.y + cell.h * 3;
 const column = (index: number) => grid.x + index * cell.w;
 const middle = row + cell.h / 2;
 
-const startAlone = `M${column(1) + 8} ${row}h24a8 8 0 0 1 8 8v6a8 8 0 0 1 -8 8h-24a8 8 0 0 1 -8 -8v-6a8 8 0 0 1 8 -8z`;
-const startJoined = `M${column(1) + 8} ${row}h32v22h-32a8 8 0 0 1 -8 -8v-6a8 8 0 0 1 8 -8z`;
-const endJoined = `M${column(4)} ${row}h32a8 8 0 0 1 8 8v6a8 8 0 0 1 -8 8h-32z`;
+const endAt = (index: number) =>
+  `M${column(index) + 8} ${row}h24a8 8 0 0 1 8 8v6a8 8 0 0 1 -8 8h-24a8 8 0 0 1 -8 -8v-6a8 8 0 0 1 8 -8z`;
 
 export const { Hero, Compact } = makeDrawing({
   name: 'calendar',
@@ -21,8 +20,6 @@ export const { Hero, Compact } = makeDrawing({
   height: 184,
   scale: 1.2,
   tracks: {
-    one: shown(loop, 0, 2.6),
-    range: shown(loop, 2.6, 6.2),
     band: [
       [0, 'transform:scaleX(0)'],
       [2.6, 'transform:scaleX(0)'],
@@ -42,16 +39,15 @@ export const { Hero, Compact } = makeDrawing({
       <Icon of={ChevronLeftIcon} x={column(0.5)} y={12} />
       <Icon of={ChevronRightIcon} x={column(6.5)} y={12} />
       <rect
-        x={column(2)}
+        x={column(1.5)}
         y={row}
-        width={cell.w * 2}
+        width={cell.w * 3}
         height={cell.h}
-        className="calendar-band fill-accent"
-        style={{ transformOrigin: `${column(2)}px 0` }}
+        className="calendar-band fill-primary/8"
+        style={{ transformOrigin: `${column(1.5)}px 0` }}
       />
-      <path d={startAlone} className="calendar-one fill-primary" />
-      <path d={startJoined} className="calendar-range fill-primary" />
-      <path d={endJoined} className="calendar-end fill-primary" />
+      <path d={endAt(1)} className="fill-primary" />
+      <path d={endAt(4)} className="calendar-end fill-primary" />
       <Month x={grid.x} y={grid.y} cell={cell} />
       <Label
         x={column(1.5)}
