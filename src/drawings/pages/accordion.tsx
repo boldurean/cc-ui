@@ -24,6 +24,9 @@ export const { Hero, Compact } = makeDrawing({
     'first-shut': shown(loop, 3, 6.4),
     second: shown(loop, 3, 6.4),
     'second-shut': hidden(loop, 3, 6.4),
+    // An answer leaves before the rows move and the next one comes once they stand.
+    'first-answer': hidden(loop, 2.85, 6.7),
+    'second-answer': shown(loop, 3.3, 6.2),
     slide: moves(loop, 0.3, [3, across(0)], [6.4, across(0, -32)]),
     tap: pressed(loop, 3),
     'tap-first': pressed(loop, 6.4),
@@ -34,7 +37,7 @@ export const { Hero, Compact } = makeDrawing({
         {questions.at(0)?.name}
       </Label>
       <Chevron x={320} y={20} open="accordion-first" closed="accordion-first-shut" />
-      <Quiet x={0} y={48} className="accordion-first">
+      <Quiet x={0} y={48} className="accordion-first-answer">
         {questions.at(0)?.answer}
       </Quiet>
       <g className="accordion-slide">
@@ -43,7 +46,7 @@ export const { Hero, Compact } = makeDrawing({
           {questions.at(1)?.name}
         </Label>
         <Chevron x={320} y={92} open="accordion-second" closed="accordion-second-shut" />
-        <Quiet x={0} y={120} className="accordion-second">
+        <Quiet x={0} y={120} className="accordion-second-answer">
           {questions.at(1)?.answer}
         </Quiet>
         <Tap x={320} y={92} className="accordion-tap" />
