@@ -4,7 +4,6 @@ import {
   createContext,
   createElement,
   isValidElement,
-  type ReactElement,
   type ReactNode,
   type RefObject,
   use,
@@ -36,8 +35,9 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 import { cn } from 'cn';
 
-// Two columns where a scene still has room to breathe, one below that.
-const gridClass = 'grid grid-cols-1 gap-x-6 gap-y-8 @4xl:grid-cols-2';
+// Two columns where a scene still has room to breathe, one below that. A window of 1280 px with
+// a scroll bar just makes it, and a table of four columns still fits into its half.
+const gridClass = 'grid grid-cols-1 gap-x-6 gap-y-8 @min-[56.5rem]:grid-cols-2';
 
 const all = 'All';
 const PickedTask = createContext(all);
@@ -88,15 +88,17 @@ const TaskFilter = ({ tasks, picked, onPick }: TaskFilterProps) => (
   </ToggleGroup>
 );
 
-const isTask = (child: ReactNode): child is ReactElement<TaskProps> =>
-  isValidElement(child) && child.type === Task;
+// A task is known by its title. Comparing the component itself fails after a hot reload, when the
+// page still holds the one from before, and then the groups fall into the columns of the scenes.
+const titlesIn = (children: ReactNode) =>
+  Children.toArray(children)
+    .filter(isValidElement<Partial<TaskProps>>)
+    .flatMap(({ props }) => props.title ?? []);
 
 /** Every scene of a component. With tasks around them, people can keep the ones for one job. */
 export const Scenes = ({ children }: { children: ReactNode }) => {
   const [picked, setPicked] = useState(all);
-  const tasks = Children.toArray(children)
-    .filter(isTask)
-    .map(({ props }) => props.title);
+  const tasks = titlesIn(children);
 
   if (tasks.length === 0)
     return (
@@ -150,7 +152,7 @@ const Stage = ({ name }: { name: string }) => {
     <div
       className={cn(
         stageClass,
-        'flex min-h-60 items-center justify-center p-5 max-sm:p-4',
+        'flex min-h-60 items-center justify-center p-4 max-sm:p-3',
         sceneClass
       )}
       onKeyDownCapture={holdStill}
@@ -163,16 +165,16 @@ const Stage = ({ name }: { name: string }) => {
 
 // The window is drawn at 90%, so a dialog keeps some of its page around it. A dialog and a sheet
 // change their layout below 640 px, so on a desktop their window is at least that wide, and what
-// does not fit is only empty ground at the side. A drawer is for phones and takes the width there is.
-const centered =
-  'left-1/2 w-[calc(100%/0.9)] -translate-x-1/2 sm:w-[max(calc(100%/0.9),calc(40rem+1px))]';
+// does not fit is only empty ground at the side. A scene that takes a whole row has no ground to
+// lose, so next to an open menu on a small laptop it shrinks a little more.
+const wideWindow = '@max-[36.5rem]:sm:[--shrink:0.78]';
+const atLeastDesktop = 'sm:w-[max(calc(100%/var(--shrink)),calc(40rem+1px))]';
+const centered = `left-1/2 -translate-x-1/2 ${atLeastDesktop}`;
 const windows: Partial<Record<string, { height: string; frame: string }>> = {
   'alert-dialog': { height: 'h-100', frame: centered },
-  sheet: {
-    height: 'h-130',
-    frame: 'right-0 w-[calc(100%/0.9)] origin-right sm:w-[max(calc(100%/0.9),calc(40rem+1px))]',
-  },
-  drawer: { height: 'h-120', frame: 'left-1/2 w-[calc(100%/0.9)] -translate-x-1/2' },
+  sheet: { height: 'h-130', frame: `right-0 origin-right ${atLeastDesktop}` },
+  // A drawer is for phones and takes the width there is.
+  drawer: { height: 'h-120', frame: 'left-1/2 -translate-x-1/2' },
 };
 const dialogWindow = { height: 'h-120', frame: centered };
 
@@ -196,11 +198,17 @@ const useNear = (element: RefObject<HTMLElement | null>) => {
 
 const rootApi = getRouteApi('__root__');
 
-type WindowProps = { name: string; title: string; presses: number; onPress: () => void };
+type WindowProps = {
+  name: string;
+  title: string;
+  wide: boolean;
+  presses: number;
+  onPress: () => void;
+};
 
 // A dialog holds the focus and the scrolling of its page. In a window of its own it can do that
 // and the scenes around it stay free. Until people press it, the window is only a picture.
-const OpenedWindow = ({ name, title, presses, onPress }: WindowProps) => {
+const OpenedWindow = ({ name, title, wide, presses, onPress }: WindowProps) => {
   const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const near = useNear(stage);
@@ -232,7 +240,8 @@ const OpenedWindow = ({ name, title, presses, onPress }: WindowProps) => {
           src={`/examples/${name}?open=true`}
           inert={presses === 0}
           className={cn(
-            'absolute top-1/2 h-[calc(100%/0.9)] -translate-y-1/2 scale-90',
+            'absolute top-1/2 h-[calc(100%/var(--shrink))] w-[calc(100%/var(--shrink))] -translate-y-1/2 scale-(--shrink) [--shrink:0.9]',
+            wide && wideWindow,
             frameClass
           )}
         />
@@ -253,7 +262,7 @@ const Card = ({ id, title, wide, actions, stage }: CardProps) => (
   <article
     id={id}
     aria-labelledby={`${id}-name`}
-    className={cn('flex min-w-0 scroll-mt-6 flex-col gap-1.5', wide && '@4xl:col-span-2')}
+    className={cn('flex min-w-0 scroll-mt-6 flex-col gap-1.5', wide && '@min-[56.5rem]:col-span-2')}
   >
     {stage}
     <div className="flex items-center justify-between gap-4 ps-1">
@@ -268,6 +277,7 @@ const Card = ({ id, title, wide, actions, stage }: CardProps) => (
 const OpenedScene = ({
   name,
   title,
+  wide,
   actions,
   ...card
 }: Omit<CardProps, 'stage'> & { name: string }) => {
@@ -278,7 +288,16 @@ const OpenedScene = ({
     <Card
       {...card}
       title={title}
-      stage={<OpenedWindow name={name} title={textOf(title)} presses={presses} onPress={press} />}
+      wide={wide}
+      stage={
+        <OpenedWindow
+          name={name}
+          title={textOf(title)}
+          wide={wide}
+          presses={presses}
+          onPress={press}
+        />
+      }
       actions={
         <>
           <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={press}>
