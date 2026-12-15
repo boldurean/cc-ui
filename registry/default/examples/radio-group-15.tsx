@@ -29,7 +29,7 @@ const known: Address[] = [
     street: '4 Dock Lane, gate 2',
     note: 'Open 7:00 – 17:00, call first',
   },
-  { id: 'address-2', name: 'Dublin, server room', street: '12 Canal Road', note: '' },
+  { id: 'address-2', name: 'Dublin, server room', street: '8 Dock Road', note: '' },
   { id: 'address-3', name: 'Cork, warehouse', street: '31 Mill Street', note: '' },
 ];
 

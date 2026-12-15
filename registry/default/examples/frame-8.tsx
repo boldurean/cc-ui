@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-const places = ['Dublin, 8 Dock Road', 'Dublin, 8 Dock Road', 'Cork, 4 Harbour Way'];
+const places = ['Dublin, 8 Dock Road', 'Dublin, 4 Dock Lane', 'Cork, 4 Harbour Way'];
 
 const today = new Date(2026, 11, 15);
 const tomorrow = new Date(2026, 11, 16);

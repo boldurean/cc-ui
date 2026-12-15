@@ -25,7 +25,7 @@ import {
 } from '@/registry/default/ui/sidebar';
 
 const sites = {
-  Dublin: { street: '12 Canal Road', lines: ['w-11/20', 'w-17/25', 'w-12/25'] },
+  Dublin: { street: '8 Dock Road', lines: ['w-11/20', 'w-17/25', 'w-12/25'] },
   Cork: { street: '3 Harbor Street', lines: ['w-3/5', 'w-11/25'] },
   Leeds: { street: '40 Mill Lane', lines: ['w-1/2', 'w-16/25', 'w-2/5', 'w-3/5'] },
   Bristol: { street: '8 Station Road', lines: ['w-16/25'] },
