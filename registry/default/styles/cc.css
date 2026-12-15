@@ -186,7 +186,7 @@
   --radius: 10px;
   /*
    * Light theme (owner, 10 December 2026, Paper R11 · A):
-   * - Text is gray-900. Quieter text gray-600.
+   * - Text is gray-900. Quieter text gray-700.
    * - Cobalt is the one accent: the main button, and what is chosen, such as a ticked box
    *   or the active tab (owner, 10 December 2026).
    * - Every neutral is one of our grays, and transparent edges and fills mix gray-950.
@@ -197,7 +197,7 @@
   --background: #ffffff;
   --foreground: var(--color-gray-900);
   --muted: color-mix(in srgb, var(--color-gray-950) 4%, transparent);
-  --muted-foreground: color-mix(in srgb, var(--color-gray-600) 90%, var(--color-black));
+  --muted-foreground: var(--color-gray-700);
   --border: color-mix(in srgb, var(--color-gray-950) 8%, transparent);
   --input: color-mix(in srgb, var(--color-gray-950) 10%, transparent);
   --ring: var(--color-azure-500);
@@ -225,7 +225,7 @@
   /* Sidebar: its ground is gray-950 at 4% on white (neutral, never cool), its edges and
      fills gray-950. */
   --sidebar: color-mix(in srgb, var(--color-gray-950) 4%, var(--color-white));
-  --sidebar-foreground: color-mix(in srgb, var(--foreground) 64%, var(--sidebar));
+  --sidebar-foreground: var(--muted-foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: color-mix(in srgb, var(--color-gray-950) 4%, transparent);
