@@ -89,8 +89,8 @@ type RingProps = At & { w: number; h: number; r?: number };
 
 type FramedProps = { x: number; y: number; w: number; h: number; sheet: number };
 
-/** A dialog: a white sheet in a gray frame, 4 px wide, with room for the buttons below it. `sheet` is
- *  how tall the white part is. */
+/** A dialog or a card: a white sheet in a gray frame, 4 px wide, with room for the buttons below it.
+ *  `sheet` is how tall the white part is. */
 export const Framed = ({ x, y, w, h, sheet }: FramedProps) => (
   <>
     <rect

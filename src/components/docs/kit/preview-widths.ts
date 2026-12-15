@@ -37,6 +37,40 @@ export const previewClasses: Partial<Record<string, string>> = {
   'autocomplete-14': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'card-1':
     '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-2':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-3':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-4':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-5':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-6':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-7':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-8':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-9':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-10':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-11':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-12':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-13':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-14':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-15':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-16':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-17':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-18':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
   'combobox-1': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'combobox-2': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'combobox-3': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
