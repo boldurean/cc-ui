@@ -13,8 +13,9 @@ import { cn } from 'cn';
 
 export type PropRow = { name: string; type: string; default?: string; description: ReactNode };
 export type AttributeRow = { name: string; description: ReactNode };
-/** A row of a change log also names the pull request it came with. */
-export type FactRow = AttributeRow & { pr?: number };
+/** A row of a change log also names the pull request it came with. `notify` counts it in the sidebar:
+ *  for a change people have to act on, or a new thing they can use. Not for small fixes. */
+export type FactRow = AttributeRow & { pr?: number; notify?: true };
 
 // Docs tables are our Table in its card variant inside a Frame. Cells wrap,
 // and on a narrow screen the table keeps its columns and scrolls sideways.
