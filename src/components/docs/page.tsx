@@ -1,6 +1,14 @@
 import { AnchorProvider, ScrollProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
 import { BugIcon } from 'lucide-react';
-import { type ComponentType, lazy, type ReactNode, useRef, useState } from 'react';
+import {
+  type ComponentType,
+  lazy,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
 import { cn } from 'cn';
@@ -172,21 +180,49 @@ const TocGroupView = ({ label, items }: TocGroup) => (
   </div>
 );
 
+const stuckAt = 24;
+
+// At the top of a page the contents start under the title, not at the top of the window. The list
+// takes only the room that is left below that point, so its last link is never under the edge.
+const useStartOf = (nav: RefObject<HTMLElement | null>) => {
+  useEffect(() => {
+    const element = nav.current;
+    if (!element) return;
+
+    const measure = () => {
+      const top = Math.max(stuckAt, Math.round(element.getBoundingClientRect().top));
+      element.style.setProperty('--contents-top', `${top}px`);
+    };
+    // The page grows when its drawing or a part of it arrives late, and that moves the contents too.
+    const page = new ResizeObserver(measure);
+
+    page.observe(document.body);
+    window.addEventListener('scroll', measure, { passive: true });
+    return () => {
+      page.disconnect();
+      window.removeEventListener('scroll', measure);
+    };
+  }, [nav]);
+};
+
 // The list scrolls on its own and keeps the section people read in view. It hides its scrollbar, as
 // the sidebar does, and fades at the edges instead.
 export const Toc = ({ toc }: { toc: TOCItemType[] }) => {
   const list = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  useStartOf(nav);
 
   return (
     <AnchorProvider toc={toc} single>
       <ScrollProvider containerRef={list}>
         <nav
+          ref={nav}
           aria-label="On this page"
           className="sticky top-6 hidden w-45 shrink-0 self-start xl:block"
         >
           <ScrollArea
             ref={list}
-            className="flex h-auto max-h-[calc(100dvh-48px)] flex-col **:data-[slot=scroll-area-scrollbar]:hidden"
+            className="flex h-auto max-h-[calc(100dvh-var(--contents-top,14rem)-24px)] flex-col **:data-[slot=scroll-area-scrollbar]:hidden"
             overscrollContain
             scrollFade
           >
