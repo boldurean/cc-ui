@@ -76,6 +76,7 @@ export const previewClasses: Partial<Record<string, string>> = {
   'field-16': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'field-17': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'field-18': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
+  'field-19': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'fieldset-1': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'form-1': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'frame-1': '**:data-[slot=preview]:w-full',

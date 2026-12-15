@@ -49,18 +49,59 @@ export function FieldDescription({
   );
 }
 
+// What a form library or a schema gives for one problem: a message, or an object that holds it.
+export type FieldMessage = string | { message?: string } | null | undefined;
+
+const textOf = (error: FieldMessage) => (typeof error === 'string' ? error : error?.message) ?? '';
+
+// Each message once, in the order it came. One message stays plain text, several become a list.
+const FieldMessages = ({ messages }: { messages: string[] }) =>
+  messages.length === 1 ? (
+    messages.at(0)
+  ) : (
+    <ul className="flex list-disc flex-col gap-1 ps-4">
+      {messages.map((message) => (
+        <li key={message}>{message}</li>
+      ))}
+    </ul>
+  );
+
 export function FieldError({
   className,
+  children,
+  errors,
   ...props
-}: FieldPrimitive.Error.Props): React.ReactElement {
+}: FieldPrimitive.Error.Props & {
+  errors?: readonly FieldMessage[];
+}): React.ReactElement | null {
+  const messages = [...new Set(errors?.map(textOf))].filter((text) => text !== '');
+  const outside = errors !== undefined;
+  if (outside && messages.length === 0) return null;
+
   return (
     <FieldPrimitive.Error
       className={cn('text-destructive-foreground text-xs', className)}
       data-slot="field-error"
+      match={outside ? true : undefined}
       {...props}
-    />
+    >
+      {children ?? (outside ? <FieldMessages messages={messages} /> : undefined)}
+    </FieldPrimitive.Error>
   );
 }
+
+// The star after a label. The control's own `required` is what screen readers say, so the star is
+// for the eye only.
+export const FieldRequired = ({ className, ...props }: React.ComponentProps<'span'>) => (
+  <span
+    aria-hidden="true"
+    className={cn('text-destructive-foreground', className)}
+    data-slot="field-required"
+    {...props}
+  >
+    *
+  </span>
+);
 
 export const FieldControl: typeof FieldPrimitive.Control = FieldPrimitive.Control;
 export const FieldValidity: typeof FieldPrimitive.Validity = FieldPrimitive.Validity;

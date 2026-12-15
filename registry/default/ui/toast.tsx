@@ -74,8 +74,8 @@ function Toasts({
         className={cn(
           'fixed z-60 mx-auto flex w-[calc(100%-var(--toast-inset)*2)] max-w-90 [--toast-inset:--spacing(4)] sm:[--toast-inset:--spacing(8)]',
           // Vertical positioning
-          'data-[position*=top]:top-(--toast-inset)',
-          'data-[position*=bottom]:bottom-(--toast-inset)',
+          'data-[position*=top]:top-[calc(var(--toast-inset)+env(safe-area-inset-top,0px))]',
+          'data-[position*=bottom]:bottom-[calc(var(--toast-inset)+env(safe-area-inset-bottom,0px))]',
           // Horizontal positioning
           'data-[position*=left]:left-(--toast-inset)',
           'data-[position*=right]:right-(--toast-inset)',
@@ -153,9 +153,9 @@ function Toasts({
                   )}
 
                   <div className="flex flex-col gap-0.5">
-                    <Toast.Title className="font-medium" data-slot="toast-title" />
+                    <Toast.Title className="font-medium wrap-anywhere" data-slot="toast-title" />
                     <Toast.Description
-                      className="text-muted-foreground"
+                      className="text-muted-foreground wrap-anywhere"
                       data-slot="toast-description"
                     />
                   </div>
@@ -231,9 +231,12 @@ function AnchoredToasts({
                       )}
 
                       <div className="flex flex-col gap-0.5">
-                        <Toast.Title className="font-medium" data-slot="toast-title" />
+                        <Toast.Title
+                          className="font-medium wrap-anywhere"
+                          data-slot="toast-title"
+                        />
                         <Toast.Description
-                          className="text-muted-foreground"
+                          className="text-muted-foreground wrap-anywhere"
                           data-slot="toast-description"
                         />
                       </div>

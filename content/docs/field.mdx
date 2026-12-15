@@ -64,10 +64,16 @@ The field wires these together for screen readers, so the label names the contro
 <Callout tone="developer">
   `FieldError` with no children shows the browser's own message, such as Please fill out this field.
   It is in the browser's words and never says how to fix the value. Write your own text, one
-  `FieldError` per `match`, such as `valueMissing` or `patternMismatch`.
+  `FieldError` per `match`, such as `valueMissing` or `patternMismatch`. With a form library or a
+  schema, pass what it gives to `errors` instead, and set `invalid` on `Field`.
 </Callout>
 
 **Mark what is required, or what is optional, never both.** When most fields are required, mark the few optional ones. When most are optional, mark the required ones with an asterisk.
+
+<Callout tone="developer">
+  `FieldRequired` draws the asterisk. Screen readers skip it, because they already hear Required
+  from the control, so set `required` on the control too.
+</Callout>
 
 ## Variants
 
@@ -246,12 +252,22 @@ One option in a checkbox group or radio group, with its own label. Renders `Fiel
 
 The hint. Renders `Field.Description` on a `<p>`. It takes `render` and `className`.
 
+### FieldRequired
+
+The asterisk after a label, in the error color. Renders a `<span>` that screen readers skip. It takes `className`.
+
 ### FieldError
 
 The error message. Renders `Field.Error` on a `<div>`, only while the value is invalid.
 
 <PropsTable
   rows={[
+    {
+      name: 'errors',
+      type: 'FieldMessage[]',
+      description:
+        'Messages from a form library or a schema: strings, or objects with a message. Each shows once, several become a list, and none hides the error. Empty entries are skipped.',
+    },
     {
       name: 'match',
       type: 'boolean | keyof ValidityState',
@@ -366,6 +382,12 @@ Type an email address that is not valid, then press Enter to see the error.
 
 <Example name="field-17" />
 
+### Messages from a schema
+
+Press Find order. A Zod schema checks the value, and `errors` takes its issues as they are. The value breaks two rules, so both show. Fix one and the list becomes a single line.
+
+<Example name="field-19" />
+
 ### A whole form
 
 <Example name="field-18" />
@@ -397,6 +419,11 @@ Type an email address that is not valid, then press Enter to see the error.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'Added errors to FieldError, for messages from a form library or a schema, and FieldRequired, the asterisk after a label.',
+    },
     {
       name: '10 December 2026',
       description: 'First release on the Base UI Field.',

@@ -50,6 +50,8 @@ Both come in three sizes, small, default and large, and both work in a row or in
 
 **Keep the label's weight.** The active label turns to the full text color, the others stay muted. Nothing turns bold, so the tabs never change width.
 
+**Scroll sideways when the row does not fit.** On a phone, or in a narrow card, the tabs keep their size and the row scrolls. It fades at the edge that has more, so people see there is something to reach. It never moves up and down under a finger. Two to six tabs are still the aim: scrolling is for the small screen, not a way to fit ten.
+
 **Move with the keyboard.** Tab moves focus into the list and on to the panel. Inside the list, the arrow keys move focus between tabs and wrap at the ends, and Enter or Space opens the focused one. Keyboard focus draws a 2 px Azure ring.
 
 <Callout tone="developer">
@@ -199,7 +201,7 @@ The root. Renders the Base UI `Tabs.Root` on a `<div>`.
 
 ### TabsList
 
-The row of tabs with its indicator. Renders the Base UI `Tabs.List` on a `<div>` and the Base UI `Tabs.Indicator` after the tabs.
+The row of tabs with its indicator. Renders the Base UI `Tabs.List` on a `<div>` and the Base UI `Tabs.Indicator` after the tabs. Around them is a Base UI `ScrollArea` that scrolls the row when it does not fit. `className` goes to the list, so to place the whole row, wrap `TabsList` in your own element.
 
 <PropsTable
   rows={[
@@ -238,7 +240,11 @@ The row of tabs with its indicator. Renders the Base UI `Tabs.List` on a `<div>`
 
 <AttributesTable
   rows={[
-    { name: 'data-slot', description: 'tabs-list. tab-indicator on the indicator.' },
+    {
+      name: 'data-slot',
+      description:
+        'tabs-list. tab-indicator on the indicator, tabs-scroller on the box that scrolls.',
+    },
     { name: 'data-size', description: 'sm, default or lg.' },
     { name: 'data-orientation', description: 'horizontal or vertical.' },
     {
@@ -341,6 +347,10 @@ The whole Base UI `Tabs`. Every part is wrapped above, the indicator inside `Tab
 
 <Example name="tabs-15" />
 
+### More tabs than fit
+
+<Example name="tabs-17" />
+
 ### Underline variant
 
 <Example name="tabs-2" />
@@ -384,6 +394,11 @@ Move from Orders to Billing and back. The new panel slides in from the side of t
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'A row of tabs that does not fit now scrolls sideways, fades at the edge that has more, and never moves up and down on touch screens. A vertical track is as tall as its tabs.',
+    },
     {
       name: '10 December 2026',
       description:

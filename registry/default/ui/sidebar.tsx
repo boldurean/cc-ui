@@ -222,7 +222,10 @@ export function Sidebar({
             <SheetTitle>Sidebar</SheetTitle>
             <SheetDescription>Displays the mobile sidebar.</SheetDescription>
           </SheetHeader>
-          <nav aria-label={props['aria-label']} className="flex h-full w-full flex-col">
+          <nav
+            aria-label={props['aria-label']}
+            className="flex h-full w-full flex-col pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]"
+          >
             {children}
           </nav>
         </SheetPopup>
