@@ -165,7 +165,7 @@ export function DialogFooter({
     className: cn(
       'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
       variant === 'default' &&
-        'relative -mt-1 rounded-b-(--dialog-corner) bg-(--dialog-frame) p-2 pb-[calc(--spacing(2)+var(--dialog-safe,0px))] before:pointer-events-none before:absolute before:inset-x-(--dialog-ring) before:bottom-full before:h-[calc(var(--radius-2xl)-5px)] before:rounded-b-[calc(var(--radius-2xl)-5px)] before:shadow-[0_0_0_var(--radius-2xl)_var(--dialog-frame)] before:[clip-path:inset(0_0_-1px)]',
+        'relative -mt-1 rounded-b-(--dialog-corner) bg-(--dialog-frame) p-2 pb-[calc(--spacing(2)+var(--dialog-safe,0px))] before:pointer-events-none before:absolute before:inset-x-(--dialog-ring) before:bottom-full before:h-[calc(var(--radius-2xl)-5px)] before:rounded-b-[calc(var(--radius-2xl)-5px)] before:shadow-[0_0_0_var(--radius-2xl)_var(--dialog-frame)] before:[clip-path:inset(1px_0_-1px)]',
       variant === 'bare' &&
         'px-6 in-[[data-slot=dialog-popup]:has([data-slot=dialog-panel])]:pt-3 pt-4 pb-6',
       className
