@@ -28,7 +28,32 @@ html > body[data-scroll-locked] {
   --code-chip-foreground: var(--color-navy-200);
 }
 
+/* The home page is the mark's tile in Cobalt. The ground around it, such as the scrollbar's gutter
+   and the bounce at the page's ends, takes the same color. */
+html:has([data-home]),
+html:has([data-home]) body {
+  background-color: var(--color-cobalt);
+}
+
+/* One dot of the home page: dim in the first and the third of five steps, with a 400 ms fade. */
+@keyframes home-dot {
+  0%,
+  17.4%,
+  40%,
+  57.4%,
+  100% {
+    opacity: 0.24;
+  }
+  20%,
+  37.4%,
+  60%,
+  97.4% {
+    opacity: 1;
+  }
+}
+
 @theme inline {
+  --animate-home-dot: home-dot 15s linear var(--dot-delay, 0s) infinite;
   --color-canvas: var(--canvas);
   --color-code-chip: var(--code-chip);
   --color-code-chip-foreground: var(--code-chip-foreground);
