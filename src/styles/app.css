@@ -20,6 +20,9 @@ html > body[data-scroll-locked] {
   /* The sheet under a page's drawing, and the small mark: the colors of the glass mark's tile. */
   --blueprint-top: #4c76f4;
   --blueprint-bottom: var(--color-cobalt-800);
+  /* The lines that explain a drawing: measures and leaders, then witness lines and guides. */
+  --draw-line: color-mix(in srgb, var(--foreground) 40%, transparent);
+  --draw-faint: color-mix(in srgb, var(--foreground) 18%, transparent);
   /* Links, the page you are on and the part you are reading. */
   --docs-ink: var(--color-cobalt-800);
   /* Code in text and types in API tables sit on a soft Navy tint (owner, 10 December
@@ -66,6 +69,8 @@ html:has([data-home]) body {
   --color-blueprint-top: var(--blueprint-top);
   --color-blueprint-bottom: var(--blueprint-bottom);
   --color-docs-ink: var(--docs-ink);
+  --color-draw-line: var(--draw-line);
+  --color-draw-faint: var(--draw-faint);
   --color-code-chip: var(--code-chip);
   --color-code-chip-foreground: var(--code-chip-foreground);
 }
