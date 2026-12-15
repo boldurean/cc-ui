@@ -1,6 +1,6 @@
 import { AnchorProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
-import { type ReactNode, useState } from 'react';
-import { GlassDots } from '@/components/brand/glass-mark';
+import { type ComponentType, lazy, type ReactNode, useState } from 'react';
+import { GlassMark } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
 import { cn } from 'cn';
 import { absoluteUrl } from '@/lib/meta';
@@ -111,27 +111,64 @@ export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
 /** The one reading column: article (740) + gap (48) + contents (180), centered on wide screens. */
 export const pageColumn = 'mx-auto w-full max-w-242';
 
-// The drawings are ink lines on a clear ground. On the sheet they turn white, as on a blueprint. Their
-// faint guides would drown in the blue, so a copy under each line makes the faint ones twice as strong.
-const Drawing = ({ compact, hero }: Plotter) => (
+// A page's drawing is inline SVG, so it takes the theme's colors and our fonts, and follows the theme
+// switch at once. Each page loads only its own.
+type DrawingModule = { Hero: ComponentType; Compact: ComponentType };
+const drawingModules = import.meta.glob<DrawingModule>('/src/drawings/pages/*.tsx');
+
+const drawings = Object.fromEntries(
+  Object.entries(drawingModules).map(([file, load]) => [
+    file.replace(/^.*\/|\.tsx$/g, ''),
+    {
+      load,
+      Hero: lazy(async () => ({ default: (await load()).Hero })),
+      Compact: lazy(async () => ({ default: (await load()).Compact })),
+    },
+  ])
+);
+
+/** Loads the drawing before the page shows, so it never pops in on a click. */
+export const preloadDrawing = async (slug: string) => {
+  await drawings[slug]?.load();
+};
+
+// Not redrawn yet: ink lines from the old set, turned over in dark mode.
+const OldDrawing = ({ compact, hero }: Plotter) => (
   <picture className="contents">
     <source media="(min-width: 1024px)" srcSet={hero} />
     <img
       src={compact}
       alt=""
-      className="h-full w-full object-contain p-4 brightness-0 drop-shadow-[0_0_0_white] invert lg:p-3"
+      className="h-32 w-full object-contain lg:h-56 dark:hue-rotate-180 dark:invert"
     />
   </picture>
 );
 
-type HeroProps = { title: ReactNode; description?: ReactNode; plotter?: Plotter };
+const Art = ({ slug, plotter }: { slug: string; plotter?: Plotter }) => {
+  const drawing = drawings[slug];
+  if (drawing)
+    return (
+      <>
+        <div className="w-full max-w-sm @md:hidden">
+          <drawing.Compact />
+        </div>
+        <div className="w-full @max-md:hidden">
+          <drawing.Hero />
+        </div>
+      </>
+    );
+  if (plotter) return <OldDrawing {...plotter} />;
+  return <GlassMark className="size-28 lg:size-42" />;
+};
 
-/** The header stays neutral, so any color can live on the page. The one blue thing on it is the
- *  drawing's own sheet, a blueprint. A page without a drawing shows the mark's dots there. */
-export const Hero = ({ title, description, plotter }: HeroProps) => (
-  <header className="rounded-xl bg-muted p-5 lg:py-8 lg:pr-8 lg:pl-10">
-    <div className={cn(pageColumn, 'flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10')}>
-      {/* In a narrow window the sheet gives way first, so a long title keeps its words whole. */}
+type HeroProps = { slug: string; title: ReactNode; description?: ReactNode; plotter?: Plotter };
+
+/** The header sits on the page itself: the name in ink, and the component drawn beside it in its
+ *  own colors (owner, 15 December 2026, Paper boards "Docs header · A Color in the drawing"). */
+export const Hero = ({ slug, title, description, plotter }: HeroProps) => (
+  <header className="px-3 pt-4 lg:flex lg:min-h-64 lg:items-center lg:pr-8 lg:pl-10">
+    <div className={cn(pageColumn, 'flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12')}>
+      {/* In a narrow window the drawing gives way first, so a long title keeps its words whole. */}
       <div className="flex flex-1 flex-col gap-3 lg:min-w-80">
         <h1 className="text-4xl leading-10 font-bold tracking-[-0.01em] text-foreground lg:text-5xl lg:leading-[52px]">
           {title}
@@ -142,8 +179,9 @@ export const Hero = ({ title, description, plotter }: HeroProps) => (
           </p>
         ) : null}
       </div>
-      <div className="flex h-32 items-center justify-center rounded-lg bg-linear-to-b from-blueprint-top to-blueprint-bottom lg:h-[258px] lg:w-[480px] lg:min-w-0">
-        {plotter ? <Drawing {...plotter} /> : <GlassDots className="w-32 lg:w-60" />}
+      {/* The small drawing also stands in wherever the large one would shrink past reading. */}
+      <div className="@container flex w-full max-w-[480px] lg:min-w-0 lg:justify-end">
+        <Art slug={slug} plotter={plotter} />
       </div>
     </div>
   </header>
