@@ -10,90 +10,47 @@ import {
   TableRow,
 } from '@/registry/default/ui/table';
 
+const states = {
+  moving: { name: 'On its way', tone: 'info' },
+  waiting: { name: 'Waits for you', tone: 'warning' },
+  received: { name: 'Received', tone: 'success' },
+} as const;
+
+const orders = [
+  { id: 'PO-48213', supplier: 'Hartmann', state: 'moving', total: '€1,140' },
+  { id: 'PO-48212', supplier: 'Northlink', state: 'waiting', total: '€285' },
+  { id: 'PO-48209', supplier: 'Hartmann', state: 'received', total: '€480' },
+  { id: 'PO-48205', supplier: 'Northlink', state: 'received', total: '€100' },
+] as const;
+
 export function Table1() {
   return (
     <Table>
-      <TableCaption>A list of current projects.</TableCaption>
+      <TableCaption>Open orders, newest first.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead>Project</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Team</TableHead>
-          <TableHead className="text-right">Budget</TableHead>
+          <TableHead>Order</TableHead>
+          <TableHead>Supplier</TableHead>
+          <TableHead>State</TableHead>
+          <TableHead className="text-right">Total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell className="font-medium">Website Redesign</TableCell>
-          <TableCell>
-            <Badge variant="outline">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
-              Paid
-            </Badge>
-          </TableCell>
-          <TableCell>Frontend Team</TableCell>
-          <TableCell className="text-right">$12,500</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell className="font-medium">Mobile App</TableCell>
-          <TableCell>
-            <Badge variant="outline">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-muted-foreground/64" />
-              Unpaid
-            </Badge>
-          </TableCell>
-          <TableCell>Mobile Team</TableCell>
-          <TableCell className="text-right">$8,750</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell className="font-medium">API Integration</TableCell>
-          <TableCell>
-            <Badge variant="outline">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-amber-500" />
-              Pending
-            </Badge>
-          </TableCell>
-          <TableCell>Backend Team</TableCell>
-          <TableCell className="text-right">$5,200</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell className="font-medium">Database Migration</TableCell>
-          <TableCell>
-            <Badge variant="outline">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
-              Paid
-            </Badge>
-          </TableCell>
-          <TableCell>DevOps Team</TableCell>
-          <TableCell className="text-right">$3,800</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell className="font-medium">User Dashboard</TableCell>
-          <TableCell>
-            <Badge variant="outline">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
-              Paid
-            </Badge>
-          </TableCell>
-          <TableCell>UX Team</TableCell>
-          <TableCell className="text-right">$7,200</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell className="font-medium">Security Audit</TableCell>
-          <TableCell>
-            <Badge variant="outline">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-red-500" />
-              Failed
-            </Badge>
-          </TableCell>
-          <TableCell>Security Team</TableCell>
-          <TableCell className="text-right">$2,100</TableCell>
-        </TableRow>
+        {orders.map(({ id, supplier, state, total }) => (
+          <TableRow key={id}>
+            <TableCell className="font-medium">{id}</TableCell>
+            <TableCell className="text-muted-foreground">{supplier}</TableCell>
+            <TableCell>
+              <Badge variant={states[state].tone}>{states[state].name}</Badge>
+            </TableCell>
+            <TableCell className="text-right">{total}</TableCell>
+          </TableRow>
+        ))}
       </TableBody>
       <TableFooter>
         <TableRow>
-          <TableCell colSpan={3}>Total Budget</TableCell>
-          <TableCell className="text-right">$39,550</TableCell>
+          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell className="text-right">€2,005</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
