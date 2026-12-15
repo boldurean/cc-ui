@@ -1,4 +1,5 @@
 import { AnchorProvider, ScrollProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
+import { Link } from '@tanstack/react-router';
 import { BugIcon } from 'lucide-react';
 import {
   type ComponentType,
@@ -150,6 +151,39 @@ export const Hero = ({ slug, title, description }: HeroProps) => (
       </div>
     </div>
   </header>
+);
+
+type ViewProps = { to: string; current: boolean; children: ReactNode };
+
+const View = ({ to, current, children }: ViewProps) => (
+  <Link
+    to="/docs/$"
+    params={{ _splat: to }}
+    // The header stays the same on both, so the page must not jump to its top.
+    resetScroll={false}
+    activeOptions={{ exact: true }}
+    aria-current={current ? 'page' : undefined}
+    className="-mb-px flex items-center gap-2 rounded-t-sm border-b-2 border-transparent px-0.5 pb-2.5 text-base leading-5 font-medium text-muted-foreground outline-hidden transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:border-primary aria-[current=page]:text-docs-ink dark:aria-[current=page]:border-docs-ink"
+  >
+    {children}
+  </Link>
+);
+
+type ViewsProps = { component: string; title: string; scenes: number; inScenes: boolean };
+
+/** A component has two pages under one header: how to use it, and where it is at work. */
+export const Views = ({ component, title, scenes, inScenes }: ViewsProps) => (
+  <div className="px-3 pt-6 lg:pr-8 lg:pl-10">
+    <nav aria-label={title} className={cn(pageColumn, 'flex gap-6 border-b')}>
+      <View to={component} current={!inScenes}>
+        Guide
+      </View>
+      <View to={`scenes/${component}`} current={inScenes}>
+        Scenes
+        <span className="text-sm font-normal text-muted-foreground tabular-nums">{scenes}</span>
+      </View>
+    </nav>
+  </div>
 );
 
 const TocGroupView = ({ label, items }: TocGroup) => (

@@ -1,4 +1,4 @@
-import { homes, loaders, needs } from 'virtual:page-examples';
+import { counts, homes, loaders, needs } from 'virtual:page-examples';
 import { once } from '@/lib/once';
 
 const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
@@ -43,3 +43,6 @@ const prepare = async (home: string) => {
 
 /** Gets the examples of a page ready, so none of them pops in later. */
 export const preloadExamples = (page: string) => Promise.all((needs[page] ?? []).map(prepare));
+
+/** How many scenes a component has. Their page lies next to its guide. */
+export const sceneCount = (component: string) => counts[`scenes/${component}`] ?? 0;
