@@ -11,7 +11,7 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', {
 
 const changesText = (count: number) => (count === 1 ? '1 change' : `${count} changes`);
 
-/** How many changes came out since this reader last opened the Changelog, for its sidebar item. */
+/** How many changes worth a notice came out since this reader last opened the Changelog. */
 export const useUnreadChanges = () => {
   useEffect(startReading, []);
   return unreadCount(useLastRead());

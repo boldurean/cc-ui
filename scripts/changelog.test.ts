@@ -78,7 +78,7 @@ describe('changeIds', () => {
   const ids = (...dates: string[]) =>
     changeIds([
       { title: 'Badge', slug: 'badge', rows: dates.map((date) => ({ date, change: date })) },
-    ]);
+    ]).all;
 
   it('keeps the name of a change when a newer one of the same day comes on top', () => {
     expect(ids('15 December 2026', '10 December 2026')).toEqual([
@@ -90,5 +90,18 @@ describe('changeIds', () => {
       'badge-2026-12-15',
       'badge-2026-12-10',
     ]);
+  });
+
+  it('lists the changes worth a notice on their own', () => {
+    const rows = changeRows(`
+## Change log
+<FactsTable rows={[
+  { name: '15 December 2026', description: 'New.', pr: 3, notify: true },
+  { name: '10 December 2026', description: 'A small fix.', pr: 2 },
+]} />`);
+    expect(changeIds([{ title: 'Badge', slug: 'badge', rows }])).toEqual({
+      all: ['badge-2026-12-15', 'badge-2026-12-10'],
+      notify: ['badge-2026-12-15'],
+    });
   });
 });

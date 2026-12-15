@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import changes from '@/lib/changes.json';
 
 // What this reader has seen of the Changelog. It stays in their browser, so nothing is sent to us.
-// `seen` decides the count in the sidebar. `before` is what they had seen when this visit started,
+// `seen` decides the count in the sidebar, which opening the page clears. `before` is what they had seen when this visit started,
 // so the page can still show what is new after `seen` has caught up.
 export type LastRead = {
   seen: readonly string[];
@@ -82,15 +82,17 @@ const subscribe = (listener: () => void) => {
 export const useLastRead = () => toLastRead(useSyncExternalStore(subscribe, readText, () => null));
 
 export const startReading = () => {
-  if (toLastRead(readText()) === null) save(firstVisit(changes, Date.now()));
+  if (toLastRead(readText()) === null) save(firstVisit(changes.all, Date.now()));
 };
 
 export const readChangelog = () => {
   const now = Date.now();
-  save(visit(toLastRead(readText()) ?? firstVisit(changes, now), changes, now));
+  save(visit(toLastRead(readText()) ?? firstVisit(changes.all, now), changes.all, now));
 };
 
+/** Only what is worth a notice. A small fix waits on the page until the reader comes by. */
 export const unreadCount = (last: LastRead | null) =>
-  last ? missingFrom(last.seen, changes).length : 0;
+  last ? missingFrom(last.seen, changes.notify).length : 0;
 
-export const newIds = (last: LastRead | null) => (last ? missingFrom(last.before, changes) : []);
+export const newIds = (last: LastRead | null) =>
+  last ? missingFrom(last.before, changes.all) : [];

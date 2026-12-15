@@ -4,7 +4,7 @@
 const unquote = (text) => text.slice(1, -1).replace(/\\(.)/g, '$1');
 const quoted = String.raw`'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"`;
 const rowPattern = new RegExp(
-  String.raw`name:\s*(${quoted}),\s*description:\s*(${quoted})(?:,\s*pr:\s*(\d+))?`,
+  String.raw`name:\s*(${quoted}),\s*description:\s*(${quoted})(?:,\s*pr:\s*(\d+))?(?:,\s*notify:\s*(true))?`,
   'g'
 );
 
@@ -12,10 +12,11 @@ const rowPattern = new RegExp(
 export const changeRows = (mdx) => {
   const start = mdx.indexOf('\n## Change log');
   if (start < 0) return [];
-  return [...mdx.slice(start).matchAll(rowPattern)].map(([, date, change, pr]) => ({
+  return [...mdx.slice(start).matchAll(rowPattern)].map(([, date, change, pr, notify]) => ({
     date: unquote(date),
     change: unquote(change),
     ...(pr ? { pr: Number(pr) } : {}),
+    ...(notify ? { notify: true } : {}),
   }));
 };
 
@@ -32,7 +33,13 @@ const withIds = ({ title, slug, rows }) =>
     return { ...row, id, title, slug };
   });
 
-export const changeIds = (pages) => pages.flatMap(withIds).map(({ id }) => id);
+const idsOf = (changes) => changes.map(({ id }) => id);
+
+// Every change, and the ones worth a notice in the sidebar: their rows say notify: true.
+export const changeIds = (pages) => {
+  const changes = pages.flatMap(withIds);
+  return { all: idsOf(changes), notify: idsOf(changes.filter(({ notify }) => notify)) };
+};
 
 // A change is a plain string on its page, but in this page's MDX braces and angle brackets would
 // start code, as in nativeButton={false}. Escaped, they stay text.
