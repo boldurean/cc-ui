@@ -10,7 +10,7 @@ const themes = [
     key: 'light',
     ground: 'fill-white stroke-gray-950/8',
     ink: 'fill-gray-900',
-    quiet: 'fill-gray-600',
+    quiet: 'fill-gray-700',
     action: 'fill-cobalt-800',
     label: 'fill-white',
     names: ['white', 'gray 900', 'cobalt 800'],

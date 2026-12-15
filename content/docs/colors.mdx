@@ -54,7 +54,7 @@ Each role in light, then dark.
     },
     {
       name: 'muted-foreground',
-      description: 'Quieter text: descriptions and hints. About gray-600, gray-500 in dark.',
+      description: 'Quieter text: descriptions and hints. gray-700, gray-500 in dark.',
     },
     {
       name: 'card',
@@ -139,6 +139,13 @@ Dark is designed on its own, not inverted. The ground is `gray-950`, text `gray-
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'Quieter text is darker in light mode: gray-700, 6.8:1 on white, up from 5.9:1. The sidebar uses the same color, where it was 4.4:1 before. Placeholders follow. Add the theme again to get it.',
+      pr: 39,
+      notify: true,
+    },
     {
       name: '10 December 2026',
       description: 'First version. Cobalt is the one accent: the main button and selected states.',

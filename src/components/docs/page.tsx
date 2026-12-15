@@ -1,6 +1,6 @@
-import { AnchorProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
+import { AnchorProvider, ScrollProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
 import { BugIcon } from 'lucide-react';
-import { type ComponentType, lazy, type ReactNode, useState } from 'react';
+import { type ComponentType, lazy, type ReactNode, useRef, useState } from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
 import { cn } from 'cn';
@@ -14,6 +14,7 @@ import {
   BreadcrumbSeparator,
 } from '@/registry/default/ui/breadcrumb';
 import { Button } from '@/registry/default/ui/button';
+import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import { Separator } from '@/registry/default/ui/separator';
 import { SidebarTrigger } from '@/registry/default/ui/sidebar';
 
@@ -163,7 +164,7 @@ const TocGroupView = ({ label, items }: TocGroup) => (
         key={item.url}
         href={item.url}
         style={{ paddingInlineStart: `${10 + Math.max(0, item.depth - 2) * 12}px` }}
-        className="flex min-h-7 items-center rounded-md pr-2.5 text-sm leading-5 text-muted-foreground hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-semibold data-[active=true]:text-docs-ink"
+        className="flex items-center rounded-md py-1 pr-2.5 text-sm leading-5 text-muted-foreground hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-semibold data-[active=true]:text-docs-ink"
       >
         {item.title}
       </TOCItem>
@@ -171,15 +172,32 @@ const TocGroupView = ({ label, items }: TocGroup) => (
   </div>
 );
 
-export const Toc = ({ toc }: { toc: TOCItemType[] }) => (
-  <AnchorProvider toc={toc} single>
-    <nav
-      aria-label="On this page"
-      className="sticky top-6 hidden max-h-[calc(100dvh-48px)] w-45 shrink-0 scroll-fade-y flex-col gap-5 self-start overflow-y-auto xl:flex"
-    >
-      {groupToc(shortenApiParts(toc)).map((group) => (
-        <TocGroupView key={group.items.at(0)?.url} {...group} />
-      ))}
-    </nav>
-  </AnchorProvider>
-);
+// The list scrolls on its own and keeps the section people read in view. It hides its scrollbar, as
+// the sidebar does, and fades at the edges instead.
+export const Toc = ({ toc }: { toc: TOCItemType[] }) => {
+  const list = useRef<HTMLDivElement>(null);
+
+  return (
+    <AnchorProvider toc={toc} single>
+      <ScrollProvider containerRef={list}>
+        <nav
+          aria-label="On this page"
+          className="sticky top-6 hidden w-45 shrink-0 self-start xl:block"
+        >
+          <ScrollArea
+            ref={list}
+            className="flex h-auto max-h-[calc(100dvh-48px)] flex-col **:data-[slot=scroll-area-scrollbar]:hidden"
+            overscrollContain
+            scrollFade
+          >
+            <div className="flex flex-col gap-5">
+              {groupToc(shortenApiParts(toc)).map((group) => (
+                <TocGroupView key={group.items.at(0)?.url} {...group} />
+              ))}
+            </div>
+          </ScrollArea>
+        </nav>
+      </ScrollProvider>
+    </AnchorProvider>
+  );
+};
