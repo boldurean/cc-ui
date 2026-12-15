@@ -5,7 +5,7 @@ const messages = [
   { hint: 'Starts with one line', text: 'Gate 2 is closed today.' },
   {
     hint: 'Grows up to 8 lines, then it scrolls',
-    text: 'Gate 2 is closed today. Please use gate 4 and ring twice. Michael comes down and opens for you. The laptops for Dublin and Cork are with her, so you can leave right after loading.',
+    text: 'Gate 2 is closed today. Please use gate 4 and ring twice. Michael comes down and opens for you. The laptops for Dublin and Cork are on floor 2, so you can leave right after loading.',
   },
 ];
 
