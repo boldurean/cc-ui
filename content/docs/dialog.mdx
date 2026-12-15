@@ -24,6 +24,24 @@ A close button sits in the top-right corner by default. The page behind dims, an
 
 **Keep nested dialogs to one level.** Each dialog on top hides the one behind it, and people lose track of where they are. When a second step needs its own dialog, keep it short and bring people straight back.
 
+**Put the fields of a form on a gray card.** A dialog is white, and so are its fields, so only a thin edge shows where to type. On a gray ground the same fields stand out at once, and people find the first one without searching. Use [FieldCard](/docs/field) for it.
+
+<DoDont>
+  <Dont caption="White on white. The fields sink into the dialog.">
+    <Demo name="dialog-fields-dont" />
+  </Dont>
+  <Do caption="White on gray. The fields stand out at once.">
+    <Demo name="dialog-fields-do" />
+  </Do>
+</DoDont>
+
+**Keep the gray for the fields only.** Text reads best on white. The title, the description and anything that is not a field, such as a summary of what will happen, stay on the dialog's own ground. Don't turn the whole dialog gray: the body and the footer then run into each other.
+
+<Callout tone="developer">
+  Put `FieldCard` inside `DialogPanel`. It reaches 16 px into the side padding, so the labels line
+  up with the title.
+</Callout>
+
 **Avoid a second scroll area inside the panel.** The panel already scrolls when the content is long. A list that scrolls on its own inside it catches the wheel, and people can't tell which one will move. Let the list grow and the panel scroll it, or move the task to a page.
 
 ## Content
@@ -152,7 +170,7 @@ A dialog is a short stop. It takes the focus while it is open and gets out of th
 
 ## Usage
 
-Import the parts. Put the fields in `DialogPanel` and the actions in `DialogFooter`. Both buttons are a `DialogClose`, so the dialog closes on either.
+Import the parts. Put the content in `DialogPanel` and the actions in `DialogFooter`. Both buttons are a `DialogClose`, so the dialog closes on either.
 
 <Snippet name="dialog-usage" title="rename-order.tsx" highlight={[27, 28, 29, 30, 31, 32, 33]} />
 
@@ -516,6 +534,12 @@ The parts `DialogPopup` renders for you. Use them only to build a popup of your 
 A menu item opens the dialog. The dialog is controlled with `open` and `onOpenChange`, and the item sets it open in `onClick`.
 
 <Example name="dialog-2" />
+
+### A form with a summary
+
+The fields sit on a card, and what they lead to stands below it on white. Change the pieces and the summary follows.
+
+<Example name="dialog-12" />
 
 ### Bare footer
 

@@ -6,6 +6,7 @@ import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import {
   Field,
+  FieldCard,
   FieldDescription,
   FieldError,
   FieldLabel,
@@ -43,47 +44,48 @@ export function Field18() {
   };
   return (
     <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
-      <Field name="fullName">
-        <FieldLabel>
-          Full Name <FieldRequired />
-        </FieldLabel>
-        <Input placeholder="John Doe" required type="text" />
-        <FieldError>Please enter a valid name.</FieldError>
-      </Field>
+      <FieldCard>
+        <Field name="fullName">
+          <FieldLabel>
+            Full name <FieldRequired />
+          </FieldLabel>
+          <Input placeholder="John Doe" required type="text" />
+          <FieldError>Please enter a valid name.</FieldError>
+        </Field>
 
-      <Field name="email">
-        <FieldLabel>
-          Email <FieldRequired />
-        </FieldLabel>
-        <Input placeholder="john@example.com" required type="email" />
-        <FieldError>Please enter a valid email.</FieldError>
-      </Field>
+        <Field name="email">
+          <FieldLabel>
+            Email <FieldRequired />
+          </FieldLabel>
+          <Input placeholder="john@example.com" required type="email" />
+          <FieldError>Please enter a valid email.</FieldError>
+        </Field>
 
-      <Field name="role">
-        <FieldLabel>Role</FieldLabel>
-        <Select
-          items={[
-            { label: 'Select your role', value: null },
-            { label: 'Developer', value: 'developer' },
-            { label: 'Designer', value: 'designer' },
-            { label: 'Product Manager', value: 'manager' },
-            { label: 'Other', value: 'other' },
-          ]}
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectPopup>
-            <SelectItem value="developer">Developer</SelectItem>
-            <SelectItem value="designer">Designer</SelectItem>
-            <SelectItem value="manager">Product Manager</SelectItem>
-            <SelectItem value="other">Other</SelectItem>
-          </SelectPopup>
-        </Select>
-        <FieldDescription>This is an optional field</FieldDescription>
-      </Field>
-
-      <Field name="newsletter">
+        <Field name="role">
+          <FieldLabel>Role</FieldLabel>
+          <Select
+            items={[
+              { label: 'Select your role', value: null },
+              { label: 'Developer', value: 'developer' },
+              { label: 'Designer', value: 'designer' },
+              { label: 'Product manager', value: 'manager' },
+              { label: 'Other', value: 'other' },
+            ]}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectPopup>
+              <SelectItem value="developer">Developer</SelectItem>
+              <SelectItem value="designer">Designer</SelectItem>
+              <SelectItem value="manager">Product manager</SelectItem>
+              <SelectItem value="other">Other</SelectItem>
+            </SelectPopup>
+          </Select>
+          <FieldDescription>Optional.</FieldDescription>
+        </Field>
+      </FieldCard>
+      <Field className="px-4" name="newsletter">
         <div className="flex items-center gap-2">
           <Checkbox />
           <FieldLabel className="cursor-pointer">Subscribe to newsletter</FieldLabel>

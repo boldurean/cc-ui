@@ -168,7 +168,7 @@ A field ties a label, a hint and an error message to one form control.
 
 - Docs: https://cc-ui.dev/docs/field.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/field.json`
-- Import: `import { Field, FieldLabel, FieldItem, FieldDescription, FieldError, FieldRequired, FieldControl, FieldValidity, FieldPrimitive } from '@/components/ui/field'`
+- Import: `import { Field, FieldLabel, FieldItem, FieldDescription, FieldError, FieldRequired, FieldCard, FieldControl, FieldValidity, FieldPrimitive } from '@/components/ui/field'`
 
 ## Fieldset
 
