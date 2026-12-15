@@ -22,7 +22,7 @@ import { Input } from '@/registry/default/ui/input';
 const personDialog = DialogCreateHandle();
 
 const people = [
-  { id: 'person-maya', name: 'Maya Lind', role: 'Facilities' },
+  { id: 'person-vasilii', name: 'Vasilii Boldurean', role: 'Site lead' },
   { id: 'person-omar', name: 'Omar Haddad', role: 'Finance' },
   { id: 'person-lena', name: 'Lena Brook', role: 'Warehouse' },
 ];

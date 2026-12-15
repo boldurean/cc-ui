@@ -16,7 +16,7 @@ import { Spinner } from '@/registry/default/ui/spinner';
 type Person = { id: string; name: string; team: string };
 
 const directory: Person[] = [
-  { id: 'p1', name: 'Maya Lind', team: 'Facilities' },
+  { id: 'p1', name: 'Vasilii Boldurean', team: 'Service desk' },
   { id: 'p2', name: 'Omar Haddad', team: 'Finance' },
   { id: 'p3', name: 'Lena Brook', team: 'Warehouse' },
   { id: 'p4', name: 'Jonas Weber', team: 'Purchasing' },

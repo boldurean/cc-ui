@@ -15,7 +15,7 @@ import { Label } from '@/registry/default/ui/label';
 
 type Order = { id: string; label: string };
 
-const sites = ['Leeds', 'Bristol', 'Glasgow', 'Cardiff', 'Belfast', 'Norwich'];
+const sites = ['Leeds', 'Bristol', 'Glasgow', 'Dublin', 'Belfast', 'Norwich'];
 
 // Ten thousand orders. Only the rows in view are on the page at any time.
 const orders: Order[] = Array.from({ length: 10_000 }, (_, position) => ({

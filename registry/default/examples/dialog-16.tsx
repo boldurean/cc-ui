@@ -27,7 +27,7 @@ import {
 import { Switch } from '@/registry/default/ui/switch';
 
 const managers = [
-  { value: 'maya', label: 'Maya Lind', initials: 'ML' },
+  { value: 'vasilii', label: 'Vasilii Boldurean', initials: 'VB' },
   { value: 'omar', label: 'Omar Haddad', initials: 'OH' },
   { value: 'lena', label: 'Lena Brook', initials: 'LB' },
 ];
@@ -37,11 +37,11 @@ const Address = () => (
   <>
     <Field>
       <FieldLabel>Street</FieldLabel>
-      <Input defaultValue="12 Canal Road" />
+      <Input defaultValue="8 Dock Road" />
     </Field>
     <Field>
       <FieldLabel>Town</FieldLabel>
-      <Input defaultValue="Leeds" />
+      <Input defaultValue="Dublin" />
     </Field>
   </>
 );
@@ -68,7 +68,7 @@ const People = () => (
   <>
     <Field>
       <FieldLabel>Site manager</FieldLabel>
-      <Select defaultValue="maya" items={managers}>
+      <Select defaultValue="vasilii" items={managers}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>

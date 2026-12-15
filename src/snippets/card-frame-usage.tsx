@@ -22,7 +22,7 @@ export const WarehousesCard = () => (
       </CardFrameAction>
     </CardFrameHeader>
     <Card>
-      <CardPanel>Leeds, Bristol and Dublin</CardPanel>
+      <CardPanel>Dublin, Cork and Bristol</CardPanel>
     </Card>
   </CardFrame>
 );

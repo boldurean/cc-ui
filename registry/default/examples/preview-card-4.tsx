@@ -24,11 +24,11 @@ const OrderFacts = () => (
 const PersonFacts = () => (
   <div className="flex items-center gap-3">
     <Avatar>
-      <AvatarFallback>ML</AvatarFallback>
+      <AvatarFallback>VB</AvatarFallback>
     </Avatar>
     <div className="flex flex-col">
-      <p className="font-medium">Maya Lind</p>
-      <p className="text-muted-foreground">Facilities, Leeds office</p>
+      <p className="font-medium">Vasilii Boldurean</p>
+      <p className="text-muted-foreground">Site lead, Dublin</p>
     </div>
   </div>
 );
@@ -58,10 +58,10 @@ export const PreviewCard4 = () => (
       <PreviewCardTrigger
         className={linkClassName}
         handle={orderCard}
-        href="#maya-lind"
+        href="#vasilii-boldurean"
         payload={PersonFacts}
       >
-        Maya Lind
+        Vasilii Boldurean
       </PreviewCardTrigger>{' '}
       brings the{' '}
       <PreviewCardTrigger

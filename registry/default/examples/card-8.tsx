@@ -20,8 +20,8 @@ export function Card8() {
   return (
     <Card className="w-full max-w-82">
       <CardHeader>
-        <CardTitle>Leeds</CardTitle>
-        <CardDescription>12 Canal Road</CardDescription>
+        <CardTitle>Dublin</CardTitle>
+        <CardDescription>8 Dock Road</CardDescription>
         <CardAction className="h-5 gap-1.5 font-medium text-sm text-success-foreground">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
           Open until 16:00
@@ -41,10 +41,10 @@ export function Card8() {
         <div className="flex flex-1 items-center gap-2 ps-2 text-sm">
           <Avatar className="text-[.625rem] [--avatar-size:--spacing(6)]">
             <AvatarFallback className="bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300">
-              ML
+              VB
             </AvatarFallback>
           </Avatar>
-          Maya Lind
+          Vasilii Boldurean
         </div>
         <Button variant="outline">Call</Button>
       </CardFooter>
