@@ -7,6 +7,7 @@ import {
   Scripts,
 } from '@tanstack/react-router';
 import { SearchProvider, useFollowSystemTheme } from '@/components/docs/providers';
+import { missingFileScript } from '@/lib/new-build';
 import { getPreferences, systemThemeScript, themeClass } from '@/lib/preferences';
 import appCss from '@/styles/app.css?url';
 import { cn } from 'cn';
@@ -26,6 +27,7 @@ const RootComponent = () => {
   return (
     <html lang="en" className={cn('bg-canvas', themeClass(theme))} suppressHydrationWarning>
       <head>
+        <ScriptOnce>{missingFileScript}</ScriptOnce>
         {theme === 'system' ? <ScriptOnce>{systemThemeScript}</ScriptOnce> : null}
         <HeadContent />
       </head>
