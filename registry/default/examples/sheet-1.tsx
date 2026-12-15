@@ -31,11 +31,11 @@ export function Sheet1() {
           <SheetPanel className="grid gap-4">
             <Field>
               <FieldLabel>Name</FieldLabel>
-              <Input defaultValue="Margaret Welsh" type="text" />
+              <Input defaultValue="Vasilii Boldurean" type="text" />
             </Field>
             <Field>
               <FieldLabel>Username</FieldLabel>
-              <Input defaultValue="@maggie.welsh" type="text" />
+              <Input defaultValue="@vasilii" type="text" />
             </Field>
           </SheetPanel>
           <SheetFooter>

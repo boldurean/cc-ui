@@ -154,6 +154,40 @@ Fieldset has one example of its own, at the top of this page. The two below come
 
 <Example name="field-14" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Delivery address
+
+`FieldsetLegend` names the group. Type `T12` as the postcode and the city follows.
+
+<Example name="fieldset-2" scene />
+
+### Opening hours
+
+One `Fieldset` around a [frame](/docs/frame). A [switch](/docs/switch) closes a day, and one button copies Monday to the rest of the week.
+
+<Example name="fieldset-3" scene />
+
+### Off until ticked
+
+A `Fieldset` with `disabled` turns off every field in it. The checkbox sits outside, so it can wake them up.
+
+<Example name="fieldset-4" scene />
+
+### Lines to add
+
+Each line is a [combobox](/docs/combobox) and a [number field](/docs/number-field). The footer adds up the lines that are complete.
+
+<Example name="fieldset-5" scene />
+
+### Emergency contact
+
+The note above the fields says who can read them. `aria-describedby` on the `Fieldset` ties the two together.
+
+<Example name="fieldset-6" scene />
+
 ## Resources
 
 <Resources
@@ -185,6 +219,11 @@ Fieldset has one example of its own, at the top of this page. The two below come
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Five scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release on the Base UI Fieldset.',

@@ -151,6 +151,82 @@ One schema checks the whole form when people press Request delivery, and each me
 
 Add the package first with `pnpm add zod`. It runs the schema, here and on the server.
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Sign in
+
+The plainest form: two fields, a [checkbox](/docs/checkbox) and a button with `type="submit"`. An empty field shows its `FieldError` when you send.
+
+<Example name="form-3" scene />
+
+### Add a site
+
+A form around a [card](/docs/card), with the buttons in the `CardFooter`. The short code follows the name until you type your own.
+
+<Example name="form-4" scene />
+
+### Ask for an order
+
+The cost under the fields follows the equipment and the number of pieces. `Needed` is a [segmented control](/docs/segmented-control) made of radios.
+
+<Example name="form-5" scene />
+
+### Invite many people
+
+The emails are chips of a [combobox](/docs/combobox) with `multiple`. Enter takes a new email too, and the button counts them.
+
+<Example name="form-6" scene />
+
+### Correct the stock
+
+The line under the [number field](/docs/number-field) shows how far the count is from the system. After you save, the two agree.
+
+<Example name="form-7" scene />
+
+### A long form
+
+Each part is a `Fieldset` with its title and a note on the left. On a phone they move above the fields.
+
+<Example name="form-8" scene />
+
+### Fields and their effect
+
+The gray panel shows the stock after the move, before anybody sends it. Pick the same place twice and the two swap.
+
+<Example name="form-9" scene />
+
+### Filters for a list
+
+The button says how many orders fit. The numbers next to the states follow the supplier and the total.
+
+<Example name="form-10" scene />
+
+### One step of three
+
+`Back` and `Next` change the fields inside one `Form`, and `Next` checks the step first. What you typed stays when you go back.
+
+<Example name="form-11" scene />
+
+### Edit one line
+
+Every line has its own `Form` with one field. Save and Cancel bring the text back, and the focus returns to the pencil.
+
+<Example name="form-12" scene />
+
+### Changes not saved
+
+A changed field shows a dot and its old value. The bar counts the changes, and Undo brings the saved values back.
+
+<Example name="form-13" scene />
+
+### The server says no
+
+Pass what the server answers to `errors` on the `Form`. Each key is the `name` of a `Field`, and that field is marked.
+
+<Example name="form-14" scene />
+
 ## Resources
 
 <Resources
@@ -177,6 +253,11 @@ Add the package first with `pnpm add zod`. It runs the schema, here and on the s
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Twelve scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release on the Base UI Form.',

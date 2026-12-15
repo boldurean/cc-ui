@@ -211,6 +211,108 @@ The actions, in a column.
   ]}
 />
 
+## Examples
+
+### Words only
+
+`EmptyTitle` and `EmptyDescription` are enough when the place itself says what is missing.
+
+<Example name="empty-16" />
+
+### With a picture and one action
+
+`EmptyMedia` without a variant holds any drawing. `variant="icon"` puts an icon on a small tile, as in the first example on this page.
+
+<Example name="empty-17" />
+
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### First site to add
+
+`EmptyMedia` takes any drawing, here a small map. The button opens a [dialog](/docs/dialog), and the first site replaces the empty state.
+
+<Example name="empty-2" scene />
+
+### No results
+
+`EmptyTitle` repeats what was typed, so a typo is easy to see. The button in `EmptyContent` clears the search.
+
+<Example name="empty-3" scene />
+
+### All done today
+
+An empty list can be good news. `EmptyMedia` shows the signed stops, and the button leads to the next day.
+
+<Example name="empty-4" scene />
+
+### Drop a file
+
+`Empty` takes a dashed border and the drop events, so the whole area accepts a file. The button opens the file picker.
+
+<Example name="empty-5" scene />
+
+### No access
+
+`items-start` and `text-left` on `Empty` and `EmptyHeader` move everything to the left. Below it stands the person who can help.
+
+<Example name="empty-6" scene />
+
+### No connection
+
+The text says what still works and what waits. The `loading` prop of the [button](/docs/button) shows that it tries again.
+
+<Example name="empty-7" scene />
+
+### No people yet
+
+The form stays under `Empty`, so people can invite someone right there. The first invite turns it into a list.
+
+<Example name="empty-8" scene />
+
+### Inside a card
+
+With `items-stretch p-0 text-left` an `Empty` lines up with the rest of a [card](/docs/card). `EmptyMedia` draws where the bars will be.
+
+<Example name="empty-9" scene />
+
+### Inside a table
+
+One `TableCell` with `colSpan` holds the `Empty`, so the header of the [table](/docs/table) stays and says what will come.
+
+<Example name="empty-10" scene />
+
+### Inside a list
+
+The `Empty` sits in the `ComboboxStatus` of a [combobox](/docs/combobox), so a screen reader hears it. The row below adds the name people typed.
+
+<Example name="empty-11" scene />
+
+### Nothing waits for you
+
+A quiet panel under the bell. What was answered today stays below the `Empty`, so people see that it works.
+
+<Example name="empty-12" scene />
+
+### Page not found
+
+`EmptyDescription` says what is wrong with the address. `EmptyContent` holds two ways out, and only one is filled.
+
+<Example name="empty-13" scene />
+
+### Guides to start with
+
+Here the `Empty` is only a title and a line on top of a [frame](/docs/frame). The list below takes people to their first order.
+
+<Example name="empty-14" scene />
+
+### Filters too narrow
+
+The text says which filter to take away. Press one and the items come back in place of the `Empty`.
+
+<Example name="empty-15" scene />
+
 ## Resources
 
 <Resources
@@ -240,6 +342,11 @@ The actions, in a column.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Fourteen scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

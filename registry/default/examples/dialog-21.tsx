@@ -19,7 +19,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/defa
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
-const firstPeople = ['v.boldurean@example.com', 'omar.haddad@example.com'];
+const firstPeople = ['v.boldurean@example.com', 'tim.collins@example.com'];
 
 const initials = (email: string) =>
   email

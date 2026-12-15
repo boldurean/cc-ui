@@ -84,11 +84,11 @@ const Person = () => (
     <SidebarMenuItem>
       <SidebarMenuButton size="lg">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">
-          MK
+          VB
         </span>
         <span className="grid flex-1 text-left leading-tight">
-          <span className="font-semibold">Mira Kade</span>
-          <span className="truncate text-xs text-muted-foreground">mira.kade@example.com</span>
+          <span className="font-semibold">Vasilii Boldurean</span>
+          <span className="truncate text-xs text-muted-foreground">vasilii@example.com</span>
         </span>
         <ChevronsUpDownIcon aria-hidden="true" className="text-muted-foreground" />
       </SidebarMenuButton>

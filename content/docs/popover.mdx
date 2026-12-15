@@ -437,6 +437,58 @@ Open one, then move to the other button. One popover moves and resizes between t
 
 <Example name="popover-3" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest one
+
+A `PopoverTitle` and one line in `PopoverDescription`. The title also names the popover for screen readers.
+
+<Example name="popover-7" scene />
+
+### Change one number
+
+Each number is a trigger and opens a [number field](/docs/number-field). `PopoverClose` is the Cancel button, and Save closes it through `open`.
+
+<Example name="popover-8" scene />
+
+### Filters with a count
+
+The [badge](/docs/badge) in the button counts what is on, so people see it when the popover is closed. Clear turns everything off at once.
+
+<Example name="popover-9" scene />
+
+### Why this field matters
+
+`anchor` lines the popover up with the label, not with the small button. `side="top"` keeps the field in view.
+
+<Example name="popover-10" scene />
+
+### How the table looks
+
+A [segmented control](/docs/segmented-control) sets the row height, and each [switch](/docs/switch) shows or hides a column. The [table](/docs/table) changes right away.
+
+<Example name="popover-11" scene />
+
+### A short tour
+
+One popover for all four steps. `anchor` takes the `ref` of the part it talks about, so it moves there with each step.
+
+<Example name="popover-12" scene />
+
+### Comments on a line
+
+The button shows how many comments there are. A reply joins the list, and the popover stays open.
+
+<Example name="popover-13" scene />
+
+### Exact times of a delivery
+
+The button says the one time that matters. The popover holds the rest in a small [table](/docs/table).
+
+<Example name="popover-14" scene />
+
 ## Resources
 
 <Resources
@@ -467,6 +519,11 @@ Open one, then move to the other button. One popover moves and resizes between t
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Eight scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

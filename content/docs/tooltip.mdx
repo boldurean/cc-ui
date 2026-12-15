@@ -407,6 +407,46 @@ One tooltip moves between the buttons and cross-fades its text.
 
 <Example name="tooltip-3" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### A name for an icon
+
+`TooltipPopup` shows the same words as the `aria-label` of the [button](/docs/button).
+
+<Example name="tooltip-6" scene />
+
+### Why a button is off
+
+`focusableWhenDisabled` keeps the button in reach, so hover and focus can both open the reason. `aria-describedby` gives it to screen readers.
+
+<Example name="tooltip-7" scene />
+
+### An action with its key
+
+A [key](/docs/kbd) sits next to the name in `TooltipPopup`. Plus and minus also work while the focus is in the [toolbar](/docs/toolbar).
+
+<Example name="tooltip-8" scene />
+
+### A long name in full
+
+`onOpenChange` cancels the opening when the name fits. Only a name that is cut gets a tooltip.
+
+<Example name="tooltip-9" scene />
+
+### The whole number
+
+`side="right"` puts the exact count next to the short one. Screen readers get both.
+
+<Example name="tooltip-10" scene />
+
+### Time in full
+
+“2 hours ago” is quick to read, and the tooltip adds the date and the time. One `TooltipProvider` opens the next ones without a wait.
+
+<Example name="tooltip-11" scene />
+
 ## Resources
 
 <Resources
@@ -436,6 +476,11 @@ One tooltip moves between the buttons and cross-fades its text.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Six scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release: the tooltip with its provider, trigger and popup.',

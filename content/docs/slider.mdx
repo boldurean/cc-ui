@@ -334,6 +334,40 @@ Move the thumbs and press Submit to see what the form sends.
 
 <Example name="slider-5" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Slider with number field
+
+The slider and the [number field](/docs/number-field) share one value, so people can drag or type. The line below says how long the stock lasts.
+
+<Example name="slider-25" scene />
+
+### Price from and to
+
+Two values in an array give two thumbs, and `minStepsBetweenValues` keeps them apart. The bars and the count show what is in the range.
+
+<Example name="slider-26" scene />
+
+### Safe temperature band
+
+`orientation="vertical"` puts the slider next to a chart. Make the band too narrow and the footer says when the room left it.
+
+<Example name="slider-27" scene />
+
+### Days become a date
+
+Each step is a working day. The scale marks the chosen one, and the date below skips weekends and holidays.
+
+<Example name="slider-28" scene />
+
+### Loudness of a beep
+
+Icons at both ends say what less and more mean. The waves and the distance follow, and the button plays the beep.
+
+<Example name="slider-29" scene />
+
 ## Resources
 
 <Resources
@@ -364,6 +398,11 @@ Move the thumbs and press Submit to see what the form sends.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Five scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

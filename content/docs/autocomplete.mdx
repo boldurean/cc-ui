@@ -627,6 +627,28 @@ Search 10,000 orders. Only the rows in view are on the page, so the list opens a
 
 Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out which rows are in view, so the list renders only those.
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Suppliers while you type
+
+The first names come at once. `AutocompleteStatus` with a [spinner](/docs/spinner) says that the search still runs.
+
+<Example name="autocomplete-17" scene />
+
+### Only known codes
+
+`mode="none"` keeps every rack in the list. The [field](/docs/field) turns `invalid` when no code starts like the typed one.
+
+<Example name="autocomplete-18" scene />
+
+### Fill in an address
+
+Pick an address and the town and the postcode fill themselves. `showClear` empties all three.
+
+<Example name="autocomplete-19" scene />
+
 ## Resources
 
 <Resources
@@ -657,6 +679,11 @@ Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Three scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

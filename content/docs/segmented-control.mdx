@@ -257,6 +257,40 @@ When each segment shows its own panel, use [tabs](/docs/tabs). They keep the Bas
 
 <Example name="tabs-1" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### A number that follows
+
+The control renders a radio group, so `value` and `onValueChange` keep the period. The number, the words and the bars follow it.
+
+<Example name="segmented-control-1" scene />
+
+### File type in a dialog
+
+Three file types with `flex-1` share the width of the [dialog](/docs/dialog). The file below shows its name and size.
+
+<Example name="segmented-control-2" scene />
+
+### Kilos or pounds
+
+The control stands next to a [number field](/docs/number-field) and turns the weight into the other unit. The limit of the lift changes with it.
+
+<Example name="segmented-control-3" scene />
+
+### List or tiles
+
+`size="sm"` fits the title bar of a [frame](/docs/frame). Each icon gets its name from `aria-label`.
+
+<Example name="segmented-control-4" scene />
+
+### Orders by state
+
+A [badge](/docs/badge) in each item shows how many orders wait behind it. The list below changes with the choice.
+
+<Example name="segmented-control-5" scene />
+
 ## Resources
 
 <Resources
@@ -287,6 +321,11 @@ When each segment shows its own panel, use [tabs](/docs/tabs). They keep the Bas
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Five scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

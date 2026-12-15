@@ -28,8 +28,8 @@ import { Switch } from '@/registry/default/ui/switch';
 
 const managers = [
   { value: 'vasilii', label: 'Vasilii Boldurean', initials: 'VB' },
-  { value: 'omar', label: 'Omar Haddad', initials: 'OH' },
-  { value: 'lena', label: 'Lena Brook', initials: 'LB' },
+  { value: 'tim', label: 'Tim Collins', initials: 'TC' },
+  { value: 'michael', label: 'Michael Lever', initials: 'ML' },
 ];
 const times = ['6:00', '7:00', '8:00', '16:00', '17:00', '18:00'];
 

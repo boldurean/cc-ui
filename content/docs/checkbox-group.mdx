@@ -193,6 +193,46 @@ Manage users is a parent of its own list and a child of User permissions.
 
 <Example name="checkbox-group-5" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Pick your emails
+
+The question above the list names the group with `aria-labelledby`. With no box ticked, the line below says that no email comes.
+
+<Example name="checkbox-group-6" scene />
+
+### Rights as a tree
+
+Each area is a group with `allValues` and a `parent` box, inside a [collapsible](/docs/collapsible). The counts follow every tick.
+
+<Example name="checkbox-group-7" scene />
+
+### Who ticked what
+
+`onValueChange` gives the new list, and the scene keeps a name and a time for each tick. The next open job says so.
+
+<Example name="checkbox-group-8" scene />
+
+### Parts as tiles
+
+The whole tile is the label, so people can press anywhere on it. `has-data-checked` draws the blue line around a ticked one.
+
+<Example name="checkbox-group-9" scene />
+
+### People for a shift
+
+A tick puts the [avatar](/docs/avatar) in a free place and adds the 8 hours of the shift. A person with a day off has a `disabled` box.
+
+<Example name="checkbox-group-10" scene />
+
+### Delivery days
+
+The tiles show short names, and `aria-label` gives screen readers the full day. Sunday stays in its place, but is `disabled`.
+
+<Example name="checkbox-group-11" scene />
+
 ## Resources
 
 <Resources
@@ -224,6 +264,11 @@ Manage users is a parent of its own list and a child of User permissions.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Six scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release on the Base UI Checkbox Group.',

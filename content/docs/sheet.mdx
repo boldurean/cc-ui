@@ -337,6 +337,82 @@ The parts `SheetPopup` renders for you. Use them only to build a popup of your o
 
 <Example name="sheet-3" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest one
+
+A `SheetTitle`, a few lines in `SheetDescription` and one `SheetClose`. The description is read out when the sheet opens.
+
+<Example name="sheet-4" scene />
+
+### The next order
+
+The arrows in `SheetHeader` change what the sheet shows, so people go through a list without closing it. After an answer the main button leads to the next order.
+
+<Example name="sheet-5" scene />
+
+### Where a parcel is
+
+`SheetPanel` takes `render`, so the stops are a real `<ol>`. The driver sits between the panel and the footer and stays in view while the stops scroll.
+
+<Example name="sheet-6" scene />
+
+### Filters with a count
+
+The button in the footer counts the orders as people pick. Only that button applies the filters, every other way out leaves the list as it was.
+
+<Example name="sheet-7" scene />
+
+### A person
+
+Shifts and contacts at the top, and a [select](/docs/select) for each right. A change is saved at once, and the sheet says so.
+
+<Example name="sheet-8" scene />
+
+### What is new
+
+A press on a row marks it as read. The [badge](/docs/badge) on the button outside counts the rest.
+
+<Example name="sheet-9" scene />
+
+### Talk about an order
+
+`SheetPanel` scrolls the talk, and the field to write stays in `SheetFooter`. A sent message scrolls into view on its own.
+
+<Example name="sheet-10" scene />
+
+### A nightly job
+
+A whole row is the `SheetTrigger`. The next three runs follow the [select](/docs/select) and the start time, and so does the row.
+
+<Example name="sheet-11" scene />
+
+### Set a rule
+
+The date, the order and the price follow the fields. The draft lives inside `SheetPopup`, so `SheetClose` on Cancel forgets it.
+
+<Example name="sheet-12" scene />
+
+### Compare two offers
+
+Each supplier is a radio from the [radio group](/docs/radio-group), and a press anywhere in its column picks it. The footer says what the pick means.
+
+<Example name="sheet-13" scene />
+
+### Fix one field
+
+`FieldError` says what is wrong and what was there before. The footer counts the fields to fix, and Save waits until there are none.
+
+<Example name="sheet-14" scene />
+
+### Count a shelf
+
+Made for a phone, so `SheetPopup` gets a smaller `max-w-82`. One part is open at a time, with a large [number field](/docs/number-field) for thumbs.
+
+<Example name="sheet-15" scene />
+
 ## Resources
 
 <Resources
@@ -366,6 +442,11 @@ The parts `SheetPopup` renders for you. Use them only to build a popup of your o
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Twelve scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '15 December 2026',
       description:

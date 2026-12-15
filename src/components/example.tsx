@@ -1,17 +1,30 @@
-import { type ComponentType, createElement } from 'react';
+import { type ComponentType, createElement, use } from 'react';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { framedExamples, previewClasses } from '@/components/docs/kit/preview-widths';
-import { exampleComponent, exampleSource, toInstallCode } from '@/components/docs/kit/sources';
+import {
+  loadExampleComponent,
+  loadExampleSource,
+  toInstallCode,
+} from '@/components/docs/kit/sources';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 import { cn } from 'cn';
 
-type PreviewProps = { name: string; component: ComponentType; className?: string };
+// A scene sets its own width, so its preview fills the panel and the scene stands in the middle.
+const sceneClass =
+  '**:data-[slot=preview]:flex **:data-[slot=preview]:w-full **:data-[slot=preview]:justify-center';
+
+type PreviewProps = {
+  name: string;
+  component: ComponentType;
+  scene: boolean;
+  className?: string;
+};
 
 // A preview is the example on our FramePanel, or, for an example that needs a whole window,
 // an iframe of its own page.
-const Preview = ({ name, component, className }: PreviewProps) => {
+const Preview = ({ name, component, scene, className }: PreviewProps) => {
   const height = framedExamples[name];
   if (height !== undefined)
     return (
@@ -33,7 +46,7 @@ const Preview = ({ name, component, className }: PreviewProps) => {
     <FramePanel
       className={cn(
         'flex min-h-48 items-center justify-center p-8 font-sans text-foreground max-sm:px-6',
-        previewClasses[name],
+        scene ? sceneClass : previewClasses[name],
         className
       )}
     >
@@ -42,11 +55,16 @@ const Preview = ({ name, component, className }: PreviewProps) => {
   );
 };
 
-type ExampleProps = { name: string; highlight?: readonly number[]; className?: string };
+type ExampleProps = {
+  name: string;
+  scene?: boolean;
+  highlight?: readonly number[];
+  className?: string;
+};
 
 // A bare example, for a Do or Don't panel: the component alone, without the frame and tabs.
 export const Demo = ({ name }: { name: string }) => {
-  const Component = exampleComponent(name);
+  const Component = use(loadExampleComponent(name));
 
   if (!Component) {
     return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
@@ -55,9 +73,9 @@ export const Demo = ({ name }: { name: string }) => {
   return createElement(Component);
 };
 
-export const Example = ({ name, highlight, className }: ExampleProps) => {
-  const Component = exampleComponent(name);
-  const code = exampleSource(name);
+export const Example = ({ name, scene = false, highlight, className }: ExampleProps) => {
+  const Component = use(loadExampleComponent(name));
+  const code = use(loadExampleSource(name));
 
   if (!Component || code === undefined) {
     return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
@@ -82,7 +100,7 @@ export const Example = ({ name, highlight, className }: ExampleProps) => {
           </span>
         </div>
         <TabsPanel value="preview">
-          <Preview name={name} component={Component} className={className} />
+          <Preview name={name} component={Component} scene={scene} className={className} />
         </TabsPanel>
         <TabsPanel value="code">
           <CodePanel code={toInstallCode(code)} highlight={highlight} />

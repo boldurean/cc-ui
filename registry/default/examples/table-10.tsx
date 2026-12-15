@@ -15,12 +15,12 @@ const people = {
     initials: 'VB',
     color: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
   },
-  Omar: {
-    initials: 'OH',
+  Tim: {
+    initials: 'TC',
     color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
   },
-  Lena: {
-    initials: 'LB',
+  Michael: {
+    initials: 'ML',
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
 };
@@ -31,7 +31,7 @@ const days = [
     changes: [
       {
         time: '14:10',
-        who: 'Omar',
+        who: 'Tim',
         did: 'moved 40 cables to',
         what: 'Cork',
         kind: 'Moved',
@@ -47,7 +47,7 @@ const days = [
       },
       {
         time: '8:31',
-        who: 'Lena',
+        who: 'Michael',
         did: 'wrote off 3 docks:',
         what: 'broken in the truck',
         kind: 'Written off',

@@ -34,7 +34,7 @@ export const { Hero, Compact } = makeDrawing({
         </g>
       ))}
       <Quiet x={12} y={40} className="form-good">
-        Mira Kade
+        Tim Collins
       </Quiet>
       <g className="form-bad">
         <Ring x={0} y={24} w={166} h={32} />
@@ -43,7 +43,7 @@ export const { Hero, Compact } = makeDrawing({
         </Typed>
       </g>
       <Text x={186} y={40}>
-        mira.kade@
+        tim.collins@
       </Text>
       <g className="form-send">
         <Btn x={0} y={72} w={96} look="main">

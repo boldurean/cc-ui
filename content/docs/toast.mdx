@@ -398,6 +398,52 @@ Press Submit. After 2 seconds the error shows next to the button.
 
 <Example name="toast-8" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest one
+
+A `title` and `type: 'success'` are enough. The toast leaves on its own after 5 seconds.
+
+<Example name="toast-13" scene />
+
+### Undo a removed row
+
+The row goes at once, and `actionProps` brings it back. `timeout: 0` keeps the toast until people press Undo or dismiss it.
+
+<Example name="toast-14" scene />
+
+### From sending to sent
+
+`toastManager.promise` shows one toast that changes when the order is out. The [card](/docs/card) follows with the new state.
+
+<Example name="toast-15" scene />
+
+### Labels while they print
+
+`toastManager.update` changes the count in the same toast. Stop ends the job, and the button then prints the rest.
+
+<Example name="toast-16" scene />
+
+### Failed, with a way on
+
+The toast says why it failed and what is safe. Try again is also on the page, for people who dismissed the toast.
+
+<Example name="toast-17" scene />
+
+### Signed out soon
+
+`priority: 'high'` makes screen readers say it right away. The same toast changes after a minute, and any way of closing it keeps people signed in.
+
+<Example name="toast-18" scene />
+
+### Three in a stack
+
+Each toast has its own `id`, so a second press updates the three instead of adding more. Point at the stack to spread it out.
+
+<Example name="toast-19" scene />
+
 ## Resources
 
 <Resources
@@ -423,6 +469,11 @@ Press Submit. After 2 seconds the error shows next to the button.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Seven scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '15 December 2026',
       description:

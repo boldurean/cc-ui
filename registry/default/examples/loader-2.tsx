@@ -6,7 +6,7 @@ export const Loader2 = () => (
     <Search aria-hidden="true" className="size-4 shrink-0 text-gray-600" />
     <span className="sr-only">Search people</span>
     <input
-      defaultValue="Anna Ber"
+      defaultValue="Anton Kly"
       className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none"
     />
     <span className="inline-flex size-4 items-center justify-center text-gray-600">

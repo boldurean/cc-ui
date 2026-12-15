@@ -48,7 +48,7 @@ The mode sets how many days people can pick. Pick it by what the date means.
 
 - **Single.** One day, such as a delivery date. The default.
 - **Multiple.** Any number of separate days, such as the days a team is on site.
-- **Range.** A start and an end, such as a holiday. The days between get a light fill.
+- **Range.** A start and an end, such as a holiday. A light blue band joins the days between.
 
 **Pick the caption by how far people go.** The label with arrows fits dates within a few months. `captionLayout="dropdown"` adds month and year dropdowns for dates years away. Set `startMonth` and `endMonth` so the dropdowns list only years that make sense.
 
@@ -58,7 +58,7 @@ A calendar should feel like a paper calendar on a desk. A press on a day marks i
 
 **Pick on press.** The day fills in the same frame as the press. In single mode, a press on the chosen day clears it, unless `required` is set.
 
-**Draw a range as it grows.** The first press sets the start, the second sets the end. The ends take the full fill, and the days between take a light fill with square corners, so the range reads as one band.
+**Draw a range as it grows.** The first press sets the start, the second sets the end. The ends take the full fill and keep their shape. A light blue band runs under them and the days between, round at the ends of each week, so the range reads as one piece.
 
 **Take one Tab stop.** Tab moves to the grid and out again. In the grid, the arrow keys move by a day or a week, Page Up and Page Down by a month, and Home and End to the start and end of the week. Hold Shift with Page Up or Page Down to move by a year. Enter and Space pick the day in focus.
 
@@ -84,7 +84,7 @@ A calendar should feel like a paper calendar on a desk. A press on a day marks i
     {
       name: 'Range',
       description:
-        'Ends in the primary fill, rounded on the outer side only. Days between in the accent fill, square.',
+        'Ends in the primary fill, 10 px corners. Under them a band in the primary color at 8%, with the same corners at the ends of each week.',
     },
     {
       name: 'Today',
@@ -355,6 +355,58 @@ The month and year dropdowns swapped for a Combobox, so people can type to find 
 
 <Example name="calendar-6" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest month
+
+`mode="single"` picks one day. `weekStartsOn={1}` starts the week on Monday, and the dot marks `today`.
+
+<Example name="calendar-7" scene />
+
+### Delivery day and time
+
+`disabled` takes past days, weekends and holidays off the calendar. The free times are a [radio group](/docs/radio-group) that follows the day.
+
+<Example name="calendar-8" scene />
+
+### Several days off
+
+`mode="multiple"` picks single days, and `max` stops at the days people have. The footer counts what is left.
+
+<Example name="calendar-9" scene />
+
+### Range with shortcuts
+
+`mode="range"` picks a start and an end. A shortcut sets the range and the `month`, so people see where it ends.
+
+<Example name="calendar-10" scene />
+
+### How full each day is
+
+`components.DayButton` draws a small bar under each number. `labels.labelDayButton` says the same in words for screen readers.
+
+<Example name="calendar-11" scene />
+
+### Shifts in color
+
+`modifiers` names the days of each shift, and `modifiersClassNames` tints them. Press a day to read its shift in words.
+
+<Example name="calendar-12" scene />
+
+### Two months, one stay
+
+`numberOfMonths={2}` shows both months side by side. `excludeDisabled` keeps a stay from running over days that are taken.
+
+<Example name="calendar-13" scene />
+
+### A whole week
+
+`showWeekNumber` adds the numbers, and `components.WeekNumber` turns them into buttons. A press on a number or a day picks the whole week.
+
+<Example name="calendar-14" scene />
+
 ## Resources
 
 <Resources
@@ -380,6 +432,12 @@ The month and year dropdowns swapped for a Combobox, so people can type to find 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'A range is a light blue band now, and its two ends keep their full shape on top of it. Eight scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release on DayPicker 10.',

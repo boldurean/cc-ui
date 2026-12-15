@@ -438,6 +438,64 @@ Every button example, grouped by what it shows. The link rendered as a button is
 
 <Example name="button-40" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Save, then saved
+
+`loading` blocks a second press while the number is sent. Then the button reads Saved and stays off until the number changes.
+
+<Example name="button-42" scene />
+
+### Undo in its place
+
+Delete asks nothing. A quiet bar with Undo takes the place of the row and stays until people press it or Done.
+
+<Example name="button-43" scene />
+
+### Copy, then copied
+
+An `icon-sm` ghost button sits next to the number. The check and the [tooltip](/docs/tooltip) say that it worked.
+
+<Example name="button-44" scene />
+
+### The actions of a page
+
+One filled button for the main action, `outline` for the next one, and a [menu](/docs/menu) behind a ghost icon for the rest.
+
+<Example name="button-45" scene />
+
+### Show more
+
+A ghost button as wide as the list opens a [collapsible](/docs/collapsible) and says how many rows are waiting.
+
+<Example name="button-46" scene />
+
+### Waiting for a reason
+
+The line above says what is missing. With `focusableWhenDisabled` the button keeps its focus, and `aria-describedby` reads the line out.
+
+<Example name="button-48" scene />
+
+### A link as a button
+
+`buttonVariants` gives a real link the look of a button. The size of the file stands next to it.
+
+<Example name="button-49" scene />
+
+### On a phone
+
+Two `xl` buttons as wide as the screen, easy to reach with a thumb. Only the main one is filled.
+
+<Example name="button-50" scene />
+
+### Count on the button
+
+The button says how many parts go in and what they cost, so people check the sum before they press.
+
+<Example name="button-51" scene />
+
 ## Resources
 
 <Resources
@@ -464,6 +522,13 @@ Every button example, grouped by what it shows. The link rendered as a button is
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'Nine scenes from real work, built only from our own components. A button that is off but keeps its focus now looks off, and screen readers hear it. Every component page has scenes now.',
+      pr: 43,
+      notify: true,
+    },
     {
       name: '10 December 2026',
       description:

@@ -17,7 +17,7 @@ import type { RoleSample } from '@/components/docs/kit/colors';
 import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
 import type { ResourceGroup } from '@/components/docs/kit/sections';
-import { exampleSource, snippetSource, toInstallCode } from '@/components/docs/kit/sources';
+import { loadExampleSource, snippetSource, toInstallCode } from '@/components/docs/kit/sources';
 import type { AttributeRow, FactRow, PropRow } from '@/components/docs/kit/tables';
 import { absoluteUrl } from '@/lib/meta';
 import { pullUrl } from '@/lib/shared';
@@ -29,9 +29,9 @@ const code = (text: string) => `\`${text}\``;
 const sourceBlock = (source: string | undefined, title: string) =>
   source ? blocks(fence(toInstallCode(source), 'tsx', title)) : '';
 
-const Example = ({ name }: { name: string }) => {
+const Example = async ({ name }: { name: string }) => {
   asMarkdown();
-  return sourceBlock(exampleSource(name), `${name}.tsx`);
+  return sourceBlock(await loadExampleSource(name), `${name}.tsx`);
 };
 
 type SnippetProps = { name: string; title?: string };

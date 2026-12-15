@@ -4,9 +4,9 @@ import { Label, Quiet } from '@/drawings/ui';
 // The photo once it loads, the initials whenever it can't.
 const loop = 6.8;
 const people = [
-  { initials: 'LT', name: 'Luke Tracy', state: 'Photo loads' },
-  { initials: 'AR', name: 'Ana Ruiz', state: 'Photo fails' },
-  { initials: 'SL', name: 'Sam Lee', state: 'No photo' },
+  { initials: 'VB', name: 'Vasilii', state: 'Photo loads' },
+  { initials: 'TC', name: 'Tim', state: 'Photo fails' },
+  { initials: 'ML', name: 'Michael', state: 'No photo' },
 ];
 
 export const { Hero, Compact } = makeDrawing({

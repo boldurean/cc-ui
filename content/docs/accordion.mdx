@@ -401,6 +401,58 @@ Press Ctrl+F (⌘F on a Mac) and search the page for "restocking". The browser o
 
 <Example name="accordion-5" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Lines only
+
+No box and no color, only a line between the sections. `defaultValue` opens the one people need most.
+
+<Example name="accordion-6" scene />
+
+### Set up in steps
+
+Saving a step ticks it off and opens the next one through `value`. `keepMounted` on `AccordionPanel` keeps what people typed in a closed step.
+
+<Example name="accordion-7" scene />
+
+### Closed rows show answers
+
+The chosen answer sits in `AccordionTrigger`, so people can check everything without opening a section. It hides while the section is open.
+
+<Example name="accordion-8" scene />
+
+### People by team
+
+Closed teams show the first faces, an open one lists everybody on a white panel. The gray ground is a [frame](/docs/frame).
+
+<Example name="accordion-9" scene />
+
+### A locked step
+
+A step stays `disabled` and says what it waits for. It opens by itself once the step before is done.
+
+<Example name="accordion-10" scene />
+
+### In a card
+
+The sections sit in the panel of a [card](/docs/card), between its title and its footer.
+
+<Example name="accordion-11" scene />
+
+### Facts of a server
+
+Every section is a gray bar with its facts below. The drawing shows which places for disks are still free.
+
+<Example name="accordion-12" scene />
+
+### Questions and answers
+
+Each answer ends with a small question of its own. The choice stays when the section closes.
+
+<Example name="accordion-13" scene />
+
 ## Resources
 
 <Resources
@@ -427,6 +479,11 @@ Press Ctrl+F (⌘F on a Mac) and search the page for "restocking". The browser o
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Eight scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release: the accordion with its item, trigger and panel parts.',

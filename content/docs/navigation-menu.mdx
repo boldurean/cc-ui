@@ -430,6 +430,28 @@ Open Catalog and move down the list on the left. The second level stays in the s
 
 When a panel can be taller than the screen, cap it with `max-h-(--available-height)` on `NavigationMenuContent` and the popup, and let the content scroll inside a [scroll area](/docs/scroll-area). Better still, split it into two headings.
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### On a phone
+
+`orientation="vertical"` stacks the links, and a [collapsible](/docs/collapsible) opens the second level in place. `active` marks the page people are on.
+
+<Example name="navigation-menu-4" scene />
+
+### Two columns of links
+
+Each `NavigationMenuLink` has a name and a line that says what is behind it. On a phone the two groups stack.
+
+<Example name="navigation-menu-5" scene />
+
+### A picture and links
+
+One large link with a drawing sits next to three short ones. All of them are a `NavigationMenuLink`.
+
+<Example name="navigation-menu-6" scene />
+
 ## Resources
 
 <Resources
@@ -460,6 +482,11 @@ When a panel can be taller than the screen, cap it with `max-h-(--available-heig
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Three scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

@@ -141,6 +141,22 @@ A checkbox inside the label. A press on the text toggles it.
 
 <Example name="checkbox-1" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Must or optional
+
+The star is only for the eye, `required` on the [input](/docs/input) tells screen readers. The word “optional” is part of the `Label`.
+
+<Example name="label-1" scene />
+
+### Help next to it
+
+The help button sits next to the `Label`, not inside it. `openOnHover` on the [popover](/docs/popover) opens it for a mouse, a press opens it on a phone.
+
+<Example name="label-2" scene />
+
 ## Resources
 
 <Resources
@@ -171,6 +187,11 @@ A checkbox inside the label. A press on the text toggles it.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Two scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release. The With checkbox example comes from the Checkbox page.',

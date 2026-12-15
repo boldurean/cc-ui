@@ -25,11 +25,11 @@ export function Dialog3() {
         <DialogPanel className="grid gap-4">
           <div className="grid gap-1">
             <p className="text-muted-foreground text-sm">Name</p>
-            <p className="font-medium text-sm">Bora Baloglu</p>
+            <p className="font-medium text-sm">Anton Klymko</p>
           </div>
           <div className="grid gap-1">
             <p className="text-muted-foreground text-sm">Email</p>
-            <p className="font-medium text-sm">bora@example.com</p>
+            <p className="font-medium text-sm">anton.klymko@example.com</p>
           </div>
         </DialogPanel>
         <DialogFooter>
@@ -45,11 +45,11 @@ export function Dialog3() {
               <DialogPanel className="grid gap-4">
                 <Field>
                   <FieldLabel>Name</FieldLabel>
-                  <Input defaultValue="Bora Baloglu" type="text" />
+                  <Input defaultValue="Anton Klymko" type="text" />
                 </Field>
                 <Field>
                   <FieldLabel>Email</FieldLabel>
-                  <Input defaultValue="bora@example.com" type="text" />
+                  <Input defaultValue="anton.klymko@example.com" type="text" />
                 </Field>
               </DialogPanel>
               <DialogFooter>

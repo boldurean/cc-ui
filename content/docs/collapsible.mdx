@@ -258,6 +258,40 @@ Press Ctrl+F (⌘F on a Mac) and search the page for "pallet". The browser opens
 
 <Example name="collapsible-2" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### More filters
+
+The filters people rarely need fold away. The badge in `CollapsibleTrigger` counts the ones in use, so nobody forgets them.
+
+<Example name="collapsible-3" scene />
+
+### The other lines
+
+The three largest lines stay in view. The trigger names how many more there are and what they add up to.
+
+<Example name="collapsible-4" scene />
+
+### What went wrong
+
+Plain words come first, the details for the engineer fold away below. The copy button sits next to the trigger, not inside it.
+
+<Example name="collapsible-5" scene />
+
+### A side menu
+
+Every group is its own `Collapsible`, so several can be open. `defaultOpen` opens the one with the current page.
+
+<Example name="collapsible-6" scene />
+
+### A long note
+
+A closed note shows its first words, an open one shows all of it and when it was written.
+
+<Example name="collapsible-7" scene />
+
 ## Resources
 
 <Resources
@@ -284,6 +318,11 @@ Press Ctrl+F (⌘F on a Mac) and search the page for "pallet". The browser opens
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Five scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description: 'First release: the collapsible with its trigger and panel.',

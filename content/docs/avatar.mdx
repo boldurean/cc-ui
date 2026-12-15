@@ -325,6 +325,58 @@ Set `topmost="last"` so the last avatar stays whole, the usual order when people
 
 <Example name="avatar-16" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Four common sizes
+
+One value, `--avatar-size`, sets the circle and the initials. Use 24 px in a dense list and 56 px on the page of a person.
+
+<Example name="avatar-17" scene />
+
+### Who is on shift
+
+The green dot sits next to the `Avatar`, not inside it, so the round edge does not cut it. An `sr-only` text says what the dot means.
+
+<Example name="avatar-18" scene />
+
+### A crew of seven
+
+`AvatarGroupCount` renders a real button that opens a [popover](/docs/popover) with the other names. It opens on hover, on a tap and with the keyboard.
+
+<Example name="avatar-19" scene />
+
+### On a person’s page
+
+At 56 px the avatar carries the top of the page. The name and the role stand next to it, and [tabs](/docs/tabs) switch what is below.
+
+<Example name="avatar-20" scene />
+
+### Pick the owner
+
+A [select](/docs/select) shows the same small avatar in the list and in the closed field. `SelectValue` takes a function that draws it.
+
+<Example name="avatar-21" scene />
+
+### Who else is here
+
+`AvatarGroup` in the title bar shows who looks at the page. The same color marks the row each person edits.
+
+<Example name="avatar-22" scene />
+
+### One color per person
+
+Every person keeps one color on `AvatarFallback`, so a long list reads fast. The initials stay, because color alone does not name anyone.
+
+<Example name="avatar-23" scene />
+
+### Square for a supplier
+
+`rounded-lg` on the `Avatar` makes it a square. People stay round, so a company is easy to tell from a person.
+
+<Example name="avatar-24" scene />
+
 ## Resources
 
 <Resources
@@ -347,6 +399,11 @@ Set `topmost="last"` so the last avatar stays whole, the usual order when people
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Eight scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

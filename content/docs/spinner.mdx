@@ -143,6 +143,34 @@ A spinner placed in a button by hand. For most buttons, the `loading` prop on [B
 
 <Example name="button-18" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### In a search field
+
+The `Spinner` takes the place of the search icon while the answer is on its way. Type another word to see it again.
+
+<Example name="spinner-2" scene />
+
+### A row being saved
+
+Pick another amount and the row says Saving, then Saved. `showLabel` puts the words next to the dots.
+
+<Example name="spinner-3" scene />
+
+### Over a whole card
+
+Send the order and a veil covers the card, so nothing can be pressed twice. `columns` makes the `Spinner` wider.
+
+<Example name="spinner-4" scene />
+
+### In a button
+
+`loading` on the [button](/docs/button) swaps the words for the dots and keeps the width. Cancel still works while the cables move.
+
+<Example name="spinner-5" scene />
+
 ## Resources
 
 <Resources
@@ -163,6 +191,11 @@ A spinner placed in a button by hand. For most buttons, the `loading` prop on [B
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Four scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:

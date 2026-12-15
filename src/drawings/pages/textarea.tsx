@@ -6,7 +6,7 @@ const loop = 8;
 const lines = [
   'Ring at gate B, then drive round to dock 4.',
   'The server goes into rack C4.',
-  'Call Mira if nobody is there.',
+  'Call Tim if nobody is there.',
 ];
 const ends = [3, 4.2, 7.4];
 const starts = [1.8, 3, 4.2];

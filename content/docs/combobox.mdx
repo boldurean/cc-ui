@@ -738,6 +738,22 @@ Search 10,000 parts. Only the rows in view are on the page, so the list opens an
 
 Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out which rows are in view, so the list renders only those.
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Give a job away
+
+Each row shows how busy a person is. A custom `filter` keeps the invite row in the list, whatever people type.
+
+<Example name="combobox-23" scene />
+
+### Find a part
+
+The `filter` looks at the number and the name, and the match turns bold. `ComboboxStatus` counts the parts it found.
+
+<Example name="combobox-24" scene />
+
 ## Resources
 
 <Resources
@@ -768,6 +784,11 @@ Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description: 'Two scenes from real work, built only from our own components.',
+      pr: 43,
+    },
     {
       name: '10 December 2026',
       description:
