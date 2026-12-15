@@ -1,9 +1,11 @@
 import { Link } from '@tanstack/react-router';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import { BrandMark, useNavigationBusy } from '@/components/docs/brand';
+import { useUnreadChanges } from '@/components/docs/changes';
 import { useSearch } from '@/components/docs/providers';
 import { ThemeSwitch } from '@/components/docs/theme-switch';
 import { githubRepo } from '@/lib/shared';
+import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@/registry/default/ui/tooltip';
 import { groupsOf } from '@/components/docs/tree';
@@ -13,6 +15,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
@@ -60,8 +63,11 @@ export const SearchTrigger = ({ className }: { className?: string }) => {
   );
 };
 
-// One link in the sidebar. On a phone the sidebar is a sheet, so a pick closes it.
-const NavLink = ({ page, active }: { page: PageTree.Item; active: boolean }) => {
+// One link in the sidebar. On a phone the sidebar is a sheet, so a pick closes it. `fresh` is how
+// many things on that page the reader has not seen.
+type NavLinkProps = { page: PageTree.Item; active: boolean; fresh?: number };
+
+const NavLink = ({ page, active, fresh = 0 }: NavLinkProps) => {
   const { setOpenMobile } = useSidebar();
 
   return (
@@ -81,10 +87,24 @@ const NavLink = ({ page, active }: { page: PageTree.Item; active: boolean }) => 
         }
       >
         {page.name}
+        {fresh > 0 ? <span className="sr-only">, {fresh} new</span> : null}
       </SidebarMenuButton>
+      {fresh > 0 ? (
+        <SidebarMenuBadge aria-hidden="true">
+          <Badge variant="cobalt" className="tabular-nums">
+            {fresh}
+          </Badge>
+        </SidebarMenuBadge>
+      ) : null}
     </SidebarMenuItem>
   );
 };
+
+const ChangelogLink = (props: Omit<NavLinkProps, 'fresh'>) => (
+  <NavLink {...props} fresh={useUnreadChanges()} />
+);
+
+const changelogUrl = '/docs/changelog';
 
 // The focus ring is drawn inside each item, so the scrolling list never clips it.
 export const DocsNav = ({ nodes, path }: { nodes: PageTree.Node[]; path: string }) =>
@@ -96,9 +116,10 @@ export const DocsNav = ({ nodes, path }: { nodes: PageTree.Node[]; path: string 
         </SidebarGroupLabel>
       ) : null}
       <SidebarMenu>
-        {pages.map((page) => (
-          <NavLink key={page.url} page={page} active={page.url === path} />
-        ))}
+        {pages.map((page) => {
+          const Item = page.url === changelogUrl ? ChangelogLink : NavLink;
+          return <Item key={page.url} page={page} active={page.url === path} />;
+        })}
       </SidebarMenu>
     </SidebarGroup>
   ));

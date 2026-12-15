@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changeRows, changelogPage, mdxText } from './changelog.mjs';
+import { changeIds, changeRows, changelogPage, mdxText } from './changelog.mjs';
 
 const page = `---
 title: Dialog
@@ -18,6 +18,7 @@ title: Dialog
       name: '10 December 2026',
       description:
         'Added variant="bare" to DialogPopup.',
+      pr: 12,
     },
     { name: '9 December 2026', description: "It's the first release." },
   ]}
@@ -27,7 +28,7 @@ title: Dialog
 describe('changeRows', () => {
   it('reads only the rows of the Change log section, in either quote style', () => {
     expect(changeRows(page)).toEqual([
-      { date: '10 December 2026', change: 'Added variant="bare" to DialogPopup.' },
+      { date: '10 December 2026', change: 'Added variant="bare" to DialogPopup.', pr: 12 },
       { date: '9 December 2026', change: "It's the first release." },
     ]);
   });
@@ -41,7 +42,11 @@ describe('changelogPage', () => {
   it('groups changes by date, newest first, pages by title', () => {
     const text = changelogPage([
       { title: 'Tooltip', slug: 'tooltip', rows: [{ date: '9 December 2026', change: 'A.' }] },
-      { title: 'Button', slug: 'button', rows: [{ date: '10 December 2026', change: 'B.' }] },
+      {
+        title: 'Button',
+        slug: 'button',
+        rows: [{ date: '10 December 2026', change: 'B.', pr: 7 }],
+      },
       { title: 'Alert', slug: 'alert', rows: [{ date: '10 December 2026', change: 'C.' }] },
     ]);
     const body = text.slice(text.indexOf('## '));
@@ -49,12 +54,12 @@ describe('changelogPage', () => {
       [
         '## 10 December 2026',
         '',
-        '- **[Alert](/docs/alert)**: C.',
-        '- **[Button](/docs/button)**: B.',
+        '- **<NewMark id="alert-2026-12-10" />[Alert](/docs/alert)**: C.',
+        '- **<NewMark id="button-2026-12-10" />[Button](/docs/button)**: B. <PullLink pr="7" />',
         '',
         '## 9 December 2026',
         '',
-        '- **[Tooltip](/docs/tooltip)**: A.',
+        '- **<NewMark id="tooltip-2026-12-09" />[Tooltip](/docs/tooltip)**: A.',
         '',
       ].join('\n')
     );
@@ -66,5 +71,24 @@ describe('mdxText', () => {
     expect(mdxText('Set nativeButton={false} on <a>.')).toBe(
       'Set nativeButton=\\{false\\} on \\<a>.'
     );
+  });
+});
+
+describe('changeIds', () => {
+  const ids = (...dates: string[]) =>
+    changeIds([
+      { title: 'Badge', slug: 'badge', rows: dates.map((date) => ({ date, change: date })) },
+    ]);
+
+  it('keeps the name of a change when a newer one of the same day comes on top', () => {
+    expect(ids('15 December 2026', '10 December 2026')).toEqual([
+      'badge-2026-12-15',
+      'badge-2026-12-10',
+    ]);
+    expect(ids('15 December 2026', '15 December 2026', '10 December 2026')).toEqual([
+      'badge-2026-12-15-2',
+      'badge-2026-12-15',
+      'badge-2026-12-10',
+    ]);
   });
 });

@@ -3,29 +3,49 @@
 
 const unquote = (text) => text.slice(1, -1).replace(/\\(.)/g, '$1');
 const quoted = String.raw`'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"`;
-const rowPattern = new RegExp(String.raw`name:\s*(${quoted}),\s*description:\s*(${quoted})`, 'g');
+const rowPattern = new RegExp(
+  String.raw`name:\s*(${quoted}),\s*description:\s*(${quoted})(?:,\s*pr:\s*(\d+))?`,
+  'g'
+);
 
 // The dated rows of a page's change log, the section that starts at "## Change log".
 export const changeRows = (mdx) => {
   const start = mdx.indexOf('\n## Change log');
   if (start < 0) return [];
-  return [...mdx.slice(start).matchAll(rowPattern)].map(([, date, change]) => ({
+  return [...mdx.slice(start).matchAll(rowPattern)].map(([, date, change, pr]) => ({
     date: unquote(date),
     change: unquote(change),
+    ...(pr ? { pr: Number(pr) } : {}),
   }));
 };
 
 const time = (date) => new Date(`${date} 00:00 UTC`).getTime();
+const isoDate = (date) => new Date(time(date)).toISOString().slice(0, 10);
+
+// Names a change for good, such as badge-2026-12-15, so a reader's browser can tell it was read.
+// The wording is not part of it: a fixed typo is not news. A second change of the same day gets -2,
+// counted from the oldest, so a new row on top never renames the ones below.
+const withIds = ({ title, slug, rows }) =>
+  rows.map((row, index) => {
+    const count = rows.slice(index).filter(({ date }) => date === row.date).length;
+    const id = `${slug}-${isoDate(row.date)}${count > 1 ? `-${count}` : ''}`;
+    return { ...row, id, title, slug };
+  });
+
+export const changeIds = (pages) => pages.flatMap(withIds).map(({ id }) => id);
 
 // A change is a plain string on its page, but in this page's MDX braces and angle brackets would
 // start code, as in nativeButton={false}. Escaped, they stay text.
 export const mdxText = (text) => text.replace(/[{}<]/g, (mark) => `\\${mark}`);
 
+// The mark sits inside the bold name, so the line starts as text. A tag at the start of a line would
+// be a block of its own in MDX.
+const changeLine = ({ id, title, slug, change, pr }) =>
+  `- **<NewMark id="${id}" />[${title}](/docs/${slug})**: ${mdxText(change)}${pr ? ` <PullLink pr="${pr}" />` : ''}`;
+
 // Newest date first. Under a date, one line per page, in the order of the page titles.
 export const changelogPage = (pages) => {
-  const entries = pages.flatMap(({ title, slug, rows }) =>
-    rows.map(({ date, change }) => ({ date, title, slug, change }))
-  );
+  const entries = pages.flatMap(withIds);
   const dates = [...new Set(entries.map(({ date }) => date))].toSorted((a, b) => time(b) - time(a));
   const section = (date) =>
     [
@@ -34,7 +54,7 @@ export const changelogPage = (pages) => {
       ...entries
         .filter((entry) => entry.date === date)
         .toSorted((a, b) => a.title.localeCompare(b.title))
-        .map(({ title, slug, change }) => `- **[${title}](/docs/${slug})**: ${mdxText(change)}`),
+        .map(changeLine),
     ].join('\n');
 
   return [
@@ -43,6 +63,8 @@ export const changelogPage = (pages) => {
     'title: Changelog',
     'description: What changed in CC UI, newest first. Each page keeps its own change log at its end.',
     '---',
+    '',
+    '<LastVisit />',
     '',
     ...dates.map((date) => `${section(date)}\n`),
   ].join('\n');

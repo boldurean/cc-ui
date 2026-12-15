@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps } from 'react';
+import { LastVisit, NewMark, PullLink } from '@/components/docs/changes';
 import { Anatomy } from '@/components/docs/kit/anatomy';
 import { Callout } from '@/components/docs/kit/callout';
 import { CodeBlock } from '@/components/docs/kit/code-block';
@@ -175,6 +176,9 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Step,
     Palette,
     Roles,
+    LastVisit,
+    NewMark,
+    PullLink,
     // The Toast page mounts both providers for its live examples.
     ToastProvider,
     AnchoredToastProvider,
