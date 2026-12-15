@@ -2,7 +2,8 @@ import { FileCodeIcon, FolderIcon } from 'lucide-react';
 import { makeDrawing, opacity, shown } from '@/drawings/kit';
 import { Box, Icon, Quiet, Text } from '@/drawings/ui';
 
-// Set up once, then copy in each component: a command brings the file and what it needs.
+// Set up once, then copy in each component: a command brings the file and what it needs. The short
+// name @cc works once the app knows it, which is a step on this page.
 const loop = 9;
 const files = [
   { key: 'button', rows: ['button.tsx', 'loader.tsx'], at: 1.6 },
@@ -29,11 +30,11 @@ export const { Hero, Compact } = makeDrawing({
       <Quiet x={14} y={18} size={13} className="font-mono">
         npx shadcn@latest add
       </Quiet>
-      <Text x={188} y={18} size={13} className="installation-add-button font-mono">
-        …/r/button.json
+      <Text x={186} y={18} size={13} className="installation-add-button font-mono">
+        @cc/button
       </Text>
-      <Text x={188} y={18} size={13} className="installation-add-dialog font-mono">
-        …/r/dialog.json
+      <Text x={186} y={18} size={13} className="installation-add-dialog font-mono">
+        @cc/dialog
       </Text>
       <Icon of={FolderIcon} x={16} y={60} className="text-foreground" />
       <Text x={32} y={60}>
