@@ -53,24 +53,40 @@ const DocsDot = () => (
 );
 
 // The screen is the mark: the tile in Cobalt, its six dots as large as they fit, and the last dot
-// opens the docs. The gap keeps the mark's own ratio of dot to pitch. On a phone the mark stands up,
-// two dots wide and three tall, so the dots stay big enough to read and to press.
+// opens the docs. The name, the dots and the sentence are one block in the middle, and every size in
+// it comes from the dot, so nothing drifts to a corner on a large screen. The dot is as wide as the
+// screen allows, or as tall as leaves room for the name and the sentence. On a phone the mark stands
+// up, two dots wide and three tall, so the dots stay big enough to read and to press.
+const dotSize = [
+  '[--dot:max(5.5rem,min(36vw,(100dvh-12.5rem)/4.6))]',
+  'sm:[--dot:max(5.5rem,min(22vw,(100dvh-6rem)/3.75,(100dvh-13rem)/3.2))]',
+];
+
 const Home = () => (
   <main
     data-home=""
-    className="grid min-h-dvh flex-1 grid-rows-[auto_1fr_auto] gap-6 bg-cobalt p-6 text-white sm:grid-rows-[1fr_auto_1fr] sm:px-14 sm:py-12"
+    className={cn(
+      'flex min-h-dvh flex-1 items-center justify-center bg-cobalt p-6 text-white sm:p-12',
+      dotSize
+    )}
   >
-    <h1 className="text-[28px] leading-[34px] font-semibold tracking-[-0.02em]">CC UI</h1>
-    <div className="group/dots grid grid-cols-[repeat(2,var(--dot))] place-content-center gap-[calc(var(--dot)*0.4)] [--dot:min(36vw,17dvh)] sm:grid-cols-[repeat(3,var(--dot))] sm:[--dot:min(22vw,24dvh)]">
-      {dots.map(({ key, dim, style }) => (
-        <Dot key={key} dim={dim} style={style} />
-      ))}
-      <DocsDot />
+    <div className="flex flex-col gap-[calc(var(--dot)*0.4)]">
+      <h1 className="text-[length:max(1.5rem,calc(var(--dot)*0.13))] leading-[1.2] font-semibold tracking-[-0.02em]">
+        CC UI
+      </h1>
+      <div className="group/dots grid grid-cols-[repeat(2,var(--dot))] gap-[calc(var(--dot)*0.4)] sm:grid-cols-[repeat(3,var(--dot))]">
+        {dots.map(({ key, dim, style }) => (
+          <Dot key={key} dim={dim} style={style} />
+        ))}
+        <DocsDot />
+      </div>
+      <div className="w-0 min-w-full">
+        <p className="max-w-[26em] text-[length:max(1rem,calc(var(--dot)*0.074))] leading-normal text-white/85">
+          React components, and the guidelines for using them well. Copy them into your app with the
+          shadcn CLI, then make them yours.
+        </p>
+      </div>
     </div>
-    <p className="max-w-105 self-end text-base text-white/85">
-      React components, and the guidelines for using them well. Copy them into your app with the
-      shadcn CLI, then make them yours.
-    </p>
   </main>
 );
 
