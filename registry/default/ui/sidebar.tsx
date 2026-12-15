@@ -31,8 +31,17 @@ const SIDEBAR_WIDTH_MOBILE: string = '18rem';
 const SIDEBAR_WIDTH_ICON: string = '3rem';
 const SIDEBAR_KEYBOARD_SHORTCUT: string = 'b';
 
+// What sits at the end of a row has no place in a folded menu. It leaves at once when the menu folds
+// and comes back when the menu is almost open, so it never lies on top of the icons.
+const atRowEndClassNames =
+  'transition-[opacity,visibility] delay-200 duration-150 group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:delay-0 group-data-[collapsible=icon]:duration-0 motion-reduce:transition-none';
+
+// The same for a button at the end of a row. It only waits, because its fade belongs to the hover.
+const actionAtRowEndClassNames =
+  'transition-[transform,visibility] [transition-delay:0s,200ms] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:[transition-delay:0s] group-data-[collapsible=icon]:[transition-duration:150ms,0s] motion-reduce:transition-none';
+
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pe-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-background data-[active=true]:hover:bg-background data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/6%),0_0_0_1px_--theme(--color-black/8%)] dark:data-[active=true]:bg-white/6 dark:data-[active=true]:hover:bg-white/6 dark:data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/24%),0_0_0_1px_--theme(--color-white/6%)] data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pe-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-background data-[active=true]:hover:bg-background data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/6%),0_0_0_1px_--theme(--color-black/8%)] dark:data-[active=true]:bg-white/6 dark:data-[active=true]:hover:bg-white/6 dark:data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/24%),0_0_0_1px_--theme(--color-white/6%)] data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:h-8! group-data-[collapsible=icon]:[&>span:last-child]:text-clip group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
   {
     defaultVariants: {
       size: 'default',
@@ -501,10 +510,10 @@ export function SidebarGroupAction({
 }: useRender.ComponentProps<'button'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-lg p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
+      "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-lg p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
       // Increases the hit area of the button on mobile.
       'after:absolute after:-inset-2 md:after:hidden',
-      'group-data-[collapsible=icon]:hidden',
+      actionAtRowEndClassNames,
       className
     ),
     'data-sidebar': 'group-action',
@@ -623,13 +632,13 @@ export function SidebarMenuAction({
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-lg p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
+      "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-lg p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
       // Increases the hit area of the button on mobile.
       'after:absolute after:-inset-2 md:after:hidden',
       'peer-data-[size=sm]/menu-button:top-1',
       'peer-data-[size=default]/menu-button:top-1.5',
       'peer-data-[size=lg]/menu-button:top-2.5',
-      'group-data-[collapsible=icon]:hidden',
+      actionAtRowEndClassNames,
       showOnHover &&
         'group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0',
       className
@@ -657,7 +666,7 @@ export function SidebarMenuBadge({
         'peer-data-[size=sm]/menu-button:top-1',
         'peer-data-[size=default]/menu-button:top-1.5',
         'peer-data-[size=lg]/menu-button:top-2.5',
-        'group-data-[collapsible=icon]:hidden',
+        atRowEndClassNames,
         className
       )}
       data-sidebar="menu-badge"
