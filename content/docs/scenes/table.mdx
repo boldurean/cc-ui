@@ -1,0 +1,172 @@
+---
+title: Table scenes
+description: Table at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="Decide" about="Pick rows and act, or answer each one">
+
+<Scene name="table-8">
+
+### Pick rows, then act
+
+A chosen row has `data-state="selected"`. The footer of the frame counts what is picked.
+
+</Scene>
+
+<Scene name="table-11">
+
+### Answer in the row
+
+Two small [buttons](/docs/button) per row. An answered request moves to the other list.
+
+</Scene>
+
+<Scene name="table-12">
+
+### A menu per row
+
+A [menu](/docs/menu) at the end of each row keeps the table calm.
+
+</Scene>
+
+<Scene name="table-14">
+
+### Rights per role
+
+A [switch](/docs/switch) in each cell, named for its role and its right.
+
+</Scene>
+
+<Scene name="table-17" wide>
+
+### Action on hover
+
+The button takes the place of the state on hover and on keyboard focus. A touch screen always shows it.
+
+</Scene>
+
+</Task>
+
+<Task title="Count" about="Change a number in place and see the sum">
+
+<Scene name="table-9">
+
+### Edit in place
+
+A [number field](/docs/number-field) in each row. The difference follows as people type.
+
+</Scene>
+
+<Scene name="table-16">
+
+### A total in view
+
+`TableHeader` and `TableFooter` stick while the lines scroll. `render` sets the height of the container.
+
+</Scene>
+
+<Scene name="table-15" wide>
+
+### Groups with sums
+
+With `variant="card"` every `TableBody` is a card of its own.
+
+</Scene>
+
+</Task>
+
+<Task title="Compare" about="Find the best one, or what differs">
+
+<Scene name="table-22">
+
+### Compare prices
+
+A column per supplier, the delivery time in `TableFooter`.
+
+</Scene>
+
+<Scene name="table-18">
+
+### Two lines in a cell
+
+The number on top, what it means below.
+
+</Scene>
+
+<Scene name="table-24" wide>
+
+### Only lines
+
+No frame, only lines.
+
+</Scene>
+
+<Scene name="table-23" wide>
+
+### A week of shifts
+
+`TableHead` with `aria-current="date"` marks the day, a full-width [badge](/docs/badge) marks the shift.
+
+</Scene>
+
+</Task>
+
+<Task title="Find" about="Sort, filter, and what to show while nothing is there">
+
+<Scene name="table-19">
+
+### Sort and pages
+
+Press a column name to sort, press it again to turn the order around. `aria-sort` tells screen readers.
+
+</Scene>
+
+<Scene name="table-20">
+
+### Nothing fits
+
+The header stays, and the [empty](/docs/empty) state says how to get back.
+
+</Scene>
+
+<Scene name="table-21">
+
+### Loading rows
+
+[Skeleton](/docs/skeleton) rows as tall as the real ones, and the compact [loader](/docs/loader) next to what it waits for.
+
+</Scene>
+
+<Scene name="table-25">
+
+### Cards on a phone
+
+The same data in another shape. The two things people look for, the order and the money, stay on top.
+
+</Scene>
+
+</Task>
+
+<Task title="Follow" about="What happened, and what is on its way">
+
+<Scene name="table-10">
+
+### Day by day
+
+One table per day, each in its own panel of the frame.
+
+</Scene>
+
+<Scene name="table-13">
+
+### Rows that open
+
+One `TableBody` per truck. The button in the first cell carries `aria-expanded`.
+
+</Scene>
+
+</Task>
+
+</Scenes>

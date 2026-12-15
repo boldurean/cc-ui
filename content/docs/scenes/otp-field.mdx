@@ -1,0 +1,48 @@
+---
+title: OTP field scenes
+description: OTP field at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Scene name="otp-field-11">
+
+### Sign in with a code
+
+Two halves with an `OTPFieldSeparator` between them. The button wakes up when all six digits are in.
+
+</Scene>
+
+<Scene name="otp-field-12">
+
+### A wrong code
+
+The [field](/docs/field) is `invalid` until people change a digit, and the message says how many tries are left.
+
+</Scene>
+
+<Scene name="otp-field-13">
+
+### Pair a scanner
+
+`validationType="alphanumeric"` lets letters in, and `normalizeValue` makes them capital.
+
+</Scene>
+
+<Scene name="otp-field-14">
+
+### Open a door
+
+`mask` hides the digits, `size="lg"` makes them easy to hit.
+
+</Scene>
+
+<Scene name="otp-field-15" wide>
+
+### Confirm by typing
+
+People read the number before they wipe, so the code field works as a slow, safe button.
+
+</Scene>
+
+</Scenes>

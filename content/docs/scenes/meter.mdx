@@ -1,0 +1,120 @@
+---
+title: Meter scenes
+description: Meter at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="See what is left" about="Space, days or power">
+
+<Scene name="meter-5">
+
+### The plainest one
+
+`MeterLabel` names the bar and `MeterValue` writes the share. Both sit above the `MeterTrack`.
+
+</Scene>
+
+<Scene name="meter-7">
+
+### Space and days left
+
+Each pale piece at the end of the `MeterTrack` is one working day. The footer of the [card](/docs/card) says when the racks are full.
+
+</Scene>
+
+<Scene name="meter-9">
+
+### Days of cover
+
+With `max={30}` every bar has the same scale. `format` turns the value into days, and the shortest bar is red.
+
+</Scene>
+
+<Scene name="meter-14">
+
+### Batteries side by side
+
+`MeterIndicator` takes a `style` with a height, so it fills from the bottom up. A low battery turns red and says so in `getAriaValueText`.
+
+</Scene>
+
+</Task>
+
+<Task title="Stay in bounds" about="A mark shows where it gets tight">
+
+<Scene name="meter-8">
+
+### Ticks for a budget
+
+`MeterTrack` holds 40 ticks in place of a `MeterIndicator`. `aria-valuetext` reads the amount in euros.
+
+</Scene>
+
+<Scene name="meter-12">
+
+### A mark to reorder
+
+The mark is a plain element next to the `Meter`, placed with the same share as the bar. The button in the [card](/docs/card) orders what is missing.
+
+</Scene>
+
+<Scene name="meter-15">
+
+### Just under target
+
+The mark for the target is a plain element over the `MeterTrack`. `getAriaValueText` reads the target together with the value.
+
+</Scene>
+
+<Scene name="meter-16">
+
+### Inside a safe band
+
+With `min` and `max` the scale starts at 10 °C, not at zero. The band sits inside `MeterTrack`, and a dot takes the place of the indicator.
+
+</Scene>
+
+</Task>
+
+<Task title="Compare" about="Several bars on one scale">
+
+<Scene name="meter-13">
+
+### Sites on one scale
+
+Each `Meter` has its own `max`, and its width follows that size. This way a short track means a small site.
+
+</Scene>
+
+<Scene name="meter-11">
+
+### A ring in rows
+
+The ring is an `svg` inside `Meter`. The meter carries the name and the value, so a screen reader hears “22 of 25 days”.
+
+</Scene>
+
+</Task>
+
+<Task title="See the parts" about="What one whole is made of">
+
+<Scene name="meter-6">
+
+### One stock, three parts
+
+`MeterIndicator` shows what is free. The other parts sit next to it in the same `MeterTrack` and share the rest.
+
+</Scene>
+
+<Scene name="meter-10">
+
+### Storage by file kind
+
+The kinds of file sit inside one `MeterIndicator`, so together they are as long as the space used.
+
+</Scene>
+
+</Task>
+
+</Scenes>

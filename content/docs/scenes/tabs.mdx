@@ -1,0 +1,64 @@
+---
+title: Tabs scenes
+description: Tabs at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Scene name="tabs-18">
+
+### The plainest tabs
+
+The default `TabsList` has a gray track, `variant="underline"` has a line. Use the track to switch a view and the line to move between parts of a page.
+
+</Scene>
+
+<Scene name="tabs-19">
+
+### Orders by state
+
+Each `TabsTab` holds a [badge](/docs/badge) with a count. The list takes the full width of the [frame](/docs/frame) with `className="min-w-full"`, and the sum below belongs to the open tab.
+
+</Scene>
+
+<Scene name="tabs-20">
+
+### One site
+
+The underline stands on the border between the header and the list. Every `TabsPanel` has the same row height, so the card keeps its size.
+
+</Scene>
+
+<Scene name="tabs-21">
+
+### Settings
+
+With `orientation="vertical"` the tabs stand on the left, and on a phone they move to the top. `keepMounted` on every `TabsPanel` keeps what you typed when you switch.
+
+</Scene>
+
+<Scene name="tabs-22">
+
+### In a card
+
+The tabs come right after the `CardHeader`, so the [card](/docs/card) keeps one title for all of them. The footer stays the same on every tab.
+
+</Scene>
+
+<Scene name="tabs-23">
+
+### Ways to share
+
+Three ways to do one job, so they fit on a track in a [card](/docs/card). `value` and `onValueChange` tell the footer which button to show.
+
+</Scene>
+
+<Scene name="tabs-24" wide>
+
+### Tabs you can close
+
+`value` and the list of open orders live in state. Close a tab with its cross or with the Delete key, and its neighbor opens. The plus brings the next order.
+
+</Scene>
+
+</Scenes>

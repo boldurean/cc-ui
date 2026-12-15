@@ -1,0 +1,68 @@
+---
+title: Toast scenes
+description: Toast at work, in small pieces of real screens that are ready to copy.
+---
+
+<ToastProvider />
+
+<AnchoredToastProvider />
+
+<Scenes>
+
+<Scene name="toast-13">
+
+### The plainest one
+
+A `title` and `type: 'success'` are enough. The toast leaves on its own after 5 seconds.
+
+</Scene>
+
+<Scene name="toast-14">
+
+### Undo a removed row
+
+The row goes at once, and `actionProps` brings it back. `timeout: 0` keeps the toast until people press Undo or dismiss it.
+
+</Scene>
+
+<Scene name="toast-15">
+
+### From sending to sent
+
+`toastManager.promise` shows one toast that changes when the order is out. The [card](/docs/card) follows with the new state.
+
+</Scene>
+
+<Scene name="toast-16">
+
+### Labels while they print
+
+`toastManager.update` changes the count in the same toast. Stop ends the job, and the button then prints the rest.
+
+</Scene>
+
+<Scene name="toast-17">
+
+### Failed, with a way on
+
+The toast says why it failed and what is safe. Try again is also on the page, for people who dismissed the toast.
+
+</Scene>
+
+<Scene name="toast-18">
+
+### Signed out soon
+
+`priority: 'high'` makes screen readers say it right away. The same toast changes after a minute, and any way of closing it keeps people signed in.
+
+</Scene>
+
+<Scene name="toast-19" wide>
+
+### Three in a stack
+
+Each toast has its own `id`, so a second press updates the three instead of adding more. Point at the stack to spread it out.
+
+</Scene>
+
+</Scenes>

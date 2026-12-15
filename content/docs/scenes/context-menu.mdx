@@ -1,0 +1,40 @@
+---
+title: Context menu scenes
+description: Context menu at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Scene name="context-menu-10">
+
+### Act on an order
+
+Each row of the [frame](/docs/frame) is a `ContextMenuTrigger`, so the menu knows its order. Change date opens a `ContextMenuSub`, and the sum follows when an order is canceled.
+
+</Scene>
+
+<Scene name="context-menu-11">
+
+### Place a server
+
+Every rack in the plan has its own menu. `ContextMenuGroupLabel` names the rack and its free units, and `data-popup-open` colors it.
+
+</Scene>
+
+<Scene name="context-menu-12">
+
+### Files with keys
+
+`ContextMenuShortcut` shows the key, and the same key works when the file has the focus. After Rename, `finalFocus` puts the cursor into the name.
+
+</Scene>
+
+<Scene name="context-menu-13">
+
+### Many photos at once
+
+The menu acts on all picked photos and says how many. A right click outside the pick starts a new one through `onOpenChange`.
+
+</Scene>
+
+</Scenes>

@@ -1,0 +1,84 @@
+---
+title: Calendar scenes
+description: Calendar at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="Pick a day" about="One day, or a few">
+
+<Scene name="calendar-7">
+
+### The plainest month
+
+`mode="single"` picks one day. `weekStartsOn={1}` starts the week on Monday, and the dot marks `today`.
+
+</Scene>
+
+<Scene name="calendar-9">
+
+### Several days off
+
+`mode="multiple"` picks single days, and `max` stops at the days people have. The footer counts what is left.
+
+</Scene>
+
+<Scene name="calendar-8" wide>
+
+### Delivery day and time
+
+`disabled` takes past days, weekends and holidays off the calendar. The free times are a [radio group](/docs/radio-group) that follows the day.
+
+</Scene>
+
+</Task>
+
+<Task title="Pick a stretch" about="From one day to another">
+
+<Scene name="calendar-10">
+
+### Range with shortcuts
+
+`mode="range"` picks a start and an end. A shortcut sets the range and the `month`, so people see where it ends.
+
+</Scene>
+
+<Scene name="calendar-14">
+
+### A whole week
+
+`showWeekNumber` adds the numbers, and `components.WeekNumber` turns them into buttons. A press on a number or a day picks the whole week.
+
+</Scene>
+
+<Scene name="calendar-13" wide>
+
+### Two months, one stay
+
+`numberOfMonths={2}` shows both months side by side. `excludeDisabled` keeps a stay from running over days that are taken.
+
+</Scene>
+
+</Task>
+
+<Task title="See the load" about="The days show how busy they are">
+
+<Scene name="calendar-11">
+
+### How full each day is
+
+`components.DayButton` draws a small bar under each number. `labels.labelDayButton` says the same in words for screen readers.
+
+</Scene>
+
+<Scene name="calendar-12">
+
+### Shifts in color
+
+`modifiers` names the days of each shift, and `modifiersClassNames` tints them. Press a day to read its shift in words.
+
+</Scene>
+
+</Task>
+
+</Scenes>

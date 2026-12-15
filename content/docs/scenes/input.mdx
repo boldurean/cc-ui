@@ -1,0 +1,116 @@
+---
+title: Input scenes
+description: Input at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="Fill in" about="One line of text, with the help it needs">
+
+<Scene name="input-13">
+
+### The plainest one
+
+A [field](/docs/field) holds the `Input`, its `FieldLabel` and a `FieldDescription` that says how to read the value.
+
+</Scene>
+
+<Scene name="input-14">
+
+### A rule and an error
+
+`invalid` on the `Field` turns the edge red. `FieldError` says what is wrong and goes away once the number is complete.
+
+</Scene>
+
+<Scene name="input-15">
+
+### A counter
+
+`maxLength` stops the text at 40 characters. A `FieldDescription` next to the label counts them.
+
+</Scene>
+
+<Scene name="input-16">
+
+### An optional field
+
+The word “Optional” sits inside the `FieldLabel`, so screen readers say it together with the name of the field.
+
+</Scene>
+
+<Scene name="input-17">
+
+### A new password
+
+Each rule ticks off while people type. The eye switches `type` between `password` and `text`.
+
+</Scene>
+
+<Scene name="input-18">
+
+### Labels on the left
+
+`flex-row` on the `Field` puts the label next to the `Input`. The footer of the [frame](/docs/frame) counts what is not saved yet.
+
+</Scene>
+
+<Scene name="input-22" wide>
+
+### Date and time
+
+People type the date or pick it in a [calendar](/docs/calendar). A time outside the opening hours turns the hint into an error.
+
+</Scene>
+
+</Task>
+
+<Task title="Find" about="Type or scan, and the list follows">
+
+<Scene name="input-19">
+
+### Search a list
+
+An `Input` of `type="search"` marks the hits and dims the rest. The button in the footer hides what does not match.
+
+</Scene>
+
+<Scene name="input-23">
+
+### A scanned barcode
+
+A scanner types like a keyboard, so a plain `Input` takes the code. The row below shows the device it belongs to.
+
+</Scene>
+
+</Task>
+
+<Task title="Change in place" about="No form and no Save button">
+
+<Scene name="input-20">
+
+### Saved while typing
+
+An `InputGroupAddon` at the end of the field shows a [spinner](/docs/spinner) while the note is saved, then a check.
+
+</Scene>
+
+<Scene name="input-21">
+
+### Copy a link
+
+`readOnly` keeps the link as it is, and focus selects all of it. The [button](/docs/button) says when it is copied.
+
+</Scene>
+
+<Scene name="input-24" wide>
+
+### A name in place
+
+The `Input` looks like a heading until people press it. Return saves the new name and Esc brings the old one back.
+
+</Scene>
+
+</Task>
+
+</Scenes>
