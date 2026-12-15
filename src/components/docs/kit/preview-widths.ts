@@ -180,10 +180,46 @@ export const previewClasses: Partial<Record<string, string>> = {
   'slider-5': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'slider-7': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'slider-23': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
-  'table-1': '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-4xl',
-  'table-2': '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-4xl',
-  'table-5': '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-4xl',
-  'table-7': '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-4xl',
+  'table-1': '**:data-[slot=preview]:w-full',
+  'table-2': '**:data-[slot=preview]:w-full',
+  'table-5': '**:data-[slot=preview]:w-full',
+  'table-7': '**:data-[slot=preview]:w-full',
+  'table-8':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-9':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-10':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-11':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-12':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-13':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-14':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-15':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-16':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-17':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-18':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-19':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-20':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-21':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-22':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-23':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-24':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'table-25':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
   'tabs-3': '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-80',
   'tabs-4': '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-80',
   'textarea-1': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
