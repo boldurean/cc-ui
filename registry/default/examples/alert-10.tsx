@@ -4,6 +4,7 @@ import { TriangleAlertIcon } from 'lucide-react';
 import { type FormEvent, type ReactNode, useRef, useState } from 'react';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
 import { Button } from '@/registry/default/ui/button';
+import { Collapsible, CollapsiblePanel } from '@/registry/default/ui/collapsible';
 import { Form } from '@/registry/default/ui/form';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import {
@@ -93,8 +94,14 @@ export function Alert10() {
   };
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
-      {step === 'old' ? <OldCount onCount={() => setStep('counting')} /> : null}
+    <div className="w-full max-w-md">
+      <Collapsible open={step === 'old'}>
+        <CollapsiblePanel>
+          <div className="pb-3">
+            <OldCount onCount={() => setStep('counting')} />
+          </div>
+        </CollapsiblePanel>
+      </Collapsible>
       <Frame>
         <FrameHeader
           className="h-12 flex-row items-center justify-between px-4 py-0 outline-none"

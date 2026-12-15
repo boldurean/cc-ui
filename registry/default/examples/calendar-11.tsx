@@ -88,7 +88,7 @@ export function Calendar11() {
       </CardPanel>
       <CardFooter
         aria-live="polite"
-        className="min-h-12 flex-wrap justify-between gap-x-4 gap-y-0 px-5 text-sm"
+        className="min-h-14 flex-wrap justify-between gap-x-4 gap-y-0 px-5 text-sm"
       >
         <span className="text-muted-foreground">
           Dublin build room, {weekdayFormat.format(day)} {dayFormat.format(day)}

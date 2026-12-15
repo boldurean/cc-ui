@@ -10,6 +10,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Collapsible, CollapsiblePanel } from '@/registry/default/ui/collapsible';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 import { Label } from '@/registry/default/ui/label';
 import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
@@ -43,7 +44,7 @@ export function RadioGroup17() {
       <CardHeader>
         <CardTitle id="boxes-arrived">Did all 8 boxes arrive?</CardTitle>
       </CardHeader>
-      <CardPanel className="flex flex-col gap-4">
+      <CardPanel>
         <RadioGroup
           aria-labelledby="boxes-arrived"
           className="grid grid-cols-2 gap-2"
@@ -60,7 +61,14 @@ export function RadioGroup17() {
             </Label>
           ))}
         </RadioGroup>
-        {answer === 'no' && <Missing onChange={setMissing} value={missing} />}
+        <Collapsible open={answer === 'no'}>
+          {/* The panel cuts what sticks out, so the room for the focus ring lies inside it. */}
+          <CollapsiblePanel className="-mx-1">
+            <div className="px-1 pt-4">
+              <Missing onChange={setMissing} value={missing} />
+            </div>
+          </CollapsiblePanel>
+        </Collapsible>
       </CardPanel>
       <CardFooter>
         <CardDescription aria-live="polite">

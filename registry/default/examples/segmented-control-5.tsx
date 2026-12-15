@@ -72,7 +72,7 @@ export function SegmentedControl5() {
       <div className="p-4">
         <StateControl onChange={setState} state={state} />
       </div>
-      <ul aria-label={`${name} orders`} className="pb-1.5">
+      <ul aria-label={`${name} orders`} className="min-h-54.5 pb-1.5">
         {orders.map(({ id, from, when }) => (
           <li
             className="flex items-center justify-between gap-4 border-t px-5 py-2.5 text-sm"

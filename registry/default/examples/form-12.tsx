@@ -140,7 +140,7 @@ export function Form12() {
             const shared = { line, value: site[line.id], autoFocus: last === line.id };
             return (
               <div
-                className="group grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 border-t px-4 py-2.5 first:border-t-0 data-open:py-3 @max-sm:data-open:grid-cols-1"
+                className="group grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 border-t px-4 py-2.5 first:border-t-0 data-open:py-2 @max-sm:data-open:grid-cols-1"
                 data-open={open === line.id ? '' : undefined}
                 key={line.id}
               >

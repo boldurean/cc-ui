@@ -124,7 +124,7 @@ export function Table11() {
           </SegmentedControlItem>
         </SegmentedControl>
       </FrameHeader>
-      <FramePanel className="overflow-hidden p-0">
+      <FramePanel className="min-h-43 overflow-hidden p-0">
         <Table aria-label="Requests">
           <TableHeader className="sr-only">
             <TableRow>
