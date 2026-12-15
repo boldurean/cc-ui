@@ -23,7 +23,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/registry/default/ui/drawer';
-import { Field, FieldCard, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
@@ -34,7 +34,7 @@ const CANCEL_LABEL = 'Cancel';
 const SAVE_LABEL = 'Save';
 
 const formFields = (
-  <FieldCard>
+  <>
     <Field>
       <FieldLabel>Name</FieldLabel>
       <Input defaultValue="Margaret Welsh" type="text" />
@@ -43,7 +43,7 @@ const formFields = (
       <FieldLabel>Username</FieldLabel>
       <Input defaultValue="@maggie.welsh" type="text" />
     </Field>
-  </FieldCard>
+  </>
 );
 
 export function Drawer12() {
@@ -81,7 +81,7 @@ export function Drawer12() {
           <DialogDescription>{FORM_DESCRIPTION}</DialogDescription>
         </DialogHeader>
         <Form className="contents" onSubmit={(event) => event.preventDefault()}>
-          <DialogPanel>{formFields}</DialogPanel>
+          <DialogPanel className="grid gap-4">{formFields}</DialogPanel>
           <DialogFooter>
             <DialogClose render={<Button variant="ghost" />}>{CANCEL_LABEL}</DialogClose>
             <Button type="submit">{SAVE_LABEL}</Button>

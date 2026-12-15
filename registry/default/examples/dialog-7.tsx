@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { Field, FieldCard, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
@@ -34,12 +34,10 @@ export const Dialog7 = () => (
         </DialogHeader>
         <Form className="contents" onSubmit={(event) => event.preventDefault()}>
           <DialogPanel>
-            <FieldCard>
-              <Field>
-                <FieldLabel>Email</FieldLabel>
-                <Input placeholder="name@example.com" type="email" />
-              </Field>
-            </FieldCard>
+            <Field>
+              <FieldLabel>Email</FieldLabel>
+              <Input placeholder="name@example.com" type="email" />
+            </Field>
           </DialogPanel>
           <DialogFooter>
             <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>

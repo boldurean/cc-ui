@@ -27,13 +27,6 @@ The field wires these together for screen readers, so the label names the contro
   once. A field's own setting wins.
 </Callout>
 
-**Put the fields of a form on a gray card.** Fields are white. On a white page or dialog only a thin edge sets them apart, and a whole form of them looks pale and empty. `FieldCard` gives them a gray ground, so people see at once where to type. The title, the notes and the buttons stay on white, where text reads best. One field on its own, such as a search, needs no card.
-
-<Callout tone="developer">
-  Inside `DialogPanel`, `SheetPanel` and `DrawerPanel` the card reaches 16 px into the side padding,
-  so its labels line up with the title. A `Card` is gray already, so put fields right on it.
-</Callout>
-
 **Put the error where people look.** The message sits right under the control it is about, not in a list at the top of the form. People fix the value without searching for it.
 
 **Never mark a field with red alone.** Some people can't tell red from gray, and a screen reader only says invalid. Show the message in words under the control, so everyone learns what is wrong and how to fix it.
@@ -110,11 +103,6 @@ A field has one look, a column with 8 px between its parts. It takes the shape o
     { name: 'Description', description: '12 px, muted foreground.' },
     { name: 'Error', description: '12 px, destructive foreground.' },
     { name: 'Disabled', description: 'Label at 64% opacity. The control dims itself.' },
-    {
-      name: 'Card',
-      description:
-        'Muted fill, radius 14 px, 16 px padding, 16 px between fields. No edge and no shadow.',
-    },
   ]}
 />
 
@@ -268,21 +256,6 @@ The hint. Renders `Field.Description` on a `<p>`. It takes `render` and `classNa
 
 The asterisk after a label, in the error color. Renders a `<span>` that screen readers skip. It takes `className`.
 
-### FieldCard
-
-The gray ground for the fields of a form. Renders a `<div>` that stacks them 16 px apart. Pass `className`, such as `grid grid-cols-2`, for another layout.
-
-<PropsTable
-  rows={[
-    {
-      name: 'render',
-      type: 'ReactElement | ((props, state) => ReactElement)',
-      description: 'Renders another element in place of the div.',
-    },
-    { name: 'className', type: 'string', description: 'Extra classes.' },
-  ]}
-/>
-
 ### FieldError
 
 The error message. Renders `Field.Error` on a `<div>`, only while the value is invalid.
@@ -327,7 +300,7 @@ Every part of the field carries these. CC UI sets `data-slot`, Base UI sets the 
   rows={[
     {
       name: 'data-slot',
-      description: 'field, field-label, field-item, field-description, field-error and field-card.',
+      description: 'field, field-label, field-item, field-description and field-error.',
     },
     { name: 'data-disabled', description: 'While the field is disabled.' },
     { name: 'data-valid', description: 'When the value passes its checks.' },
@@ -417,8 +390,6 @@ Press Find order. A Zod schema checks the value, and `errors` takes its issues a
 
 ### A whole form
 
-The fields share a card. The checkbox and the button stay on white, in line with the labels and the card.
-
 <Example name="field-18" />
 
 ## Resources
@@ -448,12 +419,6 @@ The fields share a card. The checkbox and the button stay on white, in line with
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
-    {
-      name: '15 December 2026',
-      description:
-        'Added FieldCard, a gray ground for the fields of a form, so they stand out on a white page, dialog, sheet or drawer. The form examples use it.',
-      pr: 30,
-    },
     {
       name: '15 December 2026',
       description:

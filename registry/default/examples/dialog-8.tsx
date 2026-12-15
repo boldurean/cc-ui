@@ -15,7 +15,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { Field, FieldCard, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
@@ -83,12 +83,10 @@ export const Dialog8 = () => {
           </DialogHeader>
           <Form className="contents" key={person?.id} onSubmit={(event) => event.preventDefault()}>
             <DialogPanel>
-              <FieldCard>
-                <Field>
-                  <FieldLabel>Team</FieldLabel>
-                  <Input defaultValue={person?.role} type="text" />
-                </Field>
-              </FieldCard>
+              <Field>
+                <FieldLabel>Team</FieldLabel>
+                <Input defaultValue={person?.role} type="text" />
+              </Field>
             </DialogPanel>
             <DialogFooter>
               <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>

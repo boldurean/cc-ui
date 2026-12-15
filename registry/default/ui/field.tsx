@@ -1,8 +1,6 @@
 'use client';
 
 import { Field as FieldPrimitive } from '@base-ui/react/field';
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
 import type React from 'react';
 import { cn } from 'cn';
 
@@ -105,28 +103,6 @@ export const FieldRequired = ({ className, ...props }: React.ComponentProps<'spa
     *
   </span>
 );
-
-// A gray ground for the fields of a form, so the white controls stand out on a white page or popup.
-// In a dialog, sheet or drawer it reaches into the side padding, so its labels line up with the title.
-export function FieldCard({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<'div'>): React.ReactElement {
-  const defaultProps = {
-    className: cn(
-      'flex flex-col gap-4 rounded-xl bg-muted p-4 in-data-[slot=dialog-panel]:-mx-4 in-data-[slot=drawer-panel]:-mx-4 in-data-[slot=sheet-panel]:-mx-4',
-      className
-    ),
-    'data-slot': 'field-card',
-  };
-
-  return useRender({
-    defaultTagName: 'div',
-    props: mergeProps<'div'>(defaultProps, props),
-    render,
-  });
-}
 
 export const FieldControl: typeof FieldPrimitive.Control = FieldPrimitive.Control;
 export const FieldValidity: typeof FieldPrimitive.Validity = FieldPrimitive.Validity;
