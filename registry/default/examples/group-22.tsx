@@ -94,7 +94,7 @@ export function Group22() {
     <Card className="w-full max-w-82">
       <CardHeader>
         <CardTitle>No network in hall 2</CardTitle>
-        <CardDescription>TK-2041, opened at 09:12</CardDescription>
+        <CardDescription>T-2052, opened at 09:12</CardDescription>
         <CardAction aria-live="polite">
           <Badge variant={solved ? 'success' : 'warning'}>{solved ? 'Solved' : 'Open'}</Badge>
         </CardAction>
