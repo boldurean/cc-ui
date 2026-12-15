@@ -31,3 +31,15 @@ describe('button while loading', () => {
     );
   });
 });
+
+describe('button that is off but keeps its focus', () => {
+  const markup = () =>
+    renderToStaticMarkup(
+      createElement(Button, { disabled: true, focusableWhenDisabled: true }, 'Send order')
+    );
+
+  it('tells screen readers that it is off', () => {
+    expect(markup()).toContain('aria-disabled="true"');
+    expect(markup()).not.toContain(' disabled=""');
+  });
+});

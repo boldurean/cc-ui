@@ -88,7 +88,9 @@ export const Button = ({
     data-slot="button"
     data-variant={variant ?? 'default'}
     data-loading={loading ? '' : undefined}
-    aria-disabled={loading || undefined}
+    // Only while it loads. An undefined here would wipe out what the engine says for a button that
+    // is off but keeps its focus.
+    {...(loading ? { 'aria-disabled': true } : {})}
     className={cn(buttonVariants({ variant, size }), className)}
     {...props}
   >
