@@ -114,7 +114,7 @@ Most palettes live in a dialog. The same parts also work on the page, without on
     {
       name: 'Footer',
       description:
-        '40 px tall, a 1 px top edge, 12 px muted text that starts 42 px in, on the line of the item labels.',
+        '44 px tall, a white strip along the bottom edge of the window with a 1 px line on top, lighter than the panel in dark mode. 12 px muted text in its middle, 20 px from both sides, in line with the group labels and the shortcuts.',
     },
     {
       name: 'Motion',
@@ -334,7 +334,7 @@ The palette's window. Renders the portal, the backdrop, the viewport and the Bas
 
 ### CommandInput
 
-The search field. Renders the Autocomplete input 48 px tall, as a white plate with 14 px corners and a search icon at the start. On the gray panel it reads as the place to type, in light and dark. Its text starts on the same 42 px line as the item labels and the footer. It takes focus when it mounts.
+The search field. Renders the Autocomplete input 48 px tall, as a white plate with 14 px corners and a search icon at the start. On the gray panel it reads as the place to type, in light and dark. Its text starts on the same 42 px line as the item labels, and its icon stands over theirs. It takes focus when it mounts.
 
 <PropsTable
   rows={[
@@ -430,7 +430,7 @@ The key for an item. Renders a `<kbd>` pushed to the end of the item.
 
 ### CommandFooter
 
-A strip under the panel for key hints. Renders a `<div>` 40 px tall with a hairline on top. Its text starts on the 42 px line.
+A white strip for key hints along the bottom edge of the window. Renders a `<div>` 44 px tall with a hairline on top. Put what people can do now on the left, and how to leave on the right.
 
 ### CommandDialogPrimitive and CommandCreateHandle
 
@@ -483,6 +483,11 @@ The main example opens with ⌘J or Ctrl J. Listen on the document and toggle th
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'The footer is a white strip along the bottom edge, like the search field at the top, with its key hints in the middle of it and in line with the group labels. The search icon and the text in the field now stand exactly over the icons and labels of the items.',
+    },
     {
       name: '10 December 2026',
       description:
