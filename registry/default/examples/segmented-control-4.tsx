@@ -149,7 +149,9 @@ export function SegmentedControl4() {
           ))}
         </SegmentedControl>
       </FrameHeader>
-      <Parts />
+      <div className="min-h-52">
+        <Parts />
+      </div>
     </Frame>
   );
 }

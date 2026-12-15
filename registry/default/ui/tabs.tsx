@@ -111,7 +111,9 @@ export function TabsTab({
 export function TabsPanel({ className, ...props }: TabsPrimitive.Panel.Props): React.ReactElement {
   return (
     <TabsPrimitive.Panel
-      className={cn('flex-1 outline-none', className)}
+      // The old panel goes at once. It would stand under the new one for a frame otherwise, and the
+      // page below would jump.
+      className={cn('flex-1 outline-none data-ending-style:hidden', className)}
       data-slot="tabs-content"
       {...props}
     />

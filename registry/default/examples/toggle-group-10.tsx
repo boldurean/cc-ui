@@ -69,7 +69,7 @@ export function ToggleGroup10() {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <p aria-live="polite" className="text-muted-foreground text-sm">
+      <p aria-live="polite" className="min-h-10 text-muted-foreground text-sm">
         {planOf(days)}
       </p>
     </div>

@@ -53,7 +53,7 @@ const toState = (open: boolean, setOpen: (open: boolean) => void): SidebarContex
 // Folded, the alert is a dot on the icon. Open, it is a badge at the end of the row.
 const Alert = ({ words }: { words: string }) => (
   <>
-    <span className="pointer-events-none absolute top-1 right-1 hidden size-2 rounded-full border border-sidebar bg-destructive group-data-[collapsible=icon]:block">
+    <span className="pointer-events-none absolute top-1 left-5 hidden size-2 rounded-full border border-sidebar bg-destructive group-data-[collapsible=icon]:block">
       <span className="sr-only">{words}</span>
     </span>
     <SidebarMenuBadge className="right-2 px-0">

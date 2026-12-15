@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/registry/default/ui/table';
+import { Collapsible, CollapsiblePanel } from '@/registry/default/ui/collapsible';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 
 const views = [
@@ -125,7 +126,11 @@ export function Alert13() {
 
   return (
     <div className="w-full max-w-md overflow-hidden rounded-2xl border bg-background">
-      {open ? <PlannedWork onClose={close} /> : null}
+      <Collapsible open={open}>
+        <CollapsiblePanel>
+          <PlannedWork onClose={close} />
+        </CollapsiblePanel>
+      </Collapsible>
       <Tabs className="gap-0 outline-none" defaultValue="Orders" ref={page} tabIndex={-1}>
         <PageBar />
         {views.map((view) => (

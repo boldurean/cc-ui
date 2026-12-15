@@ -79,7 +79,7 @@ export function Table20() {
           </Button>
         )}
       </FrameHeader>
-      <FramePanel className="overflow-hidden p-0">
+      <FramePanel className="min-h-54 overflow-hidden p-0">
         <Table aria-label="Orders">
           <TableHeader>
             <TableRow>

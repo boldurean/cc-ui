@@ -252,7 +252,7 @@ export function CardFooter({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'relative -mt-1 flex items-center gap-2 rounded-b-(--card-corner) bg-(--card-frame) p-2 before:pointer-events-none before:absolute before:inset-x-(--card-ring) before:bottom-full before:h-[calc(var(--radius-2xl)-5px)] before:rounded-b-[calc(var(--radius-2xl)-5px)] before:shadow-[0_0_0_var(--radius-2xl)_var(--card-frame)] before:[clip-path:inset(0_0_-1px)]',
+      'relative -mt-1 flex items-center gap-2 rounded-b-(--card-corner) bg-(--card-frame) p-2 before:pointer-events-none before:absolute before:inset-x-(--card-ring) before:bottom-full before:h-[calc(var(--radius-2xl)-5px)] before:rounded-b-[calc(var(--radius-2xl)-5px)] before:shadow-[0_0_0_var(--radius-2xl)_var(--card-frame)] before:[clip-path:inset(1px_0_-1px)]',
       className
     ),
     'data-slot': 'card-footer',

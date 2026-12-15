@@ -206,7 +206,10 @@ export function Form11() {
           {ready ? `${laptopName(laptop)} is ready` : `Step ${step} of ${steps.length} · ${next}`}
         </p>
       </div>
-      <Fields laptop={laptop} onChange={setLaptop} />
+      {/* As tall as the longest step, so the buttons stay where they are. */}
+      <div className="flex min-h-48 flex-col gap-5">
+        <Fields laptop={laptop} onChange={setLaptop} />
+      </div>
       <div className="flex justify-between gap-2">
         <Button onClick={goBack} type="button" variant="outline">
           Back

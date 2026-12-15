@@ -89,7 +89,7 @@ export function Separator3() {
             onFind={() => setAnswer(answerTo(serial))}
             serial={serial}
           />
-          <p aria-live="polite" className="text-muted-foreground text-xs leading-4 not-empty:pt-2">
+          <p aria-live="polite" className="min-h-6 pt-2 text-muted-foreground text-xs leading-4">
             {answer}
           </p>
         </div>

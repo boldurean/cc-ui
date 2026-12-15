@@ -3,6 +3,7 @@
 import { ChevronRightIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
+import { Collapsible, CollapsiblePanel } from '@/registry/default/ui/collapsible';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import {
   Table,
@@ -58,7 +59,10 @@ const TruckRows = ({ truck: { to, arrives, orders }, open, onToggle }: TruckRows
           size="sm"
           variant="ghost"
         >
-          Truck to {to}
+          <span>
+            <span className="@max-sm:sr-only">Truck to </span>
+            {to}
+          </span>
         </Button>
       </TableCell>
       <TableCell className="@max-md:hidden text-right text-muted-foreground">
@@ -66,18 +70,26 @@ const TruckRows = ({ truck: { to, arrives, orders }, open, onToggle }: TruckRows
       </TableCell>
       <TableCell className="text-right">{arrives}</TableCell>
     </TableRow>
-    {open &&
-      orders.map(({ id, part, pieces }) => (
-        <TableRow className="bg-muted/50" key={id}>
-          <TableCell>
-            <span className="ms-6 inline-block w-22 text-muted-foreground">{id}</span>
-            {part}
-          </TableCell>
-          <TableCell className="text-right" colSpan={2}>
-            {pieces} pieces
-          </TableCell>
-        </TableRow>
-      ))}
+    <TableRow className="border-b-0 hover:bg-transparent!">
+      <TableCell className="whitespace-normal p-0!" colSpan={3}>
+        <Collapsible open={open}>
+          <CollapsiblePanel>
+            <ul aria-label={`Truck to ${to}`}>
+              {orders.map(({ id, part, pieces }) => (
+                <li className="flex gap-3 border-b bg-muted/50 px-4 py-2" key={id}>
+                  <span className="w-25 shrink-0 ps-6 text-muted-foreground">{id}</span>
+                  <span className="min-w-0 flex-1">{part}</span>
+                  <span className="shrink-0">
+                    {pieces}
+                    <span className="@max-sm:hidden"> pieces</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </CollapsiblePanel>
+        </Collapsible>
+      </TableCell>
+    </TableRow>
   </TableBody>
 );
 
