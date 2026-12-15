@@ -452,6 +452,58 @@ The main example opens with ⌘J or Ctrl J. Listen on the document and toggle th
 
 <Example name="command-standalone" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest one
+
+Pass a plain list of words to `items` and the field filters it. `startAddon={null}` takes the magnifier away.
+
+<Example name="command-2" scene />
+
+### Go to a page
+
+Two `CommandGroup` parts split the last pages from the rest. A page you open moves to the top.
+
+<Example name="command-3" scene />
+
+### Find an order
+
+`filteredItems` takes the first six matches, and the count in the field tells how many there are. A [badge](/docs/badge) marks the late one.
+
+<Example name="command-4" scene />
+
+### Pick a person
+
+Each `CommandItem` holds an [avatar](/docs/avatar) and the work of the day. The last row stays when nobody matches and invites the name you typed.
+
+<Example name="command-5" scene />
+
+### What to do with one order
+
+The number of the order sits in `startAddon`. `CommandShortcut` shows the keys, and they work while the field has the focus.
+
+<Example name="command-6" scene />
+
+### One step deeper
+
+Each step is its own `Command`, with a [button](/docs/button) in the field to go back. `onItemHighlighted` tells what happens before you pick.
+
+<Example name="command-7" scene />
+
+### A scanned code
+
+With `mode="none"` the code in the field does not filter the actions. The part it finds sits on top of them.
+
+<Example name="command-8" scene />
+
+### Nothing found
+
+An [empty state](/docs/empty) says what was searched. The list below it holds two things to try, so Enter already helps.
+
+<Example name="command-9" scene />
+
 ## Resources
 
 <Resources
