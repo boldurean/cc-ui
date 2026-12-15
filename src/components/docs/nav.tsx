@@ -27,7 +27,7 @@ export const Brand = () => {
 
   return (
     <Link to="/" className="flex h-9 items-center gap-2.5 px-2.5">
-      <BrandMark busy={busy} className="size-6" />
+      <BrandMark busy={busy} className="size-7" />
       <span className="text-[17px] leading-[22px] font-semibold text-foreground">CC UI</span>
     </Link>
   );
@@ -68,7 +68,7 @@ const NavLink = ({ page, active }: { page: PageTree.Item; active: boolean }) => 
     <SidebarMenuItem>
       <SidebarMenuButton
         isActive={active}
-        className="focus-visible:ring-inset"
+        className="focus-visible:ring-inset data-[active=true]:font-semibold data-[active=true]:text-docs-ink"
         render={
           <Link
             to="/docs/$"

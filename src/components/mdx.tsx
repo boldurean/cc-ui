@@ -10,7 +10,7 @@ import { Palette, Roles } from '@/components/docs/kit/colors';
 import { Do, DoDont, Dont } from '@/components/docs/kit/guides';
 import { Install } from '@/components/docs/kit/install';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
-import { Part, Resources } from '@/components/docs/kit/sections';
+import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
 import { Step, Steps } from '@/components/docs/kit/steps';
 import { AliasesTable, PrimitivesTable } from '@/components/docs/kit/primitive-tables';
 import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/tables';
@@ -74,15 +74,12 @@ const H3 = ({ className, ...props }: ComponentProps<'h3'>) => (
   />
 );
 
-const linkClass =
-  'rounded-sm text-foreground underline decoration-foreground/32 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring';
-
 // Links into the docs stay in the app. Everything else is a plain link.
 const A = ({ href = '', className, children, ...props }: ComponentProps<'a'>) => {
   const [path, hash] = href.split('#');
   if (!path?.startsWith('/docs'))
     return (
-      <a href={href} className={cn(linkClass, className)} {...props}>
+      <a href={href} className={cn(linkClassName, className)} {...props}>
         {children}
       </a>
     );
@@ -92,7 +89,7 @@ const A = ({ href = '', className, children, ...props }: ComponentProps<'a'>) =>
       to="/docs/$"
       params={{ _splat: path.replace(/^\/docs\/?/, '') }}
       hash={hash}
-      className={cn(linkClass, className)}
+      className={cn(linkClassName, className)}
       {...props}
     >
       {children}

@@ -1,12 +1,11 @@
 import { Fragment } from 'react';
 import { baseUiDocs, primitiveRows } from '@/components/docs/kit/primitives';
+import { linkClassName } from '@/components/docs/kit/sections';
 import { uiFiles } from '@/components/docs/kit/sources';
 import { AttributesTable, type AttributeRow } from '@/components/docs/kit/tables';
+import { cn } from 'cn';
 
 const rows = primitiveRows(uiFiles);
-
-const linkClassName =
-  'rounded-sm font-mono text-[13px] text-foreground underline decoration-foreground/32 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring';
 
 const nameClassName = 'font-mono text-[13px] text-foreground';
 
@@ -23,7 +22,7 @@ export const partRows: AttributeRow[] = rows
           href={baseUiDocs(primitive.path)}
           target="_blank"
           rel="noreferrer"
-          className={linkClassName}
+          className={cn(linkClassName, 'font-mono text-[13px]')}
         >
           {primitive.name}
         </a>

@@ -1,5 +1,6 @@
 import { AnchorProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
 import { type ReactNode, useState } from 'react';
+import { GlassDots } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
 import { cn } from 'cn';
 import { absoluteUrl } from '@/lib/meta';
@@ -89,8 +90,9 @@ export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
         <BreadcrumbList className="flex-nowrap">
           {section ? (
             <>
-              <BreadcrumbItem className="shrink-0">{section}</BreadcrumbItem>
-              <BreadcrumbSeparator />
+              {/* A phone has room for the page's name only. */}
+              <BreadcrumbItem className="shrink-0 max-sm:hidden">{section}</BreadcrumbItem>
+              <BreadcrumbSeparator className="max-sm:hidden" />
             </>
           ) : null}
           <BreadcrumbItem className="min-w-0">
@@ -109,33 +111,37 @@ export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
 /** The one reading column: article (740) + gap (48) + contents (180), centered on wide screens. */
 export const pageColumn = 'mx-auto w-full max-w-242';
 
+// The drawings are ink lines on a clear ground. Here they turn white, as on a blueprint. Their faint
+// guides would drown in the blue, so a copy under each line makes the faint ones about twice as strong.
+const Drawing = ({ compact, hero }: Plotter) => (
+  <picture className="contents">
+    <source media="(min-width: 1024px)" srcSet={hero} />
+    <img
+      src={compact}
+      alt=""
+      className="h-32 w-full object-contain brightness-0 drop-shadow-[0_0_0_white] invert lg:h-[234px] lg:w-[456px] lg:shrink-0"
+    />
+  </picture>
+);
+
 type HeroProps = { title: ReactNode; description?: ReactNode; plotter?: Plotter };
 
+/** The header is a blueprint (owner, 15 December 2026, Paper board "Docs in color" 2): the mark's
+ *  Cobalt, and the page's drawing in white on it. A page without a drawing shows the mark's dots. */
 export const Hero = ({ title, description, plotter }: HeroProps) => (
-  <header className="rounded-xl bg-muted p-5 lg:py-8 lg:pr-8 lg:pl-10">
+  <header className="rounded-xl bg-linear-to-b from-blueprint-top to-blueprint-bottom p-5 lg:py-8 lg:pr-8 lg:pl-10">
     <div className={cn(pageColumn, 'flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10')}>
       <div className="flex flex-1 flex-col gap-3">
-        <h1 className="text-4xl leading-10 font-bold tracking-[-0.01em] text-foreground lg:text-5xl lg:leading-[52px]">
+        <h1 className="text-4xl leading-10 font-bold tracking-[-0.01em] text-white lg:text-5xl lg:leading-[52px]">
           {title}
         </h1>
         {description ? (
-          <p className="max-w-md text-base leading-6 text-muted-foreground lg:text-lg lg:leading-[26px]">
+          <p className="max-w-md text-base leading-6 text-cobalt-100 lg:text-lg lg:leading-[26px]">
             {description}
           </p>
         ) : null}
       </div>
-      {plotter ? (
-        <div className="flex h-32 items-center justify-center rounded-lg border bg-background bg-clip-padding text-foreground lg:h-[258px] lg:w-[480px] lg:shrink-0">
-          <picture className="contents">
-            <source media="(min-width: 1024px)" srcSet={plotter.hero} />
-            <img
-              src={plotter.compact}
-              alt=""
-              className="h-full w-full object-contain p-4 lg:p-3 dark:hue-rotate-180 dark:invert"
-            />
-          </picture>
-        </div>
-      ) : null}
+      {plotter ? <Drawing {...plotter} /> : <GlassDots className="w-40 shrink-0 lg:w-70" />}
     </div>
   </header>
 );
@@ -150,7 +156,7 @@ const TocGroupView = ({ label, items }: TocGroup) => (
         key={item.url}
         href={item.url}
         style={{ paddingInlineStart: `${10 + Math.max(0, item.depth - 2) * 12}px` }}
-        className="flex min-h-7 items-center rounded-md pr-2.5 text-sm leading-5 text-muted-foreground hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-semibold data-[active=true]:text-foreground"
+        className="flex min-h-7 items-center rounded-md pr-2.5 text-sm leading-5 text-muted-foreground hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-semibold data-[active=true]:text-docs-ink"
       >
         {item.title}
       </TOCItem>
