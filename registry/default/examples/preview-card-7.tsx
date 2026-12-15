@@ -18,7 +18,7 @@ const houses = [
 
 const TinyMap = () => (
   <svg
-    aria-label="Map with a pin on Harbour Lane"
+    aria-label="Map with a pin on Dock Road"
     className="w-full rounded-md bg-muted"
     role="img"
     viewBox="0 0 286 124"
@@ -49,7 +49,7 @@ const SiteCard = () => (
     </div>
     <div>
       <p className="font-semibold text-base leading-5">Dublin</p>
-      <p className="text-muted-foreground">40 Harbour Lane</p>
+      <p className="text-muted-foreground">8 Dock Road</p>
     </div>
     <div className="flex justify-between gap-3 border-t pt-2.5">
       <p>Open until 17:00</p>
