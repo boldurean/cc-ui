@@ -1,4 +1,5 @@
 import { AnchorProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
+import { BugIcon } from 'lucide-react';
 import { type ComponentType, lazy, type ReactNode, useState } from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
@@ -51,7 +52,9 @@ const ReportIssue = ({ pageUrl }: { pageUrl: string }) => (
       </a>
     )}
   >
-    Report an issue
+    {/* On a phone the words would leave no room for the page's name. */}
+    <BugIcon className="sm:hidden" />
+    <span className="max-sm:sr-only">Report an issue</span>
   </Button>
 );
 
