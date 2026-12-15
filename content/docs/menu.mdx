@@ -636,6 +636,52 @@ Each trigger passes the name of its menu as the payload, and one popup shows the
 
 <Example name="menu-12" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Act on an order
+
+A few plain `MenuItem` rows behind one button. `align="end"` keeps the menu inside the sheet.
+
+<Example name="menu-13" scene />
+
+### Switch the site
+
+`MenuRadioItem` marks the site people are in, and `closeOnClick` closes the menu after the pick. The numbers in the sidebar follow.
+
+<Example name="menu-14" scene />
+
+### Export as
+
+An item can hold more than a word: the type of the file, a short note and the size.
+
+<Example name="menu-15" scene />
+
+### Your account
+
+The [avatar](/docs/avatar) opens the menu, and `MenuGroupLabel` says whose it is. Dark colors has `closeOnClick={false}`, so people see it switch.
+
+<Example name="menu-16" scene />
+
+### Choose the columns
+
+Each `MenuCheckboxItem` shows or hides one column of the [table](/docs/table). The menu stays open for the next one.
+
+<Example name="menu-17" scene />
+
+### Save and do more
+
+A [group](/docs/group) joins the main button and the menu. The button saves, the menu holds the rarer ways.
+
+<Example name="menu-18" scene />
+
+### Move to another site
+
+`MenuSub` opens a second menu to the side. The site the box is in is `disabled` and says so.
+
+<Example name="menu-19" scene />
+
 ## Resources
 
 <Resources
