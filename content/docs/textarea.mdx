@@ -197,6 +197,52 @@ The whole component. It takes every native textarea prop too, such as `rows`, `m
 
 <Example name="textarea-6" />
 
+## Scenes
+
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### The plainest one
+
+`FieldLabel` names the `Textarea`, and `placeholder` asks the question. Both sit in one [field](/docs/field).
+
+<Example name="textarea-7" scene />
+
+### Note with a counter
+
+`maxLength` stops the note at 120 characters. The count changes color when 10 or fewer are left.
+
+<Example name="textarea-8" scene />
+
+### Comment under a talk
+
+`InputGroupTextarea` shares one box with the buttons of the [input group](/docs/input-group). Send puts the comment into the talk and clears the box.
+
+<Example name="textarea-9" scene />
+
+### Damage report with photos
+
+The title of the [card](/docs/card) names the `Textarea` through `aria-labelledby`. The footer counts the photos.
+
+<Example name="textarea-10" scene />
+
+### Reply from a template
+
+The [segmented control](/docs/segmented-control) fills the text, and every word stays open to change. The order and the dates are filled in.
+
+<Example name="textarea-11" scene />
+
+### Grows with the text
+
+A `Textarea` always grows with its text. Here `min-h-0` lets it start with one line, and `max-h` stops it at eight.
+
+<Example name="textarea-12" scene />
+
+### Small formatting tools
+
+Each [toggle](/docs/toggle) in the [toolbar](/docs/toolbar) puts simple signs around the picked words, or takes them away. The text stays plain text.
+
+<Example name="textarea-13" scene />
+
 ## Resources
 
 <Resources
