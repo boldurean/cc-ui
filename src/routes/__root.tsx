@@ -47,8 +47,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f3f7ff' },
-      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0e1118' },
+      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f3f3f4' },
+      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0f0f11' },
       ...siteMeta,
       ...shareMeta({ title: siteName, description: siteDescription, path: '/' }),
     ],

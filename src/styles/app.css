@@ -17,7 +17,7 @@ html > body[data-scroll-locked] {
 :root {
   /* The ground behind the page is the sidebar's, as the inset sidebar draws it. */
   --canvas: var(--sidebar);
-  /* The page header is the glass mark's tile, stretched: the same light from above. */
+  /* The sheet under a page's drawing, and the small mark: the colors of the glass mark's tile. */
   --blueprint-top: #4c76f4;
   --blueprint-bottom: var(--color-cobalt-800);
   /* Links, the page you are on and the part you are reading. */
@@ -34,52 +34,6 @@ html > body[data-scroll-locked] {
   --docs-ink: var(--color-cobalt-300);
   --code-chip: color-mix(in srgb, var(--color-navy-400) 14%, transparent);
   --code-chip-foreground: var(--color-navy-200);
-}
-
-/* The site around the components carries a hint of Cobalt, so it does not read as gray (owner,
-   15 December 2026). The components keep the theme people install: docs-plain gives it back inside
-   every example. It reads copies kept on the root, as the tint changes the names themselves. */
-:root {
-  --plain-background: var(--background);
-  --plain-muted: var(--muted);
-  --plain-accent: var(--accent);
-  --plain-sidebar: var(--sidebar);
-  --plain-sidebar-accent: var(--sidebar-accent);
-}
-
-html:has(.docs-tint) {
-  --canvas: var(--color-cobalt-50);
-}
-
-html.dark:has(.docs-tint) {
-  --canvas: color-mix(in srgb, var(--docs-page) 72%, var(--color-black));
-  --docs-page: color-mix(in srgb, var(--color-gray-950) 90%, var(--color-cobalt-900));
-}
-
-/* On a phone the sidebar opens as a sheet, outside the shell, so it is named here too. */
-.docs-tint,
-html:has(.docs-tint) [data-slot='sidebar'][data-mobile='true'] {
-  --sidebar: var(--canvas);
-  --muted: color-mix(in srgb, var(--color-cobalt-500) 10%, transparent);
-  --accent: color-mix(in srgb, var(--color-cobalt-500) 13%, transparent);
-  --sidebar-accent: color-mix(in srgb, var(--color-cobalt-500) 9%, transparent);
-}
-
-.dark .docs-tint,
-html.dark:has(.docs-tint) [data-slot='sidebar'][data-mobile='true'] {
-  --background: var(--docs-page);
-  --muted: color-mix(in srgb, var(--color-cobalt-300) 6%, transparent);
-  --accent: color-mix(in srgb, var(--color-cobalt-300) 12%, transparent);
-  --sidebar-accent: color-mix(in srgb, var(--color-cobalt-300) 8%, transparent);
-}
-
-.docs-plain,
-.dark .docs-plain {
-  --background: var(--plain-background);
-  --muted: var(--plain-muted);
-  --accent: var(--plain-accent);
-  --sidebar: var(--plain-sidebar);
-  --sidebar-accent: var(--plain-sidebar-accent);
 }
 
 /* The home page is one plain surface. The ground around it, such as the scrollbar's gutter and the

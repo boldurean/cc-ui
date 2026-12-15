@@ -51,7 +51,7 @@ const Verdict = ({
       <div className="flex w-full flex-1 rounded-xl bg-muted p-1">
         <div
           className={cn(
-            'docs-plain flex w-full flex-wrap items-end gap-2 rounded-lg border bg-background bg-clip-padding p-6',
+            'flex w-full flex-wrap items-end gap-2 rounded-lg border bg-background bg-clip-padding p-6',
             alignments[align]
           )}
         >
