@@ -9,7 +9,8 @@ import { cn } from 'cn';
 import { PageEnd } from '@/components/docs/page-end';
 import { DocsShell } from '@/components/docs/shell';
 import { sectionOf } from '@/components/docs/tree';
-import { docs, source } from '@/lib/source';
+import { docs } from '@/lib/docs';
+import { source } from '@/lib/source';
 import { absoluteUrl, pageTitle, shareMeta, siteDescription } from '@/lib/meta';
 
 const serverLoader = createServerFn({
@@ -92,13 +93,16 @@ export const Route = createFileRoute('/docs/$')({
   loader: async ({ params }) => {
     const target = movedPages[params._splat ?? ''];
     if (target) throw redirect({ to: '/docs/$', params: { _splat: target }, statusCode: 301 });
-    const slugs = params._splat?.split('/') ?? [];
-    const data = await serverLoader({ data: slugs });
-    await Promise.all([
-      docs.getPage(data.path)?.preload(),
-      preloadDrawing(data.slug),
-      preloadExamples(data.slug),
+    const page = params._splat ?? '';
+    // Everything starts at once. The address already names the page, so its files don't wait for
+    // the answer of the server.
+    const [data] = await Promise.all([
+      serverLoader({ data: page.split('/') }),
+      docs.getPage(`${page}.mdx`)?.preload(),
+      preloadDrawing(page),
+      preloadExamples(page),
     ]);
+    await Promise.all([docs.getPage(data.path)?.preload(), preloadDrawing(data.slug)]);
     return data;
   },
   head: ({ loaderData }) =>

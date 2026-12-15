@@ -1,6 +1,4 @@
-import type { ComponentType } from 'react';
-
-type ExampleModule = Record<string, ComponentType>;
+import { homes, loaders, needs } from 'virtual:page-examples';
 
 const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
   eager: true,
@@ -12,16 +10,6 @@ const snippetSources = import.meta.glob<string>('/src/snippets/*.tsx', {
   query: '?raw',
   import: 'default',
 });
-// There are hundreds of examples, so a page loads only its own.
-const exampleSources = import.meta.glob<string>('/registry/default/examples/*.tsx', {
-  query: '?raw',
-  import: 'default',
-});
-const exampleModules = import.meta.glob<ExampleModule>('/registry/default/examples/*.tsx');
-
-const exampleFolder = '/registry/default/examples/';
-const examplePath = (name: string) => `${exampleFolder}${name}.tsx`;
-
 // Keeps the promise of each name, because use() needs the same one on every render.
 const once = <Value>(load: (name: string) => Promise<Value>) => {
   const started = new Map<string, Promise<Value>>();
@@ -51,18 +39,19 @@ export const uiFiles = Object.entries(uiSources).map(([path, code]) => ({
 
 export const snippetSource = (name: string) => snippetSources[`/src/snippets/${name}.tsx`];
 
-export const loadExampleSource = once(async (name) => await exampleSources[examplePath(name)]?.());
+// There are hundreds of examples, so a page loads only its own, all in one file.
+const loadExamples = once(async (home) => (await loaders[home]?.())?.examples);
 
-export const loadExampleComponent = once(async (name) => {
-  const module = await exampleModules[examplePath(name)]?.();
-  return Object.values(module ?? {}).at(0);
-});
+const loadExample = async (name: string) => (await loadExamples(homes[name] ?? ''))?.[name];
 
-// Loads all examples of a page at once, so they don't wait for each other.
-export const preloadExamples = (page: string) =>
-  Promise.all(
-    Object.keys(exampleModules)
-      .filter((path) => path.startsWith(`${exampleFolder}${page}-`))
-      .map((path) => path.slice(exampleFolder.length, -'.tsx'.length))
-      .flatMap((name) => [loadExampleComponent(name), loadExampleSource(name)])
-  );
+export const loadExampleSource = once(async (name) => (await loadExample(name))?.code);
+
+export const loadExampleComponent = once(async (name) => (await loadExample(name))?.component);
+
+const prepare = async (home: string) => {
+  const names = Object.keys((await loadExamples(home)) ?? {});
+  await Promise.all(names.flatMap((name) => [loadExampleComponent(name), loadExampleSource(name)]));
+};
+
+/** Gets the examples of a page ready, so none of them pops in later. */
+export const preloadExamples = (page: string) => Promise.all((needs[page] ?? []).map(prepare));
