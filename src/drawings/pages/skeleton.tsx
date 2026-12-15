@@ -5,7 +5,7 @@ import { Btn, Label, Quiet } from '@/drawings/ui';
 const loop = 7;
 const rows = [
   { name: 'Mira Kade', role: 'Buyer, Leeds', initials: 'MK', title: 68, line: 78 },
-  { name: 'Ana Ruiz', role: 'Driver, Derby', initials: 'AR', title: 56, line: 80 },
+  { name: 'Ana Ruiz', role: 'Engineer, Derby', initials: 'AR', title: 56, line: 96 },
 ];
 
 export const { Hero, Compact } = makeDrawing({

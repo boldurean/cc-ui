@@ -11,8 +11,8 @@ import {
 } from '@/registry/default/ui/card';
 
 const numbers = [
-  { name: 'orders', value: 18 },
-  { name: 'trucks', value: 3 },
+  { name: 'racks', value: 42 },
+  { name: 'halls', value: 2 },
   { name: 'people in', value: 11 },
 ];
 

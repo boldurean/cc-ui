@@ -23,7 +23,7 @@ export const { Hero, Compact } = makeDrawing({
         Order 4821
       </Label>
       <Rule d="M0 44.5h220M0 84.5h220M0 124.5h220" />
-      {['Hinge', 'Bracket', 'Cable set'].map((name, index) => (
+      {['Laptop', 'Monitor', 'Dock'].map((name, index) => (
         <Text key={name} x={16} y={64 + index * 40}>
           {name}
         </Text>

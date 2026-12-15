@@ -19,13 +19,13 @@ export function Card7() {
           </AvatarFallback>
         </Avatar>
         <div>
-          <CardTitle className="text-sm">Lena asks for 12 pumps</CardTitle>
-          <CardDescription className="text-xs">Line 2 · 20 minutes ago</CardDescription>
+          <CardTitle className="text-sm">Lena asks for 12 docks</CardTitle>
+          <CardDescription className="text-xs">Floor 2 · 20 minutes ago</CardDescription>
         </div>
       </CardHeader>
       <CardPanel className="flex flex-col gap-3.5">
         <blockquote className="text-muted-foreground text-sm">
-          “Two broke last night. We can’t start the morning shift without them.”
+          “Two failed last night. The new starters can’t work without them.”
         </blockquote>
         <p className="flex items-baseline gap-1.5 text-muted-foreground text-sm">
           <span className="font-bold text-foreground text-xl tabular-nums leading-6">€1,140</span>

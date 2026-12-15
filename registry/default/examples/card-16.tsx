@@ -15,31 +15,36 @@ import {
   NumberFieldInput,
 } from '@/registry/default/ui/number-field';
 
-const Hinge = () => (
+const Server = () => (
   <svg
     aria-hidden="true"
-    className="h-19 w-26 fill-background stroke-[1.5] stroke-muted-foreground"
+    className="w-full max-w-60 fill-background stroke-[1.5] stroke-muted-foreground"
+    strokeLinecap="round"
     strokeLinejoin="round"
-    viewBox="0 0 104 76"
+    viewBox="0 0 240 48"
   >
-    <path d="M4 8h40v60H4zM60 8h40v60H60zM46 4h12v18H46zM46 29h12v18H46zM46 54h12v18H46z" />
-    <path d="M16 20a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 38a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 56a3 3 0 1 0 6 0a3 3 0 1 0-6 0M82 20a3 3 0 1 0 6 0a3 3 0 1 0-6 0M82 38a3 3 0 1 0 6 0a3 3 0 1 0-6 0M82 56a3 3 0 1 0 6 0a3 3 0 1 0-6 0" />
+    <path d="M1.75 8h12.5v32H1.75zM225.75 8h12.5v32h-12.5z" />
+    <path className="fill-muted" d="M14.25 4h211.5v40H14.25z" />
+    <path d="M22 11h20v26H22zM46 11h20v26H46zM70 11h20v26H70zM94 11h20v26H94zM118 11h20v26h-20zM142 11h20v26h-20z" />
+    <path d="M27 31h10M51 31h10M75 31h10M99 31h10M123 31h10M147 31h10M172 14h28M172 20h28M172 26h28M172 32h28M8 14v4M8 30v4M232 14v4M232 30v4" />
+    <circle cx="213" cy="18" r="4" />
+    <circle className="fill-success stroke-none" cx="213" cy="32" r="2.5" />
   </svg>
 );
 
 export function Card16() {
   return (
     <Card className="w-full max-w-82">
-      <div className="mx-3 mt-3 grid h-28 place-items-center rounded-lg bg-muted">
-        <Hinge />
+      <div className="mx-3 mt-3 grid h-28 place-items-center rounded-lg bg-muted px-6">
+        <Server />
       </div>
       <CardHeader className="pt-3.5">
-        <CardTitle className="text-sm">Hinge, steel</CardTitle>
-        <CardDescription className="text-xs">HN-204 · 340 in stock</CardDescription>
-        <CardAction className="font-semibold text-sm tabular-nums">€4.00</CardAction>
+        <CardTitle className="text-sm">Rack server, 1U</CardTitle>
+        <CardDescription className="text-xs">SR-110 · 8 in stock</CardDescription>
+        <CardAction className="font-semibold text-sm tabular-nums">€3,420</CardAction>
       </CardHeader>
       <CardFooter>
-        <NumberField aria-label="How many" className="w-28" defaultValue={20} min={1}>
+        <NumberField aria-label="How many" className="w-28" defaultValue={2} max={8} min={1}>
           <NumberFieldGroup>
             <NumberFieldDecrement />
             <NumberFieldInput className="px-0" />

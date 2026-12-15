@@ -14,16 +14,16 @@ export function Card5() {
   return (
     <Card className="w-full max-w-82">
       <CardHeader>
-        <CardTitle>Shelf space, Leeds</CardTitle>
+        <CardTitle>Rack space, Leeds</CardTitle>
         <CardAction className="font-semibold text-sm tabular-nums">72%</CardAction>
       </CardHeader>
       <CardPanel>
-        <Meter aria-label="Shelf space used in Leeds" className="gap-3" value={72}>
+        <Meter aria-label="Rack space used in Leeds" className="gap-3" value={72}>
           <MeterTrack className="h-2.5 rounded-full">
             <MeterIndicator className="rounded-full" />
           </MeterTrack>
           <div className="flex justify-between text-muted-foreground text-sm">
-            <span>864 places used</span>
+            <span>864 units used</span>
             <span>336 free</span>
           </div>
         </Meter>

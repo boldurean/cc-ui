@@ -12,9 +12,9 @@ import {
 } from '@/registry/default/ui/dialog';
 
 const lines = [
-  { name: 'Hinge, steel', count: 120, cents: 48_000 },
-  { name: 'Bracket, 40 mm', count: 60, cents: 22_200 },
-  { name: 'Cable set', count: 12, cents: 54_800 },
+  { name: 'Patch cable, 3 m', count: 120, cents: 48_000 },
+  { name: 'Fiber cable, 3 m', count: 37, cents: 22_200 },
+  { name: 'Rail kit, 1U', count: 44, cents: 55_000 },
 ];
 const taxRate = 0.19;
 

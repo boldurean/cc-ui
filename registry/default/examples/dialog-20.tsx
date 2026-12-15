@@ -19,9 +19,9 @@ import {
 } from '@/registry/default/ui/frame';
 
 const lines = [
-  { name: 'Pump seal', count: 24, shelf: 'A2' },
-  { name: 'Cable set', count: 12, shelf: 'C1' },
-  { name: 'Bracket, 60 mm', count: 40, shelf: 'B4' },
+  { name: 'SSD, 960 GB', count: 24, shelf: 'A2' },
+  { name: 'Power cable set', count: 12, shelf: 'C1' },
+  { name: 'Patch cable, 3 m', count: 40, shelf: 'B4' },
 ];
 
 export const Dialog20 = () => (

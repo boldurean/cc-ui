@@ -65,7 +65,7 @@ export const Dialog18 = () => {
       <DialogPopup className="sm:max-w-105" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Split the delivery</DialogTitle>
-          <DialogDescription>{total} hinges between two sites.</DialogDescription>
+          <DialogDescription>{total} laptops between two sites.</DialogDescription>
         </DialogHeader>
         <DialogPanel className="flex flex-col gap-5">
           <div className="flex gap-3">
@@ -77,7 +77,7 @@ export const Dialog18 = () => {
             />
           </div>
           <Slider
-            getAriaLabel={() => 'Hinges for Leeds'}
+            getAriaLabel={() => 'Laptops for Leeds'}
             max={total}
             onValueChange={(value) => setLeeds(Number(value))}
             value={leeds}

@@ -28,16 +28,16 @@ export const { Hero, Compact } = makeDrawing({
       <Field x={20} y={68} w={250} label="Name" />
       <Ring x={20} y={92} w={250} h={32} className="card-focus" />
       <Quiet x={32} y={108} className="card-hint">
-        Line 3 upgrade
+        Hall 2 upgrade
       </Quiet>
       <g className="card-some">
         <Typed x={32} y={108}>
-          Dock 4
+          Rack C4
         </Typed>
       </g>
       <g className="card-all">
         <Typed x={32} y={108}>
-          Dock 4 lighting
+          Rack C4 cabling
         </Typed>
       </g>
       <Btn x={212} y={141} w={70} h={30} look="main">

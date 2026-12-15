@@ -4,7 +4,7 @@ import { Box, Icon, Label, Tap } from '@/drawings/ui';
 
 // The fill holds what the press turned on: the view beside it is a grid while Grid is on.
 const loop = 6.4;
-const items = ['Hinge', 'Bracket', 'Cable set', 'Panel'];
+const items = ['Laptop', 'Monitor', 'Dock', 'Server'];
 const view = { x: 104, w: 236, gap: 8 };
 
 const Item = ({

@@ -20,15 +20,15 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default
 import { Label } from '@/registry/default/ui/label';
 
 const parts = [
-  { id: 'HN-204', name: 'Hinge, steel', site: 'Leeds', stock: 340 },
-  { id: 'HN-210', name: 'Hinge, brass', site: 'Leeds', stock: 96 },
-  { id: 'HN-311', name: 'Hinge, soft close', site: 'Bristol', stock: 12 },
-  { id: 'HN-402', name: 'Piano hinge, 1 m', site: 'Leeds', stock: 0 },
-  { id: 'SC-018', name: 'Hinge screws, 100', site: 'Leeds', stock: 2400 },
-  { id: 'BR-040', name: 'Bracket, 40 mm', site: 'Bristol', stock: 610 },
-  { id: 'BR-060', name: 'Bracket, 60 mm', site: 'Bristol', stock: 85 },
-  { id: 'CB-112', name: 'Cable set', site: 'Leeds', stock: 54 },
-  { id: 'PM-002', name: 'Pump seal', site: 'Leeds', stock: 18 },
+  { id: 'PC-204', name: 'Patch cable, 3 m', site: 'Leeds', stock: 340 },
+  { id: 'FC-210', name: 'Fiber cable, 3 m', site: 'Leeds', stock: 96 },
+  { id: 'RK-220', name: 'Rail kit, 2U', site: 'Bristol', stock: 12 },
+  { id: 'RK-300', name: 'Rail kit, 1U', site: 'Leeds', stock: 0 },
+  { id: 'CN-018', name: 'Cage nuts, 100', site: 'Leeds', stock: 2400 },
+  { id: 'PC-201', name: 'Patch cable, 1 m', site: 'Bristol', stock: 610 },
+  { id: 'FC-205', name: 'Fiber cable, 1 m', site: 'Bristol', stock: 85 },
+  { id: 'PW-112', name: 'Power cable set', site: 'Leeds', stock: 54 },
+  { id: 'SD-018', name: 'SSD, 960 GB', site: 'Leeds', stock: 18 },
 ];
 
 type Part = (typeof parts)[number];
@@ -62,7 +62,7 @@ const partsText = (count: number) => (count === 1 ? '1 part' : `${count} parts`)
 
 export const Dialog17 = () => {
   const [search, setSearch] = useState('');
-  const [chosen, setChosen] = useState(['HN-204', 'HN-210']);
+  const [chosen, setChosen] = useState(['PC-204', 'FC-210']);
   const found = parts.filter(matches(search));
 
   return (

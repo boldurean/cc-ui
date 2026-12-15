@@ -2,9 +2,9 @@ import { CheckIcon } from 'lucide-react';
 import { Card, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 
 const stops = [
-  { name: 'Bristol', note: '14 boxes, signed by Ana', time: '9:40', state: 'done' },
-  { name: 'Cardiff', note: '6 boxes, 12 minutes away', time: '11:15', state: 'next' },
-  { name: 'Swansea', note: '20 boxes, needs a lift', time: '13:30', state: 'later' },
+  { name: 'Bristol', note: '2 racks, signed by Ana', time: '9:40', state: 'done' },
+  { name: 'Cardiff', note: '6 servers, 12 minutes away', time: '11:15', state: 'next' },
+  { name: 'Swansea', note: '20 laptops, needs a lift', time: '13:30', state: 'later' },
 ] as const;
 
 const dots = {

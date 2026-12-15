@@ -43,16 +43,16 @@ export const { Hero, Compact } = makeDrawing({
         PO-48213
       </Text>
       <Text x={110} y={68} className="dialog-old">
-        Pumps for line 2
+        Laptops, floor 2
       </Text>
       <Text x={110} y={68} className="dialog-new">
-        Pumps for line 3
+        Laptops, floor 3
       </Text>
       <Text x={20} y={108}>
         PO-48212
       </Text>
       <Text x={110} y={108}>
-        Cable sets
+        Rack servers
       </Text>
       <g className="dialog-open">
         <Backdrop w={340} h={168} />
@@ -68,12 +68,12 @@ export const { Hero, Compact } = makeDrawing({
         <Ring x={48} y={66} w={244} h={32} />
         <g className="dialog-before">
           <Typed x={60} y={82}>
-            Pumps for line 2
+            Laptops, floor 2
           </Typed>
         </g>
         <g className="dialog-after">
           <Typed x={60} y={82}>
-            Pumps for line 3
+            Laptops, floor 3
           </Typed>
         </g>
         <Btn x={164} y={116} w={72}>

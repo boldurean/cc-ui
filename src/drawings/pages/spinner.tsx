@@ -4,7 +4,7 @@ import { Box, Icon, LoaderDots, Rule, Text } from '@/drawings/ui';
 
 // The wait, shown where people acted: in the field they typed into, until the results are in.
 const loop = 7;
-const results = ['Pump, 4 kW', 'Pump seal, 32 mm'];
+const results = ['Rack server, 1U', 'Rack server, 2U'];
 
 export const { Hero, Compact } = makeDrawing({
   name: 'spinner',
@@ -21,7 +21,7 @@ export const { Hero, Compact } = makeDrawing({
       <Box x={0} y={0} w={290} h={32} look="field" />
       <Icon of={SearchIcon} x={20} y={16} />
       <Text x={36} y={16}>
-        pump
+        server
       </Text>
       <g className="spinner-wait">
         <LoaderDots x={262} y={11.5} />
