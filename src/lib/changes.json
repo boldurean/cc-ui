@@ -2,6 +2,7 @@
   "all": [
     "accessibility-2026-12-10",
     "accordion-2026-12-10",
+    "alert-dialog-2026-12-15-2",
     "alert-dialog-2026-12-15",
     "alert-dialog-2026-12-10",
     "alert-2026-12-10",
@@ -22,6 +23,7 @@
     "command-2026-12-10",
     "context-menu-2026-12-10",
     "date-picker-2026-12-10",
+    "dialog-2026-12-15-2",
     "dialog-2026-12-15",
     "dialog-2026-12-10",
     "drawer-2026-12-10",
@@ -79,5 +81,10 @@
     "typography-2026-12-10",
     "writing-2026-12-10"
   ],
-  "notify": ["badge-2026-12-15", "field-2026-12-15-2"]
+  "notify": [
+    "alert-dialog-2026-12-15-2",
+    "badge-2026-12-15",
+    "dialog-2026-12-15-2",
+    "field-2026-12-15-2"
+  ]
 }

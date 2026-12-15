@@ -22,6 +22,8 @@ A close button sits in the top-right corner by default. The page behind dims, an
 
 **Guard work people have typed.** A press outside or Escape closes the dialog at once. When it holds a draft, ask before the draft is lost, as the Close confirmation example under Examples shows.
 
+**Don't put a [Frame](/docs/frame) inside a dialog.** The dialog is a frame already, and one inside another gives people four grounds to look through. Part a list with lines, as in A list to approve under Examples.
+
 **Keep nested dialogs to one level.** Each dialog on top hides the one behind it, and people lose track of where they are. When a second step needs its own dialog, keep it short and bring people straight back.
 
 **Avoid a second scroll area inside the panel.** The panel already scrolls when the content is long. A list that scrolls on its own inside it catches the wheel, and people can't tell which one will move. Let the list grow and the panel scroll it, or move the task to a page.
@@ -59,8 +61,8 @@ A close button sits in the top-right corner by default. The page behind dims, an
 
 ## Variants
 
-- **Default footer.** A gray band with an edge on top. It sets the actions apart from the content, and fits most dialogs.
-- **Bare footer.** No band and no edge. It suits a short form, where a band would make the dialog look heavier than the task.
+- **Default footer.** The dialog becomes a white sheet in a gray frame, and the actions stand on the frame, 8 px from its edges. Text and fields keep the white ground, where they read best, and the actions are always a part of their own. It fits most dialogs.
+- **Bare footer.** No frame. The actions stand on the same white as the content. It suits a short form, where a frame would make the dialog look heavier than the task.
 - **Close button.** On by default, in the top-right corner. It gives people a way out without reading the footer. Turn it off when the footer already has Cancel, so the dialog has one clear exit.
 
 **Fit the width to the content.** The dialog is up to 512 px wide. A short form reads better at 384 px (`sm:max-w-sm`), so the fields don't stretch past what they hold.
@@ -118,6 +120,11 @@ A dialog is a short stop. It takes the focus while it is open and gets out of th
       description:
         'A ghost icon button, 32 px from 640 px and 36 px below, 8 px from the corner, so its 10 px radius follows the popup.',
     },
+    {
+      name: 'Frame',
+      description:
+        'With the default footer: 4 px around the white sheet, the popover color mixed with 10% of the text color, 7% in dark mode. Below 640 px only the footer is gray. The edges of fields go from 10% to 18%, so they stand out on white.',
+    },
     { name: 'Backdrop', description: 'Black at 32% with a small blur (backdrop-blur-sm).' },
     {
       name: 'Header',
@@ -132,7 +139,7 @@ A dialog is a short stop. It takes the focus while it is open and gets out of th
     {
       name: 'Footer',
       description:
-        'Default: 16 px top and bottom, 24 px sides, muted at 72% with a 1 px edge on top. Bare: 16 px above (12 px after a panel) and 24 px below.',
+        'Default: 8 px on every side, on the frame. Bare: 16 px above (12 px after a panel) and 24 px below.',
     },
     {
       name: 'Motion',
@@ -441,7 +448,7 @@ A `<div>` for the actions. A row from 640 px with the buttons on the right, a st
       name: 'variant',
       type: "'default' | 'bare'",
       default: "'default'",
-      description: 'default adds a gray band with an edge on top. bare has neither.',
+      description: 'default frames the dialog in gray and stands on the frame. bare has no frame.',
     },
     {
       name: 'render',
@@ -510,6 +517,40 @@ The parts `DialogPopup` renders for you. Use them only to build a popup of your 
 />
 
 ## Examples
+
+The first eight show our other components at work inside a dialog. The rest show what the dialog itself can do.
+
+### Calendar and time slots
+
+<Example name="dialog-12" />
+
+### One-time code
+
+<Example name="dialog-13" />
+
+### Segments, checkboxes and a switch
+
+<Example name="dialog-14" />
+
+### Accordion and radio groups
+
+<Example name="dialog-15" />
+
+### Steps
+
+<Example name="dialog-16" />
+
+### Search and a list that scrolls
+
+<Example name="dialog-17" />
+
+### Number fields and a slider
+
+<Example name="dialog-18" />
+
+### A list to approve
+
+<Example name="dialog-19" />
 
 ### Open from a menu
 
@@ -595,6 +636,13 @@ The close button sits above the card, outside it. `variant="bare"` drops the sur
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'A dialog with a footer is now a white sheet in a gray frame, and the actions stand on the frame. Fields inside have a darker edge. The bare footer looks as before. Eight new examples show a dialog at work with our other components.',
+      pr: 35,
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description:

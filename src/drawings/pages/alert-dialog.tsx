@@ -1,5 +1,5 @@
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
-import { Backdrop, Box, Btn, Label, Quiet, Rule, Tap, Text, Window } from '@/drawings/ui';
+import { Backdrop, Btn, Framed, Label, Quiet, Rule, Tap, Text, Window } from '@/drawings/ui';
 
 // It asks before the action happens. Only the answer writes the parts off.
 const loop = 7;
@@ -39,20 +39,20 @@ export const { Hero, Compact } = makeDrawing({
       </Text>
       <g className="alert-dialog-open">
         <Backdrop w={340} h={164} />
-        <Box x={30} y={18} w={280} h={128} look="popup" r={14} />
+        <Framed x={30} y={18} w={280} h={124} sheet={72} />
         <Label x={48} y={44} size={16} className="font-semibold">
           Write off 12 hinges?
         </Label>
         <Quiet x={48} y={70} size={13}>
           They leave the stock count for good.
         </Quiet>
-        <Btn x={126} y={98} w={72}>
+        <Btn x={136} y={102} w={72}>
           Cancel
         </Btn>
-        <Btn x={206} y={98} w={86} look="danger">
+        <Btn x={216} y={102} w={86} look="danger">
           Write off
         </Btn>
-        <Tap x={249} y={116} className="alert-dialog-tap" />
+        <Tap x={259} y={118} className="alert-dialog-tap" />
       </g>
     </Window>
   ),
