@@ -3,10 +3,7 @@ title: Date picker
 description: A date picker opens a calendar from a button, so a form field stays one line tall.
 ---
 
-<Callout label="Not here yet">
-  The live examples write the chosen date with date-fns, and date-fns is not a dependency of this
-  site yet. Until it is, this page shows the code only.
-</Callout>
+<Example name="date-picker-1" scene />
 
 People meet date pickers in forms, wherever a date sits next to other fields, such as a delivery date on an order. A date picker is not a component of its own. It is three parts put together.
 
@@ -211,9 +208,27 @@ Date picker has no props of its own. These are the props on each part that make 
   ]}
 />
 
-## Examples
+## Scenes
 
-Not here yet. Every date picker example writes the date with date-fns. Once date-fns is a dependency of this site, these examples come in: Date range picker, With dropdown navigation, With presets, With input, and Close on select.
+Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
+
+### Due date with shortcuts
+
+Three buttons above the calendar cover the days people pick most. `aria-pressed` marks the one that is chosen.
+
+<Example name="date-picker-2" scene />
+
+### A date typed wrong
+
+People can type the day or open the calendar. `FieldError` says what is wrong, and two buttons offer the days close to it.
+
+<Example name="date-picker-3" scene />
+
+### Plan a visit
+
+The day is one [field](/docs/field) of a form. The footer sums up the visit in one sentence and follows every change.
+
+<Example name="date-picker-4" scene />
 
 ## Resources
 
