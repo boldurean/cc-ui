@@ -16,30 +16,6 @@ import { Button } from '@/registry/default/ui/button';
 import { Separator } from '@/registry/default/ui/separator';
 import { SidebarTrigger } from '@/registry/default/ui/sidebar';
 
-const plotters = import.meta.glob<string>('/src/plotter/*/*.svg', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-
-const firstMatch = (slug: string, patterns: readonly RegExp[]) =>
-  patterns
-    .map((pattern) =>
-      Object.keys(plotters).find(
-        (file) => file.startsWith(`/src/plotter/${slug}/`) && pattern.test(file)
-      )
-    )
-    .find((file) => file !== undefined);
-
-export type Plotter = { compact: string; hero: string };
-
-export const plotterFor = (slug: string): Plotter | undefined => {
-  const compact = firstMatch(slug, [/compact.*anim|anim.*compact/, /anim/]);
-  if (compact === undefined) return undefined;
-  const hero = firstMatch(slug, [/hero\.animated/]) ?? compact;
-  return { compact: plotters[compact] ?? '', hero: plotters[hero] ?? '' };
-};
-
 const copyMarkdown = async (url: string) => {
   const text = await fetch(url).then((response) => response.text());
   await navigator.clipboard.writeText(text);
@@ -132,19 +108,7 @@ export const preloadDrawing = async (slug: string) => {
   await drawings[slug]?.load();
 };
 
-// Not redrawn yet: ink lines from the old set, turned over in dark mode.
-const OldDrawing = ({ compact, hero }: Plotter) => (
-  <picture className="contents">
-    <source media="(min-width: 1024px)" srcSet={hero} />
-    <img
-      src={compact}
-      alt=""
-      className="h-32 w-full object-contain lg:h-56 dark:hue-rotate-180 dark:invert"
-    />
-  </picture>
-);
-
-const Art = ({ slug, plotter }: { slug: string; plotter?: Plotter }) => {
+const Art = ({ slug }: { slug: string }) => {
   const drawing = drawings[slug];
   if (drawing)
     return (
@@ -157,15 +121,14 @@ const Art = ({ slug, plotter }: { slug: string; plotter?: Plotter }) => {
         </div>
       </>
     );
-  if (plotter) return <OldDrawing {...plotter} />;
   return <GlassMark className="size-28 lg:size-42" />;
 };
 
-type HeroProps = { slug: string; title: ReactNode; description?: ReactNode; plotter?: Plotter };
+type HeroProps = { slug: string; title: ReactNode; description?: ReactNode };
 
 /** The header sits on the page itself: the name in ink, and the component drawn beside it in its
  *  own colors (owner, 15 December 2026, Paper boards "Docs header · A Color in the drawing"). */
-export const Hero = ({ slug, title, description, plotter }: HeroProps) => (
+export const Hero = ({ slug, title, description }: HeroProps) => (
   <header className="px-3 pt-4 lg:flex lg:min-h-64 lg:items-center lg:pr-8 lg:pl-10">
     <div className={cn(pageColumn, 'flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12')}>
       {/* In a narrow window the drawing gives way first, so a long title keeps its words whole. */}
@@ -181,7 +144,7 @@ export const Hero = ({ slug, title, description, plotter }: HeroProps) => (
       </div>
       {/* The small drawing also stands in wherever the large one would shrink past reading. */}
       <div className="@container flex w-full max-w-[480px] lg:min-w-0 lg:justify-end">
-        <Art slug={slug} plotter={plotter} />
+        <Art slug={slug} />
       </div>
     </div>
   </header>
