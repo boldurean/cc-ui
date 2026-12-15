@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import { PullLink } from '@/components/docs/changes';
 import { Frame } from '@/registry/default/ui/frame';
 import {
   Table,
@@ -12,6 +13,8 @@ import { cn } from 'cn';
 
 export type PropRow = { name: string; type: string; default?: string; description: ReactNode };
 export type AttributeRow = { name: string; description: ReactNode };
+/** A row of a change log also names the pull request it came with. */
+export type FactRow = AttributeRow & { pr?: number };
 
 // Docs tables are our Table in its card variant inside a Frame. Cells wrap,
 // and on a narrow screen the table keeps its columns and scrolls sideways.
@@ -91,7 +94,7 @@ export const PropsTable = ({ rows }: { rows: readonly PropRow[] }) => (
 );
 
 type TwoColumnsProps = {
-  rows: readonly AttributeRow[];
+  rows: readonly FactRow[];
   columns: readonly [string, string];
   nameClassName: string;
 };
@@ -106,9 +109,18 @@ const TwoColumns = ({ rows, columns, nameClassName }: TwoColumnsProps) => (
       <Head labels={columns} />
       <TableBody>
         {rows.map((row) => (
-          <TableRow key={row.name}>
+          // A change log can hold two changes of one day, each with its own pull request.
+          <TableRow key={`${row.name} ${row.pr ?? ''}`}>
             <TableCell className={cn(wrap, nameClassName)}>{row.name}</TableCell>
-            <TableCell className={cn(wrap, description)}>{row.description}</TableCell>
+            <TableCell className={cn(wrap, description)}>
+              {row.description}
+              {row.pr ? (
+                <>
+                  {' '}
+                  <PullLink pr={row.pr} />
+                </>
+              ) : null}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -124,7 +136,7 @@ export const AttributesTable = ({
 }: AttributesTableProps) => <TwoColumns rows={rows} columns={columns} nameClassName={name} />;
 
 // Plain facts in two columns: specifications, a change log. The first column is words, not code.
-type FactsTableProps = { rows: readonly AttributeRow[]; columns: readonly [string, string] };
+type FactsTableProps = { rows: readonly FactRow[]; columns: readonly [string, string] };
 
 export const FactsTable = ({ rows, columns }: FactsTableProps) => (
   <TwoColumns

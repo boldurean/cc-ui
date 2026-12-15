@@ -18,8 +18,9 @@ import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
 import type { ResourceGroup } from '@/components/docs/kit/sections';
 import { exampleSource, snippetSource, toInstallCode } from '@/components/docs/kit/sources';
-import type { AttributeRow, PropRow } from '@/components/docs/kit/tables';
+import type { AttributeRow, FactRow, PropRow } from '@/components/docs/kit/tables';
 import { absoluteUrl } from '@/lib/meta';
+import { pullUrl } from '@/lib/shared';
 import themeCss from '@/registry/default/styles/cc.css?raw';
 
 const inline = async (node: ReactNode) => (await md`${node}`).trim();
@@ -89,10 +90,29 @@ const AttributesTable = ({ rows, columns = ['Attribute', 'When it is there'] }: 
   return twoColumns(rows, columns, code);
 };
 
+const pullLink = (pr: number | string) => `[#${pr}](${pullUrl(pr)})`;
+
 // Facts are words, so the first column stays plain.
-const FactsTable = ({ rows, columns = ['', ''] }: TwoColumnProps) => {
+type FactsProps = { rows: readonly FactRow[]; columns?: readonly [string, string] };
+
+const FactsTable = ({ rows, columns = ['', ''] }: FactsProps) => {
   asMarkdown();
-  return twoColumns(rows, columns, (text) => text);
+  const facts = rows.map(({ pr, name, description }) => ({
+    name,
+    description: pr ? (
+      <>
+        {description} {pullLink(pr)}
+      </>
+    ) : (
+      description
+    ),
+  }));
+  return twoColumns(facts, columns, (text) => text);
+};
+
+const PullLink = ({ pr }: { pr: number | string }) => {
+  asMarkdown();
+  return pullLink(pr);
 };
 
 const PrimitivesTable = () => AttributesTable({ rows: partRows, columns: partColumns });
@@ -192,7 +212,8 @@ const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
   );
 };
 
-// Mounted on a page only so its live examples work. Nothing for an agent to read.
+// Mounted on a page only for people: live examples, or what is new to this reader. Nothing for an
+// agent to read.
 const LiveOnly = () => {
   asMarkdown();
   return '';
@@ -219,6 +240,9 @@ export const markdownComponents = {
   Step,
   Palette,
   Roles,
+  PullLink,
+  LastVisit: LiveOnly,
+  NewMark: LiveOnly,
   ToastProvider: LiveOnly,
   AnchoredToastProvider: LiveOnly,
 };
