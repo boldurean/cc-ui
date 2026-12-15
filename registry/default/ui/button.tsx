@@ -17,7 +17,8 @@ export const buttonVariants = cva(
     'before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]',
     'pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
-    'disabled:pointer-events-none disabled:opacity-64',
+    // data-disabled is the look of a button that is off but keeps its focus, so a tooltip can say why.
+    'disabled:pointer-events-none disabled:opacity-64 data-disabled:opacity-64',
     // Loading hides the icon and label with opacity, not visibility: hidden. Opacity keeps them in
     // the accessibility tree, so a screen reader still reads "Save, button, dimmed" while it runs.
     'data-loading:select-none data-loading:*:data-[slot=button-icon]:opacity-0 data-loading:*:data-[slot=button-label]:opacity-0',
