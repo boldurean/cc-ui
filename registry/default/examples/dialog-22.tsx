@@ -239,7 +239,7 @@ const SettingsForm = ({ saved, onSave }: { saved: Settings; onSave: (next: Setti
             <DialogTitle className="max-sm:leading-tight">{title}</DialogTitle>
           </DialogHeader>
           <DialogPanel>
-            <TabsPrimitive.Panel className="outline-none" value={section}>
+            <TabsPrimitive.Panel className="outline-none data-ending-style:hidden" value={section}>
               <Part
                 onChange={(changes) => setSettings((current) => ({ ...current, ...changes }))}
                 settings={settings}
