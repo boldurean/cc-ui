@@ -71,6 +71,12 @@ export const previewClasses: Partial<Record<string, string>> = {
     '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
   'card-18':
     '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-19':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-20':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
+  'card-21':
+    '**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center',
   'combobox-1': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'combobox-2': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'combobox-3': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
