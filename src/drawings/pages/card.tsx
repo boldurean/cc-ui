@@ -1,5 +1,5 @@
 import { makeDrawing, Note, shown } from '@/drawings/kit';
-import { Box, Btn, Field, Label, Quiet, Ring, Rule, Typed } from '@/drawings/ui';
+import { Btn, Field, Framed, Label, Quiet, Ring, Typed } from '@/drawings/ui';
 
 // Everything inside belongs to one thing: what it is, what it needs and the action that ends it.
 const loop = 7;
@@ -18,7 +18,7 @@ export const { Hero, Compact } = makeDrawing({
   },
   part: (
     <>
-      <Box x={0} y={0} w={290} h={178} r={14} look="card" />
+      <Framed x={0} y={0} w={290} h={178} sheet={132} />
       <Label x={20} y={26} size={16} className="font-semibold">
         Create project
       </Label>
@@ -40,8 +40,7 @@ export const { Hero, Compact } = makeDrawing({
           Dock 4 lighting
         </Typed>
       </g>
-      <Rule d="M0 135.5h290" />
-      <Btn x={200} y={142} w={70} h={30} look="main">
+      <Btn x={212} y={141} w={70} h={30} look="main">
         Create
       </Btn>
     </>

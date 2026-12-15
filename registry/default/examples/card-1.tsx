@@ -30,7 +30,7 @@ const frameworkOptions = [
 
 export function Card1() {
   return (
-    <Card className="w-full max-w-xs">
+    <Card className="w-full max-w-82">
       <CardHeader>
         <CardTitle>Create project</CardTitle>
         <CardDescription>Deploy your new project in one-click.</CardDescription>
@@ -62,10 +62,10 @@ export function Card1() {
         </Form>
       </CardPanel>
       <CardFooter>
-        <div className="flex gap-1 text-muted-foreground text-xs">
-          <CircleAlertIcon className="size-3 h-lh shrink-0" />
-          <p>This will take a few seconds to complete.</p>
-        </div>
+        <CardDescription className="flex gap-1.5">
+          <CircleAlertIcon aria-hidden="true" className="size-3.5 h-lh shrink-0" />
+          This will take a few seconds to complete.
+        </CardDescription>
       </CardFooter>
     </Card>
   );

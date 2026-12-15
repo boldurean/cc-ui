@@ -9,9 +9,9 @@ People meet cards on dashboards, on settings pages and around small forms that s
 
 - **Header.** A title, a description and an optional action in the top-right corner.
 - **Panel.** The content. A form, a list, a few numbers.
-- **Footer.** The action that finishes the task, or a note about what happens next.
+- **Footer.** The action that finishes the task, or a note about what happens next. It stands on the gray frame, below the white sheet.
 
-A second layout, the card frame, puts a tinted frame with its own header around one or more cards.
+A second layout, the card frame, puts one gray frame with its own header around one or more cards.
 
 ## Best practices
 
@@ -19,13 +19,13 @@ A second layout, the card frame, puts a tinted frame with its own header around 
 
 **Use a table for many records of one kind.** Thirty orders read faster as rows than as thirty cards, because people scan a column from top to bottom. Keep cards for a few subjects of different kinds, and put long lists in a [table](/docs/table).
 
-**Group cards in a frame, never in another card.** A card inside a card draws a second edge and a second shadow, and people lose track of which level they are on. A card frame removes the inner shadows and lines up the corners, so the group reads as one object.
+**Group cards in a frame, never in another card.** A card inside a card draws a second gray frame, and people lose track of which level they are on. In a card frame the cards give up their own, so the group reads as one object.
 
 **Don't wrap a whole page in a card.** A card tells people that a few things belong together. One that fills the page groups nothing, and only draws an edge around everything.
 
 **Put the card's main action where people finish.** A form ends with its submit button at the bottom of the panel or in the footer. An action on the whole card, such as Add or Edit, goes in the header action, where people look for it before they start.
 
-**Keep the edge and the shadow as they are.** The card is already lifted from the page by a 1 px edge and a soft shadow. A heavier shadow or a colored edge makes every card on the page compete for the eye.
+**Keep the frame as it is.** The gray frame already sets the card apart from the page. A shadow or a colored edge makes every card on the page compete for the eye.
 
 ## Content
 
@@ -42,27 +42,34 @@ The header is read first. It should tell people what the card is about before th
 
 **Use the footer note to set expectations.** If the action takes time or cannot be undone, say so next to it, as in This will take a few seconds to complete.
 
+<Callout tone="developer">
+  Write the note in a `CardDescription` inside `CardFooter`. It lines up with the content above and
+  takes the free width, so the buttons stay on the right.
+</Callout>
+
 ## Variants
 
 A card has no variant prop. It comes in two layouts.
 
-- **Card.** One gray surface with a 1 px edge and a soft shadow, so white fields and buttons stand on it as plates. The default for a single subject.
-- **Card frame.** A tinted frame with a header, around one or more cards. Use it when several cards belong together, or around a table, where the frame's header names the list and holds its action.
+- **Card.** A white sheet in a gray frame, as in a [dialog](/docs/dialog). The content lies on the sheet, the actions stand on the frame. The default for a single subject.
+- **Card frame.** The same gray frame with a header of its own, around one or more cards. Use it when several cards belong together, or around a table, where the frame's header names the list and holds its action.
 
 ## Behavior
 
 A card adjusts its own spacing, so people see clear sections without extra lines.
 
-**Close the gap between parts, keep the edges wide.** The outer padding is 24 px. Between header, panel and footer the gap drops to 16 px, so the parts read as one block inside a generous edge.
+**Close the gap between parts, keep the edges wide.** The content starts 20 px from the edge of the card. Between the header and the panel the gap drops to 14 px, so the two read as one block.
+
+**Let the footer change the color, not draw a line.** The sheet ends in round corners and the footer goes on in gray. Buttons sit 8 px from every edge, so their corners follow the corners of the card.
 
 <Callout tone="developer">
-  Add `border-b` to `CardHeader` or `border-t` to `CardFooter` to draw a line between sections. The
-  panel then keeps its full padding on that side, so the line gets room around it.
+  Add `border-b` to `CardHeader` to draw a line under it, from edge to edge. The panel then keeps
+  its full padding on that side, so the line gets room around it.
 </Callout>
 
 **Keep the header action in its corner.** `CardAction` sits in the top-right and spans the title and the description, so it stays in the same place however long the description runs.
 
-**Line up corners in a frame.** Cards in a card frame lose their own shadow and light edge, and take the frame's edge instead. The last card shares the frame's 18 px bottom corners. Where a card meets the frame's header or another card, its corners drop to 14 px.
+**Line up corners in a frame.** Cards in a card frame drop their own frame and lie on the shared one, 4 px from its edge and 4 px from each other. Their corners take 13 px, so they run parallel to the 18 px corners of the frame.
 
 **Keep the card in place while it loads.** An empty gap looks broken, and the page jumps when the card arrives. Show the card and its title at once, with a [skeleton](/docs/skeleton) where the content will be.
 
@@ -73,25 +80,27 @@ A card adjusts its own spacing, so people see clear sections without extra lines
   rows={[
     {
       name: 'Radius',
-      description: '18 px (radius-2xl). In a frame, inner corners are 14 px (radius-xl).',
+      description:
+        '18 px (radius-2xl) outside, 13 px for the white sheet and for cards in a frame.',
     },
     {
       name: 'Padding',
-      description: '24 px on every side. 16 px between header, panel and footer.',
+      description:
+        '20 px from the edge of the card, 14 px between header and panel. 8 px around the buttons in the footer.',
     },
     {
-      name: 'Edge',
+      name: 'Frame',
       description:
-        '1 px border, a soft shadow at 5% and a bottom edge 4% darker. In dark mode a top edge of white at 6%.',
+        '4 px wide, the background mixed with 8% of the text color, 7% in dark mode. A 1 px border around it, no shadow.',
     },
     {
       name: 'Title',
-      description: '18 px, semibold, line height 1. Description 14 px in the muted color.',
+      description: '16 px, semibold, line height 20 px. Description 14 px in the muted color.',
     },
     {
       name: 'Card frame',
       description:
-        'The muted color at 72% behind the cards. Header 16 px top and bottom, 24 px sides, title 14 px semibold.',
+        'The same gray behind the cards. Header 12 px top and bottom, 16 px sides, title 14 px semibold.',
     },
   ]}
 />
@@ -189,7 +198,7 @@ Every part renders a `<div>` with the Base UI `useRender` hook, so each one take
 
 ### Card
 
-The surface. Rounded 18 px, with the edge, the shadow and the card colors.
+The white sheet and the gray frame around it. Rounded 18 px.
 
 ### CardHeader
 
@@ -197,15 +206,15 @@ The top section. Holds `CardTitle`, `CardDescription` and an optional `CardActio
 
 ### CardTitle
 
-The title. 18 px semibold.
+The title. 16 px semibold.
 
 ### CardDescription
 
-One sentence under the title, in the muted color.
+One sentence under the title, in the muted color. Inside `CardFooter` it is the note next to the buttons.
 
 ### CardAction
 
-An action in the header's top-right. It spans the title and the description.
+An action in the header's top-right. It spans the title and the description. Without a description it is centered on the title.
 
 ### CardPanel
 
@@ -213,11 +222,11 @@ The content area. Also exported as `CardContent`, for code that comes from shadc
 
 ### CardFooter
 
-The bottom section, a row with its items centered vertically.
+The bottom section on the gray frame, a row with its items centered vertically and 8 px around them.
 
 ### CardFrame
 
-A tinted frame around a header and one or more cards. It removes the cards' own shadow and lines up their corners. A table with `variant="card"` fits inside it too.
+A gray frame around a header and one or more cards. It removes the cards' own frames and lines up their corners. A table with `variant="card"` fits inside it too.
 
 ### CardFrameHeader
 
@@ -251,6 +260,104 @@ The frame's bottom section, under the cards.
   ]}
 />
 
+## Examples
+
+Every example is one subject from a working day. Most of them mix the card with our other components.
+
+### A number and its change
+
+Where the number was a month ago sits in the footer, so the card stays calm.
+
+<Example name="card-2" />
+
+### One bar, three answers
+
+The bar shows the split at a glance, the list below gives the exact numbers.
+
+<Example name="card-3" />
+
+### What needs you first
+
+A short list inside a card. Thin lines part the rows, and the badge turns red when time runs out.
+
+<Example name="card-4" />
+
+### How full, and until when
+
+The footer says what happens next, and holds the one thing people can do about it.
+
+<Example name="card-5" />
+
+### An order on its way
+
+A gray plate inside the card holds the facts people look for.
+
+<Example name="card-6" />
+
+### Someone waits for an answer
+
+Two answers of the same width. The main one is last.
+
+<Example name="card-7" />
+
+### A place and who runs it
+
+The person to call stands in the footer, next to the button that calls them.
+
+<Example name="card-8" />
+
+### A person at work
+
+<Example name="card-9" />
+
+### Spend against a budget
+
+Month and Year change the numbers in place.
+
+<Example name="card-10" />
+
+### How good a supplier is
+
+Each score is a [meter](/docs/meter) of its own, so screen readers hear its name and value.
+
+<Example name="card-11" />
+
+### A bill to pay
+
+<Example name="card-12" />
+
+### The day in stops
+
+<Example name="card-13" />
+
+### A job for a few people
+
+Check a shelf, and the count in the footer follows.
+
+<Example name="card-14" />
+
+### Is everything running
+
+Only the row that needs people has a button.
+
+<Example name="card-15" />
+
+### A part to add
+
+The picture is the first child of the card. The number and the button share the footer.
+
+<Example name="card-16" />
+
+### A choice with its price
+
+<Example name="card-17" />
+
+### Several cards in one frame
+
+The frame holds the title and the action. The cards inside give up their own frame and lie on this one.
+
+<Example name="card-18" />
+
 ## Resources
 
 <Resources
@@ -280,6 +387,13 @@ The frame's bottom section, under the cards.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '15 December 2026',
+      description:
+        'A new look: a white sheet in a gray frame, with the footer on the frame, as in a dialog. Padding is 20 px and the title 16 px. Put a footer note into CardDescription, so that it lines up with the content. Seventeen new examples.',
+      pr: 38,
+      notify: true,
+    },
     {
       name: '10 December 2026',
       description: 'First release: Card and its parts, and the CardFrame layout.',
