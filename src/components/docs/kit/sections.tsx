@@ -15,8 +15,8 @@ export type ResourceGroup = { title: string; links: readonly ResourceLink[] };
 
 const isExternal = (href: string) => href.startsWith('http');
 
-const linkClassName =
-  'rounded-sm text-foreground underline decoration-foreground/32 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring';
+export const linkClassName =
+  'rounded-sm text-docs-ink underline decoration-docs-ink/32 underline-offset-4 outline-none hover:decoration-docs-ink focus-visible:ring-2 focus-visible:ring-ring';
 
 // A link with a source names an API symbol, so it is set in code type, as Apple does.
 const ResourceItem = ({ label, href, source }: ResourceLink) => (

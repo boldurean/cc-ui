@@ -21,10 +21,11 @@ describe('brand mark', () => {
     );
   });
 
-  it('draws both inks, so the tab icon reads on a light or a dark tab bar', () => {
+  it('draws white dots on one Cobalt tile, for light and dark tab bars alike', () => {
     const svg = markSvg(restOpacity);
-    expect(svg).toContain('prefers-color-scheme:dark');
-    expect(svg.match(/<circle/g)).toHaveLength(6);
+    expect(svg).toContain('stop-color="#0d21a0"');
+    expect(svg).not.toContain('@media');
+    expect(svg.match(/<circle fill="#fff"/g)).toHaveLength(6);
     expect(svg).toContain('fill-opacity="0.4"');
   });
 
@@ -34,11 +35,5 @@ describe('brand mark', () => {
 
   it('matches the still icon file the site serves', () => {
     expect(readFileSync('public/favicon.svg', 'utf8')).toBe(markSvg(restOpacity));
-  });
-
-  it('draws a dark tile for light pages and a light tile for dark ones', () => {
-    expect(markSvg(restOpacity, 'light')).toContain('.t{fill:#2a2a2b}');
-    expect(markSvg(restOpacity, 'light')).not.toContain('@media');
-    expect(markSvg(restOpacity, 'dark')).toContain('.t{fill:#eff1f4}');
   });
 });

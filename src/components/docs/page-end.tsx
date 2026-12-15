@@ -39,11 +39,11 @@ const UpNext = ({ item, section }: { item: Item; section?: ReactNode }) => (
         Up next
         {section ? <> · {section}</> : null}
       </span>
-      <span className="truncate text-[17px] leading-[22px] font-medium text-foreground">
+      <span className="truncate text-[17px] leading-[22px] font-medium text-docs-ink">
         {item.name}
       </span>
     </span>
-    {icon('M4 10h12M11 5l5 5-5 5', 'size-5 text-foreground')}
+    {icon('M4 10h12M11 5l5 5-5 5', 'size-5 text-docs-ink')}
   </Link>
 );
 
