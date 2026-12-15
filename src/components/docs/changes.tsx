@@ -38,10 +38,11 @@ export const LastVisit = () => {
   );
 };
 
-/** Stands before a change the reader has not seen yet. */
+/** Stands before a change the reader has not seen yet. Jade, as a Cobalt one melts into the link
+ *  right after it. */
 export const NewMark = ({ id }: { id: string }) =>
   newIds(useLastRead()).includes(id) ? (
-    <Badge variant="cobalt" className="mr-1.5 align-[0.1em]">
+    <Badge variant="jade" className="mr-1.5 align-[0.1em]">
       New
     </Badge>
   ) : null;
