@@ -11,9 +11,11 @@ import { Loader } from '@/registry/default/ui/loader';
 export const buttonVariants = cva(
   [
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border font-medium text-base outline-none sm:text-sm',
-    // Pressing shrinks the button to 97%, so it feels pushed in. Links stay still.
+    // Pressing shrinks the button to 97%, so it feels pushed in. Links stay still, and so does a button
+    // that opens a popup next to itself: the popup takes its width and its place from the button, so it
+    // would open too narrow and grow. A dialog, a sheet or a drawer stands on its own and changes nothing.
     'transition-[box-shadow,scale] duration-100 ease-out motion-reduce:transition-none [-webkit-tap-highlight-color:transparent]',
-    'active:not-data-disabled:not-data-loading:scale-[0.97]',
+    'active:not-data-disabled:not-data-loading:not-[[aria-haspopup]:not([data-slot$=dialog-trigger],[data-slot=sheet-trigger],[data-slot=drawer-trigger])]:scale-[0.97]',
     'before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]',
     'pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
@@ -38,7 +40,7 @@ export const buttonVariants = cva(
           'border-input bg-popover not-dark:bg-clip-padding text-destructive-foreground shadow-xs/5 not-disabled:not-active:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/4%)] hover:border-destructive/32 hover:bg-destructive/4 data-pressed:border-destructive/32 data-pressed:bg-destructive/4 *:data-[slot=button-loading-indicator]:text-foreground dark:bg-input/32 dark:not-disabled:before:shadow-[0_-1px_--theme(--color-white/2%)] dark:not-disabled:not-active:not-data-pressed:before:shadow-[0_-1px_--theme(--color-white/6%)] [:disabled,:active,[data-pressed]]:shadow-none',
         ghost:
           'border-transparent text-foreground hover:bg-accent data-pressed:bg-accent *:data-[slot=button-loading-indicator]:text-foreground',
-        link: 'border-transparent text-foreground underline-offset-4 hover:underline data-pressed:underline active:not-data-disabled:not-data-loading:scale-100 *:data-[slot=button-loading-indicator]:text-foreground',
+        link: 'border-transparent text-foreground underline-offset-4 hover:underline data-pressed:underline active:not-data-disabled:not-data-loading:not-[[aria-haspopup]:not([data-slot$=dialog-trigger],[data-slot=sheet-trigger],[data-slot=drawer-trigger])]:scale-100 *:data-[slot=button-loading-indicator]:text-foreground',
         outline:
           'border-input bg-popover not-dark:bg-clip-padding text-foreground shadow-xs/5 not-disabled:not-active:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/4%)] hover:bg-accent/50 data-pressed:bg-accent/50 *:data-[slot=button-loading-indicator]:text-foreground dark:bg-input/32 dark:data-pressed:bg-input/64 dark:hover:bg-input/64 dark:not-disabled:before:shadow-[0_-1px_--theme(--color-white/2%)] dark:not-disabled:not-active:not-data-pressed:before:shadow-[0_-1px_--theme(--color-white/6%)] [:disabled,:active,[data-pressed]]:shadow-none',
         secondary:

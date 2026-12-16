@@ -43,3 +43,23 @@ describe('button that is off but keeps its focus', () => {
     expect(markup()).not.toContain(' disabled=""');
   });
 });
+
+describe('button on a press', () => {
+  const classesOf = (props: object) =>
+    renderToStaticMarkup(createElement(Button, props, 'Open')).replaceAll('&gt;', '>');
+
+  it('shrinks', () => {
+    expect(classesOf({})).toContain('scale-[0.97]');
+  });
+
+  it('keeps its size as a link, so both variants spell the condition the same way', () => {
+    expect(classesOf({ variant: 'link' })).not.toContain('scale-[0.97]');
+    expect(classesOf({ variant: 'link' })).toContain('scale-100');
+  });
+
+  it('keeps its size when it opens a popup next to itself, but not for a dialog', () => {
+    expect(classesOf({})).toContain(
+      'not-[[aria-haspopup]:not([data-slot$=dialog-trigger],[data-slot=sheet-trigger],[data-slot=drawer-trigger])]:scale-[0.97]'
+    );
+  });
+});
