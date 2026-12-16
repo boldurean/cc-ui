@@ -83,7 +83,7 @@ const RequestRow = ({ request, answer, onAnswer }: RowProps) => (
       ) : (
         <div className="flex gap-1.5">
           <Button onClick={() => onAnswer('Declined')} size="sm" variant="outline">
-            No
+            Decline
           </Button>
           <Button onClick={() => onAnswer('Approved')} size="sm">
             Approve

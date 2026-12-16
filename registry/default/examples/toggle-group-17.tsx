@@ -235,6 +235,7 @@ const UndoButton = ({ disabled, onUndo }: { disabled: boolean; onUndo: () => voi
           aria-label="Undo"
           className="bg-background shadow-md/10 dark:bg-background"
           disabled={disabled}
+          focusableWhenDisabled
           onClick={onUndo}
           size="icon"
           variant="outline"
