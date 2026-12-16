@@ -76,13 +76,7 @@ type RestFieldProps = {
 const RestField = ({ label, value, filled, onChange }: RestFieldProps) => (
   <Field>
     <FieldLabel>{label}</FieldLabel>
-    <Input
-      autoComplete="off"
-      className={filled ? 'bg-muted dark:bg-muted' : undefined}
-      onValueChange={onChange}
-      readOnly={filled}
-      value={value}
-    />
+    <Input autoComplete="off" onValueChange={onChange} readOnly={filled} value={value} />
   </Field>
 );
 

@@ -100,6 +100,8 @@ An input group should feel like one field. People press anywhere on it and type.
 
 **Dim the whole group when the control is off.** A disabled input fades the frame, the addons and all, to 64%.
 
+**Flatten the whole group when people can only read it.** With a read-only input the group is a quiet gray plate without an edge or a shadow, and a copy button in it still works.
+
 **Grow on small screens.** Below 640 px the control is one step taller, icons grow from 16 to 18 px, and the text grows to 16 px, so iOS never zooms the page.
 
 ### Specifications
@@ -129,6 +131,10 @@ An input group should feel like one field. People press anywhere on it and type.
     { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
     { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
     { name: 'Disabled', description: 'Opacity 64% on the whole group.' },
+    {
+      name: 'Read only',
+      description: 'Muted ground, no edge and no shadow, the text in full ink.',
+    },
   ]}
 />
 
@@ -313,6 +319,10 @@ Not here yet. The example copies the value with a `useCopyToClipboard` hook, and
 
 <Example name="input-group-15" />
 
+### Read only
+
+<Example name="input-group-32" />
+
 ### Loading
 
 <Example name="input-group-16" />
@@ -346,6 +356,13 @@ Not here yet. The example copies the value with a `useCopyToClipboard` hook, and
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'With a read-only input or textarea inside, the whole group is a flat gray plate now, without an edge or a shadow.',
+      pr: 57,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Nine new scenes. They are sorted by task now.',

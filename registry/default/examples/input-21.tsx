@@ -47,7 +47,7 @@ export function Input21() {
         <Field>
           <FieldLabel>Tracking link</FieldLabel>
           <div className="flex w-full gap-2 @max-sm:flex-col">
-            <InputGroup className="bg-muted">
+            <InputGroup>
               <InputGroupInput
                 onFocus={(event) => event.currentTarget.select()}
                 readOnly

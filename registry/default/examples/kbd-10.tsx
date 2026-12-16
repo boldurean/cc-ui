@@ -79,9 +79,9 @@ const KeyField = ({ letter, onPick }: PickProps) => {
         <InputGroupInput
           autoComplete="off"
           className="*:text-transparent selection:bg-transparent selection:text-transparent"
+          inputMode="none"
           onKeyDown={handleKeyDown}
           placeholder="e.g. ⌥ P"
-          readOnly
           ref={input}
           value={letter === null ? '' : `⌥ ${letter}`}
         />
