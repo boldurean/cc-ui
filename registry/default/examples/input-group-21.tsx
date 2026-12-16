@@ -29,9 +29,10 @@ const rights = [
   { label: 'Can edit', note: 'People can change the order', value: 'edit' },
 ];
 
-// The group draws the border, so the trigger only keeps the line between the two parts.
+// The link is read only, so the group is a flat plate. The trigger stands on it as a part of its own,
+// because people can change it.
 const triggerClassName =
-  'order-last min-h-0 w-fit min-w-0 shrink-0 self-stretch rounded-s-none border-0 border-s bg-transparent font-medium shadow-none before:hidden sm:min-h-0 dark:bg-transparent';
+  'order-last -m-px min-h-0 w-fit min-w-0 shrink-0 self-stretch rounded-s-none font-medium sm:min-h-0';
 
 const ShareField = () => {
   const id = useId();

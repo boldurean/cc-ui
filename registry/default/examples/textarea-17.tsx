@@ -61,7 +61,7 @@ export function Textarea17() {
         <SaveState isSaving={isSaving} />
       </FrameHeader>
       {/* The panel is the box of the textarea, so the focus ring goes around the panel. */}
-      <FramePanel className="p-0 ring-ring/24 transition-shadow has-focus-visible:border-ring has-focus-visible:ring-[3px]">
+      <FramePanel className="p-0 ring-ring/24 transition-shadow has-focus-visible:border-ring has-focus-visible:ring-[3px] has-[[readonly]]:not-has-focus-visible:border-transparent has-[[readonly]]:bg-transparent has-[[readonly]]:shadow-none has-[[readonly]]:before:hidden">
         <Textarea
           aria-labelledby="visit-notes"
           className="grid rounded-[inherit] text-base sm:text-sm *:[textarea]:resize-none *:[textarea]:p-4"

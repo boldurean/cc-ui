@@ -68,11 +68,7 @@ export function Textarea19() {
           <FieldDescription>Closed, so read only</FieldDescription>
         </div>
         {/* Read only, not disabled: the words keep their full ink and can still be picked. */}
-        <Textarea
-          className="bg-muted shadow-none before:hidden dark:bg-muted"
-          readOnly
-          value={note}
-        />
+        <Textarea readOnly value={note} />
       </Field>
       <Foot />
     </div>
