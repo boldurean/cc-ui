@@ -113,6 +113,11 @@ A combobox should feel like a list that comes to meet people. It filters on ever
       description: '28 px square, 32 px below 640 px. Touch hit area at least 44 × 44 px.',
     },
     { name: 'Disabled', description: 'Opacity 64% on the whole input.' },
+    {
+      name: 'Read only',
+      description:
+        'Muted ground, no edge and no shadow. Chips turn white and lose their button, and the clear button goes away.',
+    },
   ]}
 />
 
@@ -370,7 +375,8 @@ The root. It renders nothing and holds the value, the text and the open state. I
       name: 'readOnly',
       type: 'boolean',
       default: 'false',
-      description: 'Shows the value but ignores typing and picks.',
+      description:
+        'Shows the value but ignores typing and picks. Draws the flat plate, without the buttons that clear or remove.',
     },
     {
       name: 'required',
@@ -650,6 +656,10 @@ A line shown only when nothing matches, and a status line, such as 12 sites, tha
 
 <Example name="combobox-2" />
 
+### Read only
+
+<Example name="combobox-35" />
+
 ### Small size
 
 <Example name="combobox-3" />
@@ -770,6 +780,13 @@ Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'A read-only combobox with chips is a flat gray plate now, like one with a single value. The buttons that clear or remove a pick go away, because they did nothing.',
+      pr: 58,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Ten new scenes. They are sorted by task now.',

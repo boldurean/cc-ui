@@ -100,6 +100,11 @@ A select should feel like a native menu. It opens where people look and closes a
     },
     { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
     { name: 'Disabled', description: 'Opacity 64%.' },
+    {
+      name: 'Read only',
+      description:
+        'Muted ground, no edge and no shadow, the value in full ink. The arrows stay, because the list still opens.',
+    },
   ]}
 />
 
@@ -279,7 +284,8 @@ The root. It renders nothing and holds the value and the open state. It is the B
       name: 'readOnly',
       type: 'boolean',
       default: 'false',
-      description: 'Shows the value but does not open.',
+      description:
+        'Draws the flat plate. The list still opens, so people can look through it, but a pick changes nothing.',
     },
     {
       name: 'required',
@@ -499,6 +505,12 @@ For a label that screen readers announce and a message when the value is wrong, 
 
 <Example name="select-4" />
 
+### Read only
+
+The list still opens, so people can see what else there is. A press on an item changes nothing.
+
+<Example name="select-39" />
+
 ### Under the trigger
 
 <Example name="select-5" />
@@ -572,6 +584,13 @@ For a label that screen readers announce and a message when the value is wrong, 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'A read-only select is a flat gray plate now, without an edge or a shadow. Its list opens as before, so people can look through it, but a pick changes nothing. The guide said that it does not open, which was wrong.',
+      pr: 58,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Nine new scenes. They are sorted by task now.',
