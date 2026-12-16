@@ -5,6 +5,8 @@ description: Switch at work, in small pieces of real screens that are ready to c
 
 <Scenes>
 
+<Task title="Set up" about="One line per setting, and each says what it does">
+
 <Scene name="switch-7">
 
 ### A setting with text
@@ -21,19 +23,11 @@ One switch per channel in a [frame](/docs/frame). The line under each name says 
 
 </Scene>
 
-<Scene name="switch-9">
+<Scene name="switch-12">
 
-### Locked by the lead
+### A parent and children
 
-A `disabled` switch still shows its state. The card says who locked it, why, and when it opens again.
-
-</Scene>
-
-<Scene name="switch-10">
-
-### Off with a warning
-
-While the alarm is off, an [alert](/docs/alert) says what can go wrong. The line below tells when it turns back on.
+When the parent is off, `disabled` on each `Field` makes the children quiet. Their choices come back when the parent is on again.
 
 </Scene>
 
@@ -45,12 +39,94 @@ There is no Save button. The word Saved appears next to the switch that changed 
 
 </Scene>
 
-<Scene name="switch-12">
+</Task>
 
-### A parent and children
+<Task title="See the effect" about="Flip it and watch what changes">
 
-When the parent is off, `disabled` on each `Field` makes the children quiet. Their choices come back when the parent is on again.
+<Scene name="switch-13" wide>
+
+### Take a server out of service
+
+The switch pulls the server out of the rack in the same moment. `FieldDescription` says since when, and what happens to new tickets.
 
 </Scene>
+
+<Scene name="switch-14">
+
+### Let stock refill itself
+
+The line shows what the switch does to the stock. Without it, the day the shelf is empty takes the place of the refill.
+
+</Scene>
+
+<Scene name="switch-15">
+
+### Wait for the other side
+
+The switch flips at once and stays `readOnly` until Bristol answers. The [loader](/docs/paper-loader) runs on the line between the two rooms.
+
+</Scene>
+
+<Scene name="switch-19" wide>
+
+### Who is on call
+
+One switch per person. The bar next to it shows the nights, and the title bar counts the people.
+
+</Scene>
+
+<Scene name="switch-18" wide>
+
+### Keep the gate open longer
+
+One switch moves the end of the day from 18:00 to 20:00. The order below says when the truck can come.
+
+</Scene>
+
+</Task>
+
+<Task title="Stay safe" about="Ask first, warn, or offer a way back">
+
+<Scene name="switch-17">
+
+### Ask before it goes off
+
+`onCheckedChange` opens an [alert dialog](/docs/alert-dialog) and the switch stays on until people answer. Turning it on needs no question.
+
+</Scene>
+
+<Scene name="switch-16">
+
+### Take a mistake back
+
+Lights are easy to turn on again, so nobody has to answer a question. The footer names the last room and offers Undo.
+
+</Scene>
+
+<Scene name="switch-10">
+
+### Off with a warning
+
+While the alarm is off, an [alert](/docs/alert) says what can go wrong. The line below tells when it turns back on.
+
+</Scene>
+
+<Scene name="switch-9">
+
+### Locked by the lead
+
+A `disabled` switch still shows its state. The card says who locked it, why, and when it opens again.
+
+</Scene>
+
+<Scene name="switch-20" wide>
+
+### Settings that can hurt
+
+A red edge keeps these apart from the calm settings. Each asks in an [alert dialog](/docs/alert-dialog) before it turns on, and goes off at once.
+
+</Scene>
+
+</Task>
 
 </Scenes>

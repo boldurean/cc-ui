@@ -5,27 +5,13 @@ description: Skeleton at work, in small pieces of real screens that are ready to
 
 <Scenes>
 
+<Task title="Open" about="One thing with all its details">
+
 <Scene name="skeleton-3">
 
 ### An order card
 
 The [card](/docs/card) is real, only its content is a `Skeleton`. `aria-busy` marks it, and a hidden `output` beside it tells a screen reader what is on its way.
-
-</Scene>
-
-<Scene name="skeleton-4">
-
-### A list of people
-
-Every row fades a little more, so the list reads as one that goes on. Bars of different widths look like names.
-
-</Scene>
-
-<Scene name="skeleton-5">
-
-### Title already there
-
-Show what you know right away, here the site and the way back. Only the part that still loads has `aria-busy`.
 
 </Scene>
 
@@ -37,11 +23,19 @@ Each `Skeleton` is as tall as the field or the button it stands for, so nothing 
 
 </Scene>
 
-<Scene name="skeleton-7">
+<Scene name="skeleton-9" wide>
 
-### A chart
+### A side panel
 
-Pale bars keep the place of the chart. A mask in `className` lets them fade toward the ground line.
+The name and the place are known, so the [card](/docs/card) shows them at once. Pick another device, and only its picture and its facts are a `Skeleton`.
+
+</Scene>
+
+<Scene name="skeleton-5">
+
+### Title already there
+
+Show what you know right away, here the site and the way back. Only the part that still loads has `aria-busy`.
 
 </Scene>
 
@@ -52,5 +46,71 @@ Pale bars keep the place of the chart. A mask in `className` lets them fade towa
 The card keeps its size while it loads. Load it again to see the part take the place of its `Skeleton`.
 
 </Scene>
+
+</Task>
+
+<Task title="Look through" about="Every row keeps its place">
+
+<Scene name="skeleton-12" wide>
+
+### A table of tickets
+
+The head of the [table](/docs/table) stays, and `table-fixed` keeps the columns where they are. Pick another view to see the rows load.
+
+</Scene>
+
+<Scene name="skeleton-10">
+
+### Search results
+
+Five rows of `Skeleton` under the [input group](/docs/input-group), as tall as the answers. Type another word to see them again.
+
+</Scene>
+
+<Scene name="skeleton-4">
+
+### A list of people
+
+Every row fades a little more, so the list reads as one that goes on. Bars of different widths look like names.
+
+</Scene>
+
+</Task>
+
+<Task title="Keep up" about="What is ready comes first">
+
+<Scene name="skeleton-13" wide>
+
+### Numbers on top
+
+Each [card](/docs/card) has its own `aria-busy`. A number that is ready doesn't wait for the slow ones.
+
+</Scene>
+
+<Scene name="skeleton-7">
+
+### A chart
+
+Pale bars keep the place of the chart. A mask in `className` lets them fade toward the ground line.
+
+</Scene>
+
+<Scene name="skeleton-11">
+
+### A thread of notes
+
+The first note is here, and the others have one bar for each line. A bar stands in a row of `h-5`, as tall as a line of text, so no note moves.
+
+</Scene>
+
+<Scene name="skeleton-14" wide>
+
+### A list that refreshes
+
+Only the states are asked again, so only they turn into a `Skeleton`. Press Refresh, and each [badge](/docs/badge) comes on its own.
+
+</Scene>
+
+</Task>
 
 </Scenes>

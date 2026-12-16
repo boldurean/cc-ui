@@ -5,7 +5,9 @@ description: Breadcrumb at work, in small pieces of real screens that are ready 
 
 <Scenes>
 
-<Scene name="breadcrumb-3">
+<Task title="Go back up" about="One press leads to any page above this one">
+
+<Scene name="breadcrumb-3" wide>
 
 ### The plainest one
 
@@ -13,27 +15,31 @@ Two links and the page you are on. `BreadcrumbPage` sets `aria-current="page"`, 
 
 </Scene>
 
+<Scene name="breadcrumb-9">
+
+### Where is this rack
+
+Each step shows its place in the drawing, from the server up to the site. The blue block leads back down.
+
+</Scene>
+
+<Scene name="breadcrumb-12">
+
+### Home as an icon
+
+A `BreadcrumbLink` with only an icon needs an `aria-label`. The box around it is 28 px, so the focus ring has room.
+
+</Scene>
+
+</Task>
+
+<Task title="Save room" about="Fold a step, cut a name or keep one link">
+
 <Scene name="breadcrumb-4">
 
 ### Fold the middle
 
 `BreadcrumbEllipsis` sits in the trigger of a [menu](/docs/menu) with the steps in between. On a phone one more step moves into it.
-
-</Scene>
-
-<Scene name="breadcrumb-5">
-
-### Switch to a neighbor
-
-The step stays a link. A small [button](/docs/button) next to it opens a [menu](/docs/menu) with the other sites, and the page follows your pick.
-
-</Scene>
-
-<Scene name="breadcrumb-6">
-
-### Steps with icons
-
-Put an icon next to the words in `BreadcrumbLink` and `BreadcrumbPage`. The words stay, so the icon gets `aria-hidden`.
 
 </Scene>
 
@@ -45,6 +51,14 @@ The last step keeps the start and the end of the file name. Screen readers hear 
 
 </Scene>
 
+<Scene name="breadcrumb-13">
+
+### Over a card title
+
+In a [card](/docs/card) the trail is small. `text-xs` on `BreadcrumbList` and a 12 px chevron keep it quieter than the title.
+
+</Scene>
+
 <Scene name="breadcrumb-8">
 
 ### Only the way back
@@ -52,5 +66,51 @@ The last step keeps the start and the end of the file name. Screen readers hear 
 On a phone one `BreadcrumbLink` with an arrow is enough. It leads to the list, and an order in the list leads back here.
 
 </Scene>
+
+</Task>
+
+<Task title="Add to a step" about="An icon, a state, a count or a menu next to the name">
+
+<Scene name="breadcrumb-6">
+
+### Steps with icons
+
+Put an icon next to the words in `BreadcrumbLink` and `BreadcrumbPage`. The words stay, so the icon gets `aria-hidden`.
+
+</Scene>
+
+<Scene name="breadcrumb-10">
+
+### Order header
+
+A [badge](/docs/badge) next to `BreadcrumbPage` says how the order stands. Edit adds one more step, and the order turns into a link.
+
+</Scene>
+
+<Scene name="breadcrumb-5">
+
+### Switch to a neighbor
+
+The step stays a link. A small [button](/docs/button) next to it opens a [menu](/docs/menu) with the other sites, and the page follows your pick.
+
+</Scene>
+
+<Scene name="breadcrumb-11">
+
+### A page that comes later
+
+The [menu](/docs/menu) next to the last step dims the invoice and says why. It opens once all boxes are in.
+
+</Scene>
+
+<Scene name="breadcrumb-14" wide>
+
+### Last step with a count
+
+A [badge](/docs/badge) in the same `BreadcrumbItem` counts the tickets. Mark one as solved, and the count follows.
+
+</Scene>
+
+</Task>
 
 </Scenes>

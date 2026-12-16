@@ -5,6 +5,32 @@ description: Preview card at work, in small pieces of real screens that are read
 
 <Scenes>
 
+<Task title="Follow" about="How far a ticket, a job or a delivery is">
+
+<Scene name="preview-card-11">
+
+### A ticket in a note
+
+The link sits in the middle of a sentence, and `align="start"` lines the card up with its first letter. The card says who works on the ticket and what it waits for.
+
+</Scene>
+
+<Scene name="preview-card-14">
+
+### A parcel on its way
+
+`className="w-72"` on `PreviewCardPopup` makes room for the three stops and their days. Green dots are behind the parcel, the empty one is still ahead.
+
+</Scene>
+
+<Scene name="preview-card-15">
+
+### A change window
+
+The bar is the three hours of the work, and the filled part is the time without network. An `AvatarGroup` shows who does it.
+
+</Scene>
+
 <Scene name="preview-card-5">
 
 ### An order
@@ -12,6 +38,46 @@ description: Preview card at work, in small pieces of real screens that are read
 `PreviewCardTrigger` is the link in the message. The card answers the question without leaving the chat.
 
 </Scene>
+
+</Task>
+
+<Task title="Inspect" about="A rack, a device or a part, before people go there">
+
+<Scene name="preview-card-13" wide>
+
+### What is in a rack
+
+All 32 links share one card through `PreviewCardCreateHandle`, and each passes its rack as `payload`. Move along a row and the card follows.
+
+</Scene>
+
+<Scene name="preview-card-12">
+
+### Warranty of a device
+
+A [meter](/docs/meter) runs from the first day to the last, with both dates under its ends. The [badge](/docs/badge) says how many days are left.
+
+</Scene>
+
+<Scene name="preview-card-8">
+
+### A part and its stock
+
+The link sits inside a task with a [checkbox](/docs/checkbox). The card shows the part, its price and how many each site has.
+
+</Scene>
+
+<Scene name="preview-card-16" wide>
+
+### A server’s health
+
+Three small [meters](/docs/meter) in a column. The one that needs attention changes color, and the last line says why.
+
+</Scene>
+
+</Task>
+
+<Task title="Recognize" about="The right person, place, supplier or file">
 
 <Scene name="preview-card-6">
 
@@ -26,14 +92,6 @@ description: Preview card at work, in small pieces of real screens that are read
 ### A site on a map
 
 The map is a small inline drawing at the top of `PreviewCardPopup`. The address and the opening hours follow.
-
-</Scene>
-
-<Scene name="preview-card-8">
-
-### A part and its stock
-
-The link sits inside a task with a [checkbox](/docs/checkbox). The card shows the part, its price and how many each site has.
 
 </Scene>
 
@@ -52,5 +110,7 @@ A [meter](/docs/meter) with five pieces draws the score. `getAriaValueText` read
 The card shows the top of the first page, so people know it is the right file before they open it.
 
 </Scene>
+
+</Task>
 
 </Scenes>

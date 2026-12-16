@@ -5,11 +5,73 @@ description: Paper Loader at work, in small pieces of real screens that are read
 
 <Scenes>
 
+<Task title="Open" about="The strip stands where the content will be">
+
 <Scene name="loader-6">
 
 ### A page of one site
 
 What is known shows at once. Nobody can draw a floor plan in advance, so the strip stands in its place, and `showLabel` says what people wait for.
+
+</Scene>
+
+<Scene name="loader-15">
+
+### Tab that loads
+
+The [tabs](/docs/tabs) and their counts are there at once, and the strip waits in the panel. Open another tab to see it again.
+
+</Scene>
+
+<Scene name="loader-17" wide>
+
+### First rows of a long table
+
+People read the first rows while the others are on their way. The strip stands at the end of the [table](/docs/table), where the next rows will be.
+
+</Scene>
+
+<Scene name="loader-12" wide>
+
+### It stalls, then fails
+
+Each site waits on its own, and the `label` changes when it takes longer. A short message and a way to try again take the place of dots that would never end.
+
+</Scene>
+
+</Task>
+
+<Task title="Ask and change" about="The dots stand right where the answer will be">
+
+<Scene name="loader-8">
+
+### A search that thinks
+
+The loader takes the place of the search icon, so nothing moves. `useLoaderVisible` waits 300 ms, so a fast answer shows no dots.
+
+</Scene>
+
+<Scene name="loader-14">
+
+### Palette results
+
+The old results stay in the [palette](/docs/command), only paler, and the `compact` dots stand at the end of the field. Type another number to see them again.
+
+</Scene>
+
+<Scene name="loader-13">
+
+### Options in a select
+
+The dots stand under the [select](/docs/select) and in its open list. The list is as tall as the places that come, so it never jumps.
+
+</Scene>
+
+<Scene name="loader-16">
+
+### A number on its way
+
+`columns={8}` makes the strip as wide as the number, so the unit never moves. The last bar stays a dashed outline until the number is there.
 
 </Scene>
 
@@ -21,14 +83,6 @@ The old numbers stay readable. `loading` puts the dots in the [button](/docs/but
 
 </Scene>
 
-<Scene name="loader-8">
-
-### A search that thinks
-
-The loader takes the place of the search icon, so nothing moves. `useLoaderVisible` waits 300 ms, so a fast answer shows no dots.
-
-</Scene>
-
 <Scene name="loader-9">
 
 ### A row that saves
@@ -37,12 +91,34 @@ Only the row that changes shows the loader, then a short Saved.
 
 </Scene>
 
-<Scene name="loader-10" wide>
+</Task>
+
+<Task title="Follow long work" about="The words say which step runs now">
+
+<Scene name="loader-11" wide>
+
+### Copy between two sites
+
+The strip stands on the way from one rack to the other, and the line stops 12 px before it on both sides. The words name the server that is copied now.
+
+</Scene>
+
+<Scene name="loader-10">
 
 ### Step by step
 
 The loader marks the step that runs now.
 
 </Scene>
+
+<Scene name="loader-18">
+
+### A report is built
+
+The strip stands on the sheet, and its `label` says which page is being written. Download waits until the last page is done.
+
+</Scene>
+
+</Task>
 
 </Scenes>

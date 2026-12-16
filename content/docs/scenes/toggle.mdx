@@ -5,11 +5,13 @@ description: Toggle at work, in small pieces of real screens that are ready to c
 
 <Scenes>
 
-<Scene name="toggle-8">
+<Task title="Mark" about="Pick out what people come back to">
 
-### Watch a ticket
+<Scene name="toggle-14" wide>
 
-`pressed` and `onPressedChange` keep the state. The bell fills, and the number and the [avatars](/docs/avatar) follow.
+### Compare servers
+
+Each [frame](/docs/frame) panel has the same toggle, and its `aria-label` adds the model. The bar below counts what is pressed and opens the comparison from two models on.
 
 </Scene>
 
@@ -21,19 +23,11 @@ Each row has its own toggle, and its `aria-label` says which rack is starred. St
 
 </Scene>
 
-<Scene name="toggle-10">
+<Scene name="toggle-15">
 
-### Mute the alarm
+### Keep an offer for later
 
-The word on the button is always Muted, only `pressed` changes. The line below says who gets no message.
-
-</Scene>
-
-<Scene name="toggle-11">
-
-### Show free units
-
-The toggle changes the drawing next to it. The free places get a dashed line and their size.
+The bookmark fills while the offer is saved, and a [tooltip](/docs/tooltip) names it. The count and the [avatars](/docs/avatar) follow.
 
 </Scene>
 
@@ -45,6 +39,42 @@ A pinned note gets a soft tint and the word Pinned, so color never says it alone
 
 </Scene>
 
+<Scene name="toggle-20">
+
+### Flag a ticket for a visit
+
+The label names what is true while it is pressed. The ticket takes the free hour in the plan below.
+
+</Scene>
+
+</Task>
+
+<Task title="Show" about="One press changes what is in view">
+
+<Scene name="toggle-11">
+
+### Show free units
+
+The toggle changes the drawing next to it. The free places get a dashed line and their size.
+
+</Scene>
+
+<Scene name="toggle-16">
+
+### Show prices on a note
+
+The prices come and go, and every line keeps its place. Without them the total counts the pieces.
+
+</Scene>
+
+<Scene name="toggle-17">
+
+### Show my racks
+
+The count in the toggle says how many there are. The other racks stay in the plan and step back.
+
+</Scene>
+
 <Scene name="toggle-13">
 
 ### Only late ones
@@ -52,5 +82,43 @@ A pinned note gets a soft tint and the word Pinned, so color never says it alone
 A filter with one choice. The count in the toggle shows what people get before they press.
 
 </Scene>
+
+</Task>
+
+<Task title="Follow" about="How much news comes in">
+
+<Scene name="toggle-8">
+
+### Watch a ticket
+
+`pressed` and `onPressedChange` keep the state. The bell fills, and the number and the [avatars](/docs/avatar) follow.
+
+</Scene>
+
+<Scene name="toggle-10">
+
+### Mute the alarm
+
+The word on the button is always Muted, only `pressed` changes. The line below says who gets no message.
+
+</Scene>
+
+<Scene name="toggle-18">
+
+### Read only the people
+
+A line says how many automatic notes are hidden. The [scroll area](/docs/scroll-area) keeps its height, so the toggle never moves.
+
+</Scene>
+
+<Scene name="toggle-19">
+
+### Hold a live reading
+
+While the toggle is pressed the number stands still. The dotted line shows what came in since then.
+
+</Scene>
+
+</Task>
 
 </Scenes>
