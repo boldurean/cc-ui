@@ -66,7 +66,8 @@ const Guide = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
 
   return (
     <div className={cn(pageColumn, 'flex gap-12')}>
-      <article className="max-w-185 min-w-0 flex-1 text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0">
+      {/* A name such as segmentedControlIndicatorSurfaceClassName is longer than a phone is wide. */}
+      <article className="max-w-185 min-w-0 flex-1 wrap-break-word text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0">
         <MDX components={useMDXComponents()} />
         {end}
       </article>
