@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "installation",
+    "which-component",
     "agents",
     "lint",
     "primitives",

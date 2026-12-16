@@ -212,6 +212,7 @@
     "tooltip-2026-12-15",
     "tooltip-2026-12-10",
     "typography-2026-12-10",
+    "which-component-2026-12-16",
     "writing-2026-12-10"
   ],
   "notify": [
@@ -238,6 +239,7 @@
     "slider-2026-12-16-2",
     "table-2026-12-15",
     "textarea-2026-12-16-2",
-    "toast-2026-12-15-2"
+    "toast-2026-12-15-2",
+    "which-component-2026-12-16"
   ]
 }

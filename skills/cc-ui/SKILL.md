@@ -44,7 +44,7 @@ Details: https://cc-ui.dev/docs/installation.md
 
 ## Write the code
 
-1. Find the component in `references/components.md`. Prefer a CC UI component, or several composed, over custom markup.
+1. Find the component in `references/components.md`. Prefer a CC UI component, or several composed, over custom markup. When two could do the job, https://cc-ui.dev/docs/which-component.md says which one fits.
 2. Read its docs page for the props and an example close to the task.
 3. Import from `@/components/ui/<name>`, using the names the index lists.
 4. Check the result against the rules and the checklist below.

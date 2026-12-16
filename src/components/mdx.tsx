@@ -5,6 +5,7 @@ import { LastVisit, NewMark, PullLink } from '@/components/docs/changes';
 import { Anatomy } from '@/components/docs/kit/anatomy';
 import { Callout } from '@/components/docs/kit/callout';
 import { Checks } from '@/components/docs/kit/checks';
+import { Choice, Choices } from '@/components/docs/kit/choices';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { nodeText } from '@/components/docs/kit/node-text';
@@ -184,6 +185,8 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Roles,
     GuidelineSwitch,
     Checks,
+    Choices,
+    Choice,
     LastVisit,
     NewMark,
     PullLink,
