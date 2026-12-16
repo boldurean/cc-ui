@@ -5,11 +5,29 @@ description: Checkbox at work, in small pieces of real screens that are ready to
 
 <Scenes>
 
-<Scene name="checkbox-6">
+<Task title="Confirm" about="A tick says that a step is done">
 
-### Settings as cards
+<Scene name="checkbox-10">
 
-A ticked box can open one more question. The amount sits in a [number field](/docs/number-field) inside a [collapsible](/docs/collapsible) that follows `checked`. Save sends all the choices.
+### Tick off the day
+
+Each row is one `Label`, so a press anywhere ticks the box. `has-data-checked` turns the words gray, and the count follows.
+
+</Scene>
+
+<Scene name="checkbox-12">
+
+### A tick is missing
+
+The box is `required` in a [field](/docs/field). Press Hand over without the tick, and the `FieldError` takes the line of the hint.
+
+</Scene>
+
+<Scene name="checkbox-14">
+
+### Sign off at the door
+
+Big rows for a thumb. Book in stays active. When a check is missing, `aria-invalid` turns its box red and the focus goes there.
 
 </Scene>
 
@@ -21,11 +39,23 @@ The [button](/docs/button) stays `disabled` until the box is ticked. The note ne
 
 </Scene>
 
-<Scene name="checkbox-8">
+</Task>
 
-### Remember this laptop
+<Task title="Save a step" about="One box spares people a second round">
 
-The line below the box says until when, and `aria-describedby` ties it to the box.
+<Scene name="checkbox-13" wide>
+
+### Hand over tickets
+
+The box in the header picks all rows of the [table](/docs/table). With only some picked, `indeterminate` shows the dash.
+
+</Scene>
+
+<Scene name="checkbox-18">
+
+### Delete the backups too
+
+The question opens under its row. The box starts empty, because a deleted backup can’t come back.
 
 </Scene>
 
@@ -36,5 +66,59 @@ The line below the box says until when, and `aria-describedby` ties it to the bo
 A ticked box shows the address in one line. Without the tick, two [fields](/docs/field) unfold for another one.
 
 </Scene>
+
+<Scene name="checkbox-17" wide>
+
+### The same for the rest
+
+One box turns a single answer into an answer for all. Both [buttons](/docs/button) say how many serials they change.
+
+</Scene>
+
+<Scene name="checkbox-11" wide>
+
+### Tell the supplier
+
+The line under the box says where the words go. It starts empty, because it sends a mail, and the button follows the tick.
+
+</Scene>
+
+</Task>
+
+<Task title="Remember" about="The choice stays for the next time">
+
+<Scene name="checkbox-6">
+
+### Settings as cards
+
+A ticked box can open one more question. The amount sits in a [number field](/docs/number-field) inside a [collapsible](/docs/collapsible) that follows `checked`. Save sends all the choices.
+
+</Scene>
+
+<Scene name="checkbox-16">
+
+### Follow a ticket
+
+The faces and the count follow the box at once. Only Save changes makes it true, so people can still change their mind.
+
+</Scene>
+
+<Scene name="checkbox-8">
+
+### Remember this laptop
+
+The line below the box says until when, and `aria-describedby` ties it to the box.
+
+</Scene>
+
+<Scene name="checkbox-15">
+
+### Hide a notice for good
+
+With the tick, the notice never comes back. Without it, Close hides the notice only for today.
+
+</Scene>
+
+</Task>
 
 </Scenes>
