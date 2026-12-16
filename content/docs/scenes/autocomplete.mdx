@@ -5,11 +5,57 @@ description: Autocomplete at work, in small pieces of real screens that are read
 
 <Scenes>
 
+<Task title="Find" about="A few letters are enough">
+
+<Scene name="autocomplete-20">
+
+### Search the site
+
+Each kind of thing is an `AutocompleteGroup`. A custom `filter` looks at the number and the title, and `AutocompleteStatus` counts what it found.
+
+</Scene>
+
+<Scene name="autocomplete-25">
+
+### Past searches
+
+The list opens before people type. With `grid` each `AutocompleteRow` has two cells, so the arrow keys reach the cross too. Undo brings a search back.
+
+</Scene>
+
+<Scene name="autocomplete-28" wide>
+
+### First five only
+
+`limit` keeps the list short, and `AutocompleteStatus` says how many more there are. A part that nobody knows goes on the order in people's own words.
+
+</Scene>
+
+</Task>
+
+<Task title="Name it" about="A known name, or a new one">
+
 <Scene name="autocomplete-17">
 
 ### Suppliers while you type
 
 The first names come at once. `AutocompleteStatus` with a [spinner](/docs/spinner) says that the search still runs.
+
+</Scene>
+
+<Scene name="autocomplete-22">
+
+### Typo in a name
+
+When no name matches, the list offers the closest one. `autoHighlight` lets Enter take it, and Escape keeps what people typed.
+
+</Scene>
+
+<Scene name="autocomplete-26">
+
+### Use it as typed
+
+The first row keeps the words as they are, and a separator splits it from the list. The line next to the label says that the name is new.
 
 </Scene>
 
@@ -21,6 +67,42 @@ The first names come at once. `AutocompleteStatus` with a [spinner](/docs/spinne
 
 </Scene>
 
+</Task>
+
+<Task title="Fill in" about="Less to type in a form">
+
+<Scene name="autocomplete-21">
+
+### Finish the host name
+
+There is one good answer, so it stands in the field in gray and needs no list. Tab takes it, and so does a press on the [button](/docs/button).
+
+</Scene>
+
+<Scene name="autocomplete-27">
+
+### Serial from a scan
+
+A picked serial is booked in at once, and the field is empty for the next label. `disabled` marks the ones that are done.
+
+</Scene>
+
+<Scene name="autocomplete-23">
+
+### Same reason as before
+
+`render` turns the input into a [textarea](/docs/textarea). The reasons used before show up while they match, and go away when people write their own.
+
+</Scene>
+
+<Scene name="autocomplete-24">
+
+### Email ending
+
+After the @ the list offers the rest of the address. `limit={1}` shows only the best ending, and the line below says who gets the note.
+
+</Scene>
+
 <Scene name="autocomplete-19" wide>
 
 ### Fill in an address
@@ -28,5 +110,7 @@ The first names come at once. `AutocompleteStatus` with a [spinner](/docs/spinne
 Pick an address and the town and the postcode fill themselves. For a new address people type them. `showClear` empties all three.
 
 </Scene>
+
+</Task>
 
 </Scenes>
