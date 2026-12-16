@@ -71,6 +71,8 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 **Answer the moment people press.** On pointer-down the button shrinks to 97%, drops its small shadow and takes a faint inner shade, with no delay. Hover changes the fill at once.
 
+**Hold still when a popup opens next to the button.** A button that opens a popover, a menu or a list only takes the inner shade. The popup takes its width and its place from the button, so a button that shrinks would make it open too narrow and then grow. A button that opens a dialog, a sheet or a drawer shrinks like any other.
+
 **Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap, the same on every variant.
 
 **Block a second press while work runs.** A double press can send the same order twice. While `loading` is on, the button is disabled and dimmed to 64%, and the compact Paper Loader sits over the label. The label stays in place, hidden, so the button keeps its width.
@@ -119,7 +121,7 @@ Every variant comes in five sizes, from 24 to 40 px tall.
     {
       name: 'Press',
       description:
-        'Scale 97%, a link button stays as it is. The shadow goes and an inner shade of black at 8% comes in.',
+        'Scale 97%. A link button keeps its size, and so does one that opens a popup next to itself. The shadow goes and an inner shade of black at 8% comes in.',
     },
     {
       name: 'Focus',
@@ -465,6 +467,13 @@ Every button example, grouped by what it shows. The link rendered as a button is
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'A button that opens a popover, a menu or a list no longer shrinks on a press. The popup took its width from the smaller button, so it opened too narrow and then grew by up to 10 px.',
+      pr: 59,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Five new scenes. They are sorted by task now.',
