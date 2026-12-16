@@ -5,19 +5,21 @@ description: Toolbar at work, in small pieces of real screens that are ready to 
 
 <Scenes>
 
-<Scene name="toolbar-4">
-
-### Over a list
-
-A `ToolbarInput` inside an [input group](/docs/input-group) finds by name or code. The filter is a [menu](/docs/menu) with a count, and a [toggle group](/docs/toggle-group) switches between rows and tiles. On a narrow card both wait in a menu under More.
-
-</Scene>
+<Task title="Edit" about="Tools that change what stands below them">
 
 <Scene name="toolbar-5">
 
 ### Text tools
 
 Tools that act on the same thing share a [toggle group](/docs/toggle-group): any number for the marked words, one at a time for the list. On a narrow card the rest waits under More.
+
+</Scene>
+
+<Scene name="toolbar-13">
+
+### Write a reply
+
+Attach a file, scan a serial number or take a saved answer from a [menu](/docs/menu). The words land where the cursor is, and Send stands at the end.
 
 </Scene>
 
@@ -29,19 +31,39 @@ With `orientation="vertical"` the bar stands on its side and the up and down arr
 
 </Scene>
 
-<Scene name="toolbar-7">
-
-### Act on picked rows
-
-The bar shows up with the first picked row and counts with you. Give the jobs to a person, change the day or delete them, all at once.
-
-</Scene>
-
 <Scene name="toolbar-8">
 
 ### Turn and cut a photo
 
 The main action sits at the end as a filled button. After Save, `disabled` on the `ToolbarGroup` turns all the tools off.
+
+</Scene>
+
+</Task>
+
+<Task title="Look" about="The same list, plan or chart, seen another way">
+
+<Scene name="toolbar-4">
+
+### Over a list
+
+A `ToolbarInput` inside an [input group](/docs/input-group) finds by name or code. The filter is a [menu](/docs/menu) with a count, and a [toggle group](/docs/toggle-group) switches between rows and tiles. On a narrow card both wait in a menu under More.
+
+</Scene>
+
+<Scene name="toolbar-11">
+
+### Show one layer
+
+Power, network and cooling share a [toggle group](/docs/toggle-group), and a second press takes the lines away again. The hall is a [select](/docs/select) in the same bar.
+
+</Scene>
+
+<Scene name="toolbar-12">
+
+### Period and export
+
+The periods are toggles that look like a [segmented control](/docs/segmented-control), so the arrow keys still move through the whole bar. Export runs an action and stands apart at the end.
 
 </Scene>
 
@@ -53,6 +75,42 @@ Plain text between two buttons shows the value they change. At the first or the 
 
 </Scene>
 
+</Task>
+
+<Task title="Act" about="Do the job, take it back or stop it">
+
+<Scene name="toolbar-7">
+
+### Act on picked rows
+
+The bar shows up with the first picked row and counts with you. Give the jobs to a person, change the day or delete them, all at once.
+
+</Scene>
+
+<Scene name="toolbar-14">
+
+### Undo and redo
+
+The [tooltip](/docs/tooltip) of each tool names it and shows its [keys](/docs/kbd). The count beside them says how much is done, and a button with nothing left to do gets `disabled`.
+
+</Scene>
+
+<Scene name="toolbar-15" wide>
+
+### Not saved yet
+
+The bar shows up with the first change and goes away after Save. See changes opens a [menu](/docs/menu) that takes back one change at a time.
+
+</Scene>
+
+<Scene name="toolbar-16" wide>
+
+### Watch a long test
+
+A [badge](/docs/badge) in the bar says how the test stands, and Pause turns into Resume. Stop asks first in an [alert dialog](/docs/alert-dialog).
+
+</Scene>
+
 <Scene name="toolbar-10" wide>
 
 ### On a phone
@@ -60,5 +118,7 @@ Plain text between two buttons shows the value they change. At the first or the 
 Three big tools stay in the bar, and the rest wait in a [menu](/docs/menu) under More.
 
 </Scene>
+
+</Task>
 
 </Scenes>
