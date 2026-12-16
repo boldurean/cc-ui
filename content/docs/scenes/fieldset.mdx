@@ -5,6 +5,8 @@ description: Fieldset at work, in small pieces of real screens that are ready to
 
 <Scenes>
 
+<Task title="Fill in" about="A few fields that people type in one go">
+
 <Scene name="fieldset-2">
 
 ### Delivery address
@@ -13,19 +15,11 @@ description: Fieldset at work, in small pieces of real screens that are ready to
 
 </Scene>
 
-<Scene name="fieldset-3">
+<Scene name="fieldset-9">
 
-### Opening hours
+### One of two is enough
 
-One `Fieldset` around a [frame](/docs/frame). A [switch](/docs/switch) closes a day, and one button copies Monday to the rest of the week.
-
-</Scene>
-
-<Scene name="fieldset-4">
-
-### Off until ticked
-
-A `Fieldset` with `disabled` turns off every field in it. The checkbox sits outside, so it can wake them up.
+Press the button while both are empty. `invalid` turns both fields red, and `aria-describedby` ties them to the one line below.
 
 </Scene>
 
@@ -37,12 +31,94 @@ Each line is a [combobox](/docs/combobox) and a [number field](/docs/number-fiel
 
 </Scene>
 
-<Scene name="fieldset-6" wide>
+<Scene name="fieldset-6">
 
 ### Emergency contact
 
 The note above the fields says who can read them. `aria-describedby` on the `Fieldset` ties the two together.
 
 </Scene>
+
+</Task>
+
+<Task title="Choose" about="The legend asks and the options answer">
+
+<Scene name="fieldset-7">
+
+### A question with a follow-up
+
+The legend is the question of the [radio group](/docs/radio-group). Only the last answer opens one more field, in a [collapsible](/docs/collapsible).
+
+</Scene>
+
+<Scene name="fieldset-11">
+
+### Server size with its price
+
+The legend names the [radio group](/docs/radio-group), and each tile is a `Label`. The footer counts the price for three servers.
+
+</Scene>
+
+<Scene name="fieldset-10">
+
+### Who gets the alert
+
+One legend for a whole [table](/docs/table) of boxes. Each [checkbox](/docs/checkbox) has an `aria-label` with the name of the person.
+
+</Scene>
+
+<Scene name="fieldset-3">
+
+### Opening hours
+
+One `Fieldset` around a [frame](/docs/frame). A [switch](/docs/switch) closes a day, and one button copies Monday to the rest of the week.
+
+</Scene>
+
+</Task>
+
+<Task title="Work in parts" about="Two groups side by side, or one that goes off, opens or closes">
+
+<Scene name="fieldset-8" wide>
+
+### Two sets, one form
+
+Two groups with the same labels, told apart by their legends. The checkbox puts `disabled` on the second one, and it follows the first as you type.
+
+</Scene>
+
+<Scene name="fieldset-12">
+
+### From and to as two groups
+
+Two legends, so a screen reader says From or To before Day and Time. The end never comes before the start.
+
+</Scene>
+
+<Scene name="fieldset-4">
+
+### Off until ticked
+
+A `Fieldset` with `disabled` turns off every field in it. The checkbox sits outside, so it can wake them up.
+
+</Scene>
+
+<Scene name="fieldset-13" wide>
+
+### A part that opens
+
+The checkbox opens a [collapsible](/docs/collapsible) with two [selects](/docs/select). Press Save power before you pick an outlet, and the focus goes to the empty one.
+
+</Scene>
+
+<Scene name="fieldset-14" wide>
+
+### Signed and closed
+
+A signed contract is text, not a row of fields that are off. Ask for a change and the two facts that can change turn into fields.
+
+</Scene>
+
+</Task>
 
 </Scenes>
