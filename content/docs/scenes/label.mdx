@@ -5,6 +5,8 @@ description: Label at work, in small pieces of real screens that are ready to co
 
 <Scenes>
 
+<Task title="Fill in" about="Each field says what goes into it">
+
 <Scene name="label-1">
 
 ### Only one is optional
@@ -20,5 +22,59 @@ Most fields here must be filled in, so only the optional one is marked. The word
 The help button sits next to the `Label`, not inside it. `openOnHover` on the [popover](/docs/popover) opens it for a mouse, a press opens it on a phone.
 
 </Scene>
+
+<Scene name="label-5">
+
+### A badge for new fields
+
+The [badge](/docs/badge) sits inside the label, so screen readers say it with the name. A hint belongs to this field, so its label is a `FieldLabel` from [Field](/docs/field).
+
+</Scene>
+
+<Scene name="label-8">
+
+### Long label, small place
+
+Most labels are one or two words. When only a whole question will do, the `Label` wraps, and `sm:text-sm/5` gives its lines more air.
+
+</Scene>
+
+</Task>
+
+<Task title="Press and type" about="The words reach their control and follow its state">
+
+<Scene name="label-4" wide>
+
+### Press the words
+
+The whole row is the `Label`, so a press anywhere in it ticks the [checkbox](/docs/checkbox). `aria-labelledby` keeps the name to the first line, and the gray line is read after it.
+
+</Scene>
+
+<Scene name="label-3">
+
+### Count next to the label
+
+The count shares the line with the label but stays outside it, so the name of the field never changes. It takes a warning color for the last 20 characters.
+
+</Scene>
+
+<Scene name="label-6">
+
+### Quiet with its field
+
+`disabled` on the [field](/docs/field) makes the label and the [input](/docs/input) quiet together. Pick another laptop, and both wake up.
+
+</Scene>
+
+<Scene name="label-7" wide>
+
+### Name a group of buttons
+
+`htmlFor` can’t name a group, so `aria-labelledby` on the [segmented control](/docs/segmented-control) points at the `Label`. A press on the word moves the focus to the picked button.
+
+</Scene>
+
+</Task>
 
 </Scenes>
