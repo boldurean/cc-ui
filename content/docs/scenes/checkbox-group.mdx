@@ -5,35 +5,21 @@ description: Checkbox group at work, in small pieces of real screens that are re
 
 <Scenes>
 
-<Scene name="checkbox-group-6">
-
-### Pick your emails
-
-The question above the list names the group with `aria-labelledby`. The boxes send mail, so they start empty. The line below says where the emails go, and Save sends the choice.
-
-</Scene>
-
-<Scene name="checkbox-group-7">
-
-### Rights as a tree
-
-Each area is a group with `allValues` and a `parent` box, inside a [collapsible](/docs/collapsible). The counts follow every tick, and Save sends the rights.
-
-</Scene>
-
-<Scene name="checkbox-group-8">
-
-### Who ticked what
-
-`onValueChange` gives the new list, and the scene keeps a name and a time for each tick. The next open job says so.
-
-</Scene>
+<Task title="Pick a few" about="Choose from a short list, some with a limit">
 
 <Scene name="checkbox-group-9">
 
 ### Parts as tiles
 
 The whole tile is the label, so people can press anywhere on it. `has-data-checked` draws the blue line around a ticked one.
+
+</Scene>
+
+<Scene name="checkbox-group-14">
+
+### Three at most
+
+With three ticks the other boxes are `disabled`, and the line below says how to go on. `value` holds the list, so the limit is one comparison.
 
 </Scene>
 
@@ -52,5 +38,107 @@ A tick puts the [avatar](/docs/avatar) in a free place and adds the 8 hours of t
 The tiles show short names, and `aria-label` gives screen readers the full day. Sunday stays in its place, but is `disabled`.
 
 </Scene>
+
+</Task>
+
+<Task title="Tell people" about="Say who hears about it, how and why">
+
+<Scene name="checkbox-group-6">
+
+### Pick your emails
+
+The question above the list names the group with `aria-labelledby`. The boxes send mail, so they start empty. The line below says where the emails go, and Save sends the choice.
+
+</Scene>
+
+<Scene name="checkbox-group-13">
+
+### Where an alert goes
+
+The boxes start empty, because they send something. A press with no tick shows what is missing and moves the focus to the first box.
+
+</Scene>
+
+<Scene name="checkbox-group-16">
+
+### Share with teams
+
+People tick teams and see names. The list on the right follows `value` and keeps its height.
+
+</Scene>
+
+<Scene name="checkbox-group-17">
+
+### Something else is wrong
+
+The last box opens an [input](/docs/input) for people’s own words. Its line stays free without it, so the card keeps its height.
+
+</Scene>
+
+</Task>
+
+<Task title="Set up" about="What each area, site and table shows">
+
+<Scene name="checkbox-group-7">
+
+### Rights as a tree
+
+Each area is a group with `allValues` and a `parent` box, inside a [collapsible](/docs/collapsible). The counts follow every tick, and Save sends the rights.
+
+</Scene>
+
+<Scene name="checkbox-group-20">
+
+### Spare parts per site
+
+One group around a [table](/docs/table), with a value for each site and part. The site of the last tick gets a light ground and a line below.
+
+</Scene>
+
+<Scene name="checkbox-group-12" wide>
+
+### Columns to show
+
+The boxes stand in a [popover](/docs/popover) above the [table](/docs/table) they change. The device has a `disabled` box with a lock, because a row needs its name.
+
+</Scene>
+
+</Task>
+
+<Task title="See what changes" about="A tick changes the numbers next to it">
+
+<Scene name="checkbox-group-19" wide>
+
+### Filter with counts
+
+Two groups filter one list. A count says how many orders a tick would show, so it follows the other group.
+
+</Scene>
+
+<Scene name="checkbox-group-18">
+
+### Time before handover
+
+Each tick adds its minutes to the bar. Past 15:00 the bar turns amber and the words say late.
+
+</Scene>
+
+<Scene name="checkbox-group-8">
+
+### Who ticked what
+
+`onValueChange` gives the new list, and the scene keeps a name and a time for each tick. The next open job says so.
+
+</Scene>
+
+<Scene name="checkbox-group-15" wide>
+
+### Sites in a report
+
+The last tick is `disabled` and says why, so the report always has a site. The `parent` box goes back to one site, not to none.
+
+</Scene>
+
+</Task>
 
 </Scenes>
