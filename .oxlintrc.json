@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react", "import", "jsx-a11y", "oxc"],
+  "jsPlugins": ["./registry/default/lint/cc-ui.mjs"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -56,7 +57,15 @@
     "jsx-a11y/no-autofocus": "off",
     "import/no-named-as-default": "off",
     "import/no-named-as-default-member": "off",
-    "import/no-unassigned-import": "off"
+    "import/no-unassigned-import": "off",
+    "cc-ui/one-main-button": "error",
+    "cc-ui/overlay-title": "error",
+    "cc-ui/icon-button-name": "error",
+    "cc-ui/button-words": "error",
+    "cc-ui/field-label": "error",
+    "cc-ui/read-only-field": "error",
+    "cc-ui/popover-width": "error",
+    "cc-ui/tooltip-on-disabled": "error"
   },
   "overrides": [
     {

@@ -1,0 +1,14 @@
+{
+  "name": "lint",
+  "type": "registry:item",
+  "title": "Lint rules",
+  "description": "Eight rules for ESLint and Oxlint that check how an app uses CC UI components.",
+  "docs": "Turn the rules on in your linter: https://cc-ui.dev/docs/lint.md",
+  "files": [
+    {
+      "path": "registry/default/lint/cc-ui.mjs",
+      "type": "registry:file",
+      "target": "~/lint/cc-ui.mjs"
+    }
+  ]
+}
