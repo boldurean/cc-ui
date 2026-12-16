@@ -354,7 +354,8 @@ The popover itself. Renders the portal, the positioner, the Base UI `Popover.Pop
     {
       name: 'className',
       type: 'string | ((state) => string)',
-      description: 'Extra classes on the popup, merged after its own. Set the width here.',
+      description:
+        'Extra classes on the popup, merged after its own. Set the width here. It never gets wider than the screen.',
     },
   ]}
 />
@@ -467,6 +468,18 @@ Open one, then move to the other button. One popover moves and resizes between t
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description: 'Five new scenes. They are sorted by task now.',
+      pr: 54,
+    },
+    {
+      name: '16 December 2026',
+      description:
+        'The popup keeps inside the screen by itself. Take `max-w-(--available-width)` off your own popups: with it, they were placed for a smaller width and stood off their trigger.',
+      pr: 54,
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description: 'Eight scenes from real work, built only from our own components.',

@@ -27,7 +27,7 @@ export function Popover1() {
   return (
     <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger render={<Button variant="outline" />}>Open popover…</PopoverTrigger>
-      <PopoverPopup className="w-80 max-w-(--available-width)">
+      <PopoverPopup className="w-80">
         <div className="mb-4">
           <PopoverTitle className="text-base">Send us feedback</PopoverTitle>
           <PopoverDescription>Let us know how we can improve.</PopoverDescription>

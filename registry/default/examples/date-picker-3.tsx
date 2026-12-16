@@ -60,7 +60,7 @@ const CalendarPopover = ({ anchor, date, near, onPick }: PickerProps) => {
       >
         <CalendarIcon aria-hidden="true" />
       </PopoverTrigger>
-      <PopoverPopup align="start" anchor={anchor} className="w-(--anchor-width)">
+      <PopoverPopup align="start" anchor={anchor} className="w-(--anchor-width) min-w-64">
         <Calendar
           className="w-full [--cell-size:--spacing(8.5)]"
           classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}
