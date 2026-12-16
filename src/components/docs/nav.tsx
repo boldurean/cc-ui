@@ -4,7 +4,7 @@ import { BrandMark, useNavigationBusy } from '@/components/docs/brand';
 import { useUnreadChanges } from '@/components/docs/changes';
 import { useSearch } from '@/components/docs/providers';
 import { ThemeSwitch } from '@/components/docs/theme-switch';
-import { githubRepo } from '@/lib/shared';
+import { changelogUrl, githubRepo } from '@/lib/shared';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@/registry/default/ui/tooltip';
@@ -103,8 +103,6 @@ const NavLink = ({ page, active, fresh = 0 }: NavLinkProps) => {
 const ChangelogLink = (props: Omit<NavLinkProps, 'fresh'>) => (
   <NavLink {...props} fresh={useUnreadChanges()} />
 );
-
-const changelogUrl = '/docs/changelog';
 
 // The focus ring is drawn inside each item, so the scrolling list never clips it.
 export const DocsNav = ({ nodes, path }: { nodes: PageTree.Node[]; path: string }) =>

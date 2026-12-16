@@ -8,6 +8,10 @@ describe('plainText', () => {
     );
   });
 
+  it('keeps a tag whole and drops the mark of a quote', () => {
+    expect(plainText('> Renders the native `<input>`')).toBe('Renders the native <input>');
+  });
+
   it('keeps link text and drops the url', () => {
     expect(plainText('See [Loader](/docs/loader) first')).toBe('See Loader first');
   });

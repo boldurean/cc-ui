@@ -7,7 +7,8 @@ const tableRowOf = (markdown: string) =>
 export const plainText = (markdown: string) =>
   tableRowOf(markdown)
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[|*_`#>]/g, ' ')
+    .replace(/^\s*>\s/, '')
+    .replace(/[|*_`#]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
