@@ -89,7 +89,7 @@ const PlannedWork = ({ onClose }: { onClose: () => void }) => (
     <ClockIcon aria-hidden="true" />
     <AlertTitle>Planned work tonight, 22:00 – 23:30</AlertTitle>
     <AlertDescription>You can read everything, but not save.</AlertDescription>
-    <AlertAction className="-me-1.5 -mt-1 max-sm:col-start-3 max-sm:row-start-1 max-sm:-mt-1 sm:self-start">
+    <AlertAction className="col-start-auto -col-end-1 row-start-1 row-end-3 -me-1.5 -mt-1 self-start pt-0">
       <Button aria-label="Close" onClick={onClose} size="icon-sm" variant="ghost">
         <XIcon aria-hidden="true" />
       </Button>

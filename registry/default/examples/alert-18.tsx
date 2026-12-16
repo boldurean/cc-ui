@@ -2,7 +2,7 @@
 
 import { HistoryIcon, TriangleAlertIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Alert, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardFooter, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
@@ -88,12 +88,12 @@ const SameOrder = ({ order }: { order: Order }) => {
     <Alert aria-live="polite" variant={twice ? 'warning' : 'default'}>
       {twice ? <TriangleAlertIcon aria-hidden="true" /> : <HistoryIcon aria-hidden="true" />}
       <AlertTitle>{title}</AlertTitle>
-      <AlertDescription className="gap-2">
-        {text}
-        <Button className="self-start" size="xs" variant="outline">
+      <AlertDescription>{text}</AlertDescription>
+      <AlertAction>
+        <Button size="xs" variant="outline">
           See {id}
         </Button>
-      </AlertDescription>
+      </AlertAction>
     </Alert>
   );
 };

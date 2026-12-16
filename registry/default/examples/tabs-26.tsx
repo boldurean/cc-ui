@@ -136,7 +136,7 @@ const Ports = ({ onTest, test: { about, dead, title }, testing }: PortsProps) =>
         <CircleCheckIcon aria-hidden="true" />
       )}
       <AlertTitle>{title}</AlertTitle>
-      <AlertDescription className="@max-xl:min-h-10">{about}</AlertDescription>
+      <AlertDescription className="@max-lg:min-h-10">{about}</AlertDescription>
       <AlertAction>
         <Button loading={testing} onClick={onTest} variant="outline">
           Test again

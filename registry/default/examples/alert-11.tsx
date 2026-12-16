@@ -2,7 +2,7 @@
 
 import { CheckIcon, WifiOffIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Alert, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
 import { Button } from '@/registry/default/ui/button';
 import {
   Frame,
@@ -30,15 +30,15 @@ const NoAnswer = ({ trying, onTry }: NoAnswerProps) => (
     <AlertTitle>Hartmann does not answer</AlertTitle>
     <AlertDescription>
       We asked four times since 12:40. Until it answers you see the prices from yesterday.
-      <div className="flex flex-wrap gap-1.5">
-        <Button loading={trying} onClick={onTry} size="sm" variant="outline">
-          Try again
-        </Button>
-        <Button size="sm" variant="ghost">
-          Write to Hartmann
-        </Button>
-      </div>
     </AlertDescription>
+    <AlertAction>
+      <Button size="sm" variant="ghost">
+        Write to Hartmann
+      </Button>
+      <Button loading={trying} onClick={onTry} size="sm" variant="outline">
+        Try again
+      </Button>
+    </AlertAction>
   </Alert>
 );
 
