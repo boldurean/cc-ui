@@ -333,7 +333,8 @@ The root. It renders nothing and holds the text, the open state and the items. I
       name: 'readOnly',
       type: 'boolean',
       default: 'false',
-      description: 'Shows the text but ignores typing.',
+      description:
+        'Shows the text but ignores typing. Draws the flat plate, without the clear button.',
     },
     {
       name: 'required',
@@ -659,6 +660,13 @@ Add the virtualizer first with `pnpm add @tanstack/react-virtual`. It works out 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'The clear button goes away while the field is read only, because it did nothing there.',
+      pr: 58,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Nine new scenes. They are sorted by task now.',

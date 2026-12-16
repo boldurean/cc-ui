@@ -84,6 +84,11 @@ An OTP field should feel like typing one word. People never have to move between
     },
     { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
     { name: 'Disabled', description: 'Opacity 64% on the whole field.' },
+    {
+      name: 'Read only',
+      description:
+        'Each box is a flat plate: muted ground, no edge and no shadow, the character in full ink.',
+    },
   ]}
 />
 
@@ -226,7 +231,7 @@ The root. Renders the Base UI `OTPField.Root` on a `<div>`.
       name: 'readOnly',
       type: 'boolean',
       default: 'false',
-      description: 'Shows the code but ignores typing.',
+      description: 'Shows the code but ignores typing. Draws each box as a flat plate.',
     },
     {
       name: 'required',
@@ -273,6 +278,10 @@ The root and every box carry these.
 ### Large
 
 <Example name="otp-field-2" />
+
+### Read only
+
+<Example name="otp-field-25" />
 
 ### With separator
 
@@ -338,6 +347,13 @@ Each box is a real `<input>`, so `placeholder` and CSS work as usual. The box th
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'The boxes of a read-only code are flat gray plates now, without an edge or a shadow. This also shows while you hold a code with readOnly during a check.',
+      pr: 58,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Nine new scenes. They are sorted by task now.',

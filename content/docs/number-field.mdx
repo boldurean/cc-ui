@@ -105,6 +105,8 @@ A number field should feel like a dial with a keypad. Every way in lands on a va
 
 **Dim what people can't use.** A disabled number field fades to 64% and ignores presses.
 
+**Flatten what people can only read.** A read-only number field is a quiet gray plate without an edge or a shadow, like a read-only [input](/docs/input). The minus and plus buttons go away, because they have nothing to do.
+
 **Grow on small screens.** Below 640 px the field is one step taller, icons grow from 16 to 18 px, and the text grows to 16 px, so iOS never zooms the page.
 
 <Callout>
@@ -133,6 +135,10 @@ A number field should feel like a dial with a keypad. Every way in lands on a va
     { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
     { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
     { name: 'Disabled', description: 'Opacity 64%.' },
+    {
+      name: 'Read only',
+      description: 'Muted ground, no edge and no shadow, the number in full ink. No buttons.',
+    },
   ]}
 />
 
@@ -292,7 +298,7 @@ The root. Renders the Base UI `NumberField.Root` on a `<div>`.
       name: 'readOnly',
       type: 'boolean',
       default: 'false',
-      description: 'Shows the value but ignores typing and presses.',
+      description: 'Shows the value but ignores typing. Draws the flat plate without the buttons.',
     },
     {
       name: 'required',
@@ -405,6 +411,10 @@ For a label that screen readers announce and a message when the value is wrong, 
 
 <Example name="number-field-4" />
 
+### Read only
+
+<Example name="number-field-23" />
+
 ### With external label
 
 <Example name="number-field-5" />
@@ -466,6 +476,13 @@ Not here yet. This example validates with Zod, and Zod is not a dependency of th
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'A read-only number field is a flat gray plate now, without an edge, a shadow or its two buttons. Before, the buttons looked alive and did nothing.',
+      pr: 58,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',

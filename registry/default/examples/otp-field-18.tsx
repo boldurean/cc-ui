@@ -88,7 +88,7 @@ export function OtpField18() {
         <Field className="items-center gap-3" invalid={missing}>
           <FieldLabel>Code on its screen</FieldLabel>
           <OTPField
-            className={`max-[22.5rem]:gap-1.5 ${checking ? 'opacity-64' : ''}`}
+            className="max-[22.5rem]:gap-1.5"
             length={places.length}
             onValueChange={change}
             readOnly={checking}
