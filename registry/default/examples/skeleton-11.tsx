@@ -160,7 +160,7 @@ export function Skeleton11() {
   // The bars stay until the first press, so there is time to look at them.
   const [step, setStep] = useState<Step>('held');
   const [sent, setSent] = useState<Note[]>([]);
-  const list = useRef<HTMLUListElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const loaded = step === 'here';
 
   useEffect(() => {
@@ -172,8 +172,7 @@ export function Skeleton11() {
   // A new note comes into view at the end of the list.
   useEffect(() => {
     if (sent.length === 0) return;
-    const viewport = list.current?.closest('[data-slot=scroll-area-viewport]');
-    viewport?.scrollTo({ top: viewport.scrollHeight });
+    viewport.current?.scrollTo({ top: viewport.current.scrollHeight });
   }, [sent.length]);
 
   const send = (text: string) =>
@@ -190,13 +189,9 @@ export function Skeleton11() {
           <ScrollArea
             className="h-80 @max-2xs:h-90 rounded-[calc(var(--radius-xl)-1px)]"
             scrollFade
+            viewportProps={{ ref: viewport }}
           >
-            <ul
-              aria-busy={!loaded}
-              aria-label="Notes"
-              className="flex flex-col gap-8 p-4"
-              ref={list}
-            >
+            <ul aria-busy={!loaded} aria-label="Notes" className="flex flex-col gap-8 p-4">
               <NoteRow {...firstNote} />
               {loaded
                 ? laterNotes.map((note) => <NoteRow key={note.id} {...note} />)

@@ -72,9 +72,8 @@ const PriceSlider = ({ from, to, onChange }: RangeProps) => {
   return (
     <div>
       <Slider
-        getAriaLabel={(index) =>
-          index === 0 ? `Lowest price, ${euros(from)}` : `Highest price, ${euros(to)}`
-        }
+        getAriaLabel={(index) => (index === 0 ? 'Lowest price' : 'Highest price')}
+        getAriaValueText={(_, place) => euros(toPrice(place))}
         largeStep={2}
         max={lastStop}
         minStepsBetweenValues={1}

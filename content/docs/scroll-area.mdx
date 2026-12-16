@@ -64,6 +64,13 @@ A scroll area should feel like the browser's own scrolling, because it is. Only 
 
 **Work with a keyboard.** When the content overflows, the viewport joins the Tab order. Arrow keys, Page Up, Page Down, Home and End scroll it, and a ring shows where focus is.
 
+**Name the area when its content has no name.** People on a keyboard land on the area itself, so a screen reader should say what it is. A list or a table with a label of its own already does that.
+
+<Callout tone="developer">
+  Pass `viewportProps` with `role="region"` and an `aria-label`. The label goes there and not on the
+  root, because the viewport takes the focus.
+</Callout>
+
 **Keep focus rings inside the edge.** The area clips anything drawn past its edge. A ring around a row that touches the edge is cut off, and keyboard users lose their place.
 
 <Callout tone="developer">
@@ -201,6 +208,12 @@ The whole component. Renders the Base UI `ScrollArea.Root` on a `<div>`, with th
       description: 'Stops a scroll at the edge instead of passing it on to the page behind.',
     },
     {
+      name: 'viewportProps',
+      type: 'ScrollArea.Viewport.Props',
+      description:
+        'Props for the box that scrolls, such as a ref to scroll it yourself, an aria-label with a role, onScroll or a className.',
+    },
+    {
       name: 'overflowEdgeThreshold',
       type: 'number | Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number }>',
       default: '0',
@@ -307,6 +320,12 @@ The area keeps room for the bar, so the items don't move when it shows.
 
 <Example name="scroll-area-5" />
 
+### Scroll to a place
+
+A `ref` in `viewportProps` reaches the box that scrolls, so a button can take people to the last step.
+
+<Example name="scroll-area-20" />
+
 ### Both directions
 
 A table whose columns can't wrap. Text wraps on its own, so it only ever scrolls down.
@@ -342,6 +361,13 @@ A table whose columns can't wrap. Text wraps on its own, so it only ever scrolls
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'Added viewportProps, for the box that scrolls: a ref to move it, a name for screen readers, onScroll and classes. Nothing changes until you pass it.',
+      pr: 55,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description:

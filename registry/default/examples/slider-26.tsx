@@ -84,6 +84,7 @@ export function Slider26() {
         <Slider
           className="mt-2"
           getAriaLabel={(index) => (index === 0 ? 'Lowest price' : 'Highest price')}
+          getAriaValueText={(_, value) => `€${value}`}
           max={highest}
           minStepsBetweenValues={1}
           onValueChange={setRange}
