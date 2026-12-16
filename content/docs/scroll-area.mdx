@@ -103,7 +103,8 @@ A scroll area should feel like the browser's own scrolling, because it is. Only 
     },
     {
       name: 'Focus',
-      description: 'A 2 px Azure ring with a 1 px gap. The viewport takes the radius of the area.',
+      description:
+        'A 2 px Azure ring inside the edge of the area, over the content, with the same radius.',
     },
   ]}
 />
@@ -341,6 +342,13 @@ A table whose columns can't wrap. Text wraps on its own, so it only ever scrolls
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'The focus ring lies inside the edge now. With `scrollFade` it was cut off, so people on a keyboard could not see it.',
+      pr: 52,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Eleven new scenes. They are sorted by task now.',
