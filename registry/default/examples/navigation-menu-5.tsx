@@ -96,7 +96,7 @@ const MainMenu = () => (
     <NavigationMenuList>
       <GroupMenu groups={stockGroups} name="Stock" />
       <GroupMenu groups={orderGroups} name="Orders" />
-      <NavigationMenuItem>
+      <NavigationMenuItem className="@max-2xs:hidden">
         <NavigationMenuLink
           className={navigationMenuTriggerStyle('text-sm @max-xl:px-2')}
           href="#deliveries"

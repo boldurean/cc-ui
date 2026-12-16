@@ -71,7 +71,7 @@ const Tool = ({ name, Icon, onClick, disabled }: ToolProps) => (
   </Tooltip>
 );
 
-const valueClassName = 'min-w-12 text-center font-medium text-sm tabular-nums';
+const valueClassName = 'min-w-12 @max-2xs:min-w-8 text-center font-medium text-sm tabular-nums';
 
 type StepProps = { value: number; onChange: (next: number) => void };
 

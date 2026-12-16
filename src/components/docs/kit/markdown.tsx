@@ -34,6 +34,25 @@ const Example = async ({ name }: { name: string }) => {
   return sourceBlock(await loadExampleSource(name), `${name}.tsx`);
 };
 
+// Scenes come out as a page with a heading per task, and the code of each scene under its text.
+const Scenes = ({ children }: { children: ReactNode }) => {
+  asMarkdown();
+  return md`${children}`;
+};
+
+type TaskProps = { title: string; about: string; children: ReactNode };
+
+const Task = async ({ title, about, children }: TaskProps) => {
+  asMarkdown();
+  return blocks(`## ${title}`, `${about}.`, await inline(children));
+};
+
+const Scene = async ({ name, children }: { name: string; children: ReactNode }) => {
+  asMarkdown();
+  const source = sourceBlock(await loadExampleSource(name), `${name}.tsx`);
+  return blocks(await inline(children), source.trim());
+};
+
 type SnippetProps = { name: string; title?: string };
 
 const Snippet = ({ name, title }: SnippetProps) => {
@@ -222,6 +241,9 @@ const LiveOnly = () => {
 export const markdownComponents = {
   Example,
   Demo: Example,
+  Scenes,
+  Task,
+  Scene,
   Snippet,
   Install,
   Callout,

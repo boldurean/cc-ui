@@ -105,7 +105,7 @@ export function Table11() {
     <Frame className="@container w-full max-w-2xl">
       <FrameHeader className="h-12 flex-row items-center gap-2 ps-4 pe-2 py-0">
         <FrameTitle>Requests</FrameTitle>
-        <Badge aria-label={`${open.length} open`} variant="secondary">
+        <Badge aria-label={`${open.length} open`} className="@max-2xs:hidden" variant="secondary">
           {open.length}
         </Badge>
         <SegmentedControl

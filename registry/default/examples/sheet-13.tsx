@@ -82,7 +82,11 @@ const OfferTable = () => (
           <span className="sr-only">Fact</span>
         </th>
         {offers.map((offer) => (
-          <th className="w-(--offer) px-3 text-end font-semibold" key={offer.id} scope="col">
+          <th
+            className="w-(--offer) px-3 text-end max-[22.5rem]:px-2 font-semibold"
+            key={offer.id}
+            scope="col"
+          >
             <OfferName {...offer} />
           </th>
         ))}
@@ -98,7 +102,7 @@ const OfferTable = () => (
             {name}
           </th>
           {offers.map((offer) => (
-            <td className={`px-3 text-end ${className}`} key={offer.id}>
+            <td className={`px-3 text-end max-[22.5rem]:px-2 ${className}`} key={offer.id}>
               {read(offer)}
             </td>
           ))}
@@ -123,7 +127,7 @@ export function Sheet13() {
         <SheetPanel>
           <RadioGroupPrimitive
             aria-label="Offer"
-            className="relative [--offer:--spacing(28)] max-sm:[--offer:--spacing(25)]"
+            className="relative [--offer:--spacing(28)] max-sm:[--offer:--spacing(25)] max-[22.5rem]:[--offer:--spacing(21)]"
             onValueChange={pick}
             value={picked.id}
           >

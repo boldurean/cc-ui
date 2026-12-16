@@ -1,0 +1,48 @@
+---
+title: Pagination scenes
+description: Pagination at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Scene name="pagination-2">
+
+### The plainest pages
+
+`isActive` marks the page you are on. There are always five places between Previous and Next, so the buttons stay where they are.
+
+</Scene>
+
+<Scene name="pagination-4">
+
+### Show more
+
+For a short list one [button](/docs/button) does the work of page numbers. It says how many come next, and the footer says how many are left.
+
+</Scene>
+
+<Scene name="pagination-5" wide>
+
+### Jump to a page
+
+An [input](/docs/input) in a form takes the page number, and Enter works too. Go stays off while the catalog has no such page.
+
+</Scene>
+
+<Scene name="pagination-3" wide>
+
+### Rows per page
+
+A [select](/docs/select) sets how many rows a page has, and the range next to it follows. The arrows are `PaginationLink` with a [button](/docs/button) in `render`.
+
+</Scene>
+
+<Scene name="pagination-6" wide>
+
+### Next and previous order
+
+Two wide `PaginationLink` parts name the order they lead to. At either end of the list only one of them is left.
+
+</Scene>
+
+</Scenes>

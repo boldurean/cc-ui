@@ -15,7 +15,7 @@ export function OTPField({
   return (
     <OTPFieldPrimitive.Root
       className={cn(
-        'flex items-center gap-2 has-disabled:opacity-64 has-disabled:**:data-[slot=otp-field-input]:shadow-none has-disabled:**:data-[slot=otp-field-input]:before:shadow-none!',
+        'flex max-w-full items-center gap-2 has-disabled:opacity-64 has-disabled:**:data-[slot=otp-field-input]:shadow-none has-disabled:**:data-[slot=otp-field-input]:before:shadow-none!',
         className
       )}
       data-size={size}

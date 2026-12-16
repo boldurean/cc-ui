@@ -1,0 +1,80 @@
+---
+title: Command scenes
+description: Command at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="Find" about="Type a few letters and go there">
+
+<Scene name="command-2">
+
+### The plainest one
+
+Pass a plain list of words to `items` and the field filters it. `startAddon={null}` takes the magnifier away.
+
+</Scene>
+
+<Scene name="command-3">
+
+### Go to a page
+
+Two `CommandGroup` parts split the last pages from the rest. A page you open moves to the top.
+
+</Scene>
+
+<Scene name="command-4">
+
+### Find an order
+
+`filteredItems` takes the first six matches, and the count in the field tells how many there are. A [badge](/docs/badge) marks the late one.
+
+</Scene>
+
+<Scene name="command-8">
+
+### A scanned code
+
+With `mode="none"` the code in the field does not filter the actions. The part it finds sits on top of them.
+
+</Scene>
+
+<Scene name="command-9" wide>
+
+### Nothing found
+
+An [empty state](/docs/empty) says what was searched. The list below it holds two things to try, so Enter already helps.
+
+</Scene>
+
+</Task>
+
+<Task title="Act" about="Do something without leaving the keyboard">
+
+<Scene name="command-5">
+
+### Pick a person
+
+Each `CommandItem` holds an [avatar](/docs/avatar) and the work of the day. The last row stays when nobody matches and invites the name you typed.
+
+</Scene>
+
+<Scene name="command-6">
+
+### What to do with one order
+
+The number of the order sits in `startAddon`. `CommandShortcut` shows the keys, and they work while the field has the focus.
+
+</Scene>
+
+<Scene name="command-7" wide>
+
+### One step deeper
+
+Each step is its own `Command`, with a [button](/docs/button) in the field to go back. `onItemHighlighted` tells what happens before you pick.
+
+</Scene>
+
+</Task>
+
+</Scenes>

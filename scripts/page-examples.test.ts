@@ -34,6 +34,12 @@ describe('homeOf', () => {
     expect(homeOf('loader-1', pages)).toBe('paper-loader');
   });
 
+  it('takes the page with the scenes for a scene', () => {
+    expect(homeOf('table-8', { table: ['table-1'], 'scenes/table': ['table-8'] })).toBe(
+      'scenes/table'
+    );
+  });
+
   it('finds no page for an example nobody shows', () => {
     expect(homeOf('table-1', pages)).toBeUndefined();
   });

@@ -3,8 +3,8 @@ import { createServerFn } from '@tanstack/react-start';
 import { useFumadocsLoader } from 'fumadocs-core/source/client';
 import { type ReactNode, Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
-import { preloadExamples } from '@/components/docs/kit/sources';
-import { Hero, PageBar, pageColumn, preloadDrawing, Toc } from '@/components/docs/page';
+import { preloadExamples, sceneCount } from '@/components/docs/kit/sources';
+import { Hero, PageBar, pageColumn, preloadDrawing, Toc, Views } from '@/components/docs/page';
 import { cn } from 'cn';
 import { PageEnd } from '@/components/docs/page-end';
 import { DocsShell } from '@/components/docs/shell';
@@ -21,45 +21,86 @@ const serverLoader = createServerFn({
     const page = source.getPage(slugs);
     if (!page) throw notFound();
 
+    // The scenes of a component stand under the header of its guide.
+    const inScenes = slugs.at(0) === 'scenes';
+    const guide = inScenes ? source.getPage(slugs.slice(1)) : page;
+
     return {
       path: page.path,
       url: page.url,
       title: page.data.title,
       description: page.data.description ?? siteDescription,
       slug: slugs.at(-1) ?? 'index',
+      inScenes,
+      guide: {
+        url: guide?.url ?? page.url,
+        title: guide?.data.title ?? page.data.title,
+        description: guide?.data.description,
+      },
       markdownUrl: `${page.url}.md`,
       pageTree: await source.serializePageTree(source.getPageTree()),
     };
   });
 
+const pageAt = (path: string) => {
+  const page = docs.getPage(path);
+  if (!page) throw new Error(`unknown page: ${path}`);
+  return page;
+};
+
 type ContentProps = {
   path: string;
   slug: string;
+  title: string;
+  description?: string;
   markdownUrl: string;
+  inScenes: boolean;
   section?: ReactNode;
   end?: ReactNode;
 };
 
-const Content = ({ path, slug, markdownUrl, section, end }: ContentProps) => {
-  const page = docs.getPage(path);
-  if (!page) throw new Error(`unknown page: ${path}`);
-
-  void preloadExamples(slug);
+const Guide = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
+  const page = pageAt(path);
   const { toc } = use(page.load());
   const MDX = page.body;
 
   return (
+    <div className={cn(pageColumn, 'flex gap-12')}>
+      <article className="max-w-185 min-w-0 flex-1 text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0">
+        <MDX components={useMDXComponents()} />
+        {end}
+      </article>
+      <Toc toc={toc} />
+    </div>
+  );
+};
+
+const ScenesPage = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
+  const MDX = pageAt(path).body;
+
+  return (
+    <div className={pageColumn}>
+      <MDX components={useMDXComponents()} />
+      {end}
+    </div>
+  );
+};
+
+const Content = (props: ContentProps) => {
+  const { path, slug, title, description, markdownUrl, inScenes, section, end } = props;
+  const scenes = sceneCount(slug);
+  void preloadExamples(inScenes ? `scenes/${slug}` : slug);
+  const Body = inScenes ? ScenesPage : Guide;
+
+  return (
     <div className="flex flex-col gap-2">
-      <PageBar section={section} title={page.title} markdownUrl={markdownUrl} />
-      <Hero slug={slug} title={page.title} description={page.description} />
+      <PageBar section={section} title={title} markdownUrl={markdownUrl} />
+      <Hero slug={slug} title={title} description={description} />
+      {scenes > 0 ? (
+        <Views component={slug} title={title} scenes={scenes} inScenes={inScenes} />
+      ) : null}
       <div className="px-3 pt-6 pb-8 lg:pr-8 lg:pl-10">
-        <div className={cn(pageColumn, 'flex gap-12')}>
-          <article className="max-w-185 min-w-0 flex-1 text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0">
-            <MDX components={useMDXComponents()} />
-            {end}
-          </article>
-          <Toc toc={toc} />
-        </div>
+        <Body path={path} end={end} />
       </div>
     </div>
   );
@@ -68,7 +109,9 @@ const Content = ({ path, slug, markdownUrl, section, end }: ContentProps) => {
 const routeApi = getRouteApi('/docs/$');
 
 const Page = () => {
-  const { path, url, slug, markdownUrl, pageTree } = useFumadocsLoader(routeApi.useLoaderData());
+  const { path, slug, inScenes, guide, markdownUrl, pageTree } = useFumadocsLoader(
+    routeApi.useLoaderData()
+  );
 
   return (
     <DocsShell tree={pageTree}>
@@ -76,9 +119,12 @@ const Page = () => {
         <Content
           path={path}
           slug={slug}
+          title={guide.title}
+          description={guide.description}
           markdownUrl={markdownUrl}
-          section={sectionOf(pageTree.children, url)}
-          end={<PageEnd tree={pageTree} url={url} />}
+          inScenes={inScenes}
+          section={sectionOf(pageTree.children, guide.url)}
+          end={<PageEnd tree={pageTree} url={guide.url} />}
         />
       </Suspense>
     </DocsShell>
@@ -99,7 +145,7 @@ export const Route = createFileRoute('/docs/$')({
     const [data] = await Promise.all([
       serverLoader({ data: page.split('/') }),
       docs.getPage(`${page}.mdx`)?.preload(),
-      preloadDrawing(page),
+      preloadDrawing(page.replace(/^scenes\//, '')),
       preloadExamples(page),
     ]);
     await Promise.all([docs.getPage(data.path)?.preload(), preloadDrawing(data.slug)]);

@@ -1,0 +1,116 @@
+---
+title: Progress scenes
+description: Progress at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="Wait" about="How far it is, and how long it takes">
+
+<Scene name="progress-4">
+
+### The plainest one
+
+A name, a number and a bar. `ProgressValue` writes the percent from `value`.
+
+</Scene>
+
+<Scene name="progress-5">
+
+### Photos on their way
+
+Every file has its own state, and only the one that is sent now gets a `Progress`. The footer adds up what is sent, and a dropped file can try again.
+
+</Scene>
+
+<Scene name="progress-9">
+
+### Labels being printed
+
+The bar steps on with every label. Pause stops it and turns it gray.
+
+</Scene>
+
+<Scene name="progress-10">
+
+### A button that fills
+
+While it sends, a `Progress` with the size of a [button](/docs/button) takes its place. `ProgressTrack` lies under the words and fills the whole height.
+
+</Scene>
+
+<Scene name="progress-12">
+
+### Progress in the corner
+
+The page stays free while the copy runs. With `max={340}` the value is the number of files, and `ProgressValue` turns it into a percentage.
+
+</Scene>
+
+<Scene name="progress-15">
+
+### No known length
+
+With `value={null}` the bar has no number, only movement. `motion-reduce` lets it stand still for people who ask for less motion.
+
+</Scene>
+
+</Task>
+
+<Task title="Follow" about="Which step comes next">
+
+<Scene name="progress-6">
+
+### Step by step
+
+Set `max` to the number of rows and the bar works out the percent. Next to the running step sits a [spinner](/docs/spinner).
+
+</Scene>
+
+<Scene name="progress-7">
+
+### A truck on the road
+
+Children of `Progress` can be anything, here the stops and a truck on top of the `ProgressTrack`. `aria-valuetext` says the kilometers.
+
+</Scene>
+
+<Scene name="progress-13">
+
+### A ring of steps
+
+The ring is an `svg` inside `Progress`. `getAriaValueText` reads “3 of 5 steps” instead of a percentage.
+
+</Scene>
+
+<Scene name="progress-14">
+
+### Two ways at once
+
+Each way is its own `Progress` with its own `max`. A way that is done or paused turns gray, and a word takes the place of the percentage.
+
+</Scene>
+
+</Task>
+
+<Task title="Work together" about="Who has done how much">
+
+<Scene name="progress-8">
+
+### Who counts what
+
+One wide bar for the whole count and a quiet gray one per person. The color comes from `className` on `ProgressIndicator`.
+
+</Scene>
+
+<Scene name="progress-11">
+
+### Progress in a table
+
+The running export shows a short `ProgressTrack` and `ProgressValue` in one row of the [table](/docs/table). Finished files show their size there.
+
+</Scene>
+
+</Task>
+
+</Scenes>

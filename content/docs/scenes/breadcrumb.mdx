@@ -1,0 +1,56 @@
+---
+title: Breadcrumb scenes
+description: Breadcrumb at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Scene name="breadcrumb-3">
+
+### The plainest one
+
+Two links and the page you are on. `BreadcrumbPage` sets `aria-current="page"`, so a screen reader knows where the path ends.
+
+</Scene>
+
+<Scene name="breadcrumb-4">
+
+### Fold the middle
+
+`BreadcrumbEllipsis` sits in the trigger of a [menu](/docs/menu) with the steps in between. On a phone one more step moves into it.
+
+</Scene>
+
+<Scene name="breadcrumb-5">
+
+### Switch to a neighbor
+
+One step is a small [button](/docs/button) that opens a [menu](/docs/menu). `MenuRadioGroup` marks the site you are on, and the page follows your pick.
+
+</Scene>
+
+<Scene name="breadcrumb-6">
+
+### Steps with icons
+
+Put an icon next to the words in `BreadcrumbLink` and `BreadcrumbPage`. The words stay, so the icon gets `aria-hidden`.
+
+</Scene>
+
+<Scene name="breadcrumb-7">
+
+### Cut a long name
+
+The last step keeps the start and the end of the file name. Screen readers hear all of it, and the full name stands below.
+
+</Scene>
+
+<Scene name="breadcrumb-8">
+
+### Only the way back
+
+On a phone one `BreadcrumbLink` with an arrow is enough. It leads to the list, and an order in the list leads back here.
+
+</Scene>
+
+</Scenes>

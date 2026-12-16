@@ -426,52 +426,6 @@ The value stays between 0 and 10.
 
 Not here yet. This example validates with Zod, and Zod is not a dependency of this site yet.
 
-## Scenes
-
-Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
-
-### The plainest one
-
-A [label](/docs/label) and a short field. `htmlFor` and the `id` of `NumberField` tie the two together.
-
-<Example name="number-field-10" scene />
-
-### Price follows the number
-
-`onValueChange` gives the new number, and the sum is counted from it. `max` is what the shelf holds.
-
-<Example name="number-field-11" scene />
-
-### Pallets in a truck
-
-`max` is the number of free places, so nobody can load more than fits. The drawing and the places left follow the field.
-
-<Example name="number-field-12" scene />
-
-### Correct the stock
-
-A bigger `NumberFieldInput` for one number that matters. The [badge](/docs/badge) shows the difference to the old number.
-
-<Example name="number-field-13" scene />
-
-### Small ones in rows
-
-`size="sm"` fits into the rows of a [table](/docs/table). Each row has its own `max`, and the footer adds up the pieces.
-
-<Example name="number-field-14" scene />
-
-### Steps of a half
-
-With `step={0.5}` one press is half a kilowatt. The unit sits next to `NumberFieldInput`, and the scale follows the number.
-
-<Example name="number-field-15" scene />
-
-### At its limit
-
-At `max` the plus turns off by itself. The note says why, and when more will come.
-
-<Example name="number-field-16" scene />
-
 ## Resources
 
 <Resources

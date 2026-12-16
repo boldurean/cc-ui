@@ -56,10 +56,10 @@ export function Empty9() {
   const { bars, now, budget } = periods[period];
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="@container w-full max-w-md">
       <CardHeader>
         <CardTitle>Spending, Dublin</CardTitle>
-        <CardAction>
+        <CardAction className="@max-2xs:col-start-1 @max-2xs:row-start-2 @max-2xs:mt-2 @max-2xs:justify-self-start">
           <SegmentedControl
             aria-label="Period"
             render={

@@ -17,6 +17,12 @@ export const source = loader({
   pageTree: { sort: { by: 'name' } },
 });
 
+// A guide names the page with the scenes of its component, so an agent finds them too.
+const scenesLine = (slugs: readonly string[]) => {
+  const scenes = source.getPage(['scenes', ...slugs]);
+  return scenes ? `\nScenes: ${absoluteUrl(scenes.url)}.md` : '';
+};
+
 const agentMarkdown = (text: string) => withoutHeadingIds(absoluteLinks(text, site.url));
 
 export const docsLlms = llms(source, {
@@ -24,7 +30,7 @@ export const docsLlms = llms(source, {
 
 ${page.data.description ?? ''}
 
-Page: ${absoluteUrl(page.url)}
+Page: ${absoluteUrl(page.url)}${scenesLine(page.slugs)}
 
 ${agentMarkdown(await page.data.getText('processed', { components: markdownComponents }))}`,
 });

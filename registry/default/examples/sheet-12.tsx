@@ -96,7 +96,8 @@ const whenUnder = ({ part, place, limit }: Rule) => {
 
 type FormProps = { rule: Rule; onChange: (rule: Rule) => void };
 
-const ruleFieldClassName = 'grid w-full grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-0';
+const ruleFieldClassName =
+  'grid w-full grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-0 max-[22.5rem]:grid-cols-1 max-[22.5rem]:gap-1';
 
 type ChoiceProps<Id extends string> = {
   label: ReactNode;

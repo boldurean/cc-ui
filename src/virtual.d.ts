@@ -8,4 +8,6 @@ declare module 'virtual:page-examples' {
   export const homes: Record<string, string>;
   /** The files a page needs. Most need one, a page that shows a neighbor's example needs two. */
   export const needs: Record<string, readonly string[]>;
+  /** How many examples a page shows. */
+  export const counts: Record<string, number>;
 }

@@ -355,58 +355,6 @@ The month and year dropdowns swapped for a Combobox, so people can type to find 
 
 <Example name="calendar-6" />
 
-## Scenes
-
-Small pieces of real screens. Each one is built only from our own components, so you can copy it and change the words.
-
-### The plainest month
-
-`mode="single"` picks one day. `weekStartsOn={1}` starts the week on Monday, and the dot marks `today`.
-
-<Example name="calendar-7" scene />
-
-### Delivery day and time
-
-`disabled` takes past days, weekends and holidays off the calendar. The free times are a [radio group](/docs/radio-group) that follows the day.
-
-<Example name="calendar-8" scene />
-
-### Several days off
-
-`mode="multiple"` picks single days, and `max` stops at the days people have. The footer counts what is left.
-
-<Example name="calendar-9" scene />
-
-### Range with shortcuts
-
-`mode="range"` picks a start and an end. A shortcut sets the range and the `month`, so people see where it ends.
-
-<Example name="calendar-10" scene />
-
-### How full each day is
-
-`components.DayButton` draws a small bar under each number. `labels.labelDayButton` says the same in words for screen readers.
-
-<Example name="calendar-11" scene />
-
-### Shifts in color
-
-`modifiers` names the days of each shift, and `modifiersClassNames` tints them. Press a day to read its shift in words.
-
-<Example name="calendar-12" scene />
-
-### Two months, one stay
-
-`numberOfMonths={2}` shows both months side by side. `excludeDisabled` keeps a stay from running over days that are taken.
-
-<Example name="calendar-13" scene />
-
-### A whole week
-
-`showWeekNumber` adds the numbers, and `components.WeekNumber` turns them into buttons. A press on a number or a day picks the whole week.
-
-<Example name="calendar-14" scene />
-
 ## Resources
 
 <Resources

@@ -29,11 +29,17 @@ export const homeOf = (example, pages) => {
   return showing.find((page) => isNamedAfter(example, page)) ?? showing.at(0);
 };
 
+// The guides, then the pages with the scenes of each component.
+const pagesIn = (root) => [
+  ...namesIn(`${root}/content/docs`, '.mdx'),
+  ...namesIn(`${root}/content/docs/scenes`, '.mdx').map((page) => `scenes/${page}`),
+];
+
 export const readPageExamples = (root) => {
   const examples = namesIn(`${root}/registry/default/examples`, '.tsx');
 
   return Object.fromEntries(
-    namesIn(`${root}/content/docs`, '.mdx')
+    pagesIn(root)
       .map((page) => [
         page,
         examplesIn(readFileSync(`${root}/content/docs/${page}.mdx`, 'utf8'), examples),
@@ -47,7 +53,7 @@ export const homesOf = (pages) =>
   Object.groupBy([...new Set(Object.values(pages).flat())], (name) => homeOf(name, pages));
 
 const listId = 'virtual:page-examples';
-const pageId = /^virtual:page-examples\/([\w-]+)$/;
+const pageId = /^virtual:page-examples\/([\w/-]+)$/;
 
 // Which files a page needs, and how to get each of them.
 const listModule = (pages) => {
@@ -60,11 +66,13 @@ const listModule = (pages) => {
     names.map((name) => [name, home])
   );
   const needs = Object.entries(pages).map(([page, names]) => [page, neededBy(names)]);
+  const counts = Object.entries(pages).map(([page, names]) => [page, names.length]);
 
   return [
     `export const loaders = { ${loaders.join(', ')} };`,
     `export const homes = ${JSON.stringify(Object.fromEntries(homeOfEach))};`,
     `export const needs = ${JSON.stringify(Object.fromEntries(needs))};`,
+    `export const counts = ${JSON.stringify(Object.fromEntries(counts))};`,
   ].join('\n');
 };
 
@@ -92,9 +100,7 @@ export const pageExamples = (root) => ({
     const page = pageId.exec(name)?.at(1);
     if (name !== listId && !page) return undefined;
 
-    namesIn(`${root}/content/docs`, '.mdx').forEach((file) =>
-      this.addWatchFile(`${root}/content/docs/${file}.mdx`)
-    );
+    pagesIn(root).forEach((file) => this.addWatchFile(`${root}/content/docs/${file}.mdx`));
     const pages = readPageExamples(root);
     return page ? pageModule(homesOf(pages)[page] ?? []) : listModule(pages);
   },

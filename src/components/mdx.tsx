@@ -15,6 +15,7 @@ import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
 import { Step, Steps } from '@/components/docs/kit/steps';
 import { AliasesTable, PrimitivesTable } from '@/components/docs/kit/primitive-tables';
 import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/tables';
+import { Scene, Scenes, Task } from '@/components/docs/scenes';
 import { Demo, Example } from '@/components/example';
 import { cn } from 'cn';
 import { Button } from '@/registry/default/ui/button';
@@ -158,6 +159,9 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Button,
     Demo,
     Example,
+    Scenes,
+    Task,
+    Scene,
     Snippet,
     Install,
     Callout,
