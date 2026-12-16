@@ -21,10 +21,18 @@ export function ScrollArea({
   overscrollContain?: boolean;
 }): React.ReactElement {
   return (
-    <ScrollAreaPrimitive.Root className={cn('size-full min-h-0', className)} {...props}>
+    <ScrollAreaPrimitive.Root
+      className={cn(
+        // The focus ring lies over the area and inside its edge. On the viewport itself the fade, or
+        // a parent that clips, would cut it off.
+        'size-full min-h-0 after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:transition-shadow has-[>[data-slot=scroll-area-viewport]:focus-visible]:after:inset-ring-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:after:inset-ring-ring',
+        className
+      )}
+      {...props}
+    >
       <ScrollAreaPrimitive.Viewport
         className={cn(
-          'h-full rounded-[inherit] outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
+          'h-full rounded-[inherit] outline-none',
           overscrollContain &&
             'data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain',
           scrollFade &&

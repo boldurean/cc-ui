@@ -5,11 +5,37 @@ description: Pagination at work, in small pieces of real screens that are ready 
 
 <Scenes>
 
-<Scene name="pagination-2">
+<Task title="Turn pages" about="From one page to the next, always in the same spot">
+
+<Scene name="pagination-2" wide>
 
 ### The plainest pages
 
 `isActive` marks the page you are on. The number of places never changes, so the buttons stay where they are. On a phone the neighbors go, and Previous and Next lead to them.
+
+</Scene>
+
+<Scene name="pagination-10">
+
+### Next page is loading
+
+Open another page. The new number is marked at once, and a [loader](/docs/spinner) fills the list until the rows are here. The frame keeps its height.
+
+</Scene>
+
+<Scene name="pagination-13">
+
+### From the keyboard
+
+Press the list, then J and K turn the pages. Each [key](/docs/kbd) stands next to its link, and `aria-keyshortcuts` tells it to screen readers.
+
+</Scene>
+
+<Scene name="pagination-11">
+
+### On a phone
+
+Two `PaginationLink` parts of 44 px stand at the edges, where the thumbs are. The words between them say how far you are.
 
 </Scene>
 
@@ -21,11 +47,31 @@ For a short list one [button](/docs/button) does the work of page numbers. It sa
 
 </Scene>
 
-<Scene name="pagination-5" wide>
+</Task>
 
-### Jump to a page
+<Task title="Page a list" about="The pages follow the rows above them">
 
-An [input](/docs/input) in a form takes the page number, and Enter works too. Go stays off while the catalog has no such page.
+<Scene name="pagination-7" wide>
+
+### Under a table
+
+The footer of the [frame](/docs/frame) says which orders you see, and the pages stand at its end. A narrow frame puts them under the words.
+
+</Scene>
+
+<Scene name="pagination-8">
+
+### After a filter
+
+Every letter starts over on page 1, and the links show only the pages that are left. Clear the [search](/docs/input-group) and all 22 come back.
+
+</Scene>
+
+<Scene name="pagination-9">
+
+### Only one page
+
+Five racks fit on one page, so there are no links at all. The footer says that these are all of them.
 
 </Scene>
 
@@ -37,6 +83,26 @@ A [select](/docs/select) sets how many rows a page has, and the range next to it
 
 </Scene>
 
+</Task>
+
+<Task title="Leaf through" about="One sheet or one order at a time">
+
+<Scene name="pagination-5">
+
+### Jump to a page
+
+An [input](/docs/input) in a form takes the page number, and Enter works too. Go stays off while the catalog has no such page.
+
+</Scene>
+
+<Scene name="pagination-12">
+
+### Pages of a delivery note
+
+With five pages a name says more than a number. Each `PaginationLink` carries the title of the page it leads to.
+
+</Scene>
+
 <Scene name="pagination-6" wide>
 
 ### Next and previous order
@@ -44,5 +110,7 @@ A [select](/docs/select) sets how many rows a page has, and the range next to it
 Two wide `PaginationLink` parts name the order they lead to. At either end of the list only one of them is left.
 
 </Scene>
+
+</Task>
 
 </Scenes>

@@ -5,6 +5,8 @@ description: Context menu at work, in small pieces of real screens that are read
 
 <Scenes>
 
+<Task title="Act on a row" about="One order, ticket or visit, and what to do with it">
+
 <Scene name="context-menu-10">
 
 ### Act on an order
@@ -13,11 +15,91 @@ Each row of the [frame](/docs/frame) holds a `ContextMenuTrigger`, so the menu k
 
 </Scene>
 
+<Scene name="context-menu-16">
+
+### Sort a ticket
+
+T and W work when the ticket has the focus, because the menu and the keyboard read one list. Watch this ticket is a `ContextMenuCheckboxItem`, so the menu stays open.
+
+</Scene>
+
+<Scene name="context-menu-19" wide>
+
+### Move a delivery on
+
+The menu leaves out the step the delivery is in. After a move, `autoFocus` brings the focus to the card in its new column.
+
+</Scene>
+
+<Scene name="context-menu-20">
+
+### Pin a favorite
+
+An icon before every item, so the labels line up. Open in a new tab is a `ContextMenuLinkItem`, a real link.
+
+</Scene>
+
+<Scene name="context-menu-22">
+
+### Press and hold
+
+A long press opens the same menu on a phone. The items stay 32 px tall with 16 px text, and Move the visit opens a [dialog](/docs/dialog).
+
+</Scene>
+
+</Task>
+
+<Task title="Work on a plan" about="Every place in the picture has its own menu">
+
 <Scene name="context-menu-11">
 
 ### Place a server
 
 Every rack in the plan has its own menu, without Place a server when the rack is full. Press a rack to pick it, and the ⋯ button below the plan opens the same actions.
+
+</Scene>
+
+<Scene name="context-menu-18">
+
+### Plan from a day
+
+A [calendar](/docs/calendar) whose days are triggers, through its `components` prop. A blocked day offers only the way back.
+
+</Scene>
+
+<Scene name="context-menu-21" wide>
+
+### Change what a map shows
+
+Three `ContextMenuCheckboxItem` with `variant="switch"` change the map while the menu stays open. Tidy up is there only when a new device has no cable yet.
+
+</Scene>
+
+<Scene name="context-menu-14" wide>
+
+### Look at one port
+
+A `ContextMenuGroupLabel` says which port it is, and a `ContextMenuRadioGroup` sets its speed. A port without a cable has no traffic to show.
+
+</Scene>
+
+</Task>
+
+<Task title="Copy and change" about="One value, one file, or many photos">
+
+<Scene name="context-menu-15">
+
+### Change one cell
+
+Only the number is the trigger, not the whole row of the [table](/docs/table). The cell stays marked, and the ⋯ button in the footer acts on it.
+
+</Scene>
+
+<Scene name="context-menu-17">
+
+### Copy a serial number
+
+One word in a message can be a trigger, with `render={<span />}`. The rest of the message keeps the menu of the browser.
 
 </Scene>
 
@@ -36,5 +118,7 @@ Every rack in the plan has its own menu, without Place a server when the rack is
 The menu acts on all picked photos and says how many. The ⋯ button next to the count does the same. A right click outside the pick starts a new one through `onOpenChange`.
 
 </Scene>
+
+</Task>
 
 </Scenes>

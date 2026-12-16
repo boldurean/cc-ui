@@ -5,6 +5,44 @@ description: Input group at work, in small pieces of real screens that are ready
 
 <Scenes>
 
+<Task title="Find" about="Orders, parts and free places">
+
+<Scene name="input-group-23">
+
+### Find an order
+
+`align="inline-end"` holds the number of results and a clear [button](/docs/button). After it clears, the cursor stays in the field.
+
+</Scene>
+
+<Scene name="input-group-24">
+
+### Barcode lookup
+
+A [spinner](/docs/spinner) in the last `InputGroupAddon` says that the part is being looked up. A [skeleton](/docs/skeleton) keeps its place in the list.
+
+</Scene>
+
+<Scene name="input-group-20">
+
+### Search with a scope
+
+The [select](/docs/select) at the end sets where to search. `align="inline-end"` puts the number of results next to it.
+
+</Scene>
+
+<Scene name="input-group-26">
+
+### Rack position
+
+The words in front and at the end finish the value. The map follows every letter, and a wrong rack gets a `FieldError` that names a free one.
+
+</Scene>
+
+</Task>
+
+<Task title="Fill in" about="The unit stands next to the value">
+
 <Scene name="input-group-18">
 
 ### Money with the currency
@@ -21,11 +59,47 @@ A [select](/docs/select) without its own border sits in front of the `InputGroup
 
 </Scene>
 
-<Scene name="input-group-20">
+<Scene name="input-group-27" wide>
 
-### Search with a scope
+### Delivery window
 
-The [select](/docs/select) at the end sets where to search. `align="inline-end"` puts the number of results next to it.
+The [select](/docs/select) at the end sets how long it takes, and the `InputGroupText` next to it says until when. The bar above moves along.
+
+</Scene>
+
+<Scene name="input-group-28">
+
+### Weight limit
+
+The unit is an `InputGroupText`, so people type the number only. The [meter](/docs/meter) below shows how much the rack can still take.
+
+</Scene>
+
+<Scene name="input-group-31">
+
+### Free address
+
+The first part of the address never changes, so it stands in an `InputGroupAddon`. The one at the end says whether the number is free.
+
+</Scene>
+
+<Scene name="input-group-22" wide>
+
+### Two times, one field
+
+One `InputGroup` holds two `InputGroupInput` parts. The length of the shift in the last `InputGroupAddon` follows both.
+
+</Scene>
+
+</Task>
+
+<Task title="Share" about="Links, sign-ins and notes for people">
+
+<Scene name="input-group-29">
+
+### Invite a colleague
+
+A [select](/docs/select) without its own border holds the role. The person shows up below as soon as the email is complete.
 
 </Scene>
 
@@ -37,12 +111,22 @@ The `InputGroupInput` is `readOnly`, and the [select](/docs/select) sets what pe
 
 </Scene>
 
-<Scene name="input-group-22" wide>
+<Scene name="input-group-25">
 
-### Two times, one field
+### First password
 
-One `InputGroup` holds two `InputGroupInput` parts. The length of the shift in the last `InputGroupAddon` follows both.
+Both fields are `readOnly`, with one copy [button](/docs/button) each. Show stands next to the label, so the password keeps its room.
 
 </Scene>
+
+<Scene name="input-group-30">
+
+### Note with tools
+
+`align="block-end"` puts a row under the `InputGroupTextarea`. The count turns amber when only a few letters are left.
+
+</Scene>
+
+</Task>
 
 </Scenes>

@@ -5,11 +5,37 @@ description: OTP field at work, in small pieces of real screens that are ready t
 
 <Scenes>
 
+<Task title="Sign in" about="A code from an email, a text or an app">
+
 <Scene name="otp-field-11">
 
 ### Sign in with a code
 
 Two halves with an `OTPFieldSeparator` between them. The button wakes up when all six digits are in.
+
+</Scene>
+
+<Scene name="otp-field-19">
+
+### Paste the code
+
+The copied code has a space in it. The field drops the space and fills every box at once.
+
+</Scene>
+
+<Scene name="otp-field-16">
+
+### Resend later
+
+The [button](/docs/button) counts down until people can ask for a new code. `focusableWhenDisabled` keeps it in reach of the keyboard.
+
+</Scene>
+
+<Scene name="otp-field-24">
+
+### Success after the last digit
+
+The answer takes the place of the hint as soon as the last box is filled. Change a digit to see the hint again.
 
 </Scene>
 
@@ -21,6 +47,18 @@ The [field](/docs/field) is `invalid` until people change a digit. The error say
 
 </Scene>
 
+<Scene name="otp-field-21">
+
+### Too many tries
+
+`disabled` on the [field](/docs/field) turns every box off. The title says for how long, and one button asks a person for help.
+
+</Scene>
+
+</Task>
+
+<Task title="Handle a device" about="The code comes from the device itself">
+
 <Scene name="otp-field-13">
 
 ### Pair a scanner
@@ -28,6 +66,34 @@ The [field](/docs/field) is `invalid` until people change a digit. The error say
 `validationType="alphanumeric"` lets letters in, and `normalizeValue` makes them capital.
 
 </Scene>
+
+<Scene name="otp-field-20">
+
+### Code on a device label
+
+The boxes split where the sticker has its dash. Next stays active, and a press moves the focus to the first empty box.
+
+</Scene>
+
+<Scene name="otp-field-18">
+
+### Checking the code
+
+`readOnly` holds the digits while a [spinner](/docs/spinner) says that the check runs. Cancel stops it, and people can type again.
+
+</Scene>
+
+<Scene name="otp-field-15">
+
+### Confirm by typing
+
+People read the number before they wipe, so the code field works as a slow, safe button.
+
+</Scene>
+
+</Task>
+
+<Task title="Open and approve" about="A code that allows the next step">
 
 <Scene name="otp-field-14">
 
@@ -37,12 +103,30 @@ The [field](/docs/field) is `invalid` until people change a digit. The error say
 
 </Scene>
 
-<Scene name="otp-field-15" wide>
+<Scene name="otp-field-23">
 
-### Confirm by typing
+### Four digits for a locker
 
-People read the number before they wipe, so the code field works as a slow, safe button.
+The label names the locker that is picked in the [radio group](/docs/radio-group). Another locker clears the boxes.
 
 </Scene>
+
+<Scene name="otp-field-17" wide>
+
+### Approve a purchase
+
+The order stands next to the field, so people see what the code is for. The footer says who asks and takes the answer.
+
+</Scene>
+
+<Scene name="otp-field-22" wide>
+
+### Two people, one switch-off
+
+Each person has a field with its own message. The footer counts the codes, and a press on Switch off goes to the one that is missing.
+
+</Scene>
+
+</Task>
 
 </Scenes>
