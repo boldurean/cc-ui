@@ -182,10 +182,8 @@ const PartRow = ({ part, test }: { part: Part; test: Test }) => {
 type StopDialogProps = { disabled: boolean; onStop: () => void };
 
 const StopDialog = ({ disabled, onStop }: StopDialogProps) => {
-  const [open, setOpen] = useState(false);
   return (
-    // The button keeps its focus while it is off, so a press on it must not open the question.
-    <AlertDialog onOpenChange={(next) => setOpen(next && !disabled)} open={open}>
+    <AlertDialog>
       <ToolbarButton
         className="@max-2xs:px-1.5"
         disabled={disabled}
