@@ -63,7 +63,7 @@ A group lets one item be on at a time, or any number with `multiple`. It comes i
   </Do>
 </DoDont>
 
-**Use a segmented control when one option must always be on.** In a toggle group people can press the item that is on and release it, so none is on. That suits tools. To switch between views, where there is always one, a segmented control fits better.
+**Keep one on when there is always one.** People can press the item that is on and release it, so none is on. That suits a filter or a tool such as a pen. A column always has an alignment, so there the last item stays on. To switch between named views, such as Day and Week, use a [segmented control](/docs/segmented-control).
 
 <Callout tone="developer">
   To keep one item on in a toggle group, control `value` and call `eventDetails.cancel()` in
@@ -399,6 +399,11 @@ Each item is the trigger of its own tooltip, through `render`. Hover or focus an
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description: 'Eight new scenes. They are sorted by task now.',
+      pr: 52,
+    },
     {
       name: '15 December 2026',
       description: 'Four scenes from real work, built only from our own components.',
