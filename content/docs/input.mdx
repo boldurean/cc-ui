@@ -80,6 +80,14 @@ Every input comes in three sizes, 28, 32 and 36 px tall.
 
 **Dim what people can't use.** A disabled input fades to 64%, so it never pretends to take text.
 
+**Flatten what people can only read.** A read-only input is a quiet gray plate without an edge or a shadow. The words keep their full ink, so people see that they can pick and copy them, but not type. Use it for a value that belongs to the form, such as the number of an order. A page of facts with nothing to change needs no inputs, only text.
+
+<Callout tone="developer">
+  Pass `readOnly` and the look comes with it. The value is still sent with the form, which a
+  disabled input does not do. Don't pass it to an input that opens a picker or records keys, because
+  people do change that one. `inputMode="none"` alone keeps the phone keyboard away.
+</Callout>
+
 **Grow on small screens.** A fingertip needs a bigger target, and iOS zooms the page into any text under 16 px. Below 640 px every size grows by 4 px, to 32, 36 and 40 px, and the text grows to 16 px.
 
 **Keep autofill calm.** When the browser fills the box in, the frame takes a light gray tint instead of the browser's yellow.
@@ -101,6 +109,11 @@ Every input comes in three sizes, 28, 32 and 36 px tall.
     { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
     { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
     { name: 'Disabled', description: 'Opacity 64%.' },
+    {
+      name: 'Read only',
+      description:
+        'Muted ground, no edge and no shadow, the text in full ink. With focus the usual edge and ring.',
+    },
   ]}
 />
 
@@ -173,6 +186,12 @@ The whole component. Renders the Base UI `Input`, so it takes every native input
       description: 'The value it starts with, when you do not control it.',
     },
     {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'People can pick and copy the text, but not change it. Draws the flat plate.',
+    },
+    {
       name: 'onValueChange',
       type: '(value: string, eventDetails: Input.ChangeEventDetails) => void',
       description: 'Called with the new text on every change.',
@@ -223,6 +242,10 @@ For a label that screen readers announce and a message when the value is wrong, 
 
 <Example name="input-4" />
 
+### Read only
+
+<Example name="input-25" />
+
 ### File
 
 <Example name="input-5" />
@@ -266,6 +289,13 @@ For a label that screen readers announce and a message when the value is wrong, 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'A read-only input is a flat gray plate now, without an edge or a shadow. Before, it looked like any other, so people typed and nothing happened. If yours opens a picker or records keys, take readOnly off and use inputMode="none".',
+      pr: 57,
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description: 'Twelve scenes from real work, built only from our own components.',

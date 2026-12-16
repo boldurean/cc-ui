@@ -54,6 +54,8 @@ Every textarea comes in three sizes, which differ in padding and starting height
 
 **Dim what people can't use.** A disabled textarea fades to 64%.
 
+**Flatten what people can only read.** A read-only textarea is a quiet gray plate without an edge or a shadow. The words keep their full ink, so people can read, pick and copy them.
+
 **Grow on small screens.** Below 640 px the text grows to 16 px so iOS never zooms the page, and the starting height grows with it.
 
 ### Specifications
@@ -73,6 +75,11 @@ Every textarea comes in three sizes, which differ in padding and starting height
     { name: 'Focus', description: 'Edge in the ring color and a 3 px ring at 24%.' },
     { name: 'Invalid', description: 'Destructive edge at 36%, at 64% with focus.' },
     { name: 'Disabled', description: 'Opacity 64%.' },
+    {
+      name: 'Read only',
+      description:
+        'Muted ground, no edge and no shadow, the text in full ink. With focus the usual edge and ring.',
+    },
   ]}
 />
 
@@ -138,6 +145,12 @@ The whole component. It takes every native textarea prop too, such as `rows`, `m
       description: 'The text it starts with, when you do not control it.',
     },
     {
+      name: 'readOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'People can pick and copy the text, but not change it. Draws the flat plate.',
+    },
+    {
       name: 'ref',
       type: 'Ref<HTMLTextAreaElement>',
       description: 'A ref to the native textarea.',
@@ -189,6 +202,10 @@ The whole component. It takes every native textarea prop too, such as `rows`, `m
 
 <Example name="textarea-4" />
 
+### Read only
+
+<Example name="textarea-20" />
+
 ### With a label
 
 <Example name="textarea-5" />
@@ -223,6 +240,13 @@ The whole component. It takes every native textarea prop too, such as `rows`, `m
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'A read-only textarea is a flat gray plate now, without an edge or a shadow. Before, it looked like any other, so people typed and nothing happened.',
+      pr: 57,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',
