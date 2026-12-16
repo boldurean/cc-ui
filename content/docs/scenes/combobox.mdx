@@ -5,11 +5,49 @@ description: Combobox at work, in small pieces of real screens that are ready to
 
 <Scenes>
 
+<Task title="Choose" about="Each row says enough to pick the right one">
+
 <Scene name="combobox-23">
 
 ### Give a job away
 
 Each row shows how busy a person is. A custom `filter` keeps the invite row in the list, whatever people type.
+
+</Scene>
+
+<Scene name="combobox-26">
+
+### Move to site
+
+`ComboboxGroup` puts each site under its country, and the row says how much room there is. `disabled` blocks the site the laptops are in.
+
+</Scene>
+
+<Scene name="combobox-31">
+
+### Away people
+
+People who are away stay in the list as `disabled` rows that say until when. Other days in the [date picker](/docs/date-picker) change who is free.
+
+</Scene>
+
+<Scene name="combobox-34">
+
+### Borrow a laptop
+
+A combobox in a [dialog](/docs/dialog). The plate under it shows who has the laptop, and `showClear` empties the field.
+
+</Scene>
+
+</Task>
+
+<Task title="Find" about="A few letters make a long list short">
+
+<Scene name="combobox-27" wide>
+
+### Look up an order
+
+A search at the top of a page. `autoHighlight` marks the first match, so Enter opens it, and [Kbd](/docs/kbd) shows the key.
 
 </Scene>
 
@@ -20,5 +58,59 @@ Each row shows how busy a person is. A custom `filter` keeps the invite row in t
 The `filter` looks at the number and the name, and the match turns bold. `ComboboxStatus` counts the parts it found.
 
 </Scene>
+
+<Scene name="combobox-28">
+
+### Recent, then results
+
+The empty field offers what people opened last. The first letter swaps the `items` for the devices that match.
+
+</Scene>
+
+<Scene name="combobox-30">
+
+### A very long list
+
+2,014 assets, and only the rows in view are on the page. `virtualized` keeps the list fast, and `ComboboxStatus` says how many match.
+
+</Scene>
+
+<Scene name="combobox-29">
+
+### Nothing found, add it
+
+Type E1. When no rack matches and the text looks like a rack, the list offers one row that adds it.
+
+</Scene>
+
+</Task>
+
+<Task title="Collect" about="Several picks, all of them in view">
+
+<Scene name="combobox-25">
+
+### Send an alert to
+
+`multiple` with `ComboboxChips` holds people and mailboxes together. The line under the box counts who gets the alert.
+
+</Scene>
+
+<Scene name="combobox-33">
+
+### Link a ticket
+
+A picked ticket moves to the list below, and the field is empty again for the next one. The combobox keeps `value` at `null`.
+
+</Scene>
+
+<Scene name="combobox-32" wide>
+
+### Filter by status
+
+A small chips box above a [table](/docs/table). The chips scroll inside the field, so the table stays in place, and each state shows its count.
+
+</Scene>
+
+</Task>
 
 </Scenes>
