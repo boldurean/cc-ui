@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
 import { calloutTones } from '@/components/docs/kit/callout';
 import { checks } from '@/components/docs/kit/checks';
+import { type ChoiceProps, slugOf } from '@/components/docs/kit/choices';
 import { pickRamps, rampsOf, themesOf } from '@/components/docs/kit/color-values';
 import {
   aliasColumns,
@@ -204,6 +205,16 @@ const Checks = () => {
   return blocks(checks.map(({ title, text }) => `- **${title}.** ${text}`).join('\n'));
 };
 
+const Choices = ({ children }: { children: ReactNode }) => {
+  asMarkdown();
+  return md`${children}`;
+};
+
+const Choice = async ({ component, job, children }: ChoiceProps) => {
+  asMarkdown();
+  return `- **${job}:** [${component}](/docs/${slugOf(component)}). ${await inline(children)}\n`;
+};
+
 const Steps = ({ children }: { children: ReactNode }) => {
   asMarkdown();
   return md`${children}`;
@@ -284,6 +295,8 @@ export const markdownComponents = {
   PullLink,
   GuidelineSwitch,
   Checks,
+  Choices,
+  Choice,
   LastVisit: LiveOnly,
   NewMark: LiveOnly,
   ToastProvider: LiveOnly,

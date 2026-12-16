@@ -1,0 +1,184 @@
+---
+title: Which component?
+description: Dialog or sheet, switch or checkbox, toast or alert. Start from the job, and find the component that does it.
+---
+
+Some components look alike and do different jobs. Each question below sorts a few of them out, with the same advice their own pages give.
+
+## Dialog, sheet, drawer or popover?
+
+All of them open over the page. How big is the task, and may people leave it?
+
+<Choices>
+  <Choice component="Dialog" job="A short task">
+    A few fields, done in a minute. The page waits behind it.
+  </Choice>
+  <Choice component="Sheet" job="Details, or a longer task">
+    As tall as the screen. People still see the edge of the page they came from.
+  </Choice>
+  <Choice component="Drawer" job="Either of them, on a phone">
+    It comes up from the bottom, in reach of a thumb. A swipe sends it back.
+  </Choice>
+  <Choice component="Popover" job="A small task at one control">
+    One idea, a few controls. The rest of the page stays in view.
+  </Choice>
+  <Choice component="Alert dialog" job="A question people must answer">
+    For something hard to undo. A press outside doesn't close it.
+  </Choice>
+</Choices>
+
+## Switch or checkbox?
+
+Both turn one thing on. The question is when it happens.
+
+<Choices>
+  <Choice component="Switch" job="It happens at once">
+    People flip it, and the light comes on. There is no Save button.
+  </Choice>
+  <Choice component="Checkbox" job="It waits for a button">
+    A tick records a choice, and Save or Send applies it.
+  </Choice>
+</Choices>
+
+## Radio group, select or combobox?
+
+All of them let people pick from a list. Count the options.
+
+<Choices>
+  <Choice component="Radio group" job="Two to five, to compare">
+    Every answer is in view before people pick.
+  </Choice>
+  <Choice component="Select" job="Up to about ten">
+    People open it, read the whole list and pick one.
+  </Choice>
+  <Choice component="Combobox" job="More than people can scan">
+    A few letters find the item. Only items from the list count.
+  </Choice>
+  <Choice component="Autocomplete" job="Any text is a valid answer">
+    The list helps with typing, and never limits it.
+  </Choice>
+</Choices>
+
+## Toast, alert or alert dialog?
+
+All of them tell people something. Does it stay, and does it need an answer?
+
+<Choices>
+  <Choice component="Toast" job="It worked">
+    It confirms what people just did, and leaves on its own.
+  </Choice>
+  <Choice component="Alert" job="Something true about this page">
+    It stands next to what it is about, and stays while people read.
+  </Choice>
+  <Choice component="Alert dialog" job="A choice people must make now">
+    It stops the work until they answer. When an action is easy to reverse, offer an undo in a toast
+    instead.
+  </Choice>
+</Choices>
+
+## Tooltip, popover or preview card?
+
+All of them open next to something small. What is inside?
+
+<Choices>
+  <Choice component="Tooltip" job="The name of an icon">
+    A word or two. Never something people need, because it doesn't open on a touch screen.
+  </Choice>
+  <Choice component="Popover" job="Something people act in">
+    Fields and buttons, opened with a press.
+  </Choice>
+  <Choice component="Preview card" job="A glimpse of what is behind a link">
+    The main facts, while the pointer rests on it. The link still opens the page.
+  </Choice>
+</Choices>
+
+## Menu or select?
+
+Both open a short list. What does a press on an item do?
+
+<Choices>
+  <Choice component="Menu" job="It runs an action">
+    Duplicate, export, delete. Nothing stays chosen.
+  </Choice>
+  <Choice component="Select" job="It picks a value">
+    The value shows on the trigger, and the form sends it.
+  </Choice>
+</Choices>
+
+## Tabs, segmented control or toggle group?
+
+All of them are a short row. What changes when people press one?
+
+<Choices>
+  <Choice component="Tabs" job="Another panel shows">
+    Details, parts and history of one order. Each tab has a panel of its own.
+  </Choice>
+  <Choice component="Segmented control" job="The same content, another view">
+    Day or week, list or grid. One of them is always on.
+  </Choice>
+  <Choice component="Toggle group" job="A tool stays pressed">
+    Bold and italic. People press one again to release it.
+  </Choice>
+</Choices>
+
+## Accordion or collapsible?
+
+Both hide content until people ask for it. How many parts are there?
+
+<Choices>
+  <Choice component="Accordion" job="Several, one under the other">
+    People open the one they need, and the one before it closes.
+  </Choice>
+  <Choice component="Collapsible" job="One extra part">
+    Details that most people don't need, behind one press.
+  </Choice>
+</Choices>
+
+## Spinner, skeleton or progress bar?
+
+All of them fill a wait. What do you know about it?
+
+<Choices>
+  <Choice component="Skeleton" job="What will come">
+    Gray shapes hold the place of a list or a card, so nothing jumps when it arrives.
+  </Choice>
+  <Choice component="Spinner" job="Only that something is working">
+    It shows where people acted, such as in the button they pressed.
+  </Choice>
+  <Choice component="Progress" job="How much is left">
+    You can count the rows or the bytes, so people can decide whether to wait.
+  </Choice>
+  <Choice component="Meter" job="It is a level, not a wait">
+    Storage or rack space. It can go up and down, and a progress bar can't.
+  </Choice>
+</Choices>
+
+## Number field, slider or input?
+
+All of them take a number. How exact is it?
+
+<Choices>
+  <Choice component="Number field" job="An exact amount">
+    People type it, or turn 3 into 4 with one press.
+  </Choice>
+  <Choice component="Slider" job="A rough value">
+    People drag until it looks or sounds right.
+  </Choice>
+  <Choice component="Input" job="A number that is a name">
+    An order number or a postcode. Nobody adds one to it.
+  </Choice>
+</Choices>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '16 December 2026',
+      description: 'New. Ten questions that help you pick between components that look alike.',
+      pr: 64,
+      notify: true,
+    },
+  ]}
+/>
