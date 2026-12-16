@@ -70,7 +70,8 @@ const LimitSlider = ({ limit, onChange }: LimitProps) => (
     <div className="col-start-2">
       <Slider
         className="**:data-[slot=slider-control]:min-w-0!"
-        getAriaLabel={() => 'Warn above, in kW'}
+        getAriaLabel={() => 'Warn above'}
+        getAriaValueText={(_, value) => inKilowatts(value)}
         largeStep={2}
         max={highest}
         onValueChange={(value) => onChange(Number(value))}

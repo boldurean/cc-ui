@@ -97,6 +97,7 @@ export function Slider39() {
       <Slider
         className="**:data-[slot=slider-control]:min-w-0!"
         getAriaLabel={() => `Boxes on shelf ${name}`}
+        getAriaValueText={(_, value) => `${value} of ${room} boxes`}
         largeStep={5}
         max={room}
         onValueChange={(value) => count(Number(value))}

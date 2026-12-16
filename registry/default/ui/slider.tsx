@@ -13,6 +13,7 @@ import { cn } from 'cn';
 export function Slider({
   className,
   getAriaLabel,
+  getAriaValueText,
   children,
   defaultValue,
   value,
@@ -20,7 +21,7 @@ export function Slider({
   max = 100,
   ...props
 }: SliderPrimitive.Root.Props &
-  Pick<SliderPrimitive.Thumb.Props, 'getAriaLabel'>): React.ReactElement {
+  Pick<SliderPrimitive.Thumb.Props, 'getAriaLabel' | 'getAriaValueText'>): React.ReactElement {
   const _values = React.useMemo(() => {
     if (value !== undefined) {
       return Array.isArray(value) ? value : [value];
@@ -59,6 +60,7 @@ export function Slider({
               className="block h-4.5 w-6 shrink-0 select-none rounded-full border border-input bg-white data-[orientation=vertical]:h-6 data-[orientation=vertical]:w-4.5 sm:h-3.5 sm:w-5 sm:data-[orientation=vertical]:h-5 sm:data-[orientation=vertical]:w-3.5 not-dark:bg-clip-padding shadow-xs/5 outline-hidden transition-[box-shadow,scale] before:absolute before:inset-0 before:rounded-full before:shadow-[0_1px_--theme(--color-black/4%)] after:absolute after:top-1/2 after:left-1/2 after:size-6 after:-translate-x-1/2 after:-translate-y-1/2 pointer-coarse:after:size-11 has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-1 has-focus-visible:ring-offset-background data-dragging:scale-120 dark:border-background [:has(*:focus-visible),[data-dragging]]:shadow-none"
               data-slot="slider-thumb"
               getAriaLabel={getAriaLabel}
+              getAriaValueText={getAriaValueText}
               index={index}
               key={String(index)}
             />

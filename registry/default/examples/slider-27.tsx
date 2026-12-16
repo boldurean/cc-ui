@@ -97,6 +97,7 @@ export function Slider27() {
         <Slider
           className="h-33 shrink-0 sm:h-32 **:data-[slot=slider-control]:min-h-0!"
           getAriaLabel={(index) => (index === 0 ? 'Lowest temperature' : 'Highest temperature')}
+          getAriaValueText={(_, value) => `${value} °C`}
           max={warmest}
           min={coldest}
           minStepsBetweenValues={3}

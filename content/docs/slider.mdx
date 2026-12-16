@@ -28,7 +28,8 @@ A label and a readout of the value can sit above the track. The look follows the
 <Callout tone="developer">
   Inside a `Field`, a `FieldLabel` names the thumb for you. Without one, pass `getAriaLabel` and
   name each end of a range, such as Minimum price and Maximum price. An `aria-label` on the root
-  does not name the thumbs.
+  does not name the thumbs. When a number means little, such as level 2 of 3, pass
+  `getAriaValueText` and say the word people see.
 </Callout>
 
 ## Content
@@ -213,6 +214,12 @@ The whole slider. Renders the Base UI `Slider.Root` with the control, the track,
       description: 'Names each thumb for screen readers, when there is no label.',
     },
     {
+      name: 'getAriaValueText',
+      type: '(formattedValue: string, value: number, index: number) => string',
+      description:
+        'What screen readers say for the value, when format is not enough. Without it, the formatted number.',
+    },
+    {
       name: 'format',
       type: 'Intl.NumberFormatOptions',
       description: 'How SliderValue and screen readers write the value, such as a percentage.',
@@ -304,6 +311,12 @@ For a label that screen readers announce, wrap the slider in a `Field` with a `F
 
 <Example name="slider-2" />
 
+### Values with names
+
+Each stop has a word instead of a number. `getAriaValueText` gives screen readers the same word.
+
+<Example name="slider-40" />
+
 ### Range
 
 <Example name="slider-7" />
@@ -366,6 +379,13 @@ Move the thumbs and press Save range to see what the form sends.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'Added getAriaValueText, so a screen reader can say a word or a price in place of a bare number.',
+      pr: 55,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Ten new scenes. They are sorted by task now.',
