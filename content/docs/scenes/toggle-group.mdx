@@ -5,19 +5,13 @@ description: Toggle group at work, in small pieces of real screens that are read
 
 <Scenes>
 
-<Scene name="toggle-group-10">
+<Task title="Edit" about="Tools that change what is marked">
 
-### Pick weekdays
+<Scene name="toggle-group-14" wide>
 
-With `multiple`, any number of days can be pressed. One letter is enough to see, and `aria-label` gives the full name of the day.
+### Align a column
 
-</Scene>
-
-<Scene name="toggle-group-11">
-
-### Sort up or down
-
-Without `multiple`, only one arrow is pressed. A second press on it releases it, and the list in the [frame](/docs/frame) goes back to the order it came in.
+Press a column name, then a side. A second press on the same side changes nothing, because `onValueChange` calls `eventDetails.cancel()` when the new value is empty.
 
 </Scene>
 
@@ -29,6 +23,86 @@ The styles change the marked text, and any number of them can be on. The two lis
 
 </Scene>
 
+<Scene name="toggle-group-17">
+
+### Mark up a photo
+
+`orientation="vertical"` stacks the tools, and each has a [tooltip](/docs/tooltip). Press or drag on the photo to draw with the tool that is on.
+
+</Scene>
+
+</Task>
+
+<Task title="Choose" about="One press gives the answer">
+
+<Scene name="toggle-group-15">
+
+### Pick a rail size
+
+`disabled` on one item dims the size that is sold out. The line below says when it is back.
+
+</Scene>
+
+<Scene name="toggle-group-16">
+
+### Set the urgency
+
+The level sets the time to answer and who is told. A ticket always has a level, so the pressed one can’t be released.
+
+</Scene>
+
+<Scene name="toggle-group-10">
+
+### Pick weekdays
+
+With `multiple`, any number of days can be pressed. One letter is enough to see, and `aria-label` gives the full name of the day.
+
+</Scene>
+
+<Scene name="toggle-group-18">
+
+### Pick the sites
+
+`multiple` lets people put any sites side by side. The rows share one height, so the [frame](/docs/frame) never grows.
+
+</Scene>
+
+</Task>
+
+<Task title="Change the view" about="The same facts, shown another way">
+
+<Scene name="toggle-group-11">
+
+### Sort up or down
+
+Without `multiple`, only one arrow is pressed. A second press on it releases it, and the list in the [frame](/docs/frame) goes back to the order it came in.
+
+</Scene>
+
+<Scene name="toggle-group-21">
+
+### Show one supplier
+
+One supplier is pressed at most. A second press releases it, and all the parts show.
+
+</Scene>
+
+<Scene name="toggle-group-20" wide>
+
+### Look back a day
+
+A press zooms in on the last hour, day or week, and the average follows. A second press releases the item, and the graph shows the whole month again.
+
+</Scene>
+
+<Scene name="toggle-group-19">
+
+### See stock as tiles
+
+Two icons with an `aria-label` each. Both views have the same height, so nothing around them moves.
+
+</Scene>
+
 <Scene name="toggle-group-13">
 
 ### Layers on a map
@@ -36,5 +110,7 @@ The styles change the marked text, and any number of them can be on. The two lis
 Each toggle shows or hides one layer of the map. `flex-1` on the items gives all three the same width.
 
 </Scene>
+
+</Task>
 
 </Scenes>
