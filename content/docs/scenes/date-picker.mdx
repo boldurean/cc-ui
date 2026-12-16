@@ -5,11 +5,57 @@ description: Date picker at work, in small pieces of real screens that are ready
 
 <Scenes>
 
+<Task title="Pick a day" about="One press on the calendar sets it">
+
+<Scene name="date-picker-5">
+
+### Delivery date
+
+`disabled` takes off the days that would fail. A line under the calendar says why they are blocked.
+
+</Scene>
+
 <Scene name="date-picker-2">
 
 ### Due date with shortcuts
 
 Three buttons above the calendar cover the days people pick most. `aria-pressed` marks the one that is chosen.
+
+</Scene>
+
+<Scene name="date-picker-7">
+
+### Warranty end
+
+`captionLayout="dropdown"` jumps to a month years away. A [badge](/docs/badge) on the trigger says if the day is over.
+
+</Scene>
+
+<Scene name="date-picker-15">
+
+### On a phone
+
+The calendar opens in a [drawer](/docs/drawer), with big days and the shortcuts close to the thumb. The button names the day it sets.
+
+</Scene>
+
+<Scene name="date-picker-11" wide>
+
+### In a table row
+
+A `ghost` button keeps the dates of a [table](/docs/table) calm. The row gets a light tint while its calendar is open.
+
+</Scene>
+
+</Task>
+
+<Task title="Type and fix" about="A day typed, too soon or not needed">
+
+<Scene name="date-picker-13">
+
+### Type or pick
+
+`20 jan` is enough. The calendar follows the typing, and Enter takes the day.
 
 </Scene>
 
@@ -21,6 +67,42 @@ People can type the day or open the calendar. `FieldError` says what is wrong, a
 
 </Scene>
 
+<Scene name="date-picker-8">
+
+### Needed too soon
+
+Another site can make the chosen day too early. An [alert](/docs/alert) says by how much, and one button takes the first day that works.
+
+</Scene>
+
+<Scene name="date-picker-10">
+
+### Clear a date
+
+A small cross next to the trigger takes the date away. The trigger then asks for a new one, and the row keeps its place.
+
+</Scene>
+
+</Task>
+
+<Task title="Plan and count" about="A day with a time, or a stretch of days">
+
+<Scene name="date-picker-9">
+
+### A day and a time
+
+The day sits next to a [select](/docs/select) with the times. Times that are gone on that day stay in the list and say Busy.
+
+</Scene>
+
+<Scene name="date-picker-14">
+
+### Move a visit
+
+A dashed line marks the old day. The popover stays open until people press Move visit, so they can see who else is free first.
+
+</Scene>
+
 <Scene name="date-picker-4" wide>
 
 ### Plan a visit
@@ -28,5 +110,23 @@ People can type the day or open the calendar. `FieldError` says what is wrong, a
 The day is one [field](/docs/field) of a form. The footer sums up the visit in one sentence and follows every change.
 
 </Scene>
+
+<Scene name="date-picker-12" wide>
+
+### Two fields, one stay
+
+Each field has its own calendar, and both show the whole stay with `mode="range"`. The nights and the total follow.
+
+</Scene>
+
+<Scene name="date-picker-6" wide>
+
+### Report range
+
+Shortcuts stand next to a calendar with `mode="range"`. The trigger shows the first day until people pick the last one, and the report follows.
+
+</Scene>
+
+</Task>
 
 </Scenes>

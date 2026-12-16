@@ -5,6 +5,96 @@ description: Field at work, in small pieces of real screens that are ready to co
 
 <Scenes>
 
+<Task title="Fill in" about="A hint says what people need to know">
+
+<Scene name="field-24">
+
+### Pick a site
+
+Each `SelectItem` says when the dock is free. The `FieldDescription` repeats it for the picked site, so it stays in view.
+
+</Scene>
+
+<Scene name="field-27">
+
+### Optional and filled later
+
+The label says Optional, and the hint says who adds the number. `pattern` on the [input](/docs/input) checks it only when people type one.
+
+</Scene>
+
+<Scene name="field-28" wide>
+
+### Setting with a switch
+
+The label and the `FieldDescription` stand on the left, the [switch](/docs/switch) on the right. Turn it off and `disabled` dims the field below.
+
+</Scene>
+
+</Task>
+
+<Task title="Correct" about="The message says what to change">
+
+<Scene name="field-21">
+
+### Help before the mistake
+
+The hint gives the rule first. After a wrong number the `FieldError` takes its line, so the card keeps its height.
+
+</Scene>
+
+<Scene name="field-23">
+
+### Two fields, one rule
+
+Both fields turn red and share one `FieldError`. With `aria-describedby` a screen reader reads it in each of them.
+
+</Scene>
+
+<Scene name="field-25">
+
+### Quantity with a limit
+
+`allowOutOfRange` keeps the number people typed, and the error says how many there are. One button takes them all.
+
+</Scene>
+
+<Scene name="field-26">
+
+### Group with one error
+
+`Field` renders a [fieldset](/docs/fieldset) and checks it with `validate`. Save with nobody picked, and the whole group gets one red edge and one message.
+
+</Scene>
+
+<Scene name="field-22" wide>
+
+### Taken name
+
+Each field checks its own name after people stop typing. The end of the box shows the [spinner](/docs/spinner), then a check or the error below.
+
+</Scene>
+
+</Task>
+
+<Task title="Know the state" about="Saved, locked or only to read">
+
+<Scene name="field-29">
+
+### Saved and not saved
+
+The `InputGroupAddon` at the end of each field says if its value is saved. Undo brings back the last saved ones.
+
+</Scene>
+
+<Scene name="field-30">
+
+### Locked by someone
+
+`disabled` on `Field` dims the date. The hint says who can change it, and the lock says since when.
+
+</Scene>
+
 <Scene name="field-20" wide>
 
 ### Read only
@@ -12,5 +102,7 @@ description: Field at work, in small pieces of real screens that are ready to co
 A record is a list of facts, not a form. `FieldLabel` renders a `dt` here, with `nativeLabel={false}`.
 
 </Scene>
+
+</Task>
 
 </Scenes>

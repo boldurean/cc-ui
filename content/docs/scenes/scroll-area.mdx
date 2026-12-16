@@ -5,11 +5,49 @@ description: Scroll area at work, in small pieces of real screens that are ready
 
 <Scenes>
 
+<Task title="Find one" about="The pick stays in view while the rest of the list waits">
+
+<Scene name="scroll-area-10">
+
+### Pick one of many racks
+
+The list of a [combobox](/docs/combobox) is a scroll area with `scrollFade`. It opens with the picked rack in view.
+
+</Scene>
+
 <Scene name="scroll-area-6">
 
 ### Times that fade
 
 `scrollFade` fades the edge where more times wait. The fade goes away at the start and at the end of the list.
+
+</Scene>
+
+<Scene name="scroll-area-14">
+
+### Jump to a letter
+
+Each letter is `sticky top-0` until the next one comes. A press on a letter sets the scroll position of the viewport.
+
+</Scene>
+
+<Scene name="scroll-area-17">
+
+### Filters in one line
+
+The filters are a [toggle group](/docs/toggle-group) with `w-max` in a scroll area of their own. They scroll sideways, the devices scroll down.
+
+</Scene>
+
+</Task>
+
+<Task title="Look sideways" about="For what is wider than the space, with one part that stays">
+
+<Scene name="scroll-area-9" wide>
+
+### The day of the team
+
+The area opens at the present time. The names are `sticky start-0`, so every job keeps its person.
 
 </Scene>
 
@@ -21,12 +59,78 @@ description: Scroll area at work, in small pieces of real screens that are ready
 
 </Scene>
 
-<Scene name="scroll-area-8" wide>
+<Scene name="scroll-area-8">
 
 ### A row of photos
 
 `w-max` on the list keeps the photos in one row. `scrollbarGutter` leaves room for the bar below them.
 
 </Scene>
+
+<Scene name="scroll-area-16" wide>
+
+### Find a rack on the plan
+
+The plan opens with the hot rack in the middle. `overscrollContain` stops a swipe at the last rack, so the browser never goes back a page.
+
+</Scene>
+
+</Task>
+
+<Task title="Follow" about="The newest line is where people look">
+
+<Scene name="scroll-area-12">
+
+### The newest on top
+
+New events come in above the others. Pause holds them back while people read.
+
+</Scene>
+
+<Scene name="scroll-area-15">
+
+### Talk in a ticket
+
+The talk opens at its end and goes there again with each message people send. The [field](/docs/field) stands below the area, so it never scrolls away.
+
+</Scene>
+
+<Scene name="scroll-area-18" wide>
+
+### Follow the backup
+
+At the end the log moves along with each new line. Further up it stays still, and a button counts the new lines.
+
+</Scene>
+
+</Task>
+
+<Task title="Work through" about="The list moves, the button stays">
+
+<Scene name="scroll-area-11">
+
+### The count stays in view
+
+Only the parts scroll. The count and the button stand in the footer of the [frame](/docs/frame), where people finish.
+
+</Scene>
+
+<Scene name="scroll-area-13">
+
+### Read before you agree
+
+The panel of a [dialog](/docs/dialog) is a scroll area. The button wakes up when people reach the end of the text.
+
+</Scene>
+
+<Scene name="scroll-area-19" wide>
+
+### Look through a tall rack
+
+The small map shows the whole rack and which part is in view. A press on it scrolls there.
+
+</Scene>
+
+</Task>
 
 </Scenes>
