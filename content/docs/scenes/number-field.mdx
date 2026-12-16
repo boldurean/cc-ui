@@ -5,6 +5,8 @@ description: Number field at work, in small pieces of real screens that are read
 
 <Scenes>
 
+<Task title="Order" about="How many, and for how long">
+
 <Scene name="number-field-10">
 
 ### The plainest one
@@ -21,11 +23,31 @@ A [label](/docs/label) and a short field. `htmlFor` and the `id` of `NumberField
 
 </Scene>
 
-<Scene name="number-field-12">
+<Scene name="number-field-22">
 
-### Pallets in a truck
+### Years of support
 
-`max` is the number of free places, so nobody can load more than fits. The drawing and the places left follow the field.
+`format` writes the unit into the value, so a 3 reads as 3 years. The end date below follows every step.
+
+</Scene>
+
+<Scene name="number-field-16">
+
+### At its limit
+
+At `max` the plus turns off by itself. The note says why, and when more will come.
+
+</Scene>
+
+</Task>
+
+<Task title="Count" about="What is on the shelf and on the meter">
+
+<Scene name="number-field-17">
+
+### Pick count on a handheld
+
+Big buttons for a thumb, made with `className` on `NumberFieldDecrement` and `NumberFieldIncrement`. The main [button](/docs/button) repeats the number, and the next task starts with its own.
 
 </Scene>
 
@@ -37,11 +59,55 @@ A bigger `NumberFieldInput` for one number that matters, with its [label](/docs/
 
 </Scene>
 
+<Scene name="number-field-19">
+
+### Meter reading
+
+No buttons, because nobody nudges a meter. `min` stays 0, so a slip is not turned into a wrong number, and the [field](/docs/field) asks about it instead.
+
+</Scene>
+
 <Scene name="number-field-14">
 
 ### Small ones in rows
 
 `size="sm"` fits into the rows of a [table](/docs/table). Each row has its own `max`, and the footer adds up the pieces.
+
+</Scene>
+
+</Task>
+
+<Task title="Plan" about="What fits into a truck, a rack or a disk">
+
+<Scene name="number-field-18" wide>
+
+### Scrub the days
+
+Drag the label sideways, it is a `NumberFieldScrubArea`. The numbers that follow have a place of fixed width, so nothing moves.
+
+</Scene>
+
+<Scene name="number-field-20">
+
+### Rack space
+
+`max` is the free place in the rack, so a server that is too tall can't be typed. The drawing and the units in the footer follow.
+
+</Scene>
+
+<Scene name="number-field-21">
+
+### Disks in a pool
+
+Two fields that set each other's limits with `min` and `max`, so one disk is always left for data. The footer counts the space to use.
+
+</Scene>
+
+<Scene name="number-field-12">
+
+### Pallets in a truck
+
+`max` is the number of free places, so nobody can load more than fits. The drawing and the places left follow the field.
 
 </Scene>
 
@@ -53,12 +119,6 @@ With `step={0.5}` one press is half a kilowatt. The unit sits next to `NumberFie
 
 </Scene>
 
-<Scene name="number-field-16" wide>
-
-### At its limit
-
-At `max` the plus turns off by itself. The note says why, and when more will come.
-
-</Scene>
+</Task>
 
 </Scenes>
