@@ -78,4 +78,7 @@ const ExamplePage = () => {
 export const Route = createFileRoute('/examples/$name')({
   validateSearch: ({ open }): { open?: boolean } => (open === true ? { open } : {}),
   component: ExamplePage,
+  // A single example means little on its own, so a search leaves it out. As a part of the page that
+  // frames it, it still counts.
+  head: () => ({ meta: [{ name: 'robots', content: 'noindex, indexifembedded' }] }),
 });

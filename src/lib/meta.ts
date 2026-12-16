@@ -11,6 +11,46 @@ export const pageTitle = (title?: string) =>
 
 export const absoluteUrl = (path: string) => `${site.url}${path}`;
 
+// People search for a component together with what they build with, so a search result says both.
+// On the page itself the component keeps its plain name.
+type ComponentPage = { title: string; description: string; examples: number; inScenes: boolean };
+
+export const componentTitle = ({ title, inScenes }: ComponentPage) =>
+  pageTitle(`${title}${inScenes ? ' examples' : ''} for React and Tailwind`);
+
+export const componentDescription = ({ title, description, examples, inScenes }: ComponentPage) =>
+  inScenes
+    ? `${title} in ${examples} real screens, built with React and Tailwind CSS. Look at each one working, then copy its code.`
+    : `${description} Guidelines, props and ${examples} examples. Add it with the shadcn CLI.`;
+
+// Facts for search engines, in the words of schema.org.
+const dataScript = (data: Record<string, unknown>) => ({
+  type: 'application/ld+json',
+  children: JSON.stringify({ '@context': 'https://schema.org', ...data }),
+});
+
+// The path to a page, which a search result shows above its title.
+type Crumb = { name: string; path: string };
+
+export const breadcrumbs = (crumbs: readonly Crumb[]) =>
+  dataScript({
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: absoluteUrl(path),
+    })),
+  });
+
+// The name of the site, so a search result says CC UI and not cc-ui.dev.
+export const siteData = dataScript({
+  '@type': 'WebSite',
+  name: siteName,
+  url: absoluteUrl('/'),
+  description: siteDescription,
+});
+
 // Addresses the site moved away from. Their pages redirect to the same path on the site.
 const movedHosts = ['ui.boldurean.com'];
 
