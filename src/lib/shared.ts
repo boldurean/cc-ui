@@ -1,5 +1,6 @@
 export const appName = 'CC UI';
 export const docsRoute = '/docs';
+export const changelogUrl = `${docsRoute}/changelog`;
 
 // The public repository: the source, the issues and the bug form.
 export const githubRepo = 'https://github.com/boldurean/cc-ui';
