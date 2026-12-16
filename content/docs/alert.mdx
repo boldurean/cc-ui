@@ -89,7 +89,7 @@ An alert is calm. It doesn't move, fade or close on its own, so people can read 
 
 **Line up the text.** The icon sits beside the first line of the title. The title and the description share one column, so the left edge of the text stays straight.
 
-**Move the actions on small screens.** From 640 px the actions sit on the right, centered on the text. Below 640 px they move under the description, so the text keeps the full width.
+**Move the actions when the alert is narrow.** One button sits on the right, centered on the text, in an alert from 384 px wide. Two or more need 448 px. In a narrower alert they move under the description and stay at the right end, so the text keeps its width. The alert measures itself, so it fits a side panel on a wide screen as well as a phone.
 
 ### Specifications
 
@@ -114,7 +114,7 @@ An alert is calm. It doesn't move, fade or close on its own, so people can read 
     {
       name: 'Action',
       description:
-        'A row of buttons, 4 px apart. On the right from 640 px, under the text with 8 px above it below 640 px.',
+        'A row of buttons, 4 px apart. On the right in an alert from 384 px wide, or from 448 px with two or more buttons. In a narrower one under the text, at the right end, with 10 px above it.',
     },
   ]}
 />
@@ -197,6 +197,12 @@ What to do about it. Renders a `<div>` and takes every native `<div>` prop. Put 
 
 The buttons. Renders a `<div>` and takes every native `<div>` prop. Use extra-small buttons (`size="xs"`), so the alert keeps its height.
 
+<Callout tone="developer">
+  An alert with actions measures itself, so it can't stretch its parent. Give the parent a width, or
+  the alert falls back to a narrow one. A container query inside the alert, such as `@max-xs:`,
+  measures the alert too.
+</Callout>
+
 **Data attributes**
 
 <AttributesTable
@@ -217,6 +223,12 @@ The buttons. Renders a `<div>` and takes every native `<div>` prop. Use extra-sm
 ### With icon and actions
 
 <Example name="alert-3" />
+
+### In a narrow card
+
+The alert has no room for its buttons beside the text, so they stand under it.
+
+<Example name="alert-22" />
 
 ### Info
 
@@ -253,6 +265,13 @@ The buttons. Renders a `<div>` and takes every native `<div>` prop. Use extra-sm
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'The buttons follow the width of the alert, not of the window. Below 384 px, or 448 px with two or more, they stand under the text, at the right end, so a narrow card on a wide screen no longer squeezes the words. Title and description also stay in one column without an icon. An alert with buttons can no longer stretch its parent, so give the parent a width.',
+      pr: 56,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',

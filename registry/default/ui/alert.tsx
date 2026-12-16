@@ -2,8 +2,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 import { cn } from 'cn';
 
+// An alert with buttons measures itself, so the window plays no part. One button stands beside the text
+// from 384 px, two or more from 448 px. Below that they go under it. A container query sees only the
+// room inside the padding and the edge, so the classes say 22.125rem and 26.125rem. A container has no
+// width of its own to give, so a parent that fits its content gets 12rem and the padding from it.
 const alertVariants = cva(
-  'relative grid w-full items-start gap-x-2 gap-y-0.5 rounded-xl border px-3.5 py-3 text-card-foreground text-sm has-[>svg]:has-data-[slot=alert-action]:grid-cols-[calc(var(--spacing)*4)_1fr_auto] has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:gap-x-2 [&>svg]:h-lh [&>svg]:w-4',
+  'has-data-[slot=alert-action]:@container/alert has-data-[slot=alert-action]:[contain-intrinsic-inline-size:12rem] relative grid w-full items-start gap-x-2 gap-y-0.5 rounded-xl border px-3.5 py-3 text-card-foreground text-sm has-[>svg]:has-data-[slot=alert-action]:grid-cols-[calc(var(--spacing)*4)_1fr_auto] has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:gap-x-2 [&>svg]:h-lh [&>svg]:w-4',
   {
     defaultVariants: {
       variant: 'default',
@@ -54,7 +58,10 @@ export function AlertDescription({
 }: React.ComponentProps<'div'>): React.ReactElement {
   return (
     <div
-      className={cn('flex flex-col gap-2.5 text-muted-foreground [svg~&]:col-start-2', className)}
+      className={cn(
+        'flex flex-col gap-2.5 text-muted-foreground @max-[26.125rem]/alert:[[data-slot=alert-title]:first-child~&]:col-start-1 [svg~&]:col-start-2',
+        className
+      )}
       data-slot="alert-description"
       {...props}
     />
@@ -68,7 +75,7 @@ export function AlertAction({
   return (
     <div
       className={cn(
-        'flex gap-1 max-sm:col-start-2 max-sm:mt-2 sm:row-start-1 sm:row-end-3 sm:self-center sm:[[data-slot=alert-description]~&]:col-start-2 sm:[[data-slot=alert-title]~&]:col-start-2 sm:[svg~&]:col-start-2 sm:[svg~[data-slot=alert-description]~&]:col-start-3 sm:[svg~[data-slot=alert-title]~&]:col-start-3',
+        'col-span-full flex flex-wrap justify-end gap-1 self-center pt-2 @min-[26.125rem]/alert:pt-0 @min-[26.125rem]/alert:[grid-area:1/-2/3/-1] @min-[22.125rem]/alert:not-has-[>:is(a,button)~:is(a,button)]:pt-0 @min-[22.125rem]/alert:not-has-[>:is(a,button)~:is(a,button)]:[grid-area:1/-2/3/-1]',
         className
       )}
       data-slot="alert-action"
