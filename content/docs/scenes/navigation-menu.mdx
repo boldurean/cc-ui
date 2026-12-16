@@ -5,13 +5,7 @@ description: Navigation menu at work, in small pieces of real screens that are r
 
 <Scenes>
 
-<Scene name="navigation-menu-4" wide>
-
-### On a phone
-
-`orientation="vertical"` stacks the links, and a [collapsible](/docs/collapsible) opens the second level in place. `active` marks the page people are on.
-
-</Scene>
+<Task title="Browse" about="One panel shows what is behind a heading">
 
 <Scene name="navigation-menu-5" wide>
 
@@ -28,5 +22,95 @@ Each `NavigationMenuLink` has a name and a line that says what is behind it. On 
 One large link with a drawing sits next to three short ones. All of them are a `NavigationMenuLink`. On a phone one button holds every link.
 
 </Scene>
+
+<Scene name="navigation-menu-9">
+
+### Reports, one is new
+
+A small drawing shows what kind of report waits behind each `NavigationMenuLink`. A [badge](/docs/badge) marks the new one.
+
+</Scene>
+
+<Scene name="navigation-menu-14">
+
+### A supplier and its orders
+
+Each link says what the supplier sells and how many orders are open. The last link leads to all of them, with the sum.
+
+</Scene>
+
+</Task>
+
+<Task title="Find" about="People know where they want to go">
+
+<Scene name="navigation-menu-7">
+
+### Sites by region
+
+Two short lists share one `NavigationMenuContent`. `active` marks the site people are on, and a count says where tickets are open.
+
+</Scene>
+
+<Scene name="navigation-menu-8">
+
+### Ways to get help
+
+Help stands at the end of the bar as a menu of its own. `align="end"` on the `NavigationMenuPopup` keeps its panel inside the page.
+
+</Scene>
+
+<Scene name="navigation-menu-11">
+
+### Back to what was open
+
+The last pages of the day, each with its icon and the time. `closeOnClick` closes the panel when people pick one.
+
+</Scene>
+
+<Scene name="navigation-menu-15">
+
+### Find a page by name
+
+An [input group](/docs/input-group) sits above the links and filters them. `onValueChange` keeps the panel open while there is a word in the field.
+
+</Scene>
+
+</Task>
+
+<Task title="Adapt" about="The menu follows the screen and the person">
+
+<Scene name="navigation-menu-4">
+
+### On a phone
+
+`orientation="vertical"` stacks the links, and a [collapsible](/docs/collapsible) opens the second level in place. `active` marks the page people are on.
+
+</Scene>
+
+<Scene name="navigation-menu-10">
+
+### A locked page
+
+A page that stays closed is plain text with a lock, not a link. The line below its name says who can open it.
+
+</Scene>
+
+<Scene name="navigation-menu-12" wide>
+
+### Links that fold into More
+
+The same site at two widths. Links that find no room in the bar move to the top of More, and `active` still marks the current page.
+
+</Scene>
+
+<Scene name="navigation-menu-13" wide>
+
+### Site and language, opens up
+
+In a footer, `side="top"` on the `NavigationMenuPopup` opens the panel above the bar. It stays open, so people can change both.
+
+</Scene>
+
+</Task>
 
 </Scenes>
