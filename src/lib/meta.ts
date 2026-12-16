@@ -59,7 +59,25 @@ export const movedHostUrl = (href: string) => {
   return movedHosts.includes(host) ? `${site.url}${pathname}${search}` : undefined;
 };
 
+// These describe the picture named just before them, so they always follow it.
+const imageSize = [
+  { property: 'og:image:width', content: '1200' },
+  { property: 'og:image:height', content: '630' },
+];
+
 type Share = { title: string; description: string; path: string };
+
+// A component has a picture of its own for shared links, drawn by scripts/link-pictures.mjs. Every
+// other page keeps the one of the site.
+export const pictureMeta = (component: { slug: string; title: string }) => {
+  const picture = `${site.url}/og/${component.slug}.png`;
+  return [
+    { property: 'og:image', content: picture },
+    ...imageSize,
+    { property: 'og:image:alt', content: `${component.title}, a component of ${siteName}` },
+    { name: 'twitter:image', content: picture },
+  ];
+};
 
 export const shareMeta = ({ title, description, path }: Share) => [
   { title },
@@ -75,8 +93,7 @@ export const siteMeta = [
   { property: 'og:site_name', content: siteName },
   { property: 'og:type', content: 'website' },
   { property: 'og:image', content: image },
-  { property: 'og:image:width', content: '1200' },
-  { property: 'og:image:height', content: '630' },
+  ...imageSize,
   { property: 'og:image:alt', content: `${siteName}: ${siteDescription}` },
   { name: 'twitter:card', content: 'summary_large_image' },
   { name: 'twitter:image', content: image },
