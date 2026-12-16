@@ -72,7 +72,7 @@ const PartRow = ({ part, picked, onPick }: RowProps) => (
     <TableCell className="text-right">{part.stock}</TableCell>
     <TableCell className={`text-right font-semibold ${part.tone.ink}`}>−{part.missing}</TableCell>
     <TableCell>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center justify-end gap-2">
         <Meter
           aria-label={`Days of ${part.name} left`}
           className="w-10"
@@ -84,7 +84,7 @@ const PartRow = ({ part, picked, onPick }: RowProps) => (
             <MeterIndicator className={`min-w-0.5 ${part.tone.bar}`} />
           </MeterTrack>
         </Meter>
-        {part.days} days
+        <span className="w-4 text-right">{part.days}</span>
       </div>
     </TableCell>
   </TableRow>
@@ -117,7 +117,7 @@ export function Table8() {
               <TableHead>Part</TableHead>
               <TableHead className="text-right">In stock</TableHead>
               <TableHead className="text-right">Missing</TableHead>
-              <TableHead className="w-32">Lasts for</TableHead>
+              <TableHead className="w-32 text-right">Days left</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

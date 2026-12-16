@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -11,6 +11,7 @@ import {
   FrameTitle,
 } from '@/registry/default/ui/frame';
 import { Input } from '@/registry/default/ui/input';
+import { Label } from '@/registry/default/ui/label';
 
 const people = {
   fergal: {
@@ -70,6 +71,7 @@ const NoteRow = ({ from, time, text }: Note) => {
 export function Frame16() {
   const [notes, setNotes] = useState(firstNotes);
   const [draft, setDraft] = useState('');
+  const id = useId();
 
   const send = (event: FormEvent) => {
     event.preventDefault();
@@ -93,11 +95,13 @@ export function Frame16() {
         </ul>
       </FramePanel>
       <FrameFooter className="px-1 pt-2 pb-1">
-        <form className="flex gap-2" onSubmit={send}>
+        <form className="flex items-center gap-2 ps-3" onSubmit={send}>
+          <Label className="me-1" htmlFor={id}>
+            Reply
+          </Label>
           <Input
-            aria-label="Write a note"
+            id={id}
             onChange={({ currentTarget }) => setDraft(currentTarget.value)}
-            placeholder="Write a note"
             value={draft}
           />
           <Button type="submit" variant="outline">

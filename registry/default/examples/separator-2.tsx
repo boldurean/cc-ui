@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
 import { Separator } from '@/registry/default/ui/separator';
-import { Toggle } from '@/registry/default/ui/toggle';
+import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 import { Toolbar, ToolbarButton } from '@/registry/default/ui/toolbar';
 
 const looks = {
@@ -47,32 +47,40 @@ const Tool = ({ name, Icon, disabled = false, onClick }: ToolProps) => (
 
 const Line = () => <Separator className="mx-1 my-1" orientation="vertical" />;
 
-type LookToolProps = { look: Look; pressed: boolean; onToggle: (look: Look) => void };
+const lookNames = ['bold', 'italic', 'list'] as const;
 
-const LookTool = ({ look, pressed, onToggle }: LookToolProps) => {
-  const { name, Icon } = looks[look];
-  return (
-    <ToolbarButton
-      aria-label={name}
-      render={<Toggle onPressedChange={() => onToggle(look)} pressed={pressed} size="sm" />}
-    >
-      <Icon aria-hidden="true" />
-    </ToolbarButton>
-  );
-};
+type LookToolsProps = { active: Look[]; onChange: (active: Look[]) => void };
 
-type ToolsProps = { active: Look[]; onToggle: (look: Look) => void; onUndo?: () => void };
+const LookTools = ({ active, onChange }: LookToolsProps) => (
+  <ToggleGroup
+    aria-label="Look of the text"
+    className="gap-1 @max-2xs:gap-0"
+    multiple
+    onValueChange={(next) => onChange(lookNames.filter((look) => next.includes(look)))}
+    size="sm"
+    value={active}
+  >
+    {lookNames.map((look) => {
+      const { name, Icon } = looks[look];
+      return (
+        <ToolbarButton aria-label={name} key={look} render={<ToggleGroupItem value={look} />}>
+          <Icon aria-hidden="true" />
+        </ToolbarButton>
+      );
+    })}
+  </ToggleGroup>
+);
 
-const Tools = ({ active, onToggle, onUndo }: ToolsProps) => (
+type ToolsProps = LookToolsProps & { onUndo?: () => void };
+
+const Tools = ({ active, onChange, onUndo }: ToolsProps) => (
   <Toolbar
     aria-label="Formatting"
     className="gap-1 rounded-none border-0 bg-transparent px-3 py-2.5 @max-2xs:gap-0 @max-2xs:px-1"
   >
     <Tool Icon={UndoIcon} disabled={onUndo === undefined} name="Undo" onClick={onUndo} />
     <Line />
-    <LookTool look="bold" onToggle={onToggle} pressed={active.includes('bold')} />
-    <LookTool look="italic" onToggle={onToggle} pressed={active.includes('italic')} />
-    <LookTool look="list" onToggle={onToggle} pressed={active.includes('list')} />
+    <LookTools active={active} onChange={onChange} />
     <Line />
     <Tool Icon={LinkIcon} name="Add a link" />
     <Tool Icon={ImageIcon} name="Add a picture" />
@@ -103,15 +111,12 @@ export function Separator2() {
   const [steps, setSteps] = useState<Look[][]>([[], ['bold']]);
   const active = steps.at(-1) ?? [];
 
-  const toggle = (look: Look) => {
-    const next = active.includes(look) ? active.filter((on) => on !== look) : [...active, look];
-    setSteps([...steps, next]);
-  };
+  const change = (next: Look[]) => setSteps([...steps, next]);
   const undo = steps.length > 1 ? () => setSteps(steps.slice(0, -1)) : undefined;
 
   return (
     <Frame className="@container w-full max-w-82">
-      <Tools active={active} onToggle={toggle} onUndo={undo} />
+      <Tools active={active} onChange={change} onUndo={undo} />
       <FramePanel className="flex flex-col gap-3 p-4 text-sm leading-5">
         <p className="font-semibold text-base leading-5">Visit to Dublin</p>
         <FirstLines active={active} />

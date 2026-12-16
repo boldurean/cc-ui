@@ -1,9 +1,11 @@
+import { TriangleAlertIcon } from 'lucide-react';
 import {
   Accordion,
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
 } from '@/registry/default/ui/accordion';
+import { Alert, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -21,11 +23,6 @@ const rules = [
     id: 'open',
     title: 'Before you open the door',
     text: 'Put on the wrist strap. Read the rack number on the door and on your ticket. If the two are not the same, stop and call the service desk before you touch a cable.',
-  },
-  {
-    id: 'alarm',
-    title: 'When the alarm sounds',
-    text: 'Leave everything as it is, close the door behind you and walk to the gate. Do not go back in for your tools.',
   },
   {
     id: 'leave',
@@ -46,7 +43,14 @@ export function Accordion11() {
           </Badge>
         </CardAction>
       </CardHeader>
-      <CardPanel className="pb-1">
+      <CardPanel className="flex flex-col gap-3.5 pb-1">
+        <Alert role="note" variant="warning">
+          <TriangleAlertIcon aria-hidden="true" />
+          <AlertTitle>When the alarm sounds</AlertTitle>
+          <AlertDescription>
+            Leave your tools, close the door behind you and walk to the gate.
+          </AlertDescription>
+        </Alert>
         <Accordion className="border-t" defaultValue={['open']}>
           {rules.map(({ id, title, text }) => (
             <AccordionItem key={id} value={id}>

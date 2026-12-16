@@ -92,7 +92,7 @@ const EngineerField = () => {
             <ComboboxInput
               aria-label="Search engineers"
               className="rounded-md before:rounded-[calc(var(--radius-md)-1px)]"
-              placeholder="Search by name"
+              placeholder="Search engineers"
               showTrigger={false}
               startAddon={<SearchIcon />}
             />

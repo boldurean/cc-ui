@@ -21,6 +21,7 @@ import {
   SidebarContent,
   SidebarContext,
   type SidebarContextProps,
+  SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarMenu,
@@ -93,7 +94,16 @@ const PhonePage = ({ title, menuId, menuOpen, onMenu, opener }: PhonePageProps) 
   </div>
 );
 
-const Person = ({ onClose, closer }: { onClose: () => void; closer: Ref<HTMLButtonElement> }) => (
+const CloseRow = ({ onClose, closer }: { onClose: () => void; closer: Ref<HTMLButtonElement> }) => (
+  <div className="flex h-11 items-center justify-between ps-3">
+    <p className="font-semibold text-base text-foreground">Equipment</p>
+    <Button aria-label="Close the menu" onClick={onClose} ref={closer} size="icon" variant="ghost">
+      <XIcon aria-hidden="true" />
+    </Button>
+  </div>
+);
+
+const Person = () => (
   <div className="flex h-11 items-center gap-3 ps-3">
     <Avatar aria-hidden="true" className="[--avatar-size:--spacing(9)]">
       <AvatarFallback className="bg-jade-500/12 text-jade-700 text-sm dark:bg-jade-400/16 dark:text-jade-300">
@@ -104,9 +114,6 @@ const Person = ({ onClose, closer }: { onClose: () => void; closer: Ref<HTMLButt
       <p className="truncate font-medium text-foreground text-sm leading-4.5">Tim Collins</p>
       <p className="truncate text-xs leading-4">Field engineer, Dublin</p>
     </div>
-    <Button aria-label="Close the menu" onClick={onClose} ref={closer} size="icon" variant="ghost">
-      <XIcon aria-hidden="true" />
-    </Button>
   </div>
 );
 
@@ -173,13 +180,16 @@ export function Sidebar10() {
           onKeyDown={(event) => event.key === 'Escape' && show(false)}
         >
           <SidebarHeader>
-            <Person closer={closer} onClose={() => show(false)} />
+            <CloseRow closer={closer} onClose={() => show(false)} />
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup className="pt-0">
               <Pages current={current} onPick={pick} />
             </SidebarGroup>
           </SidebarContent>
+          <SidebarFooter className="pb-4">
+            <Person />
+          </SidebarFooter>
         </Sidebar>
       </div>
     </SidebarContext.Provider>

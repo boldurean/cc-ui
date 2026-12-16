@@ -13,7 +13,7 @@ import {
 
 export const AppShell = ({ children }: { children: ReactNode }) => (
   <SidebarProvider>
-    <Sidebar variant="inset">
+    <Sidebar aria-label="Main" variant="inset">
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>

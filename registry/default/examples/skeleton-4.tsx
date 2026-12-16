@@ -28,16 +28,18 @@ const PersonSkeleton = ({ name, role, site, fade }: Omit<Row, 'id'>) => (
 
 export function Skeleton4() {
   return (
-    <div
-      aria-busy="true"
-      className="w-full max-w-82 divide-y overflow-hidden rounded-2xl border bg-background"
-    >
-      <p className="sr-only">Getting the people</p>
-      {rows.map(({ id, ...row }) => (
-        <div key={id}>
-          <PersonSkeleton {...row} />
-        </div>
-      ))}
-    </div>
+    <>
+      <output className="sr-only">Getting the people</output>
+      <div
+        aria-busy="true"
+        className="w-full max-w-82 divide-y overflow-hidden rounded-2xl border bg-background"
+      >
+        {rows.map(({ id, ...row }) => (
+          <div key={id}>
+            <PersonSkeleton {...row} />
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

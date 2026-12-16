@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
+import { useLoaderVisible } from '@/registry/default/ui/loader';
 import { Spinner } from '@/registry/default/ui/spinner';
 
 const parts = [
@@ -36,6 +37,7 @@ export function Spinner2() {
   const field = useRef<HTMLInputElement>(null);
   const word = text.trim();
   const waiting = word !== '' && word !== asked;
+  const showDots = useLoaderVisible(waiting);
 
   // Asks once people stop typing, as a request to a server would.
   useEffect(() => {
@@ -61,7 +63,7 @@ export function Spinner2() {
         />
         <InputGroupAddon>
           <span className="grid w-4 place-items-center">
-            {waiting ? <Spinner aria-hidden="true" /> : <SearchIcon aria-hidden="true" />}
+            {showDots ? <Spinner aria-hidden="true" /> : <SearchIcon aria-hidden="true" />}
           </span>
         </InputGroupAddon>
         {text !== '' && (

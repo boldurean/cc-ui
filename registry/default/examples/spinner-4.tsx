@@ -11,7 +11,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
-import { Spinner } from '@/registry/default/ui/spinner';
+import { Loader, useLoaderVisible } from '@/registry/default/ui/loader';
 
 const lines = [
   { name: 'Patch cable, 3 m', pieces: 120, price: 4 },
@@ -37,10 +37,9 @@ type Step = keyof typeof steps;
 const Veil = () => (
   <div className="absolute inset-0 z-1 grid place-items-center rounded-(--card-corner) bg-background/72 transition-opacity duration-200 motion-reduce:transition-none starting:opacity-0">
     <div className="flex flex-col items-center gap-0.5 rounded-xl border bg-popover px-4 py-5 text-sm shadow-lg/5">
-      <Spinner
-        aria-label="Sending the order"
-        className="**:data-[slot=loader-label]:font-semibold [&_svg]:text-loader"
-        columns={16}
+      <Loader
+        className="text-foreground **:data-[slot=loader-label]:font-semibold"
+        label="Sending the order"
         showLabel
       />
       <p className="text-muted-foreground">It takes a few seconds</p>
@@ -70,6 +69,7 @@ const Lines = () => (
 export function Spinner4() {
   const [step, setStep] = useState<Step>('draft');
   const { note, action, next } = steps[step];
+  const veiled = useLoaderVisible(step === 'sending');
 
   useEffect(() => {
     if (step !== 'sending') return undefined;
@@ -92,7 +92,7 @@ export function Spinner4() {
           {action}
         </Button>
       </CardFooter>
-      {step === 'sending' && <Veil />}
+      {veiled && <Veil />}
     </Card>
   );
 }

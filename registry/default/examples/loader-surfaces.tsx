@@ -1,8 +1,8 @@
 import { Loader } from '@/registry/default/ui/loader';
 
 const surfaces = [
-  { id: 'white', surface: 'border border-black/10 bg-white', loader: '' },
-  { id: 'gray', surface: 'bg-gray-100', loader: 'text-gray-700' },
+  { id: 'white', surface: 'border bg-background', loader: '' },
+  { id: 'gray', surface: 'bg-muted', loader: 'text-muted-foreground' },
   {
     id: 'navy',
     surface: 'bg-navy-950',
@@ -11,7 +11,7 @@ const surfaces = [
 ];
 
 export const LoaderSurfaces = () => (
-  <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
+  <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(13.5rem,1fr))] gap-4">
     {surfaces.map(({ id, surface, loader }) => (
       <div key={id} className={`flex h-36 items-center justify-center rounded-2xl ${surface}`}>
         <Loader className={loader} label="Loading report" showLabel />

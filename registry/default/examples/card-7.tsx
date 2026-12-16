@@ -19,8 +19,8 @@ export function Card7() {
           </AvatarFallback>
         </Avatar>
         <div>
-          <CardTitle className="text-sm">Michael asks for 12 docks</CardTitle>
-          <CardDescription className="text-xs">Floor 2 · 20 minutes ago</CardDescription>
+          <CardTitle className="text-sm">12 docks for floor 2</CardTitle>
+          <CardDescription className="text-xs">Michael Lever · 20 minutes ago</CardDescription>
         </div>
       </CardHeader>
       <CardPanel className="flex flex-col gap-3.5">

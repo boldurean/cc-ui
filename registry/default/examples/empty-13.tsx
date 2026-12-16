@@ -64,7 +64,7 @@ export function Empty13() {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent className="flex-row flex-wrap justify-center gap-2">
-          <Button variant="ghost">Go back</Button>
+          <Button variant="outline">Go back</Button>
           <Button>See all orders</Button>
         </EmptyContent>
       </Empty>

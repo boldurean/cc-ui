@@ -35,29 +35,31 @@ const Steps = () => (
 
 export function Skeleton3() {
   return (
-    <Card aria-busy="true" className="w-full max-w-82">
-      <p className="sr-only">Getting the order</p>
-      <CardHeader>
-        <div className="flex h-5 items-center">
-          <Skeleton className="h-3.5 w-29 rounded-full" />
-        </div>
-        <CardAction>
-          <Skeleton className="h-5 w-18 rounded-md" />
-        </CardAction>
-      </CardHeader>
-      <CardPanel className="pb-3">
-        <Steps />
-        {facts.map(({ id, name, value, fade }) => (
-          <div className="flex h-10 items-center justify-between border-t" key={id}>
-            <Skeleton className={`h-2.5 rounded-full ${name} ${fade}`} />
-            <Skeleton className={`h-2.5 rounded-full ${value} ${fade}`} />
+    <>
+      <output className="sr-only">Getting the order</output>
+      <Card aria-busy="true" className="w-full max-w-82">
+        <CardHeader>
+          <div className="flex h-5 items-center">
+            <Skeleton className="h-3.5 w-29 rounded-full" />
           </div>
-        ))}
-      </CardPanel>
-      <CardFooter className="justify-between ps-5">
-        <Skeleton className={`h-2.5 w-22 rounded-full ${onFrame}`} />
-        <Skeleton className={`h-9 w-23 rounded-lg sm:h-8 ${onFrame}`} />
-      </CardFooter>
-    </Card>
+          <CardAction>
+            <Skeleton className="h-5 w-18 rounded-md" />
+          </CardAction>
+        </CardHeader>
+        <CardPanel className="pb-3">
+          <Steps />
+          {facts.map(({ id, name, value, fade }) => (
+            <div className="flex h-10 items-center justify-between border-t" key={id}>
+              <Skeleton className={`h-2.5 rounded-full ${name} ${fade}`} />
+              <Skeleton className={`h-2.5 rounded-full ${value} ${fade}`} />
+            </div>
+          ))}
+        </CardPanel>
+        <CardFooter className="justify-between ps-5">
+          <Skeleton className={`h-2.5 w-22 rounded-full ${onFrame}`} />
+          <Skeleton className={`h-9 w-23 rounded-lg sm:h-8 ${onFrame}`} />
+        </CardFooter>
+      </Card>
+    </>
   );
 }

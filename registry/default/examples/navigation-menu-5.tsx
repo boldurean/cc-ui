@@ -1,7 +1,18 @@
-import { SearchIcon } from 'lucide-react';
+'use client';
+
+import { MenuIcon, SearchIcon } from 'lucide-react';
+import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import { Card } from '@/registry/default/ui/card';
+import {
+  Drawer,
+  DrawerHeader,
+  DrawerPanel,
+  DrawerPopup,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/registry/default/ui/drawer';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -53,6 +64,17 @@ const orderGroups: Group[] = [
   },
 ];
 
+const plainLinks = [
+  { title: 'Deliveries', href: '#deliveries' },
+  { title: 'People', href: '#people' },
+];
+
+const phoneSections = [
+  { name: 'Stock', links: stockGroups.flatMap(({ links }) => links) },
+  { name: 'Orders', links: orderGroups.flatMap(({ links }) => links) },
+  { name: 'More', links: plainLinks },
+];
+
 const facts = [
   { name: 'Rack space', value: '72%' },
   { name: 'Power', value: '61%' },
@@ -77,12 +99,12 @@ const LinkGroup = ({ name, links }: Group) => (
 
 const GroupMenu = ({ name, groups }: { name: string; groups: Group[] }) => (
   <NavigationMenuItem>
-    <NavigationMenuTrigger className="text-sm @max-xl:px-2">
+    <NavigationMenuTrigger className="text-sm">
       {name}
       <NavigationMenuIcon />
     </NavigationMenuTrigger>
     <NavigationMenuContent>
-      <div className="grid w-[calc(100vw-2rem)] gap-x-1 sm:w-125 sm:grid-cols-2">
+      <div className="grid w-125 grid-cols-2 gap-x-1">
         {groups.map((group) => (
           <LinkGroup key={group.name} {...group} />
         ))}
@@ -92,35 +114,66 @@ const GroupMenu = ({ name, groups }: { name: string; groups: Group[] }) => (
 );
 
 const MainMenu = () => (
-  <NavigationMenu aria-label="Main" className="@max-xl:order-last @max-xl:basis-full">
+  <NavigationMenu aria-label="Main" className="@max-xl:hidden">
     <NavigationMenuList>
       <GroupMenu groups={stockGroups} name="Stock" />
       <GroupMenu groups={orderGroups} name="Orders" />
-      <NavigationMenuItem className="@max-2xs:hidden">
-        <NavigationMenuLink
-          className={navigationMenuTriggerStyle('text-sm @max-xl:px-2')}
-          href="#deliveries"
-        >
-          Deliveries
-        </NavigationMenuLink>
-      </NavigationMenuItem>
-      <NavigationMenuItem className="@max-sm:hidden">
-        <NavigationMenuLink
-          className={navigationMenuTriggerStyle('text-sm @max-xl:px-2')}
-          href="#people"
-        >
-          People
-        </NavigationMenuLink>
-      </NavigationMenuItem>
+      {plainLinks.map(({ title, href }) => (
+        <NavigationMenuItem key={href}>
+          <NavigationMenuLink className={navigationMenuTriggerStyle('text-sm')} href={href}>
+            {title}
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      ))}
     </NavigationMenuList>
     <NavigationMenuPopup />
   </NavigationMenu>
 );
 
+// On a narrow card one button holds every link of the bar.
+const PhoneMenu = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Drawer onOpenChange={setOpen} open={open}>
+      <DrawerTrigger
+        render={<Button aria-label="Menu" className="@xl:hidden" size="icon" variant="ghost" />}
+      >
+        <MenuIcon aria-hidden="true" />
+      </DrawerTrigger>
+      <DrawerPopup showBar>
+        <DrawerHeader>
+          <DrawerTitle>Equipment</DrawerTitle>
+        </DrawerHeader>
+        <DrawerPanel>
+          <NavigationMenu aria-label="Main" className="-mx-3" orientation="vertical">
+            <NavigationMenuList className="gap-4">
+              {phoneSections.map(({ name, links }) => (
+                <NavigationMenuItem key={name}>
+                  <p className="px-3 pb-1 font-medium text-muted-foreground text-xs">{name}</p>
+                  <ul aria-label={name}>
+                    {links.map(({ title, href }) => (
+                      <li key={href}>
+                        <NavigationMenuLink href={href} onClick={() => setOpen(false)}>
+                          {title}
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </DrawerPanel>
+      </DrawerPopup>
+    </Drawer>
+  );
+};
+
 export function NavigationMenu5() {
   return (
     <Card className="@container w-full max-w-2xl">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-5 py-3 @max-xl:px-3">
+      <div className="flex items-center gap-x-3 border-b px-5 py-3 @max-xl:gap-x-2 @max-xl:px-3">
         <p className="me-auto font-bold text-base @xl:me-2 @max-xl:ps-2">Equipment</p>
         <MainMenu />
         <Button aria-label="Search" className="@xl:ms-auto" size="icon" variant="ghost">
@@ -132,6 +185,7 @@ export function NavigationMenu5() {
             <span className="sr-only">Vasilii Boldurean</span>
           </AvatarFallback>
         </Avatar>
+        <PhoneMenu />
       </div>
       <div className="flex flex-col gap-5 p-4">
         <div className="h-48 rounded-lg bg-muted px-4 py-5 @max-xl:h-32">

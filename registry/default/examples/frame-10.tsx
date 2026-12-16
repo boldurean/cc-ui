@@ -126,7 +126,7 @@ export function Frame10() {
         </ul>
         {boxes.length === 0 && (
           <p className="px-4 py-8 text-center text-muted-foreground text-sm">
-            Nothing left to send
+            No boxes left to send
           </p>
         )}
       </FramePanel>

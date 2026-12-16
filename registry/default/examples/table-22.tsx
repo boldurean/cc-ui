@@ -1,7 +1,8 @@
-import { Frame } from '@/registry/default/ui/frame';
+import { Frame, FrameHeader, FrameTitle } from '@/registry/default/ui/frame';
 import {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableFooter,
   TableHead,
@@ -23,7 +24,7 @@ const bestPrice = (prices: Prices) =>
   Math.min(...Object.values(prices).filter((price) => price !== null));
 
 const Price = ({ amount, best }: { amount: number | null; best: boolean }) => {
-  if (amount === null) return <span className="text-muted-foreground">Not sold</span>;
+  if (amount === null) return <span className="text-muted-foreground">–</span>;
   if (!best) return <span className="text-muted-foreground">€{amount}</span>;
   return (
     <span className="font-semibold text-success-foreground">
@@ -36,10 +37,16 @@ const Price = ({ amount, best }: { amount: number | null; best: boolean }) => {
 export function Table22() {
   return (
     <Frame className="w-full max-w-2xl">
+      <FrameHeader className="h-12 flex-row items-center px-4 py-0">
+        <FrameTitle>Price for 100 pieces</FrameTitle>
+      </FrameHeader>
       <Table aria-label="Price for 100 pieces" variant="card">
+        <TableCaption className="mt-0! mb-3! px-4 text-left">
+          A dash means the supplier does not sell it.
+        </TableCaption>
         <TableHeader>
-          <TableRow className="*:h-12 *:text-foreground">
-            <TableHead className="font-semibold">Price for 100 pieces</TableHead>
+          <TableRow>
+            <TableHead>Part</TableHead>
             {suppliers.map((supplier) => (
               <TableHead className="text-right" key={supplier}>
                 {supplier}

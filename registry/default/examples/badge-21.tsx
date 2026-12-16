@@ -28,7 +28,7 @@ const LiveBadge = () => (
 const SilentBadge = () => (
   <Badge className="gap-1.5 text-muted-foreground" variant="secondary">
     <span aria-hidden="true" className="size-1.5 rounded-full bg-muted-foreground/64" />
-    No signal since 12:40
+    No signal
   </Badge>
 );
 
@@ -99,6 +99,7 @@ export function Badge21() {
       <FrameFooter className="flex flex-wrap items-center gap-x-2.5 gap-y-1 px-4 pt-3 pb-2 text-sm">
         <p>Server room, Cork</p>
         <SilentBadge />
+        <p className="text-muted-foreground">since 12:40</p>
         <p className="text-muted-foreground @sm:ms-auto">Last seen at 21.8 °C</p>
       </FrameFooter>
     </Frame>

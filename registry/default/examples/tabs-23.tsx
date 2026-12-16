@@ -154,9 +154,9 @@ const SendButton = () => <Button>Send</Button>;
 const PrintButton = () => <Button>Print</Button>;
 
 const ways = [
-  { Action: SendButton, Fields: EmailFields, label: 'By email', value: 'email' },
-  { Action: CopyButton, Fields: LinkFields, label: 'As a link', value: 'link' },
-  { Action: PrintButton, Fields: PaperFields, label: 'On paper', value: 'paper' },
+  { Action: SendButton, Fields: EmailFields, label: 'Email', value: 'email' },
+  { Action: CopyButton, Fields: LinkFields, label: 'Link', value: 'link' },
+  { Action: PrintButton, Fields: PaperFields, label: 'Paper', value: 'paper' },
 ];
 
 export function Tabs23() {

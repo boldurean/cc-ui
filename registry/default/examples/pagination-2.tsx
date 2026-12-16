@@ -15,14 +15,25 @@ const lastPage = 12;
 
 type Slot = number | 'before' | 'after';
 
-// Always five places, so the buttons stay where they are while people page.
-const slotsFor = (page: number): Slot[] => {
-  if (page <= 3) return [1, 2, 3, 'after', lastPage];
-  if (page >= lastPage - 2) return [1, 'before', lastPage - 2, lastPage - 1, lastPage];
-  return [1, 'before', page, 'after', lastPage];
+const pagesFrom = (first: number, count: number) =>
+  Array.from({ length: count }, (_, step) => first + step);
+
+// The current page keeps `reach` neighbors on each side. The number of places never changes, so
+// the buttons stay where they are while people page.
+const slotsFor = (page: number, reach: number): Slot[] => {
+  const atEnd = 3 + 2 * reach;
+  if (page <= 3 + reach) return [...pagesFrom(1, atEnd), 'after', lastPage];
+  if (page >= lastPage - 2 - reach) return [1, 'before', ...pagesFrom(lastPage - atEnd + 1, atEnd)];
+  return [1, 'before', ...pagesFrom(page - reach, 2 * reach + 1), 'after', lastPage];
 };
 
-const endClassName = 'aria-disabled:pointer-events-none aria-disabled:opacity-64';
+// A phone has room for five places. There Previous and Next lead to the neighbors.
+const widths = [
+  { reach: 1, className: 'max-sm:hidden' },
+  { reach: 0, className: 'sm:hidden' },
+];
+
+const endClassName = 'aria-disabled:pointer-events-none aria-disabled:opacity-64 sm:px-2';
 
 export function Pagination2() {
   const [page, setPage] = useState(2);
@@ -37,7 +48,7 @@ export function Pagination2() {
 
   return (
     <Pagination>
-      <PaginationContent className="gap-0.5 sm:gap-1">
+      <PaginationContent className="gap-0.5">
         <PaginationItem>
           <PaginationPrevious
             {...linkTo(page - 1)}
@@ -45,22 +56,24 @@ export function Pagination2() {
             className={endClassName}
           />
         </PaginationItem>
-        {slotsFor(page).map((slot) => (
-          <PaginationItem key={slot}>
-            {typeof slot === 'number' ? (
-              <PaginationLink
-                {...linkTo(slot)}
-                aria-label={`Page ${slot}`}
-                className="tabular-nums"
-                isActive={slot === page}
-              >
-                {slot}
-              </PaginationLink>
-            ) : (
-              <PaginationEllipsis className="min-w-9 sm:min-w-8" />
-            )}
-          </PaginationItem>
-        ))}
+        {widths.flatMap(({ className, reach }) =>
+          slotsFor(page, reach).map((slot) => (
+            <PaginationItem className={className} key={`${reach}-${slot}`}>
+              {typeof slot === 'number' ? (
+                <PaginationLink
+                  {...linkTo(slot)}
+                  aria-label={`Page ${slot}`}
+                  className="tabular-nums"
+                  isActive={slot === page}
+                >
+                  {slot}
+                </PaginationLink>
+              ) : (
+                <PaginationEllipsis className="min-w-9 sm:min-w-8" />
+              )}
+            </PaginationItem>
+          ))
+        )}
         <PaginationItem>
           <PaginationNext
             {...linkTo(page + 1)}

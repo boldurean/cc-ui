@@ -15,7 +15,9 @@ const facts = [
   { name: 'weeks left', value: 3 },
 ];
 
-const stepClassName = 'inline-flex items-center gap-1.5 [&_svg]:size-3.5 [&_svg]:shrink-0';
+// On the smallest phones only the words stay, so the path keeps to one line.
+const stepClassName =
+  'inline-flex items-center gap-1.5 [&_svg]:size-3.5 [&_svg]:shrink-0 @max-xs:[&_svg]:hidden';
 
 const Path = () => (
   <Breadcrumb>
@@ -37,7 +39,7 @@ const Path = () => (
       <BreadcrumbItem>
         <BreadcrumbPage className={stepClassName}>
           <ScanBarcodeIcon aria-hidden="true" />
-          SD-018
+          SSD, 960 GB
         </BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
@@ -52,7 +54,7 @@ export function Breadcrumb6() {
         <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
           <div>
             <p className="font-bold font-heading text-2xl leading-8">SSD, 960 GB</p>
-            <p className="mt-1 text-muted-foreground text-sm">For the servers in hall 2</p>
+            <p className="mt-1 text-muted-foreground text-sm">SD-018, for the servers in hall 2</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline">Edit</Button>

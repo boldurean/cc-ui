@@ -1,7 +1,17 @@
-import { LaptopIcon, NetworkIcon, ServerIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+'use client';
+
+import { LaptopIcon, MenuIcon, NetworkIcon, ServerIcon } from 'lucide-react';
+import { type ReactNode, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Card } from '@/registry/default/ui/card';
+import {
+  Drawer,
+  DrawerHeader,
+  DrawerPanel,
+  DrawerPopup,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/registry/default/ui/drawer';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -14,10 +24,22 @@ import {
   navigationMenuTriggerStyle,
 } from '@/registry/default/ui/navigation-menu';
 
+const newest = { title: 'GPU server, 4U', note: 'New, €38,000', href: '#gpu-server' };
+
 const kinds = [
-  { name: 'Servers', note: '1U to 4U, from €3,420', href: '#servers', Icon: ServerIcon },
-  { name: 'Networks', note: 'Switches and firewalls', href: '#networks', Icon: NetworkIcon },
-  { name: 'Laptops', note: 'Ready for a new starter', href: '#laptops', Icon: LaptopIcon },
+  { title: 'Servers', note: '1U to 4U, from €3,420', href: '#servers', Icon: ServerIcon },
+  { title: 'Networks', note: 'Switches and firewalls', href: '#networks', Icon: NetworkIcon },
+  { title: 'Laptops', note: 'Ready for a new starter', href: '#laptops', Icon: LaptopIcon },
+];
+
+const plainLinks = [
+  { title: 'Prices', href: '#prices' },
+  { title: 'Support', href: '#support' },
+];
+
+const phoneSections = [
+  { name: 'Products', links: [newest, ...kinds] },
+  { name: 'More', links: plainLinks },
 ];
 
 const fans = [52, 86, 120];
@@ -52,24 +74,24 @@ const ServerDrawing = () => (
 );
 
 const ProductsPanel = () => (
-  <div className="grid w-[calc(100vw-2rem)] gap-1.5 p-0.5 sm:w-110 sm:grid-cols-[12.25rem_minmax(0,1fr)]">
+  <div className="grid w-110 grid-cols-[12.25rem_minmax(0,1fr)] gap-1.5 p-0.5">
     <NavigationMenuLink
       className="flex flex-col justify-between gap-2 overflow-hidden bg-muted p-0"
-      href="#gpu-server"
+      href={newest.href}
     >
       <ServerDrawing />
       <span className="px-3 pb-2.5">
-        <span className="block font-medium text-sm leading-5">GPU server, 4U</span>
-        <span className="block text-muted-foreground text-xs leading-4">New, €38,000</span>
+        <span className="block font-medium text-sm leading-5">{newest.title}</span>
+        <span className="block text-muted-foreground text-xs leading-4">{newest.note}</span>
       </span>
     </NavigationMenuLink>
     <ul>
-      {kinds.map(({ name, note, href, Icon }) => (
+      {kinds.map(({ title, note, href, Icon }) => (
         <li key={href}>
           <NavigationMenuLink className="flex h-16 items-center gap-3 py-0" href={href}>
             <Icon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
             <span>
-              <span className="block font-medium text-sm leading-5">{name}</span>
+              <span className="block font-medium text-sm leading-5">{title}</span>
               <span className="block text-muted-foreground text-xs leading-4">{note}</span>
             </span>
           </NavigationMenuLink>
@@ -80,10 +102,10 @@ const ProductsPanel = () => (
 );
 
 const ShopMenu = () => (
-  <NavigationMenu aria-label="Shop" className="@max-xl:order-last @max-xl:basis-full">
+  <NavigationMenu aria-label="Shop" className="@max-xl:hidden">
     <NavigationMenuList>
       <NavigationMenuItem>
-        <NavigationMenuTrigger className="text-sm @max-xl:px-2">
+        <NavigationMenuTrigger className="text-sm">
           Products
           <NavigationMenuIcon />
         </NavigationMenuTrigger>
@@ -91,26 +113,57 @@ const ShopMenu = () => (
           <ProductsPanel />
         </NavigationMenuContent>
       </NavigationMenuItem>
-      <NavigationMenuItem>
-        <NavigationMenuLink
-          className={navigationMenuTriggerStyle('text-sm @max-xl:px-2')}
-          href="#prices"
-        >
-          Prices
-        </NavigationMenuLink>
-      </NavigationMenuItem>
-      <NavigationMenuItem>
-        <NavigationMenuLink
-          className={navigationMenuTriggerStyle('text-sm @max-xl:px-2')}
-          href="#support"
-        >
-          Support
-        </NavigationMenuLink>
-      </NavigationMenuItem>
+      {plainLinks.map(({ title, href }) => (
+        <NavigationMenuItem key={href}>
+          <NavigationMenuLink className={navigationMenuTriggerStyle('text-sm')} href={href}>
+            {title}
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      ))}
     </NavigationMenuList>
     <NavigationMenuPopup />
   </NavigationMenu>
 );
+
+// On a narrow card one button holds every link of the bar.
+const PhoneMenu = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Drawer onOpenChange={setOpen} open={open}>
+      <DrawerTrigger
+        render={<Button aria-label="Menu" className="@xl:hidden" size="icon" variant="ghost" />}
+      >
+        <MenuIcon aria-hidden="true" />
+      </DrawerTrigger>
+      <DrawerPopup showBar>
+        <DrawerHeader>
+          <DrawerTitle>Shop</DrawerTitle>
+        </DrawerHeader>
+        <DrawerPanel>
+          <NavigationMenu aria-label="Shop" className="-mx-3" orientation="vertical">
+            <NavigationMenuList className="gap-4">
+              {phoneSections.map(({ name, links }) => (
+                <NavigationMenuItem key={name}>
+                  <p className="px-3 pb-1 font-medium text-muted-foreground text-xs">{name}</p>
+                  <ul aria-label={name}>
+                    {links.map(({ title, href }) => (
+                      <li key={href}>
+                        <NavigationMenuLink href={href} onClick={() => setOpen(false)}>
+                          {title}
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </DrawerPanel>
+      </DrawerPopup>
+    </Drawer>
+  );
+};
 
 type ProductProps = { name: string; part: string; price: string; children: ReactNode };
 
@@ -141,12 +194,13 @@ const Product = ({ name, part, price, children }: ProductProps) => (
 export function NavigationMenu6() {
   return (
     <Card className="@container w-full max-w-2xl">
-      <div className="flex flex-wrap items-center gap-y-1 px-5 py-3 @max-xl:px-3">
+      <div className="flex items-center gap-x-1 px-5 py-3 @max-xl:px-3">
         <p className="font-bold text-base @xl:w-50 @max-xl:me-auto @max-xl:ps-2">Shop</p>
         <ShopMenu />
         <Button className="@xl:ms-auto" variant="outline">
           Sign in
         </Button>
+        <PhoneMenu />
       </div>
       <div className="flex gap-4 px-5 pt-6 pb-8 @max-xl:flex-col">
         <div className="flex shrink-0 flex-col gap-2 @xl:w-46">

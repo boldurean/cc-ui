@@ -6,10 +6,12 @@ import {
   FileTextIcon,
   MapPinIcon,
   PackageIcon,
+  SearchIcon,
   TruckIcon,
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from 'cn';
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import { Separator } from '@/registry/default/ui/separator';
 import {
   Sidebar,
@@ -17,13 +19,13 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarInput,
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
+  useSidebar,
 } from '@/registry/default/ui/sidebar';
 
 type Level = 'main' | 'manual';
@@ -64,12 +66,18 @@ const LevelPanel = ({
   </div>
 );
 
-const MainLevel = () => (
+type PickProps = { current: string; onPick: (title: string) => void };
+
+const MainLevel = ({ current, onPick }: PickProps) => (
   <SidebarGroup>
     <SidebarMenu>
       {main.map(({ title, icon: Icon }) => (
         <SidebarMenuItem key={title}>
-          <SidebarMenuButton isActive={title === 'Orders'}>
+          <SidebarMenuButton
+            aria-current={title === current ? 'page' : undefined}
+            isActive={title === current}
+            onClick={() => onPick(title)}
+          >
             <Icon aria-hidden="true" />
             <span>{title}</span>
           </SidebarMenuButton>
@@ -79,7 +87,7 @@ const MainLevel = () => (
   </SidebarGroup>
 );
 
-const ManualLevel = ({ onBack }: { onBack: () => void }) => (
+const ManualLevel = ({ current, onPick, onBack }: PickProps & { onBack: () => void }) => (
   <SidebarGroup>
     <SidebarMenu>
       <SidebarMenuItem>
@@ -89,34 +97,71 @@ const ManualLevel = ({ onBack }: { onBack: () => void }) => (
         </SidebarMenuButton>
       </SidebarMenuItem>
       <SidebarMenuItem className="py-1">
-        <SidebarInput aria-label="Search the manual" placeholder="Search manual…" />
+        <InputGroup>
+          <InputGroupAddon>
+            <SearchIcon aria-hidden="true" />
+          </InputGroupAddon>
+          <InputGroupInput
+            aria-label="Search the manual"
+            placeholder="Search the manual"
+            type="search"
+          />
+        </InputGroup>
       </SidebarMenuItem>
     </SidebarMenu>
     <SidebarGroupLabel>Getting started</SidebarGroupLabel>
     <SidebarMenu>
       {manual.map((title) => (
         <SidebarMenuItem key={title}>
-          <SidebarMenuButton isActive={title === 'First order'}>{title}</SidebarMenuButton>
+          <SidebarMenuButton
+            aria-current={title === current ? 'page' : undefined}
+            isActive={title === current}
+            onClick={() => onPick(title)}
+          >
+            {title}
+          </SidebarMenuButton>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
   </SidebarGroup>
 );
 
+type LevelsProps = {
+  level: Level;
+  places: Record<Level, string>;
+  onLevel: (level: Level) => void;
+  onPick: (title: string) => void;
+};
+
+const Levels = ({ level, places, onLevel, onPick }: LevelsProps) => {
+  const { setOpenMobile } = useSidebar();
+  // On a phone the sidebar is a sheet, so it closes after the pick.
+  const pick = (title: string) => {
+    onPick(title);
+    setOpenMobile(false);
+  };
+
+  return (
+    <SidebarContent className="grid">
+      <LevelPanel level="main" shown={level === 'main'}>
+        <MainLevel current={places.main} onPick={pick} />
+      </LevelPanel>
+      <LevelPanel level="manual" shown={level === 'manual'}>
+        <ManualLevel current={places.manual} onBack={() => onLevel('main')} onPick={pick} />
+      </LevelPanel>
+    </SidebarContent>
+  );
+};
+
 export const SidebarLevelsExample = () => {
   const [level, setLevel] = useState<Level>('main');
+  const [places, setPlaces] = useState({ main: 'Orders', manual: 'First order' });
+  const pick = (title: string) => setPlaces({ ...places, [level]: title });
 
   return (
     <SidebarProvider>
-      <Sidebar variant="inset">
-        <SidebarContent className="grid">
-          <LevelPanel level="main" shown={level === 'main'}>
-            <MainLevel />
-          </LevelPanel>
-          <LevelPanel level="manual" shown={level === 'manual'}>
-            <ManualLevel onBack={() => setLevel('main')} />
-          </LevelPanel>
-        </SidebarContent>
+      <Sidebar aria-label="Main" variant="inset">
+        <Levels level={level} onLevel={setLevel} onPick={pick} places={places} />
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -132,7 +177,7 @@ export const SidebarLevelsExample = () => {
         <header className="flex h-12 items-center gap-2 border-b px-3">
           <SidebarTrigger />
           <Separator orientation="vertical" className="h-4" />
-          <h1 className="text-sm font-medium">{level === 'manual' ? 'First order' : 'Orders'}</h1>
+          <h1 className="text-sm font-medium">{places[level]}</h1>
         </header>
         <p className="p-6 text-sm text-muted-foreground">Open the manual from the footer.</p>
       </SidebarInset>

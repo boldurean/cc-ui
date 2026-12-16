@@ -26,9 +26,8 @@ const ServerFront = () => (
   </svg>
 );
 
-const PartSkeleton = ({ className = '' }: { className?: string }) => (
-  <Card aria-busy="true" className={`w-full max-w-54 ${className}`}>
-    <p className="sr-only">Getting the part</p>
+const PartSkeleton = () => (
+  <Card aria-busy="true" className="w-full max-w-54">
     <CardPanel className="p-4 pb-3">
       <Skeleton className="h-38 rounded-md" />
       <div className="flex flex-col gap-0.5 px-1 pt-3.5">
@@ -89,13 +88,16 @@ export function Skeleton8() {
   return (
     <div className="@container flex w-full max-w-md flex-col items-center gap-4">
       <div className="grid w-full justify-items-center gap-4 @sm:grid-cols-2">
-        <PartSkeleton className="@max-sm:hidden" />
+        {/* Only a picture of the first state, so screen readers skip it. */}
+        <div aria-hidden="true" className="w-full max-w-54 @max-sm:hidden">
+          <PartSkeleton />
+        </div>
         {loaded ? <Part /> : <PartSkeleton />}
       </div>
       <Button onClick={() => setLoaded(false)} size="sm" variant="outline">
         Load it again
       </Button>
-      <output className="sr-only">{loaded ? 'Rack server, 2U is here' : ''}</output>
+      <output className="sr-only">{loaded ? 'Rack server, 2U is here' : 'Getting the part'}</output>
     </div>
   );
 }

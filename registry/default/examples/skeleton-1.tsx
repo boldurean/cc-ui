@@ -33,21 +33,7 @@ const users = [
   },
 ];
 
-function UserCard({ delay, user }: { delay: number; user: (typeof users)[0] }) {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, delay);
-
-    return () => clearTimeout(timer);
-  }, [delay]);
-
-  if (!isLoaded) {
-    return <UserCardSkeleton />;
-  }
-
+function UserCard({ user }: { user: (typeof users)[0] }) {
   return (
     <>
       <Avatar className="[--avatar-size:--spacing(10)]">
@@ -92,11 +78,27 @@ function UserCardSkeleton() {
 }
 
 export function Skeleton1() {
+  const [loaded, setLoaded] = useState<string[]>([]);
+  const isLoading = loaded.length < users.length;
+
+  useEffect(() => {
+    const timers = users.map(({ delay, name }) =>
+      setTimeout(() => setLoaded((names) => [...names, name]), delay)
+    );
+
+    return () => timers.forEach((timer) => clearTimeout(timer));
+  }, []);
+
   return (
     <div className="flex w-full max-w-92 flex-col gap-6">
+      <output className="sr-only">{isLoading ? 'Loading people' : ''}</output>
       {users.map((user) => (
-        <div className="flex items-center gap-4" key={user.fallback}>
-          <UserCard delay={user.delay} user={user} />
+        <div
+          aria-busy={!loaded.includes(user.name)}
+          className="flex items-center gap-4"
+          key={user.fallback}
+        >
+          {loaded.includes(user.name) ? <UserCard user={user} /> : <UserCardSkeleton />}
         </div>
       ))}
     </div>

@@ -1,16 +1,15 @@
-import { ChevronRightIcon } from 'lucide-react';
 import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from '@/registry/default/ui/collapsible';
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from '@/registry/default/ui/accordion';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
 const sections = [
   {
     title: 'Getting in',
     note: 'Ring the bell',
-    open: true,
     facts: [
       { name: 'Gate', value: 'Ring the bell, Vasilii opens' },
       { name: 'Parking', value: 'Bays 4 to 9, behind Hall 2' },
@@ -20,7 +19,6 @@ const sections = [
   {
     title: 'Server room',
     note: '7:00 – 16:00',
-    open: false,
     facts: [
       { name: 'Open', value: '7:00 – 16:00' },
       { name: 'Door', value: 'Hall 2, ground floor' },
@@ -30,7 +28,6 @@ const sections = [
   {
     title: 'Who to call',
     note: '3 people',
-    open: false,
     facts: [
       { name: 'Access', value: 'Vasilii Boldurean' },
       { name: 'Devices', value: 'Michael Lever' },
@@ -40,7 +37,6 @@ const sections = [
   {
     title: 'Fire and first aid',
     note: '2 exits',
-    open: false,
     facts: [
       { name: 'Exits', value: 'Front door and loading dock' },
       { name: 'Meet', value: 'At the gate' },
@@ -51,30 +47,26 @@ const sections = [
 
 type Section = (typeof sections)[number];
 
-const SectionPanel = ({ section }: { section: Section }) => (
+const SectionPanel = ({ section: { title, note, facts } }: { section: Section }) => (
   <FramePanel className="p-0">
-    <Collapsible defaultOpen={section.open}>
-      <CollapsibleTrigger className="group flex min-h-10.5 w-full cursor-pointer items-center gap-3 rounded-xl px-4 text-start text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <ChevronRightIcon
-          aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-panel-open:rotate-90 motion-reduce:transition-none"
-        />
-        <span className="font-medium">{section.title}</span>
-        <span className="ms-auto text-muted-foreground group-data-panel-open:hidden">
-          {section.note}
+    <AccordionItem value={title}>
+      <AccordionTrigger className="group *:data-[slot=accordion-indicator]:-rotate-90 min-h-10.5 items-center gap-3 rounded-xl px-4 py-0 *:data-[slot=accordion-indicator]:order-first *:data-[slot=accordion-indicator]:translate-y-0 data-panel-open:*:data-[slot=accordion-indicator]:rotate-0">
+        <span className="flex-1">{title}</span>
+        <span className="font-normal text-muted-foreground group-data-panel-open:hidden">
+          {note}
         </span>
-      </CollapsibleTrigger>
-      <CollapsiblePanel>
-        <dl className="flex flex-col gap-1.5 ps-11 pe-4 pb-4 text-sm">
-          {section.facts.map(({ name, value }) => (
+      </AccordionTrigger>
+      <AccordionPanel className="ps-11 pe-4">
+        <dl className="flex flex-col gap-1.5">
+          {facts.map(({ name, value }) => (
             <div className="flex gap-3" key={name}>
-              <dt className="w-16 shrink-0 text-muted-foreground">{name}</dt>
-              <dd>{value}</dd>
+              <dt className="w-16 shrink-0">{name}</dt>
+              <dd className="text-foreground">{value}</dd>
             </div>
           ))}
         </dl>
-      </CollapsiblePanel>
-    </Collapsible>
+      </AccordionPanel>
+    </AccordionItem>
   </FramePanel>
 );
 
@@ -85,9 +77,11 @@ export function Frame11() {
         <FrameTitle>Visiting Dublin</FrameTitle>
         <p className="text-muted-foreground text-sm">8 Dock Road</p>
       </FrameHeader>
-      {sections.map((section) => (
-        <SectionPanel key={section.title} section={section} />
-      ))}
+      <Accordion className="flex flex-col gap-1" defaultValue={['Getting in']}>
+        {sections.map((section) => (
+          <SectionPanel key={section.title} section={section} />
+        ))}
+      </Accordion>
     </Frame>
   );
 }

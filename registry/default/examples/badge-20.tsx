@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Badge } from '@/registry/default/ui/badge';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
 
-// Only the pages with something to do show a count. The strong one waits for the person here.
+// Only a page that waits for the person here shows a count.
 const pages = [
   {
     name: 'Home',
@@ -20,7 +20,7 @@ const pages = [
     name: 'Approvals',
     Icon: CheckIcon,
     title: 'Waits for your yes',
-    tone: 'default',
+    waits: true,
     rows: [
       { what: '12 docking stations', note: 'Michael Lever, today', value: '€1,140' },
       { what: '1 core switch', note: 'Tim Collins, today', value: '€2,900' },
@@ -31,7 +31,6 @@ const pages = [
     name: 'Deliveries',
     Icon: TruckIcon,
     title: 'On the way to you',
-    tone: 'secondary',
     rows: [
       { what: '6 access points', note: 'Northlink', value: 'Today' },
       { what: '24 patch cables', note: 'Hartmann', value: 'Today' },
@@ -65,11 +64,7 @@ type Page = (typeof pages)[number];
 type PageName = Page['name'];
 
 const CountBadge = ({ page }: { page: Page }) =>
-  'tone' in page && (
-    <Badge className="ms-auto tabular-nums" variant={page.tone}>
-      {page.rows.length}
-    </Badge>
-  );
+  'waits' in page && <Badge className="ms-auto tabular-nums">{page.rows.length}</Badge>;
 
 const PageMenu = ({ current, onOpen }: { current: PageName; onOpen: (name: PageName) => void }) => (
   <nav

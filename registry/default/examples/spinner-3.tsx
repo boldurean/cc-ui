@@ -4,6 +4,7 @@ import { CheckIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
+import { useLoaderVisible } from '@/registry/default/ui/loader';
 import {
   Menu,
   MenuPopup,
@@ -41,6 +42,12 @@ const marks = {
   ),
 };
 
+// A fast answer goes straight to Saved, so the dots never blink.
+const markOf = (state: State, showDots: boolean) => {
+  if (showDots) return marks.saving;
+  return state === 'saving' ? null : marks[state];
+};
+
 type AmountProps = { name: string; value: number; quiet: boolean; onChange: (to: number) => void };
 
 const Amount = ({ name, value, quiet, onChange }: AmountProps) => (
@@ -71,6 +78,7 @@ const Amount = ({ name, value, quiet, onChange }: AmountProps) => (
 // Every row saves on its own, so two can be on their way at once.
 const PartRow = ({ name, pieces, state }: Part) => {
   const [row, setRow] = useState({ pieces, state });
+  const showDots = useLoaderVisible(row.state === 'saving');
 
   useEffect(() => {
     if (row.state !== 'saving') return undefined;
@@ -82,7 +90,7 @@ const PartRow = ({ name, pieces, state }: Part) => {
     <li className="flex items-center gap-2 border-t px-4 py-1.5 first:border-t-0">
       <span className="min-w-0 flex-1 font-medium text-sm">{name}</span>
       <span aria-live="polite" className="w-18 shrink-0 @max-sm:w-4">
-        {marks[row.state]}
+        {markOf(row.state, showDots)}
       </span>
       <Amount
         name={name}

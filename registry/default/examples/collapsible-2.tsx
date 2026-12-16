@@ -9,7 +9,7 @@ import {
 export const Collapsible2 = () => (
   <Collapsible>
     <CollapsibleTrigger className="inline-flex items-center gap-2 font-medium text-sm data-panel-open:[&_svg]:rotate-180">
-      Shipping details
+      Show shipping details
       <ChevronDownIcon className="size-4" />
     </CollapsibleTrigger>
     <CollapsiblePanel hiddenUntilFound>

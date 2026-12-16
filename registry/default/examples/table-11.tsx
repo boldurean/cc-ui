@@ -28,10 +28,10 @@ const requests = [
     color: 'bg-iris-500/12 text-iris-700 dark:bg-iris-400/16 dark:text-iris-300',
   },
   {
-    id: 'day-off',
-    title: 'A day off, 24 December',
-    note: 'Tim Collins · Fergal drives instead',
-    amount: '1 day',
+    id: 'disks',
+    title: '4 SSDs for Hall 1',
+    note: 'Tim Collins · Spares for broken disks',
+    amount: '€200',
     due: 'In 9 days',
     late: false,
     initials: 'TC',
@@ -145,7 +145,7 @@ export function Table11() {
             {shown.length === 0 && (
               <TableRow>
                 <TableCell className="h-24 text-center text-muted-foreground" colSpan={3}>
-                  {view === 'open' ? 'Nothing waits for you' : 'No answers yet'}
+                  {view === 'open' ? 'No open requests' : 'No answers yet'}
                 </TableCell>
               </TableRow>
             )}

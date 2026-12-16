@@ -1,5 +1,5 @@
 import { Badge } from '@/registry/default/ui/badge';
-import { Frame } from '@/registry/default/ui/frame';
+import { Frame, FrameHeader, FrameTitle } from '@/registry/default/ui/frame';
 import {
   Table,
   TableBody,
@@ -41,12 +41,14 @@ const Shift = ({ name }: { name: 'Early' | 'Late' | 'Off' }) =>
 export function Table23() {
   return (
     <Frame className="w-full max-w-2xl">
+      <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">
+        <FrameTitle>Shifts</FrameTitle>
+        <p className="text-muted-foreground text-sm">14 to 18 December</p>
+      </FrameHeader>
       <Table aria-label="Shifts, 14 to 18 December" variant="card">
         <TableHeader>
-          <TableRow className="*:h-12">
-            <TableHead className="font-semibold text-foreground">
-              Shifts, 14 to 18 December
-            </TableHead>
+          <TableRow>
+            <TableHead>Person</TableHead>
             {days.map((day) => (
               <TableHead
                 aria-current={day === today ? 'date' : undefined}

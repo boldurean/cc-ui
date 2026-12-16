@@ -82,7 +82,7 @@ const Details = ({ next }: { next: string }) => {
             aria-hidden="true"
             className="size-4 text-muted-foreground transition-transform duration-200 group-data-panel-open:rotate-90 motion-reduce:transition-none"
           />
-          Details
+          What happened
         </CollapsibleTrigger>
         <CopyButton />
       </div>

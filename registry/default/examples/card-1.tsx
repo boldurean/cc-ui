@@ -39,7 +39,7 @@ export function Card1() {
         <Form className="flex w-full flex-col gap-4" onSubmit={(event) => event.preventDefault()}>
           <Field>
             <FieldLabel>Name</FieldLabel>
-            <Input placeholder="Name of your project" type="text" />
+            <Input placeholder="e.g. Stock list" type="text" />
           </Field>
           <Field>
             <FieldLabel>Framework</FieldLabel>

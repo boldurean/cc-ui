@@ -86,7 +86,11 @@ export function ScrollArea8() {
         <p className="text-muted-foreground text-sm">Today, 14:10</p>
       </FrameHeader>
       <FramePanel className="p-0">
-        <ScrollArea className="rounded-[calc(var(--radius-xl)-1px)]" scrollbarGutter>
+        <ScrollArea
+          className="rounded-[calc(var(--radius-xl)-1px)]"
+          overscrollContain
+          scrollbarGutter
+        >
           <ul className="flex w-max gap-2 p-3">
             {photos.map(({ name, Drawing }) => (
               <li key={name}>
