@@ -46,7 +46,6 @@ const Digits = ({ places, lastBox }: DigitsProps) =>
   places.map((place) => (
     <OTPFieldInput
       aria-label={place === 1 ? undefined : `Digit ${place} of ${codeLength}`}
-      className="max-[22.5rem]:size-7"
       key={place}
       ref={place === codeLength ? lastBox : undefined}
     />
@@ -68,7 +67,7 @@ export function OtpField17() {
 
   return (
     <Card className="@container w-full max-w-2xl">
-      <CardPanel className="grid gap-5 @xl:grid-cols-[minmax(0,1fr)_18rem] @xl:gap-8">
+      <CardPanel className="grid grid-cols-1 gap-5 @xl:grid-cols-[minmax(0,1fr)_18rem] @xl:gap-8">
         <Order />
         <Field
           className="justify-center border-t pt-5 @xl:border-s @xl:border-t-0 @xl:ps-8 @xl:pt-0"
@@ -76,7 +75,6 @@ export function OtpField17() {
         >
           <FieldLabel>Code from your phone</FieldLabel>
           <OTPField
-            className="max-[22.5rem]:gap-1"
             length={codeLength}
             onValueChange={setCode}
             readOnly={answer !== 'open'}

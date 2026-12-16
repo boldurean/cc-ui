@@ -6,6 +6,7 @@ import { asMarkdown, md } from 'fumadocs-core/server';
 import type { ReactNode } from 'react';
 import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
 import { calloutTones } from '@/components/docs/kit/callout';
+import { checks } from '@/components/docs/kit/checks';
 import { pickRamps, rampsOf, themesOf } from '@/components/docs/kit/color-values';
 import {
   aliasColumns,
@@ -14,6 +15,7 @@ import {
   partRows,
 } from '@/components/docs/kit/primitive-tables';
 import type { RoleSample } from '@/components/docs/kit/colors';
+import { guidelineSides } from '@/components/docs/kit/guideline-switch';
 import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
 import type { ResourceGroup } from '@/components/docs/kit/sections';
@@ -185,6 +187,23 @@ const DoDont = ({ children }: { children: ReactNode }) => {
   return md`${children}`;
 };
 
+// The card comes out as its code on both sides, with the notes that stand next to it.
+const GuidelineSwitch = () => {
+  asMarkdown();
+  return blocks(
+    ...guidelineSides.flatMap(({ label, snippet, notes }) => [
+      `**${label}**`,
+      notes.map(({ title, text }) => `- ${title}. ${text}`).join('\n'),
+      sourceBlock(snippetSource(snippet), `${snippet}.tsx`).trim(),
+    ])
+  );
+};
+
+const Checks = () => {
+  asMarkdown();
+  return blocks(checks.map(({ title, text }) => `- **${title}.** ${text}`).join('\n'));
+};
+
 const Steps = ({ children }: { children: ReactNode }) => {
   asMarkdown();
   return md`${children}`;
@@ -263,6 +282,8 @@ export const markdownComponents = {
   Palette,
   Roles,
   PullLink,
+  GuidelineSwitch,
+  Checks,
   LastVisit: LiveOnly,
   NewMark: LiveOnly,
   ToastProvider: LiveOnly,
