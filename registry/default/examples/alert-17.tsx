@@ -2,7 +2,7 @@
 
 import { InfoIcon, LockIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Alert, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -43,12 +43,12 @@ const AccessNote = ({ step, onStep }: { step: Step; onStep: (step: Step) => void
     <Alert aria-live="polite" variant="info">
       <InfoIcon aria-hidden="true" />
       <AlertTitle>{title}</AlertTitle>
-      <AlertDescription className="gap-2">
-        {text}
-        <Button className="self-start" onClick={() => onStep(next)} size="xs" variant="outline">
+      <AlertDescription>{text}</AlertDescription>
+      <AlertAction>
+        <Button onClick={() => onStep(next)} size="xs" variant="outline">
           {action}
         </Button>
-      </AlertDescription>
+      </AlertAction>
     </Alert>
   );
 };

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { type Ref, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Alert, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/registry/default/ui/alert';
 import { Button } from '@/registry/default/ui/button';
 import {
   Popover,
@@ -112,15 +112,13 @@ const BackupAlert = ({ onHide }: { onHide: () => void }) => (
   <Alert className="bg-background" variant="error">
     <CircleAlertIcon aria-hidden="true" />
     <AlertTitle>Backup in Cork failed</AlertTitle>
-    <AlertDescription>
-      <p>Today at 02:10</p>
-      <div className="flex gap-1">
-        <Details />
-        <Button onClick={onHide} size="sm" variant="ghost">
-          Hide
-        </Button>
-      </div>
-    </AlertDescription>
+    <AlertDescription>Today at 02:10</AlertDescription>
+    <AlertAction>
+      <Button onClick={onHide} size="sm" variant="ghost">
+        Hide
+      </Button>
+      <Details />
+    </AlertAction>
   </Alert>
 );
 
