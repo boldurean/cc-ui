@@ -61,6 +61,7 @@ export function Calendar5() {
       onSelect={setDate}
       selected={date}
       startMonth={new Date(1930, 0)}
+      weekStartsOn={1}
     />
   );
 }

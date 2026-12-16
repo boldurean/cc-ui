@@ -107,9 +107,12 @@ export function Calendar12() {
       <FramePanel className="p-3 @max-sm:p-2">
         <Calendar
           className="w-full [--cell-size:--spacing(8.5)]"
-          classNames={{ day: 'p-0.5', day_button: 'w-full', month_grid: 'w-full' }}
+          classNames={{
+            day: 'h-[calc(var(--cell-size)+--spacing(1))] p-0.5',
+            day_button: 'w-full',
+            month_grid: 'w-full',
+          }}
           endMonth={new Date(2027, 0)}
-          fixedWeeks={false}
           labels={{
             labelDayButton: (date, ...rest) => `${labelDayButton(date, ...rest)}, ${shiftOn(date)}`,
           }}

@@ -62,8 +62,6 @@ export function Calendar14() {
           }}
           components={{ WeekNumber: WeekButton }}
           defaultMonth={today}
-          endMonth={new Date(2027, 0)}
-          fixedWeeks={false}
           formatters={{ formatWeekNumberHeader: () => 'Wk' }}
           ISOWeek
           mode="range"

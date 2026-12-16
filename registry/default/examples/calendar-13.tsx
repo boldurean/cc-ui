@@ -20,6 +20,10 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lon
 const nightsIn = ({ from, to }: DateRange) =>
   from && to ? Math.round((to.getTime() - from.getTime()) / 86_400_000) : 0;
 
+const takenNote = `The room is taken ${taken
+  .map(({ from, to }) => `${from.getDate()} – ${dayFormat.format(to)}`)
+  .join(' and ')}`;
+
 const stayText = ({ from, to }: DateRange) => {
   if (!from) return 'pick the first day';
   if (!to) return `from ${dayFormat.format(from)}, pick the last day`;
@@ -41,7 +45,7 @@ export function Calendar13() {
         <Calendar
           className="w-full [--cell-size:--spacing(8.5)]"
           classNames={{
-            day: 'py-0.5',
+            day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
             day_button: 'w-full',
             month_grid: 'w-full',
             months: 'gap-6 @max-xl:flex-col',
@@ -50,7 +54,6 @@ export function Calendar13() {
           disabled={taken}
           endMonth={new Date(2027, 3)}
           excludeDisabled
-          fixedWeeks={false}
           min={1}
           mode="range"
           numberOfMonths={2}
@@ -63,6 +66,7 @@ export function Calendar13() {
           today={new Date(2026, 11, 15)}
           weekStartsOn={1}
         />
+        <p className="pt-3 text-center text-muted-foreground text-sm">{takenNote}</p>
       </CardPanel>
       <CardFooter className="@max-sm:flex-wrap">
         <CardDescription aria-live="polite" className="@max-sm:basis-full @max-sm:py-1">

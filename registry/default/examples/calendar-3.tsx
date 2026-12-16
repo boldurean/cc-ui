@@ -12,5 +12,5 @@ const nextWeek = (from: Date): DateRange => ({
 export function Calendar3() {
   const [range, setRange] = React.useState<DateRange | undefined>(() => nextWeek(new Date()));
 
-  return <Calendar mode="range" onSelect={setRange} selected={range} />;
+  return <Calendar mode="range" onSelect={setRange} selected={range} weekStartsOn={1} />;
 }

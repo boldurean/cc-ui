@@ -51,7 +51,7 @@ function CalendarDropdown(props: DropdownProps) {
         onFocus={(e) => e.currentTarget.select()}
       />
       <ComboboxPopup aria-label={ariaLabel}>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxEmpty>No month or year matches</ComboboxEmpty>
         <ComboboxList>
           {(item: DropdownItem) => (
             <ComboboxItem disabled={item.disabled} key={item.value} value={item}>
@@ -75,6 +75,7 @@ export function Calendar6() {
       onSelect={setDate}
       selected={date}
       startMonth={new Date(1930, 0)}
+      weekStartsOn={1}
     />
   );
 }

@@ -103,7 +103,7 @@ export function DatePicker3() {
           onBlur={() => setChecked(text)}
           onChange={({ target }) => setText(target.value)}
           onKeyDown={checkOnEnter}
-          placeholder="30 November 2026"
+          placeholder="e.g. 30 November 2026"
           value={text}
         />
         <InputGroupAddon align="inline-end">

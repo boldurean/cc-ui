@@ -97,8 +97,8 @@ export function Calendar10() {
         <Calendar
           className="w-full p-3 [--cell-size:--spacing(8.5)] @max-[26rem]:p-2"
           classNames={{
-            day: 'py-0.5',
-            day_button: 'w-full in-data-disabled:no-underline',
+            day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
+            day_button: 'w-full',
             month_grid: 'w-full',
           }}
           disabled={{ after: today }}
