@@ -5,19 +5,21 @@ description: Segmented control at work, in small pieces of real screens that are
 
 <Scenes>
 
-<Scene name="segmented-control-1">
+<Task title="Pick a value" about="The choice sets a date, a price or a unit">
 
-### A number that follows
+<Scene name="segmented-control-7">
 
-The control renders a radio group, so `value` and `onValueChange` keep the period. The number, the words and the bars follow it.
+### Pick the delivery speed
+
+A radio group holds the speed. `className="flex-1"` on every `SegmentedControlItem` makes the three equally wide, and the day, the delivery and the total follow.
 
 </Scene>
 
-<Scene name="segmented-control-2">
+<Scene name="segmented-control-11">
 
-### File type in a dialog
+### Repeat an order
 
-Three file types with `flex-1` share the width of the [dialog](/docs/dialog). The file below shows its name and size.
+Weekly, Monthly and Never stand in one radio group. The days below show the next orders, and the last line says in words what comes when.
 
 </Scene>
 
@@ -29,11 +31,75 @@ The control stands next to a [number field](/docs/number-field) and turns the we
 
 </Scene>
 
+<Scene name="segmented-control-2">
+
+### File type in a dialog
+
+Three file types with `flex-1` share the width of the [dialog](/docs/dialog). The file below shows its name and size.
+
+</Scene>
+
+</Task>
+
+<Task title="Change the view" about="The same thing, shown another way">
+
+<Scene name="segmented-control-10" wide>
+
+### Plan the visits
+
+Day, Week and Month are named views, so one of them is always on. On a phone the hours go away and the week turns into a list.
+
+</Scene>
+
+<Scene name="segmented-control-1">
+
+### A number that follows
+
+The control renders a radio group, so `value` and `onValueChange` keep the period. The number, the words and the bars follow it.
+
+</Scene>
+
 <Scene name="segmented-control-4">
 
 ### List or tiles
 
 `size="sm"` fits the title bar of a [frame](/docs/frame). Each icon gets its name from `aria-label`.
+
+</Scene>
+
+<Scene name="segmented-control-13" wide>
+
+### Front or back
+
+Each side has its own panel, so these are [tabs](/docs/tabs) with the same look. `TabsList` takes `size="sm"` for the title bar.
+
+</Scene>
+
+</Task>
+
+<Task title="Compare" about="One site, price or contract after the other">
+
+<Scene name="segmented-control-6" wide>
+
+### One site at a time
+
+Every site has its own address, so the control renders a `<nav>` and the segments are links. `aria-current="page"` moves the thumb.
+
+</Scene>
+
+<Scene name="segmented-control-8">
+
+### See the price with tax
+
+Two segments switch every price at once. The bar keeps both parts, so people see what the tax adds.
+
+</Scene>
+
+<Scene name="segmented-control-9">
+
+### Compare two contracts
+
+Two [tabs](/docs/tabs) in the title bar, one panel for each contract. A column on the right says what the other one offers.
 
 </Scene>
 
@@ -44,5 +110,15 @@ The control stands next to a [number field](/docs/number-field) and turns the we
 A [badge](/docs/badge) in each item shows how many orders wait behind it. The list below changes with the choice.
 
 </Scene>
+
+<Scene name="segmented-control-12" wide>
+
+### Mine, team or all
+
+The [badge](/docs/badge) in each item counts the open tickets. Mine sorts them by day, Team by person and All by team, always in three rows.
+
+</Scene>
+
+</Task>
 
 </Scenes>
