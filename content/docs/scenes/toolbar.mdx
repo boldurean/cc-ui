@@ -9,7 +9,7 @@ description: Toolbar at work, in small pieces of real screens that are ready to 
 
 ### Over a list
 
-A `ToolbarInput` inside an [input group](/docs/input-group) finds by name or code. The filter is a [menu](/docs/menu) with a count, and a [toggle group](/docs/toggle-group) switches between rows and tiles.
+A `ToolbarInput` inside an [input group](/docs/input-group) finds by name or code. The filter is a [menu](/docs/menu) with a count, and a [toggle group](/docs/toggle-group) switches between rows and tiles. On a narrow card both wait in a menu under More.
 
 </Scene>
 
@@ -17,7 +17,7 @@ A `ToolbarInput` inside an [input group](/docs/input-group) finds by name or cod
 
 ### Text tools
 
-Each tool is a [toggle](/docs/toggle) passed to `render` of `ToolbarButton`. Press one and the marked words or the list below follow.
+Tools that act on the same thing share a [toggle group](/docs/toggle-group): any number for the marked words, one at a time for the list. On a narrow card the rest waits under More.
 
 </Scene>
 
@@ -41,7 +41,7 @@ The bar shows up with the first picked row and counts with you. Give the jobs to
 
 ### Turn and cut a photo
 
-The main action sits at the end as a filled button. After Done, `disabled` on the `ToolbarGroup` turns all the tools off.
+The main action sits at the end as a filled button. After Save, `disabled` on the `ToolbarGroup` turns all the tools off.
 
 </Scene>
 
@@ -49,7 +49,7 @@ The main action sits at the end as a filled button. After Done, `disabled` on th
 
 ### Pages and zoom
 
-Plain text between two buttons shows the value they change. At the first or the last step the button gets `disabled`.
+Plain text between two buttons shows the value they change. At the first or the last step the button gets `disabled`. On a narrow card zoom and print wait under More.
 
 </Scene>
 

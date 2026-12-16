@@ -2,6 +2,7 @@
 
 import {
   CableIcon,
+  EllipsisIcon,
   HardDriveIcon,
   LaptopIcon,
   LayoutGridIcon,
@@ -22,6 +23,8 @@ import {
   MenuGroup,
   MenuGroupLabel,
   MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
@@ -31,6 +34,12 @@ import {
   ToolbarInput,
   ToolbarSeparator,
 } from '@/registry/default/ui/toolbar';
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/registry/default/ui/tooltip';
 
 const equipment = [
   {
@@ -116,39 +125,41 @@ const matches = (item: Item, words: string, picked: string[]) =>
     return wanted.length === 0 || wanted.includes(item.place) || wanted.includes(item.kind);
   });
 
-const FilterMenu = ({
-  picked,
-  onChange,
-}: {
-  picked: string[];
-  onChange: (next: string[]) => void;
-}) => (
+type FilterProps = { picked: string[]; onChange: (next: string[]) => void };
+
+const FilterItems = ({ picked, onChange }: FilterProps) =>
+  filters.map(({ name, options }) => (
+    <MenuGroup key={name}>
+      <MenuGroupLabel>{name}</MenuGroupLabel>
+      {options.map((option) => (
+        <MenuCheckboxItem
+          checked={picked.includes(option)}
+          key={option}
+          onCheckedChange={(checked) =>
+            onChange(checked ? [...picked, option] : picked.filter((one) => one !== option))
+          }
+        >
+          {option}
+        </MenuCheckboxItem>
+      ))}
+    </MenuGroup>
+  ));
+
+const FilterMenu = (props: FilterProps) => (
   <Menu>
-    <ToolbarButton render={<MenuTrigger render={<Button variant="ghost" />} />}>
+    <ToolbarButton
+      className="@max-sm:hidden"
+      render={<MenuTrigger render={<Button variant="ghost" />} />}
+    >
       <ListFilterIcon aria-hidden="true" />
-      <span className="@max-sm:sr-only">Filter</span>
+      Filter
       <Badge variant="secondary">
-        {picked.length}
+        {props.picked.length}
         <span className="sr-only"> picked</span>
       </Badge>
     </ToolbarButton>
     <MenuPopup align="start">
-      {filters.map(({ name, options }) => (
-        <MenuGroup key={name}>
-          <MenuGroupLabel>{name}</MenuGroupLabel>
-          {options.map((option) => (
-            <MenuCheckboxItem
-              checked={picked.includes(option)}
-              key={option}
-              onCheckedChange={(checked) =>
-                onChange(checked ? [...picked, option] : picked.filter((one) => one !== option))
-              }
-            >
-              {option}
-            </MenuCheckboxItem>
-          ))}
-        </MenuGroup>
-      ))}
+      <FilterItems {...props} />
     </MenuPopup>
   </Menu>
 );
@@ -192,7 +203,9 @@ const views = {
 type ViewName = keyof typeof views;
 const viewNames = ['rows', 'tiles'] as const;
 
-const ViewTools = ({ view, onPick }: { view: ViewName; onPick: (next: ViewName) => void }) => (
+type ViewProps = { view: ViewName; onPick: (next: ViewName) => void };
+
+const ViewTools = ({ view, onPick }: ViewProps) => (
   <ToggleGroup
     aria-label="View"
     className="gap-1 @max-sm:hidden"
@@ -202,12 +215,52 @@ const ViewTools = ({ view, onPick }: { view: ViewName; onPick: (next: ViewName) 
     {viewNames.map((name) => {
       const { Icon, name: label } = views[name];
       return (
-        <ToolbarButton aria-label={label} key={name} render={<ToggleGroupItem value={name} />}>
-          <Icon aria-hidden="true" />
-        </ToolbarButton>
+        <Tooltip key={name}>
+          <TooltipTrigger
+            render={
+              <ToolbarButton aria-label={label} render={<ToggleGroupItem value={name} />}>
+                <Icon aria-hidden="true" />
+              </ToolbarButton>
+            }
+          />
+          <TooltipPopup sideOffset={8}>{label}</TooltipPopup>
+        </Tooltip>
       );
     })}
   </ToggleGroup>
+);
+
+// On a narrow card the filters and the views wait here, so the field keeps its room.
+const MoreMenu = ({ picked, onChange, view, onPick }: FilterProps & ViewProps) => (
+  <Menu>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <ToolbarButton
+            aria-label="More"
+            className="@sm:hidden"
+            render={<MenuTrigger render={<Button size="icon" variant="ghost" />} />}
+          >
+            <EllipsisIcon aria-hidden="true" />
+          </ToolbarButton>
+        }
+      />
+      <TooltipPopup sideOffset={8}>More</TooltipPopup>
+    </Tooltip>
+    <MenuPopup align="end">
+      <FilterItems onChange={onChange} picked={picked} />
+      <MenuGroup>
+        <MenuGroupLabel>View</MenuGroupLabel>
+        <MenuRadioGroup onValueChange={onPick} value={view}>
+          {viewNames.map((name) => (
+            <MenuRadioItem key={name} value={name}>
+              {views[name].name}
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </MenuGroup>
+    </MenuPopup>
+  </Menu>
 );
 
 export function Toolbar4() {
@@ -219,28 +272,31 @@ export function Toolbar4() {
 
   return (
     <div className="@container flex w-full max-w-md flex-col gap-3">
-      <Toolbar aria-label="Equipment" className="@max-sm:gap-1">
-        <InputGroup className="flex-1">
-          <InputGroupAddon>
-            <SearchIcon aria-hidden="true" />
-          </InputGroupAddon>
-          <ToolbarInput
-            aria-label="Find equipment"
-            onChange={(event) => setWords(event.currentTarget.value)}
-            placeholder="Find equipment"
-            render={<InputGroupInput type="search" />}
-            value={words}
-          />
-        </InputGroup>
-        <FilterMenu onChange={setPicked} picked={picked} />
-        <ToolbarSeparator className="@max-sm:hidden" />
-        <ViewTools onPick={setView} view={view} />
-        <ToolbarSeparator className="@max-sm:hidden" />
-        <ToolbarButton render={<Button />}>
-          <PlusIcon aria-hidden="true" />
-          <span className="@max-sm:sr-only">New</span>
-        </ToolbarButton>
-      </Toolbar>
+      <TooltipProvider>
+        <Toolbar aria-label="Equipment" className="@max-sm:gap-1">
+          <InputGroup className="flex-1">
+            <InputGroupAddon>
+              <SearchIcon aria-hidden="true" />
+            </InputGroupAddon>
+            <ToolbarInput
+              aria-label="Find equipment"
+              onChange={(event) => setWords(event.currentTarget.value)}
+              placeholder="Find equipment"
+              render={<InputGroupInput type="search" />}
+              value={words}
+            />
+          </InputGroup>
+          <FilterMenu onChange={setPicked} picked={picked} />
+          <ToolbarSeparator className="@max-sm:hidden" />
+          <ViewTools onPick={setView} view={view} />
+          <MoreMenu onChange={setPicked} onPick={setView} picked={picked} view={view} />
+          <ToolbarSeparator className="@max-sm:hidden" />
+          <ToolbarButton render={<Button />}>
+            <PlusIcon aria-hidden="true" />
+            <span className="@max-sm:sr-only">New</span>
+          </ToolbarButton>
+        </Toolbar>
+      </TooltipProvider>
       <output className="sr-only">{items.length} found</output>
       {items.length > 0 ? (
         <View items={items} />

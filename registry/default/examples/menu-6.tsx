@@ -12,10 +12,10 @@ import {
 export function Menu6() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>Account</MenuTrigger>
       <MenuPopup>
         <MenuGroup>
-          <MenuGroupLabel>Account</MenuGroupLabel>
+          <MenuGroupLabel>Settings</MenuGroupLabel>
           <MenuItem>Profile</MenuItem>
           <MenuItem>Billing</MenuItem>
         </MenuGroup>
@@ -23,7 +23,7 @@ export function Menu6() {
         <MenuGroup>
           <MenuGroupLabel>Support</MenuGroupLabel>
           <MenuItem>Docs</MenuItem>
-          <MenuItem>Contact</MenuItem>
+          <MenuItem>Contact us</MenuItem>
         </MenuGroup>
       </MenuPopup>
     </Menu>

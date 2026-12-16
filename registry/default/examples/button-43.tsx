@@ -14,7 +14,7 @@ const tickets = [
 const rowClassName = 'flex h-14 items-center gap-1 border-t ps-4 pe-2.5 first:border-t-0';
 
 type Ticket = (typeof tickets)[number];
-type State = 'deleted' | 'back' | 'done';
+type State = 'deleted' | 'back' | 'hidden';
 
 type TicketRowProps = { ticket: Ticket; isBack: boolean; onDelete: () => void };
 
@@ -38,9 +38,9 @@ const TicketRow = ({ ticket, isBack, onDelete }: TicketRowProps) => (
   </li>
 );
 
-type UndoRowProps = { id: string; onUndo: () => void; onDone: () => void };
+type UndoRowProps = { id: string; onUndo: () => void; onHide: () => void };
 
-const UndoRow = ({ id, onUndo, onDone }: UndoRowProps) => (
+const UndoRow = ({ id, onUndo, onHide }: UndoRowProps) => (
   <li className={`${rowClassName} bg-muted/50`}>
     <p className="min-w-0 flex-1 truncate text-muted-foreground text-sm">{id} deleted</p>
     <Button
@@ -52,8 +52,8 @@ const UndoRow = ({ id, onUndo, onDone }: UndoRowProps) => (
     >
       Undo
     </Button>
-    <Button aria-label={`Done with ${id}`} onClick={onDone} size="sm" variant="ghost">
-      Done
+    <Button aria-label={`Hide the note about ${id}`} onClick={onHide} size="sm" variant="ghost">
+      Hide
     </Button>
   </li>
 );
@@ -61,13 +61,13 @@ const UndoRow = ({ id, onUndo, onDone }: UndoRowProps) => (
 export function Button43() {
   const [states, setStates] = useState<Partial<Record<string, State>>>({});
   const list = useRef<HTMLUListElement>(null);
-  const shown = tickets.filter(({ id }) => states[id] !== 'done');
+  const shown = tickets.filter(({ id }) => states[id] !== 'hidden');
   const open = shown.filter(({ id }) => states[id] !== 'deleted');
   const mark = (id: string, state: State) => setStates({ ...states, [id]: state });
 
   // The bar goes away with its buttons, so the focus moves to the list.
-  const finish = (id: string) => {
-    mark(id, 'done');
+  const hide = (id: string) => {
+    mark(id, 'hidden');
     list.current?.focus();
   };
 
@@ -86,7 +86,7 @@ export function Button43() {
               <UndoRow
                 id={ticket.id}
                 key={ticket.id}
-                onDone={() => finish(ticket.id)}
+                onHide={() => hide(ticket.id)}
                 onUndo={() => mark(ticket.id, 'back')}
               />
             ) : (

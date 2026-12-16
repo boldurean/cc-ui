@@ -10,7 +10,7 @@ import {
 export function Menu4() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>Theme</MenuTrigger>
       <MenuPopup>
         <MenuRadioGroup defaultValue="system">
           <MenuRadioItem value="light">Light</MenuRadioItem>

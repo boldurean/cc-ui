@@ -11,6 +11,7 @@ import {
   MenuItem,
   MenuPopup,
   type MenuPrimitive,
+  MenuSeparator,
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 
@@ -71,8 +72,9 @@ export const Menu11 = () => {
             <MenuGroupLabel>{order?.name}</MenuGroupLabel>
             <MenuItem>Track delivery</MenuItem>
             <MenuItem>Download invoice</MenuItem>
-            <MenuItem>Cancel order</MenuItem>
           </MenuGroup>
+          <MenuSeparator />
+          <MenuItem variant="destructive">Cancel order…</MenuItem>
         </MenuPopup>
       </Menu>
     </div>

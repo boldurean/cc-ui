@@ -7,16 +7,22 @@ import {
 
 export function ToggleGroup5() {
   return (
-    <ToggleGroup defaultValue={['bold']} orientation="vertical" variant="outline">
-      <ToggleGroupItem aria-label="Toggle bold" value="bold">
+    <ToggleGroup
+      aria-label="Text style"
+      defaultValue={['bold']}
+      multiple
+      orientation="vertical"
+      variant="outline"
+    >
+      <ToggleGroupItem aria-label="Bold" value="bold">
         <BoldIcon />
       </ToggleGroupItem>
       <ToggleGroupSeparator orientation="horizontal" />
-      <ToggleGroupItem aria-label="Toggle italic" value="italic">
+      <ToggleGroupItem aria-label="Italic" value="italic">
         <ItalicIcon />
       </ToggleGroupItem>
       <ToggleGroupSeparator orientation="horizontal" />
-      <ToggleGroupItem aria-label="Toggle underline" value="underline">
+      <ToggleGroupItem aria-label="Underline" value="underline">
         <UnderlineIcon />
       </ToggleGroupItem>
     </ToggleGroup>

@@ -1,6 +1,8 @@
 'use client';
 
+import { EllipsisIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '@/registry/default/ui/button';
 import { Card, CardAction, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import {
   ContextMenu,
@@ -11,6 +13,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from '@/registry/default/ui/context-menu';
+import { Menu, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
 type Rack = { id: string; free: number; used: boolean };
 
@@ -48,31 +51,31 @@ const Room = () => (
   </svg>
 );
 
-type RackProps = { rack: Rack; onChange: (rack: Rack) => void; onLook: () => void };
+type ActionsProps = { rack: Rack; onChange: (rack: Rack) => void; onLook: () => void };
 
-const RackMenu = ({ rack, onChange, onLook }: RackProps) => (
-  <ContextMenuPopup className="w-44">
+// One list for both menus: the items of a context menu are the items of a menu.
+const RackActions = ({ rack, onChange, onLook }: ActionsProps) => (
+  <>
     <ContextMenuGroup>
       <ContextMenuGroupLabel className="flex justify-between">
         <span>Rack {rack.id}</span>
         <span>{stateOf(rack)}</span>
       </ContextMenuGroupLabel>
       <ContextMenuItem onClick={onLook}>See what is inside</ContextMenuItem>
-      <ContextMenuItem
-        disabled={!rack.used || rack.free < unitsPerServer}
-        onClick={() => onChange({ ...rack, free: rack.free - unitsPerServer })}
-      >
-        Place a server here
-      </ContextMenuItem>
+      {rack.used && rack.free >= unitsPerServer && (
+        <ContextMenuItem onClick={() => onChange({ ...rack, free: rack.free - unitsPerServer })}>
+          Place a server here
+        </ContextMenuItem>
+      )}
     </ContextMenuGroup>
     <ContextMenuSeparator />
     <ContextMenuItem onClick={() => onChange({ ...rack, used: !rack.used })}>
       {rack.used ? 'Take out of use' : 'Put back into use'}
     </ContextMenuItem>
-  </ContextMenuPopup>
+  </>
 );
 
-const RackPlace = (props: RackProps) => (
+const RackPlace = ({ isPicked, ...props }: ActionsProps & { isPicked: boolean }) => (
   <ContextMenu>
     <ContextMenuTrigger
       className="group flex flex-1 select-none border-t border-foreground/16 outline-none first:border-t-0 data-popup-open:bg-primary/8"
@@ -80,30 +83,59 @@ const RackPlace = (props: RackProps) => (
     >
       <button
         aria-label={`Rack ${props.rack.id}, ${stateOf(props.rack)}`}
-        className="flex-1 font-semibold text-muted-foreground text-xs outline-none ring-primary ring-inset focus-visible:ring-2 group-data-popup-open:text-primary group-data-popup-open:ring-[1.5px] data-out:bg-foreground/8 data-out:line-through"
+        aria-pressed={isPicked}
+        className="flex-1 font-semibold text-muted-foreground text-xs outline-none ring-primary ring-inset focus-visible:ring-2 aria-pressed:text-primary aria-pressed:ring-[1.5px] group-data-popup-open:text-primary group-data-popup-open:ring-[1.5px] data-out:bg-foreground/8 data-out:line-through"
         data-out={props.rack.used ? undefined : ''}
         onClick={props.onLook}
         type="button"
       >
-        <span className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 group-data-popup-open:opacity-100 in-data-out:opacity-100">
+        <span className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 group-data-popup-open:opacity-100 in-aria-pressed:opacity-100 in-data-out:opacity-100">
           {props.rack.id}
         </span>
       </button>
     </ContextMenuTrigger>
-    <RackMenu {...props} />
+    <ContextMenuPopup className="w-44">
+      <RackActions {...props} />
+    </ContextMenuPopup>
   </ContextMenu>
+);
+
+// The same actions for people without a right click: touch, keyboard, or a trackpad.
+const PickedRack = ({ note, ...props }: ActionsProps & { note: string }) => (
+  <div className="flex h-4 items-center justify-center gap-1 text-muted-foreground text-xs">
+    <p aria-live="polite">
+      Rack {props.rack.id}: {note}
+    </p>
+    <Menu>
+      <MenuTrigger
+        render={
+          <Button aria-label={`Actions for rack ${props.rack.id}`} size="icon-xs" variant="ghost" />
+        }
+      >
+        <EllipsisIcon aria-hidden="true" />
+      </MenuTrigger>
+      <MenuPopup align="end" className="w-44">
+        <RackActions {...props} />
+      </MenuPopup>
+    </Menu>
+  </div>
 );
 
 export function ContextMenu11() {
   const [racks, setRacks] = useState(firstRacks);
-  const [note, setNote] = useState('Right-click or hold a rack');
+  const [pickedId, setPickedId] = useState('C4');
+  const [note, setNote] = useState('12 units free');
   const used = racks.filter((rack) => rack.used).length;
+  const picked = racks.find(({ id }) => id === pickedId);
 
-  const look = ({ id, free }: Rack) =>
-    setNote(`Rack ${id}: ${unitsPerRack - free} of ${unitsPerRack} units are taken`);
+  const look = ({ id, free }: Rack) => {
+    setPickedId(id);
+    setNote(`${unitsPerRack - free} of ${unitsPerRack} units are taken`);
+  };
   const change = (next: Rack) => {
     setRacks(racks.map((rack) => (rack.id === next.id ? next : rack)));
-    setNote(`Rack ${next.id}: ${stateOf(next).toLowerCase()}`);
+    setPickedId(next.id);
+    setNote(stateOf(next).toLowerCase());
   };
 
   return (
@@ -130,6 +162,7 @@ export function ContextMenu11() {
                       .filter(({ id }) => id.startsWith(name))
                       .map((rack) => (
                         <RackPlace
+                          isPicked={rack.id === pickedId}
                           key={rack.id}
                           onChange={change}
                           onLook={() => look(rack)}
@@ -147,9 +180,9 @@ export function ContextMenu11() {
           </div>
         </CardPanel>
       </Card>
-      <p aria-live="polite" className="text-center text-muted-foreground text-xs">
-        {note}
-      </p>
+      {picked && (
+        <PickedRack note={note} onChange={change} onLook={() => look(picked)} rack={picked} />
+      )}
     </div>
   );
 }

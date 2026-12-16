@@ -5,7 +5,7 @@ export function Button18() {
   return (
     <Button disabled>
       <Loader size="compact" aria-hidden="true" />
-      Loading...
+      Saving the order
     </Button>
   );
 }

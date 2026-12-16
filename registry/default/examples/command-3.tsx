@@ -8,7 +8,8 @@ import {
   PackageIcon,
   WarehouseIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandCollection,
@@ -49,10 +50,13 @@ const openPage = (opened: Page[], page: Page): Page[] =>
     ...opened.filter(({ label }) => label !== page.label).map(makeOlder),
   ].slice(0, 2);
 
-const toGroups = (opened: Page[]): Group[] => [
-  { name: 'Last opened', items: opened },
-  { name: 'All pages', items: pages.filter((page) => !isIn(opened, page)) },
-];
+const lastOpened = 'Last opened';
+
+const toGroups = (opened: Page[]): Group[] =>
+  [
+    { name: lastOpened, items: opened },
+    { name: 'All pages', items: pages.filter((page) => !isIn(opened, page)) },
+  ].filter(({ items }) => items.length > 0);
 
 type PageRowProps = { page: Page; onOpen: (page: Page) => void };
 
@@ -64,24 +68,50 @@ const PageRow = ({ page, onOpen }: PageRowProps) => (
   </CommandItem>
 );
 
+const ClearButton = ({ onClear }: { onClear: () => void }) => (
+  <Button
+    aria-label="Clear the last opened pages"
+    className="text-muted-foreground"
+    onClick={onClear}
+    size="xs"
+    variant="ghost"
+  >
+    Clear
+  </Button>
+);
+
 export function Command3() {
+  const field = useRef<HTMLInputElement>(null);
   const [opened, setOpened] = useState(firstOpened);
   const [query, setQuery] = useState('');
   const handleOpen = (page: Page) => {
     setOpened(openPage(opened, page));
     setQuery('');
   };
+  // The button goes away with its group, so the focus moves to the field.
+  const handleClear = () => {
+    setOpened([]);
+    field.current?.focus();
+  };
 
   return (
     <div className="flex min-h-94 w-full max-w-md flex-col gap-1 rounded-3xl border bg-card not-dark:bg-clip-padding p-2 text-card-foreground shadow-lg/5 sm:min-h-89">
       <Command items={toGroups(opened)} onValueChange={setQuery} value={query}>
-        <CommandInput aria-label="Find a page" autoFocus={false} placeholder="Go to a page" />
+        <CommandInput
+          aria-label="Find a page"
+          autoFocus={false}
+          placeholder="Find a page"
+          ref={field}
+        />
         <CommandPanel>
           <CommandEmpty>No page with that name</CommandEmpty>
           <CommandList>
             {({ name, items }: Group) => (
               <CommandGroup items={items} key={name}>
-                <CommandGroupLabel>{name}</CommandGroupLabel>
+                <div className="flex h-7 items-center justify-between pe-1">
+                  <CommandGroupLabel>{name}</CommandGroupLabel>
+                  {name === lastOpened && <ClearButton onClear={handleClear} />}
+                </div>
                 <CommandCollection>
                   {(page: Page) => <PageRow key={page.label} onOpen={handleOpen} page={page} />}
                 </CommandCollection>

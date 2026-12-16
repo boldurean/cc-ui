@@ -3,6 +3,7 @@
 import { MapPinIcon, MessageSquareIcon, PackageIcon, SearchIcon, ServerIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import { Kbd, KbdGroup } from '@/registry/default/ui/kbd';
 
@@ -14,23 +15,21 @@ const opened = [
 ];
 
 const SearchField = ({ onChange }: { onChange: (words: string) => void }) => (
-  <InputGroup>
-    <InputGroupAddon>
-      <SearchIcon aria-hidden="true" />
-    </InputGroupAddon>
-    <InputGroupInput
-      aria-label="Find parts, orders, people"
-      onValueChange={onChange}
-      placeholder="Find parts, orders, people"
-      type="search"
-    />
-    <InputGroupAddon align="inline-end">
-      <KbdGroup className="-me-1.5">
-        <Kbd className="border bg-background">⌘</Kbd>
-        <Kbd className="border bg-background">K</Kbd>
-      </KbdGroup>
-    </InputGroupAddon>
-  </InputGroup>
+  <Field>
+    <FieldLabel>Find anything</FieldLabel>
+    <InputGroup>
+      <InputGroupAddon>
+        <SearchIcon aria-hidden="true" />
+      </InputGroupAddon>
+      <InputGroupInput onValueChange={onChange} placeholder="e.g. Rack B4" type="search" />
+      <InputGroupAddon align="inline-end">
+        <KbdGroup className="-me-1.5">
+          <Kbd className="border bg-background">⌘</Kbd>
+          <Kbd className="border bg-background">K</Kbd>
+        </KbdGroup>
+      </InputGroupAddon>
+    </InputGroup>
+  </Field>
 );
 
 export function Kbd4() {

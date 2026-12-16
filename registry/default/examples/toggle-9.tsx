@@ -24,7 +24,7 @@ const RackRow = ({ rack: { name, note }, starred, onStar }: RowProps) => (
       <p className="font-medium text-sm leading-5">{name}</p>
       <p className="text-muted-foreground text-xs leading-4">{note}</p>
     </div>
-    <Toggle aria-label={`Star ${name}`} onPressedChange={onStar} pressed={starred}>
+    <Toggle aria-label={`Starred: ${name}`} onPressedChange={onStar} pressed={starred}>
       <StarIcon aria-hidden="true" className={starred ? 'fill-current' : 'text-muted-foreground'} />
     </Toggle>
   </li>

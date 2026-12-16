@@ -4,13 +4,23 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   DownloadIcon,
+  EllipsisIcon,
   type LucideIcon,
   MinusIcon,
   PlusIcon,
   PrinterIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
+import {
+  Menu,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/registry/default/ui/menu';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import {
   Toolbar,
@@ -51,18 +61,22 @@ const pages: Page[] = [
 
 const zoomSteps = [50, 75, 100, 125, 150];
 
-type ToolProps = { name: string; Icon: LucideIcon; onClick?: () => void; disabled?: boolean };
+type ToolProps = {
+  name: string;
+  Icon: LucideIcon;
+  className?: string;
+  disabled?: boolean;
+  onClick?: () => void;
+  render?: ReactElement;
+};
 
-const Tool = ({ name, Icon, onClick, disabled }: ToolProps) => (
+const iconButton = <Button size="icon" variant="ghost" />;
+
+const Tool = ({ name, Icon, render = iconButton, ...props }: ToolProps) => (
   <Tooltip>
     <TooltipTrigger
       render={
-        <ToolbarButton
-          aria-label={name}
-          disabled={disabled}
-          onClick={onClick}
-          render={<Button size="icon" variant="ghost" />}
-        >
+        <ToolbarButton aria-label={name} render={render} {...props}>
           <Icon aria-hidden="true" />
         </ToolbarButton>
       }
@@ -96,30 +110,72 @@ const PageTools = ({ value, onChange }: StepProps) => (
   </ToolbarGroup>
 );
 
-const ZoomTools = ({ value, onChange }: StepProps) => {
-  const smaller = zoomSteps.findLast((step) => step < value);
-  const bigger = zoomSteps.find((step) => step > value);
-  return (
-    <ToolbarGroup className="@max-sm:ms-auto @max-sm:gap-0">
-      <Tool
-        Icon={MinusIcon}
-        disabled={smaller === undefined}
-        name="Smaller"
-        onClick={() => onChange(smaller ?? value)}
-      />
-      <p aria-live="polite" className={valueClassName}>
-        <span className="sr-only">Zoom </span>
-        {value}%
-      </p>
-      <Tool
-        Icon={PlusIcon}
-        disabled={bigger === undefined}
-        name="Bigger"
-        onClick={() => onChange(bigger ?? value)}
-      />
-    </ToolbarGroup>
-  );
-};
+// The step before and after the zoom, or the zoom itself at both ends.
+const zoomOut = (value: number) => zoomSteps.findLast((step) => step < value) ?? value;
+const zoomIn = (value: number) => zoomSteps.find((step) => step > value) ?? value;
+
+const ZoomTools = ({ value, onChange }: StepProps) => (
+  <ToolbarGroup className="@max-sm:hidden">
+    <Tool
+      Icon={MinusIcon}
+      disabled={zoomOut(value) === value}
+      name="Zoom out"
+      onClick={() => onChange(zoomOut(value))}
+    />
+    <p aria-live="polite" className={valueClassName}>
+      <span className="sr-only">Zoom </span>
+      {value}%
+    </p>
+    <Tool
+      Icon={PlusIcon}
+      disabled={zoomIn(value) === value}
+      name="Zoom in"
+      onClick={() => onChange(zoomIn(value))}
+    />
+  </ToolbarGroup>
+);
+
+// The tools that leave the bar on a narrow card wait here.
+const MoreMenu = ({ value, onChange }: StepProps) => (
+  <Menu>
+    <Tool
+      Icon={EllipsisIcon}
+      className="ms-auto @sm:hidden"
+      name="More"
+      render={<MenuTrigger render={iconButton} />}
+    />
+    <MenuPopup align="end">
+      <MenuGroup>
+        <MenuGroupLabel className="tabular-nums">Zoom, {value}%</MenuGroupLabel>
+        <MenuItem
+          closeOnClick={false}
+          disabled={zoomOut(value) === value}
+          onClick={() => onChange(zoomOut(value))}
+        >
+          <MinusIcon aria-hidden="true" />
+          Zoom out
+        </MenuItem>
+        <MenuItem
+          closeOnClick={false}
+          disabled={zoomIn(value) === value}
+          onClick={() => onChange(zoomIn(value))}
+        >
+          <PlusIcon aria-hidden="true" />
+          Zoom in
+        </MenuItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuItem>
+        <DownloadIcon aria-hidden="true" />
+        Download
+      </MenuItem>
+      <MenuItem>
+        <PrinterIcon aria-hidden="true" />
+        Print
+      </MenuItem>
+    </MenuPopup>
+  </Menu>
+);
 
 type SheetProps = { page: Page; zoom: number };
 
@@ -178,6 +234,7 @@ export function Toolbar9() {
             <Tool Icon={DownloadIcon} name="Download" />
             <Tool Icon={PrinterIcon} name="Print" />
           </ToolbarGroup>
+          <MoreMenu onChange={setZoom} value={zoom} />
         </Toolbar>
       </TooltipProvider>
       {/* A new page starts at its top, so the scroll position goes with the old one. */}

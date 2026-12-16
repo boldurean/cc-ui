@@ -17,11 +17,11 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 **Fill one button per view.** Only the main action is a filled Cobalt button, so people see at once where to press. The same Cobalt marks what is chosen, such as a ticked box, never a second button. Export, Filter and Save draft stay outline or ghost beside it.
 
-**Put the main action last.** People read a row from left to right and finish on the action that moves them forward. A way out, such as Discard or Cancel, comes first.
+**Put the main action last.** People read a row from left to right and finish on the action that moves them forward. A way out, such as Discard or Cancel, comes first. In a stack on a phone the main action goes on top, where people look first.
 
 **Keep row actions small.** A table row repeats its actions on every line. Use the xs size, outline for the one named action and a ghost icon button for the rest, so the rows read as data first.
 
-**Ask before a delete, and fill red only there.** An everyday delete is red text on a quiet button. The red fill appears once, inside the question that asks before anything is gone.
+**Ask before a delete, or offer Undo when it can come back.** An everyday delete is red text on a quiet button, or a ghost trash icon in a row. The red fill appears only inside the question that asks before anything is gone for good.
 
 <DoDont>
   <Dont>
@@ -38,7 +38,7 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 ## Content
 
-**Start with a verb.** Book transfer, Move pieces, Delete pieces. People should know what happens before they press.
+**Start with a verb, or with New for something that gets created.** Book transfer, Move pieces, New order. People should know what happens before they press.
 
 **Name the thing when it helps.** Delete pieces is clearer than Delete in a dialog that could mean the order, the site or the pieces.
 
@@ -46,11 +46,11 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 **End with an ellipsis when more is asked first.** Move pieces… opens a dialog. Move pieces, inside it, does the move.
 
-**Name every icon button.** An icon alone can mean several things, and a screen reader reads it as just "button". Give it a short name, such as Copy link, and show the same words in a tooltip on hover.
+**Name every icon button.** An icon alone can mean several things, and a screen reader reads it as just "button". Give it a short name, such as Copy link. Add a tooltip with the same words when the icon is not one that everyone knows.
 
 <Callout tone="developer">
-  An icon-only button gets its name from `aria-label`. Wrap it in a [Tooltip](/docs/tooltip) with
-  the same words, so what people hear and what they see match.
+  An icon-only button gets its name from `aria-label`. When it needs a [Tooltip](/docs/tooltip), use
+  the same words there, so what people hear and what they see match.
 </Callout>
 
 ## Variants
@@ -69,7 +69,7 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 ## Behavior
 
-**Answer the moment people press.** On pointer-down the button drops its small shadow and takes a faint inner shade, with no delay. Hover changes the fill at once.
+**Answer the moment people press.** On pointer-down the button shrinks to 97%, drops its small shadow and takes a faint inner shade, with no delay. Hover changes the fill at once.
 
 **Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap, the same on every variant.
 
@@ -118,7 +118,8 @@ Every variant comes in five sizes, from 24 to 40 px tall.
     },
     {
       name: 'Press',
-      description: 'No scale. The shadow goes and an inner shade of black at 8% comes in.',
+      description:
+        'Scale 97%, a link button stays as it is. The shadow goes and an inner shade of black at 8% comes in.',
     },
     {
       name: 'Focus',
@@ -348,7 +349,7 @@ Every button example, grouped by what it shows. The link rendered as a button is
 
 <Example name="button-41" />
 
-**A loading button with the Paper Loader placed by hand.**
+**A loading button that keeps its words.** The `loading` prop hides the label. Place the Paper Loader by hand only when people should read what is going on.
 
 <Example name="button-18" />
 
@@ -374,7 +375,7 @@ Every button example, grouped by what it shows. The link rendered as a button is
 
 <Example name="button-23" />
 
-**Star button with count badge.**
+**Star with a count.** A star stays on until people take it back, so this is a [toggle](/docs/toggle) and not a button.
 
 <Example name="button-26" />
 
@@ -394,7 +395,7 @@ Every button example, grouped by what it shows. The link rendered as a button is
 
 <Example name="button-30" />
 
-**Button with animated status dot.**
+**Button with animated status dot.** The dot shows that Tim is online, and a screen reader hears it after the label.
 
 <Example name="button-34" />
 
@@ -430,7 +431,7 @@ Every button example, grouped by what it shows. The link rendered as a button is
 
 <Example name="button-38" />
 
-**Button group with QR code icon and sign in.**
+**Sign in, with a QR code as the other way.** Both do the same thing, so they may share a [group](/docs/group).
 
 <Example name="button-27" />
 

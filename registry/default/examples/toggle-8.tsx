@@ -66,7 +66,7 @@ export function Toggle8() {
         <CardAction>
           <Toggle onPressedChange={setWatching} pressed={watching} variant="outline">
             <BellIcon aria-hidden="true" className={watching ? 'fill-current' : undefined} />
-            Watch
+            Watching
             <span className="tabular-nums">{watching ? othersInAll + 1 : othersInAll}</span>
           </Toggle>
         </CardAction>

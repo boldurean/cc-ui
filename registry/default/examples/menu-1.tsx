@@ -1,4 +1,4 @@
-import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, TrashIcon } from 'lucide-react';
+import { PauseIcon, PlayIcon, TrashIcon } from 'lucide-react';
 import { Button } from '@/registry/default/ui/button';
 import {
   Menu,
@@ -20,7 +20,7 @@ import {
 export function Menu1() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>Music</MenuTrigger>
       <MenuPopup>
         <MenuGroup>
           <MenuGroupLabel>Playback</MenuGroupLabel>
@@ -34,55 +34,31 @@ export function Menu1() {
             Pause
             <MenuShortcut>⇧⌘P</MenuShortcut>
           </MenuItem>
-          <MenuItem>
-            <SkipBackIcon aria-hidden="true" />
-            Previous
-            <MenuShortcut>⌘[</MenuShortcut>
-          </MenuItem>
-          <MenuItem>
-            <SkipForwardIcon aria-hidden="true" />
-            Next
-            <MenuShortcut>⌘]</MenuShortcut>
-          </MenuItem>
+          <MenuCheckboxItem>Shuffle</MenuCheckboxItem>
         </MenuGroup>
-        <MenuSeparator />
-        <MenuCheckboxItem>Shuffle</MenuCheckboxItem>
-        <MenuCheckboxItem>Repeat</MenuCheckboxItem>
-        <MenuCheckboxItem disabled>Enhanced Audio</MenuCheckboxItem>
         <MenuSeparator />
         <MenuGroup>
-          <MenuGroupLabel>Sort by</MenuGroupLabel>
-          <MenuRadioGroup>
-            <MenuRadioItem value="artist">Artist</MenuRadioItem>
-            <MenuRadioItem value="album">Album</MenuRadioItem>
-            <MenuRadioItem value="title">Title</MenuRadioItem>
-          </MenuRadioGroup>
+          <MenuGroupLabel>Library</MenuGroupLabel>
+          <MenuCheckboxItem variant="switch">Auto save</MenuCheckboxItem>
+          <MenuSub>
+            <MenuSubTrigger>Sort by</MenuSubTrigger>
+            <MenuSubPopup>
+              <MenuRadioGroup defaultValue="artist">
+                <MenuRadioItem value="artist">Artist</MenuRadioItem>
+                <MenuRadioItem value="album">Album</MenuRadioItem>
+                <MenuRadioItem value="title">Title</MenuRadioItem>
+              </MenuRadioGroup>
+            </MenuSubPopup>
+          </MenuSub>
+          <MenuSub>
+            <MenuSubTrigger>Add to playlist</MenuSubTrigger>
+            <MenuSubPopup>
+              <MenuItem>Jazz</MenuItem>
+              <MenuItem>Rock</MenuItem>
+              <MenuItem>Pop</MenuItem>
+            </MenuSubPopup>
+          </MenuSub>
         </MenuGroup>
-        <MenuSeparator />
-        <MenuCheckboxItem variant="switch">Auto save</MenuCheckboxItem>
-        <MenuSeparator />
-        <MenuSub>
-          <MenuSubTrigger>Add to Playlist</MenuSubTrigger>
-          <MenuSubPopup>
-            <MenuItem>Jazz</MenuItem>
-            <MenuSub>
-              <MenuSubTrigger>Rock</MenuSubTrigger>
-              <MenuSubPopup>
-                <MenuItem>Hard Rock</MenuItem>
-                <MenuItem>Soft Rock</MenuItem>
-                <MenuItem>Classic Rock</MenuItem>
-                <MenuSeparator />
-                <MenuItem>Metal</MenuItem>
-                <MenuItem>Punk</MenuItem>
-                <MenuItem>Grunge</MenuItem>
-                <MenuItem>Alternative</MenuItem>
-                <MenuItem>Indie</MenuItem>
-                <MenuItem>Electronic</MenuItem>
-              </MenuSubPopup>
-            </MenuSub>
-            <MenuItem>Pop</MenuItem>
-          </MenuSubPopup>
-        </MenuSub>
         <MenuSeparator />
         <MenuItem variant="destructive">
           <TrashIcon aria-hidden="true" />

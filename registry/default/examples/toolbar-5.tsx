@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import {
   BoldIcon,
   ChevronDownIcon,
+  EllipsisIcon,
   ItalicIcon,
   LinkIcon,
   ListIcon,
@@ -12,22 +13,20 @@ import {
   UnderlineIcon,
   Undo2Icon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
   Menu,
+  MenuCheckboxItem,
   MenuPopup,
   MenuRadioGroup,
   MenuRadioItem,
+  MenuSeparator,
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 import { Toggle } from '@/registry/default/ui/toggle';
-import {
-  Toolbar,
-  ToolbarButton,
-  ToolbarGroup,
-  ToolbarSeparator,
-} from '@/registry/default/ui/toolbar';
+import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
+import { Toolbar, ToolbarButton, ToolbarSeparator } from '@/registry/default/ui/toolbar';
 import {
   Tooltip,
   TooltipPopup,
@@ -50,11 +49,17 @@ const marks = {
   link: { name: 'Link', Icon: LinkIcon, className: 'text-info-foreground underline' },
 };
 
+const markNames = ['bold', 'italic', 'underline', 'link'] as const;
+const textMarks = ['bold', 'italic', 'underline'] as const;
+const moreMarks = ['italic', 'underline', 'link'] as const;
+
 const lists = {
   plain: { Tag: 'ul', className: '' },
   bullets: { Tag: 'ul', className: 'list-disc ps-4' },
   numbers: { Tag: 'ol', className: 'list-decimal ps-4' },
 } as const;
+
+const listNames = ['bullets', 'numbers'] as const;
 
 type Mark = keyof typeof marks;
 type Note = { style: keyof typeof styles; marks: Mark[]; list: keyof typeof lists };
@@ -68,21 +73,28 @@ const jobs = [
 
 type ToolsProps = { note: Note; onChange: (change: Partial<Note>) => void };
 
+const StyleItems = ({ note, onChange }: ToolsProps) => (
+  <MenuRadioGroup onValueChange={(style) => onChange({ style })} value={note.style}>
+    {styleNames.map((name) => (
+      <MenuRadioItem closeOnClick key={name} value={name}>
+        {styles[name].name}
+      </MenuRadioItem>
+    ))}
+  </MenuRadioGroup>
+);
+
 const StyleMenu = ({ note, onChange }: ToolsProps) => (
   <Menu>
-    <ToolbarButton render={<MenuTrigger render={<Button variant="ghost" />} />}>
+    <ToolbarButton
+      className="@max-sm:hidden"
+      render={<MenuTrigger render={<Button variant="ghost" />} />}
+    >
       <span className="sr-only">Style, </span>
       {styles[note.style].name}
       <ChevronDownIcon aria-hidden="true" />
     </ToolbarButton>
     <MenuPopup align="start">
-      <MenuRadioGroup onValueChange={(style) => onChange({ style })} value={note.style}>
-        {styleNames.map((name) => (
-          <MenuRadioItem closeOnClick key={name} value={name}>
-            {styles[name].name}
-          </MenuRadioItem>
-        ))}
-      </MenuRadioGroup>
+      <StyleItems note={note} onChange={onChange} />
     </MenuPopup>
   </Menu>
 );
@@ -90,20 +102,19 @@ const StyleMenu = ({ note, onChange }: ToolsProps) => (
 type ToolProps = {
   name: string;
   Icon: LucideIcon;
-  on: boolean;
-  onPress: (on: boolean) => void;
+  render: ReactElement;
   className?: string;
+  disabled?: boolean;
+  onClick?: () => void;
 };
 
-const Tool = ({ name, Icon, on, onPress, className }: ToolProps) => (
+const iconButton = <Button size="icon" variant="ghost" />;
+
+const Tool = ({ name, Icon, ...props }: ToolProps) => (
   <Tooltip>
     <TooltipTrigger
       render={
-        <ToolbarButton
-          aria-label={name}
-          className={className}
-          render={<Toggle onPressedChange={onPress} pressed={on} />}
-        >
+        <ToolbarButton aria-label={name} {...props}>
           <Icon aria-hidden="true" />
         </ToolbarButton>
       }
@@ -112,39 +123,93 @@ const Tool = ({ name, Icon, on, onPress, className }: ToolProps) => (
   </Tooltip>
 );
 
-const MarkTool = ({
-  mark,
-  note,
-  onChange,
-  className,
-}: ToolsProps & { mark: Mark; className?: string }) => (
-  <Tool
-    Icon={marks[mark].Icon}
-    className={className}
-    name={marks[mark].name}
-    on={note.marks.includes(mark)}
-    onPress={(on) =>
-      onChange({ marks: on ? [...note.marks, mark] : note.marks.filter((one) => one !== mark) })
-    }
-  />
+// Bold, italic and underline act on the same words, and any of them can be on.
+const TextTools = ({ note, onChange }: ToolsProps) => (
+  <ToggleGroup
+    aria-label="Marked words"
+    className="gap-1"
+    multiple
+    onValueChange={(next) => onChange({ marks: markNames.filter((mark) => next.includes(mark)) })}
+    value={note.marks}
+  >
+    {textMarks.map((mark) => (
+      <Tool
+        Icon={marks[mark].Icon}
+        className={mark === 'bold' ? undefined : '@max-sm:hidden'}
+        key={mark}
+        name={marks[mark].name}
+        render={<ToggleGroupItem value={mark} />}
+      />
+    ))}
+  </ToggleGroup>
 );
 
+// A list has bullets or numbers, so a press on one releases the other.
 const ListTools = ({ note, onChange }: ToolsProps) => (
-  <ToolbarGroup>
-    <Tool
-      Icon={ListIcon}
-      name="Bullets"
-      on={note.list === 'bullets'}
-      onPress={(on) => onChange({ list: on ? 'bullets' : 'plain' })}
-    />
+  <ToggleGroup
+    aria-label="List"
+    className="gap-1"
+    onValueChange={(next) =>
+      onChange({ list: listNames.find((name) => next.includes(name)) ?? 'plain' })
+    }
+    value={[note.list]}
+  >
+    <Tool Icon={ListIcon} name="Bullets" render={<ToggleGroupItem value="bullets" />} />
     <Tool
       Icon={ListOrderedIcon}
       className="@max-sm:hidden"
       name="Numbers"
-      on={note.list === 'numbers'}
-      onPress={(on) => onChange({ list: on ? 'numbers' : 'plain' })}
+      render={<ToggleGroupItem value="numbers" />}
     />
-  </ToolbarGroup>
+  </ToggleGroup>
+);
+
+const withMark = (note: Note, mark: Mark, on: boolean) =>
+  on ? [...note.marks, mark] : note.marks.filter((one) => one !== mark);
+
+const LinkTool = ({ note, onChange }: ToolsProps) => (
+  <Tool
+    Icon={LinkIcon}
+    className="@max-sm:hidden"
+    name="Link"
+    render={
+      <Toggle
+        onPressedChange={(on) => onChange({ marks: withMark(note, 'link', on) })}
+        pressed={note.marks.includes('link')}
+      />
+    }
+  />
+);
+
+// The tools that leave the bar on a narrow card wait here.
+const MoreMenu = ({ note, onChange }: ToolsProps) => (
+  <Menu>
+    <Tool
+      Icon={EllipsisIcon}
+      className="@sm:hidden"
+      name="More"
+      render={<MenuTrigger render={iconButton} />}
+    />
+    <MenuPopup align="end">
+      <StyleItems note={note} onChange={onChange} />
+      <MenuSeparator />
+      {moreMarks.map((mark) => (
+        <MenuCheckboxItem
+          checked={note.marks.includes(mark)}
+          key={mark}
+          onCheckedChange={(on) => onChange({ marks: withMark(note, mark, on) })}
+        >
+          {marks[mark].name}
+        </MenuCheckboxItem>
+      ))}
+      <MenuCheckboxItem
+        checked={note.list === 'numbers'}
+        onCheckedChange={(on) => onChange({ list: on ? 'numbers' : 'plain' })}
+      >
+        Numbers
+      </MenuCheckboxItem>
+    </MenuPopup>
+  </Menu>
 );
 
 const NoteText = ({ note }: { note: Note }) => {
@@ -187,24 +252,20 @@ export function Toolbar5() {
         <Toolbar aria-label="Note formatting" className="@max-sm:gap-1">
           <StyleMenu note={note} onChange={change} />
           <ToolbarSeparator className="@max-sm:hidden" />
-          <ToolbarGroup>
-            <MarkTool mark="bold" note={note} onChange={change} />
-            <MarkTool className="@max-sm:hidden" mark="italic" note={note} onChange={change} />
-            <MarkTool className="@max-sm:hidden" mark="underline" note={note} onChange={change} />
-          </ToolbarGroup>
+          <TextTools note={note} onChange={change} />
           <ToolbarSeparator className="@max-sm:hidden" />
           <ListTools note={note} onChange={change} />
           <ToolbarSeparator className="@max-sm:hidden" />
-          <MarkTool className="@max-sm:hidden" mark="link" note={note} onChange={change} />
-          <ToolbarButton
-            aria-label="Undo"
+          <LinkTool note={note} onChange={change} />
+          <Tool
+            Icon={Undo2Icon}
             className="ms-auto"
             disabled={history.length === 1}
+            name="Undo"
             onClick={() => setHistory(history.slice(0, -1))}
-            render={<Button size="icon" variant="ghost" />}
-          >
-            <Undo2Icon aria-hidden="true" />
-          </ToolbarButton>
+            render={iconButton}
+          />
+          <MoreMenu note={note} onChange={change} />
         </Toolbar>
       </TooltipProvider>
       <NoteText note={note} />

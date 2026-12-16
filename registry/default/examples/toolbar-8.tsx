@@ -2,16 +2,18 @@
 
 import {
   ChevronDownIcon,
+  EllipsisIcon,
   FlipHorizontalIcon,
   type LucideIcon,
   RotateCcwIcon,
   RotateCwIcon,
   XIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
   Menu,
+  MenuItem,
   MenuPopup,
   MenuRadioGroup,
   MenuRadioItem,
@@ -136,18 +138,21 @@ const Photo = ({ edit, done }: { edit: Edit; done: boolean }) => {
   );
 };
 
-type ToolProps = { name: string; Icon: LucideIcon; onClick: () => void; className?: string };
+type ToolProps = {
+  name: string;
+  Icon: LucideIcon;
+  className?: string;
+  onClick?: () => void;
+  render?: ReactElement;
+};
 
-const Tool = ({ name, Icon, onClick, className }: ToolProps) => (
+const iconButton = <Button size="icon" variant="ghost" />;
+
+const Tool = ({ name, Icon, render = iconButton, ...props }: ToolProps) => (
   <Tooltip>
     <TooltipTrigger
       render={
-        <ToolbarButton
-          aria-label={name}
-          className={className}
-          onClick={onClick}
-          render={<Button size="icon" variant="ghost" />}
-        >
+        <ToolbarButton aria-label={name} render={render} {...props}>
           <Icon aria-hidden="true" />
         </ToolbarButton>
       }
@@ -179,27 +184,53 @@ const ShapeMenu = ({ edit, onChange }: ToolsProps) => (
   </Menu>
 );
 
-const EditTools = ({ edit, onChange, disabled }: ToolsProps & { disabled: boolean }) => {
+type Turn = { name: string; Icon: LucideIcon; onClick: () => void };
+
+const toTurns = ({ edit, onChange }: ToolsProps): Turn[] => {
   // In the mirror a turn goes the other way round.
   const turn = (degrees: number) =>
     onChange({ turn: edit.turn + (edit.mirrored ? -degrees : degrees) });
+  return [
+    { name: 'Turn left', Icon: RotateCcwIcon, onClick: () => turn(-90) },
+    { name: 'Turn right', Icon: RotateCwIcon, onClick: () => turn(90) },
+    {
+      name: 'Mirror',
+      Icon: FlipHorizontalIcon,
+      onClick: () => onChange({ mirrored: !edit.mirrored }),
+    },
+  ];
+};
+
+// On a narrow card the turns wait here, so every tool stays within reach.
+const MoreMenu = ({ turns }: { turns: Turn[] }) => (
+  <Menu>
+    <Tool
+      Icon={EllipsisIcon}
+      className="@sm:hidden"
+      name="More"
+      render={<MenuTrigger render={iconButton} />}
+    />
+    <MenuPopup align="start" side="top">
+      {turns.map(({ name, Icon, onClick }) => (
+        <MenuItem key={name} onClick={onClick}>
+          <Icon aria-hidden="true" />
+          {name}
+        </MenuItem>
+      ))}
+    </MenuPopup>
+  </Menu>
+);
+
+const EditTools = ({ edit, onChange, disabled }: ToolsProps & { disabled: boolean }) => {
+  const turns = toTurns({ edit, onChange });
   return (
     <ToolbarGroup disabled={disabled}>
-      <Tool
-        Icon={RotateCcwIcon}
-        className="@max-sm:hidden"
-        name="Turn left"
-        onClick={() => turn(-90)}
-      />
-      <Tool Icon={RotateCwIcon} name="Turn right" onClick={() => turn(90)} />
-      <Tool
-        Icon={FlipHorizontalIcon}
-        className="@max-sm:hidden"
-        name="Mirror"
-        onClick={() => onChange({ mirrored: !edit.mirrored })}
-      />
+      {turns.map((turn) => (
+        <Tool className="@max-sm:hidden" key={turn.name} {...turn} />
+      ))}
       <ToolbarSeparator className="mx-1 @max-sm:hidden" />
       <ShapeMenu edit={edit} onChange={onChange} />
+      <MoreMenu turns={turns} />
     </ToolbarGroup>
   );
 };
@@ -233,7 +264,7 @@ export function Toolbar8() {
             onClick={() => setDone(!done)}
             render={<Button />}
           >
-            {done ? 'Edit' : 'Done'}
+            {done ? 'Edit' : 'Save'}
           </ToolbarButton>
         </Toolbar>
       </TooltipProvider>

@@ -12,17 +12,18 @@ import {
 export function Menu7() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>Actions</MenuTrigger>
       <MenuPopup>
-        <MenuItem>Item one</MenuItem>
+        <MenuItem>Duplicate</MenuItem>
         <MenuSub>
-          <MenuSubTrigger>More</MenuSubTrigger>
+          <MenuSubTrigger>Move to</MenuSubTrigger>
           <MenuSubPopup>
-            <MenuItem>Sub item A</MenuItem>
-            <MenuItem>Sub item B</MenuItem>
+            <MenuItem>Dublin</MenuItem>
+            <MenuItem>Cork</MenuItem>
+            <MenuItem>Leeds</MenuItem>
           </MenuSubPopup>
         </MenuSub>
-        <MenuItem>Item two</MenuItem>
+        <MenuItem>Print label</MenuItem>
       </MenuPopup>
     </Menu>
   );

@@ -23,12 +23,8 @@ import {
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 
-const sites = {
-  Dublin: { orders: 18, parts: 340, people: 9 },
-  Cork: { orders: 12, parts: 126, people: 6 },
-  Leeds: { orders: 7, parts: 88, people: 4 },
-  Bristol: { orders: 4, parts: 52, people: 3 },
-};
+// The open orders of each site.
+const sites = { Dublin: 18, Cork: 12, Leeds: 7, Bristol: 4 };
 
 const pages = [
   { id: 'orders', name: 'Orders', Icon: ClipboardListIcon },
@@ -54,10 +50,10 @@ const SiteSwitcher = ({ site, onPick }: { site: Site; onPick: (site: Site) => vo
     <MenuPopup align="start" className="w-60">
       <MenuGroup>
         <MenuGroupLabel className="flex justify-between gap-4">
-          Site <span>Orders today</span>
+          Site <span>Open orders</span>
         </MenuGroupLabel>
         <MenuRadioGroup onValueChange={onPick} value={site}>
-          {Object.entries(sites).map(([name, { orders }]) => (
+          {Object.entries(sites).map(([name, orders]) => (
             <MenuRadioItem className="pe-2" closeOnClick key={name} value={name}>
               <span className="flex justify-between gap-4">
                 {name} <span className="text-muted-foreground tabular-nums">{orders}</span>
@@ -75,7 +71,7 @@ const SiteSwitcher = ({ site, onPick }: { site: Site; onPick: (site: Site) => vo
   </Menu>
 );
 
-const Pages = ({ counts }: { counts: Record<Page, number> }) => {
+const Pages = ({ orders }: { orders: number }) => {
   const [current, setCurrent] = useState<Page>('orders');
 
   return (
@@ -90,9 +86,9 @@ const Pages = ({ counts }: { counts: Record<Page, number> }) => {
         >
           <Icon aria-hidden="true" />
           {name}
-          <span className="ms-auto font-normal text-muted-foreground tabular-nums">
-            {counts[id]}
-          </span>
+          {id === 'orders' && (
+            <span className="ms-auto font-normal text-muted-foreground tabular-nums">{orders}</span>
+          )}
         </Button>
       ))}
     </nav>
@@ -117,7 +113,7 @@ export function Menu14() {
     <div className="flex h-76 w-full max-w-82 overflow-hidden rounded-2xl border bg-background shadow-xs/5">
       <div className="flex min-w-0 flex-1 flex-col gap-3 border-e bg-muted/72 p-2">
         <SiteSwitcher onPick={setSite} site={site} />
-        <Pages counts={sites[site]} />
+        <Pages orders={sites[site]} />
         <Person />
       </div>
       <div aria-hidden="true" className="flex w-28 shrink-0 flex-col gap-3 py-5 ps-5">

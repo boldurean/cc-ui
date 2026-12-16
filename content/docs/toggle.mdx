@@ -13,7 +13,7 @@ import {
 
 <Example name="toggle-1" />
 
-People meet toggles in toolbars, editors and filter rows, where one press turns a view or a format on. Every toggle is made of three parts.
+People meet toggles in toolbars, editors and filter rows, where one press turns a format or a filter on. Every toggle is made of three parts.
 
 - **Variant.** Whether the toggle has an edge. Default has none, outline has one.
 - **Label.** A word or an icon that names what is on while the toggle is pressed.
@@ -23,7 +23,7 @@ Every variant comes in three sizes, 28, 32 and 36 px tall.
 
 ## Best practices
 
-**Use a toggle for something people see change at once.** Bold text, a pinned order, a grid view. The toggle and the thing it changes sit side by side, so the press explains itself. For a setting that is saved, use a switch. For a choice that is sent with a form, use a checkbox.
+**Use a toggle for something people see change at once.** Bold text, a pinned order, a list of only the late ones. The toggle and the thing it changes sit side by side, so the press explains itself. For a setting that is saved, use a switch. For a choice that is sent with a form, use a checkbox.
 
 **Use a button for a one-off action.** Refresh and Export are done the moment they run. A toggle that stays pressed after them tells people a mode is now on, and they look for what changed.
 
@@ -31,7 +31,7 @@ Every variant comes in three sizes, 28, 32 and 36 px tall.
 
 **Give an icon toggle a name.** An icon has no words for a screen reader to read. Pass `aria-label`, and add a tooltip when the icon is not one that everyone knows.
 
-**Use a toggle group when only one can be on.** Three loose toggles for left, center and right can all be pressed at once, which makes no sense. A toggle group lets the press on one release the others.
+**Use a toggle group for tools that belong together.** Three loose toggles for left, center and right can all be pressed at once, which makes no sense. A toggle group lets the press on one release the others. For bold and italic, where both can be on, it takes `multiple`.
 
 <DoDont>
   <Dont>
@@ -48,7 +48,7 @@ Every variant comes in three sizes, 28, 32 and 36 px tall.
     </div>
   </Dont>
   <Do>
-    <ToggleGroup defaultValue={['left']} variant="outline">
+    <ToggleGroup aria-label="Text alignment" defaultValue={['left']} variant="outline">
       <ToggleGroupItem aria-label="Align left" value="left">
         <AlignLeftIcon />
       </ToggleGroupItem>
@@ -72,7 +72,7 @@ People read the label to know what is on. A clear label saves them a press to fi
 
 **Keep labels to one or two words.** Toggles sit in rows. A short label keeps the row on one line, even on a phone.
 
-**Pick icons people already know.** A bold B, a pin, a grid. If you have to explain the icon, use a word instead, or add a tooltip.
+**Pick icons people already know.** A bold B, a pin, a star. If you have to explain the icon, use a word instead, or add a tooltip.
 
 **Use sentence case and no full stop.** A label is a name, not a sentence.
 
@@ -271,9 +271,9 @@ The look of the toggle without its behavior. It takes `variant` and `size`, with
 
 <Example name="toggle-6" />
 
-### Icon group
+### Several in a row
 
-Three toggles that each stand on their own. Any of them can be on, so they need no group.
+Toggles that belong together share a [toggle group](/docs/toggle-group), also when more than one can be on. With `multiple` a press on one leaves the others as they are.
 
 <Example name="toggle-7" />
 

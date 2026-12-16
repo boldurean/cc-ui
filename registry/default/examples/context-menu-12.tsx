@@ -1,7 +1,9 @@
 'use client';
 
+import { EllipsisIcon } from 'lucide-react';
 import { Fragment, type KeyboardEvent, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { Button } from '@/registry/default/ui/button';
 import { Card, CardAction, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import {
   ContextMenu,
@@ -12,6 +14,7 @@ import {
   ContextMenuTrigger,
 } from '@/registry/default/ui/context-menu';
 import { Input } from '@/registry/default/ui/input';
+import { Menu, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
 type PaperFile = { id: string; name: string; photo?: boolean; lines?: string; detail?: string };
 
@@ -35,7 +38,7 @@ const firstFiles: PaperFile[] = [
 // One list for the menu and for the keyboard, so a key in the menu is a key that works.
 const actions = [
   { id: 'open', name: 'Open', keys: '⌘O' },
-  { id: 'rename', name: 'Rename', keys: 'F2' },
+  { id: 'rename', name: 'Rename…', keys: 'F2' },
   { id: 'copy', name: 'Copy link', keys: '⇧⌘C' },
   { id: 'download', name: 'Download', keys: '⌘S' },
   { id: 'delete', name: 'Delete', keys: '⌫' },
@@ -69,23 +72,44 @@ const PaperDrawing = ({ lines, detail }: Pick<PaperFile, 'detail' | 'lines'>) =>
   </svg>
 );
 
-type FileMenuProps = { finalFocus: () => HTMLElement | true; onAct: (id: Action) => void };
+type ActProps = { onAct: (id: Action) => void };
 
-const FileMenu = ({ finalFocus, onAct }: FileMenuProps) => (
-  <ContextMenuPopup className="w-52" finalFocus={finalFocus}>
-    {actions.map(({ id, name, keys }) => (
-      <Fragment key={id}>
-        {id === 'delete' && <ContextMenuSeparator />}
-        <ContextMenuItem
-          onClick={() => onAct(id)}
-          variant={id === 'delete' ? 'destructive' : 'default'}
-        >
-          {name}
-          <ContextMenuShortcut>{keys}</ContextMenuShortcut>
-        </ContextMenuItem>
-      </Fragment>
-    ))}
-  </ContextMenuPopup>
+// One list for both menus: the items of a context menu are the items of a menu.
+const FileActions = ({ onAct }: ActProps) =>
+  actions.map(({ id, name, keys }) => (
+    <Fragment key={id}>
+      {id === 'delete' && <ContextMenuSeparator />}
+      <ContextMenuItem
+        onClick={() => onAct(id)}
+        variant={id === 'delete' ? 'destructive' : 'default'}
+      >
+        {name}
+        <ContextMenuShortcut>{keys}</ContextMenuShortcut>
+      </ContextMenuItem>
+    </Fragment>
+  ));
+
+type MoreButtonProps = ActProps & { name: string; finalFocus: () => HTMLElement | boolean };
+
+// The same actions for people without a right click: touch, keyboard, or a trackpad.
+const MoreButton = ({ name, finalFocus, onAct }: MoreButtonProps) => (
+  <Menu>
+    <MenuTrigger
+      render={
+        <Button
+          aria-label={`Actions for ${name}`}
+          className="absolute end-0 top-0 text-muted-foreground"
+          size="icon-xs"
+          variant="ghost"
+        />
+      }
+    >
+      <EllipsisIcon aria-hidden="true" />
+    </MenuTrigger>
+    <MenuPopup align="end" className="w-52" finalFocus={finalFocus}>
+      <FileActions onAct={onAct} />
+    </MenuPopup>
+  </Menu>
 );
 
 type NameInputProps = { name: string; onDone: (name: string) => void; onLeave: () => void };
@@ -123,7 +147,7 @@ type FileTileProps = {
 };
 
 const FileTile = ({ file, isRenaming, onAct, onRename }: FileTileProps) => {
-  const tile = useRef<HTMLDivElement>(null);
+  const tile = useRef<HTMLLIElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   const press = (event: KeyboardEvent) => {
@@ -133,16 +157,18 @@ const FileTile = ({ file, isRenaming, onAct, onRename }: FileTileProps) => {
     onAct(action.id);
   };
 
+  // After Rename the focus goes to the new input, not back to the file.
+  const findInput = () => tile.current?.querySelector('input');
+
   return (
-    <li>
+    <li className="relative rounded-xl has-data-popup-open:bg-muted" ref={tile}>
       <ContextMenu>
         <ContextMenuTrigger
-          className="flex select-none flex-col gap-1 rounded-xl px-1 pt-3.5 pb-2 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring data-popup-open:bg-muted"
-          ref={tile}
+          className={`select-none rounded-xl px-1 pt-3.5 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring ${isRenaming ? 'pb-1' : 'pb-2'}`}
         >
           <button
             aria-label={file.name}
-            className="flex min-w-0 flex-col items-center gap-2 text-xs leading-4 outline-none"
+            className="flex w-full min-w-0 flex-col items-center gap-2 text-xs leading-4 outline-none"
             onClick={() => onAct('open')}
             onKeyDown={press}
             ref={button}
@@ -151,16 +177,18 @@ const FileTile = ({ file, isRenaming, onAct, onRename }: FileTileProps) => {
             {file.photo ? <PhotoDrawing /> : <PaperDrawing {...file} />}
             {!isRenaming && <span className="max-w-full truncate">{file.name}</span>}
           </button>
-          {isRenaming && (
-            <NameInput name={file.name} onDone={onRename} onLeave={() => button.current?.focus()} />
-          )}
         </ContextMenuTrigger>
-        {/* After Rename the focus goes to the new input, not back to the file. */}
-        <FileMenu
-          finalFocus={() => tile.current?.querySelector('input') ?? button.current ?? true}
-          onAct={onAct}
-        />
+        <ContextMenuPopup className="w-52" finalFocus={() => findInput() ?? button.current ?? true}>
+          <FileActions onAct={onAct} />
+        </ContextMenuPopup>
       </ContextMenu>
+      {/* Outside the trigger area, so a right click in the field opens the menu of the browser. */}
+      {isRenaming && (
+        <div className="px-1 pb-2">
+          <NameInput name={file.name} onDone={onRename} onLeave={() => button.current?.focus()} />
+        </div>
+      )}
+      <MoreButton finalFocus={() => findInput() ?? true} name={file.name} onAct={onAct} />
     </li>
   );
 };
@@ -175,7 +203,7 @@ const notes: Record<Exclude<Action, 'rename'>, (name: string) => string> = {
 export function ContextMenu12() {
   const [files, setFiles] = useState(firstFiles);
   const [renamed, setRenamed] = useState<string | null>(null);
-  const [note, setNote] = useState('Right-click or hold a file');
+  const [note, setNote] = useState('Right-click a file or press ⋯');
 
   const act = ({ id, name }: PaperFile, action: Action) => {
     setRenamed(action === 'rename' ? id : null);

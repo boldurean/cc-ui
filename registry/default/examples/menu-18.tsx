@@ -95,7 +95,7 @@ const PartFields = ({ part, onChange }: FieldsProps) => (
       <FieldLabel>Note</FieldLabel>
       <Textarea
         onChange={(event) => onChange({ note: event.target.value })}
-        placeholder="What is good to know"
+        placeholder="e.g. Lift it with two people"
         value={part.note}
       />
     </Field>

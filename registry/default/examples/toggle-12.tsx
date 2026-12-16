@@ -47,7 +47,7 @@ const Note = ({ note, pinned, onPin }: NoteProps) => (
         </p>
       </div>
       <Toggle
-        aria-label={`Pin the note from ${note.author}`}
+        aria-label={`Pinned: note from ${note.author}`}
         onPressedChange={onPin}
         pressed={pinned}
       >

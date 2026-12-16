@@ -10,23 +10,21 @@ import {
 export function ToggleGroup9() {
   return (
     <TooltipProvider>
-      <ToggleGroup defaultValue={['bold']} multiple>
+      <ToggleGroup aria-label="Text style" defaultValue={['bold']} multiple>
         <Tooltip>
-          <TooltipTrigger render={<ToggleGroupItem aria-label="Toggle bold" value="bold" />}>
+          <TooltipTrigger render={<ToggleGroupItem aria-label="Bold" value="bold" />}>
             <BoldIcon />
           </TooltipTrigger>
           <TooltipPopup>Bold</TooltipPopup>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger render={<ToggleGroupItem aria-label="Toggle italic" value="italic" />}>
+          <TooltipTrigger render={<ToggleGroupItem aria-label="Italic" value="italic" />}>
             <ItalicIcon />
           </TooltipTrigger>
           <TooltipPopup>Italic</TooltipPopup>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger
-            render={<ToggleGroupItem aria-label="Toggle underline" value="underline" />}
-          >
+          <TooltipTrigger render={<ToggleGroupItem aria-label="Underline" value="underline" />}>
             <UnderlineIcon />
           </TooltipTrigger>
           <TooltipPopup>Underline</TooltipPopup>

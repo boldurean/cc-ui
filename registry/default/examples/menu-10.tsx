@@ -28,7 +28,7 @@ export const Menu10 = () => (
         <MenuItem>Track delivery</MenuItem>
         <MenuItem>Download invoice</MenuItem>
         <MenuSeparator />
-        <MenuItem>Cancel order</MenuItem>
+        <MenuItem variant="destructive">Cancel order…</MenuItem>
       </MenuPopup>
     </Menu>
   </>

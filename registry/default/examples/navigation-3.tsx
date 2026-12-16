@@ -16,6 +16,7 @@ export function Navigation3() {
     <SegmentedControl aria-label="Project sections" render={<nav />} size="lg">
       {links.map((link) => (
         <SegmentedControlItem
+          className="max-[22.5rem]:px-2"
           key={link.href}
           render={({ children, ...props }) => (
             <a

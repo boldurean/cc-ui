@@ -5,11 +5,13 @@ export function Menu2() {
   return (
     <Menu>
       <MenuTrigger openOnHover render={<Button variant="outline" />}>
-        Hover me
+        Edit
       </MenuTrigger>
       <MenuPopup>
-        <MenuItem>Item one</MenuItem>
-        <MenuItem>Item two</MenuItem>
+        <MenuItem>Undo</MenuItem>
+        <MenuItem>Redo</MenuItem>
+        <MenuItem>Copy</MenuItem>
+        <MenuItem>Paste</MenuItem>
       </MenuPopup>
     </Menu>
   );

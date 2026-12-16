@@ -3,14 +3,14 @@ import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group
 
 export function ToggleGroup3() {
   return (
-    <ToggleGroup defaultValue={['bold']} size="lg">
-      <ToggleGroupItem aria-label="Toggle bold" value="bold">
+    <ToggleGroup aria-label="Text style" defaultValue={['bold']} multiple size="lg">
+      <ToggleGroupItem aria-label="Bold" value="bold">
         <BoldIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem aria-label="Toggle italic" value="italic">
+      <ToggleGroupItem aria-label="Italic" value="italic">
         <ItalicIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem aria-label="Toggle underline" value="underline">
+      <ToggleGroupItem aria-label="Underline" value="underline">
         <UnderlineIcon />
       </ToggleGroupItem>
     </ToggleGroup>

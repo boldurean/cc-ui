@@ -9,7 +9,7 @@ export function Group9() {
         <ZoomInIcon />
       </Button>
       <GroupSeparator orientation="horizontal" />
-      <Button aria-label="Zoom Out" size="icon" variant="outline">
+      <Button aria-label="Zoom out" size="icon" variant="outline">
         <ZoomOutIcon />
       </Button>
     </Group>

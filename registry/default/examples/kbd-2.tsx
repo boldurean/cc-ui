@@ -39,7 +39,7 @@ const PartMenu = ({ onAnswer }: { onAnswer: (answer: string) => void }) => {
         </MenuItem>
         <MenuItem onClick={() => onAnswer('label sent to the printer')}>
           Print a label
-          <Keys keys={['⌘', 'P']} />
+          <Keys keys={['L']} />
         </MenuItem>
         <MenuItem onClick={copy}>
           Copy the number
@@ -56,7 +56,7 @@ const PartMenu = ({ onAnswer }: { onAnswer: (answer: string) => void }) => {
         <MenuSeparator />
         <MenuItem variant="destructive">
           Delete…
-          <Keys keys={['Del']} />
+          <Keys keys={['Delete']} />
         </MenuItem>
       </MenuPopup>
     </Menu>

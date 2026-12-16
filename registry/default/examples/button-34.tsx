@@ -7,7 +7,8 @@ export function Button34() {
         aria-hidden="true"
         className="relative size-2 rounded-full bg-emerald-500 before:absolute before:inset-0 before:animate-ping before:rounded-full before:bg-emerald-400 before:opacity-75"
       />
-      Online
+      Message Tim
+      <span className="sr-only">, online now</span>
     </Button>
   );
 }

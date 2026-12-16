@@ -32,13 +32,13 @@ export function Toggle10() {
           <p className="text-muted-foreground text-sm">The limit is 24 °C</p>
         </div>
         <Toggle
-          aria-label="Mute the alarm"
+          aria-label="Alarm muted"
           onPressedChange={setMuted}
           pressed={muted}
           variant="outline"
         >
           <BellOffIcon aria-hidden="true" />
-          Mute
+          Muted
         </Toggle>
       </CardPanel>
       <CardFooter className="py-2.5">

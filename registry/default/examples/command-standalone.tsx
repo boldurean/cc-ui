@@ -19,7 +19,7 @@ const items: Item[] = [
 export const CommandStandalone = () => (
   <div className="w-full max-w-sm">
     <Command items={items} open>
-      <CommandInput autoFocus={false} placeholder="Type a command…" />
+      <CommandInput aria-label="Search apps" autoFocus={false} placeholder="Search for apps…" />
       <CommandEmpty>No results found.</CommandEmpty>
       <CommandList>
         {(item: Item) => (

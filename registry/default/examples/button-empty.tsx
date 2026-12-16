@@ -19,7 +19,7 @@ export const ButtonEmpty = () => (
       <EmptyTitle>No transfers yet</EmptyTitle>
       <EmptyDescription>Book one to move stock between sites.</EmptyDescription>
     </EmptyHeader>
-    <EmptyContent className="flex-row justify-center gap-2">
+    <EmptyContent className="flex-row flex-wrap justify-center gap-2">
       <Button variant="link">Read the guide</Button>
       <Button>Book a transfer</Button>
     </EmptyContent>

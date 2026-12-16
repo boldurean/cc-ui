@@ -115,7 +115,7 @@ export function Group19() {
             autoComplete="off"
             className="min-w-0 flex-1"
             onValueChange={setText}
-            placeholder="Search"
+            placeholder={`Search ${many}`}
             type="search"
             value={text}
           />

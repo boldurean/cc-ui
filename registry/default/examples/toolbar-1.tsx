@@ -38,8 +38,12 @@ const items = [
 export function Toolbar1() {
   return (
     <TooltipProvider>
-      <Toolbar>
-        <ToggleGroup className="border-none p-0" defaultValue={['left']}>
+      <Toolbar aria-label="Text formatting" className="max-sm:flex-wrap">
+        <ToggleGroup
+          aria-label="Text alignment"
+          className="border-none p-0"
+          defaultValue={['left']}
+        >
           <Tooltip>
             <TooltipTrigger
               render={

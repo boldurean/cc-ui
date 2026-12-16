@@ -4,7 +4,7 @@ import { Menu, MenuCheckboxItem, MenuPopup, MenuTrigger } from '@/registry/defau
 export function Menu9() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>Settings</MenuTrigger>
       <MenuPopup>
         <MenuCheckboxItem defaultChecked variant="switch">
           Auto save
