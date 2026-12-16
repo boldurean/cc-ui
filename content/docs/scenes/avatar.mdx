@@ -39,9 +39,25 @@ Every person keeps one color on `AvatarFallback`, so a list reads fast. The name
 
 </Scene>
 
+<Scene name="avatar-28">
+
+### Open your account
+
+The avatar, the name and the role are one button that opens a [menu](/docs/menu). The name inside the button is its label, so the `Avatar` gets `aria-hidden`.
+
+</Scene>
+
+<Scene name="avatar-29">
+
+### When a photo is missing
+
+`AvatarFallback` holds the place with the initials, while a photo loads and when there is none. `AvatarImage` covers them once the photo is there, and nothing moves.
+
+</Scene>
+
 </Task>
 
-<Task title="Work together" about="Who is here, and who does it">
+<Task title="Work together" about="Who is here, who wrote and who signed">
 
 <Scene name="avatar-18">
 
@@ -59,6 +75,14 @@ The green dot sits next to the `Avatar`, not inside it, so the round edge does n
 
 </Scene>
 
+<Scene name="avatar-25" wide>
+
+### Who wrote what
+
+Every note starts with the avatar of its writer, and yours stands next to the [field](/docs/input). A new note lands at the end of the [scroll area](/docs/scroll-area).
+
+</Scene>
+
 <Scene name="avatar-22">
 
 ### Who else is here
@@ -67,11 +91,39 @@ The green dot sits next to the `Avatar`, not inside it, so the round edge does n
 
 </Scene>
 
+<Scene name="avatar-27">
+
+### Who still has to sign
+
+The avatar stays pale until the person signs. The words say it too, and [progress](/docs/progress) counts the names.
+
+</Scene>
+
+</Task>
+
+<Task title="Give out work" about="Who does it, and who is next">
+
 <Scene name="avatar-21">
 
 ### Pick the owner
 
 A [select](/docs/select) shows the same small avatar in the list and in the closed field. `SelectValue` takes a function that draws it.
+
+</Scene>
+
+<Scene name="avatar-26">
+
+### Hand over a job
+
+Two avatars of 64 px say who gives and who takes. A [menu](/docs/menu) with `MenuRadioItem` picks another person.
+
+</Scene>
+
+<Scene name="avatar-30" wide>
+
+### Send the nearest person
+
+The same avatar stands in the list and on the map. A ring and the way to the hall follow the person you pick.
 
 </Scene>
 
