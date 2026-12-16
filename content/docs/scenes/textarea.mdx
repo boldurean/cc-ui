@@ -5,6 +5,8 @@ description: Textarea at work, in small pieces of real screens that are ready to
 
 <Scenes>
 
+<Task title="Write" about="From one line to a whole list">
+
 <Scene name="textarea-7">
 
 ### The plainest one
@@ -21,19 +23,75 @@ description: Textarea at work, in small pieces of real screens that are ready to
 
 </Scene>
 
-<Scene name="textarea-9">
+<Scene name="textarea-12">
 
-### Comment under a talk
+### Grows with the text
 
-`InputGroupTextarea` shares one box with the buttons of the [input group](/docs/input-group). Send puts the comment into the talk and clears the box.
+A `Textarea` always grows with its text. Here `min-h-0` lets it start with one line, and `max-h` stops it at eight.
 
 </Scene>
+
+<Scene name="textarea-16">
+
+### Serial numbers, one per line
+
+`wrap="off"` keeps each number on its own line. A number that is there twice turns red, and one press takes it out.
+
+</Scene>
+
+<Scene name="textarea-13" wide>
+
+### Small formatting tools
+
+Each [toggle](/docs/toggle) in the [toolbar](/docs/toolbar) puts simple signs around the picked words, or takes them away. The text stays plain text.
+
+</Scene>
+
+</Task>
+
+<Task title="Report" about="What happened, for the people who come next">
 
 <Scene name="textarea-10">
 
 ### Damage report with photos
 
 The title of the [card](/docs/card) names the `Textarea` through `aria-labelledby`. The footer counts the photos.
+
+</Scene>
+
+<Scene name="textarea-14">
+
+### Hand over a shift
+
+The `FieldDescription` says who reads the note, and when. Empty the box, and it follows.
+
+</Scene>
+
+<Scene name="textarea-17">
+
+### Notes that save by themselves
+
+`unstyled` drops the edge, so the [frame](/docs/frame) is the box. A short pause saves what people typed.
+
+</Scene>
+
+<Scene name="textarea-19">
+
+### Read only note
+
+`readOnly` keeps the words clear to read and to copy. A gray ground without a shadow and a short reason say that the note is closed.
+
+</Scene>
+
+</Task>
+
+<Task title="Answer" about="Words that go to somebody">
+
+<Scene name="textarea-9">
+
+### Comment under a talk
+
+`InputGroupTextarea` shares one box with the buttons of the [input group](/docs/input-group). Send puts the comment into the talk and clears the box.
 
 </Scene>
 
@@ -45,20 +103,22 @@ The [segmented control](/docs/segmented-control) fills the text, and every word 
 
 </Scene>
 
-<Scene name="textarea-12">
+<Scene name="textarea-15">
 
-### Grows with the text
+### Reason for a refusal
 
-A `Textarea` always grows with its text. Here `min-h-0` lets it start with one line, and `max-h` stops it at eight.
+The hint counts down to 10 characters. Press the [button](/docs/button) too early, and it turns red and the focus goes back to the `Textarea`.
+
+</Scene>
+
+<Scene name="textarea-18">
+
+### Ask the supplier
+
+What the question is about stands above the `Textarea`, so the text can stay short.
 
 </Scene>
 
-<Scene name="textarea-13" wide>
-
-### Small formatting tools
-
-Each [toggle](/docs/toggle) in the [toolbar](/docs/toolbar) puts simple signs around the picked words, or takes them away. The text stays plain text.
-
-</Scene>
+</Task>
 
 </Scenes>

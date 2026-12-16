@@ -133,7 +133,7 @@ export function DatePicker14() {
             <CalendarIcon aria-hidden="true" />
             {dayFormat.format(day)}
           </PopoverTrigger>
-          <PopoverPopup align="end" className="w-78 max-w-[calc(100vw-1rem)]">
+          <PopoverPopup align="end" className="w-78">
             <MovePanel day={day} onMove={move} />
           </PopoverPopup>
         </Popover>

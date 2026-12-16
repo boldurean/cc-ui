@@ -65,7 +65,7 @@ export function DatePicker2() {
           <CalendarIcon aria-hidden="true" />
           {dayFormat.format(day)}
         </PopoverTrigger>
-        <PopoverPopup align="start" className="w-(--anchor-width)">
+        <PopoverPopup align="start" className="w-(--anchor-width) min-w-64">
           <Shortcuts day={day} onPick={pick} />
           <Calendar
             className="w-full [--cell-size:--spacing(8.5)]"

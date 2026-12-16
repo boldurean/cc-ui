@@ -9,19 +9,13 @@ description: Toast at work, in small pieces of real screens that are ready to co
 
 <Scenes>
 
+<Task title="Confirm" about="It worked, and people go on">
+
 <Scene name="toast-13">
 
 ### The plainest one
 
 A `title` and `type: 'success'` are enough. The toast leaves on its own after 5 seconds.
-
-</Scene>
-
-<Scene name="toast-14">
-
-### Undo a removed row
-
-The row goes at once, and `actionProps` brings it back. `timeout: 0` keeps the toast until people press Undo or dismiss it.
 
 </Scene>
 
@@ -33,11 +27,39 @@ The row goes at once, and `actionProps` brings it back. `timeout: 0` keeps the t
 
 </Scene>
 
-<Scene name="toast-16">
+<Scene name="toast-21">
 
-### Labels while they print
+### Copy a serial number
 
-`toastManager.update` changes the count in the same toast. Stop ends the job, and the button then prints the rest.
+`anchoredToastManager` with `tooltipStyle` says Copied right at the button. The tick in the [field](/docs/field) goes when the toast goes.
+
+</Scene>
+
+<Scene name="toast-22">
+
+### Scan on a phone
+
+`position="top-center"` keeps the toast away from the thumb. Every scan has the same `id`, so one toast changes and none pile up.
+
+</Scene>
+
+</Task>
+
+<Task title="Step in" about="Stop it, undo it, or try again">
+
+<Scene name="toast-14">
+
+### Undo a removed row
+
+The row goes at once, and `actionProps` brings it back. `timeout: 0` keeps the toast until people press Undo or dismiss it.
+
+</Scene>
+
+<Scene name="toast-24">
+
+### Stop it in time
+
+The seconds count down in the `title`. Any way of closing the toast cancels, and so does the button in the [card](/docs/card).
 
 </Scene>
 
@@ -49,6 +71,22 @@ The toast says why it failed and what is safe. Try again is also on the page, fo
 
 </Scene>
 
+<Scene name="toast-23">
+
+### Connection lost
+
+People keep counting while they are offline, and `toastManager.update` follows with the number of changes. A clock marks each count that waits.
+
+</Scene>
+
+<Scene name="toast-25">
+
+### One was left out
+
+`type: 'warning'` says that most of it worked. Show it leads to the reason, here a fan swap in the week.
+
+</Scene>
+
 <Scene name="toast-18">
 
 ### Signed out soon
@@ -57,12 +95,34 @@ The toast says why it failed and what is safe. Try again is also on the page, fo
 
 </Scene>
 
-<Scene name="toast-19" wide>
+</Task>
+
+<Task title="Follow" about="News that comes in while people work">
+
+<Scene name="toast-20" wide>
+
+### A new delivery arrives
+
+`type: 'info'` is for news that nobody asked for. Open shows on the plan where the three racks go.
+
+</Scene>
+
+<Scene name="toast-16">
+
+### Labels while they print
+
+`toastManager.update` changes the count in the same toast. Stop ends the job, and the button then prints the rest.
+
+</Scene>
+
+<Scene name="toast-19">
 
 ### Three in a stack
 
 The trucks arrive one after the other, and each one gets a toast with its own `id`. Point at the stack to spread it out.
 
 </Scene>
+
+</Task>
 
 </Scenes>

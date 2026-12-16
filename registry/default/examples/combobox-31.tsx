@@ -98,7 +98,7 @@ const TimeOff = ({ range, period, onChange }: TimeOffProps) => {
           <CalendarIcon aria-hidden="true" />
           {nameOf(period)}
         </PopoverTrigger>
-        <PopoverPopup align="start" className="w-(--anchor-width)">
+        <PopoverPopup align="start" className="w-(--anchor-width) min-w-64">
           <Calendar
             className="w-full [--cell-size:--spacing(8.5)]"
             classNames={{ day_button: 'w-full', month_grid: 'w-full' }}

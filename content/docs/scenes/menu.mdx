@@ -5,6 +5,8 @@ description: Menu at work, in small pieces of real screens that are ready to cop
 
 <Scenes>
 
+<Task title="Act" about="The rarer actions behind one button">
+
 <Scene name="menu-13">
 
 ### Act on an order
@@ -13,11 +15,11 @@ A few plain `MenuItem` rows behind one button. `align="end"` keeps the menu insi
 
 </Scene>
 
-<Scene name="menu-14">
+<Scene name="menu-22">
 
-### Switch the site
+### Quiet an alarm
 
-`MenuRadioItem` marks the site people are in, and `closeOnClick` closes the menu after the pick. The number of open orders in the sidebar follows.
+The button is the verb and each `MenuItem` is an answer to it, with the time the sound comes back at its end.
 
 </Scene>
 
@@ -29,11 +31,67 @@ An item can hold more than a word: the type of the file, a short note and the si
 
 </Scene>
 
-<Scene name="menu-16">
+<Scene name="menu-18">
 
-### Your account
+### Save and do more
 
-The [avatar](/docs/avatar) opens the menu, and `MenuGroupLabel` says whose it is. Dark colors is a `MenuCheckboxItem` with `variant="switch"`. It keeps the menu open, so people see it change.
+A [group](/docs/group) joins the main button and the menu. The button saves, the menu holds the rarer ways.
+
+</Scene>
+
+<Scene name="menu-23">
+
+### Warn before a risky act
+
+`onFocus` on the `destructive` item marks the four devices in the rack before people press. The press opens an [alert dialog](/docs/alert-dialog).
+
+</Scene>
+
+<Scene name="menu-19">
+
+### Move to another site
+
+`MenuSub` opens a second menu to the side. The site the box is in is `disabled` and says so.
+
+</Scene>
+
+</Task>
+
+<Task title="Pick a value" about="One choice out of a few">
+
+<Scene name="menu-20">
+
+### Assign a ticket
+
+Each `MenuRadioItem` holds an [avatar](/docs/avatar), a name and the open tickets. Unassign stands after a `MenuSeparator`, and it is `disabled` while nobody has the ticket.
+
+</Scene>
+
+<Scene name="menu-24">
+
+### Set how urgent it is
+
+The button in each row shows the level and opens the menu. `closeOnClick` on the `MenuRadioItem` closes it after the pick.
+
+</Scene>
+
+<Scene name="menu-25" wide>
+
+### Go back to an earlier version
+
+Each `MenuRadioItem` says who saved the version, when, and what it costs. The parts and the total follow the pick.
+
+</Scene>
+
+</Task>
+
+<Task title="Change the view" about="The same page, seen another way">
+
+<Scene name="menu-21">
+
+### Sort a list
+
+A `MenuRadioGroup` sorts, and a `MenuCheckboxItem` below it keeps only the late orders. The menu stays open, so people can set both.
 
 </Scene>
 
@@ -45,20 +103,22 @@ Each `MenuCheckboxItem` shows or hides one column of the [table](/docs/table). T
 
 </Scene>
 
-<Scene name="menu-18">
+<Scene name="menu-14">
 
-### Save and do more
+### Switch the site
 
-A [group](/docs/group) joins the main button and the menu. The button saves, the menu holds the rarer ways.
+`MenuRadioItem` marks the site people are in, and `closeOnClick` closes the menu after the pick. The number of open orders in the sidebar follows.
+
+</Scene>
+
+<Scene name="menu-16">
+
+### Your account
+
+The [avatar](/docs/avatar) opens the menu, and `MenuGroupLabel` says whose it is. Dark colors is a `MenuCheckboxItem` with `variant="switch"`. It keeps the menu open, so people see it change.
 
 </Scene>
 
-<Scene name="menu-19" wide>
-
-### Move to another site
-
-`MenuSub` opens a second menu to the side. The site the box is in is `disabled` and says so.
-
-</Scene>
+</Task>
 
 </Scenes>

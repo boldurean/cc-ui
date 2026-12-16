@@ -124,7 +124,7 @@ const LineRow = ({ line, onSend }: { line: Line; onSend: (text: string) => void 
         </PopoverTrigger>
         <PopoverPopup
           align="end"
-          className="w-82 max-w-(--available-width) *:data-[slot=popover-viewport]:py-0 *:data-[slot=popover-viewport]:[--viewport-inline-padding:0px]"
+          className="w-82 *:data-[slot=popover-viewport]:py-0 *:data-[slot=popover-viewport]:[--viewport-inline-padding:0px]"
         >
           <PopoverTitle className="sr-only">Comments on {line.name}</PopoverTitle>
           <ul aria-live="polite" className="flex flex-col gap-4 p-4">

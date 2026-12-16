@@ -23,6 +23,14 @@ An [OTP field](/docs/otp-field) in a form. Confirm wakes up at the last digit.
 
 </Scene>
 
+<Scene name="dialog-24" wide opened>
+
+### Compare two quotes
+
+Each quote is a card of a [radio group](/docs/radio-group), and the main button names the one that is picked.
+
+</Scene>
+
 </Task>
 
 <Task title="Choose" about="A few settings, then one button">
@@ -63,11 +71,19 @@ A list of [tabs](/docs/tabs) stands on the gray frame, and the white sheet shows
 
 <Task title="Fill in" about="A short form that does not need a page">
 
-<Scene name="dialog-16" opened>
+<Scene name="dialog-23" opened>
 
-### Add a site, step by step
+### Raise a ticket
 
-Three short steps share one dialog. `keepMounted` keeps what people filled in, so Finish later loses nothing.
+Three [radio](/docs/radio-group) cards say how soon it is due. The draft stays after a press outside, and Cancel drops it.
+
+</Scene>
+
+<Scene name="dialog-25" opened>
+
+### Hand over a ticket
+
+A [select](/docs/select) with people. The line under it says where they are and until when.
 
 </Scene>
 
@@ -76,6 +92,14 @@ Three short steps share one dialog. `keepMounted` keeps what people filled in, s
 ### Split a delivery
 
 Two [number fields](/docs/number-field) and a [slider](/docs/slider) share one number, so they always agree.
+
+</Scene>
+
+<Scene name="dialog-30" opened>
+
+### Count a shelf
+
+A [number field](/docs/number-field) with the gap to the stock right under it. The [alert](/docs/alert) keeps its height, so nothing moves.
 
 </Scene>
 
@@ -100,6 +124,50 @@ Invite by email opens over the list and steps aside again. The new person is the
 ### Add parts to an order
 
 The search stays on top while `DialogPanel` scrolls the list.
+
+</Scene>
+
+</Task>
+
+<Task title="Follow along" about="Steps to take, a file to wait for, words to read">
+
+<Scene name="dialog-16" opened>
+
+### Add a site, step by step
+
+Three short steps share one dialog. `keepMounted` keeps what people filled in, so Finish later loses nothing.
+
+</Scene>
+
+<Scene name="dialog-26" opened>
+
+### Move a server, step by step
+
+The whole way is in view, and `DialogFooter` counts the steps that are done.
+
+</Scene>
+
+<Scene name="dialog-27" opened>
+
+### Export and wait
+
+A [progress bar](/docs/progress) shows how much is left. The export goes on while the dialog is closed, and Download wakes up when the file is ready.
+
+</Scene>
+
+<Scene name="dialog-28" opened>
+
+### Long text, the foot stays
+
+`DialogPanel` scrolls the text. The title and both buttons stay in view.
+
+</Scene>
+
+<Scene name="dialog-29" wide opened>
+
+### A list of keys
+
+Press G and its [keys](/docs/kbd) light up. With `initialFocus` on the popup, that works at once.
 
 </Scene>
 

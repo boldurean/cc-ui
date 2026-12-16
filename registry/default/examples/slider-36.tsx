@@ -118,7 +118,7 @@ export function Slider36() {
               </span>
             </span>
           </PopoverTrigger>
-          <PopoverPopup className="w-(--anchor-width) min-w-72">
+          <PopoverPopup align="start" className="w-(--anchor-width) min-w-72">
             <TimeToWait hours={hours} onChange={setHours} />
           </PopoverPopup>
         </Popover>

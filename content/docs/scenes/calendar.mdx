@@ -31,6 +31,22 @@ description: Calendar at work, in small pieces of real screens that are ready to
 
 </Scene>
 
+<Scene name="calendar-18">
+
+### A day years ago
+
+A list of years in a [scroll area](/docs/scroll-area) sets the `month`. A day in 2021 is two presses away, and the age and the warranty follow it.
+
+</Scene>
+
+<Scene name="calendar-17">
+
+### Every week
+
+`mode="multiple"` shows every check of the plan. A press on a check skips it, and a press on another day adds one.
+
+</Scene>
+
 </Task>
 
 <Task title="Pick a stretch" about="From one day to another">
@@ -59,9 +75,17 @@ description: Calendar at work, in small pieces of real screens that are ready to
 
 </Scene>
 
+<Scene name="calendar-19" wide>
+
+### Maintenance window
+
+`disabled` blocks the days of an open ticket, and `excludeDisabled` keeps the window off them. A line under the calendar says why.
+
+</Scene>
+
 </Task>
 
-<Task title="See the load" about="The days show how busy they are">
+<Task title="Read the month" about="The days show what is on them">
 
 <Scene name="calendar-11">
 
@@ -76,6 +100,30 @@ description: Calendar at work, in small pieces of real screens that are ready to
 ### Shifts in color
 
 `modifiers` names the days of each shift, and `modifiersClassNames` tints them. Press a day to read its shift in words.
+
+</Scene>
+
+<Scene name="calendar-16" wide>
+
+### Days with a visit
+
+`components.DayButton` puts the visits into each day and opens one [popover](/docs/popover) for all of them. `classNames` draws the lines between the days.
+
+</Scene>
+
+<Scene name="calendar-20">
+
+### Stock arrival
+
+A truck marks the days with a delivery, and `modifiers` turns a late one red. The panel below lists what comes on the chosen day.
+
+</Scene>
+
+<Scene name="calendar-15">
+
+### Contract end
+
+`modifiersClassNames` gives the last day to renew and the end their own look. People pick the day of the reminder, and a [switch](/docs/switch) turns it off.
 
 </Scene>
 

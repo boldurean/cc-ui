@@ -87,7 +87,7 @@ const DayField = ({ day, onChange }: DayFieldProps) => {
           <CalendarIcon aria-hidden="true" />
           {dayFormat.format(day)} {day.getFullYear()}
         </PopoverTrigger>
-        <PopoverPopup align="start" className="w-(--anchor-width)">
+        <PopoverPopup align="start" className="w-(--anchor-width) min-w-64">
           <Calendar
             className="w-full [--cell-size:--spacing(8.5)]"
             classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}

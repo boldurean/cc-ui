@@ -5,6 +5,8 @@ description: Alert dialog at work, in small pieces of real screens that are read
 
 <Scenes>
 
+<Task title="Answer" about="A short question, and every answer says what happens">
+
 <Scene name="alert-dialog-6" opened>
 
 ### The plainest one
@@ -21,19 +23,47 @@ A third answer is one more `AlertDialogClose`. The `ghost` variant keeps it quie
 
 </Scene>
 
-<Scene name="alert-dialog-8" opened>
+<Scene name="alert-dialog-16" opened>
 
-### Type the name first
+### Move to the trash
 
-The red button stays `disabled` until the [input](/docs/input) holds the name of the site. The field is empty again each time the dialog opens.
+The tickets can come back, so the main button is Cobalt and not red. The last day to restore them is part of `AlertDialogDescription`, so screen readers say it too.
 
 </Scene>
 
-<Scene name="alert-dialog-9" opened>
+<Scene name="alert-dialog-18" opened>
 
-### Hand over the jobs
+### Still there?
 
-Every job has a [select](/docs/select) with the people who can take it. The choice is made before the answer, in the same place.
+The ring and the number count down once the dialog has the focus. At zero the words change in place, and both buttons stay where they are.
+
+</Scene>
+
+</Task>
+
+<Task title="Weigh up" about="What the answer costs, changes or stops">
+
+<Scene name="alert-dialog-13" opened>
+
+### Someone changed it
+
+A small [table](/docs/table) puts both versions side by side. Keep Tim’s version comes first in the code and last in the row, with `order-1`.
+
+</Scene>
+
+<Scene name="alert-dialog-15" opened>
+
+### Approve over the limit
+
+A [meter](/docs/meter) shows how far the price runs past the mark. The [badge](/docs/badge) says the same in numbers.
+
+</Scene>
+
+<Scene name="alert-dialog-17" wide opened>
+
+### Cut the link
+
+What stops stands next to what stays, so nobody has to guess. The drawing is there for the eye only, and very narrow phones leave it out.
 
 </Scene>
 
@@ -53,12 +83,42 @@ The list shows what the answer touches. A [badge](/docs/badge) marks the device 
 
 </Scene>
 
-<Scene name="alert-dialog-12" wide opened>
+</Task>
+
+<Task title="Check first" about="One more step before the answer">
+
+<Scene name="alert-dialog-14" opened>
+
+### Power off a rack
+
+The [checkbox](/docs/checkbox) is `required` and starts empty. Power off stays active, and a press without the tick shows what is missing.
+
+</Scene>
+
+<Scene name="alert-dialog-8" opened>
+
+### Type the name first
+
+The red button stays `disabled` until the [input](/docs/input) holds the name of the site. The field is empty again each time the dialog opens.
+
+</Scene>
+
+<Scene name="alert-dialog-9" opened>
+
+### Hand over the jobs
+
+Every job has a [select](/docs/select) with the people who can take it. The choice is made before the answer, in the same place.
+
+</Scene>
+
+<Scene name="alert-dialog-12" opened>
 
 ### Say why first
 
 A [radio group](/docs/radio-group) starts without a choice. `disabled` on the main button goes away once a reason is picked.
 
 </Scene>
+
+</Task>
 
 </Scenes>

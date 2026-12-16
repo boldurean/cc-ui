@@ -75,7 +75,7 @@ export function Avatar21() {
           <SelectPopup
             align="end"
             alignItemWithTrigger={false}
-            className="w-70 max-w-(--available-width) [--avatar-size:--spacing(6)]"
+            className="w-70 [--avatar-size:--spacing(6)]"
           >
             {personIds.map((id) => (
               <SelectItem className="py-1.5" key={id} value={id}>

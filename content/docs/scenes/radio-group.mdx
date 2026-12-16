@@ -5,7 +5,7 @@ description: Radio group at work, in small pieces of real screens that are ready
 
 <Scenes>
 
-<Task title="Decide" about="One way out of a few">
+<Task title="Plan" about="When it happens and who does it">
 
 <Scene name="radio-group-10">
 
@@ -14,6 +14,34 @@ description: Radio group at work, in small pieces of real screens that are ready
 The plainest case: a `RadioGroup` with a `Label` around each `Radio`. The line below follows `value` and says when the next test runs.
 
 </Scene>
+
+<Scene name="radio-group-21">
+
+### Visit slot
+
+A full slot stays in the list with `disabled` and a [badge](/docs/badge) that says why. The button names the hour people book.
+
+</Scene>
+
+<Scene name="radio-group-14">
+
+### Who takes the job
+
+Each person is a tile with an [avatar](/docs/avatar). The lines below say when the chosen one is free and who gets a message.
+
+</Scene>
+
+<Scene name="radio-group-23">
+
+### One check or many
+
+The line under each answer says which days it means. The button follows `value` and counts the checks that move.
+
+</Scene>
+
+</Task>
+
+<Task title="Order" about="What to buy, at what price and for which place">
 
 <Scene name="radio-group-11">
 
@@ -31,6 +59,14 @@ Four tiles in a grid. `has-data-checked` on the `Label` draws the border of the 
 
 </Scene>
 
+<Scene name="radio-group-19">
+
+### Warranty length
+
+Each answer shows its years as a bar, so people compare them at a glance. The bar lies inside the `Label` and can be pressed too.
+
+</Scene>
+
 <Scene name="radio-group-15">
 
 ### Where to send
@@ -41,21 +77,41 @@ Only the chosen address can be edited. The same [dialog](/docs/dialog) adds a ne
 
 </Task>
 
-<Task title="Set" about="How a thing should work from now on">
+<Task title="Report" about="What happened, and how bad it is">
+
+<Scene name="radio-group-20" wide>
+
+### How bad is it
+
+Three tiles from low to outage, each with a word next to its color. The line below says who hears about it before people send it.
+
+</Scene>
+
+<Scene name="radio-group-18">
+
+### How it was solved
+
+The last answer needs one more detail, so a [field](/docs/field) opens right under it. The line below shows the title of the ticket people typed.
+
+</Scene>
+
+<Scene name="radio-group-17">
+
+### Did it all arrive
+
+When some are missing, a [textarea](/docs/textarea) opens for the list. Send waits until there are words in it.
+
+</Scene>
+
+</Task>
+
+<Task title="Decide" about="How to go on, and who may do what">
 
 <Scene name="radio-group-12">
 
 ### How to count
 
 Each row of the [frame](/docs/frame) has a small drawing that explains the choice. It takes the main color with `group-has-data-checked`.
-
-</Scene>
-
-<Scene name="radio-group-14">
-
-### Who takes the job
-
-Each person is a tile with an [avatar](/docs/avatar). The lines below say when the chosen one is free and who gets a message.
 
 </Scene>
 
@@ -67,11 +123,11 @@ One `RadioGroup` per row of the [table](/docs/table), each with its own `aria-la
 
 </Scene>
 
-<Scene name="radio-group-17">
+<Scene name="radio-group-22" wide>
 
-### Did it all arrive
+### Two versions
 
-When some are missing, a [textarea](/docs/textarea) opens for the list. Send waits until there are words in it.
+Both texts stand side by side inside a `Label`. What they share is gray and what differs is dark, so people read only that.
 
 </Scene>
 

@@ -15,14 +15,6 @@ Pass a plain list of words to `items` and the field filters it. `startAddon={nul
 
 </Scene>
 
-<Scene name="command-3">
-
-### Go to a page
-
-Two `CommandGroup` parts split the last pages from the rest. A page you open moves to the top, and Clear empties that list.
-
-</Scene>
-
 <Scene name="command-4">
 
 ### Find an order
@@ -31,11 +23,27 @@ Two `CommandGroup` parts split the last pages from the rest. A page you open mov
 
 </Scene>
 
+<Scene name="command-10" wide>
+
+### Find a device
+
+`onItemHighlighted` fills the card on the right, so people read the facts before they open anything. ⌘C in the field copies the serial number.
+
+</Scene>
+
 <Scene name="command-8">
 
 ### A scanned code
 
 With `mode="none"` the code in the field does not filter the actions. The part it finds sits on top of them.
+
+</Scene>
+
+<Scene name="command-12">
+
+### Still looking
+
+Our own stock answers at once. The [loader](/docs/paper-loader) stands where the parts of the supplier come, under their label.
 
 </Scene>
 
@@ -49,7 +57,23 @@ An [empty state](/docs/empty) says what was searched. The list below it holds tw
 
 </Task>
 
-<Task title="Act" about="Do something without leaving the keyboard">
+<Task title="Pick" about="Choose a page, a person or a day">
+
+<Scene name="command-3">
+
+### Go to a page
+
+Two `CommandGroup` parts split the last pages from the rest. A page you open moves to the top, and Clear empties that list.
+
+</Scene>
+
+<Scene name="command-11">
+
+### Start before you type
+
+An empty field shows the last two orders or tickets and two actions. `filteredItems` swaps them for the matches with the first letter.
+
+</Scene>
 
 <Scene name="command-5">
 
@@ -59,11 +83,11 @@ Each `CommandItem` holds an [avatar](/docs/avatar) and the work of the day. The 
 
 </Scene>
 
-<Scene name="command-6">
+<Scene name="command-14">
 
-### What to do with one order
+### Pick a site and a date
 
-The number of the order sits in `startAddon`. `CommandShortcut` shows the keys, and they work while the field has the focus.
+The site of the first step sits in the field as a [badge](/docs/badge) that people press to go back. The last row opens a [calendar](/docs/calendar).
 
 </Scene>
 
@@ -72,6 +96,34 @@ The number of the order sits in `startAddon`. `CommandShortcut` shows the keys, 
 ### One step deeper
 
 Each step is its own `Command`, with a [button](/docs/button) in the field to go back. `onItemHighlighted` tells what happens before you pick.
+
+</Scene>
+
+</Task>
+
+<Task title="Act" about="Do something without leaving the keyboard">
+
+<Scene name="command-6">
+
+### What to do with one order
+
+The number of the order sits in `startAddon`. `CommandShortcut` shows the keys, and they work while the field has the focus.
+
+</Scene>
+
+<Scene name="command-13">
+
+### Change a setting
+
+Each `CommandItem` is the control, and its [switch](/docs/switch) only shows the state. Enter turns it on or off, and the list stays open.
+
+</Scene>
+
+<Scene name="command-15" wide>
+
+### Add parts with a number
+
+The field reads a number and a name at once. `onItemHighlighted` tells the footer what the order costs after Enter.
 
 </Scene>
 

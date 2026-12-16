@@ -5,6 +5,8 @@ description: Tabs at work, in small pieces of real screens that are ready to cop
 
 <Scenes>
 
+<Task title="Switch a view" about="The same thing by time, by size or by way">
+
 <Scene name="tabs-18">
 
 ### The plainest tabs
@@ -13,35 +15,19 @@ The default `TabsList` has a gray track, `variant="underline"` has a line. Use t
 
 </Scene>
 
-<Scene name="tabs-19">
+<Scene name="tabs-25">
 
-### Orders by state
+### Day, week or month
 
-Each `TabsTab` holds a [badge](/docs/badge) with a count. The list takes the full width of the [frame](/docs/frame) with `className="min-w-full"`, and the sum below belongs to the open tab.
-
-</Scene>
-
-<Scene name="tabs-20">
-
-### One site
-
-The underline stands on the border between the header and the list. Every `TabsPanel` has the same row height, so the card keeps its size.
+Each `TabsPanel` has its own sum and its own bars at one height. The last bar still grows, so it is the only blue one.
 
 </Scene>
 
-<Scene name="tabs-21">
+<Scene name="tabs-29">
 
-### Settings
+### Compare two servers
 
-With `orientation="vertical"` the tabs stand on the left, and on a phone they move to the top. `keepMounted` on every `TabsPanel` keeps what you typed when you switch.
-
-</Scene>
-
-<Scene name="tabs-22">
-
-### In a card
-
-The tabs come right after the `CardHeader`, so the [card](/docs/card) keeps one title for all of them. The footer stays the same on every tab.
+Both panels have the same lines in the same place, so people see what changes as they switch. `value` tells the footer which server the button adds.
 
 </Scene>
 
@@ -53,6 +39,78 @@ Three ways to do one job, so they fit on a track in a [card](/docs/card). `value
 
 </Scene>
 
+</Task>
+
+<Task title="Look inside" about="One order, one site or one switch in parts">
+
+<Scene name="tabs-20">
+
+### One site
+
+The underline stands on the border between the header and the list. Every `TabsPanel` has the same row height, so the card keeps its size.
+
+</Scene>
+
+<Scene name="tabs-22">
+
+### In a card
+
+The tabs come right after the `CardHeader`, so the [card](/docs/card) keeps one title for all of them. The footer stays the same on every tab.
+
+</Scene>
+
+<Scene name="tabs-27">
+
+### A tab with nothing yet
+
+The invoice comes after the delivery. Its tab stays in place and opens, and an [empty state](/docs/empty) in the panel says when there is something to read.
+
+</Scene>
+
+<Scene name="tabs-21">
+
+### Settings
+
+With `orientation="vertical"` the tabs stand on the left, and on a phone they move to the top. `keepMounted` on every `TabsPanel` keeps what you typed when you switch.
+
+</Scene>
+
+<Scene name="tabs-26" wide>
+
+### Tab with a warning
+
+An `error` [badge](/docs/badge) in the `TabsTab` counts the ports with no link, and an [alert](/docs/alert) in the panel names them. Press Test again and both follow.
+
+</Scene>
+
+</Task>
+
+<Task title="Find and open" about="A long list in a few short ones">
+
+<Scene name="tabs-19">
+
+### Orders by state
+
+Each `TabsTab` holds a [badge](/docs/badge) with a count. The list takes the full width of the [frame](/docs/frame) with `className="min-w-full"`, and the sum below belongs to the open tab.
+
+</Scene>
+
+<Scene name="tabs-30">
+
+### Tickets by site
+
+Four tabs fit a narrow [frame](/docs/frame) with `size="sm"`. A site with no tickets keeps its tab and has no count.
+
+</Scene>
+
+<Scene name="tabs-28" wide>
+
+### Filter a log
+
+A `TabsList` with `size="sm"` fits the title bar of a [frame](/docs/frame). Every panel has a search of its own, so a word typed in one tab hides nothing in another.
+
+</Scene>
+
 <Scene name="tabs-24" wide>
 
 ### Tabs you can close
@@ -60,5 +118,7 @@ Three ways to do one job, so they fit on a track in a [card](/docs/card). `value
 `value` and the list of open orders live in state. Close a tab with its cross or with the Delete key, and its neighbor opens. The plus brings the next order.
 
 </Scene>
+
+</Task>
 
 </Scenes>
