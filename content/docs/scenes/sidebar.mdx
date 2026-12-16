@@ -15,14 +15,6 @@ One `SidebarMenuButton` per page. `isActive` puts the page people are on onto a 
 
 </Scene>
 
-<Scene name="sidebar-2">
-
-### Counts where work waits
-
-`SidebarMenuBadge` holds a [badge](/docs/badge) at the end of the row. Only rows with waiting work have one.
-
-</Scene>
-
 <Scene name="sidebar-3">
 
 ### Two levels
@@ -39,6 +31,14 @@ An [input group](/docs/input-group) in `SidebarHeader` filters the pages while p
 
 </Scene>
 
+<Scene name="sidebar-11">
+
+### Pinned and recent
+
+`SidebarMenuAction` pins a page to the top list. The pin takes the place of the time when people point at a row.
+
+</Scene>
+
 <Scene name="sidebar-9" wide>
 
 ### My own pages
@@ -49,7 +49,43 @@ An [input group](/docs/input-group) in `SidebarHeader` filters the pages while p
 
 </Task>
 
-<Task title="Change the place" about="Another site, another person, or the settings">
+<Task title="See the state" about="Waiting work, trouble, a lock, and who is signed in">
+
+<Scene name="sidebar-2">
+
+### Counts where work waits
+
+`SidebarMenuBadge` holds a [badge](/docs/badge) at the end of the row. Only rows with waiting work have one.
+
+</Scene>
+
+<Scene name="sidebar-13">
+
+### Alert at the bottom
+
+`SidebarFooter` keeps an [alert](/docs/alert) in view on every page. Details open right there, and Hide takes it away.
+
+</Scene>
+
+<Scene name="sidebar-12">
+
+### A locked page
+
+The row stays in the menu, with a lock. A [popover](/docs/popover) with `tooltipStyle` says who to ask, also on a touch screen.
+
+</Scene>
+
+<Scene name="sidebar-6">
+
+### Who is signed in
+
+`SidebarFooter` keeps the person at the bottom. Their [menu](/docs/menu) opens upward with `side="top"`.
+
+</Scene>
+
+</Task>
+
+<Task title="Change the place" about="Another site, another area, or the settings">
 
 <Scene name="sidebar-4">
 
@@ -59,11 +95,11 @@ The row at the top has `size="lg"` and opens a [menu](/docs/menu) with the sites
 
 </Scene>
 
-<Scene name="sidebar-6">
+<Scene name="sidebar-14">
 
-### Who is signed in
+### Switch the area
 
-`SidebarFooter` keeps the person at the bottom. Their [menu](/docs/menu) opens upward with `side="top"`.
+[Tabs](/docs/tabs) in `SidebarHeader` swap the whole menu. A closed area shows how much waits there.
 
 </Scene>
 
@@ -79,11 +115,19 @@ The settings replace the main menu. The first row leads back, and each menu reme
 
 <Task title="Save room" about="Less menu, more page">
 
-<Scene name="sidebar-5">
+<Scene name="sidebar-5" wide>
 
 ### Folded to icons
 
 `tooltip` names a row while only its icon shows. The button at the top unfolds the menu.
+
+</Scene>
+
+<Scene name="sidebar-15">
+
+### A rail and a list
+
+Only the icons of the menu stay, and `tooltip` names them. The list of the open page stands right next to them.
 
 </Scene>
 
@@ -92,6 +136,14 @@ The settings replace the main menu. The first row leads back, and each menu reme
 ### On a phone
 
 The menu lies over the dimmed page and its rows are 44 px tall. Picking a page closes it.
+
+</Scene>
+
+<Scene name="sidebar-16" wide>
+
+### Details on the right
+
+`SidebarHeader`, `SidebarContent` and `SidebarFooter` also hold the details of a row. They sit in an `aside`, since this is no menu.
 
 </Scene>
 
