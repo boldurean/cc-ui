@@ -17,6 +17,7 @@ import {
   componentDescription,
   componentTitle,
   pageTitle,
+  pictureMeta,
   shareMeta,
   siteDescription,
   siteName,
@@ -160,6 +161,9 @@ const searchMeta = ({ slug, title, description, url, inScenes, guide }: PageData
     : { title: pageTitle(title), description, path: url };
 };
 
+const linkPicture = ({ slug, guide }: PageData) =>
+  sceneCount(slug) > 0 ? pictureMeta({ slug, title: guide.title }) : [];
+
 const crumbsOf = ({ url, guide, inScenes }: PageData) =>
   breadcrumbs([
     { name: siteName, path: '/docs' },
@@ -187,7 +191,7 @@ export const Route = createFileRoute('/docs/$')({
   head: ({ loaderData }) =>
     loaderData
       ? {
-          meta: shareMeta(searchMeta(loaderData)),
+          meta: [...shareMeta(searchMeta(loaderData)), ...linkPicture(loaderData)],
           links: [{ rel: 'canonical', href: absoluteUrl(loaderData.url) }],
           scripts: [crumbsOf(loaderData)],
         }
