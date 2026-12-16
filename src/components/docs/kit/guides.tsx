@@ -47,11 +47,11 @@ const Verdict = ({
   const { label, mark } = verdicts[kind];
 
   return (
-    <figure className="m-0 flex flex-col items-center gap-3.5">
+    <figure className="m-0 flex min-w-0 flex-col items-center gap-3.5">
       <div className="flex w-full flex-1 rounded-xl bg-muted p-1">
         <div
           className={cn(
-            'flex w-full flex-wrap items-end gap-2 rounded-lg border bg-background bg-clip-padding p-6',
+            'flex w-full flex-wrap items-end gap-2 rounded-lg border bg-background bg-clip-padding p-6 max-sm:px-4',
             alignments[align]
           )}
         >
