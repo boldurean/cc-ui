@@ -6,6 +6,7 @@ import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import { CheckboxGroup } from '@/registry/default/ui/checkbox-group';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import { Label } from '@/registry/default/ui/label';
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from '@/registry/default/ui/popover';
@@ -87,18 +88,20 @@ export function Popover9() {
 
   return (
     <div className="flex w-full max-w-82 flex-col gap-2">
-      <div className="flex gap-2">
-        <InputGroup>
-          <InputGroupAddon>
-            <SearchIcon aria-hidden="true" />
-          </InputGroupAddon>
-          <InputGroupInput
-            aria-label="Find an order"
-            onChange={(event) => setWords(event.target.value)}
-            placeholder="Find an order"
-            value={words}
-          />
-        </InputGroup>
+      <div className="flex items-end gap-2">
+        <Field className="min-w-0 flex-1">
+          <FieldLabel>Find an order</FieldLabel>
+          <InputGroup>
+            <InputGroupAddon>
+              <SearchIcon aria-hidden="true" />
+            </InputGroupAddon>
+            <InputGroupInput
+              onChange={(event) => setWords(event.target.value)}
+              placeholder="e.g. PO-48213"
+              value={words}
+            />
+          </InputGroup>
+        </Field>
         <Popover>
           <PopoverTrigger
             aria-label={count > 0 ? `Filter, ${count} on` : 'Filter'}

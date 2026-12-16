@@ -30,7 +30,7 @@ const Channel = ({ channel: { name, when, Icon }, on, onChange }: ChannelProps) 
 );
 
 export function Switch8() {
-  const [chosen, setChosen] = useState(['app', 'email']);
+  const [chosen, setChosen] = useState(['app']);
 
   return (
     <Frame className="w-full max-w-82">

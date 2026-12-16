@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
-import { Loader } from '@/registry/default/ui/loader';
 
 const readings = [
   [
@@ -37,10 +36,11 @@ export function Loader7() {
     <Frame className="w-full max-w-md">
       <FrameHeader className="h-12 flex-row items-center gap-2.5 py-0 ps-4 pe-2">
         <FrameTitle>Temperature</FrameTitle>
-        {waiting && <Loader label="Asking the sensors" size="compact" />}
+        <output className="sr-only">{waiting ? 'Asking the sensors' : ''}</output>
         <Button
           className="ms-auto"
-          disabled={waiting}
+          focusableWhenDisabled
+          loading={waiting}
           onClick={() => setWaiting(true)}
           size="sm"
           variant="outline"

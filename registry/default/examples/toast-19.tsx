@@ -1,7 +1,6 @@
 'use client';
 
-import { CheckIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
   Frame,
@@ -13,65 +12,71 @@ import {
 import { toastManager } from '@/registry/default/ui/toast';
 
 const deliveries = [
-  { city: 'Dublin', time: '13:30', boxes: 20, signer: 'Vasilii Boldurean' },
-  { city: 'Galway', time: '11:15', boxes: 6, signer: 'Anton Klymko' },
-  { city: 'Cork', time: '9:40', boxes: 14, signer: 'Tim Collins' },
+  { city: 'Dublin', time: '13:30', boxes: 20 },
+  { city: 'Galway', time: '11:15', boxes: 6 },
+  { city: 'Cork', time: '9:40', boxes: 14 },
 ];
 
 type Delivery = (typeof deliveries)[number];
 
 const total = deliveries.reduce((sum, { boxes }) => sum + boxes, 0);
+const pause = 1000;
 
-const showDelivery = ({ city, time, boxes, signer }: Delivery) =>
+const showDelivery = ({ city, time, boxes }: Delivery) =>
   toastManager.add({
     id: `delivery-${city}`,
     type: 'success',
     title: `${boxes} boxes are in ${city}`,
-    description: `${signer} signed at ${time}`,
+    description: `Planned for ${time}`,
   });
 
-const DeliveryRow = ({ city, time, boxes, signed }: Delivery & { signed: boolean }) => (
+// One truck arrives after the other, the earliest first.
+const useArrivals = () => {
+  const [onTheWay, setOnTheWay] = useState<Delivery[]>([]);
+
+  useEffect(() => {
+    const next = onTheWay.at(0);
+    if (next === undefined) return undefined;
+
+    const timer = setTimeout(() => {
+      showDelivery(next);
+      setOnTheWay(onTheWay.slice(1));
+    }, pause);
+
+    return () => clearTimeout(timer);
+  }, [onTheWay]);
+
+  return () => setOnTheWay(deliveries.toReversed());
+};
+
+const DeliveryRow = ({ city, time, boxes }: Delivery) => (
   <li className="flex items-center gap-3 border-t px-4 py-3 text-sm first:border-t-0">
     <span className="w-12 text-muted-foreground tabular-nums">{time}</span>
     <span className="flex-1 font-medium">{city}</span>
-    {signed ? (
-      <>
-        <CheckIcon aria-hidden="true" className="size-4 text-success-foreground" />
-        <span className="sr-only">Signed</span>
-      </>
-    ) : null}
     <span className="text-muted-foreground tabular-nums">{boxes} boxes</span>
   </li>
 );
 
 export function Toast19() {
-  const [signed, setSigned] = useState(false);
-
-  // The oldest first, so the newest ends up in front of the stack.
-  const checkAgain = () => {
-    setSigned(true);
-    deliveries.toReversed().forEach(showDelivery);
-  };
+  const sendTrucks = useArrivals();
 
   return (
     <Frame className="w-full max-w-md">
       <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">
-        <FrameTitle>Deliveries today</FrameTitle>
+        <FrameTitle>Plan for today</FrameTitle>
         <p className="text-muted-foreground text-sm">{total} boxes</p>
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
         <ul>
           {deliveries.map((delivery) => (
-            <DeliveryRow key={delivery.city} {...delivery} signed={signed} />
+            <DeliveryRow key={delivery.city} {...delivery} />
           ))}
         </ul>
       </FramePanel>
       <FrameFooter className="flex items-center justify-between gap-4 ps-4 pe-1 pt-2 pb-1">
-        <p aria-live="polite" className="text-muted-foreground text-sm">
-          {signed ? `All ${deliveries.length} are in` : `${deliveries.length} on the way`}
-        </p>
-        <Button onClick={checkAgain} variant="outline">
-          Check again
+        <p className="text-muted-foreground text-sm">You hear when one is in</p>
+        <Button onClick={sendTrucks} variant="outline">
+          Send the trucks
         </Button>
       </FrameFooter>
     </Frame>

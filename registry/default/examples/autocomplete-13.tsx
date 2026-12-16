@@ -17,14 +17,14 @@ import { Form } from '@/registry/default/ui/form';
 const items = [
   { label: 'Apple', value: 'apple' },
   { label: 'Banana', value: 'banana' },
-  { label: 'Orange', value: 'orange' },
   { label: 'Grape', value: 'grape' },
-  { label: 'Strawberry', value: 'strawberry' },
-  { label: 'Mango', value: 'mango' },
-  { label: 'Pineapple', value: 'pineapple' },
   { label: 'Kiwi', value: 'kiwi' },
+  { label: 'Mango', value: 'mango' },
+  { label: 'Orange', value: 'orange' },
   { label: 'Peach', value: 'peach' },
   { label: 'Pear', value: 'pear' },
+  { label: 'Pineapple', value: 'pineapple' },
+  { label: 'Strawberry', value: 'strawberry' },
 ];
 
 export function Autocomplete13() {
@@ -38,17 +38,17 @@ export function Autocomplete13() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
-    alert(`Favorite item: ${itemValue || ''}`);
+    alert(`Favorite fruit: ${itemValue || ''}`);
   };
 
   return (
     <Form className="flex w-full max-w-64 flex-col gap-4" onSubmit={onSubmit}>
       <Field name="item">
-        <FieldLabel>Favorite item</FieldLabel>
+        <FieldLabel>Favorite fruit</FieldLabel>
         <Autocomplete items={items} required>
-          <AutocompleteInput placeholder="Search items…" />
+          <AutocompleteInput placeholder="e.g. Mango" />
           <AutocompletePopup>
-            <AutocompleteEmpty>No items found.</AutocompleteEmpty>
+            <AutocompleteEmpty>No fruits match.</AutocompleteEmpty>
             <AutocompleteList>
               {(item) => (
                 <AutocompleteItem key={item.value} value={item}>
@@ -58,10 +58,10 @@ export function Autocomplete13() {
             </AutocompleteList>
           </AutocompletePopup>
         </Autocomplete>
-        <FieldError>Please select a item.</FieldError>
+        <FieldError>Type a fruit.</FieldError>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Save choice
       </Button>
     </Form>
   );

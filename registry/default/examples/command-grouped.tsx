@@ -37,7 +37,11 @@ const groupedItems: Group[] = [
 export const CommandGrouped = () => (
   <div className="w-full max-w-sm">
     <Command items={groupedItems}>
-      <CommandInput autoFocus={false} placeholder="Search…" />
+      <CommandInput
+        aria-label="Search apps and commands"
+        autoFocus={false}
+        placeholder="Search for apps and commands…"
+      />
       <CommandEmpty>No results found.</CommandEmpty>
       <CommandList>
         {(group: Group, index: number) => (

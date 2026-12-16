@@ -1,18 +1,18 @@
 import { BoldIcon, ItalicIcon, UnderlineIcon } from 'lucide-react';
-import { Toggle } from '@/registry/default/ui/toggle';
+import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 
 export function Toggle7() {
   return (
-    <div className="flex items-center gap-1">
-      <Toggle aria-label="Toggle bold" variant="outline">
+    <ToggleGroup aria-label="Text style" defaultValue={['bold']} multiple>
+      <ToggleGroupItem aria-label="Bold" value="bold">
         <BoldIcon />
-      </Toggle>
-      <Toggle aria-label="Toggle italic" variant="outline">
+      </ToggleGroupItem>
+      <ToggleGroupItem aria-label="Italic" value="italic">
         <ItalicIcon />
-      </Toggle>
-      <Toggle aria-label="Toggle underline" variant="outline">
+      </ToggleGroupItem>
+      <ToggleGroupItem aria-label="Underline" value="underline">
         <UnderlineIcon />
-      </Toggle>
-    </div>
+      </ToggleGroupItem>
+    </ToggleGroup>
   );
 }

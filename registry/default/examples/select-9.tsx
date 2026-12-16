@@ -1,6 +1,7 @@
 'use client';
 
 import { Code2Icon, GlobeIcon, LayersIcon, ZapIcon } from 'lucide-react';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   Select,
   SelectItem,
@@ -18,27 +19,30 @@ const items = [
 
 export function Select9() {
   return (
-    <Select defaultValue={items[0]} itemToStringValue={(item) => item.value}>
-      <SelectTrigger aria-label="Select category">
-        <SelectValue>
-          {(item) => (
-            <span className="flex items-center gap-2">
-              <item.icon />
-              <span className="truncate">{item.label}</span>
-            </span>
-          )}
-        </SelectValue>
-      </SelectTrigger>
-      <SelectPopup>
-        {items.map((item) => (
-          <SelectItem key={item.value} value={item}>
-            <span className="flex items-center gap-2">
-              <item.icon />
-              <span className="truncate">{item.label}</span>
-            </span>
-          </SelectItem>
-        ))}
-      </SelectPopup>
-    </Select>
+    <Field>
+      <FieldLabel>Category</FieldLabel>
+      <Select defaultValue={items[0]} itemToStringValue={(item) => item.value}>
+        <SelectTrigger>
+          <SelectValue>
+            {(item) => (
+              <span className="flex items-center gap-2">
+                <item.icon />
+                <span className="truncate">{item.label}</span>
+              </span>
+            )}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectPopup>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item}>
+              <span className="flex items-center gap-2">
+                <item.icon />
+                <span className="truncate">{item.label}</span>
+              </span>
+            </SelectItem>
+          ))}
+        </SelectPopup>
+      </Select>
+    </Field>
   );
 }

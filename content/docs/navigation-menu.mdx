@@ -24,7 +24,7 @@ People meet navigation menus at the top of a site or an app: Orders, Help, Statu
 
 **Mark the page people are on.** Set `active` on the link to the current page. It turns Cobalt and tells a screen reader it is the current page.
 
-**Show a different menu on phones.** A row of headings with panels needs a wide screen and a pointer. Below 800 px, put the same links in a [drawer](/docs/drawer) behind a menu button.
+**Show a different menu on phones.** A row of headings with panels needs a wide screen and a pointer. Below 800 px, put the same links behind a menu button, in a [drawer](/docs/drawer) or in a list that opens in place.
 
 ## Content
 
@@ -32,7 +32,7 @@ People meet navigation menus at the top of a site or an app: Orders, Help, Statu
 
 **Give each link a title and one line.** Track an order: See where a parcel is right now. The line helps people pick between links that sound alike.
 
-**Keep link titles as names, not actions.** Order history, Invoices. The panel is a map of places, so it reads as a list of places.
+**Keep link titles short.** A name such as Invoices, or a short action such as Track an order. Either way the link opens a page and runs nothing in place.
 
 ## Behavior
 
@@ -336,7 +336,7 @@ The panel. Renders the portal, the positioner with the gap bridge, the Base UI `
       name: 'side',
       type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
       default: "'bottom'",
-      description: 'The side of the trigger the panel opens on. Right for a submenu.',
+      description: 'The side of the trigger the panel opens on.',
     },
     {
       name: 'align',
@@ -409,12 +409,6 @@ Where the open content shows. Renders the Base UI `NavigationMenu.Viewport`. Use
 A function that returns the classes of a trigger, merged with yours. Pass it to a `NavigationMenuLink` that sits in the bar, so it looks like the headings around it.
 
 ## Examples
-
-### Nested submenus
-
-Open Orders, then rest on Help with orders. A second navigation menu sits in the first panel, in a vertical list, and its panel opens to the right. Keep it to one extra level.
-
-<Example name="navigation-menu-2" />
 
 ### Nested inline submenus
 

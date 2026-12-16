@@ -14,7 +14,7 @@ export function Drawer20() {
   return (
     <Drawer>
       <DrawerTrigger render={<Button variant="outline" />}>Call Tim…</DrawerTrigger>
-      <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar variant="inset">
+      <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar showCloseButton variant="inset">
         <DrawerHeader>
           <DrawerTitle>Call Tim now?</DrawerTitle>
           <DrawerDescription>

@@ -18,15 +18,17 @@ import { Label } from '@/registry/default/ui/label';
 type Tag = { id: string; label: string; isNew?: boolean };
 
 const startingTags: Tag[] = [
-  { id: 'urgent', label: 'Urgent' },
   { id: 'fragile', label: 'Fragile' },
-  { id: 'return', label: 'Return' },
   { id: 'gift', label: 'Gift' },
+  { id: 'return', label: 'Return' },
+  { id: 'urgent', label: 'Urgent' },
 ];
 
 const toId = (label: string) => label.trim().toLowerCase().replaceAll(/\s+/g, '-');
 
 const sameLabel = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+const fromAToZ = (a: Tag, b: Tag) => a.label.localeCompare(b.label);
 
 const TagOption = ({ tag }: { tag: Tag }) =>
   tag.isNew === true ? (
@@ -53,7 +55,7 @@ export const Combobox21 = () => {
     const created = next
       .filter((tag) => tag.isNew === true)
       .map(({ label }) => ({ id: toId(label), label }));
-    setTags((current) => [...current, ...created]);
+    setTags((current) => [...current, ...created].toSorted(fromAToZ));
     setSelected([...next.filter((tag) => tag.isNew !== true), ...created]);
     setQuery('');
   };
@@ -69,7 +71,7 @@ export const Combobox21 = () => {
       onValueChange={choose}
       value={selected}
     >
-      <div className="flex w-72 flex-col items-start gap-2">
+      <div className="flex w-72 max-w-full flex-col items-start gap-2">
         <Label htmlFor={id}>Tags</Label>
         <ComboboxChips>
           <ComboboxValue>
@@ -82,7 +84,7 @@ export const Combobox21 = () => {
                 ))}
                 <ComboboxChipsInput
                   id={id}
-                  placeholder={value.length > 0 ? undefined : 'Add a tag…'}
+                  placeholder={value.length > 0 ? undefined : 'e.g. Fragile'}
                 />
               </>
             )}

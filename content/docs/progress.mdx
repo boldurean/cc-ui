@@ -20,11 +20,11 @@ People meet progress bars while a task runs that takes more than a moment, such 
 - **Track.** The whole task, from start to finish.
 - **Indicator.** The filled part of the track. It grows as the task runs.
 
-Pass no children and the progress bar draws the track and the indicator alone.
+Pass no children and the progress bar draws the track and the indicator alone. Then give it a name with `aria-label`.
 
 ## Best practices
 
-**Use a progress bar for a task you can measure.** People wait more calmly when they see how much is left. When you know the number of rows or bytes, show it with a progress bar. When you don't, a [spinner](/docs/spinner) says that work is running without promising an end.
+**Use a progress bar for a task you can measure.** People wait more calmly when they see how much is left. When you know the number of rows or bytes, show it with a progress bar. When you don't, a [spinner](/docs/spinner) says that work is running without promising an end. Only when that work is the main thing on the page, such as a search for printers, can a moving bar without a number take the place of the spinner.
 
 **Use a meter for a level.** A progress bar only moves forward, towards done. A value that can go up and down, such as storage used, belongs in a [meter](/docs/meter).
 
@@ -243,7 +243,7 @@ The Base UI `Progress` namespace, for parts this file does not wrap.
 
 ### Formatted value
 
-`ProgressValue` takes a function, so the upload reads 502 / 512 instead of 98%.
+`ProgressValue` takes a function, so the upload reads 502 / 512 MB instead of 98%.
 
 <Example name="progress-3" />
 

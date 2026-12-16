@@ -40,10 +40,7 @@ export function Field9() {
                     {item.label}
                   </ComboboxChip>
                 ))}
-                <ComboboxChipsInput
-                  aria-label="Select items"
-                  placeholder={value.length > 0 ? undefined : 'Select items…'}
-                />
+                <ComboboxChipsInput placeholder={value.length > 0 ? undefined : 'e.g. Mango'} />
               </>
             )}
           </ComboboxValue>
@@ -59,7 +56,7 @@ export function Field9() {
           </ComboboxList>
         </ComboboxPopup>
       </Combobox>
-      <FieldDescription>Select multiple items.</FieldDescription>
+      <FieldDescription>Pick as many as you like</FieldDescription>
     </Field>
   );
 }

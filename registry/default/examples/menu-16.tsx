@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
   Menu,
+  MenuCheckboxItem,
   MenuGroup,
   MenuGroupLabel,
   MenuItem,
@@ -53,17 +54,18 @@ const AccountMenu = ({ dark, onDark }: { dark: boolean; onDark: (dark: boolean) 
         <MenuSeparator />
         <MenuItem>
           <PencilIcon aria-hidden="true" />
-          Your details
+          Edit your details
         </MenuItem>
         <MenuItem>
           <BellIcon aria-hidden="true" />
           Email notices
         </MenuItem>
-        <MenuItem closeOnClick={false} onClick={() => onDark(!dark)}>
-          <MoonIcon aria-hidden="true" />
-          Dark colors
-          <span className="ms-auto text-muted-foreground">{dark ? 'On' : 'Off'}</span>
-        </MenuItem>
+        <MenuCheckboxItem checked={dark} onCheckedChange={onDark} variant="switch">
+          <span className="flex items-center gap-2">
+            <MoonIcon aria-hidden="true" className="-mx-0.5 opacity-80" />
+            Dark colors
+          </span>
+        </MenuCheckboxItem>
       </MenuGroup>
       <MenuSeparator />
       <MenuItem>

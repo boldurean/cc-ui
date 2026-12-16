@@ -1,6 +1,7 @@
 'use client';
 
 import { type FormEvent, type KeyboardEvent, useState } from 'react';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Frame, FrameFooter, FrameHeader, FramePanel } from '@/registry/default/ui/frame';
 import { Input } from '@/registry/default/ui/input';
 import { Kbd } from '@/registry/default/ui/kbd';
@@ -36,16 +37,20 @@ const NameField = ({ value, saved, onChange, onSave, onCancel }: NameFieldProps)
 
   return (
     <form onSubmit={save}>
-      <Input
-        aria-label="Name of the count"
-        autoComplete="off"
-        className={`font-bold text-xl sm:text-xl [&_input]:h-9.5 [&_input]:leading-9.5 ${saved ? plain : ''}`}
-        enterKeyHint="done"
-        maxLength={40}
-        onKeyDown={cancel}
-        onValueChange={onChange}
-        value={value}
-      />
+      <Field className="gap-1.5">
+        <FieldLabel className="px-3 font-normal text-muted-foreground text-xs/4 sm:text-xs/4">
+          Name of the count
+        </FieldLabel>
+        <Input
+          autoComplete="off"
+          className={`font-bold text-xl sm:text-xl [&_input]:h-9.5 [&_input]:leading-9.5 ${saved ? plain : ''}`}
+          enterKeyHint="done"
+          maxLength={40}
+          onKeyDown={cancel}
+          onValueChange={onChange}
+          value={value}
+        />
+      </Field>
     </form>
   );
 };
@@ -77,7 +82,6 @@ export function Input24() {
   return (
     <Frame className="@container w-full max-w-md">
       <FrameHeader className="gap-1.5 px-1 pt-3 pb-3">
-        <p className="px-3 text-muted-foreground text-xs">Stock counts</p>
         <NameField
           onCancel={() => setDraft(name)}
           onChange={setDraft}

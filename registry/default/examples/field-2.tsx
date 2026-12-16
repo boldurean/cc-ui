@@ -7,8 +7,8 @@ export function Field2() {
       <FieldLabel>
         Password <FieldRequired />
       </FieldLabel>
-      <Input placeholder="Enter password" required type="password" />
-      <FieldError>Please fill out this field.</FieldError>
+      <Input autoComplete="current-password" required type="password" />
+      <FieldError>Enter your password.</FieldError>
     </Field>
   );
 }

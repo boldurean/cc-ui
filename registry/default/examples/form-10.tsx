@@ -120,7 +120,7 @@ const Euros = ({ label, hint, value, onChange }: EurosProps) => (
       aria-label={label}
       inputMode="numeric"
       onChange={(event) => onChange(event.target.value.replaceAll(/\D/g, ''))}
-      placeholder={hint}
+      placeholder={`e.g. ${hint}`}
       value={value}
     />
   </InputGroup>
@@ -128,10 +128,10 @@ const Euros = ({ label, hint, value, onChange }: EurosProps) => (
 
 const TotalFilter = ({ filters, onChange }: FilterProps) => (
   <Fieldset className="flex min-w-0 flex-col gap-2">
-    <FieldsetLegend className="font-medium text-sm leading-4">Total</FieldsetLegend>
+    <FieldsetLegend className="font-medium text-sm leading-4">Total from – to</FieldsetLegend>
     <div className="flex items-center gap-2">
       <Euros
-        hint="From"
+        hint="200"
         label="Total from"
         onChange={(from) => onChange({ ...filters, from })}
         value={filters.from}
@@ -140,7 +140,7 @@ const TotalFilter = ({ filters, onChange }: FilterProps) => (
         –
       </span>
       <Euros
-        hint="To"
+        hint="900"
         label="Total to"
         onChange={(to) => onChange({ ...filters, to })}
         value={filters.to}

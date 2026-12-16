@@ -62,9 +62,8 @@ export function Calendar11() {
         <Calendar
           className="w-full [--cell-size:--spacing(8.5)]"
           classNames={{
-            day: 'py-0.5',
-            day_button:
-              'mx-auto flex-col text-sm in-data-disabled:no-underline sm:size-11 sm:gap-1',
+            day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5 sm:h-12',
+            day_button: 'mx-auto flex-col text-sm sm:size-11 sm:gap-1',
             month_grid: 'w-full',
             today: '*:after:bottom-0.5 sm:*:after:bottom-1',
           }}
@@ -72,7 +71,6 @@ export function Calendar11() {
           defaultMonth={day}
           disabled={[{ before: new Date(2026, 11, 1) }, isWeekend, ...holidays]}
           endMonth={new Date(2027, 0)}
-          fixedWeeks={false}
           labels={{
             labelDayButton: (date, ...rest) =>
               `${labelDayButton(date, ...rest)}, ${freeText(date)}`,

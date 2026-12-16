@@ -1,6 +1,7 @@
 import { FileTextIcon } from 'lucide-react';
 import {
   Breadcrumb,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -8,6 +9,7 @@ import {
   BreadcrumbSeparator,
 } from '@/registry/default/ui/breadcrumb';
 import { Button } from '@/registry/default/ui/button';
+import { Menu, MenuLinkItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
 const fileName = 'Packing list for 240 patch cables, Hartmann to Dublin.pdf';
 
@@ -21,15 +23,32 @@ const facts = [
 const cutMiddle = (name: string, start = 7, end = 10) =>
   name.length <= start + end ? name : `${name.slice(0, start)}…${name.slice(-end)}`;
 
+const FoldedStep = () => (
+  <Menu>
+    <MenuTrigger
+      aria-label="Show the step in between"
+      render={<Button className="-my-1" size="icon-xs" variant="secondary" />}
+    >
+      <BreadcrumbEllipsis />
+    </MenuTrigger>
+    <MenuPopup align="start">
+      <MenuLinkItem href="#PO-48213">PO-48213</MenuLinkItem>
+    </MenuPopup>
+  </Menu>
+);
+
 const Path = () => (
   <Breadcrumb className="flex min-h-12 items-center px-4 py-2">
-    <BreadcrumbList className="sm:gap-1.5">
-      <BreadcrumbItem className="@max-xs:hidden">
+    <BreadcrumbList className="@max-xs:gap-0.5 sm:gap-1.5">
+      <BreadcrumbItem>
         <BreadcrumbLink href="#files">Files</BreadcrumbLink>
       </BreadcrumbItem>
-      <BreadcrumbSeparator className="@max-xs:hidden" />
-      <BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem className="@max-xs:hidden">
         <BreadcrumbLink href="#PO-48213">PO-48213</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbItem className="@xs:hidden">
+        <FoldedStep />
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>

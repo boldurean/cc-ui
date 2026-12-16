@@ -4,10 +4,11 @@ import { Menu, MenuLinkItem, MenuPopup, MenuTrigger } from '@/registry/default/u
 export function Menu5() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>Go to</MenuTrigger>
       <MenuPopup>
-        <MenuLinkItem href="/docs">Docs</MenuLinkItem>
+        <MenuLinkItem href="/docs">Introduction</MenuLinkItem>
         <MenuLinkItem href="/docs/components">Components</MenuLinkItem>
+        <MenuLinkItem href="/docs/changelog">Change log</MenuLinkItem>
       </MenuPopup>
     </Menu>
   );

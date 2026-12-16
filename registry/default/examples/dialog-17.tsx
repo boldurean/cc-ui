@@ -16,6 +16,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import { Label } from '@/registry/default/ui/label';
 
@@ -71,18 +72,20 @@ export const Dialog17 = () => {
       <DialogPopup className="h-110 sm:max-w-115" showCloseButton={false}>
         <DialogHeader className="gap-4">
           <DialogTitle>Add parts to the order</DialogTitle>
-          <InputGroup>
-            <InputGroupAddon>
-              <SearchIcon />
-            </InputGroupAddon>
-            <InputGroupInput
-              aria-label="Search parts"
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Name or number"
-              type="search"
-              value={search}
-            />
-          </InputGroup>
+          <Field>
+            <FieldLabel>Name or number</FieldLabel>
+            <InputGroup>
+              <InputGroupAddon>
+                <SearchIcon aria-hidden="true" />
+              </InputGroupAddon>
+              <InputGroupInput
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="e.g. PC-204"
+                type="search"
+                value={search}
+              />
+            </InputGroup>
+          </Field>
         </DialogHeader>
         {/* The rows reach almost to the edge, so their boxes line up with the title. */}
         <DialogPanel className="px-3 pb-3">

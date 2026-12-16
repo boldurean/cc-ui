@@ -123,7 +123,7 @@ export function Command6() {
           autoFocus={false}
           className="*:data-[slot=autocomplete-input]:ps-26!"
           onKeyDown={handleKeyDown}
-          placeholder="What to do with it?"
+          placeholder="What to do?"
           startAddon={<OrderChip canceled={canceled} />}
         />
         <CommandPanel>

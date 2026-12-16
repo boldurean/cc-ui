@@ -23,8 +23,8 @@ People meet skeletons in lists, cards and profiles, in the moment before the dat
 **Say what is loading, in words too.** People who can't see the page get nothing from gray shapes. A short status, such as Loading orders, tells them what is on its way, as the shapes tell everyone else.
 
 <Callout tone="developer">
-  `aria-busy` alone is not read out. Add a hidden status beside the region, such as an `sr-only`
-  span with `role="status"`, and clear it when the content arrives.
+  `aria-busy` alone is not read out. Add a hidden status beside the region, not inside it, such as
+  an `sr-only` `<output>`, and clear it when the content arrives.
 </Callout>
 
 ## Variants

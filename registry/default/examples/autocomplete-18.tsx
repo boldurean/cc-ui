@@ -1,6 +1,5 @@
 'use client';
 
-import { CircleAlertIcon } from 'lucide-react';
 import { useState } from 'react';
 import {
   Autocomplete,
@@ -11,42 +10,49 @@ import {
   AutocompleteSeparator,
   AutocompleteStatus,
 } from '@/registry/default/ui/autocomplete';
-import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 
-type Rack = { code: string; space: string };
+// A rack without a space is one that people typed here.
+type Rack = { code: string; space?: string };
 
-const racks: Rack[] = [
+const firstRacks: Rack[] = [
   { code: 'D2', space: '14 units free' },
   { code: 'D4', space: '6 units free' },
   { code: 'D6', space: 'Empty' },
 ];
 
-// While people type, the start of a code is fine. After they leave, only a whole code is.
-const isWrong = (text: string, open: boolean) =>
-  text !== '' && !racks.some(({ code }) => (open ? code.startsWith(text) : code === text));
+const newNote = 'New code, it is added to the list';
 
-const Problem = ({ message }: { message: string | null }) => (
+const byCode = (one: Rack, other: Rack) => one.code.localeCompare(other.code);
+
+// The start of a known code is not new yet. People may still be typing it.
+const noteFor = (text: string, racks: Rack[]) => {
+  const rack = racks.find(({ code }) => code === text);
+  if (rack !== undefined) return rack.space ?? newNote;
+  return racks.some(({ code }) => code.startsWith(text)) ? 'Racks in this room' : newNote;
+};
+
+const NewCode = ({ shown }: { shown: boolean }) => (
   <>
-    <AutocompleteStatus className="flex gap-2 py-2.5 font-normal text-destructive-foreground">
-      {message !== null && (
-        <>
-          <CircleAlertIcon aria-hidden="true" className="size-4 shrink-0" />
-          {message}
-        </>
-      )}
-    </AutocompleteStatus>
-    {message !== null && <AutocompleteSeparator className="my-0" />}
+    {shown && <AutocompleteSeparator className="my-0" />}
+    <AutocompleteStatus className="py-2.5 font-normal">{shown && newNote}</AutocompleteStatus>
   </>
 );
 
 export function Autocomplete18() {
+  const [racks, setRacks] = useState(firstRacks);
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
-  const rack = racks.find(({ code }) => code === text);
-  const message = isWrong(text, open) ? `There is no rack ${text}. Pick one from the list` : null;
+  const note = noteFor(text, racks);
+
+  // A new code joins the list when people leave the field, so it is there the next time.
+  const keepCode = () => {
+    if (text === '' || racks.some(({ code }) => code === text)) return;
+    setRacks([...racks, { code: text }].toSorted(byCode));
+  };
 
   return (
-    <Field className="w-full max-w-82" invalid={message !== null}>
+    <Field className="w-full max-w-82">
       <FieldLabel>Rack</FieldLabel>
       <Autocomplete
         items={racks}
@@ -58,25 +64,21 @@ export function Autocomplete18() {
         openOnInputClick
         value={text}
       >
-        <AutocompleteInput placeholder="D2" />
+        <AutocompleteInput onBlur={keepCode} placeholder="e.g. D2" />
         <AutocompletePopup>
-          <Problem message={message} />
           <AutocompleteList>
             {(item: Rack) => (
               <AutocompleteItem key={item.code} value={item}>
                 <span className="w-10 shrink-0 font-medium">{item.code}</span>
-                <span className="text-muted-foreground">{item.space}</span>
+                <span className="text-muted-foreground">{item.space ?? 'New'}</span>
               </AutocompleteItem>
             )}
           </AutocompleteList>
+          <NewCode shown={note === newNote} />
         </AutocompletePopup>
       </Autocomplete>
-      <FieldError errors={[message]} />
-      {message === null && (
-        <FieldDescription aria-live="polite">
-          {rack?.space ?? 'Only racks in this room'}
-        </FieldDescription>
-      )}
+      {/* While the list is open, it says the same line itself. */}
+      <FieldDescription aria-live={open ? 'off' : 'polite'}>{note}</FieldDescription>
     </Field>
   );
 }

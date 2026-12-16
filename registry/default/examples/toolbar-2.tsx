@@ -9,7 +9,7 @@ import {
 
 export function Toolbar2() {
   return (
-    <Toolbar aria-label="Order">
+    <Toolbar aria-label="Order" className="max-[22.5rem]:flex-wrap">
       <ToolbarGroup>
         <ToolbarButton render={<Button variant="ghost" />}>Copy</ToolbarButton>
         <ToolbarButton render={<Button variant="ghost" />}>Print</ToolbarButton>

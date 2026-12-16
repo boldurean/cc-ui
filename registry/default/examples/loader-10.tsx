@@ -11,7 +11,7 @@ import { Loader } from '@/registry/default/ui/loader';
 const steps = [
   { name: 'Stop new changes', note: '2 seconds', state: 'done' },
   { name: 'Copy 42 servers', note: '31 minutes', state: 'done' },
-  { name: 'Check every copy', note: '18 of 42', state: 'now' },
+  { name: 'Check every copy', note: 'Now', state: 'now' },
   { name: 'Send the report', note: 'Next', state: 'later' },
 ] as const;
 

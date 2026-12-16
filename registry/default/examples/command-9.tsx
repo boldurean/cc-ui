@@ -12,6 +12,9 @@ import {
 import { useState } from 'react';
 import {
   Command,
+  CommandCollection,
+  CommandGroup,
+  CommandGroupLabel,
   CommandInput,
   CommandItem,
   CommandList,
@@ -21,10 +24,14 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/registry/def
 
 type Kind = 'item' | 'order' | 'person';
 type Thing = { label: string; kind: Kind; note: string };
-// With `next` the words go into the field. Without it they become a new item.
-type Try = { label: string; icon: LucideIcon; note: string; next?: string };
+type Row = { label: string; icon: LucideIcon; note: string; onRun?: () => void };
+type Group = { name: string; items: Row[] };
 
-const icons = { item: PackageIcon, order: FileTextIcon, person: UserIcon };
+const kinds: { id: Kind; name: string; icon: LucideIcon }[] = [
+  { id: 'item', name: 'Parts', icon: PackageIcon },
+  { id: 'order', name: 'Orders', icon: FileTextIcon },
+  { id: 'person', name: 'People', icon: UserIcon },
+];
 
 const firstThings: Thing[] = [
   { label: 'Patch cable, 3 m', kind: 'item', note: '340 left' },
@@ -55,25 +62,45 @@ const countOf = (things: Thing[], kind: Kind) => {
   return length === 0 ? [] : [`${length} ${kind}${length === 1 ? '' : 's'}`];
 };
 
-const toTries = (things: Thing[], query: string): Try[] => {
+const toGroups = (found: Thing[]): Group[] =>
+  kinds
+    .map(({ id, name, icon }) => ({
+      name,
+      items: found
+        .filter(({ kind }) => kind === id)
+        .map(({ label, note }) => ({ label, icon, note })),
+    }))
+    .filter(({ items }) => items.length > 0);
+
+type TriesOptions = {
+  things: Thing[];
+  query: string;
+  onSearch: (words: string) => void;
+  onAdd: () => void;
+};
+
+const toTries = ({ things, query, onSearch, onAdd }: TriesOptions): Group => {
   const word = knownWords.find((known) => isClose(known, query));
   const hits = word === undefined ? [] : find(things, word);
-  return [
+  const search: Row =
     word === undefined
-      ? { label: 'Show everything', icon: RotateCcwIcon, note: '', next: '' }
+      ? { label: 'Show everything', icon: RotateCcwIcon, note: '', onRun: () => onSearch('') }
       : {
           label: `Search for “${word}”`,
           icon: SearchIcon,
           note: [...countOf(hits, 'item'), ...countOf(hits, 'order')].join(', '),
-          next: word,
-        },
-    { label: `Add “${query}” as a new item`, icon: PlusIcon, note: '' },
-  ];
+          onRun: () => onSearch(word),
+        };
+  return {
+    name: 'Try this',
+    items: [
+      search,
+      { label: `Add “${query}” as a new item`, icon: PlusIcon, note: '', onRun: onAdd },
+    ],
+  };
 };
 
-type RowProps = { icon: LucideIcon; label: string; note: string; onRun?: () => void };
-
-const Row = ({ icon: Icon, label, note, onRun }: RowProps) => (
+const ResultRow = ({ icon: Icon, label, note, onRun }: Row) => (
   <CommandItem onClick={onRun} value={label}>
     <Icon aria-hidden="true" />
     <span className="min-w-0 flex-1 truncate">{label}</span>
@@ -85,7 +112,7 @@ const NothingFound = ({ query }: { query: string }) => (
   <Empty className="px-3 py-6 md:py-6">
     <EmptyHeader>
       <EmptyTitle className="break-words text-base leading-6">Nothing called “{query}”</EmptyTitle>
-      <EmptyDescription>We looked in equipment, orders and people</EmptyDescription>
+      <EmptyDescription>We looked in parts, orders and people</EmptyDescription>
     </EmptyHeader>
   </Empty>
 );
@@ -94,47 +121,35 @@ export function Command9() {
   const [things, setThings] = useState(firstThings);
   const [text, setText] = useState('pach cable');
   const query = text.trim();
-  const found = find(things, query).slice(0, 6);
+  const found = find(things, query);
   const nothing = found.length === 0;
   const add = () => setThings([{ label: query, kind: 'item', note: 'New' }, ...things]);
+  const groups = nothing
+    ? [toTries({ things, query, onSearch: setText, onAdd: add })]
+    : toGroups(found);
 
   return (
-    <div className="@container relative flex min-h-88.5 w-full max-w-md flex-col gap-1 rounded-3xl border bg-card not-dark:bg-clip-padding p-2 text-card-foreground shadow-lg/5 sm:min-h-82.5">
-      <Command
-        items={nothing ? toTries(things, query) : found}
-        mode="none"
-        onValueChange={setText}
-        value={text}
-      >
+    <div className="@container relative flex h-88.5 w-full max-w-md flex-col gap-1 rounded-3xl border bg-card not-dark:bg-clip-padding p-2 text-card-foreground shadow-lg/5 sm:h-82.5">
+      <Command items={groups} mode="none" onValueChange={setText} value={text}>
         <CommandInput
-          aria-label="Find anything"
+          aria-label="Find parts, orders and people"
           autoFocus={false}
           className="*:data-[slot=autocomplete-input]:pe-11!"
           clearProps={{ 'aria-label': 'Clear the field', className: 'end-2' }}
-          placeholder="Find anything"
+          placeholder="Parts, orders, people"
           showClear
         />
         {nothing && <NothingFound query={query} />}
         <CommandPanel>
-          {nothing && (
-            <p className="flex h-7 items-center px-3 font-medium text-muted-foreground text-xs">
-              Try this
-            </p>
-          )}
           <CommandList>
-            {nothing
-              ? ({ label, icon, note, next }: Try) => (
-                  <Row
-                    icon={icon}
-                    key={label}
-                    label={label}
-                    note={note}
-                    onRun={next === undefined ? add : () => setText(next)}
-                  />
-                )
-              : ({ label, kind, note }: Thing) => (
-                  <Row icon={icons[kind]} key={label} label={label} note={note} />
-                )}
+            {({ name, items }: Group) => (
+              <CommandGroup items={items} key={name}>
+                <CommandGroupLabel>{name}</CommandGroupLabel>
+                <CommandCollection>
+                  {(row: Row) => <ResultRow key={row.label} {...row} />}
+                </CommandCollection>
+              </CommandGroup>
+            )}
           </CommandList>
         </CommandPanel>
       </Command>

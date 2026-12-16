@@ -15,7 +15,7 @@ export function Loader6() {
         <CardDescription>8 Dock Road, open until 16:00</CardDescription>
       </CardHeader>
       <CardPanel className="grid min-h-44 place-items-center">
-        <Loader label="Getting 42 racks" showLabel />
+        <Loader label="Getting the floor plan" showLabel />
       </CardPanel>
     </Card>
   );

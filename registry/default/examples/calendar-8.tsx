@@ -79,11 +79,14 @@ export function Calendar8() {
       <CardPanel className="grid grid-cols-2 p-0 @max-xl:grid-cols-1">
         <Calendar
           className="w-full p-4 ps-5 [--cell-size:--spacing(8.5)] @max-xl:p-3"
-          classNames={{ day: 'py-0.5', day_button: 'mx-auto', month_grid: 'w-full' }}
+          classNames={{
+            day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
+            day_button: 'mx-auto',
+            month_grid: 'w-full',
+          }}
           defaultMonth={day}
           disabled={[{ before: today }, isWeekend, ...holidays]}
           endMonth={new Date(2027, 0)}
-          fixedWeeks={false}
           mode="single"
           onSelect={setDay}
           required

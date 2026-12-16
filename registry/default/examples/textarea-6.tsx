@@ -21,12 +21,12 @@ export function Textarea6() {
   return (
     <Form className="flex w-full max-w-64 flex-col gap-4" onSubmit={onSubmit}>
       <Field>
-        <FieldLabel>Message</FieldLabel>
-        <Textarea name="message" placeholder="Type your message here" required />
-        <FieldError>This field is required.</FieldError>
+        <FieldLabel>Message to support</FieldLabel>
+        <Textarea name="message" placeholder="e.g. Rack B4 has no power" required />
+        <FieldError>Write a short message first.</FieldError>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Send message
       </Button>
     </Form>
   );

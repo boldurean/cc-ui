@@ -16,9 +16,9 @@ export function NumberField10() {
       <Label htmlFor={id}>Laptops</Label>
       <NumberField className="w-32" defaultValue={4} id={id} locale="en" min={0}>
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="Decrease laptops" />
           <NumberFieldInput className="px-0" />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="Increase laptops" />
         </NumberFieldGroup>
       </NumberField>
     </div>

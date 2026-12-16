@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -12,6 +12,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Label } from '@/registry/default/ui/label';
 import {
   NumberField,
   NumberFieldDecrement,
@@ -29,6 +30,7 @@ const Difference = ({ amount }: { amount: number }) => {
 };
 
 export function NumberField13() {
+  const id = useId();
   const [saved, setSaved] = useState(96);
   const [counted, setCounted] = useState<number | null>(92);
   const difference = (counted ?? saved) - saved;
@@ -40,14 +42,18 @@ export function NumberField13() {
         <CardAction className="text-muted-foreground text-sm">Shelf B4</CardAction>
       </CardHeader>
       <CardPanel className="flex flex-col gap-4">
-        <NumberField locale="en" min={0} onValueChange={setCounted} value={counted}>
+        <NumberField id={id} locale="en" min={0} onValueChange={setCounted} value={counted}>
+          <Label htmlFor={id}>Pieces on the shelf</Label>
           <NumberFieldGroup className="rounded-xl before:rounded-[calc(var(--radius-xl)-1px)]">
-            <NumberFieldDecrement className="rounded-s-[calc(var(--radius-xl)-1px)] px-4" />
-            <NumberFieldInput
-              aria-label="Pieces on the shelf"
-              className="h-11.5 px-0 font-bold text-2xl leading-11.5 sm:h-11.5 sm:leading-11.5"
+            <NumberFieldDecrement
+              aria-label="Decrease pieces"
+              className="rounded-s-[calc(var(--radius-xl)-1px)] px-4"
             />
-            <NumberFieldIncrement className="rounded-e-[calc(var(--radius-xl)-1px)] px-4" />
+            <NumberFieldInput className="h-11.5 px-0 font-bold text-2xl leading-11.5 sm:h-11.5 sm:leading-11.5" />
+            <NumberFieldIncrement
+              aria-label="Increase pieces"
+              className="rounded-e-[calc(var(--radius-xl)-1px)] px-4"
+            />
           </NumberFieldGroup>
         </NumberField>
         <div aria-live="polite" className="flex items-center justify-between gap-3">

@@ -41,7 +41,7 @@ export const Drawer14 = () => {
                 </DrawerDescription>
               </DrawerHeader>
               <DrawerFooter className="justify-center sm:justify-center" variant="bare">
-                <DrawerClose render={<Button variant="outline" />}>Done</DrawerClose>
+                <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
               </DrawerFooter>
             </DrawerPopup>
           </Drawer>

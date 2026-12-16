@@ -1,37 +1,57 @@
 'use client';
 
-import { useState } from 'react';
+import { type FormEvent, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
   Dialog,
   DialogClose,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogPopup,
   DialogTitle,
 } from '@/registry/default/ui/dialog';
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
+import { Form } from '@/registry/default/ui/form';
+import { Input } from '@/registry/default/ui/input';
+import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registry/default/ui/menu';
 
 export function Dialog2() {
   const [dialogOpen, setDialogOpen] = useState(false);
+
+  const rename = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setDialogOpen(false);
+  };
+
   return (
     <>
       <Menu>
-        <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+        <MenuTrigger render={<Button variant="outline" />}>Draft actions</MenuTrigger>
         <MenuPopup align="start">
-          <MenuItem onClick={() => setDialogOpen(true)}>Open dialog</MenuItem>
+          <MenuItem onClick={() => setDialogOpen(true)}>Rename draft…</MenuItem>
+          <MenuItem>Duplicate</MenuItem>
+          <MenuSeparator />
+          <MenuItem variant="destructive">Delete</MenuItem>
         </MenuPopup>
       </Menu>
       <Dialog onOpenChange={setDialogOpen} open={dialogOpen}>
-        <DialogPopup>
+        <DialogPopup className="sm:max-w-sm" showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>Settings</DialogTitle>
-            <DialogDescription>Change your preferences</DialogDescription>
+            <DialogTitle>Rename draft</DialogTitle>
           </DialogHeader>
-          <DialogFooter>
-            <DialogClose render={<Button variant="ghost" />}>Close</DialogClose>
-          </DialogFooter>
+          <Form className="contents" onSubmit={rename}>
+            <DialogPanel>
+              <Field>
+                <FieldLabel>Name</FieldLabel>
+                <Input defaultValue="Cables for rack A4" type="text" />
+              </Field>
+            </DialogPanel>
+            <DialogFooter>
+              <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+              <Button type="submit">Rename</Button>
+            </DialogFooter>
+          </Form>
         </DialogPopup>
       </Dialog>
     </>

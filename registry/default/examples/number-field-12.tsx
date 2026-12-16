@@ -86,9 +86,9 @@ export function NumberField12() {
             value={pallets}
           >
             <NumberFieldGroup>
-              <NumberFieldDecrement />
+              <NumberFieldDecrement aria-label="Decrease your pallets" />
               <NumberFieldInput className="px-0" />
-              <NumberFieldIncrement />
+              <NumberFieldIncrement aria-label="Increase your pallets" />
             </NumberFieldGroup>
           </NumberField>
         </div>

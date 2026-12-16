@@ -3,7 +3,14 @@ title: Empty
 description: An empty state tells people why there is nothing here yet and what to do next.
 ---
 
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '../../registry/default/ui/empty';
+import { Button } from '../../registry/default/ui/button';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '../../registry/default/ui/empty';
 
 <Example name="empty-1" />
 
@@ -16,13 +23,13 @@ People meet an empty state where a list, a table or a search would show results,
 
 ## Best practices
 
-**Always offer a way forward.** A blank list with no action is a dead end, and people leave to look for help. Give them the action that fills it, right where they are looking.
+**Offer a way forward.** A blank list with no action is a dead end, and people leave to look for help. Give them the action that fills it, right where they are looking. Leave the action out only when the place fills by itself, or when everything is done.
 
 **Tell a first visit apart from no results.** No orders yet asks for a Create order button. No results for "bolt" asks for a way to change the search. The same message for both leaves people unsure whether something is wrong.
 
-**Keep one main action.** When two actions sit side by side, make the second one outline, such as View docs beside Create meeting. People see at once which one moves them forward.
+**Keep one main action.** When two actions sit side by side, put the main one last and make the other one outline, such as View docs beside Create meeting. People see at once which one moves them forward.
 
-**Never use an empty state for an error.** If the list failed to load, say so and offer to try again. An empty state tells people there is nothing, and they act on that.
+**Never say a list is empty when it failed to load.** Say what failed and offer Try again. People who read that there is nothing act on it. The same parts can carry both messages, only the words change.
 
 **Wait for the data before you say there is none.** An empty state that flashes while the list loads tells people there is nothing, and they act on it, such as creating the same order again. Show a [skeleton](/docs/skeleton) or the [Paper Loader](/docs/paper-loader) until the answer is in.
 
@@ -49,11 +56,14 @@ People read an empty state top to bottom, once. Each line should answer the ques
         <EmptyTitle>No upcoming meetings</EmptyTitle>
         <EmptyDescription>Create a meeting to get started.</EmptyDescription>
       </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm">Create meeting</Button>
+      </EmptyContent>
     </Empty>
   </Do>
 </DoDont>
 
-**Keep the description to one sentence.** Say what fills this space, or why it is empty. The longer story belongs in the docs, behind a link.
+**Keep the description to one or two short sentences.** Say what fills this space, or why it is empty. The longer story belongs in the docs, behind a link.
 
 **Start the action with the verb that fills the space.** Create meeting under No upcoming meetings. The title and the button then read as one thought.
 
@@ -215,7 +225,7 @@ The actions, in a column.
 
 ### Words only
 
-`EmptyTitle` and `EmptyDescription` are enough when the place itself says what is missing.
+`EmptyTitle` and `EmptyDescription` are enough when the place fills by itself.
 
 <Example name="empty-16" />
 

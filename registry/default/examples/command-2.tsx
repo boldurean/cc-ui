@@ -26,7 +26,7 @@ export function Command2() {
           aria-label="Find an action"
           autoFocus={false}
           className="*:data-[slot=autocomplete-input]:ps-3!"
-          placeholder="Type what you need"
+          placeholder="Find an action"
           startAddon={null}
         />
         <CommandPanel>

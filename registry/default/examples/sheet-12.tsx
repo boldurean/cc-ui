@@ -269,31 +269,30 @@ const Then = ({ rule, onChange }: FormProps) => {
   );
 };
 
-type EditorProps = { saved: Rule; onSave: (rule: Rule) => void };
+type EditorProps = FormProps & { onCancel: () => void; onSave: () => void };
 
-// Lives inside the popup, so Cancel forgets the draft.
-const RuleEditor = ({ saved, onSave }: EditorProps) => {
-  const [rule, setRule] = useState(saved);
-
-  return (
-    <>
-      <SheetPanel>
-        <When onChange={setRule} rule={rule} />
-        <div aria-hidden="true" className="ms-8 h-4 w-px bg-border" />
-        <Then onChange={setRule} rule={rule} />
-      </SheetPanel>
-      <SheetFooter className="sm:*:flex-1">
-        <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
-        <SheetClose onClick={() => onSave(rule)} render={<Button />}>
-          Save rule
-        </SheetClose>
-      </SheetFooter>
-    </>
-  );
-};
+const RuleEditor = ({ rule, onChange, onCancel, onSave }: EditorProps) => (
+  <>
+    <SheetPanel>
+      <When onChange={onChange} rule={rule} />
+      <div aria-hidden="true" className="ms-8 h-4 w-px bg-border" />
+      <Then onChange={onChange} rule={rule} />
+    </SheetPanel>
+    <SheetFooter className="sm:*:flex-1">
+      <SheetClose onClick={onCancel} render={<Button variant="outline" />}>
+        Cancel
+      </SheetClose>
+      <SheetClose onClick={onSave} render={<Button />}>
+        Save rule
+      </SheetClose>
+    </SheetFooter>
+  </>
+);
 
 export function Sheet12() {
   const [rule, setRule] = useState(firstRule);
+  // The draft lives outside the popup, so only Cancel forgets it.
+  const [draft, setDraft] = useState(rule);
 
   return (
     <Sheet>
@@ -311,7 +310,12 @@ export function Sheet12() {
         <SheetHeader>
           <SheetTitle>Never run out</SheetTitle>
         </SheetHeader>
-        <RuleEditor onSave={setRule} saved={rule} />
+        <RuleEditor
+          onCancel={() => setDraft(rule)}
+          onChange={setDraft}
+          onSave={() => setRule(draft)}
+          rule={draft}
+        />
       </SheetPopup>
     </Sheet>
   );

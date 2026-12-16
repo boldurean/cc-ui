@@ -13,18 +13,20 @@ const FieldSkeleton = ({ label, control = 'h-9 sm:h-8', className = '' }: FieldS
 
 export function Skeleton6() {
   return (
-    <div aria-busy="true" className="flex w-full max-w-82 flex-col gap-4">
-      <p className="sr-only">Getting the form</p>
-      <FieldSkeleton label="w-18" />
-      <div className="flex gap-3 opacity-85">
-        <FieldSkeleton className="flex-1" label="w-13" />
-        <FieldSkeleton className="w-28" label="w-9" />
+    <>
+      <output className="sr-only">Getting the form</output>
+      <div aria-busy="true" className="flex w-full max-w-82 flex-col gap-4">
+        <FieldSkeleton label="w-18" />
+        <div className="flex gap-3 opacity-85">
+          <FieldSkeleton className="flex-1" label="w-13" />
+          <FieldSkeleton className="w-28" label="w-9" />
+        </div>
+        <FieldSkeleton className="opacity-70" control="h-20.5 sm:h-17.5" label="w-24" />
+        <div className="flex justify-end gap-2 opacity-55">
+          <Skeleton className="h-9 w-18 rounded-lg sm:h-8" />
+          <Skeleton className="h-9 w-24 rounded-lg sm:h-8" />
+        </div>
       </div>
-      <FieldSkeleton className="opacity-70" control="h-20.5 sm:h-17.5" label="w-24" />
-      <div className="flex justify-end gap-2 opacity-55">
-        <Skeleton className="h-9 w-18 rounded-lg sm:h-8" />
-        <Skeleton className="h-9 w-24 rounded-lg sm:h-8" />
-      </div>
-    </div>
+    </>
   );
 }

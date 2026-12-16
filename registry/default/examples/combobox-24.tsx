@@ -17,11 +17,11 @@ import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field
 type Part = { id: string; name: string; stock: number };
 
 const parts: Part[] = [
-  { id: 'PC-204', name: 'Patch cable, 3 m', stock: 340 },
+  { id: 'DK-040', name: 'Docking station', stock: 120 },
   { id: 'FC-210', name: 'Fiber cable, 3 m', stock: 96 },
+  { id: 'PC-204', name: 'Patch cable, 3 m', stock: 340 },
   { id: 'PW-112', name: 'Power cable set', stock: 40 },
   { id: 'RK-220', name: 'Rail kit, 2U', stock: 12 },
-  { id: 'DK-040', name: 'Docking station', stock: 120 },
 ];
 
 const Match = ({ text, query }: { text: string; query: string }) => {
@@ -85,7 +85,7 @@ export function Combobox24() {
         value={part}
       >
         <ComboboxInput
-          placeholder="Find a part"
+          placeholder="e.g. PC-204"
           triggerProps={{ 'aria-label': 'Show all parts' }}
         />
         <ComboboxPopup>

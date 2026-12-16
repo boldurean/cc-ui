@@ -7,7 +7,7 @@ export function Toolbar3() {
     <Toolbar aria-label="Find an order">
       <ToolbarInput
         aria-label="Order number"
-        placeholder="PO-48213"
+        placeholder="e.g. PO-48213"
         render={<Input className="w-40" />}
       />
       <ToolbarButton render={<Button variant="outline" />}>Find</ToolbarButton>

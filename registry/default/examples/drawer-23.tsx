@@ -165,9 +165,9 @@ export function Drawer23() {
           <ListFilterIcon aria-hidden="true" />
           Filter orders…
         </DrawerTrigger>
-        <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar variant="inset">
+        <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar showCloseButton variant="inset">
           <DrawerHeader>
-            <DrawerTitle>Which orders do you need?</DrawerTitle>
+            <DrawerTitle>Filter orders</DrawerTitle>
           </DrawerHeader>
           <DrawerPanel className="flex flex-col gap-5 text-sm">
             <SupplierFilter filters={filters} onChange={setFilters} />

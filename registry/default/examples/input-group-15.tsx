@@ -1,21 +1,19 @@
-import { ArrowRightIcon } from 'lucide-react';
 import { Button } from '@/registry/default/ui/button';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 
 export function InputGroup15() {
   return (
-    <InputGroup>
-      <InputGroupInput
-        aria-label="Subscribe to our newsletter"
-        disabled
-        placeholder="Your best email"
-        type="email"
-      />
-      <InputGroupAddon align="inline-end">
-        <Button aria-label="Subscribe" disabled size="icon-xs" variant="ghost">
-          <ArrowRightIcon aria-hidden="true" />
-        </Button>
-      </InputGroupAddon>
-    </InputGroup>
+    <Field disabled>
+      <FieldLabel>Email</FieldLabel>
+      <InputGroup>
+        <InputGroupInput defaultValue="tim@example.com" disabled type="email" />
+        <InputGroupAddon align="inline-end">
+          <Button disabled size="xs" variant="secondary">
+            Sign up
+          </Button>
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
   );
 }

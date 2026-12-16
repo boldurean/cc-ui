@@ -1,7 +1,8 @@
 'use client';
 
-import { SearchIcon } from 'lucide-react';
-import { useState } from 'react';
+import { SearchIcon, XIcon } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Button } from '@/registry/default/ui/button';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import {
   Select,
@@ -44,27 +45,38 @@ const triggerClassName =
 export function InputGroup20() {
   const [query, setQuery] = useState('rail kit');
   const [scope, setScope] = useState('parts');
+  const field = useRef<HTMLInputElement>(null);
   const count = countIn(scope, query);
+  const name = `Search ${scopes.find(({ value }) => value === scope)?.label.toLowerCase()}`;
+  const clear = () => {
+    setQuery('');
+    field.current?.focus();
+  };
 
   return (
     <div className="@container w-full max-w-82">
       <InputGroup>
-        <InputGroupAddon>
-          <SearchIcon aria-hidden="true" />
-        </InputGroupAddon>
         <InputGroupInput
-          aria-label="Search"
+          aria-label={name}
           onValueChange={setQuery}
-          placeholder="Search"
+          placeholder={name}
+          ref={field}
           type="search"
           value={query}
         />
+        <InputGroupAddon>
+          <SearchIcon aria-hidden="true" />
+        </InputGroupAddon>
         <InputGroupAddon
           align="inline-end"
-          aria-live="polite"
-          className="whitespace-nowrap text-muted-foreground text-xs tabular-nums"
+          className="gap-1 whitespace-nowrap text-muted-foreground text-xs tabular-nums has-[>button]:me-0"
         >
-          <span>
+          {query !== '' && (
+            <Button aria-label="Clear search" onClick={clear} size="icon-xs" variant="ghost">
+              <XIcon aria-hidden="true" />
+            </Button>
+          )}
+          <span aria-live="polite">
             {count}
             <span className="@max-2xs:sr-only">{count === 1 ? ' result' : ' results'}</span>
           </span>

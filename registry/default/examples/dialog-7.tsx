@@ -27,7 +27,7 @@ export const Dialog7 = () => (
     </DialogTrigger>
 
     <Dialog handle={inviteDialog}>
-      <DialogPopup className="sm:max-w-sm">
+      <DialogPopup className="sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Invite people</DialogTitle>
           <DialogDescription>They get an email with a link to this workspace.</DialogDescription>

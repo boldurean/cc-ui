@@ -3,6 +3,7 @@
 import { ScanBarcodeIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/registry/default/ui/badge';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import {
   InputGroup,
@@ -83,10 +84,10 @@ export function Input23() {
         <p className="text-muted-foreground text-sm">Box 2 of 3</p>
       </FrameHeader>
       <FramePanel className="p-0">
-        <div className="p-3">
+        <Field className="p-3">
+          <FieldLabel>Barcode</FieldLabel>
           <InputGroup>
             <InputGroupInput
-              aria-label="Barcode"
               autoComplete="off"
               className="tabular-nums"
               inputMode="numeric"
@@ -104,7 +105,7 @@ export function Input23() {
               </InputGroupText>
             </InputGroupAddon>
           </InputGroup>
-        </div>
+        </Field>
         <Device answer={answer} />
       </FramePanel>
     </Frame>

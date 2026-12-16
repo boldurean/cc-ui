@@ -48,7 +48,7 @@ const WriteOff = () => {
       </RadioGroup>
       <AlertDialogFooter>
         <AlertDialogClose render={<Button variant="outline" />}>Keep them</AlertDialogClose>
-        <AlertDialogClose disabled={reason === null} render={<Button />}>
+        <AlertDialogClose disabled={reason === null} render={<Button variant="destructive" />}>
           Write off 4 SSDs
         </AlertDialogClose>
       </AlertDialogFooter>
@@ -59,7 +59,7 @@ const WriteOff = () => {
 export function AlertDialog12() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline" />}>
+      <AlertDialogTrigger render={<Button variant="destructive-outline" />}>
         Write off 4 SSDs…
       </AlertDialogTrigger>
       <AlertDialogPopup className="sm:max-w-96">

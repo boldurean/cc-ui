@@ -4,9 +4,9 @@ import { Slider } from '@/registry/default/ui/slider';
 export function Field16() {
   return (
     <Field className="items-stretch gap-3">
-      <FieldLabel>Country</FieldLabel>
+      <FieldLabel>Alarm volume</FieldLabel>
       <Slider defaultValue={50} />
-      <FieldDescription>This is an optional field</FieldDescription>
+      <FieldDescription>How loud the alarm in the server room is</FieldDescription>
     </Field>
   );
 }

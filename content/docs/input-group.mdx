@@ -25,7 +25,7 @@ The frame takes the height of its input, 28, 32 or 36 px. With a textarea, or an
 
 **Use an addon for what belongs to the value.** A unit, a currency, the start of an address. People read the addon as part of the field, so it should finish the sentence the value starts.
 
-**Keep the label outside.** Addon text sits in nearly the same gray as a placeholder and is easy to miss. Put the name of the field above the group, in a `Label` or a `FieldLabel`, and keep addons for units and hints.
+**Keep the label outside.** Addon text sits in nearly the same gray as a placeholder and is easy to miss. Put the name of the field above the group, in a `Label` or a `FieldLabel`, and keep addons for units and hints. Only in a dense form, where every line counts, the label may sit inside the frame, in a `block-start` addon.
 
 <DoDont>
   <Dont>
@@ -49,9 +49,9 @@ The frame takes the height of its input, 28, 32 or 36 px. With a textarea, or an
   </Do>
 </DoDont>
 
-**Put one action in the group at most.** A Search button or a copy button belongs to the value and sits well inside. Two or three buttons turn the field into a toolbar, and people stop seeing where to type.
+**Put one action next to a line of text at most.** A Search button or a copy button belongs to the value and sits well inside. Two or three buttons squeeze the text, and people stop seeing where to type. A button that clears a search does not count, and a textarea has room for a row of actions above or below the text.
 
-**Let people clear a search in one press.** The Delete key takes one press per letter. A clear button at the end empties the box at once, so show it as soon as the box holds text. After it clears, keep the cursor in the box, so people can type the next search right away.
+**Let people clear a live search in one press.** When the list follows every letter, people want the whole list back fast. A clear button at the end empties the box at once, so show it as soon as the box holds text. After it clears, keep the cursor in the box, so people can type the next search right away.
 
 <Callout tone="developer">
   With `type="search"` the input hides the browser's own clear button, so the group shows none by
@@ -71,7 +71,7 @@ The frame takes the height of its input, 28, 32 or 36 px. With a textarea, or an
 
 **Keep addon text short.** €, kg, https://. One word or a symbol is read at a glance. A sentence belongs in the field's description.
 
-**Give icon buttons a name.** A copy button with only an icon needs an `aria-label` and a tooltip that say what it does, such as Copy to clipboard.
+**Give icon buttons a name.** A button with only an icon always needs an `aria-label` that says what it does, such as Copy to clipboard. Add a tooltip when the icon is not one that everyone knows.
 
 **Use the placeholder for an example.** e.g. PO-48213 shows the shape of an order number. It disappears as people type, so it never holds anything they need later.
 

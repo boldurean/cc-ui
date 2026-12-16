@@ -9,7 +9,7 @@ description: Spinner at work, in small pieces of real screens that are ready to 
 
 ### In a search field
 
-The `Spinner` takes the place of the search icon while the answer is on its way. Type another word to see it again.
+The `Spinner` takes the place of the search icon when the answer takes longer than 300 ms. Type another word to see it again.
 
 </Scene>
 
@@ -17,7 +17,7 @@ The `Spinner` takes the place of the search icon while the answer is on its way.
 
 ### A row being saved
 
-Pick another amount and the row says Saving, then Saved. `showLabel` puts the words next to the dots.
+Pick another amount and the row says Saving, then Saved. `showLabel` puts the words next to the dots, and `useLoaderVisible` waits 300 ms first.
 
 </Scene>
 
@@ -25,7 +25,7 @@ Pick another amount and the row says Saving, then Saved. `showLabel` puts the wo
 
 ### Over a whole card
 
-Send the order and a veil covers the card, so nothing can be pressed twice. `columns` makes the `Spinner` wider.
+Send the order and a veil covers the card, so nothing can be pressed twice. A whole area gets the strip of the [Paper Loader](/docs/paper-loader) with words, not a small spinner.
 
 </Scene>
 

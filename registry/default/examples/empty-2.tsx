@@ -106,7 +106,12 @@ const SiteForm = ({ sites, onAdd }: SiteFormProps) => {
       <DialogPanel>
         <Field>
           <FieldLabel>Name</FieldLabel>
-          <Input autoComplete="off" onValueChange={setName} placeholder="Dublin" value={name} />
+          <Input
+            autoComplete="off"
+            onValueChange={setName}
+            placeholder="e.g. Dublin"
+            value={name}
+          />
         </Field>
       </DialogPanel>
       <DialogFooter>

@@ -1,5 +1,5 @@
 import { CornerUpLeftIcon, StarIcon } from 'lucide-react';
-import { Button } from '@/registry/default/ui/button';
+import { buttonVariants } from '@/registry/default/ui/button';
 import {
   PreviewCard,
   PreviewCardPopup,
@@ -9,7 +9,9 @@ import {
 export function PreviewCard1() {
   return (
     <PreviewCard>
-      <PreviewCardTrigger render={<Button variant="ghost" />}>orders-api</PreviewCardTrigger>
+      <PreviewCardTrigger className={buttonVariants({ variant: 'link' })} href="#orders-api">
+        orders-api
+      </PreviewCardTrigger>
       <PreviewCardPopup>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">

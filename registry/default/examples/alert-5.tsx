@@ -5,8 +5,8 @@ export function Alert5() {
   return (
     <Alert variant="success">
       <CircleCheckIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>Describe what can be done about it here.</AlertDescription>
+      <AlertTitle>1,278 parts are imported</AlertTitle>
+      <AlertDescription>You find them in the stock list for Dublin.</AlertDescription>
     </Alert>
   );
 }

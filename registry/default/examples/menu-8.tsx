@@ -4,7 +4,7 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/me
 export function Menu8() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>Account</MenuTrigger>
       <MenuPopup>
         <MenuItem closeOnClick>Profile</MenuItem>
         <MenuItem closeOnClick>Settings</MenuItem>

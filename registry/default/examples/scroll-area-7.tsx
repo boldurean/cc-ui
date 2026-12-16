@@ -33,6 +33,7 @@ export function ScrollArea7() {
         {/* Only the far side fades, so the first column stays sharp. */}
         <ScrollArea
           className="rounded-[calc(var(--radius-xl)-1px)] **:data-[slot=scroll-area-viewport]:mask-l-from-100%"
+          overscrollContain
           scrollbarGutter
           scrollFade
         >

@@ -4,9 +4,9 @@ import { Check, Tap, Text } from '@/drawings/ui';
 // Tick as many as apply: the second joins the first, and a second press clears the first.
 const loop = 6.4;
 const rows = [
-  { key: 'ship', label: 'Email me when an order ships' },
-  { key: 'text', label: 'Text me on delivery day' },
-  { key: 'weekly', label: 'Send a weekly summary' },
+  { key: 'ship', label: 'Print the packing list' },
+  { key: 'text', label: 'Add a return label' },
+  { key: 'weekly', label: 'Include the serial numbers' },
 ];
 
 export const { Hero, Compact } = makeDrawing({

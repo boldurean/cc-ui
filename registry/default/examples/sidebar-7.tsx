@@ -90,7 +90,7 @@ const Search = ({ query, onQuery, onEnter, ref }: SearchProps) => (
       aria-label="Search the menu"
       onChange={(event) => onQuery(event.target.value)}
       onKeyDown={(event) => event.key === 'Enter' && onEnter()}
-      placeholder="Search"
+      placeholder="Search the menu"
       ref={ref}
       type="search"
       value={query}

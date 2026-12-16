@@ -5,8 +5,8 @@ export function FieldWithErrorDemo() {
   return (
     <Field>
       <FieldLabel>Email</FieldLabel>
-      <Input placeholder="Enter your email" type="email" />
-      <FieldError>Please enter a valid email address.</FieldError>
+      <Input autoComplete="email" placeholder="e.g. tim@example.com" type="email" />
+      <FieldError>Enter an email such as tim@example.com.</FieldError>
     </Field>
   );
 }

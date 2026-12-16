@@ -6,6 +6,7 @@ import {
   AutocompleteList,
   AutocompletePopup,
 } from '@/registry/default/ui/autocomplete';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 
 const parts = [
   { value: 'dock-usb-c', label: 'USB-C dock' },
@@ -15,17 +16,20 @@ const parts = [
 ];
 
 export const PartSearch = () => (
-  <Autocomplete items={parts}>
-    <AutocompleteInput aria-label="Search parts" placeholder="e.g. dock" />
-    <AutocompletePopup>
-      <AutocompleteEmpty>No parts match.</AutocompleteEmpty>
-      <AutocompleteList>
-        {(part) => (
-          <AutocompleteItem key={part.value} value={part}>
-            {part.label}
-          </AutocompleteItem>
-        )}
-      </AutocompleteList>
-    </AutocompletePopup>
-  </Autocomplete>
+  <Field name="part">
+    <FieldLabel>Part</FieldLabel>
+    <Autocomplete items={parts}>
+      <AutocompleteInput placeholder="e.g. dock" />
+      <AutocompletePopup>
+        <AutocompleteEmpty>No parts match.</AutocompleteEmpty>
+        <AutocompleteList>
+          {(part) => (
+            <AutocompleteItem key={part.value} value={part}>
+              {part.label}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompletePopup>
+    </Autocomplete>
+  </Field>
 );

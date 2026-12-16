@@ -32,8 +32,8 @@ import {
 } from '@/registry/default/ui/select';
 
 const colleagues = [
-  'michael.lever@example.com',
   'fergal.coffey@example.com',
+  'michael.lever@example.com',
   'tim.collins@example.com',
 ];
 
@@ -93,7 +93,7 @@ const EmailsField = ({ emails, onChange }: EmailsFieldProps) => {
                 ))}
                 <ComboboxChipsInput
                   onKeyDown={keepForm}
-                  placeholder={chosen.length > 0 ? 'Add another' : 'name@example.com'}
+                  placeholder={chosen.length > 0 ? undefined : 'e.g. tim.collins@example.com'}
                 />
               </>
             )}

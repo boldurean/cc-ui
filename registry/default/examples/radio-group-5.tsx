@@ -23,7 +23,7 @@ export function RadioGroup5() {
   return (
     <Form className="flex w-full max-w-[160px] flex-col gap-4" onSubmit={onSubmit}>
       <Field className="gap-2" name="frameworks" render={(props) => <Fieldset {...props} />}>
-        <FieldsetLegend className="font-medium text-sm">Frameworks</FieldsetLegend>
+        <FieldsetLegend className="font-medium text-sm">Framework</FieldsetLegend>
         <RadioGroup defaultValue="next">
           <FieldItem>
             <FieldLabel>
@@ -43,7 +43,7 @@ export function RadioGroup5() {
         </RadioGroup>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Save choice
       </Button>
     </Form>
   );

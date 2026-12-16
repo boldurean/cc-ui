@@ -23,7 +23,11 @@ export function Calendar9() {
       <CardPanel className="p-4 @max-2xs:p-3">
         <Calendar
           className="w-full [--cell-size:--spacing(8.5)]"
-          classNames={{ day: 'py-0.5', day_button: 'mx-auto', month_grid: 'w-full' }}
+          classNames={{
+            day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
+            day_button: 'mx-auto',
+            month_grid: 'w-full',
+          }}
           defaultMonth={january}
           disabled={[...outsideYear, january, isWeekend]}
           endMonth={new Date(2027, 11)}

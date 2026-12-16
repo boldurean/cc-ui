@@ -1,3 +1,4 @@
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   NumberField,
   NumberFieldDecrement,
@@ -8,12 +9,20 @@ import {
 
 export function NumberField8() {
   return (
-    <NumberField defaultValue={0} format={{ currency: 'USD', style: 'currency' }}>
-      <NumberFieldGroup>
-        <NumberFieldDecrement />
-        <NumberFieldInput aria-label="Amount in USD" />
-        <NumberFieldIncrement />
-      </NumberFieldGroup>
-    </NumberField>
+    <Field>
+      <FieldLabel>Price</FieldLabel>
+      <NumberField
+        defaultValue={12}
+        format={{ currency: 'EUR', style: 'currency' }}
+        locale="en"
+        min={0}
+      >
+        <NumberFieldGroup>
+          <NumberFieldDecrement aria-label="Decrease price" />
+          <NumberFieldInput />
+          <NumberFieldIncrement aria-label="Increase price" />
+        </NumberFieldGroup>
+      </NumberField>
+    </Field>
   );
 }

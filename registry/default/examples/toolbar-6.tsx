@@ -104,14 +104,23 @@ const Tools = ({ tool, onPick, onUndo, canUndo }: ToolsProps) => (
         ))}
       </ToggleGroup>
       <ToolbarSeparator />
-      <ToolbarButton
-        aria-label="Undo"
-        disabled={!canUndo}
-        onClick={onUndo}
-        render={<Button size="icon" variant="ghost" />}
-      >
-        <Undo2Icon aria-hidden="true" />
-      </ToolbarButton>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <ToolbarButton
+              aria-label="Undo"
+              disabled={!canUndo}
+              onClick={onUndo}
+              render={<Button size="icon" variant="ghost" />}
+            >
+              <Undo2Icon aria-hidden="true" />
+            </ToolbarButton>
+          }
+        />
+        <TooltipPopup side="right" sideOffset={8}>
+          Undo
+        </TooltipPopup>
+      </Tooltip>
     </Toolbar>
   </TooltipProvider>
 );

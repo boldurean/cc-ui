@@ -71,6 +71,7 @@ const SendButton = ({ off }: { off: boolean }) => (
 
 export function Tooltip7() {
   const [day, setDay] = useState<string | null>(null);
+  const picked = days.find(({ value }) => value === day);
 
   return (
     <Frame className="w-full max-w-82">
@@ -87,14 +88,15 @@ export function Tooltip7() {
           <DaySelect day={day} onDayChange={setDay} />
         </div>
       </FramePanel>
-      <FrameFooter className="flex justify-end gap-2 px-1 pt-2 pb-1">
+      <FrameFooter className="flex flex-wrap justify-end gap-2 px-1 pt-2 pb-1">
+        {/* A touch screen opens no tooltip, so the reason stands here too. */}
+        <p className="w-full px-3 text-muted-foreground text-xs leading-4" id="send-order-reason">
+          {picked === undefined ? reason : `Arrives on ${picked.label}`}
+        </p>
         <Button onClick={() => setDay(null)} variant="ghost">
           Cancel
         </Button>
         <SendButton off={day === null} />
-        <span className="sr-only" id="send-order-reason">
-          {reason}
-        </span>
       </FrameFooter>
     </Frame>
   );

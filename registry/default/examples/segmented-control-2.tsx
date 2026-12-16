@@ -71,7 +71,7 @@ export function SegmentedControl2() {
           </div>
         </DialogPanel>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
           <DialogClose render={<Button />}>Export</DialogClose>
         </DialogFooter>
       </DialogPopup>

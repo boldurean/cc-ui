@@ -13,11 +13,11 @@ export function NumberField5() {
   return (
     <div className="flex flex-col items-start gap-2">
       <Label htmlFor={id}>Quantity</Label>
-      <NumberField defaultValue={0} id={id}>
+      <NumberField defaultValue={1} id={id} min={0}>
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="Decrease quantity" />
           <NumberFieldInput />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="Increase quantity" />
         </NumberFieldGroup>
       </NumberField>
     </div>

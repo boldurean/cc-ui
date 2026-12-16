@@ -23,9 +23,9 @@ A thin line runs between the items, so the list reads as one block.
 
 **Use an accordion when people need only part of the content.** In a page of questions, people look for their one question and skip the rest. When people need to read every section, show the sections open. A closed section costs a press, and a reader who needs all of them pays it every time.
 
-**Keep what people must see out of a closed panel.** A required field or a warning inside a closed section is easy to miss. Put it above the accordion, where nobody has to open anything to find it.
+**Keep what people must see out of a closed panel.** A required field or a warning inside a closed section is easy to miss. Put it above the accordion, where nobody has to open anything to find it. Steps are the exception, as long as each one opens by itself when its turn comes.
 
-**Let one section open at a time by default.** Opening a section closes the one before, so the list stays short and people keep their place. Allow several open sections only when people compare them side by side.
+**Let one section open at a time by default.** Opening a section closes the one before, so the list stays short and people keep their place. Allow several open sections only when people compare them side by side, or when steps open by themselves.
 
 **Don't nest accordions.** A section inside a section hides content two presses deep, and people lose track of what is open. Split the content into more items at one level instead.
 
@@ -73,7 +73,7 @@ People scan the headings to decide what to open. A clear heading saves them from
 An accordion has one look. What changes is how many sections can be open, and who opens them.
 
 - **Single.** The default. Opening a section closes the one that was open.
-- **Multiple.** With `multiple`, every section opens and closes on its own. Use it when people compare sections.
+- **Multiple.** With `multiple`, every section opens and closes on its own. Use it when people compare sections, or when steps open by themselves.
 - **Controlled.** With `value` and `onValueChange`, your code decides which sections are open, for example to open an answer when people follow a link to it.
 
 ## Behavior

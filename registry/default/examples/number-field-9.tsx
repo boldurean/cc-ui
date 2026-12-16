@@ -10,20 +10,26 @@ import {
 export function NumberField9() {
   return (
     <div className="flex flex-col gap-6">
-      <NumberField defaultValue={0} step={10}>
-        <NumberFieldScrubArea label="Step 10" />
+      <NumberField defaultValue={50} min={0} step={10}>
+        <NumberFieldScrubArea label="Cables" />
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="Decrease cables" />
           <NumberFieldInput />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="Increase cables" />
         </NumberFieldGroup>
       </NumberField>
-      <NumberField defaultValue={0} step={0.1}>
-        <NumberFieldScrubArea label="Step 0.1" />
+      <NumberField
+        defaultValue={2.4}
+        format={{ maximumFractionDigits: 1, style: 'unit', unit: 'kilogram' }}
+        locale="en"
+        min={0}
+        step={0.1}
+      >
+        <NumberFieldScrubArea label="Weight" />
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="Decrease weight" />
           <NumberFieldInput />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="Increase weight" />
         </NumberFieldGroup>
       </NumberField>
     </div>

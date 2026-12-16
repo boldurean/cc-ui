@@ -11,9 +11,9 @@ export function Switch4() {
       htmlFor={id}
     >
       <div className="flex flex-col gap-1">
-        <p>Enable notifications</p>
+        <p>Notifications</p>
         <p className="text-muted-foreground text-xs">
-          You can enable or disable notifications at any time.
+          We tell you when stock runs low or a delivery is late.
         </p>
       </div>
       <Switch

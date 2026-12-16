@@ -30,7 +30,7 @@ export function Sheet4() {
           </SheetDescription>
         </SheetPanel>
         <SheetFooter>
-          <SheetClose render={<Button />}>Got it</SheetClose>
+          <SheetClose render={<Button />}>Close</SheetClose>
         </SheetFooter>
       </SheetPopup>
     </Sheet>

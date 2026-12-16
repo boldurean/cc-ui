@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -11,6 +11,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Form } from '@/registry/default/ui/form';
 import {
   NumberField,
   NumberFieldDecrement,
@@ -64,8 +65,14 @@ export function Button42() {
     return () => window.clearTimeout(timer);
   }, [sending]);
 
+  const save = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isOff || isSending) return;
+    setSending(mark);
+  };
+
   return (
-    <Card className="w-full max-w-82">
+    <Card className="w-full max-w-82" render={<Form onSubmit={save} />}>
       <CardHeader>
         <CardTitle>Alert mark</CardTitle>
         <CardDescription>You get an email when fewer are left</CardDescription>
@@ -83,7 +90,7 @@ export function Button42() {
           focusableWhenDisabled
           icon={isSaved ? <CheckIcon aria-hidden="true" /> : undefined}
           loading={isSending}
-          onClick={() => setSending(mark)}
+          type="submit"
         >
           {isSaved ? 'Saved' : 'Save'}
         </Button>

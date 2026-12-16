@@ -25,11 +25,11 @@ People meet a sidebar as the frame of an app: the pages it has, the place they a
 
 **Fold to icons on dense screens.** A table of orders needs the width more than a list of page names. Give every page an icon when the sidebar can fold to icons, and a tooltip names it.
 
-**Swap the whole list for a second level.** A manual or a settings area with its own pages replaces the main list, with a row back at the top. Never nest a whole second tree inside the first.
+**Swap the whole list for a second level.** A manual or a settings area with its own pages replaces the main list, with a row back at the top. Never nest a whole second tree inside the first. A few pages under one item are fine, such as Open orders and Past orders under Orders.
 
 ## Content
 
-**Use one or two words per row.** Orders, Bill of materials, Users. The sidebar is read in a glance, not studied.
+**Use one to three short words per row.** Orders, Users, Bill of materials. The sidebar is read in a glance, not studied.
 
 **Show a count only for work that waits.** A number beside Approvals tells people how much is waiting for them. Counts on every row turn into noise, and a count that lags behind the page sends people hunting for items that are gone.
 
@@ -47,7 +47,7 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
 
 **Fold with the trigger, the rail or ⌘B.** The sidebar slides on the ease-out-circ curve, 500 ms, fast at first and with a long gentle stop. The page beside it grows in the same move.
 
-**Start open.** A folded sidebar hides the map of the app, and people new to it may never find the pages it holds. Leave `defaultOpen` on, and let people fold it themselves.
+**Start open.** A folded sidebar hides the map of the app, and people new to it may never find the pages it holds. Leave `defaultOpen` on, unless the app remembers that people folded it.
 
 **Remember the choice.** The open state is kept in the `sidebar_state` cookie, so the server can render it open or closed from the first byte, as our docs do.
 
@@ -64,7 +64,8 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
 
 <Callout tone="developer">
   The provider writes the `sidebar_state` cookie on every toggle. Two sidebars on one site share it,
-  so give an app one provider at its root.
+  so give an app one provider at its root. The sheet on phones stays open until you close it. Call
+  `setOpenMobile(false)` from `useSidebar` when people pick a page.
 </Callout>
 
 ### Specifications

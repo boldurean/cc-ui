@@ -76,7 +76,7 @@ export const Dialog10 = () => {
           ))}
         </div>
         <DialogFooter>
-          <DialogClose render={<Button />}>Done</DialogClose>
+          <DialogClose render={<Button />}>Close</DialogClose>
         </DialogFooter>
       </DialogPopup>
     </Dialog>

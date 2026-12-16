@@ -7,6 +7,8 @@ import { Calendar } from '@/registry/default/ui/calendar';
 import { Label } from '@/registry/default/ui/label';
 import { Popover, PopoverPopup, PopoverTrigger } from '@/registry/default/ui/popover';
 
+const today = new Date(2026, 11, 15);
+
 const shortcuts = [
   { name: 'Tomorrow', note: 'Wed 16', day: new Date(2026, 11, 16) },
   { name: 'This Friday', note: 'Fri 18', day: new Date(2026, 11, 18) },
@@ -69,11 +71,12 @@ export function DatePicker2() {
             className="w-full [--cell-size:--spacing(8.5)]"
             classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}
             defaultMonth={day}
+            disabled={{ before: today }}
             mode="single"
             onSelect={pick}
             required
             selected={day}
-            today={new Date(2026, 11, 15)}
+            today={today}
             weekStartsOn={1}
           />
         </PopoverPopup>

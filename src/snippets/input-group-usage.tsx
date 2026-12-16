@@ -4,7 +4,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default
 
 export const OrderSearch = () => (
   <InputGroup>
-    <InputGroupInput aria-label="Search orders" placeholder="e.g. PO-48213" type="search" />
+    <InputGroupInput aria-label="Search orders" placeholder="Search orders" type="search" />
     <InputGroupAddon>
       <SearchIcon aria-hidden="true" />
     </InputGroupAddon>

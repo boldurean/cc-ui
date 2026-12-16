@@ -22,7 +22,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { Field } from '@/registry/default/ui/field';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Textarea } from '@/registry/default/ui/textarea';
 
@@ -42,39 +42,29 @@ export function Dialog4() {
       }}
       open={dialogOpen}
     >
-      <DialogTrigger render={<Button variant="outline" />}>Compose</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>Write a message…</DialogTrigger>
       <DialogPopup showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>New message</DialogTitle>
+          <DialogTitle>Write a message</DialogTitle>
           <DialogDescription>Type something and try closing.</DialogDescription>
         </DialogHeader>
         <Form
           className="contents"
           onSubmit={(event) => {
             event.preventDefault();
-            // Close the dialog when submitting
+            setValue('');
             setDialogOpen(false);
           }}
         >
           <DialogPanel>
             <Field>
-              <Textarea
-                aria-label="Message"
-                onChange={(e) => setValue(e.target.value)}
-                value={value}
-              />
+              <FieldLabel>Message</FieldLabel>
+              <Textarea onChange={(e) => setValue(e.target.value)} value={value} />
             </Field>
           </DialogPanel>
           <DialogFooter>
             <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
-            <Button
-              onClick={() => {
-                setValue('');
-                setDialogOpen(false);
-              }}
-            >
-              Send
-            </Button>
+            <Button type="submit">Send</Button>
           </DialogFooter>
         </Form>
       </DialogPopup>
@@ -87,13 +77,14 @@ export function Dialog4() {
             <AlertDialogDescription>Your message will be lost.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="ghost" />}>Go back</AlertDialogClose>
+            <AlertDialogClose render={<Button variant="ghost" />}>Keep writing</AlertDialogClose>
             <Button
               onClick={() => {
                 setConfirmOpen(false);
                 setValue('');
                 setDialogOpen(false);
               }}
+              variant="destructive"
             >
               Discard
             </Button>

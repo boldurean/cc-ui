@@ -8,7 +8,7 @@ const OTP_SLOT_KEYS = Array.from({ length: OTP_LENGTH }, (_, i) => `otp-slot-${i
 export function OtpField1() {
   return (
     <Field>
-      <FieldLabel className="sr-only">One-time password</FieldLabel>
+      <FieldLabel>Verification code</FieldLabel>
       <OTPField length={OTP_LENGTH}>
         {OTP_SLOT_KEYS.map((slotKey, index) => (
           <OTPFieldInput

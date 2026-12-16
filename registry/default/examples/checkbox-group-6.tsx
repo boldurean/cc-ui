@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import { CheckboxGroup } from '@/registry/default/ui/checkbox-group';
 import { Label } from '@/registry/default/ui/label';
@@ -12,8 +13,16 @@ const moments = [
   { id: 'heat', name: 'A rack gets too hot' },
 ];
 
+const address = 'vasilii@example.com';
+
+const noteOf = (count: number, saved: boolean) => {
+  if (count === 0) return saved ? 'Saved, you get no emails' : 'No email picked';
+  return saved ? `Saved for ${address}` : `They go to ${address}`;
+};
+
 export function CheckboxGroup6() {
-  const [picked, setPicked] = useState(['order', 'stock']);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [saved, setSaved] = useState(false);
 
   return (
     <div className="flex w-full max-w-82 flex-col gap-3">
@@ -23,7 +32,10 @@ export function CheckboxGroup6() {
       <CheckboxGroup
         aria-labelledby="email-when"
         className="gap-4"
-        onValueChange={setPicked}
+        onValueChange={(next) => {
+          setPicked(next);
+          setSaved(false);
+        }}
         value={picked}
       >
         {moments.map(({ id, name }) => (
@@ -33,9 +45,12 @@ export function CheckboxGroup6() {
           </Label>
         ))}
       </CheckboxGroup>
-      <p aria-live="polite" className="text-muted-foreground text-xs leading-4">
-        {picked.length === 0 ? 'You get no emails' : 'We write to vasilii@example.com'}
-      </p>
+      <div className="flex items-center justify-between gap-4">
+        <p aria-live="polite" className="min-w-0 text-muted-foreground text-xs leading-4">
+          {noteOf(picked.length, saved)}
+        </p>
+        <Button onClick={() => setSaved(true)}>Save</Button>
+      </div>
     </div>
   );
 }

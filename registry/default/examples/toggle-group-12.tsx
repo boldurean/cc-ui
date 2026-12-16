@@ -1,12 +1,16 @@
 'use client';
 
-import { BoldIcon, ItalicIcon, ListIcon, StrikethroughIcon, UnderlineIcon } from 'lucide-react';
-import { useId, useState } from 'react';
 import {
-  ToggleGroup,
-  ToggleGroupItem,
-  ToggleGroupSeparator,
-} from '@/registry/default/ui/toggle-group';
+  BoldIcon,
+  ItalicIcon,
+  ListIcon,
+  ListOrderedIcon,
+  StrikethroughIcon,
+  UnderlineIcon,
+} from 'lucide-react';
+import { useId, useState } from 'react';
+import { Separator } from '@/registry/default/ui/separator';
+import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 
 const styles = [
   { id: 'bold', name: 'Bold', Icon: BoldIcon },
@@ -15,10 +19,20 @@ const styles = [
   { id: 'strike', name: 'Strikethrough', Icon: StrikethroughIcon },
 ];
 
+const lists = [
+  { id: 'bullets', name: 'Bullet list', Icon: ListIcon },
+  { id: 'numbers', name: 'Numbered list', Icon: ListOrderedIcon },
+];
+
 const looks: Record<string, string> = {
   bold: 'font-bold',
   italic: 'italic',
   underline: 'underline',
+};
+
+const listLooks: Record<string, string> = {
+  bullets: 'list-disc ps-8',
+  numbers: 'list-decimal ps-8',
 };
 
 // The line through sits on its own element, so it can go together with an underline.
@@ -31,6 +45,7 @@ const MarkedText = ({ picked, children }: { picked: readonly string[]; children:
 export function ToggleGroup12() {
   const id = useId();
   const [picked, setPicked] = useState(['bold']);
+  const [list, setList] = useState<string[]>([]);
 
   return (
     <div className="grid w-full max-w-82 gap-1.5">
@@ -38,27 +53,32 @@ export function ToggleGroup12() {
         Note for the engineer
       </p>
       <div className="rounded-xl border border-input bg-background">
-        <ToggleGroup
-          aria-label="Style of the marked text"
-          className="w-full border-b p-1.5"
-          multiple
-          onValueChange={setPicked}
-          size="sm"
-          value={picked}
-        >
-          {styles.map(({ id: style, name, Icon }) => (
-            <ToggleGroupItem aria-label={name} key={style} value={style}>
-              <Icon aria-hidden="true" />
-            </ToggleGroupItem>
-          ))}
-          <ToggleGroupSeparator className="mx-1.5 my-1.5" />
-          <ToggleGroupItem aria-label="List" value="list">
-            <ListIcon aria-hidden="true" />
-          </ToggleGroupItem>
-        </ToggleGroup>
+        <div className="flex gap-0.5 border-b p-1.5">
+          <ToggleGroup
+            aria-label="Style of the marked text"
+            multiple
+            onValueChange={setPicked}
+            size="sm"
+            value={picked}
+          >
+            {styles.map(({ id: style, name, Icon }) => (
+              <ToggleGroupItem aria-label={name} key={style} value={style}>
+                <Icon aria-hidden="true" />
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <Separator className="mx-1.5 my-1.5 bg-input" orientation="vertical" />
+          <ToggleGroup aria-label="List" onValueChange={setList} size="sm" value={list}>
+            {lists.map(({ id: kind, name, Icon }) => (
+              <ToggleGroupItem aria-label={name} key={kind} value={kind}>
+                <Icon aria-hidden="true" />
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
         <ul
           aria-labelledby={id}
-          className={`grid min-h-38 content-start gap-0.5 px-4 pt-3.5 pb-4 text-sm ${picked.includes('list') ? 'list-disc ps-8' : ''}`}
+          className={`grid min-h-38 content-start gap-0.5 px-4 pt-3.5 pb-4 text-sm ${listLooks[list.at(0) ?? ''] ?? ''}`}
         >
           <li>Tim, please use gate 2 in Dublin.</li>
           <li>

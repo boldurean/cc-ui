@@ -20,7 +20,7 @@ People meet meters where a page shows a level: storage used, stock on hand, a sc
 - **Track.** The full range, from the lowest value to the highest.
 - **Indicator.** The filled part of the track, as long as the value.
 
-Pass no children and the meter draws the track and the indicator alone.
+Pass no children and the meter draws the track and the indicator alone. Then say next to it what is measured, and give it a name with `aria-label`.
 
 ## Best practices
 
@@ -215,7 +215,7 @@ The Base UI `Meter` namespace, for the bare parts without CC UI styles.
 
 ## Examples
 
-### Without label and value
+### With label and value
 
 <Example name="meter-2" />
 
@@ -227,7 +227,7 @@ The Base UI `Meter` namespace, for the bare parts without CC UI styles.
 
 ### Range
 
-The range runs from 500 to 1000, so 700 fills 40% of the track.
+The range runs from 500 to 1000, so 700 fills 40% of the track. The two ends stand under it.
 
 <Example name="meter-4" />
 

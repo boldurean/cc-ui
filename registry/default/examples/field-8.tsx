@@ -26,9 +26,9 @@ const items = [
 export function Field8() {
   return (
     <Field>
-      <FieldLabel>Fruits</FieldLabel>
+      <FieldLabel>Fruit</FieldLabel>
       <Combobox items={items}>
-        <ComboboxInput aria-label="Select an item" placeholder="Select an item..." />
+        <ComboboxInput placeholder="e.g. Mango" />
         <ComboboxPopup>
           <ComboboxEmpty>No results found.</ComboboxEmpty>
           <ComboboxList>
@@ -40,7 +40,7 @@ export function Field8() {
           </ComboboxList>
         </ComboboxPopup>
       </Combobox>
-      <FieldDescription>Select a item.</FieldDescription>
+      <FieldDescription>Pick one from the list</FieldDescription>
     </Field>
   );
 }

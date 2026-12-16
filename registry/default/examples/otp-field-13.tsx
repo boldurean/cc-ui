@@ -11,6 +11,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/registry/default/ui/otp-field';
 
 const firstHalf = [1, 2, 3, 4];
@@ -20,7 +21,7 @@ const codeLength = firstHalf.length + secondHalf.length;
 const Characters = ({ places }: { places: readonly number[] }) =>
   places.map((place) => (
     <OTPFieldInput
-      aria-label={`Character ${place} of ${codeLength}`}
+      aria-label={place === 1 ? undefined : `Character ${place} of ${codeLength}`}
       className="size-7.5 font-mono uppercase sm:size-7.5"
       key={place}
     />
@@ -38,23 +39,25 @@ export function OtpField13() {
         </span>
         <div>
           <CardTitle>Pair a scanner</CardTitle>
-          <CardDescription>Type the code on its screen</CardDescription>
+          <CardDescription>The code is on its screen</CardDescription>
         </div>
       </CardHeader>
       <CardPanel>
-        <OTPField
-          aria-label="Code on the scanner"
-          className="gap-1"
-          length={codeLength}
-          normalizeValue={(value) => value.toUpperCase()}
-          onValueChange={setCode}
-          validationType="alphanumeric"
-          value={code}
-        >
-          <Characters places={firstHalf} />
-          <OTPFieldSeparator className="data-[orientation=horizontal]:w-2" />
-          <Characters places={secondHalf} />
-        </OTPField>
+        <Field>
+          <FieldLabel>Code on the scanner</FieldLabel>
+          <OTPField
+            className="gap-1"
+            length={codeLength}
+            normalizeValue={(value) => value.toUpperCase()}
+            onValueChange={setCode}
+            validationType="alphanumeric"
+            value={code}
+          >
+            <Characters places={firstHalf} />
+            <OTPFieldSeparator className="data-[orientation=horizontal]:w-2" />
+            <Characters places={secondHalf} />
+          </OTPField>
+        </Field>
       </CardPanel>
       <CardFooter>
         <CardDescription aria-live="polite">

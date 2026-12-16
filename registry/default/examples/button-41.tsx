@@ -16,7 +16,7 @@ export function Button41() {
 
   return (
     <Button loading={isLoading} onClick={handleClick}>
-      Submit
+      Send order
     </Button>
   );
 }

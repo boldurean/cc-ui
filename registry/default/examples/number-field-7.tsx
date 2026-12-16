@@ -1,3 +1,4 @@
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   NumberField,
   NumberFieldDecrement,
@@ -8,12 +9,15 @@ import {
 
 export function NumberField7() {
   return (
-    <NumberField defaultValue={5} max={10} min={0}>
-      <NumberFieldGroup>
-        <NumberFieldDecrement />
-        <NumberFieldInput aria-label="Quantity" />
-        <NumberFieldIncrement />
-      </NumberFieldGroup>
-    </NumberField>
+    <Field>
+      <FieldLabel>Quantity</FieldLabel>
+      <NumberField defaultValue={5} max={10} min={0}>
+        <NumberFieldGroup>
+          <NumberFieldDecrement aria-label="Decrease quantity" />
+          <NumberFieldInput />
+          <NumberFieldIncrement aria-label="Increase quantity" />
+        </NumberFieldGroup>
+      </NumberField>
+    </Field>
   );
 }

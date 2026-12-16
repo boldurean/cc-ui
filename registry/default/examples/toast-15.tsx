@@ -13,9 +13,9 @@ import {
 import { toastManager } from '@/registry/default/ui/toast';
 
 const steps = {
-  draft: { state: 'Draft', action: 'Send order', variant: 'default' },
-  sending: { state: 'Sending', action: 'Send order', variant: 'default' },
-  ordered: { state: 'Ordered', action: 'Cancel order', variant: 'outline' },
+  draft: { action: 'Send order', variant: 'default' },
+  sending: { action: 'Send order', variant: 'default' },
+  ordered: { action: 'Cancel order', variant: 'outline' },
 } as const;
 
 type Step = keyof typeof steps;
@@ -34,7 +34,7 @@ const sendOrder = () =>
 
 export function Toast15() {
   const [step, setStep] = useState<Step>('draft');
-  const { state, action, variant } = steps[step];
+  const { action, variant } = steps[step];
 
   const send = async () => {
     setStep('sending');
@@ -55,8 +55,8 @@ export function Toast15() {
             <dd className="tabular-nums">€960</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">State</dt>
-            <dd aria-live="polite">{state}</dd>
+            <dt className="text-muted-foreground">Goes to</dt>
+            <dd>Dublin</dd>
           </div>
         </dl>
       </CardPanel>

@@ -20,12 +20,10 @@ export function Dialog1() {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline" />}>Open dialog…</DialogTrigger>
-      <DialogPopup className="sm:max-w-sm">
+      <DialogPopup className="sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </DialogDescription>
+          <DialogDescription>Your team sees both on orders and comments.</DialogDescription>
         </DialogHeader>
         <Form className="contents" onSubmit={(event) => event.preventDefault()}>
           <DialogPanel className="grid gap-4">

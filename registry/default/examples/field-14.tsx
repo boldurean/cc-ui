@@ -7,7 +7,7 @@ import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
 export function Field14() {
   return (
     <Field className="gap-2" name="plan" render={(props) => <Fieldset {...props} />}>
-      <FieldsetLegend className="font-medium text-sm">Choose Plan</FieldsetLegend>
+      <FieldsetLegend className="font-medium text-sm">Plan</FieldsetLegend>
       <RadioGroup defaultValue="free">
         <FieldItem>
           <FieldLabel>

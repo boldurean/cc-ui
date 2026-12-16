@@ -19,14 +19,14 @@ A calendar picks one day, any number of days, or a range from one day to another
 
 **Block the days people can't pick.** Pass `disabled` with the days that will fail, such as weekends when nothing ships. People see them struck through and never pick a day that an error message turns down later.
 
-**Start the week where people expect it.** In the UK the week starts on Monday. Pass a locale, such as `enGB`, and the calendar starts each row on the right day and writes the month names in that language.
+**Start the week where people expect it.** In the UK the week starts on Monday. Pass a locale, such as `enGB`, and the calendar starts each row on the right day and writes the month names in that language. When only the first day is wrong, `weekStartsOn={1}` is enough, as in the examples here.
 
 <Callout tone="developer">
   Import locales from `@daypicker/react/locale`. Without one, the calendar uses US English and
   starts the week on Sunday.
 </Callout>
 
-**Show two months for a range that may cross a month end.** A trip from 28 March to 3 April needs both months in view. Pass `numberOfMonths={2}`. On a phone the months stack.
+**Show two months for a range when there is room.** A trip from 28 March to 3 April is easier to read with both months in view. Pass `numberOfMonths={2}`. On a phone the months stack. In a narrow card one month is enough, when the chosen range is written next to it.
 
 **Keep the height steady.** The calendar always shows six weeks, even when a month needs five. The grid never jumps when people move between months, and nothing under it moves either.
 
@@ -36,11 +36,11 @@ A calendar picks one day, any number of days, or a range from one day to another
 
 The calendar writes its own words from the locale. What is left to you is how the chosen date reads elsewhere.
 
-**Write a chosen date in full next to the calendar.** 14 December 2026. People check the day they picked against a written date, not against a dot in a grid.
+**Write the chosen date in words.** 14 December 2026. People check the day they picked against a written date, not against a dot in a grid. You can leave out the year when the calendar stands next to the date.
 
 **Use the same date format across the product.** Day, month in words and year. A date like 12/11 reads as two different days in the UK and the US.
 
-**Say why a day is blocked when it is not obvious.** Weekends explain themselves. A blocked Wednesday needs a line under the calendar, such as No deliveries on 24 December.
+**Say why a day is blocked when it is not obvious.** Weekends and public holidays explain themselves. A blocked Wednesday needs a line under the calendar, such as No deliveries on 24 December.
 
 ## Variants
 
@@ -380,6 +380,11 @@ The month and year dropdowns swapped for a Combobox, so people can type to find 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '16 December 2026',
+      description: 'On small phones the days shrink a little, so a month fits a 320 px screen.',
+      pr: 50,
+    },
     {
       name: '15 December 2026',
       description:

@@ -57,7 +57,7 @@ export function Drawer22() {
   return (
     <Drawer onOpenChange={setOpen} open={open}>
       <DrawerTrigger render={<Button variant="outline" />}>Open pick list</DrawerTrigger>
-      <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar variant="inset">
+      <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar showCloseButton variant="inset">
         <DrawerHeader>
           <DrawerTitle>{next ? 'What is left to pick?' : 'Everything is picked'}</DrawerTitle>
           <DrawerDescription aria-live="polite">

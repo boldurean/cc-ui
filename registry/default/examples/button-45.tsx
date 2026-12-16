@@ -35,7 +35,7 @@ const Actions = ({ servers, onChange }: ServersProps) => (
     </Button>
     <MoreMenu onChange={onChange} servers={servers} />
     <Button
-      className="@max-sm:w-full"
+      className="@max-sm:order-first @max-sm:w-full"
       disabled={servers === mostServers}
       icon={<PlusIcon aria-hidden="true" />}
       onClick={() => onChange(servers + 1)}

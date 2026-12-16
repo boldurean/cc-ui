@@ -4,7 +4,12 @@ import { Spinner } from '@/registry/default/ui/spinner';
 export function Input12() {
   return (
     <InputGroup>
-      <InputGroupInput disabled placeholder="Processing…" type="search" />
+      <InputGroupInput
+        aria-label="Searching parts"
+        disabled
+        placeholder="Searching parts"
+        type="search"
+      />
       <InputGroupAddon>
         <Spinner />
       </InputGroupAddon>

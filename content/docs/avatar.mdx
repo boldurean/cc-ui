@@ -24,15 +24,15 @@ Every avatar takes its size from one value, `--avatar-size`. It is 32 px by defa
 <DoDont>
   <Dont>
     <Avatar>
-      <AvatarFallback>LT</AvatarFallback>
+      <AvatarFallback>TC</AvatarFallback>
     </Avatar>
   </Dont>
   <Do>
     <span className="flex items-center gap-2 text-sm">
-      <Avatar>
-        <AvatarFallback>LT</AvatarFallback>
+      <Avatar aria-hidden="true">
+        <AvatarFallback>TC</AvatarFallback>
       </Avatar>
-      Luke Tracy
+      Tim Collins
     </span>
   </Do>
 </DoDont>
@@ -57,7 +57,7 @@ People read an avatar in a glance, so the words around it carry the detail.
   yet.
 </Callout>
 
-**Use two initials.** The first letters of the first and last name, in capitals. One letter is too vague, and three crowd the circle at small sizes.
+**Use two initials.** The first letters of the first and last name, in capitals. One letter is too vague for a person, and three crowd the circle at small sizes. A company with one word in its name can use one letter.
 
 **Keep the fallback icon neutral.** When there are no initials, use a plain person shape. An icon with a hairstyle or a tie guesses who the person is, and often guesses wrong.
 
@@ -312,6 +312,8 @@ Each avatar here sets its own `--avatar-size`, from 16 to 48 px. One value on a 
 <Example name="avatar-2" />
 
 ### Different radius
+
+Squares for two companies, a circle for a person.
 
 <Example name="avatar-4" />
 

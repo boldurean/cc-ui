@@ -26,7 +26,7 @@ const orders = [
 export function Table1() {
   return (
     <Table>
-      <TableCaption>Open orders, newest first.</TableCaption>
+      <TableCaption>Latest orders, newest first.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>Order</TableHead>

@@ -67,12 +67,12 @@ const PartRow = ({ part: { id, name, stock }, move, onMoveChange }: PartRowProps
           value={move}
         >
           <NumberFieldGroup>
-            <NumberFieldDecrement />
+            <NumberFieldDecrement aria-label={`Decrease ${name}`} />
             <NumberFieldInput
               aria-label={`${name}, pieces to move`}
               className="in-data-[size=sm]:px-0"
             />
-            <NumberFieldIncrement />
+            <NumberFieldIncrement aria-label={`Increase ${name}`} />
           </NumberFieldGroup>
         </NumberField>
       </TableCell>

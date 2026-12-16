@@ -16,9 +16,9 @@ The field wires these together for screen readers, so the label names the contro
 
 ## Best practices
 
-**Wrap every form control in a field.** A field gives the control its name, its hint and its error in one place. Without it, a screen reader announces an input with no name, and people who can't see the screen don't know what to type.
+**Wrap every form control in a field.** A field gives the control its name, its hint and its error in one place. Without it, a screen reader announces an input with no name, and people who can't see the screen don't know what to type. A control that needs only a name, with no hint and no error, can have a [label](/docs/label) instead.
 
-**Always show a label.** A placeholder disappears as soon as people type, and with it the only clue to what the box is for. Keep the label above the control and use the placeholder only for an example value.
+**Always show a label.** A placeholder disappears as soon as people type, and with it the only clue to what the box is for. Keep the label above the control and use the placeholder only for an example value. A search box may go without a visible label when it has a search icon and an `aria-label`.
 
 **Validate when people are done, not while they type.** A red message after the first letter scolds people for a value they have not finished. By default a field checks on submit. Use `validationMode="onBlur"` to check when people leave the control.
 
@@ -80,6 +80,7 @@ The field wires these together for screen readers, so the label names the contro
 A field has one look, a column with 8 px between its parts. It takes the shape of the control inside it.
 
 - **Stacked.** The label above the control, for inputs, selects, textareas and sliders.
+- **Label on the left.** The label beside an input, only for a short list of settings on a wide page. On a phone it moves above again.
 - **Inline.** The label beside the control, for a single checkbox or switch. The label wraps the control so the whole line can be pressed.
 - **Grouped.** A field around a checkbox group or a radio group, with a `FieldsetLegend` as its label and `FieldItem` around each option.
 

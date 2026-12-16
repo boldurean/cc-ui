@@ -1,8 +1,9 @@
 'use client';
 
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import { useState } from 'react';
-import { Button } from '@/registry/default/ui/button';
+import { cn } from 'cn';
+import { type ReactNode, useState } from 'react';
+import { buttonVariants } from '@/registry/default/ui/button';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   Frame,
@@ -116,41 +117,44 @@ const RowsPerPage = ({ size, onResize }: SizeProps) => (
   </Field>
 );
 
-type PagerProps = { first: number; size: number; onMove: (first: number) => void };
+const arrowClassName = cn(
+  buttonVariants({ size: 'icon', variant: 'outline' }),
+  'aria-disabled:pointer-events-none aria-disabled:opacity-64'
+);
 
-const Pager = ({ first, size, onMove }: PagerProps) => (
+type PagerProps = { page: number; lastPage: number; onOpen: (page: number) => void };
+type ArrowProps = Omit<PagerProps, 'page'> & { children: ReactNode; label: string; to: number };
+
+const Arrow = ({ children, label, lastPage, onOpen, to }: ArrowProps) => {
+  const target = Math.min(Math.max(to, 1), lastPage);
+
+  return (
+    <PaginationItem>
+      <PaginationLink
+        aria-disabled={to !== target}
+        aria-label={label}
+        className={arrowClassName}
+        href={`?page=${target}`}
+        onClick={(event) => {
+          event.preventDefault();
+          onOpen(target);
+        }}
+      >
+        {children}
+      </PaginationLink>
+    </PaginationItem>
+  );
+};
+
+const Pager = ({ page, ...props }: PagerProps) => (
   <Pagination className="mx-0 w-auto">
     <PaginationContent>
-      <PaginationItem>
-        <PaginationLink
-          aria-label="Previous page"
-          render={
-            <Button
-              disabled={first === 0}
-              onClick={() => onMove(first - size)}
-              size="icon"
-              variant="outline"
-            />
-          }
-        >
-          <ChevronLeftIcon aria-hidden="true" />
-        </PaginationLink>
-      </PaginationItem>
-      <PaginationItem>
-        <PaginationLink
-          aria-label="Next page"
-          render={
-            <Button
-              disabled={first + size >= total}
-              onClick={() => onMove(first + size)}
-              size="icon"
-              variant="outline"
-            />
-          }
-        >
-          <ChevronRightIcon aria-hidden="true" />
-        </PaginationLink>
-      </PaginationItem>
+      <Arrow {...props} label="Go to previous page" to={page - 1}>
+        <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+      </Arrow>
+      <Arrow {...props} label="Go to next page" to={page + 1}>
+        <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
+      </Arrow>
     </PaginationContent>
   </Pagination>
 );
@@ -186,7 +190,11 @@ export function Pagination3() {
           </span>{' '}
           of {count(total)}
         </p>
-        <Pager first={first} onMove={setFirst} size={size} />
+        <Pager
+          lastPage={Math.ceil(total / size)}
+          onOpen={(page) => setFirst((page - 1) * size)}
+          page={first / size + 1}
+        />
       </FrameFooter>
     </Frame>
   );

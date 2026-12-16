@@ -11,6 +11,7 @@ import {
   AutocompleteStatus,
   useAutocompleteFilter,
 } from '@/registry/default/ui/autocomplete';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Spinner } from '@/registry/default/ui/spinner';
 
 type Movie = { id: string; title: string; year: number };
@@ -85,7 +86,7 @@ export function Autocomplete12() {
   if (isLoading) {
     status = (
       <span className="flex items-center justify-between gap-2 text-muted-foreground">
-        Searching...
+        Searching…
         <Spinner />
       </span>
     );
@@ -102,29 +103,32 @@ export function Autocomplete12() {
   const shouldRenderPopup = searchValue !== '';
 
   return (
-    <Autocomplete
-      filter={null}
-      items={searchResults}
-      itemToStringValue={(item: unknown) => (item as Movie).title}
-      onValueChange={changeSearch}
-      value={searchValue}
-    >
-      <AutocompleteInput placeholder="e.g. Pulp Fiction or 1994" />
-      {shouldRenderPopup && (
-        <AutocompletePopup aria-busy={isLoading || undefined}>
-          <AutocompleteStatus className="text-muted-foreground">{status}</AutocompleteStatus>
-          <AutocompleteList>
-            {(movie: Movie) => (
-              <AutocompleteItem key={movie.id} value={movie}>
-                <div className="flex w-full flex-col gap-1">
-                  <div className="font-medium">{movie.title}</div>
-                  <div className="text-muted-foreground text-xs">{movie.year}</div>
-                </div>
-              </AutocompleteItem>
-            )}
-          </AutocompleteList>
-        </AutocompletePopup>
-      )}
-    </Autocomplete>
+    <Field className="w-full">
+      <FieldLabel>Movie</FieldLabel>
+      <Autocomplete
+        filter={null}
+        items={searchResults}
+        itemToStringValue={(item: unknown) => (item as Movie).title}
+        onValueChange={changeSearch}
+        value={searchValue}
+      >
+        <AutocompleteInput placeholder="e.g. Pulp Fiction or 1994" />
+        {shouldRenderPopup && (
+          <AutocompletePopup aria-busy={isLoading || undefined}>
+            <AutocompleteStatus className="text-muted-foreground">{status}</AutocompleteStatus>
+            <AutocompleteList>
+              {(movie: Movie) => (
+                <AutocompleteItem key={movie.id} value={movie}>
+                  <div className="flex w-full flex-col gap-1">
+                    <div className="font-medium">{movie.title}</div>
+                    <div className="text-muted-foreground text-xs">{movie.year}</div>
+                  </div>
+                </AutocompleteItem>
+              )}
+            </AutocompleteList>
+          </AutocompletePopup>
+        )}
+      </Autocomplete>
+    </Field>
   );
 }

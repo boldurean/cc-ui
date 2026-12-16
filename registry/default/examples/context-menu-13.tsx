@@ -1,7 +1,8 @@
 'use client';
 
-import { CheckIcon } from 'lucide-react';
+import { CheckIcon, EllipsisIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '@/registry/default/ui/button';
 import { Card, CardAction, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import {
   ContextMenu,
@@ -12,6 +13,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from '@/registry/default/ui/context-menu';
+import { Menu, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
 // What is in the photo: the floor, the thing, its thin lines and the damage.
 type Photo = {
@@ -123,8 +125,11 @@ const PhotoDrawing = ({ floor, shape, lines, damage, turned }: Photo) => (
 
 type Act = 'report' | 'send' | 'turn' | 'delete';
 
-const PhotoMenu = ({ count, onAct }: { count: number; onAct: (act: Act) => void }) => (
-  <ContextMenuPopup className="w-44">
+type ActionsProps = { count: number; onAct: (act: Act) => void };
+
+// One list for both menus: the items of a context menu are the items of a menu.
+const PhotoActions = ({ count, onAct }: ActionsProps) => (
+  <>
     <ContextMenuGroup>
       <ContextMenuGroupLabel>{photosOf(count)}</ContextMenuGroupLabel>
       <ContextMenuItem onClick={() => onAct('report')}>Add to the report</ContextMenuItem>
@@ -135,14 +140,27 @@ const PhotoMenu = ({ count, onAct }: { count: number; onAct: (act: Act) => void 
     <ContextMenuItem onClick={() => onAct('delete')} variant="destructive">
       {deleteWords[count]}
     </ContextMenuItem>
-  </ContextMenuPopup>
+  </>
 );
 
-type PhotoTileProps = {
+// The same actions for people without a right click: touch, keyboard, or a trackpad.
+const PickedMenu = (props: ActionsProps) => (
+  <Menu>
+    <MenuTrigger
+      disabled={props.count === 0}
+      render={<Button aria-label="Actions for the picked photos" size="icon-sm" variant="ghost" />}
+    >
+      <EllipsisIcon aria-hidden="true" />
+    </MenuTrigger>
+    <MenuPopup align="end" className="w-44">
+      <PhotoActions {...props} />
+    </MenuPopup>
+  </Menu>
+);
+
+type PhotoTileProps = ActionsProps & {
   photo: Photo;
-  count: number;
   isPicked: boolean;
-  onAct: (act: Act) => void;
   onPick: () => void;
   onPickOnly: () => void;
 };
@@ -166,7 +184,9 @@ const PhotoTile = ({ photo, count, isPicked, onAct, onPick, onPickOnly }: PhotoT
         </span>
       )}
     </ContextMenuTrigger>
-    <PhotoMenu count={count} onAct={onAct} />
+    <ContextMenuPopup className="w-44">
+      <PhotoActions count={count} onAct={onAct} />
+    </ContextMenuPopup>
   </ContextMenu>
 );
 
@@ -180,7 +200,7 @@ const doneWords: Record<Act, string> = {
 export function ContextMenu13() {
   const [photos, setPhotos] = useState(firstPhotos);
   const [picked, setPicked] = useState(['box', 'open', 'dented']);
-  const [note, setNote] = useState('Right-click or hold a picked photo');
+  const [note, setNote] = useState('Right-click a picked photo or press ⋯');
 
   const pick = (id: string) =>
     setPicked(picked.includes(id) ? picked.filter((other) => other !== id) : [...picked, id]);
@@ -203,8 +223,12 @@ export function ContextMenu13() {
       <Card>
         <CardHeader className="px-4 py-4">
           <CardTitle>Damage photos</CardTitle>
-          <CardAction aria-live="polite" className="text-muted-foreground text-sm tabular-nums">
-            {picked.length} of {photos.length} picked
+          <CardAction className="-me-1.5 gap-1 text-muted-foreground text-sm tabular-nums">
+            <span aria-live="polite">
+              {picked.length} of {photos.length}
+              <span className="max-sm:sr-only"> picked</span>
+            </span>
+            <PickedMenu count={picked.length} onAct={act} />
           </CardAction>
         </CardHeader>
         <CardPanel className="p-3 pt-0">

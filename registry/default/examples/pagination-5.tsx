@@ -1,8 +1,9 @@
 'use client';
 
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
-import { Button } from '@/registry/default/ui/button';
+import { cn } from 'cn';
+import { type FormEvent, type ReactNode, useState } from 'react';
+import { Button, buttonVariants } from '@/registry/default/ui/button';
 import {
   Frame,
   FrameFooter,
@@ -95,6 +96,37 @@ const Sheet = ({ page }: { page: number }) => {
   );
 };
 
+const arrowClassName = cn(
+  buttonVariants({ size: 'icon', variant: 'outline' }),
+  'aria-disabled:pointer-events-none aria-disabled:opacity-64'
+);
+
+type ArrowProps = {
+  children: ReactNode;
+  label: string;
+  to: number;
+  onTurn: (page: number) => void;
+};
+
+const Arrow = ({ children, label, onTurn, to }: ArrowProps) => {
+  const target = Math.min(Math.max(to, 1), lastPage);
+
+  return (
+    <PaginationLink
+      aria-disabled={to !== target}
+      aria-label={label}
+      className={arrowClassName}
+      href={`?page=${target}`}
+      onClick={(event) => {
+        event.preventDefault();
+        onTurn(target);
+      }}
+    >
+      {children}
+    </PaginationLink>
+  );
+};
+
 type TurnProps = { page: number; onTurn: (page: number) => void };
 
 const Viewer = ({ page, onTurn }: TurnProps) => (
@@ -102,33 +134,13 @@ const Viewer = ({ page, onTurn }: TurnProps) => (
     aria-label="Pages of the catalog"
     className="items-center justify-between gap-2 px-3 py-4"
   >
-    <PaginationLink
-      aria-label="Previous page"
-      render={
-        <Button
-          disabled={page === 1}
-          onClick={() => onTurn(page - 1)}
-          size="icon"
-          variant="outline"
-        />
-      }
-    >
-      <ChevronLeftIcon aria-hidden="true" />
-    </PaginationLink>
+    <Arrow label="Go to previous page" onTurn={onTurn} to={page - 1}>
+      <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+    </Arrow>
     <Sheet page={page} />
-    <PaginationLink
-      aria-label="Next page"
-      render={
-        <Button
-          disabled={page === lastPage}
-          onClick={() => onTurn(page + 1)}
-          size="icon"
-          variant="outline"
-        />
-      }
-    >
-      <ChevronRightIcon aria-hidden="true" />
-    </PaginationLink>
+    <Arrow label="Go to next page" onTurn={onTurn} to={page + 1}>
+      <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
+    </Arrow>
   </Pagination>
 );
 

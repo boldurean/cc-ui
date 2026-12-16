@@ -10,6 +10,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Form } from '@/registry/default/ui/form';
 import { Group, GroupSeparator, GroupText } from '@/registry/default/ui/group';
 import {
   NumberField,
@@ -61,7 +62,10 @@ export function Group18() {
   };
 
   return (
-    <Card className="w-full max-w-82">
+    <Card
+      className="w-full max-w-82"
+      render={<Form onSubmit={(event) => event.preventDefault()} />}
+    >
       <CardHeader>
         <CardTitle>Price</CardTitle>
         <CardDescription>What one piece costs</CardDescription>
@@ -90,7 +94,9 @@ export function Group18() {
         <Button disabled={from === null && to === null} onClick={clear} variant="ghost">
           Clear
         </Button>
-        <Button disabled={found === 0}>Show parts</Button>
+        <Button disabled={found === 0} type="submit">
+          Show parts
+        </Button>
       </CardFooter>
     </Card>
   );

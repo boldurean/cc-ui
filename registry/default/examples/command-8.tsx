@@ -86,7 +86,7 @@ export function Command8() {
             autoFocus={false}
             className="*:data-[slot=autocomplete-input]:pe-10 @sm:*:data-[slot=autocomplete-input]:pe-26"
             inputMode="numeric"
-            placeholder="Scan a code"
+            placeholder="e.g. 4 012345 482040"
             startAddon={<ScanBarcodeIcon className="mx-0! size-5 text-muted-foreground" />}
           />
           {found && <Scanned />}

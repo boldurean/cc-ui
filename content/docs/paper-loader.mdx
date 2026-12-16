@@ -42,7 +42,7 @@ Wait 300 ms before showing a loader, so fast loads never flash. Once it is shown
 ```tsx title="loader-visible.tsx"
 const loaderVisible = useLoaderVisible(isLoading);
 
-return loaderVisible ? <Loader label="Loading" showLabel /> : <Content />;
+return loaderVisible ? <Loader label="Loading 142 bins" showLabel /> : <Content />;
 ```
 
 Press Fast request and Slow request in the example below. The fast one shows no loader. The slow one shows it for at least 500 ms.
@@ -152,7 +152,7 @@ Color: the strip uses `--loader` (`cobalt-600`, 5.3:1 on white). The compact loa
 
 On a dark surface in the light theme, such as Navy, set `--loader` to `cobalt-400` (6.8:1 on Navy). The dark theme sets it for you.
 
-<Example name="loader-surfaces" className="bg-white" />
+<Example name="loader-surfaces" />
 
 ## Change log
 

@@ -11,12 +11,10 @@ export function Separator1() {
       </div>
       <Separator className="my-4" />
       <div className="flex items-center gap-4 text-sm">
+        <div>Docs</div>
         <div>Blog</div>
         <Separator orientation="vertical" />
-        <div>Docs</div>
-        <Separator orientation="vertical" />
         <div>Source</div>
-        <Separator orientation="vertical" />
         <div>Releases</div>
       </div>
     </div>

@@ -153,7 +153,7 @@ export function Frame13() {
           <InputGroupInput
             aria-label="Search parts"
             onChange={({ currentTarget }) => setSearch(currentTarget.value)}
-            placeholder="Name, number or shelf"
+            placeholder="Search parts"
             type="search"
             value={search}
           />

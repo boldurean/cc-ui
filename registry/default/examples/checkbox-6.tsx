@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import { Collapsible, CollapsiblePanel } from '@/registry/default/ui/collapsible';
 import { Fieldset, FieldsetLegend } from '@/registry/default/ui/fieldset';
@@ -36,14 +37,19 @@ const Words = ({ name, note }: { name: string; note: string }) => (
   </span>
 );
 
-const BigOrder = () => {
+const BigOrder = ({ onChange }: { onChange: () => void }) => {
   const [ask, setAsk] = useState(true);
+
+  const change = (next: boolean) => {
+    setAsk(next);
+    onChange();
+  };
 
   return (
     <div className={cardClass}>
       <Label className="flex items-start gap-3 p-4">
         <Words name="Ask before a big order" note="The order waits until Fergal says yes." />
-        <Checkbox checked={ask} className="mt-0.5" onCheckedChange={setAsk} />
+        <Checkbox checked={ask} className="mt-0.5" onCheckedChange={change} />
       </Label>
       <Collapsible open={ask}>
         {/* The amount stays in the page, so it is still there after the box is ticked again. */}
@@ -59,6 +65,7 @@ const BigOrder = () => {
               id="big-order"
               locale="en"
               min={0}
+              onValueChange={onChange}
               step={50}
             >
               <NumberFieldGroup>
@@ -73,16 +80,25 @@ const BigOrder = () => {
 };
 
 export function Checkbox6() {
+  const [saved, setSaved] = useState(false);
+  const change = () => setSaved(false);
+
   return (
     <Fieldset className="flex w-full min-w-0 max-w-82 flex-col gap-2">
       <FieldsetLegend className="font-medium text-sm leading-5">Ordering in Dublin</FieldsetLegend>
-      <BigOrder />
+      <BigOrder onChange={change} />
       {settings.map(({ id, name, note }) => (
         <Label className={`flex items-start gap-3 p-4 ${cardClass}`} key={id}>
           <Words name={name} note={note} />
-          <Checkbox className="mt-0.5" />
+          <Checkbox className="mt-0.5" onCheckedChange={change} />
         </Label>
       ))}
+      <div className="flex items-center justify-between gap-4 pt-2">
+        <p aria-live="polite" className="text-muted-foreground text-sm">
+          {saved ? 'Saved' : 'Not saved yet'}
+        </p>
+        <Button onClick={() => setSaved(true)}>Save</Button>
+      </div>
     </Fieldset>
   );
 }

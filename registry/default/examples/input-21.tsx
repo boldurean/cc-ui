@@ -11,6 +11,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 
 const link = 'example.com/track/PO-48213';
@@ -42,19 +43,23 @@ export function Input21() {
         <CardTitle>PO-48213 is on its way</CardTitle>
         <CardDescription>Anyone with this link can see where it is</CardDescription>
       </CardHeader>
-      <CardPanel className="flex gap-2 @max-sm:flex-col">
-        <InputGroup className="bg-muted">
-          <InputGroupInput
-            aria-label="Tracking link"
-            onFocus={(event) => event.currentTarget.select()}
-            readOnly
-            value={link}
-          />
-          <InputGroupAddon>
-            <LinkIcon aria-hidden="true" />
-          </InputGroupAddon>
-        </InputGroup>
-        <CopyButton />
+      <CardPanel>
+        <Field>
+          <FieldLabel>Tracking link</FieldLabel>
+          <div className="flex w-full gap-2 @max-sm:flex-col">
+            <InputGroup className="bg-muted">
+              <InputGroupInput
+                onFocus={(event) => event.currentTarget.select()}
+                readOnly
+                value={link}
+              />
+              <InputGroupAddon>
+                <LinkIcon aria-hidden="true" />
+              </InputGroupAddon>
+            </InputGroup>
+            <CopyButton />
+          </div>
+        </Field>
       </CardPanel>
       <CardFooter>
         <CardDescription>Works until the order arrives</CardDescription>

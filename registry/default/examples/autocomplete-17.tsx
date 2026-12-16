@@ -70,7 +70,7 @@ export function Autocomplete17() {
         onValueChange={setText}
         value={text}
       >
-        <AutocompleteInput placeholder="Type a name" />
+        <AutocompleteInput placeholder="e.g. Northlink" />
         <AutocompletePopup>
           <AutocompleteList>
             {(item: Supplier) => (

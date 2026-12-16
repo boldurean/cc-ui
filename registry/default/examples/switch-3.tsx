@@ -7,7 +7,7 @@ export function Switch3() {
 
   return (
     <div className="flex items-start gap-2">
-      <Switch defaultChecked id={id} />
+      <Switch id={id} />
       <div className="flex flex-col gap-1">
         <Label htmlFor={id}>Marketing emails</Label>
         <p className="text-muted-foreground text-xs">

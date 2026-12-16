@@ -1,19 +1,24 @@
-'use client';
-
 import { cn } from 'cn';
-import { Slider } from '@/registry/default/ui/slider';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
+import { Slider, SliderValue } from '@/registry/default/ui/slider';
 
+const months = { style: 'unit', unit: 'month', unitDisplay: 'long' } as const;
 const max = 12;
 const skipInterval = 2;
 const ticks = Array.from({ length: max + 1 }, (_, value) => value);
 
 export function Slider5() {
   return (
-    <div>
-      <Slider getAriaLabel={() => 'Value selector'} defaultValue={5} max={max} />
+    <Field>
+      <Slider defaultValue={5} format={months} locale="en" max={max}>
+        <div className="mb-2 flex items-center justify-between gap-1">
+          <FieldLabel className="font-medium text-sm">Extra warranty</FieldLabel>
+          <SliderValue />
+        </div>
+      </Slider>
       <fieldset
-        aria-label="Value scale from 0 to 12"
-        className="mt-3 flex w-full items-center justify-between gap-1 px-2.5 font-medium text-muted-foreground text-xs"
+        aria-label="Scale from 0 to 12 months"
+        className="mt-1 flex w-full items-center justify-between gap-1 px-2.5 font-medium text-muted-foreground text-xs"
       >
         {ticks.map((tick) => (
           <span className="flex w-0 flex-col items-center justify-center gap-2" key={tick}>
@@ -27,6 +32,6 @@ export function Slider5() {
           </span>
         ))}
       </fieldset>
-    </div>
+    </Field>
   );
 }

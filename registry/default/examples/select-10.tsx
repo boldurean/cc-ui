@@ -1,5 +1,6 @@
 'use client';
 
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   Select,
   SelectItem,
@@ -17,27 +18,30 @@ const items = [
 
 export function Select10() {
   return (
-    <Select defaultValue={items[0]} itemToStringValue={(item) => item.value}>
-      <SelectTrigger aria-label="Select framework with command" className="py-1">
-        <SelectValue>
-          {(item) => (
-            <span className="flex flex-col">
-              <span className="truncate">{item.label}</span>
-              <span className="truncate text-muted-foreground text-xs">{item.description}</span>
-            </span>
-          )}
-        </SelectValue>
-      </SelectTrigger>
-      <SelectPopup>
-        {items.map((item) => (
-          <SelectItem key={item.value} value={item}>
-            <span className="flex flex-col">
-              <span className="truncate">{item.label}</span>
-              <span className="truncate text-muted-foreground text-xs">{item.description}</span>
-            </span>
-          </SelectItem>
-        ))}
-      </SelectPopup>
-    </Select>
+    <Field>
+      <FieldLabel>Framework</FieldLabel>
+      <Select defaultValue={items[0]} itemToStringValue={(item) => item.value}>
+        <SelectTrigger className="py-1">
+          <SelectValue>
+            {(item) => (
+              <span className="flex flex-col">
+                <span className="truncate">{item.label}</span>
+                <span className="truncate text-muted-foreground text-xs">{item.description}</span>
+              </span>
+            )}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectPopup>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item}>
+              <span className="flex flex-col">
+                <span className="truncate">{item.label}</span>
+                <span className="truncate text-muted-foreground text-xs">{item.description}</span>
+              </span>
+            </SelectItem>
+          ))}
+        </SelectPopup>
+      </Select>
+    </Field>
   );
 }

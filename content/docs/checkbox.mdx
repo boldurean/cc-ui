@@ -29,13 +29,13 @@ A checkbox has three states: off, on and mixed. Mixed is only for a parent box w
 <DoDont>
   <Dont>
     <div className="flex items-center gap-2 text-sm">
-      <Checkbox aria-label="Email me when the parts arrive" defaultChecked />
+      <Checkbox aria-label="Email me when the parts arrive" />
       <span>Email me when the parts arrive</span>
     </div>
   </Dont>
   <Do>
     <Label>
-      <Checkbox defaultChecked />
+      <Checkbox />
       Email me when the parts arrive
     </Label>
   </Do>
@@ -291,7 +291,7 @@ For a label that screen readers announce and a message when the box is wrong, wr
 
 ### In a form
 
-`Field` gives the box its label and its error message, and `Form` sends the value. Press Submit to see what the form sends.
+`Field` gives the box its label and its error message, and `Form` sends the value. Tick the box and press Create account to see what the form sends.
 
 <Example name="checkbox-5" />
 

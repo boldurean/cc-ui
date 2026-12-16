@@ -27,6 +27,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from '@/registry/default/ui/sidebar';
 
 type Page = { title: string; icon: LucideIcon };
@@ -46,18 +47,31 @@ const insights: Page[] = [
 
 type PageLinksProps = { pages: Page[]; current: string; onPick: (title: string) => void };
 
-const PageLinks = ({ pages, current, onPick }: PageLinksProps) => (
-  <SidebarMenu>
-    {pages.map(({ title, icon: Icon }) => (
-      <SidebarMenuItem key={title}>
-        <SidebarMenuButton isActive={title === current} onClick={() => onPick(title)}>
-          <Icon aria-hidden="true" />
-          <span>{title}</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    ))}
-  </SidebarMenu>
-);
+const PageLinks = ({ pages, current, onPick }: PageLinksProps) => {
+  const { setOpenMobile } = useSidebar();
+  // On a phone the sidebar is a sheet, so it closes after the pick.
+  const pick = (title: string) => {
+    onPick(title);
+    setOpenMobile(false);
+  };
+
+  return (
+    <SidebarMenu>
+      {pages.map(({ title, icon: Icon }) => (
+        <SidebarMenuItem key={title}>
+          <SidebarMenuButton
+            aria-current={title === current ? 'page' : undefined}
+            isActive={title === current}
+            onClick={() => pick(title)}
+          >
+            <Icon aria-hidden="true" />
+            <span>{title}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      ))}
+    </SidebarMenu>
+  );
+};
 
 const Product = () => (
   <SidebarMenu>
@@ -97,7 +111,7 @@ export const SidebarAppExample = () => {
 
   return (
     <SidebarProvider>
-      <Sidebar variant="inset">
+      <Sidebar aria-label="Main" variant="inset">
         <SidebarHeader>
           <Product />
         </SidebarHeader>

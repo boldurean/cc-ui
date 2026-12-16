@@ -15,18 +15,18 @@ export function Form1() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
-    alert(`Email: ${formData.get('email') || ''}`);
+    alert(`Invite sent to ${formData.get('email') || ''}`);
   };
 
   return (
     <Form className="flex w-full max-w-64 flex-col gap-4" onSubmit={onSubmit}>
       <Field name="email">
         <FieldLabel>Email</FieldLabel>
-        <Input placeholder="you@example.com" required type="email" />
-        <FieldError>Please enter a valid email.</FieldError>
+        <Input placeholder="e.g. tim.collins@example.com" required type="email" />
+        <FieldError>Type the whole email, with the part after the @.</FieldError>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Send invite
       </Button>
     </Form>
   );

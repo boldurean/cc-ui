@@ -10,6 +10,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Form } from '@/registry/default/ui/form';
 import { Group, GroupSeparator } from '@/registry/default/ui/group';
 import { Label } from '@/registry/default/ui/label';
 import {
@@ -59,7 +60,10 @@ export function Group21() {
   const left = toOneDigit(room * inOneKilo[unit] - (amount ?? 0));
 
   return (
-    <Card className="w-full max-w-82">
+    <Card
+      className="w-full max-w-82"
+      render={<Form onSubmit={(event) => event.preventDefault()} />}
+    >
       <CardHeader>
         <CardTitle>Add a server</CardTitle>
         <CardDescription>2U high, goes into rack B4</CardDescription>
@@ -95,7 +99,9 @@ export function Group21() {
         </p>
       </CardPanel>
       <CardFooter className="justify-end">
-        <Button disabled={amount === null || left < 0}>Add server</Button>
+        <Button disabled={amount === null || left < 0} type="submit">
+          Add server
+        </Button>
       </CardFooter>
     </Card>
   );

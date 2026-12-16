@@ -4,7 +4,7 @@ import type { FormEvent } from 'react';
 import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
-import { Field, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 
 export function Checkbox5() {
@@ -15,19 +15,19 @@ export function Checkbox5() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
-    const accepted = formData.get('terms');
-    alert(`Terms: ${accepted}`);
+    alert(`Terms: ${formData.get('terms')}`);
   };
   return (
     <Form className="flex w-auto flex-col gap-4" onSubmit={onSubmit}>
       <Field name="terms">
         <FieldLabel>
-          <Checkbox defaultChecked value="yes" />
+          <Checkbox required value="yes" />
           Accept terms and conditions
         </FieldLabel>
+        <FieldError>Accept the terms to go on</FieldError>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Create account
       </Button>
     </Form>
   );

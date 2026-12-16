@@ -105,7 +105,7 @@ export function AlertDialog9() {
           ))}
         </ul>
         <AlertDialogFooter>
-          <AlertDialogClose render={<Button variant="outline" />}>Not yet</AlertDialogClose>
+          <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
           <AlertDialogClose render={<Button />}>Move Tim</AlertDialogClose>
         </AlertDialogFooter>
       </AlertDialogPopup>

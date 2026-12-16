@@ -5,8 +5,8 @@ export function Field3() {
   return (
     <Field disabled>
       <FieldLabel>Email</FieldLabel>
-      <Input disabled placeholder="Enter your email" type="email" />
-      <FieldDescription>This field is currently disabled.</FieldDescription>
+      <Input disabled defaultValue="tim@example.com" type="email" />
+      <FieldDescription>Only an admin can change it</FieldDescription>
     </Field>
   );
 }

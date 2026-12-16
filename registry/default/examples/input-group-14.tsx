@@ -4,7 +4,12 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default
 export function InputGroup14() {
   return (
     <InputGroup>
-      <InputGroupInput aria-label="Search" placeholder="Search" size="lg" type="search" />
+      <InputGroupInput
+        aria-label="Search orders"
+        placeholder="Search orders"
+        size="lg"
+        type="search"
+      />
       <InputGroupAddon>
         <SearchIcon aria-hidden="true" />
       </InputGroupAddon>

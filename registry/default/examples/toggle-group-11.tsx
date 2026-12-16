@@ -5,11 +5,12 @@ import { useState } from 'react';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 
+// In the order they came in.
 const parts = [
-  { name: 'Rail kit, 2U', stock: 12 },
   { name: 'Power cable set', stock: 40 },
-  { name: 'Fiber cable, 3 m', stock: 96 },
   { name: 'Patch cable, 3 m', stock: 340 },
+  { name: 'Rail kit, 2U', stock: 12 },
+  { name: 'Fiber cable, 3 m', stock: 96 },
 ];
 
 type Part = (typeof parts)[number];
@@ -27,11 +28,14 @@ const orders = {
   },
 };
 
+const unsorted = { name: 'Not sorted', compare: () => 0 };
+
 type Order = keyof typeof orders;
 
 export function ToggleGroup11() {
-  const [order, setOrder] = useState<Order>('fewest');
-  const { name, compare } = orders[order];
+  const [picked, setPicked] = useState<Order[]>(['fewest']);
+  const order = picked.at(0);
+  const { name, compare } = order === undefined ? unsorted : orders[order];
 
   return (
     <Frame className="w-full max-w-82">
@@ -42,10 +46,10 @@ export function ToggleGroup11() {
         </p>
         <ToggleGroup
           aria-label="Sort by stock"
-          // Pressing the chosen arrow again gives an empty list. One order always stays.
-          onValueChange={(next) => setOrder((next.at(0) ?? order) as Order)}
+          // A second press on an arrow gives an empty list, so the rows go back to their first order.
+          onValueChange={(next) => setPicked(next as Order[])}
           size="sm"
-          value={[order]}
+          value={picked}
         >
           {Object.entries(orders).map(([id, { name: label, Icon }]) => (
             <ToggleGroupItem aria-label={label} key={id} value={id}>

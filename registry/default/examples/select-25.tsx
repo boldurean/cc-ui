@@ -12,10 +12,10 @@ import {
 } from '@/registry/default/ui/select';
 
 const priorities = [
-  { label: 'Urgent', level: 4, value: 'urgent' },
-  { label: 'High', level: 3, value: 'high' },
-  { label: 'Normal', level: 2, value: 'normal' },
   { label: 'Low', level: 1, value: 'low' },
+  { label: 'Normal', level: 2, value: 'normal' },
+  { label: 'High', level: 3, value: 'high' },
+  { label: 'Urgent', level: 4, value: 'urgent' },
 ];
 
 const bars = [

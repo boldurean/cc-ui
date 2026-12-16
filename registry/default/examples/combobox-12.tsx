@@ -20,14 +20,14 @@ import { Form } from '@/registry/default/ui/form';
 const items = [
   { label: 'Apple', value: 'apple' },
   { label: 'Banana', value: 'banana' },
-  { label: 'Orange', value: 'orange' },
   { label: 'Grape', value: 'grape' },
-  { label: 'Strawberry', value: 'strawberry' },
-  { label: 'Mango', value: 'mango' },
-  { label: 'Pineapple', value: 'pineapple' },
   { label: 'Kiwi', value: 'kiwi' },
+  { label: 'Mango', value: 'mango' },
+  { label: 'Orange', value: 'orange' },
   { label: 'Peach', value: 'peach' },
   { label: 'Pear', value: 'pear' },
+  { label: 'Pineapple', value: 'pineapple' },
+  { label: 'Strawberry', value: 'strawberry' },
 ];
 
 export function Combobox12() {
@@ -42,13 +42,13 @@ export function Combobox12() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
-    alert(`Favorite items: ${itemValues.join(', ') || ''}`);
+    alert(`Favorite fruits: ${itemValues.join(', ') || ''}`);
   };
 
   return (
     <Form className="flex w-full max-w-64 flex-col gap-4" onSubmit={onSubmit}>
       <Field name="items">
-        <FieldLabel>Favorite items</FieldLabel>
+        <FieldLabel>Favorite fruits</FieldLabel>
         <Combobox items={items} multiple required>
           <ComboboxChips>
             <ComboboxValue>
@@ -59,15 +59,13 @@ export function Combobox12() {
                       {item.label}
                     </ComboboxChip>
                   ))}
-                  <ComboboxChipsInput
-                    placeholder={value.length > 0 ? undefined : 'Select items…'}
-                  />
+                  <ComboboxChipsInput placeholder={value.length > 0 ? undefined : 'e.g. Mango'} />
                 </>
               )}
             </ComboboxValue>
           </ComboboxChips>
           <ComboboxPopup>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
+            <ComboboxEmpty>No fruits match.</ComboboxEmpty>
             <ComboboxList>
               {(item) => (
                 <ComboboxItem key={item.value} value={item}>
@@ -77,10 +75,10 @@ export function Combobox12() {
             </ComboboxList>
           </ComboboxPopup>
         </Combobox>
-        <FieldError>Please select at least one item.</FieldError>
+        <FieldError>Pick at least one fruit.</FieldError>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Save choices
       </Button>
     </Form>
   );

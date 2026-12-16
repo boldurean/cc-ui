@@ -1,6 +1,8 @@
 'use client';
 
+import { EllipsisIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '@/registry/default/ui/button';
 import {
   ContextMenu,
   ContextMenuItem,
@@ -15,6 +17,7 @@ import {
   ContextMenuTrigger,
 } from '@/registry/default/ui/context-menu';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
+import { Menu, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
 type Order = { id: string; what: string; price: number; day: string };
 
@@ -38,8 +41,9 @@ type OrderRowProps = {
   onMove: (day: string) => void;
 };
 
-const OrderMenu = ({ order, onCancel, onCopy, onMove }: OrderRowProps) => (
-  <ContextMenuPopup aria-label={`Actions for ${order.id}`}>
+// One list for both menus: the items of a context menu are the items of a menu.
+const OrderActions = ({ order, onCancel, onCopy, onMove }: OrderRowProps) => (
+  <>
     <ContextMenuLinkItem href={`#${order.id}`}>Open</ContextMenuLinkItem>
     <ContextMenuItem onClick={onCopy}>Copy number</ContextMenuItem>
     <ContextMenuSub>
@@ -58,35 +62,58 @@ const OrderMenu = ({ order, onCancel, onCopy, onMove }: OrderRowProps) => (
     <ContextMenuItem onClick={onCancel} variant="destructive">
       Cancel order
     </ContextMenuItem>
-  </ContextMenuPopup>
+  </>
+);
+
+// The same actions for people without a right click: touch, keyboard, or a trackpad.
+const MoreButton = (props: OrderRowProps) => (
+  <Menu>
+    <MenuTrigger
+      render={
+        <Button
+          aria-label={`Actions for ${props.order.id}`}
+          className="absolute end-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+          size="icon-sm"
+          variant="ghost"
+        />
+      }
+    >
+      <EllipsisIcon aria-hidden="true" />
+    </MenuTrigger>
+    <MenuPopup align="end">
+      <OrderActions {...props} />
+    </MenuPopup>
+  </Menu>
 );
 
 const OrderRow = (props: OrderRowProps) => (
-  <ContextMenu>
-    <ContextMenuTrigger
-      className="flex select-none items-center justify-between gap-4 border-t px-4 py-2.5 first:border-t-0 data-popup-open:bg-muted"
-      render={<li />}
-    >
-      <div className="min-w-0">
-        <p className="font-medium text-sm leading-5">
-          <a
-            className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            href={`#${props.order.id}`}
-          >
-            {props.order.id}
-          </a>
-        </p>
-        <p className="truncate text-muted-foreground text-xs leading-4">{props.order.what}</p>
-      </div>
-      <p className="font-medium text-sm tabular-nums">{euros(props.order.price)}</p>
-    </ContextMenuTrigger>
-    <OrderMenu {...props} />
-  </ContextMenu>
+  <li className="relative border-t first:border-t-0 has-data-popup-open:bg-muted">
+    <ContextMenu>
+      <ContextMenuTrigger className="flex select-none items-center justify-between gap-3 py-2.5 ps-4 pe-11">
+        <div className="min-w-0">
+          <p className="font-medium text-sm leading-5">
+            <a
+              className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              href={`#${props.order.id}`}
+            >
+              {props.order.id}
+            </a>
+          </p>
+          <p className="truncate text-muted-foreground text-xs leading-4">{props.order.what}</p>
+        </div>
+        <p className="font-medium text-sm tabular-nums">{euros(props.order.price)}</p>
+      </ContextMenuTrigger>
+      <ContextMenuPopup aria-label={`Actions for ${props.order.id}`}>
+        <OrderActions {...props} />
+      </ContextMenuPopup>
+    </ContextMenu>
+    <MoreButton {...props} />
+  </li>
 );
 
 export function ContextMenu10() {
   const [orders, setOrders] = useState(firstOrders);
-  const [note, setNote] = useState('Right-click or hold an order');
+  const [note, setNote] = useState('Right-click an order or press ⋯');
   const total = orders.reduce((sum, { price }) => sum + price, 0);
 
   const copy = (id: string) => {

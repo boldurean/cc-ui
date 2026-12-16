@@ -1,4 +1,4 @@
-import { BellIcon } from 'lucide-react';
+import { BellIcon, ChevronDownIcon } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -62,10 +62,14 @@ export function Empty12() {
     // The height is kept, so the bell stays in its place when the panel closes.
     <Collapsible className="flex min-h-88 w-full max-w-82 flex-col gap-1.5" defaultOpen>
       <CollapsibleTrigger
-        className="self-end"
-        render={<Button aria-label="Waiting for your answer" size="icon" variant="secondary" />}
+        className="group self-end"
+        render={<Button aria-label="Requests" variant="secondary" />}
       >
         <BellIcon aria-hidden="true" />
+        <ChevronDownIcon
+          aria-hidden="true"
+          className="transition-transform duration-200 group-data-panel-open:rotate-180 motion-reduce:transition-none"
+        />
       </CollapsibleTrigger>
       <CollapsiblePanel>
         <div className="rounded-xl border bg-popover text-popover-foreground">
@@ -74,7 +78,7 @@ export function Empty12() {
               <EmptyTray />
             </EmptyMedia>
             <EmptyHeader>
-              <EmptyTitle className="font-semibold text-base">Nothing waits for you</EmptyTitle>
+              <EmptyTitle className="font-semibold text-base">No requests left</EmptyTitle>
               <EmptyDescription>When someone needs your yes or no, it lands here.</EmptyDescription>
             </EmptyHeader>
           </Empty>

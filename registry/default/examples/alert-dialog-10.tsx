@@ -50,7 +50,7 @@ export function AlertDialog10() {
           </div>
         </dl>
         <AlertDialogFooter>
-          <AlertDialogClose render={<Button variant="outline" />}>Let it come</AlertDialogClose>
+          <AlertDialogClose render={<Button variant="outline" />}>Keep order</AlertDialogClose>
           <AlertDialogClose render={<Button variant="destructive" />}>
             Cancel order
           </AlertDialogClose>

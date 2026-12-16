@@ -109,12 +109,12 @@ export const Combobox22 = () => {
       open={open}
       virtualized
     >
-      <div className="flex w-64 flex-col items-start gap-2">
+      <div className="flex w-64 max-w-full flex-col items-start gap-2">
         <Label htmlFor={id}>Find a part</Label>
-        <ComboboxInput id={id} placeholder="Search 10,000 parts…" />
+        <ComboboxInput id={id} placeholder="e.g. Patch cable" />
       </div>
       <ComboboxPopup>
-        <ComboboxEmpty>No parts found.</ComboboxEmpty>
+        <ComboboxEmpty>No parts match.</ComboboxEmpty>
         <ComboboxPrimitive.List>
           <VirtualRows open={open} virtualizerRef={virtualizerRef} />
         </ComboboxPrimitive.List>

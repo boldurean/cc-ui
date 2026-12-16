@@ -21,11 +21,11 @@ export function Empty1() {
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button size="sm">Create meeting</Button>
           <Button size="sm" variant="outline">
             <BookIcon />
             View docs
           </Button>
+          <Button size="sm">Create meeting</Button>
         </div>
       </EmptyContent>
     </Empty>

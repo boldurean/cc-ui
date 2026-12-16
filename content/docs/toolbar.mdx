@@ -33,7 +33,7 @@ Inside go the controls you already know: [buttons](/docs/button), toggles, toggl
 
 **Name icon buttons by what they do.** Align left, Format as currency. The same words go in the `aria-label` and the tooltip.
 
-**Label text buttons with a verb.** Save, Export. A toolbar button runs an action like any other button.
+**Label text buttons with a verb.** Save, Export. A toolbar button runs an action like any other button. New works too, because people know it from every app.
 
 **Name the toolbar when the page has more than one.** An `aria-label` such as Note formatting tells screen reader users which area the bar controls.
 
@@ -41,10 +41,10 @@ Inside go the controls you already know: [buttons](/docs/button), toggles, toggl
 
 The toolbar has one look. Its controls bring their own:
 
-- **Toggle group.** One choice out of a few, such as the alignment. Pass `className="border-none p-0"` so it sits flat in the bar.
-- **Toggle.** One setting that is on or off, such as Bold.
+- **Toggle group.** Tools that act on the same thing. One choice out of a few, such as the alignment, or several at once with `multiple`, such as bold and italic. Pass `className="border-none p-0"` so it sits flat in the bar.
+- **Toggle.** One setting that stands alone and is on or off, such as Link.
 - **Ghost icon button.** A one-off action, such as Format as percent.
-- **Select.** A value from a list, such as the font.
+- **Select.** A value from a list, such as the font. A [menu](/docs/menu) with radio items does the same in less room, such as Text, Heading and Small.
 - **Default button.** The filled button for the action that finishes the work, such as Save.
 
 ## Behavior
@@ -90,7 +90,7 @@ The toolbar has one look. Its controls bring their own:
 
 Import the parts. Wrap each control in `ToolbarButton` and pass the control to `render`, so the toolbar can move focus to it.
 
-<Snippet name="toolbar-usage" title="note-toolbar.tsx" highlight={[13, 17]} />
+<Snippet name="toolbar-usage" title="note-toolbar.tsx" highlight={[8, 9, 12]} />
 
 <Callout tone="developer">
   To add a tooltip, pass the `ToolbarButton` to the `TooltipTrigger` render prop, as the example at

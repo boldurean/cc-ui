@@ -4,10 +4,11 @@ import { Menu, MenuCheckboxItem, MenuPopup, MenuTrigger } from '@/registry/defau
 export function Menu3() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Open menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="outline" />}>View</MenuTrigger>
       <MenuPopup>
-        <MenuCheckboxItem defaultChecked>Auto save</MenuCheckboxItem>
-        <MenuCheckboxItem>Notifications</MenuCheckboxItem>
+        <MenuCheckboxItem defaultChecked>Show sidebar</MenuCheckboxItem>
+        <MenuCheckboxItem>Show totals</MenuCheckboxItem>
+        <MenuCheckboxItem>Show grid</MenuCheckboxItem>
       </MenuPopup>
     </Menu>
   );

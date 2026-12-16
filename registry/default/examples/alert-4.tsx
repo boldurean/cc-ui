@@ -5,8 +5,8 @@ export function Alert4() {
   return (
     <Alert variant="info">
       <InfoIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>Describe what can be done about it here.</AlertDescription>
+      <AlertTitle>The switch in rack B2 restarts at 18:00</AlertTitle>
+      <AlertDescription>Hall 1 has no network for about two minutes.</AlertDescription>
     </Alert>
   );
 }

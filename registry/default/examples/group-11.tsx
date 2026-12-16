@@ -20,7 +20,9 @@ export function Group11() {
       </Button>
       <GroupSeparator />
       <Popover>
-        <PopoverTrigger render={<Button aria-label="Send options" size="icon" variant="outline" />}>
+        <PopoverTrigger
+          render={<Button aria-label="Existing forks" size="icon" variant="outline" />}
+        >
           <ChevronDownIcon aria-hidden="true" />
         </PopoverTrigger>
         <PopoverPopup align="end" className="w-64">

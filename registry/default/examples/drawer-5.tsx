@@ -13,7 +13,7 @@ export function Drawer5() {
     <div className="flex flex-wrap gap-2">
       <Drawer position="right">
         <DrawerTrigger render={<Button variant="outline" />}>Right</DrawerTrigger>
-        <DrawerPopup variant="straight">
+        <DrawerPopup showCloseButton variant="straight">
           <DrawerHeader>
             <DrawerTitle>Right</DrawerTitle>
           </DrawerHeader>
@@ -24,7 +24,7 @@ export function Drawer5() {
       </Drawer>
       <Drawer position="left">
         <DrawerTrigger render={<Button variant="outline" />}>Left</DrawerTrigger>
-        <DrawerPopup variant="straight">
+        <DrawerPopup showCloseButton variant="straight">
           <DrawerHeader>
             <DrawerTitle>Left</DrawerTitle>
           </DrawerHeader>
@@ -35,7 +35,7 @@ export function Drawer5() {
       </Drawer>
       <Drawer position="top">
         <DrawerTrigger render={<Button variant="outline" />}>Top</DrawerTrigger>
-        <DrawerPopup variant="straight">
+        <DrawerPopup showCloseButton variant="straight">
           <DrawerHeader>
             <DrawerTitle>Top</DrawerTitle>
           </DrawerHeader>
@@ -46,7 +46,7 @@ export function Drawer5() {
       </Drawer>
       <Drawer>
         <DrawerTrigger render={<Button variant="outline" />}>Bottom</DrawerTrigger>
-        <DrawerPopup variant="straight">
+        <DrawerPopup showBar showCloseButton variant="straight">
           <DrawerHeader>
             <DrawerTitle>Bottom</DrawerTitle>
           </DrawerHeader>

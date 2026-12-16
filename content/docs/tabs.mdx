@@ -8,34 +8,34 @@ description: Tabs split related content into panels and show one at a time, so p
 People meet tabs on a page that holds more than one view of the same thing, such as an order's details, parts and history. Every set of tabs is made of three parts.
 
 - **Tab list.** The row of tabs, on a gray track or above a line.
-- **Tabs.** One per panel, each a short word, with an optional icon.
+- **Tabs.** One per panel, each with a short label and an optional icon.
 - **Panels.** The content. Only the panel of the active tab shows.
 
 ## Best practices
 
-**Use tabs for views of one thing.** Details, Parts and History all describe the same order. People switch between them and stay in place. Content that has nothing in common belongs on its own pages.
+**Use tabs for views of one thing.** Details, Parts and History all describe the same order. People switch between them and stay in place. Content that has nothing in common belongs on its own pages. Open documents, such as several orders at once, are the exception. People open and close those tabs themselves.
 
 **Don't use tabs to move between pages.** A tab changes what shows here. A link takes people somewhere else. For a row of links with the same look, use a [segmented control](/docs/segmented-control) with links.
 
 **Don't use tabs for steps.** People can open tabs in any order. A task that must go in order, such as a checkout, needs a step indicator.
 
-**Keep the number small.** Two to six tabs fit on a phone and can be read at a glance. More than that is a sign the content wants its own navigation.
+**Keep the number small.** Two to six tabs can be read at a glance. More than that is a sign the content wants its own navigation.
 
-**Don't hide or disable a tab because its panel is empty.** People learn where each tab sits, and a tab that comes and goes breaks that. Keep it, and let the panel say why it's empty and what to do next, with an [empty state](/docs/empty).
+**Don't hide or disable a tab because its panel is empty.** People learn where each tab sits, and a tab that comes and goes on its own breaks that. Keep it, and let the panel say why it's empty and what to do next, with an [empty state](/docs/empty).
 
 **Keep each panel to itself.** A control in one panel should change only that panel. People see one panel at a time, so a change in a tab they can't see looks like nothing happened, then surprises them later.
 
-**Pick the variant by weight.** The default track is a compact switch for a card or a panel. The underline marks the active tab with a line and suits a page or a large section. Give its wrapper a `border-b` for a base line under the tabs, as the Underline variant example does.
+**Pick the variant by weight.** The default track is a compact switch for a card or a panel. The underline marks the active tab with a line and suits a page, a large section, or a card when the tabs are its head. Give its wrapper a `border-b` for a base line under the tabs, as the Underline variant example does.
 
 ## Content
 
-**Use one or two words per tab.** Details, Parts, History. Short labels keep the row on one line and make the tabs easy to compare.
+**Use one to three short words per tab.** Details, Parts, On its way. Short labels keep the row on one line and make the tabs easy to compare.
 
-**Use nouns.** A tab names a view. It doesn't run an action. Settings, not Change settings.
+**Name a view or a state.** Settings is a view, On its way is a state. A tab doesn't run an action, so Change settings is a button.
 
 **Keep the order steady.** People learn where a tab is. Never reorder or hide tabs based on what people did last.
 
-**Give icon-only tabs a name.** When a tab shows only an icon, add an `aria-label` and a [tooltip](/docs/tooltip), so screen readers and people new to the page know what it opens.
+**Give icon-only tabs a name.** When a tab shows only an icon, add an `aria-label`, so screen readers know what it opens. Add a [tooltip](/docs/tooltip) too when the icon is not one that everyone knows.
 
 ## Variants
 

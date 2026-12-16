@@ -16,7 +16,14 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
-import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registry/default/ui/menu';
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/registry/default/ui/menu';
 import {
   Sidebar,
   SidebarContent,
@@ -100,11 +107,12 @@ const AccountMenu = ({ dark, onDark, onPick }: AccountMenuProps) => (
         <BellIcon aria-hidden="true" />
         Email notices
       </MenuItem>
-      <MenuItem closeOnClick={false} onClick={() => onDark(!dark)}>
-        <MoonIcon aria-hidden="true" />
-        Dark mode
-        <span className="ms-auto text-muted-foreground">{dark ? 'On' : 'Off'}</span>
-      </MenuItem>
+      <MenuCheckboxItem checked={dark} onCheckedChange={onDark} variant="switch">
+        <span className="flex items-center gap-2">
+          <MoonIcon aria-hidden="true" className="-mx-0.5 opacity-80" />
+          Dark mode
+        </span>
+      </MenuCheckboxItem>
       <MenuSeparator />
       <MenuItem>
         <LogOutIcon aria-hidden="true" />

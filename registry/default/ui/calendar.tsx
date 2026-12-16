@@ -115,7 +115,10 @@ export function Calendar({
   };
 
   const dayPickerProps = {
-    className: cn('w-fit [--cell-size:--spacing(10)] sm:[--cell-size:--spacing(9)]', className),
+    className: cn(
+      'w-fit [--cell-size:min(--spacing(10),calc((100vw-4.5rem)/7))] sm:[--cell-size:--spacing(9)]',
+      className
+    ),
     classNames: mergedClassNames,
     components: mergedComponents,
     'data-slot': 'calendar',

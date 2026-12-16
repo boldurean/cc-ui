@@ -1,5 +1,6 @@
 'use client';
 
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   Select,
   SelectItem,
@@ -37,17 +38,20 @@ function renderValue(value: Language[]) {
 
 export function Select7() {
   return (
-    <Select defaultValue={['javascript', 'typescript']} multiple>
-      <SelectTrigger aria-label="Select languages">
-        <SelectValue>{renderValue}</SelectValue>
-      </SelectTrigger>
-      <SelectPopup alignItemWithTrigger={false}>
-        {values.map((value) => (
-          <SelectItem key={value} value={value}>
-            {languages[value]}
-          </SelectItem>
-        ))}
-      </SelectPopup>
-    </Select>
+    <Field>
+      <FieldLabel>Languages</FieldLabel>
+      <Select defaultValue={['javascript', 'typescript']} multiple>
+        <SelectTrigger>
+          <SelectValue>{renderValue}</SelectValue>
+        </SelectTrigger>
+        <SelectPopup alignItemWithTrigger={false}>
+          {values.map((value) => (
+            <SelectItem key={value} value={value}>
+              {languages[value]}
+            </SelectItem>
+          ))}
+        </SelectPopup>
+      </Select>
+    </Field>
   );
 }

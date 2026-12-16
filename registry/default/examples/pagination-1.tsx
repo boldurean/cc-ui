@@ -17,7 +17,7 @@ const pageHref = (page: number) => `?page=${page}`;
 export function Pagination1() {
   return (
     <Pagination>
-      <PaginationContent>
+      <PaginationContent className="max-[22.5rem]:gap-0">
         <PaginationItem>
           <PaginationPrevious href={pageHref(currentPage - 1)} />
         </PaginationItem>

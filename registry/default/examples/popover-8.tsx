@@ -27,9 +27,12 @@ const firstParts = [
 
 type Part = (typeof firstParts)[number];
 type EditProps = { part: Part; onSave: (stock: number) => void };
+type StockFormProps = EditProps & {
+  draft: number | null;
+  onDraftChange: (draft: number | null) => void;
+};
 
-const StockForm = ({ part: { short, stock }, onSave }: EditProps) => {
-  const [draft, setDraft] = useState<number | null>(stock);
+const StockForm = ({ part: { short, stock }, draft, onDraftChange, onSave }: StockFormProps) => {
   const changed = draft !== null && draft !== stock;
 
   return (
@@ -41,7 +44,7 @@ const StockForm = ({ part: { short, stock }, onSave }: EditProps) => {
       }}
     >
       <PopoverTitle className="font-medium text-sm leading-5">{short} on the shelf</PopoverTitle>
-      <NumberField max={999} min={0} onValueChange={setDraft} value={draft}>
+      <NumberField max={999} min={0} onValueChange={onDraftChange} value={draft}>
         <NumberFieldGroup>
           <NumberFieldDecrement />
           <NumberFieldInput aria-label={`${short} on the shelf`} />
@@ -52,7 +55,12 @@ const StockForm = ({ part: { short, stock }, onSave }: EditProps) => {
         <p aria-live="polite" className="flex-1 text-muted-foreground text-sm">
           {changed ? `Was ${stock}` : 'Not changed'}
         </p>
-        <PopoverClose render={<Button size="sm" variant="ghost" />}>Cancel</PopoverClose>
+        <PopoverClose
+          onClick={() => onDraftChange(stock)}
+          render={<Button size="sm" variant="ghost" />}
+        >
+          Cancel
+        </PopoverClose>
         <Button size="sm" type="submit">
           Save
         </Button>
@@ -63,8 +71,11 @@ const StockForm = ({ part: { short, stock }, onSave }: EditProps) => {
 
 const PartRow = ({ part, onSave }: EditProps) => {
   const [open, setOpen] = useState(false);
+  // Lives outside the popup, so only Cancel forgets the number, never a stray press.
+  const [draft, setDraft] = useState<number | null>(part.stock);
   const save = (stock: number) => {
     onSave(stock);
+    setDraft(stock);
     setOpen(false);
   };
 
@@ -84,7 +95,7 @@ const PartRow = ({ part, onSave }: EditProps) => {
           align="end"
           className="w-60 *:data-[slot=popover-viewport]:py-3 *:data-[slot=popover-viewport]:[--viewport-inline-padding:--spacing(3)]"
         >
-          <StockForm onSave={save} part={part} />
+          <StockForm draft={draft} onDraftChange={setDraft} onSave={save} part={part} />
         </PopoverPopup>
       </Popover>
     </li>

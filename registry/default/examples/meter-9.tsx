@@ -1,3 +1,5 @@
+'use client';
+
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import {
   Meter,
@@ -25,17 +27,21 @@ const tones = {
 
 const toneOf = (days: number) => (days <= urgentDays ? tones.urgent : tones.fine);
 
+// The bar alone says too little, so a short stock also says what to do.
+const inWords = (text: string, days: number) => (days <= urgentDays ? `${text}, order now` : text);
+
 const PartCover = ({ name, days }: (typeof parts)[number]) => (
   <Meter
     className="gap-1.5"
     format={{ style: 'unit', unit: 'day', unitDisplay: 'long' }}
+    getAriaValueText={(text) => inWords(text, days)}
     locale="en"
     max={daysAhead}
     value={days}
   >
     <div className="flex items-center justify-between gap-4">
       <MeterLabel>{name}</MeterLabel>
-      <MeterValue className={toneOf(days).text} />
+      <MeterValue className={toneOf(days).text}>{(text) => inWords(text, days)}</MeterValue>
     </div>
     <MeterTrack className="h-1.5 rounded-full">
       <MeterIndicator className={`rounded-full ${toneOf(days).bar}`} />

@@ -219,10 +219,10 @@ const SectionList = () => (
   </div>
 );
 
-// Works on a copy. The copy goes away with the popup, unless people save it.
-const SettingsForm = ({ saved, onSave }: { saved: Settings; onSave: (next: Settings) => void }) => {
+type SettingsFormProps = PartProps & { onDrop: () => void; onSave: () => void };
+
+const SettingsForm = ({ settings, onChange, onDrop, onSave }: SettingsFormProps) => {
   const [section, setSection] = useState<Section>('look');
-  const [settings, setSettings] = useState(saved);
   const { title, Part } = sections[section];
 
   return (
@@ -235,22 +235,21 @@ const SettingsForm = ({ saved, onSave }: { saved: Settings; onSave: (next: Setti
       >
         <SectionList />
         <div className="flex min-h-0 min-w-0 flex-1 flex-col rounded-[calc(var(--radius-2xl)-5px)] bg-popover sm:min-h-95">
-          <DialogHeader className="sm:pe-14">
+          <DialogHeader>
             <DialogTitle className="max-sm:leading-tight">{title}</DialogTitle>
           </DialogHeader>
           <DialogPanel>
             <TabsPrimitive.Panel className="outline-none data-ending-style:hidden" value={section}>
-              <Part
-                onChange={(changes) => setSettings((current) => ({ ...current, ...changes }))}
-                settings={settings}
-              />
+              <Part onChange={onChange} settings={settings} />
             </TabsPrimitive.Panel>
           </DialogPanel>
         </div>
       </TabsPrimitive.Root>
       <DialogFooter>
-        <DialogClose render={<Button variant="outline" />}>Keep as it was</DialogClose>
-        <DialogClose onClick={() => onSave(settings)} render={<Button />}>
+        <DialogClose onClick={onDrop} render={<Button variant="outline" />}>
+          Keep as it was
+        </DialogClose>
+        <DialogClose onClick={onSave} render={<Button />}>
           Save changes
         </DialogClose>
       </DialogFooter>
@@ -260,15 +259,19 @@ const SettingsForm = ({ saved, onSave }: { saved: Settings; onSave: (next: Setti
 
 export function Dialog22() {
   const [saved, setSaved] = useState(firstSettings);
+  // The draft lives outside the popup, so it is still there after a press outside.
+  const [draft, setDraft] = useState(saved);
 
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline" />}>Settings…</DialogTrigger>
-      <DialogPopup
-        className="sm:max-w-150"
-        closeProps={{ className: 'absolute end-2 top-2 sm:end-4 sm:top-4' }}
-      >
-        <SettingsForm onSave={setSaved} saved={saved} />
+      <DialogPopup className="sm:max-w-150" showCloseButton={false}>
+        <SettingsForm
+          onChange={(changes) => setDraft((current) => ({ ...current, ...changes }))}
+          onDrop={() => setDraft(saved)}
+          onSave={() => setSaved(draft)}
+          settings={draft}
+        />
       </DialogPopup>
     </Dialog>
   );

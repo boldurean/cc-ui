@@ -15,14 +15,14 @@ import { Label } from '@/registry/default/ui/label';
 type Part = { name: string; number: string };
 
 const parts: Part[] = [
-  { name: 'USB-C dock, 100 W', number: 'HP-2041' },
-  { name: 'Monitor, 27 inch', number: 'DL-2724' },
-  { name: 'Keyboard, UK layout', number: 'LG-0510' },
-  { name: 'Wireless mouse', number: 'LG-0320' },
-  { name: 'Laptop stand', number: 'RN-1180' },
-  { name: 'Noise-canceling headset', number: 'JB-7700' },
   { name: 'HDMI cable, 2 m', number: 'BL-0020' },
+  { name: 'Keyboard, UK layout', number: 'LG-0510' },
+  { name: 'Laptop stand', number: 'RN-1180' },
+  { name: 'Monitor, 27 inch', number: 'DL-2724' },
+  { name: 'Noise-canceling headset', number: 'JB-7700' },
+  { name: 'USB-C dock, 100 W', number: 'HP-2041' },
   { name: 'Webcam, full HD', number: 'LG-0925' },
+  { name: 'Wireless mouse', number: 'LG-0320' },
 ];
 
 type Match = { indices: number[]; position: number };
@@ -72,9 +72,9 @@ export const Autocomplete15 = () => {
 
   return (
     <Autocomplete filter={fuzzyFilter} itemToStringValue={(part: Part) => part.name} items={parts}>
-      <div className="flex w-72 flex-col items-start gap-2">
+      <div className="flex w-72 max-w-full flex-col items-start gap-2">
         <Label htmlFor={id}>Find a part</Label>
-        <AutocompleteInput id={id} placeholder="Try “dck” or “mntr”" />
+        <AutocompleteInput id={id} placeholder="e.g. dck" />
       </div>
       <AutocompletePopup>
         <AutocompleteEmpty>No parts match.</AutocompleteEmpty>

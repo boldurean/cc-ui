@@ -11,11 +11,18 @@ import {
   PencilIcon,
   PhoneIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 import { Textarea } from '@/registry/default/ui/textarea';
 import { Toolbar, ToolbarButton } from '@/registry/default/ui/toolbar';
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/registry/default/ui/tooltip';
 
 const moreTools = [
   { id: 'note', name: 'Write a note', Icon: PencilIcon },
@@ -33,7 +40,12 @@ const Message = ({ title, note }: { title: string; note: string }) => (
 );
 
 const answers = {
-  note: <Textarea aria-label="Note" placeholder="What did you find?" />,
+  note: (
+    <Field>
+      <FieldLabel>What did you find?</FieldLabel>
+      <Textarea placeholder="e.g. The old disk was full" />
+    </Field>
+  ),
   order: <Message note="It comes on Thursday" title="Spare disk ordered" />,
   later: <Message note="18 December, 10:00" title="Moved to Friday" />,
 };
@@ -42,25 +54,29 @@ const phoneButton = (
   <Button className="size-11 rounded-xl sm:size-11" size="icon" variant="ghost" />
 );
 
-const Tool = ({
-  name,
-  Icon,
-  onClick,
-}: {
+type ToolProps = {
   name: string;
   Icon: LucideIcon;
   onClick?: () => void;
-}) => (
-  <ToolbarButton aria-label={name} onClick={onClick} render={phoneButton}>
-    <Icon aria-hidden="true" className="size-5" />
-  </ToolbarButton>
+  render?: ReactElement;
+};
+
+const Tool = ({ name, Icon, render = phoneButton, ...props }: ToolProps) => (
+  <Tooltip>
+    <TooltipTrigger
+      render={
+        <ToolbarButton aria-label={name} render={render} {...props}>
+          <Icon aria-hidden="true" className="size-5" />
+        </ToolbarButton>
+      }
+    />
+    <TooltipPopup sideOffset={8}>{name}</TooltipPopup>
+  </Tooltip>
 );
 
 const MoreMenu = ({ onPick }: { onPick: (tool: MoreTool) => void }) => (
   <Menu>
-    <ToolbarButton aria-label="More" render={<MenuTrigger render={phoneButton} />}>
-      <EllipsisIcon aria-hidden="true" className="size-5" />
-    </ToolbarButton>
+    <Tool Icon={EllipsisIcon} name="More" render={<MenuTrigger render={phoneButton} />} />
     <MenuPopup align="end" className="w-46" side="top" sideOffset={12}>
       {moreTools.map(({ id, name, Icon }) => (
         <MenuItem className="min-h-10 sm:min-h-10" key={id} onClick={() => onPick(id)}>
@@ -104,16 +120,18 @@ export function Toolbar10() {
               )}
             </div>
           </div>
-          <Toolbar aria-label="Visit" className="justify-between rounded-2xl">
-            <Tool Icon={PhoneIcon} name="Call" />
-            <Tool Icon={MapPinIcon} name="Way there" />
-            <Tool
-              Icon={CameraIcon}
-              name="Take a photo"
-              onClick={() => setPhotos((count) => count + 1)}
-            />
-            <MoreMenu onPick={setAnswer} />
-          </Toolbar>
+          <TooltipProvider>
+            <Toolbar aria-label="Visit" className="justify-between rounded-2xl">
+              <Tool Icon={PhoneIcon} name="Call" />
+              <Tool Icon={MapPinIcon} name="Way there" />
+              <Tool
+                Icon={CameraIcon}
+                name="Take a photo"
+                onClick={() => setPhotos((count) => count + 1)}
+              />
+              <MoreMenu onPick={setAnswer} />
+            </Toolbar>
+          </TooltipProvider>
         </div>
       </div>
     </div>

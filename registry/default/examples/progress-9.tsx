@@ -71,6 +71,7 @@ const Roll = () => (
 );
 
 export function Progress9() {
+  const [run, setRun] = useState(1);
   const [printed, setPrinted] = useState(84);
   const [paused, setPaused] = useState(false);
   const state = stateOf(printed, paused);
@@ -87,6 +88,11 @@ export function Progress9() {
     return () => clearInterval(timer);
   }, [state]);
 
+  const printAgain = () => {
+    setRun(run + 1);
+    setPrinted(0);
+  };
+
   return (
     <Frame className="w-full max-w-md">
       <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">
@@ -95,7 +101,8 @@ export function Progress9() {
       </FrameHeader>
       <FramePanel className="flex flex-col gap-3.5 p-4">
         <Roll />
-        <Progress locale="en" max={total} value={printed}>
+        {/* A new run gets a new bar, so the full one never slides back. */}
+        <Progress key={run} locale="en" max={total} value={printed}>
           <div className="flex items-baseline justify-between gap-2">
             <ProgressLabel className="tabular-nums">
               {printed} of {total} printed
@@ -115,7 +122,7 @@ export function Progress9() {
         </p>
         <Button
           icon={<Icon aria-hidden="true" className="size-3.5" />}
-          onClick={() => (state === 'done' ? setPrinted(0) : setPaused(!paused))}
+          onClick={() => (state === 'done' ? printAgain() : setPaused(!paused))}
           variant="outline"
         >
           {name}

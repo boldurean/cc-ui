@@ -24,7 +24,7 @@ export function Input16() {
             Phone
             <span className="font-normal text-muted-foreground text-xs">Optional</span>
           </FieldLabel>
-          <Input autoComplete="off" placeholder="With the country code" type="tel" />
+          <Input autoComplete="off" placeholder="e.g. +353 1 496 0147" type="tel" />
           <FieldDescription>Tim calls if nobody is at the door</FieldDescription>
         </Field>
       </CardPanel>

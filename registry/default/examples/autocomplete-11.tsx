@@ -11,6 +11,7 @@ import {
   AutocompleteStatus,
   useAutocompleteFilter,
 } from '@/registry/default/ui/autocomplete';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 
 // Limit results demo
 const limit = 7;
@@ -55,21 +56,24 @@ export function Autocomplete11() {
   const moreCount = Math.max(0, totalMatches - limit);
 
   return (
-    <Autocomplete items={manyTags} limit={limit} onValueChange={setValue} value={value}>
-      <AutocompleteInput placeholder="e.g. feature" />
-      <AutocompletePopup>
-        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>
-        <AutocompleteList>
-          {(tag: SimpleTag) => (
-            <AutocompleteItem key={tag.id} value={tag}>
-              {tag.value}
-            </AutocompleteItem>
+    <Field className="w-full">
+      <FieldLabel>Language</FieldLabel>
+      <Autocomplete items={manyTags} limit={limit} onValueChange={setValue} value={value}>
+        <AutocompleteInput placeholder="e.g. Python" />
+        <AutocompletePopup>
+          <AutocompleteEmpty>No languages match.</AutocompleteEmpty>
+          <AutocompleteList>
+            {(tag: SimpleTag) => (
+              <AutocompleteItem key={tag.id} value={tag}>
+                {tag.value}
+              </AutocompleteItem>
+            )}
+          </AutocompleteList>
+          {moreCount > 0 && (
+            <AutocompleteStatus>+{moreCount} more (keep typing to narrow down)</AutocompleteStatus>
           )}
-        </AutocompleteList>
-        {moreCount > 0 && (
-          <AutocompleteStatus>+{moreCount} more (keep typing to narrow down)</AutocompleteStatus>
-        )}
-      </AutocompletePopup>
-    </Autocomplete>
+        </AutocompletePopup>
+      </Autocomplete>
+    </Field>
   );
 }

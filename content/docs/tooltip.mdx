@@ -14,16 +14,16 @@ A provider can group the tooltips of a toolbar, so once one is open the next one
 
 ## Best practices
 
-**Use a tooltip to name an icon button.** An icon saves space, but not every icon is clear on its own. The tooltip gives people who hesitate the word they need, without a label taking room for everyone else.
+**Use a tooltip to name an icon button.** An icon saves space, but not every icon is clear on its own. The tooltip gives people who hesitate the word they need, without a label taking room for everyone else. An icon that everyone knows, such as a cross that closes, can do without one.
 
-**Always give the trigger its own name.** People on a touch screen never see a tooltip, and a screen reader doesn't read it as the name. Set an `aria-label` on the trigger with the same words as the tooltip.
+**Always give the trigger its own name.** People on a touch screen never see a tooltip, and a screen reader doesn't read it as the name. Every icon button has an `aria-label`, with the same words as its tooltip.
 
 <Callout tone="important">
   A tooltip is not a label. A trigger without an `aria-label` has no name for a screen reader, even
   with a tooltip on it.
 </Callout>
 
-**Never put something people need only in a tooltip.** A rule for a password, a warning, a price: if people need it to finish a task, show it on the page. For a hint that must open on a touch screen, use a [popover](/docs/popover) with `tooltipStyle`.
+**Never put something people need only in a tooltip.** A rule for a password, a warning, the reason a button is off: if people need it to finish a task, show it on the page. A hint they can live without, but that should open on a touch screen too, goes in a [popover](/docs/popover) with `tooltipStyle`.
 
 **Don't put links or buttons in a tooltip.** People can't reach them with Tab. A panel people act in is a popover.
 

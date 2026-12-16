@@ -4,6 +4,7 @@ import { MessageSquareIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { FramePanel } from '@/registry/default/ui/frame';
 import { Input } from '@/registry/default/ui/input';
@@ -70,34 +71,40 @@ const CommentItem = ({ comment: { from, time, text } }: { comment: Comment }) =>
   );
 };
 
-const ReplyForm = ({ onSend }: { onSend: (text: string) => void }) => {
-  const [draft, setDraft] = useState('');
+type ReplyFormProps = {
+  draft: string;
+  onDraftChange: (draft: string) => void;
+  onSend: (text: string) => void;
+};
 
-  return (
-    <Form
-      className="flex gap-2 border-t p-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (draft.trim() === '') return;
-        onSend(draft.trim());
-        setDraft('');
-      }}
-    >
+const ReplyForm = ({ draft, onDraftChange, onSend }: ReplyFormProps) => (
+  <Form
+    className="flex items-end gap-2 border-t p-4"
+    onSubmit={(event) => {
+      event.preventDefault();
+      if (draft.trim() === '') return;
+      onSend(draft.trim());
+      onDraftChange('');
+    }}
+  >
+    <Field className="min-w-0 flex-1">
+      <FieldLabel>Your reply</FieldLabel>
       <Input
-        aria-label="Write a reply"
-        onChange={(event) => setDraft(event.target.value)}
-        placeholder="Write a reply"
+        onChange={(event) => onDraftChange(event.target.value)}
+        placeholder="e.g. Two more on Friday"
         value={draft}
       />
-      <Button type="submit" variant="outline">
-        Send
-      </Button>
-    </Form>
-  );
-};
+    </Field>
+    <Button type="submit" variant="outline">
+      Send
+    </Button>
+  </Form>
+);
 
 const LineRow = ({ line, onSend }: { line: Line; onSend: (text: string) => void }) => {
   const count = line.comments.length;
+  // Lives outside the popup, so a half-written reply is still there after a stray press.
+  const [draft, setDraft] = useState('');
 
   return (
     <li className="flex h-11 items-center gap-3 border-t ps-4 pe-2 text-sm first:border-t-0">
@@ -117,7 +124,7 @@ const LineRow = ({ line, onSend }: { line: Line; onSend: (text: string) => void 
         </PopoverTrigger>
         <PopoverPopup
           align="end"
-          className="w-82 *:data-[slot=popover-viewport]:py-0 *:data-[slot=popover-viewport]:[--viewport-inline-padding:0px]"
+          className="w-82 max-w-(--available-width) *:data-[slot=popover-viewport]:py-0 *:data-[slot=popover-viewport]:[--viewport-inline-padding:0px]"
         >
           <PopoverTitle className="sr-only">Comments on {line.name}</PopoverTitle>
           <ul aria-live="polite" className="flex flex-col gap-4 p-4">
@@ -126,7 +133,7 @@ const LineRow = ({ line, onSend }: { line: Line; onSend: (text: string) => void 
             ))}
             {count === 0 && <li className="text-muted-foreground text-sm">No comments yet</li>}
           </ul>
-          <ReplyForm onSend={onSend} />
+          <ReplyForm draft={draft} onDraftChange={setDraft} onSend={onSend} />
         </PopoverPopup>
       </Popover>
     </li>

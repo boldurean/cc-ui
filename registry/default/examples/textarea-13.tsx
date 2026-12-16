@@ -1,7 +1,7 @@
 'use client';
 
 import { BoldIcon, ItalicIcon, LinkIcon, ListIcon } from 'lucide-react';
-import { type SyntheticEvent, useRef, useState } from 'react';
+import { type ReactElement, type SyntheticEvent, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -15,7 +15,14 @@ import {
 } from '@/registry/default/ui/card';
 import { InputGroup, InputGroupAddon, InputGroupTextarea } from '@/registry/default/ui/input-group';
 import { Toggle } from '@/registry/default/ui/toggle';
+import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '@/registry/default/ui/toolbar';
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/registry/default/ui/tooltip';
 
 // The text, and where the picked words start and end in it.
 type Note = { text: string; start: number; end: number };
@@ -109,32 +116,70 @@ const tools = {
 
 type ToolsProps = { note: Note; onChange: (change: (note: Note) => Note) => void };
 
-const ToolToggle = ({ tool, note, onChange }: ToolsProps & { tool: keyof typeof tools }) => {
-  const { name, Icon, isOn, change } = tools[tool];
+const formats = ['bold', 'italic'] as const;
+
+const Named = ({ name, children }: { name: string; children: ReactElement }) => (
+  <Tooltip>
+    <TooltipTrigger render={children} />
+    <TooltipPopup>{name}</TooltipPopup>
+  </Tooltip>
+);
+
+const FormatTools = ({ note, onChange }: ToolsProps) => (
+  <ToggleGroup
+    aria-label="Letters"
+    className="gap-1"
+    multiple
+    size="sm"
+    value={formats.filter((format) => tools[format].isOn(note))}
+  >
+    {formats.map((format) => {
+      const { name, Icon, change } = tools[format];
+      return (
+        <Named key={format} name={name}>
+          <ToolbarButton
+            aria-label={name}
+            render={<ToggleGroupItem onPressedChange={() => onChange(change)} value={format} />}
+          >
+            <Icon aria-hidden="true" />
+          </ToolbarButton>
+        </Named>
+      );
+    })}
+  </ToggleGroup>
+);
+
+const ListTool = ({ note, onChange }: ToolsProps) => {
+  const { name, Icon, isOn, change } = tools.list;
   return (
-    <ToolbarButton
-      aria-label={name}
-      render={<Toggle onPressedChange={() => onChange(change)} pressed={isOn(note)} size="sm" />}
-    >
-      <Icon aria-hidden="true" />
-    </ToolbarButton>
+    <Named name={name}>
+      <ToolbarButton
+        aria-label={name}
+        render={<Toggle onPressedChange={() => onChange(change)} pressed={isOn(note)} size="sm" />}
+      >
+        <Icon aria-hidden="true" />
+      </ToolbarButton>
+    </Named>
   );
 };
 
 const Tools = ({ note, onChange }: ToolsProps) => (
-  <Toolbar aria-label="Formatting" className="gap-1 rounded-none border-0 bg-transparent p-0">
-    <ToolToggle note={note} onChange={onChange} tool="bold" />
-    <ToolToggle note={note} onChange={onChange} tool="italic" />
-    <ToolbarSeparator className="mx-1" orientation="vertical" />
-    <ToolToggle note={note} onChange={onChange} tool="list" />
-    <ToolbarButton
-      aria-label="Link"
-      onClick={() => onChange(addLink)}
-      render={<Button size="icon-sm" variant="ghost" />}
-    >
-      <LinkIcon aria-hidden="true" />
-    </ToolbarButton>
-  </Toolbar>
+  <TooltipProvider>
+    <Toolbar aria-label="Formatting" className="gap-1 rounded-none border-0 bg-transparent p-0">
+      <FormatTools note={note} onChange={onChange} />
+      <ToolbarSeparator className="mx-1" orientation="vertical" />
+      <ListTool note={note} onChange={onChange} />
+      <Named name="Link">
+        <ToolbarButton
+          aria-label="Link"
+          onClick={() => onChange(addLink)}
+          render={<Button size="icon-sm" variant="ghost" />}
+        >
+          <LinkIcon aria-hidden="true" />
+        </ToolbarButton>
+      </Named>
+    </Toolbar>
+  </TooltipProvider>
 );
 
 const NoteEditor = () => {

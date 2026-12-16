@@ -7,16 +7,16 @@ import { Separator } from '../../registry/default/ui/separator';
 
 <Example name="separator-1" />
 
-People meet separators between groups in a menu, between sections of a panel and between links in a row. A separator is one thin line, in two orientations.
+People meet separators between groups in a menu, between sections of a panel and between groups of links in a row. A separator is one thin line, in two orientations.
 
 - **Horizontal.** A full-width line between groups stacked on top of each other.
-- **Vertical.** A line between items in a row, as tall as the row.
+- **Vertical.** A line between groups in a row, as tall as the row.
 
 ## Best practices
 
 **Prefer space to a line.** Space groups content without adding anything to look at. Add a separator only where space alone doesn't make the groups clear, such as in a dense menu or a toolbar.
 
-**Separate groups, not every item.** A line under every row turns a list into a ladder, and the eye counts lines instead of reading. One line between groups tells people where one kind of thing ends.
+**Separate groups, not every item.** A line under every row turns a list into a ladder, and the eye counts lines instead of reading. One line between groups tells people where one kind of thing ends. The exception is an outline [toggle group](/docs/toggle-group). Its items share one frame, so a line shows where each one ends.
 
 <DoDont>
   <Dont>
@@ -50,7 +50,7 @@ People meet separators between groups in a menu, between sections of a panel and
 A separator has one prop that changes how it looks, its orientation.
 
 - **Horizontal.** The default. Use it between groups in a column, such as sections of a card or groups in a menu.
-- **Vertical.** Use it between items in a row, such as links in a footer or groups of buttons in a toolbar.
+- **Vertical.** Use it between groups in a row, such as two sets of links in a footer or groups of buttons in a toolbar.
 
 ## Behavior
 

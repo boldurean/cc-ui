@@ -47,7 +47,7 @@ const SerialForm = ({ serial, onChange, onFind }: SerialFormProps) => {
           className="min-w-0 flex-1"
           id={id}
           onValueChange={onChange}
-          placeholder="On the bottom of the laptop"
+          placeholder="e.g. LT-30418"
           required
           value={serial}
         />
@@ -90,7 +90,7 @@ export function Separator3() {
             serial={serial}
           />
           <p aria-live="polite" className="min-h-6 pt-2 text-muted-foreground text-xs leading-4">
-            {answer}
+            {answer === '' ? 'You find it on the bottom of the laptop' : answer}
           </p>
         </div>
       </CardPanel>

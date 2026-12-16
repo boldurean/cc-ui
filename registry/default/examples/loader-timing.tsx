@@ -37,9 +37,9 @@ export const LoaderTiming = () => {
       </div>
       <div
         aria-busy={loading}
-        className="flex h-28 items-center justify-center rounded-xl border border-black/10 bg-white text-sm"
+        className="flex h-28 items-center justify-center rounded-xl border bg-background text-sm"
       >
-        {loaderVisible ? <Loader label="Loading" showLabel /> : <span>{result}</span>}
+        {loaderVisible ? <Loader label="Loading 142 bins" showLabel /> : <span>{result}</span>}
       </div>
     </div>
   );

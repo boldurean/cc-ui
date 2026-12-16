@@ -101,7 +101,7 @@ export const Dialog21 = () => {
               setEmails((current) => [...current.filter((known) => known !== email), email])
             }
           />
-          <DialogClose render={<Button />}>Done</DialogClose>
+          <DialogClose render={<Button />}>Close</DialogClose>
         </DialogFooter>
       </DialogPopup>
     </Dialog>

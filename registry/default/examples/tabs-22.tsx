@@ -79,7 +79,7 @@ export function Tabs22() {
           <TabsList aria-label="Patch cable, 3 m" variant="underline">
             <TabsTab value="details">Details</TabsTab>
             <TabsTab value="prices">Prices</TabsTab>
-            <TabsTab value="moves">In and out</TabsTab>
+            <TabsTab value="moves">History</TabsTab>
           </TabsList>
         </div>
         <TabsPanel value="details">

@@ -20,14 +20,14 @@ export function Kbd1() {
             <Kbd>K</Kbd>
           </KbdGroup>
           <KbdGroup>
+            <Kbd>⇧</Kbd>
             <Kbd>⌘</Kbd>
-            <Kbd>Shift</Kbd>
-            <Kbd>P</Kbd>
+            <Kbd>K</Kbd>
           </KbdGroup>
           <KbdGroup>
             <Kbd>Ctrl</Kbd>
-            <Kbd>Alt</Kbd>
-            <Kbd>Delete</Kbd>
+            <Kbd>Shift</Kbd>
+            <Kbd>Enter</Kbd>
           </KbdGroup>
         </div>
       </div>

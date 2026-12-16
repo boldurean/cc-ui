@@ -5,9 +5,9 @@ export function Button21() {
   return (
     <Button className="h-auto! gap-4 px-4 py-3 text-left" variant="outline">
       <div className="flex flex-col gap-0.5">
-        <h3>Talent Agency</h3>
+        <h3>Plan a rack</h3>
         <p className="whitespace-break-spaces font-normal text-muted-foreground">
-          Matches for your roster
+          Servers, switches and power
         </p>
       </div>
       <ChevronRightIcon

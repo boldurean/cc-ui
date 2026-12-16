@@ -11,7 +11,10 @@ export function OtpField10() {
       <FieldLabel>Access code</FieldLabel>
       <OTPField length={OTP_LENGTH} mask>
         {OTP_SLOT_KEYS.map((slotKey, index) => (
-          <OTPFieldInput key={slotKey} aria-label={`Character ${index + 1} of ${OTP_LENGTH}`} />
+          <OTPFieldInput
+            key={slotKey}
+            aria-label={index === 0 ? undefined : `Character ${index + 1} of ${OTP_LENGTH}`}
+          />
         ))}
       </OTPField>
       <FieldDescription>

@@ -3,7 +3,7 @@
 import { CheckIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
-import { Loader } from '@/registry/default/ui/loader';
+import { Loader, useLoaderVisible } from '@/registry/default/ui/loader';
 import { Switch } from '@/registry/default/ui/switch';
 
 const notices = ['Stock runs low', 'A rack gets too warm', 'A license ends soon'];
@@ -11,19 +11,22 @@ const answerTime = 1000;
 
 type Change = { notice: string; saved: boolean } | null;
 
-const ChangeMark = ({ saved }: { saved: boolean }) =>
-  saved ? (
-    <span className="flex items-center gap-1.5 text-muted-foreground text-xs">
-      <CheckIcon aria-hidden="true" className="size-3.5 text-success" />
-      Saved
-    </span>
-  ) : (
-    <Loader label="Saving" size="compact" />
-  );
+const ChangeMark = ({ saved, showDots }: { saved: boolean; showDots: boolean }) => {
+  if (saved) {
+    return (
+      <span className="flex items-center gap-1.5 text-muted-foreground text-xs">
+        <CheckIcon aria-hidden="true" className="size-3.5 text-success" />
+        Saved
+      </span>
+    );
+  }
+  return showDots ? <Loader label="Saving" size="compact" /> : null;
+};
 
 export function Loader9() {
   const [on, setOn] = useState(notices.slice(0, 2));
   const [change, setChange] = useState<Change>(null);
+  const showDots = useLoaderVisible(change !== null && !change.saved);
 
   useEffect(() => {
     if (change === null || change.saved) return undefined;
@@ -48,7 +51,7 @@ export function Loader9() {
             key={notice}
           >
             <span className="flex-1">{notice}</span>
-            {change?.notice === notice && <ChangeMark saved={change.saved} />}
+            {change?.notice === notice && <ChangeMark saved={change.saved} showDots={showDots} />}
             <Switch
               aria-label={notice}
               checked={on.includes(notice)}

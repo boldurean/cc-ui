@@ -95,7 +95,7 @@ export function Button40() {
   return (
     <TooltipProvider delay={0}>
       {isDownloading ? (
-        <Group>
+        <Group aria-label="Report download">
           <GroupText aria-live="polite" className="cursor-default gap-2" render={<output />}>
             <Loader size="compact" aria-hidden="true" />
             <span aria-hidden="true" className="font-medium text-foreground tabular-nums">

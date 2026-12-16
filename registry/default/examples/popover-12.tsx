@@ -195,7 +195,7 @@ const TourStep = ({ step, onMove }: { step: Step; onMove: (step?: Step) => void 
           Back
         </Button>
         <Button onClick={() => onMove(after)} size="sm">
-          {after ? 'Next' : 'Done'}
+          {after ? 'Next' : 'Close'}
         </Button>
       </div>
     </div>

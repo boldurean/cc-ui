@@ -1,29 +1,22 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
+import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
+
+const shapes = [
+  { initials: 'H', name: 'Hartmann', radius: 'rounded-sm' },
+  { initials: 'N', name: 'Northlink', radius: 'rounded-lg' },
+  { initials: 'TC', name: 'Tim Collins', radius: 'rounded-full' },
+];
 
 export function Avatar4() {
   return (
     <div className="flex items-center gap-4">
-      <Avatar className="rounded-md">
-        <AvatarImage
-          alt="User"
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&h=128&dpr=2&q=80"
-        />
-        <AvatarFallback>AV</AvatarFallback>
-      </Avatar>
-      <Avatar className="rounded-xl">
-        <AvatarImage
-          alt="User"
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&h=128&dpr=2&q=80"
-        />
-        <AvatarFallback>AV</AvatarFallback>
-      </Avatar>
-      <Avatar className="rounded-full">
-        <AvatarImage
-          alt="User"
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&h=128&dpr=2&q=80"
-        />
-        <AvatarFallback>AV</AvatarFallback>
-      </Avatar>
+      {shapes.map(({ initials, name, radius }) => (
+        <Avatar className={radius} key={name}>
+          <AvatarFallback>
+            <span aria-hidden="true">{initials}</span>
+            <span className="sr-only">{name}</span>
+          </AvatarFallback>
+        </Avatar>
+      ))}
     </div>
   );
 }

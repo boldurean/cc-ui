@@ -42,14 +42,17 @@ const Preview = ({ name, component, scene, className }: PreviewProps) => {
   return (
     <FramePanel
       className={cn(
-        'flex min-h-48 items-center justify-center p-8 font-sans text-foreground max-sm:px-6',
+        'flex min-h-48 items-center justify-center p-8 font-sans text-foreground max-sm:px-2',
         scene ? sceneClass : previewClasses[name],
         className
       )}
       onKeyDownCapture={holdStill}
       onPointerDownCapture={holdStill}
     >
-      <div data-slot="preview">{createElement(component)}</div>
+      {/* Never wider than the panel, so an example that gives way on a phone can do so. */}
+      <div data-slot="preview" className="min-w-0 max-w-full">
+        {createElement(component)}
+      </div>
     </FramePanel>
   );
 };
@@ -94,7 +97,9 @@ export const Example = ({ name, scene = false, highlight, className }: ExamplePr
             <TabsTab value="code">Code</TabsTab>
           </TabsList>
           <span className="flex items-center gap-1">
-            <span className="font-mono text-xs leading-4 text-muted-foreground">{name}</span>
+            <span className="font-mono text-xs leading-4 text-muted-foreground max-[22.5rem]:sr-only">
+              {name}
+            </span>
             <CopyButton value={toInstallCode(code).trimEnd()} />
           </span>
         </div>

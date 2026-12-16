@@ -138,7 +138,7 @@ export function Frame8() {
             <FieldLabel>Note for the engineer</FieldLabel>
             <FieldDescription className="text-sm leading-4">Optional</FieldDescription>
           </div>
-          <Input placeholder="Gate code, floor, elevator" />
+          <Input placeholder="e.g. Ring the bell at gate 2" />
         </Field>
       </FramePanel>
       <FrameFooter className="flex flex-wrap items-center justify-end gap-2 ps-4 pe-1 pt-2 pb-1">

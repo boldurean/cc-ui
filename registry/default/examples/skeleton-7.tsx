@@ -42,20 +42,22 @@ const BarsSkeleton = () => (
 
 export function Skeleton7() {
   return (
-    <div
-      aria-busy="true"
-      className="@container w-full max-w-md rounded-2xl border bg-background p-5"
-    >
-      <p className="sr-only">Getting the chart</p>
-      <div className="flex items-center justify-between gap-4">
-        <Skeleton className="h-3.5 w-33 min-w-0 rounded-full" />
-        <Skeleton className="h-9 w-28 shrink-0 rounded-lg sm:h-8" />
+    <>
+      <output className="sr-only">Getting the chart</output>
+      <div
+        aria-busy="true"
+        className="@container w-full max-w-md rounded-2xl border bg-background p-5"
+      >
+        <div className="flex items-center justify-between gap-4">
+          <Skeleton className="h-3.5 w-33 min-w-0 rounded-full" />
+          <Skeleton className="h-9 w-28 shrink-0 rounded-lg sm:h-8" />
+        </div>
+        <div className="relative mt-6 flex gap-4">
+          <AmountsSkeleton />
+          <BarsSkeleton />
+          <div className="absolute start-10 end-0 top-49 border-t" />
+        </div>
       </div>
-      <div className="relative mt-6 flex gap-4">
-        <AmountsSkeleton />
-        <BarsSkeleton />
-        <div className="absolute start-10 end-0 top-49 border-t" />
-      </div>
-    </div>
+    </>
   );
 }

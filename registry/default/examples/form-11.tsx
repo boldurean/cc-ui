@@ -214,7 +214,7 @@ export function Form11() {
         <Button onClick={goBack} type="button" variant="outline">
           Back
         </Button>
-        <Button type="submit">{isLast ? 'Finish' : 'Next'}</Button>
+        <Button type="submit">{isLast ? 'Set up laptop' : 'Next'}</Button>
       </div>
     </Form>
   );

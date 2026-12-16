@@ -46,8 +46,11 @@ export function AlertDialog7() {
           ))}
         </ul>
         <AlertDialogFooter>
-          <AlertDialogClose render={<Button variant="ghost" />}>Drop changes</AlertDialogClose>
+          {/* First in the code, so the focus starts here and an early Enter drops nothing. */}
           <AlertDialogClose render={<Button variant="outline" />}>Keep editing</AlertDialogClose>
+          <AlertDialogClose render={<Button className="-order-1" variant="ghost" />}>
+            Drop changes
+          </AlertDialogClose>
           <AlertDialogClose render={<Button />}>Save and leave</AlertDialogClose>
         </AlertDialogFooter>
       </AlertDialogPopup>

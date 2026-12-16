@@ -20,7 +20,7 @@ const orders = [
 // actions are outline and ghost, and each row keeps its actions small.
 export const ButtonOrders = () => (
   <div className="flex w-full flex-col gap-4">
-    <div className="flex items-end justify-between gap-4">
+    <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p className="text-sm text-muted-foreground">Orders</p>
         <h3 className="text-xl font-semibold">March orders</h3>

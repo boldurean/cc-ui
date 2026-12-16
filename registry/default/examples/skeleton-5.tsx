@@ -37,8 +37,8 @@ export function Skeleton5() {
           <p className="font-bold font-heading text-xl leading-7">Dublin</p>
           <p className="text-muted-foreground text-sm">8 Dock Road</p>
         </div>
+        <output className="sr-only">Getting the numbers for Dublin</output>
         <div aria-busy="true" className="flex flex-col gap-4">
-          <p className="sr-only">Getting the numbers for Dublin</p>
           <NumbersSkeleton />
           <Skeleton className="mask-b-to-[200%] h-16 rounded-xl" />
         </div>

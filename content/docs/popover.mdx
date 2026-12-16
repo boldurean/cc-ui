@@ -15,9 +15,9 @@ The page around the popover stays in view and in use. A press anywhere outside c
 
 ## Best practices
 
-**Use a popover for a small task tied to one control.** It opens where people already look and leaves the page around it untouched. A task that needs their full attention, or more than a few fields, belongs in a [dialog](/docs/dialog).
+**Use a popover for a small task tied to one control.** It opens where people already look and leaves the page around it untouched. A short task that needs their full attention belongs in a [dialog](/docs/dialog), and a longer form in a [sheet](/docs/sheet).
 
-**Keep it short.** One idea, a few controls, no scrolling. A popover that grows into a form with sections is a dialog in the wrong shape.
+**Keep it short.** One idea, a few controls, no scrolling. A popover that grows into a form with sections is a [sheet](/docs/sheet) in the wrong shape.
 
 **Show one popover at a time.** A popover opened from inside another covers the first, and people lose track of which one they are in. A task that needs a second panel has outgrown the popover, so use a [dialog](/docs/dialog).
 
@@ -25,7 +25,7 @@ The page around the popover stays in view and in use. A press anywhere outside c
 
 **Use a tooltip for a name or a hint.** A popover holds things people act on. Text that only names a control belongs in a [tooltip](/docs/tooltip), which needs no press.
 
-**Use the tooltip style when a hint must open on touch screens.** Tooltips never open on touch screens. Rules for a password next to a field must reach phones too, so they go in a popover with `tooltipStyle` and `openOnHover`, which looks like a tooltip and opens on hover and on a press.
+**Use the tooltip style when a hint must open on touch screens.** Tooltips never open on touch screens. A popover with `tooltipStyle` and `openOnHover` looks like a tooltip and opens on hover and on a press. Use it for a hint people can live without, such as why a password has to be long. The rule itself stands on the page.
 
 **Use a drawer for a form on phones.** A small panel next to a button is hard to hit with a thumb and leaves little room above the keyboard. Below 800 px, show the same content in a bottom [drawer](/docs/drawer).
 

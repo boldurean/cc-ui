@@ -47,14 +47,25 @@ export function Breadcrumb1() {
               >
                 Orders
               </MenuItem>
+              {/* A phone has no room for this step, so it moves in here. */}
+              <MenuItem
+                className="sm:hidden"
+                render={({ children, ...props }) => (
+                  <a {...props} href="/warehouse/orders/4821">
+                    {children}
+                  </a>
+                )}
+              >
+                Order 4821
+              </MenuItem>
             </MenuPopup>
           </Menu>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem>
+        <BreadcrumbItem className="max-sm:hidden">
           <BreadcrumbLink href="/warehouse/orders/4821">Order 4821</BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator />
+        <BreadcrumbSeparator className="max-sm:hidden" />
         <BreadcrumbItem>
           <BreadcrumbPage>Parts</BreadcrumbPage>
         </BreadcrumbItem>

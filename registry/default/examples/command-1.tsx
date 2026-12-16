@@ -16,6 +16,10 @@ import {
   SettingsIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import {
+  AutocompleteStatus,
+  useAutocompleteFilteredItems,
+} from '@/registry/default/ui/autocomplete';
 import { Button } from '@/registry/default/ui/button';
 import {
   Command,
@@ -67,6 +71,17 @@ const groupedItems: Group[] = [
   { items: commands, value: 'Commands' },
 ];
 
+// Says how many items match, for people who can't see the list. CommandEmpty speaks for none.
+const ResultCount = () => {
+  const count = useAutocompleteFilteredItems<Group>().flatMap(({ items }) => items).length;
+
+  return (
+    <AutocompleteStatus className="sr-only">
+      {count > 0 && `${count} ${count === 1 ? 'result' : 'results'}`}
+    </AutocompleteStatus>
+  );
+};
+
 export function Command1() {
   const [open, setOpen] = useState(false);
 
@@ -88,7 +103,9 @@ export function Command1() {
 
   return (
     <CommandDialog onOpenChange={setOpen} open={open}>
-      <CommandDialogTrigger render={<Button variant="outline" />}>
+      <CommandDialogTrigger
+        render={<Button className="max-[22.5rem]:[&_kbd]:hidden" variant="outline" />}
+      >
         Open command palette…
         <KbdGroup>
           <Kbd>⌘</Kbd>
@@ -101,6 +118,7 @@ export function Command1() {
             aria-label="Search apps and commands"
             placeholder="Search for apps and commands…"
           />
+          <ResultCount />
           <CommandPanel>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandList>

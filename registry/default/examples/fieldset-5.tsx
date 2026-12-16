@@ -21,11 +21,11 @@ import {
 } from '@/registry/default/ui/number-field';
 
 const parts = [
-  { id: 'PC-204', name: 'Patch cable, 3 m', price: 4 },
-  { id: 'FC-210', name: 'Fiber cable, 3 m', price: 6 },
-  { id: 'RK-220', name: 'Rail kit, 2U', price: 5 },
   { id: 'CN-018', name: 'Cage nuts, 100', price: 9 },
+  { id: 'FC-210', name: 'Fiber cable, 3 m', price: 6 },
+  { id: 'PC-204', name: 'Patch cable, 3 m', price: 4 },
   { id: 'PW-112', name: 'Power cable set', price: 12.5 },
+  { id: 'RK-220', name: 'Rail kit, 2U', price: 5 },
   { id: 'SD-018', name: 'SSD, 960 GB', price: 50 },
 ];
 
@@ -88,7 +88,7 @@ const PartField = ({ part, label, autoFocus, onChange }: PartFieldProps) => {
           aria-label={label}
           autoFocus={autoFocus}
           className="*:data-[slot=combobox-input]:pe-16"
-          placeholder="Name or number"
+          placeholder="e.g. Rail kit"
           showTrigger={false}
         />
         <ComboboxPopup>
@@ -195,7 +195,7 @@ export function Fieldset5() {
     <Fieldset className="w-full min-w-0 max-w-md">
       <Frame className="@container">
         <FrameHeader className="h-12 flex-row items-center justify-between gap-4 px-4 py-0">
-          <FieldsetLegend className="text-sm">What to order</FieldsetLegend>
+          <FieldsetLegend className="text-sm">Order lines</FieldsetLegend>
           <p className="text-muted-foreground text-sm">Hartmann</p>
         </FrameHeader>
         <FramePanel className="flex flex-col items-start gap-3 p-4 pt-3">

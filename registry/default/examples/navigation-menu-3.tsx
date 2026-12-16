@@ -16,9 +16,9 @@ const audiences = [
     hint: 'Stock, deliveries, returns',
     label: 'Warehouses',
     links: [
-      { href: '#stock', title: 'Stock levels' },
-      { href: '#inbound', title: 'Inbound deliveries' },
-      { href: '#returns', title: 'Returns to process' },
+      { href: '#stock', note: 'What is on each shelf', title: 'Stock levels' },
+      { href: '#inbound', note: 'What comes, and when', title: 'Inbound deliveries' },
+      { href: '#returns', note: 'What people sent back', title: 'Returns to process' },
     ],
     value: 'warehouses',
   },
@@ -26,8 +26,8 @@ const audiences = [
     hint: 'Desks, kit, supplies',
     label: 'Offices',
     links: [
-      { href: '#kit', title: 'Desk kit' },
-      { href: '#supplies', title: 'Office supplies' },
+      { href: '#kit', note: 'Screens, docks and keyboards', title: 'Desk kit' },
+      { href: '#supplies', note: 'Cables, adapters and labels', title: 'Office supplies' },
     ],
     value: 'offices',
   },
@@ -35,10 +35,10 @@ const audiences = [
     hint: 'Vans, tools, site kit',
     label: 'Field teams',
     links: [
-      { href: '#vans', title: 'Van stock' },
-      { href: '#tools', title: 'Tools on loan' },
-      { href: '#site', title: 'Site kit' },
-      { href: '#safety', title: 'Safety gear' },
+      { href: '#vans', note: 'What each van carries', title: 'Van stock' },
+      { href: '#tools', note: 'Who has which tool', title: 'Tools on loan' },
+      { href: '#site', note: 'Racks, rails and cable ties', title: 'Site kit' },
+      { href: '#safety', note: 'Gloves, shoes and vests', title: 'Safety gear' },
     ],
     value: 'field',
   },
@@ -68,7 +68,12 @@ export const NavigationMenu3 = () => (
                       <ul className="flex flex-col gap-1">
                         {links.map((link) => (
                           <li key={link.href}>
-                            <NavigationMenuLink href={link.href}>{link.title}</NavigationMenuLink>
+                            <NavigationMenuLink href={link.href}>
+                              <span className="block font-medium">{link.title}</span>
+                              <span className="block text-muted-foreground max-sm:hidden">
+                                {link.note}
+                              </span>
+                            </NavigationMenuLink>
                           </li>
                         ))}
                       </ul>
@@ -76,7 +81,7 @@ export const NavigationMenu3 = () => (
                   </NavigationMenuItem>
                 ))}
               </NavigationMenuList>
-              <NavigationMenuViewport className="min-h-44" />
+              <NavigationMenuViewport className="min-h-44 sm:min-h-61" />
             </div>
           </NavigationMenu>
         </NavigationMenuContent>

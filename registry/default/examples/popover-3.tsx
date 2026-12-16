@@ -2,7 +2,7 @@
 
 import { BellIcon, UserIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/registry/default/ui/avatar';
+import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
   Popover,
@@ -29,16 +29,12 @@ const ProfileContent = () => {
     <div className="w-48">
       <div className="flex items-center gap-3">
         <Avatar>
-          <AvatarImage
-            alt="Mark Andersson"
-            src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&h=128&dpr=2&q=80"
-          />
-          <AvatarFallback>MA</AvatarFallback>
+          <AvatarFallback>TC</AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">
-          <h4 className="line-clamp-1 font-medium text-sm">Mark Andersson</h4>
+          <h4 className="line-clamp-1 font-medium text-sm">Tim Collins</h4>
           <div className="flex items-center gap-3 text-muted-foreground text-xs">
-            Product Designer
+            Field engineer
           </div>
         </div>
       </div>

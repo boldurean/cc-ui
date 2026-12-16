@@ -3,7 +3,7 @@ import { Label } from '@/registry/default/ui/label';
 
 export const ArrivalAlert = () => (
   <Label>
-    <Checkbox name="notify" defaultChecked />
+    <Checkbox name="notify" />
     Email me when the parts arrive
   </Label>
 );

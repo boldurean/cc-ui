@@ -42,13 +42,12 @@ const ordersOf = (site: Site) => facts.reduce((sum, { id }) => sum + sites[site]
 
 type SiteProps = { site: Site; onPick: (site: Site) => void };
 
-const SiteStep = ({ site, onPick }: SiteProps) => (
+const SiteMenu = ({ site, onPick }: SiteProps) => (
   <Menu>
     <MenuTrigger
-      aria-label={`${site}, change the site`}
-      render={<Button className="font-normal" size="sm" variant="secondary" />}
+      aria-label="Change the site"
+      render={<Button size="icon-xs" variant="secondary" />}
     >
-      {site}
       <ChevronsUpDownIcon aria-hidden="true" />
     </MenuTrigger>
     <MenuPopup align="start" className="min-w-60">
@@ -79,7 +78,8 @@ const Path = (props: SiteProps) => (
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <SiteStep {...props} />
+        <BreadcrumbLink href={`#${props.site}`}>{props.site}</BreadcrumbLink>
+        <SiteMenu {...props} />
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
