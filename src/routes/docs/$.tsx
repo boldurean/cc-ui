@@ -11,7 +11,16 @@ import { DocsShell } from '@/components/docs/shell';
 import { sectionOf } from '@/components/docs/tree';
 import { docs } from '@/lib/docs';
 import { source } from '@/lib/source';
-import { absoluteUrl, pageTitle, shareMeta, siteDescription } from '@/lib/meta';
+import {
+  absoluteUrl,
+  breadcrumbs,
+  componentDescription,
+  componentTitle,
+  pageTitle,
+  shareMeta,
+  siteDescription,
+  siteName,
+} from '@/lib/meta';
 
 const serverLoader = createServerFn({
   method: 'GET',
@@ -135,6 +144,29 @@ const Page = () => {
 // Pages that moved keep their old address working (American spelling, 10 December 2026).
 const movedPages: Record<string, string> = { colours: 'colors' };
 
+type PageData = Awaited<ReturnType<typeof serverLoader>>;
+
+// Only components have scenes. The other pages keep their own title and description.
+const searchMeta = ({ slug, title, description, url, inScenes, guide }: PageData) => {
+  const examples = sceneCount(slug);
+  const component = {
+    title: guide.title,
+    description: guide.description ?? description,
+    examples,
+    inScenes,
+  };
+  return examples > 0
+    ? { title: componentTitle(component), description: componentDescription(component), path: url }
+    : { title: pageTitle(title), description, path: url };
+};
+
+const crumbsOf = ({ url, guide, inScenes }: PageData) =>
+  breadcrumbs([
+    { name: siteName, path: '/docs' },
+    ...(guide.url === '/docs' ? [] : [{ name: guide.title, path: guide.url }]),
+    ...(inScenes ? [{ name: 'Examples', path: url }] : []),
+  ]);
+
 export const Route = createFileRoute('/docs/$')({
   component: Page,
   loader: async ({ params }) => {
@@ -155,12 +187,9 @@ export const Route = createFileRoute('/docs/$')({
   head: ({ loaderData }) =>
     loaderData
       ? {
-          meta: shareMeta({
-            title: pageTitle(loaderData.title),
-            description: loaderData.description,
-            path: loaderData.url,
-          }),
+          meta: shareMeta(searchMeta(loaderData)),
           links: [{ rel: 'canonical', href: absoluteUrl(loaderData.url) }],
+          scripts: [crumbsOf(loaderData)],
         }
       : {},
 });

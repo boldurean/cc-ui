@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { GlassMark } from '@/components/brand/glass-mark';
+import { absoluteUrl, shareMeta, siteData, siteDescription, siteName } from '@/lib/meta';
 import { buttonVariants } from '@/registry/default/ui/button';
 
 // One calm screen: the mark in glass, the name, one sentence and the way in. The mark grows with the
@@ -25,4 +26,13 @@ const Home = () => (
 
 export const Route = createFileRoute('/')({
   component: Home,
+  head: () => ({
+    meta: shareMeta({
+      title: `${siteName} – React and Tailwind components with guidelines`,
+      description: `${siteDescription} Copy them into your app with the shadcn CLI, then make them yours.`,
+      path: '/',
+    }),
+    links: [{ rel: 'canonical', href: absoluteUrl('/') }],
+    scripts: [siteData],
+  }),
 });
