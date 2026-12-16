@@ -5,6 +5,16 @@ description: Slider at work, in small pieces of real screens that are ready to c
 
 <Scenes>
 
+<Task title="Order" about="How many, and when it has to come">
+
+<Scene name="slider-30">
+
+### How many to order
+
+The slider gets people close and the small [number field](/docs/number-field) takes the exact count. Both stop at what is in stock, and the line and the total follow.
+
+</Scene>
+
 <Scene name="slider-25">
 
 ### Slider with number field
@@ -12,6 +22,26 @@ description: Slider at work, in small pieces of real screens that are ready to c
 The slider and the [number field](/docs/number-field) share one value, so people can drag or type. The line below says how long the stock lasts.
 
 </Scene>
+
+<Scene name="slider-32">
+
+### Reorder point
+
+A mark under the track shows what is in stock. Drag past it and the [badge](/docs/badge) says that an order goes out today.
+
+</Scene>
+
+<Scene name="slider-28">
+
+### Days become a date
+
+Each step is a working day. The scale marks the chosen one, and the date below skips weekends and holidays.
+
+</Scene>
+
+</Task>
+
+<Task title="Set a limit" about="The least, the most or the longest">
 
 <Scene name="slider-26">
 
@@ -29,11 +59,75 @@ Two values in an array give two thumbs, and `minStepsBetweenValues` keeps them a
 
 </Scene>
 
-<Scene name="slider-28">
+<Scene name="slider-31" wide>
 
-### Days become a date
+### Price range
 
-Each step is a working day. The scale marks the chosen one, and the date below skips weekends and holidays.
+Most parts are cheap and one is not, so every stop takes the same room on the track. The ticks show the stops, and the [number fields](/docs/number-field) take any price in between.
+
+</Scene>
+
+<Scene name="slider-37">
+
+### Alert limit
+
+The line goes up from the thumb through the bars. What sticks out would warn now, and the footer counts it.
+
+</Scene>
+
+<Scene name="slider-36">
+
+### Time to wait
+
+The slider opens in a [popover](/docs/popover) under the button. `format` writes the hours in `SliderValue`, and the last line says who gets the ticket and when.
+
+</Scene>
+
+</Task>
+
+<Task title="Share" about="Space and speed that have a fixed size">
+
+<Scene name="slider-34">
+
+### Disk share
+
+One thumb splits the disk in two. `onValueChange` stops it where a side would get smaller than what is on it already.
+
+</Scene>
+
+<Scene name="slider-35">
+
+### Four sites, one line
+
+Four sliders with `orientation="vertical"` share one line. A site can only take what the others leave.
+
+</Scene>
+
+<Scene name="slider-38" wide>
+
+### Place in a rack
+
+The slider is as tall as the rack, so the thumb stays next to the server. The [badge](/docs/badge) says when the units are taken.
+
+</Scene>
+
+</Task>
+
+<Task title="Tune" about="Drag until it looks or sounds right">
+
+<Scene name="slider-33">
+
+### Fan speed
+
+`min` and `step` keep the fans between quiet and fast. The air, the noise and the power follow, and one press puts the old speed back.
+
+</Scene>
+
+<Scene name="slider-39">
+
+### Shelf on a phone
+
+People drag until the drawing looks like the shelf in front of them. Below 640 px the thumb grows, so a finger finds it.
 
 </Scene>
 
@@ -44,5 +138,7 @@ Each step is a working day. The scale marks the chosen one, and the date below s
 Icons at both ends say what less and more mean. The waves and the distance follow, and the button plays the beep.
 
 </Scene>
+
+</Task>
 
 </Scenes>
