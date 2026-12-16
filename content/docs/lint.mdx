@@ -1,0 +1,224 @@
+---
+title: Lint rules
+description: Eight rules for ESLint and Oxlint that check how your app uses CC UI, and say how to fix what they find.
+---
+
+A guideline helps only when somebody remembers it. These rules do the remembering. They read your code the way a linter does, find the spots where it goes against the guidelines, and say what to do instead. That works for people and for coding agents alike.
+
+The same rules check every example and scene on this site, and the site itself, before a change goes live.
+
+## Add the rules
+
+The CLI copies one file into your project, `lint/cc-ui.mjs`. Like the components, it is yours to read and change.
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/lint.json
+```
+
+Then turn the rules on in the linter you use. They are tested with ESLint 9 and 10, and with Oxlint 1.96 and 1.98.
+
+### In Oxlint
+
+Add the file to `jsPlugins` and name the rules you want:
+
+```json title=".oxlintrc.json"
+{
+  "jsPlugins": ["./lint/cc-ui.mjs"],
+  "rules": {
+    "cc-ui/one-main-button": "error",
+    "cc-ui/overlay-title": "error",
+    "cc-ui/icon-button-name": "error",
+    "cc-ui/button-words": "error",
+    "cc-ui/field-label": "error",
+    "cc-ui/read-only-field": "error",
+    "cc-ui/popover-width": "error",
+    "cc-ui/tooltip-on-disabled": "error"
+  }
+}
+```
+
+### In ESLint
+
+Spread `recommended` into your config. It turns every rule on. If your framework already sets up a parser for TypeScript, keep that one.
+
+```js title="eslint.config.mjs"
+import tsParser from '@typescript-eslint/parser';
+import { recommended } from './lint/cc-ui.mjs';
+
+export default [
+  {
+    files: ['**/*.{jsx,tsx}'],
+    languageOptions: { parser: tsParser, parserOptions: { ecmaFeatures: { jsx: true } } },
+    ...recommended,
+  },
+];
+```
+
+## What each rule finds
+
+A rule looks at a component when your file imports it from a `ui` folder, such as `@/components/ui/button`. The name you give it there doesn't matter.
+
+### one-main-button
+
+Finds a second filled button in the same card, dialog, sheet, drawer, popover, frame, alert or empty state. When two buttons fill, people stop knowing [where to press](/docs/button).
+
+```tsx
+// Found
+<Card>
+  <Button>Save draft</Button>
+  <Button>Send order</Button>
+</Card>
+
+// Right
+<Card>
+  <Button variant="outline">Save draft</Button>
+  <Button>Send order</Button>
+</Card>
+```
+
+### overlay-title
+
+Finds a dialog, alert dialog, sheet or drawer without a title. A screen reader opens it without [saying what it is](/docs/dialog).
+
+```tsx
+// Found
+<DialogPopup>
+  <p>Delete these orders?</p>
+</DialogPopup>
+
+// Right
+<DialogPopup>
+  <DialogTitle>Delete these orders?</DialogTitle>
+</DialogPopup>
+```
+
+### icon-button-name
+
+Finds a button that shows only an icon and has no name. A screen reader says only [“button”](/docs/accessibility).
+
+```tsx
+// Found
+<Button size="icon"><Trash2Icon /></Button>
+
+// Right
+<Button aria-label="Delete the order" size="icon"><Trash2Icon /></Button>
+```
+
+### button-words
+
+Finds OK, Yes, No, Submit and Click here on a button. They leave people to guess [what happens next](/docs/button).
+
+```tsx
+// Found
+<Button variant="destructive">Yes</Button>
+
+// Right
+<Button variant="destructive">Delete 3 orders</Button>
+```
+
+### field-label
+
+Finds a field with a placeholder and no label. The placeholder goes away [as soon as people type](/docs/field), and the name of the field goes with it.
+
+```tsx
+// Found
+<Input placeholder="Serial number" />
+
+// Right
+<Field>
+  <FieldLabel>Serial number</FieldLabel>
+  <Input placeholder="e.g. 5CD1234XYZ" />
+</Field>
+```
+
+### read-only-field
+
+Finds `readOnly` on a field that a press or a key changes. [Read-only](/docs/input) draws a gray plate that says nobody can change it.
+
+```tsx
+// Found
+<Input aria-label="Shortcut" onKeyDown={record} readOnly value={keys} />
+
+// Right
+<Input aria-label="Shortcut" inputMode="none" onKeyDown={record} value={keys} />
+```
+
+### popover-width
+
+Finds `max-w-(--available-width)` on a popover. While the popover is measured, that width means “as narrow as the content”, so the [popover](/docs/popover) opens beside its trigger. It stays inside the screen without the class.
+
+```tsx
+// Found
+<PopoverPopup className="w-80 max-w-(--available-width)">…</PopoverPopup>
+
+// Right
+<PopoverPopup className="w-80">…</PopoverPopup>
+```
+
+### tooltip-on-disabled
+
+Finds a disabled button whose tooltip can never open. With `focusableWhenDisabled` it opens, so people learn [why the button is off](/docs/tooltip).
+
+```tsx
+// Found
+<TooltipTrigger render={<Button disabled />}>Send order</TooltipTrigger>
+
+// Right
+<TooltipTrigger render={<Button disabled focusableWhenDisabled />}>Send order</TooltipTrigger>
+```
+
+## What the rules leave alone
+
+A linter reads code and never sees the screen. When a rule can't be sure, it says nothing, so a message is worth reading.
+
+- **What your own components bring.** A dialog with `<OrderForm />` inside may get its title from there, so `overlay-title` stays quiet.
+- **What is decided while the app runs.** Spread props, a label from a variable, or a button behind a condition don't count.
+- **How it looks and feels.** Whether a page is clear, calm and easy to use stays your call. The guidelines on each component page help with that.
+
+To leave one spot out on purpose, say why in the comment:
+
+```tsx
+{
+  /* eslint-disable-next-line cc-ui/button-words -- The exam asks a yes or no question. */
+}
+<Button>Yes</Button>;
+```
+
+## Use them with @shadcn/lint
+
+[@shadcn/lint](https://github.com/shadcn-ui/lint) checks classes, such as a raw color or a restyled component. Our rules check use, such as a missing title. They don't overlap, so add both:
+
+```json title=".oxlintrc.json"
+{
+  "jsPlugins": ["@shadcn/lint", "./lint/cc-ui.mjs"],
+  "rules": {
+    "shadcn/no-raw-colors": "error",
+    "cc-ui/one-main-button": "error"
+  }
+}
+```
+
+## Let your agent check itself
+
+Add one line to the file your agent reads, such as `AGENTS.md`:
+
+```md title="AGENTS.md"
+After every change to the interface, run the linter and fix all cc-ui messages.
+```
+
+Every message names the fix and links to the guideline behind it, so the agent can repair its own work. [AI and agents](/docs/agents) covers the rest of the setup.
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '16 December 2026',
+      description:
+        'New. Eight rules for ESLint and Oxlint check how an app uses the components and say how to fix what they find.',
+      pr: 61,
+      notify: true,
+    },
+  ]}
+/>

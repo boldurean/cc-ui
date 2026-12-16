@@ -103,3 +103,4 @@ Details: https://cc-ui.dev/docs/installation.md
 - Every field has a label, every icon-only control has a name.
 - Labels are verbs in sentence case, and errors say how to fix them.
 - Overlays keep the root, trigger, popup order, with `render` for custom triggers.
+- The linter reports no `cc-ui/` rule, when the project has `lint/cc-ui.mjs`. To add the rules: `npx shadcn@latest add https://cc-ui.dev/r/lint.json`, then https://cc-ui.dev/docs/lint.md to turn them on.
