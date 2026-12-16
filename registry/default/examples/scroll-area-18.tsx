@@ -52,9 +52,6 @@ const moveTo = (log: Log, atEnd: boolean) => ({
   seen: atEnd ? log.count : log.seen,
 });
 
-const viewportOf = (list: HTMLElement | null) =>
-  list?.closest<HTMLElement>('[data-slot=scroll-area-viewport]');
-
 const Line = ({ at, server, text, note }: (typeof lines)[number]) => (
   <li className="flex h-6.5 items-center gap-3 px-4">
     <span className="w-16 text-muted-foreground @max-sm:hidden">{at}</span>
@@ -96,13 +93,13 @@ const NewLines = ({ count, onPress }: { count: number; onPress: () => void }) =>
 );
 
 const useLog = (running: boolean) => {
-  const list = useRef<HTMLOListElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const [log, setLog] = useState(firstLog);
   const { count, seen, atEnd, followed } = log;
 
   // Opens a little above the end, where reading stopped.
   useEffect(() => {
-    viewportOf(list.current)?.scrollTo({ top: 20, behavior: 'instant' });
+    viewport.current?.scrollTo({ top: 20, behavior: 'instant' });
   }, []);
 
   // New lines come in once people follow the log.
@@ -115,30 +112,28 @@ const useLog = (running: boolean) => {
   // At the end the view goes along with each new line. Further up it stays where people read.
   useEffect(() => {
     if (!atEnd || seen < count) return;
-    const viewport = viewportOf(list.current);
-    viewport?.scrollTo({ top: viewport.scrollHeight, behavior: 'instant' });
+    viewport.current?.scrollTo({ top: viewport.current.scrollHeight, behavior: 'instant' });
   }, [atEnd, seen, count]);
 
-  const follow = ({ target }: UIEvent) => {
-    if (!(target instanceof HTMLElement)) return;
-    const below = target.scrollHeight - target.clientHeight - target.scrollTop;
+  const follow = ({ currentTarget }: UIEvent<HTMLElement>) => {
+    const { scrollHeight, clientHeight, scrollTop } = currentTarget;
+    const below = scrollHeight - clientHeight - scrollTop;
     setLog((before) => moveTo(before, below < 8));
   };
 
   const showNew = () => {
-    const viewport = viewportOf(list.current);
     setLog({ ...log, seen: count });
     // The button goes away, so the focus moves on to the log.
-    viewport?.focus({ preventScroll: true });
-    viewport?.scrollTo({ top: viewport.scrollHeight });
+    viewport.current?.focus({ preventScroll: true });
+    viewport.current?.scrollTo({ top: viewport.current.scrollHeight });
   };
 
-  return { list, shown: lines.slice(0, count), unseen: count - seen, follow, showNew };
+  return { viewport, shown: lines.slice(0, count), unseen: count - seen, follow, showNew };
 };
 
 export function ScrollArea18() {
   const [running, setRunning] = useState(true);
-  const { list, shown, unseen, follow, showNew } = useLog(running);
+  const { viewport, shown, unseen, follow, showNew } = useLog(running);
   const copied = shown.reduce((sum, line) => sum + line.copied, 0);
   const done = shown.length === lines.length;
 
@@ -150,11 +145,15 @@ export function ScrollArea18() {
       </FrameHeader>
       <FramePanel className="p-0">
         <ScrollArea
-          className="h-66 rounded-[calc(var(--radius-xl)-1px)] motion-safe:**:data-[slot=scroll-area-viewport]:scroll-smooth"
-          onScrollCapture={follow}
+          className="h-66 rounded-[calc(var(--radius-xl)-1px)]"
           scrollFade
+          viewportProps={{
+            className: 'motion-safe:scroll-smooth',
+            onScroll: follow,
+            ref: viewport,
+          }}
         >
-          <ol aria-label="Log of the backup" className="py-2 font-mono text-xs" ref={list}>
+          <ol aria-label="Log of the backup" className="py-2 font-mono text-xs">
             {shown.map((line) => (
               <Line key={line.at} {...line} />
             ))}

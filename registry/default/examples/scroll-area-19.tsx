@@ -151,25 +151,20 @@ const RackMap = ({ scrolled, onJump }: RackMapProps) => {
   );
 };
 
-const viewportIn = (area: HTMLElement | null) =>
-  area?.querySelector('[data-slot=scroll-area-viewport]');
-
 export function ScrollArea19() {
-  const rack = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(start);
   const [placed, setPlaced] = useState(false);
   const free = units.length - used - (placed ? gpuServer.size : 0);
 
-  const show = (middle: number) => viewportIn(rack.current)?.scrollTo({ top: middle - view / 2 });
+  const show = (middle: number) => viewport.current?.scrollTo({ top: middle - view / 2 });
 
   // Opens at the free place, without a ride through the rack.
   useEffect(() => {
-    viewportIn(rack.current)?.scrollTo({ top: start, behavior: 'instant' });
+    viewport.current?.scrollTo({ top: start, behavior: 'instant' });
   }, []);
 
-  const follow = ({ target }: UIEvent) => {
-    if (target instanceof HTMLElement) setScrolled(target.scrollTop);
-  };
+  const follow = ({ currentTarget }: UIEvent<HTMLElement>) => setScrolled(currentTarget.scrollTop);
 
   const place = () => {
     setPlaced(!placed);
@@ -185,11 +180,15 @@ export function ScrollArea19() {
         </p>
       </FrameHeader>
       <FramePanel className="p-0">
-        <div className="flex" ref={rack} style={{ height: view }}>
+        <div className="flex" style={{ height: view }}>
           <ScrollArea
-            className="min-w-0 flex-1 rounded-s-[calc(var(--radius-xl)-1px)] motion-safe:**:data-[slot=scroll-area-viewport]:scroll-smooth"
-            onScrollCapture={follow}
+            className="min-w-0 flex-1 rounded-s-[calc(var(--radius-xl)-1px)]"
             scrollFade
+            viewportProps={{
+              className: 'motion-safe:scroll-smooth',
+              onScroll: follow,
+              ref: viewport,
+            }}
           >
             <Rack placed={placed} />
           </ScrollArea>

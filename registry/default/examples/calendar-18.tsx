@@ -43,21 +43,24 @@ const timeSince = (day: Date) => {
 };
 
 const YearList = ({ year, onPick }: { year: number; onPick: (year: number) => void }) => {
-  const list = useRef<HTMLUListElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
 
   // On a phone the years stand in a row. The one on show stays in view there.
   useEffect(() => {
-    const shown = list.current?.querySelectorAll('li').item(year - firstYear);
-    const viewport = list.current?.closest('[data-slot=scroll-area-viewport]');
-    viewport?.scrollTo({ left: (shown?.offsetLeft ?? 0) - 64 });
+    const shown = viewport.current?.querySelectorAll('li').item(year - firstYear);
+    viewport.current?.scrollTo({ left: (shown?.offsetLeft ?? 0) - 64 });
   }, [year]);
 
   return (
-    <ScrollArea className="h-76 w-18 @max-sm:h-auto @max-sm:w-full" overscrollContain scrollFade>
+    <ScrollArea
+      className="h-76 w-18 @max-sm:h-auto @max-sm:w-full"
+      overscrollContain
+      scrollFade
+      viewportProps={{ ref: viewport }}
+    >
       <ul
         aria-label="Year"
         className="relative flex flex-col gap-1.5 @max-sm:w-max @max-sm:flex-row @max-sm:gap-1"
-        ref={list}
       >
         {years.map((one) => (
           <li key={one}>

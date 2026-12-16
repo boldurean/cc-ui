@@ -86,17 +86,17 @@ const RackPanel = ({ name, degrees }: Rack) => {
 };
 
 export function ScrollArea16() {
-  const plan = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState('A4');
   const shown = racks.find(({ name }) => name === picked);
 
   // Opens with the picked rack in the middle.
   useEffect(() => {
-    const viewport = plan.current?.closest('[data-slot=scroll-area-viewport]');
-    const rack = plan.current?.querySelector<HTMLElement>('[data-checked]');
-    if (!viewport || !rack) return;
-    viewport.scrollTo({
-      left: rack.offsetLeft + rack.offsetWidth / 2 - viewport.clientWidth / 2,
+    const plan = viewport.current;
+    const rack = plan?.querySelector<HTMLElement>('[data-checked]');
+    if (!plan || !rack) return;
+    plan.scrollTo({
+      left: rack.offsetLeft + rack.offsetWidth / 2 - plan.clientWidth / 2,
     });
   }, []);
 
@@ -112,12 +112,12 @@ export function ScrollArea16() {
           overscrollContain
           scrollbarGutter
           scrollFade
+          viewportProps={{ ref: viewport }}
         >
           <RadioGroupPrimitive
             aria-label="Rack in Hall 1"
             className="relative flex w-max flex-col gap-4 p-4"
             onValueChange={(name) => setPicked(name as string)}
-            ref={plan}
             value={picked}
           >
             <RackRow racks={upper} side="flex-col" />

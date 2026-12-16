@@ -93,14 +93,13 @@ const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
 };
 
 export function ScrollArea15() {
-  const messages = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const [sent, setSent] = useState([{ id: 1, text: 'Friday it is, the hall is open' }]);
 
   // Opens at the end, and goes there again with every message people send.
   useEffect(() => {
-    const viewport = messages.current?.closest('[data-slot=scroll-area-viewport]');
-    viewport?.scrollTo({
-      top: viewport.scrollHeight,
+    viewport.current?.scrollTo({
+      top: viewport.current.scrollHeight,
       behavior: sent.length === 1 ? 'instant' : 'auto',
     });
   }, [sent.length]);
@@ -113,10 +112,11 @@ export function ScrollArea15() {
       </FrameHeader>
       <FramePanel className="p-0">
         <ScrollArea
-          className="h-67 rounded-t-[calc(var(--radius-xl)-1px)] motion-safe:**:data-[slot=scroll-area-viewport]:scroll-smooth"
+          className="h-67 rounded-t-[calc(var(--radius-xl)-1px)]"
           scrollFade
+          viewportProps={{ className: 'motion-safe:scroll-smooth', ref: viewport }}
         >
-          <div className="p-4" ref={messages}>
+          <div className="p-4">
             <ul aria-label="Messages" className="flex flex-col gap-4">
               {talk.map((message) => (
                 <Message key={message.at} {...message} />

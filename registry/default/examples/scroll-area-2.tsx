@@ -4,7 +4,11 @@ const items = Array.from({ length: 20 }, (_, index) => `Item ${index + 1}`);
 
 export function ScrollArea2() {
   return (
-    <ScrollArea className="max-w-96 rounded-lg border" overscrollContain>
+    <ScrollArea
+      className="max-w-96 rounded-lg border"
+      overscrollContain
+      viewportProps={{ 'aria-label': 'Items', role: 'region' }}
+    >
       <div className="flex w-max gap-4 p-4">
         {items.map((item) => (
           <div

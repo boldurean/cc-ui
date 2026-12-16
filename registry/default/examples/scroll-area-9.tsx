@@ -147,13 +147,13 @@ const PersonRow = ({ first, last, initials, color, jobs }: (typeof team)[number]
 );
 
 export function ScrollArea9() {
+  const viewport = useRef<HTMLDivElement>(null);
   const names = useRef<HTMLDivElement>(null);
 
   // Opens with the present time in view, a little before the middle.
   useEffect(() => {
-    const viewport = names.current?.closest('[data-slot=scroll-area-viewport]');
-    const lane = (viewport?.clientWidth ?? 0) - (names.current?.offsetWidth ?? 0);
-    viewport?.scrollTo({ left: placeOf(now) - lane * 0.4 });
+    const lane = (viewport.current?.clientWidth ?? 0) - (names.current?.offsetWidth ?? 0);
+    viewport.current?.scrollTo({ left: placeOf(now) - lane * 0.4 });
   }, []);
 
   return (
@@ -165,10 +165,11 @@ export function ScrollArea9() {
       <FramePanel className="p-0">
         {/* Only the far side fades, so the names stay sharp. */}
         <ScrollArea
-          className="rounded-[calc(var(--radius-xl)-1px)] **:data-[slot=scroll-area-viewport]:mask-l-from-100%"
+          className="rounded-[calc(var(--radius-xl)-1px)]"
           overscrollContain
           scrollbarGutter
           scrollFade
+          viewportProps={{ className: 'mask-l-from-100%', ref: viewport }}
         >
           <div className="relative w-max [--names:--spacing(44)] @max-md:[--names:--spacing(28)]">
             <HourLines />

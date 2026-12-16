@@ -40,20 +40,20 @@ const euros = (amount: number) =>
   `€${amount.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // The last letters are too short to reach the top, so the end of the list counts as the last one.
-const letterAt = ({ scrollTop, scrollHeight, clientHeight }: HTMLElement, list: HTMLElement) => {
+const letterAt = (viewport: HTMLElement) => {
+  const { scrollTop, scrollHeight, clientHeight } = viewport;
   if (scrollTop + clientHeight >= scrollHeight - 1) return letters.at(-1);
-  return [...list.querySelectorAll<HTMLElement>('[data-letter]')].findLast(
+  return [...viewport.querySelectorAll<HTMLElement>('[data-letter]')].findLast(
     ({ offsetTop }) => offsetTop <= scrollTop + 1
   )?.dataset.letter;
 };
 
 const showLetter = (
-  list: HTMLElement | null,
+  viewport: HTMLElement | null,
   letter: string,
   behavior: ScrollBehavior = 'auto'
 ) => {
-  const group = list?.querySelector<HTMLElement>(`[data-letter="${letter}"]`);
-  const viewport = list?.closest('[data-slot=scroll-area-viewport]');
+  const group = viewport?.querySelector<HTMLElement>(`[data-letter="${letter}"]`);
   viewport?.scrollTo({ top: group?.offsetTop, behavior });
 };
 
@@ -107,23 +107,21 @@ const Letters = ({ current, onPick }: LettersProps) => (
 );
 
 export function ScrollArea14() {
-  const list = useRef<HTMLUListElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState('P');
 
   const jumpByKey = ({ key, metaKey, ctrlKey, altKey }: KeyboardEvent) => {
     const letter = key.toUpperCase();
     if (metaKey || ctrlKey || altKey || !letters.includes(letter)) return;
-    showLetter(list.current, letter);
+    showLetter(viewport.current, letter);
   };
 
-  const follow = ({ target }: UIEvent) => {
-    if (!(target instanceof HTMLElement) || list.current === null) return;
-    setCurrent(letterAt(target, list.current) ?? current);
-  };
+  const follow = ({ currentTarget }: UIEvent<HTMLElement>) =>
+    setCurrent(letterAt(currentTarget) ?? current);
 
   // Opens at P, without a ride through the list.
   useEffect(() => {
-    showLetter(list.current, 'P', 'instant');
+    showLetter(viewport.current, 'P', 'instant');
   }, []);
 
   return (
@@ -135,17 +133,21 @@ export function ScrollArea14() {
       <FramePanel className="flex h-72 p-0" onKeyDown={jumpByKey}>
         {/* The letter on top stays sharp, only the lower edge fades. */}
         <ScrollArea
-          className="min-w-0 flex-1 rounded-s-[calc(var(--radius-xl)-1px)] **:data-[slot=scroll-area-viewport]:mask-t-from-100% motion-safe:**:data-[slot=scroll-area-viewport]:scroll-smooth"
-          onScrollCapture={follow}
+          className="min-w-0 flex-1 rounded-s-[calc(var(--radius-xl)-1px)]"
           scrollFade
+          viewportProps={{
+            className: 'mask-t-from-100% motion-safe:scroll-smooth',
+            onScroll: follow,
+            ref: viewport,
+          }}
         >
-          <ul aria-label="Parts from A to Z" className="relative" ref={list}>
+          <ul aria-label="Parts from A to Z" className="relative">
             {groups.map((group) => (
               <Group key={group.letter} {...group} current={group.letter === current} />
             ))}
           </ul>
         </ScrollArea>
-        <Letters current={current} onPick={(letter) => showLetter(list.current, letter)} />
+        <Letters current={current} onPick={(letter) => showLetter(viewport.current, letter)} />
       </FramePanel>
       <FrameFooter className="flex h-11 items-center justify-between gap-4 px-4 py-0">
         <p className="text-muted-foreground text-sm">Press a letter to jump</p>

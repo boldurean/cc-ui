@@ -4,7 +4,11 @@ const tags = Array.from({ length: 50 }, (_, i) => `v1.0.0-alpha.${i}`);
 
 export function ScrollArea4() {
   return (
-    <ScrollArea className="h-64 rounded-lg border" scrollFade>
+    <ScrollArea
+      className="h-64 rounded-lg border"
+      scrollFade
+      viewportProps={{ 'aria-label': 'Tags', role: 'region' }}
+    >
       <div className="px-4 py-2">
         <h4 className="mb-2 font-medium text-sm">Tags</h4>
         <div className="flex flex-col gap-1">

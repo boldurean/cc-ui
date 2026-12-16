@@ -113,13 +113,12 @@ const NoteForm = ({ onSend }: { onSend: (text: string) => void }) => {
 
 export function Avatar25() {
   const [sent, setSent] = useState<Note[]>([]);
-  const list = useRef<HTMLUListElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
 
   // A new note comes into view at the end of the list.
   useEffect(() => {
     if (sent.length === 0) return;
-    const viewport = list.current?.closest('[data-slot=scroll-area-viewport]');
-    viewport?.scrollTo({ top: viewport.scrollHeight });
+    viewport.current?.scrollTo({ top: viewport.current.scrollHeight });
   }, [sent.length]);
 
   const send = (text: string) =>
@@ -136,8 +135,8 @@ export function Avatar25() {
         <p className="@max-xs:hidden">Dublin, Hall 1</p>
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
-        <ScrollArea className="h-65 @max-xs:h-84" scrollFade>
-          <ul aria-label="Notes" aria-live="polite" className="flex flex-col gap-8 p-4" ref={list}>
+        <ScrollArea className="h-65 @max-xs:h-84" scrollFade viewportProps={{ ref: viewport }}>
+          <ul aria-label="Notes" aria-live="polite" className="flex flex-col gap-8 p-4">
             {[...firstNotes, ...sent].map((note) => (
               <NoteRow key={note.id} {...note} />
             ))}

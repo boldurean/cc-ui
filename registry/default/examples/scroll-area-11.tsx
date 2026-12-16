@@ -42,13 +42,13 @@ const PartRow = ({ name, shelf, pieces, picked, onPick }: RowProps) => (
 );
 
 export function ScrollArea11() {
-  const list = useRef<HTMLUListElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState(parts.slice(0, 4).map(({ name }) => name));
   const done = piecesIn(parts.filter(({ name }) => picked.includes(name)));
 
   // Opens half a row down, so both edges show that the list goes on.
   useEffect(() => {
-    list.current?.closest('[data-slot=scroll-area-viewport]')?.scrollTo({ top: 26 });
+    viewport.current?.scrollTo({ top: 26 });
   }, []);
 
   return (
@@ -58,8 +58,12 @@ export function ScrollArea11() {
         <p className="text-muted-foreground text-sm">Rack B4</p>
       </FrameHeader>
       <FramePanel className="p-0">
-        <ScrollArea className="h-68 rounded-[calc(var(--radius-xl)-1px)]" scrollFade>
-          <ul aria-label="Pick list" ref={list}>
+        <ScrollArea
+          className="h-68 rounded-[calc(var(--radius-xl)-1px)]"
+          scrollFade
+          viewportProps={{ ref: viewport }}
+        >
+          <ul aria-label="Pick list">
             {parts.map((part) => (
               <PartRow
                 key={part.name}

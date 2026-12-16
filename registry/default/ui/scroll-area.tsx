@@ -12,6 +12,7 @@ export function ScrollArea({
   fill = false,
   clampContentMinWidth = true,
   overscrollContain = false,
+  viewportProps,
   ...props
 }: ScrollAreaPrimitive.Root.Props & {
   scrollFade?: boolean;
@@ -19,7 +20,10 @@ export function ScrollArea({
   fill?: boolean;
   clampContentMinWidth?: boolean;
   overscrollContain?: boolean;
+  viewportProps?: ScrollAreaPrimitive.Viewport.Props & { ref?: React.Ref<HTMLDivElement> };
 }): React.ReactElement {
+  const { className: viewportClassName, ...viewportRest } = viewportProps ?? {};
+
   return (
     <ScrollAreaPrimitive.Root
       className={cn(
@@ -37,9 +41,11 @@ export function ScrollArea({
             'data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain',
           scrollFade &&
             'mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))] mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))] [--fade-size:1.5rem]',
-          scrollbarGutter && 'data-has-overflow-y:pe-2.5 data-has-overflow-x:pb-2.5'
+          scrollbarGutter && 'data-has-overflow-y:pe-2.5 data-has-overflow-x:pb-2.5',
+          viewportClassName
         )}
         data-slot="scroll-area-viewport"
+        {...viewportRest}
       >
         <ScrollAreaPrimitive.Content
           className={cn(fill && 'size-full')}
