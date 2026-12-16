@@ -9,8 +9,8 @@ export function Toast2() {
       <Button
         onClick={() => {
           toastManager.add({
-            description: 'Your changes have been saved.',
-            title: 'Success!',
+            description: 'Hartmann packs PO-48213 today.',
+            title: 'Order sent',
             type: 'success',
           });
         }}
@@ -21,8 +21,8 @@ export function Toast2() {
       <Button
         onClick={() => {
           toastManager.add({
-            description: 'There was a problem with your request.',
-            title: 'Uh oh! Something went wrong.',
+            description: 'Hartmann does not answer. Try again in a minute.',
+            title: 'Couldn’t send the order',
             type: 'error',
           });
         }}
@@ -33,8 +33,8 @@ export function Toast2() {
       <Button
         onClick={() => {
           toastManager.add({
-            description: 'You can add components to your app using the cli.',
-            title: 'Heads up!',
+            description: 'Northlink changed 86 of them today.',
+            title: 'New prices are in',
             type: 'info',
           });
         }}
@@ -45,8 +45,8 @@ export function Toast2() {
       <Button
         onClick={() => {
           toastManager.add({
-            description: 'Your session is about to expire.',
-            title: 'Warning!',
+            description: 'Only 18 SSDs are left in Dublin.',
+            title: 'Order sent, stock is low',
             type: 'warning',
           });
         }}

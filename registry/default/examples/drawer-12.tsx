@@ -17,6 +17,7 @@ import {
   Drawer,
   DrawerClose,
   DrawerDescription,
+  DrawerFooter,
   DrawerHeader,
   DrawerPanel,
   DrawerPopup,
@@ -27,11 +28,8 @@ import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
-const FORM_TITLE = 'Edit profile';
-const FORM_DESCRIPTION = "Make changes to your profile here. Click save when you're done.";
-const TRIGGER_LABEL = 'Open';
-const CANCEL_LABEL = 'Cancel';
-const SAVE_LABEL = 'Save';
+const title = 'Edit profile';
+const description = 'Your team sees both on orders and comments.';
 
 const formFields = (
   <>
@@ -52,20 +50,18 @@ export function Drawer12() {
   if (isMobile) {
     return (
       <Drawer>
-        <DrawerTrigger render={<Button variant="outline" />}>{TRIGGER_LABEL}</DrawerTrigger>
+        <DrawerTrigger render={<Button variant="outline" />}>{title}…</DrawerTrigger>
         <DrawerPopup showBar>
           <DrawerHeader>
-            <DrawerTitle>{FORM_TITLE}</DrawerTitle>
-            <DrawerDescription>{FORM_DESCRIPTION}</DrawerDescription>
+            <DrawerTitle>{title}</DrawerTitle>
+            <DrawerDescription>{description}</DrawerDescription>
           </DrawerHeader>
           <Form className="contents" onSubmit={(event) => event.preventDefault()}>
-            <DrawerPanel className="grid gap-4">
-              {formFields}
-              <div className="flex flex-col-reverse gap-2">
-                <DrawerClose render={<Button variant="ghost" />}>{CANCEL_LABEL}</DrawerClose>
-                <Button type="submit">{SAVE_LABEL}</Button>
-              </div>
-            </DrawerPanel>
+            <DrawerPanel className="grid gap-4">{formFields}</DrawerPanel>
+            <DrawerFooter variant="bare">
+              <DrawerClose render={<Button variant="ghost" />}>Cancel</DrawerClose>
+              <Button type="submit">Save</Button>
+            </DrawerFooter>
           </Form>
         </DrawerPopup>
       </Drawer>
@@ -74,17 +70,17 @@ export function Drawer12() {
 
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>{TRIGGER_LABEL}</DialogTrigger>
-      <DialogPopup className="sm:max-w-sm">
+      <DialogTrigger render={<Button variant="outline" />}>{title}…</DialogTrigger>
+      <DialogPopup className="sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>{FORM_TITLE}</DialogTitle>
-          <DialogDescription>{FORM_DESCRIPTION}</DialogDescription>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <Form className="contents" onSubmit={(event) => event.preventDefault()}>
           <DialogPanel className="grid gap-4">{formFields}</DialogPanel>
           <DialogFooter>
-            <DialogClose render={<Button variant="ghost" />}>{CANCEL_LABEL}</DialogClose>
-            <Button type="submit">{SAVE_LABEL}</Button>
+            <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+            <Button type="submit">Save</Button>
           </DialogFooter>
         </Form>
       </DialogPopup>

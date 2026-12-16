@@ -1,45 +1,63 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { anchoredToastManager } from '@/registry/default/ui/toast';
 
-export function Toast8() {
-  const submitRef = useRef<HTMLButtonElement>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const toastIdRef = useRef<string | null>(null);
+const answerTime = 2000;
 
-  function handleSubmit() {
-    if (!submitRef.current || isSubmitting) return;
+export function Toast8() {
+  const noteId = useId();
+  const sendRef = useRef<HTMLButtonElement>(null);
+  const toastIdRef = useRef<string | null>(null);
+  const [isSending, setIsSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  function handleSend() {
+    if (!sendRef.current || isSending) return;
 
     if (toastIdRef.current) {
       anchoredToastManager.close(toastIdRef.current);
       toastIdRef.current = null;
     }
 
-    setIsSubmitting(true);
+    setIsSending(true);
+    setFailed(false);
 
     new Promise<void>((_, reject) => {
       setTimeout(() => {
-        setIsSubmitting(false);
-        reject(new Error('The server is not responding. Please try again later.'));
-      }, 2000);
+        setIsSending(false);
+        setFailed(true);
+        reject(new Error('Hartmann does not answer. Try again in a minute.'));
+      }, answerTime);
     }).catch((error: Error) => {
       toastIdRef.current = anchoredToastManager.add({
         description: error.message,
         positionerProps: {
-          anchor: submitRef.current,
+          anchor: sendRef.current,
           sideOffset: 4,
         },
-        title: 'Error submitting form',
+        title: 'Couldn’t send the order',
         type: 'error',
       });
     });
   }
 
   return (
-    <Button loading={isSubmitting} onClick={handleSubmit} ref={submitRef} variant="outline">
-      Submit
-    </Button>
+    <div className="flex flex-col items-center gap-2">
+      <Button
+        aria-describedby={noteId}
+        loading={isSending}
+        onClick={handleSend}
+        ref={sendRef}
+        variant="outline"
+      >
+        Send order
+      </Button>
+      {/* The line keeps its height, so nothing moves when the error comes. */}
+      <p className="min-h-5 text-destructive-foreground text-sm leading-5" id={noteId}>
+        {failed ? 'Not sent, Hartmann does not answer' : null}
+      </p>
+    </div>
   );
 }

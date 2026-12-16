@@ -28,9 +28,9 @@ Toasts stack in a corner. A second toast slides in front of the first, which pee
 
 **Offer an undo instead of asking first.** For actions that are easy to reverse, such as archiving, act at once and show a toast with Undo. People keep their pace, and still have a way back.
 
-**Anchor a toast to its control when the link matters.** A short confirmation next to a Copy or Save button, such as Copied, shows exactly which press it answers. Use the stacked toast for everything else.
+**Anchor a toast to its control when the link matters.** A short confirmation next to a Copy or Save button, such as Copied, shows exactly which press it answers. A short error can stand next to its button too, as long as the page says it as well. Use the stacked toast for everything else.
 
-**Keep toasts few.** Three toasts in a row make people read the corner instead of their work. Show one toast per action, and update it when the same action runs again.
+**Keep toasts few.** Three toasts for one press make people read the corner instead of their work. Show one toast per action, and update it when the same action runs again. Things that happen on their own, such as trucks that arrive, may each have a toast.
 
 ## Content
 
@@ -55,7 +55,7 @@ The type tells people what kind of news it is. Pick it by meaning.
 - **Error.** A red circle. The action failed.
 - **Info.** A blue i. Something useful to know.
 - **Warning.** An amber triangle. The action worked, but something needs attention.
-- **Loading.** A spinning circle. Work is running. Update the toast when it ends, or use `toastManager.promise`, which does it for you.
+- **Loading.** The compact loader. Work is running. Update the toast when it ends, or use `toastManager.promise`, which does it for you.
 
 **Stacked or anchored.** Stacked toasts sit in a corner of the screen, at the bottom right by default. Anchored toasts sit next to an element you pass, and a tooltip style shows the title alone in a small bubble.
 
@@ -368,7 +368,7 @@ The toast stays until people press Undo or dismiss it with a swipe or Escape, be
 
 ### Promise
 
-The toast shows Loading… for 2 seconds, then turns into success or, about one time in three, an error.
+The toast shows Sending the order for 2 seconds, then turns into success or, about one time in three, an error.
 
 <Example name="toast-5" />
 
@@ -392,9 +392,9 @@ Press Save. Draft saved shows next to the button as a small bubble.
 
 Not here yet. The planned example copies with a `useCopyToClipboard` hook, which this registry doesn't have yet.
 
-### Submit button with error toast
+### Button with error toast
 
-Press Submit. After 2 seconds the error shows next to the button.
+Press Send order. After 2 seconds the error shows next to the button. The toast leaves, and a short line under the button stays.
 
 <Example name="toast-8" />
 

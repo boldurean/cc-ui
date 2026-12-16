@@ -38,6 +38,7 @@ const fiberCable = {
   shelf: 'B4',
   limit: '40',
   note: 'Keep the caps on until it is plugged in',
+  photo: 'From 3 June',
 };
 
 type Part = typeof fiberCable;
@@ -79,9 +80,10 @@ const CableDrawing = () => (
   </svg>
 );
 
-const Photo = () => {
+type ValueProps = { value: string; onChange: (value: string) => void };
+
+const Photo = ({ value, onChange }: ValueProps) => {
   const picker = useRef<HTMLInputElement>(null);
-  const [file, setFile] = useState<string>();
 
   return (
     <div className="flex items-center gap-3">
@@ -91,14 +93,14 @@ const Photo = () => {
       <div className="min-w-0 flex-1">
         <p className="font-medium text-sm leading-5">Photo</p>
         <p aria-live="polite" className="truncate text-muted-foreground text-xs leading-4">
-          {file ?? 'From 3 June'}
+          {value}
         </p>
       </div>
       <input
         accept="image/*"
         aria-label="New photo"
         className="hidden"
-        onChange={(event) => setFile(event.target.files?.item(0)?.name)}
+        onChange={(event) => onChange(event.target.files?.item(0)?.name ?? value)}
         ref={picker}
         type="file"
       />
@@ -115,13 +117,7 @@ const Photo = () => {
   );
 };
 
-type TextFieldProps = {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  problem?: string;
-  children?: ReactNode;
-};
+type TextFieldProps = ValueProps & { label: string; problem?: string; children?: ReactNode };
 
 const TextField = ({ label, value, onChange, problem, children }: TextFieldProps) => (
   <Field invalid={problem !== undefined}>
@@ -140,9 +136,7 @@ const Unit = ({ children }: { children: ReactNode }) => (
   </InputGroupAddon>
 );
 
-type SupplierFieldProps = { value: string; onChange: (value: string) => void };
-
-const SupplierField = ({ value, onChange }: SupplierFieldProps) => (
+const SupplierField = ({ value, onChange }: ValueProps) => (
   <Field>
     <FieldLabel>Supplier</FieldLabel>
     <Select onValueChange={(next) => onChange(next ?? value)} value={value}>
@@ -171,7 +165,7 @@ const PartFields = ({ part, onChange }: FieldsProps) => {
 
   return (
     <SheetPanel className="flex flex-col gap-5">
-      <Photo />
+      <Photo {...bind('photo')} />
       <TextField label="Name" problem={nameProblem(part.name)} {...bind('name')} />
       <TextField label="Part number" problem={problem} {...bind('number')}>
         <InputGroupAddon align="inline-end">
@@ -206,22 +200,20 @@ const PartFields = ({ part, onChange }: FieldsProps) => {
   );
 };
 
-type EditorProps = { saved: Part; onSave: (part: Part) => void };
+type EditorProps = FieldsProps & { onCancel: () => void; onSave: () => void };
 
-// Lives inside the popup, so Cancel forgets the draft.
-const PartEditor = ({ saved, onSave }: EditorProps) => {
-  const [part, setPart] = useState(saved);
+const PartEditor = ({ part, onChange, onCancel, onSave }: EditorProps) => {
   const problems = [nameProblem(part.name), numberProblem(part.number)].filter(
     (problem) => problem !== undefined
   );
   const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSave(part);
+    onSave();
   };
 
   return (
     <Form className="contents" onSubmit={save}>
-      <PartFields onChange={setPart} part={part} />
+      <PartFields onChange={onChange} part={part} />
       <SheetFooter className="sm:items-center">
         <p
           aria-live="polite"
@@ -229,7 +221,9 @@ const PartEditor = ({ saved, onSave }: EditorProps) => {
         >
           {toFix(problems.length)}
         </p>
-        <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
+        <SheetClose onClick={onCancel} render={<Button variant="outline" />}>
+          Cancel
+        </SheetClose>
         <Button disabled={problems.length > 0} type="submit">
           Save part
         </Button>
@@ -241,8 +235,10 @@ const PartEditor = ({ saved, onSave }: EditorProps) => {
 export function Sheet14() {
   const [open, setOpen] = useState(false);
   const [part, setPart] = useState(fiberCable);
-  const save = (next: Part) => {
-    setPart(next);
+  // The draft lives outside the popup, so only Cancel forgets it.
+  const [draft, setDraft] = useState(part);
+  const save = () => {
+    setPart(draft);
     setOpen(false);
   };
 
@@ -253,7 +249,12 @@ export function Sheet14() {
         <SheetHeader>
           <SheetTitle>Edit part</SheetTitle>
         </SheetHeader>
-        <PartEditor onSave={save} saved={part} />
+        <PartEditor
+          onCancel={() => setDraft(part)}
+          onChange={setDraft}
+          onSave={save}
+          part={draft}
+        />
       </SheetPopup>
     </Sheet>
   );

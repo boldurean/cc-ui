@@ -18,13 +18,13 @@ type Part = (typeof parts)[number];
 const euros = (amount: number) => `€${amount.toLocaleString('en')}`;
 
 // No timeout: people need time to reach Undo with the keyboard.
-const showUndo = ({ id, name, pieces, cost }: Part, onUndo: () => void) => {
+const showUndo = ({ id, name, pieces }: Part, onUndo: () => void) => {
   const toastId = `off-the-list-${id}`;
 
   toastManager.add({
     id: toastId,
     title: `${name} is off the list`,
-    description: `${pieces} pieces, ${euros(cost)} less`,
+    description: `${pieces} pieces less`,
     timeout: 0,
     actionProps: {
       children: (

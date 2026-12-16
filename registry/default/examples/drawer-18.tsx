@@ -22,6 +22,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/registry/default/ui/drawer';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Textarea } from '@/registry/default/ui/textarea';
 
@@ -59,11 +60,10 @@ export const Drawer18 = () => {
           }}
         >
           <DrawerPanel>
-            <Textarea
-              aria-label="Note"
-              onChange={(event) => setNote(event.target.value)}
-              value={note}
-            />
+            <Field>
+              <FieldLabel>Note</FieldLabel>
+              <Textarea onChange={(event) => setNote(event.target.value)} value={note} />
+            </Field>
           </DrawerPanel>
           <DrawerFooter>
             <DrawerClose render={<Button variant="ghost" />}>Cancel</DrawerClose>

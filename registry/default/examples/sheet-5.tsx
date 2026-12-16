@@ -284,7 +284,7 @@ export function Sheet5() {
 
   const answer = answers[order.id];
   const isLast = place === orders.length;
-  const goOnLabel = isLast ? 'Done' : 'Next order';
+  const goOnLabel = isLast ? 'Close' : 'Next order';
   const say = (next?: Answer) => setAnswers({ ...answers, [order.id]: next });
   const goOn = () => (isLast ? setOpen(false) : setPlace(place + 1));
 

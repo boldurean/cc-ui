@@ -108,13 +108,20 @@ const DoneBar = ({ done }: { done: number }) => (
   </div>
 );
 
-// Lives inside the popup, so the count starts over with every opening.
-const ShelfCount = ({ onFinish }: { onFinish: () => void }) => {
-  const [parts, setParts] = useState(shelf);
-  const [done, setDone] = useState(2);
-  const finished = done === parts.length;
-  const count = (id: string, counted: number) =>
-    setParts(parts.map((part) => (part.id === id ? { ...part, counted } : part)));
+type Count = { parts: Part[]; done: number };
+type ShelfCountProps = { count: Count; onChange: (count: Count) => void; onFinish: () => void };
+
+const firstCount: Count = { parts: shelf, done: 2 };
+const isFinished = ({ parts, done }: Count) => done === parts.length;
+
+const ShelfCount = ({ count, onChange, onFinish }: ShelfCountProps) => {
+  const { parts, done } = count;
+  const finished = isFinished(count);
+  const countPart = (id: string, counted: number) =>
+    onChange({
+      ...count,
+      parts: parts.map((part) => (part.id === id ? { ...part, counted } : part)),
+    });
 
   return (
     <>
@@ -131,7 +138,11 @@ const ShelfCount = ({ onFinish }: { onFinish: () => void }) => {
             <CountedPart key={part.id} part={part} />
           ))}
           {parts.slice(done, done + 1).map((part) => (
-            <CurrentPart key={part.id} onCount={(counted) => count(part.id, counted)} part={part} />
+            <CurrentPart
+              key={part.id}
+              onCount={(counted) => countPart(part.id, counted)}
+              part={part}
+            />
           ))}
           {parts.slice(done + 1).map((part) => (
             <WaitingPart key={part.id} part={part} />
@@ -141,7 +152,7 @@ const ShelfCount = ({ onFinish }: { onFinish: () => void }) => {
       <SheetFooter>
         <Button
           className="w-full"
-          onClick={finished ? onFinish : () => setDone(done + 1)}
+          onClick={finished ? onFinish : () => onChange({ ...count, done: done + 1 })}
           size="xl"
         >
           {finished ? 'Finish count' : 'Next part'}
@@ -153,15 +164,21 @@ const ShelfCount = ({ onFinish }: { onFinish: () => void }) => {
 
 export function Sheet15() {
   const [open, setOpen] = useState(false);
+  // Lives outside the popup, so people can close the sheet halfway and go on later.
+  const [count, setCount] = useState(firstCount);
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    setCount(next && isFinished(count) ? firstCount : count);
+  };
 
   return (
-    <Sheet onOpenChange={setOpen} open={open}>
+    <Sheet onOpenChange={handleOpenChange} open={open}>
       <SheetTrigger render={<Button variant="outline" />}>
         <ClipboardListIcon aria-hidden="true" />
         Count shelf B4
       </SheetTrigger>
       <SheetPopup className="max-w-82">
-        <ShelfCount onFinish={() => setOpen(false)} />
+        <ShelfCount count={count} onChange={setCount} onFinish={() => setOpen(false)} />
       </SheetPopup>
     </Sheet>
   );

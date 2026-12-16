@@ -75,6 +75,7 @@ export function Drawer21() {
             <Actions onPick={setNext} />
           </DrawerPanel>
           <DrawerFooter className="flex-row *:flex-1" variant="bare">
+            <DrawerClose render={<Button size="lg" variant="outline" />}>Close</DrawerClose>
             <DrawerClose
               onClick={() => setNext(`Next, count ${part.shelf}`)}
               render={<Button size="lg" />}

@@ -3,6 +3,7 @@
 import { ArrowUpIcon, MessageCircleIcon } from 'lucide-react';
 import { type FormEvent, useRef, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 import {
@@ -59,30 +60,37 @@ const Bubble = ({ from, at, text }: Message) => (
   </li>
 );
 
-const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
+type ComposerProps = {
+  draft: string;
+  onDraftChange: (draft: string) => void;
+  onSend: (text: string) => void;
+};
+
+const Composer = ({ draft, onDraftChange, onSend }: ComposerProps) => {
   const input = useRef<HTMLInputElement>(null);
-  const [draft, setDraft] = useState('Dublin is ready from 9:00');
   const text = draft.trim();
 
   const send = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (text === '') return;
     onSend(text);
-    setDraft('');
+    onDraftChange('');
     input.current?.focus();
   };
 
   return (
     <Form onSubmit={send}>
-      <SheetFooter className="flex-row">
-        <Input
-          aria-label="Message"
-          autoComplete="off"
-          onValueChange={setDraft}
-          placeholder="Write a message"
-          ref={input}
-          value={draft}
-        />
+      <SheetFooter className="flex-row items-end">
+        <Field className="min-w-0 flex-1">
+          <FieldLabel>Message</FieldLabel>
+          <Input
+            autoComplete="off"
+            onValueChange={onDraftChange}
+            placeholder="e.g. The rack is ready"
+            ref={input}
+            value={draft}
+          />
+        </Field>
         <Button aria-label="Send" disabled={text === ''} size="icon" type="submit">
           <ArrowUpIcon aria-hidden="true" />
         </Button>
@@ -93,6 +101,8 @@ const Composer = ({ onSend }: { onSend: (text: string) => void }) => {
 
 export function Sheet10() {
   const [messages, setMessages] = useState(talk);
+  // Lives outside the popup, so a half-written message is still there after the sheet closes.
+  const [draft, setDraft] = useState('Dublin is ready from 9:00');
   const send = (text: string) =>
     setMessages((sent) => [
       ...sent,
@@ -121,7 +131,7 @@ export function Sheet10() {
             ))}
           </ul>
         </SheetPanel>
-        <Composer onSend={send} />
+        <Composer draft={draft} onDraftChange={setDraft} onSend={send} />
       </SheetPopup>
     </Sheet>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon, ChevronLeftIcon } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -16,6 +16,7 @@ import {
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
+import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 import {
   Select,
@@ -47,10 +48,10 @@ const Address = () => (
 );
 
 const Time = ({ label, first }: { label: string; first: string }) => (
-  <Field className="flex-1">
+  <Field className="min-w-0 flex-1">
     <FieldLabel>{label}</FieldLabel>
     <Select defaultValue={first}>
-      <SelectTrigger>
+      <SelectTrigger className="min-w-0">
         <SelectValue />
       </SelectTrigger>
       <SelectPopup>
@@ -136,38 +137,53 @@ const Steps = ({ current }: { current: number }) => (
 );
 
 export const Dialog16 = () => {
+  const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(1);
   const last = current === steps.length - 1;
 
+  // Enter in a field does the same as the main button.
+  const goOn = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setOpen(!last);
+    setCurrent(last ? current : current + 1);
+  };
+
   return (
-    <Dialog>
+    <Dialog onOpenChange={setOpen} open={open}>
       <DialogTrigger render={<Button variant="outline" />}>Add a site…</DialogTrigger>
-      <DialogPopup className="sm:max-w-115" showCloseButton={false}>
+      {/* The popup and every step stay on the page, so nothing people filled in gets lost. */}
+      <DialogPopup
+        className="sm:max-w-115"
+        portalProps={{ keepMounted: true }}
+        showCloseButton={false}
+      >
         <DialogHeader>
           <DialogTitle>Add a site</DialogTitle>
           <DialogDescription>Orders can go there as soon as you finish.</DialogDescription>
         </DialogHeader>
-        <DialogPanel className="flex min-h-58 flex-col gap-5">
-          <Steps current={current} />
-          {steps.at(current)?.content}
-        </DialogPanel>
-        <DialogFooter>
-          <Button
-            className="sm:me-auto"
-            disabled={current === 0}
-            onClick={() => setCurrent((step) => step - 1)}
-            variant="ghost"
-          >
-            <ChevronLeftIcon />
-            Back
-          </Button>
-          <DialogClose render={<Button variant="ghost" />}>Finish later</DialogClose>
-          {last ? (
-            <DialogClose render={<Button />}>Add site</DialogClose>
-          ) : (
-            <Button onClick={() => setCurrent((step) => step + 1)}>Next</Button>
-          )}
-        </DialogFooter>
+        <Form className="contents" onSubmit={goOn}>
+          <DialogPanel className="flex min-h-58 flex-col gap-5">
+            <Steps current={current} />
+            {steps.map(({ name, content }, index) => (
+              <div className={index === current ? 'flex flex-col gap-5' : 'hidden'} key={name}>
+                {content}
+              </div>
+            ))}
+          </DialogPanel>
+          <DialogFooter>
+            <Button
+              className="sm:me-auto"
+              disabled={current === 0}
+              onClick={() => setCurrent((step) => step - 1)}
+              variant="ghost"
+            >
+              <ChevronLeftIcon />
+              Back
+            </Button>
+            <DialogClose render={<Button variant="ghost" />}>Finish later</DialogClose>
+            <Button type="submit">{last ? 'Add site' : 'Next'}</Button>
+          </DialogFooter>
+        </Form>
       </DialogPopup>
     </Dialog>
   );

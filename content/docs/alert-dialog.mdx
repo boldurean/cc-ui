@@ -62,7 +62,7 @@ People often read only the title and the buttons. A dialog that makes sense from
   </Do>
 </DoDont>
 
-**Call the way out Cancel.** People look for the same word in every dialog. Go back works too when the dialog guards unsaved work, as in the Close confirmation example below.
+**Call the way out Cancel, or say what stays.** People look for Cancel in every dialog. Keep draft and Stay signed in are just as clear, because they say what happens. They are the better choice when the question is about canceling something, such as an order.
 
 ## Variants
 
@@ -71,7 +71,7 @@ The footer comes in two styles. Pick it by how much the dialog says.
 - **Default footer.** The dialog becomes a white sheet in a gray frame, and the answers stand on the frame, 8 px from its edges. It sets the answers apart from the question, and fits most dialogs.
 - **Bare footer.** No frame. The answers stand on the same white as the question. It suits a short question, where a frame would make the dialog look heavier than the choice.
 
-**Match the action button to the action.** A destructive action gets the destructive button, so the red asks people to slow down. A safe action, such as Discard a draft, gets the default Cobalt button.
+**Match the action button to the action.** A destructive action gets the destructive button, so the red asks people to slow down. Discarding a draft counts too, because what people typed is gone. A safe action, such as Sign out everywhere, gets the default Cobalt button.
 
 ## Behavior
 
@@ -79,7 +79,7 @@ An alert dialog has one job: get a clear answer. Everything it does keeps people
 
 **Block the page until people answer.** The page behind dims and stops reacting. A press outside does nothing, because a stray press should never count as an answer. Escape and Cancel close the dialog.
 
-**Put Cancel first in the code.** When the dialog opens, focus moves to the first button inside it. With Cancel first, an Enter pressed too early cancels instead of deleting.
+**Put the way out first in the code.** When the dialog opens, focus moves to the first button inside it. With Cancel or Keep draft first, an Enter pressed too early changes nothing.
 
 <Callout tone="developer">
   Focus stays inside the dialog while it is open. When it closes, focus returns to the trigger, so

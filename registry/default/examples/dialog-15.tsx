@@ -100,10 +100,10 @@ const Section = ({ id, title, first, options }: Choice) => {
 
 export const Dialog15 = () => (
   <Dialog>
-    <DialogTrigger render={<Button variant="outline" />}>Shipping options…</DialogTrigger>
+    <DialogTrigger render={<Button variant="outline" />}>Choose shipping options…</DialogTrigger>
     <DialogPopup className="sm:max-w-110" showCloseButton={false}>
       <DialogHeader>
-        <DialogTitle>Shipping options</DialogTitle>
+        <DialogTitle>Choose shipping options</DialogTitle>
         <DialogDescription>They apply to this order only.</DialogDescription>
       </DialogHeader>
       <DialogPanel className="pb-2">

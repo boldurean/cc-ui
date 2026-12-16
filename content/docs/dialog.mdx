@@ -16,13 +16,13 @@ A close button sits in the top-right corner by default. The page behind dims, an
 
 ## Best practices
 
-**Use a dialog for a short task people finish and leave.** A dialog hides the page behind it. That suits a task of a few fields, done in a minute. A task with many steps, or one people need to check against the page, belongs on a page or in a sheet.
+**Use a dialog for a short task people finish and leave.** A dialog hides the page behind it. That suits a task of a few fields, done in a minute, or one with two or three short steps. A task with more than three steps, or one people need to check against the page, belongs on a page or in a [sheet](/docs/sheet).
 
-**Use an alert dialog for a yes-or-no question.** A dialog closes on a press outside, so a stray press would dismiss the question unanswered. An [alert dialog](/docs/alert-dialog) waits for an answer.
+**Use an alert dialog for a yes-or-no question.** A dialog closes on a press outside, so a stray press would dismiss the question unanswered. An [alert dialog](/docs/alert-dialog) waits for an answer. A dialog is fine when people check a list before they say yes, as in the scene [Approve an order](/docs/scenes/dialog).
 
-**Guard work people have typed.** A press outside or Escape closes the dialog at once. When it holds a draft, ask before the draft is lost, as the Close confirmation example under Examples shows.
+**Guard work people have typed.** A press outside or Escape closes the dialog at once. When it holds a draft, keep the draft outside the dialog, so it is still there when people come back. Asking before the draft is lost is just as good, as the Close confirmation example under Examples shows.
 
-**Group a part of the content with a [Frame](/docs/frame).** Order lines or a few settings can have a frame of their own inside the dialog, with a title and a note on top. For a short list, lines between the rows are enough. Order lines in a frame and A list to approve, both under Examples, show the two side by side.
+**Group a part of the content with a [Frame](/docs/frame).** Order lines or a few settings can have a frame of their own inside the dialog, with a title and a note on top. For a short list, lines between the rows are enough. Pack an order and Approve an order, both among the [dialog scenes](/docs/scenes/dialog), show one of each.
 
 **Open a second dialog for a quick step.** Ask for a confirmation, or for one more email address, without leaving the first task. The first dialog steps back, the second comes up over it, and closing it brings people right where they were. Keep the second one short. When it would need a third, the task has outgrown a dialog and belongs on a page.
 
@@ -30,7 +30,7 @@ A close button sits in the top-right corner by default. The page behind dims, an
 
 ## Content
 
-**Name the task in the title.** Rename order, Edit profile. A verb and an object tell people what they are doing, even after they look away.
+**Name the task in the title.** Rename order, Edit profile. A verb and an object tell people what they are doing, even after they look away. A question may be the title too, such as Which sites do you look after? When people only read, the name of the text is enough.
 
 <Callout tone="developer">
   `DialogTitle` names the dialog for screen readers through `aria-labelledby`, and
@@ -40,7 +40,7 @@ A close button sits in the top-right corner by default. The page behind dims, an
 
 **Use the description for what people need to know first.** One sentence, such as where a change will show. Leave it out when the title says it all.
 
-**Label the main button with the action.** Rename and Save changes say what happens. OK and Done make people read the title again to find out.
+**Label the main button with the action.** Rename and Save changes say what happens. OK and Done make people read the title again to find out. When there is nothing left to do, the button says Close.
 
 <DoDont>
   <Dont>
@@ -57,7 +57,7 @@ A close button sits in the top-right corner by default. The page behind dims, an
   </Do>
 </DoDont>
 
-**End the trigger label with an ellipsis.** Rename… tells people a dialog will ask for more before anything changes.
+**End the trigger label with an ellipsis.** Rename… tells people a dialog will ask for more before anything changes. A dialog that people only read needs no ellipsis.
 
 ## Variants
 
@@ -89,7 +89,7 @@ A dialog is a short stop. It takes the focus while it is open and gets out of th
   button inside the popup to leave it.
 </Callout>
 
-**Scroll the content, not the dialog.** The dialog never grows past the screen. The panel scrolls inside it while the header and the footer stay in place, and a soft fade at the edge shows there is more.
+**Scroll the content, not the dialog.** The dialog never grows past the screen. The panel scrolls inside it while the header and the footer stay in place, and a soft fade at the edge shows there is more. A long text that people read from top to bottom is the exception: there the page may scroll instead, as in the Scroll the page example.
 
 **Open quickly and calmly.** The dialog fades in and grows from 98% in 200 ms. With reduced motion on, it only fades.
 
@@ -520,7 +520,7 @@ The parts `DialogPopup` renders for you. Use them only to build a popup of your 
 
 ### Open from a menu
 
-A menu item opens the dialog. The dialog is controlled with `open` and `onOpenChange`, and the item sets it open in `onClick`.
+Rename draft… opens the dialog. The dialog is controlled with `open` and `onOpenChange`, and the item sets it open in `onClick`.
 
 <Example name="dialog-2" />
 

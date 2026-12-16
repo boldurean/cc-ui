@@ -29,7 +29,7 @@ The row goes at once, and `actionProps` brings it back. `timeout: 0` keeps the t
 
 ### From sending to sent
 
-`toastManager.promise` shows one toast that changes when the order is out. The [card](/docs/card) follows with the new state.
+`toastManager.promise` shows one toast that changes when the order is out. The [card](/docs/card) does not say it a second time, only its button changes.
 
 </Scene>
 
@@ -53,7 +53,7 @@ The toast says why it failed and what is safe. Try again is also on the page, fo
 
 ### Signed out soon
 
-`priority: 'high'` makes screen readers say it right away. The same toast changes after a minute, and any way of closing it keeps people signed in.
+`priority: 'high'` makes screen readers say it right away. Any way of closing the warning keeps people signed in. When the time is up, the toast changes and the [card](/docs/card) says it too.
 
 </Scene>
 
@@ -61,7 +61,7 @@ The toast says why it failed and what is safe. Try again is also on the page, fo
 
 ### Three in a stack
 
-Each toast has its own `id`, so a second press updates the three instead of adding more. Point at the stack to spread it out.
+The trucks arrive one after the other, and each one gets a toast with its own `id`. Point at the stack to spread it out.
 
 </Scene>
 

@@ -15,7 +15,7 @@ export function Popover2() {
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="outline" />}>Open popover</PopoverTrigger>
-      <PopoverPopup className="w-80">
+      <PopoverPopup className="w-80 max-w-(--available-width)">
         <PopoverClose
           aria-label="Close"
           className="absolute end-2 top-2"

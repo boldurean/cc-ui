@@ -19,8 +19,8 @@ const cardClassName =
 const actionClassName =
   'flex h-12 w-full items-center justify-center text-base outline-none hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
 
-// The bare drawer draws no surface. The actions sit on one card, and the action that can't be
-// undone sits apart on its own, so a thumb doesn't hit it by mistake.
+// The bare drawer draws no surface, so it has no bar either. The actions sit on one card, the
+// action that can't be undone sits apart on its own, and Close is the way out below them.
 export const Drawer19 = () => (
   <Drawer>
     <DrawerTrigger render={<Button variant="outline" />}>Order actions</DrawerTrigger>
@@ -43,6 +43,9 @@ export const Drawer19 = () => (
           <DrawerClose className={cn(actionClassName, 'font-medium text-destructive-foreground')}>
             Cancel order
           </DrawerClose>
+        </div>
+        <div className={cardClassName}>
+          <DrawerClose className={cn(actionClassName, 'font-medium')}>Close</DrawerClose>
         </div>
       </div>
     </DrawerPopup>

@@ -41,7 +41,7 @@ A whole row is the `SheetTrigger`. The next three runs follow the [select](/docs
 
 </Task>
 
-<Task title="Change" about="A few fields, then back to the page">
+<Task title="Change" about="An edit that needs room, then back to the page">
 
 <Scene name="sheet-4" opened>
 
@@ -63,7 +63,7 @@ The button in the footer counts the orders as people pick. Only that button appl
 
 ### Set a rule
 
-The date, the order and the price follow the fields. The draft lives inside `SheetPopup`, so `SheetClose` on Cancel forgets it.
+The date, the order and the price follow the fields. The draft lives outside `SheetPopup`, so it is still there after a press outside. Only Cancel forgets it.
 
 </Scene>
 
@@ -71,7 +71,7 @@ The date, the order and the price follow the fields. The draft lives inside `She
 
 ### Fix one field
 
-`FieldError` says what is wrong and what was there before. The footer counts the fields to fix, and Save waits until there are none.
+`FieldError` says what is wrong and what was there before. The footer counts the fields to fix, and Save waits until there are none. The draft stays after a press outside, and only Cancel forgets it.
 
 </Scene>
 
@@ -79,7 +79,7 @@ The date, the order and the price follow the fields. The draft lives inside `She
 
 ### Count a shelf
 
-Made for a phone, so `SheetPopup` gets a smaller `max-w-82`. One part is open at a time, with a large [number field](/docs/number-field) for thumbs.
+Made for a tablet at the shelf, so `SheetPopup` gets a smaller `max-w-82` and the [number field](/docs/number-field) has large buttons for thumbs. People can close it halfway, and the count stays.
 
 </Scene>
 
@@ -99,7 +99,7 @@ A press on a row marks it as read. The [badge](/docs/badge) on the button outsid
 
 ### Talk about an order
 
-`SheetPanel` scrolls the talk, and the field to write stays in `SheetFooter`. A sent message scrolls into view on its own.
+`SheetPanel` scrolls the talk, and the field to write stays in `SheetFooter`. A sent message scrolls into view on its own, and a half-written one stays when the sheet closes.
 
 </Scene>
 

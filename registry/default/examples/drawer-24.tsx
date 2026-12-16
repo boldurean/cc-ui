@@ -134,7 +134,7 @@ export function Drawer24() {
     <div className="flex flex-col items-center gap-3">
       <Drawer>
         <DrawerTrigger render={<Button variant="outline" />}>Sign for delivery…</DrawerTrigger>
-        <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar variant="inset">
+        <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar showCloseButton variant="inset">
           <DrawerHeader>
             <DrawerTitle>Did all 14 boxes arrive?</DrawerTitle>
             <DrawerDescription>

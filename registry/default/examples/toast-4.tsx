@@ -13,21 +13,21 @@ export function Toast4() {
             onClick: () => {
               toastManager.close(id);
               toastManager.add({
-                description: 'The action has been reverted.',
-                title: 'Action undone',
+                description: 'You find it under open orders.',
+                title: 'PO-48213 is back',
                 type: 'info',
               });
             },
           },
-          description: 'You can undo this action.',
+          description: 'It left the list of open orders.',
           timeout: 1000000,
-          title: 'Action performed',
+          title: 'PO-48213 archived',
           type: 'success',
         });
       }}
       variant="outline"
     >
-      Perform Action
+      Archive order
     </Button>
   );
 }

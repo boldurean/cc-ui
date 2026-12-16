@@ -106,8 +106,8 @@ export function Sheet6() {
       </SheetTrigger>
       <SheetPopup>
         <SheetHeader>
-          <SheetTitle>Here at about 14:00</SheetTitle>
-          <SheetDescription>PO-48213, 6 boxes with 240 patch cables</SheetDescription>
+          <SheetTitle>PO-48213</SheetTitle>
+          <SheetDescription>Here at about 14:00, 6 boxes with 240 patch cables</SheetDescription>
         </SheetHeader>
         <SheetPanel className="text-sm" render={<ol />}>
           {stops.map((stop) => (

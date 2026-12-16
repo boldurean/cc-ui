@@ -8,8 +8,8 @@ export function Toast3() {
     <Button
       onClick={() => {
         toastManager.add({
-          description: 'Please wait while we process your request.',
-          title: 'Loading…',
+          description: 'PO-48213 goes to Hartmann.',
+          title: 'Sending the order',
           type: 'loading',
         });
       }}

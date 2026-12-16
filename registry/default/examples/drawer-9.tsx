@@ -25,9 +25,9 @@ export function Drawer9() {
       snapToSequentialPoints
     >
       <DrawerTrigger render={<Button variant="outline" />}>With snap points</DrawerTrigger>
-      <DrawerPopup showBar>
+      <DrawerPopup showBar showCloseButton>
         <DrawerHeader>
-          <DrawerTitle>Snap Points</DrawerTitle>
+          <DrawerTitle>Snap points</DrawerTitle>
           <DrawerDescription>
             Drag the drawer to snap between a compact peek and full-height view.
           </DrawerDescription>

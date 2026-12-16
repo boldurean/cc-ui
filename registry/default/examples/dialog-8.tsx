@@ -67,7 +67,7 @@ export const Dialog8 = () => {
         ))}
       </ul>
       <Button className="self-center" onClick={editNewest} size="sm" variant="outline">
-        Edit the newest person
+        Edit the newest person…
       </Button>
 
       <Dialog
@@ -76,7 +76,7 @@ export const Dialog8 = () => {
         open={open}
         triggerId={triggerId}
       >
-        <DialogPopup className="sm:max-w-sm">
+        <DialogPopup className="sm:max-w-sm" showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>Edit {person?.name}</DialogTitle>
             <DialogDescription>The team shows next to their name on every order.</DialogDescription>

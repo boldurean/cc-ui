@@ -5,8 +5,8 @@ export function Alert2() {
   return (
     <Alert>
       <InfoIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>Describe what can be done about it here.</AlertDescription>
+      <AlertTitle>Old counts are in the archive</AlertTitle>
+      <AlertDescription>Open it to see the counts from before 2025.</AlertDescription>
     </Alert>
   );
 }

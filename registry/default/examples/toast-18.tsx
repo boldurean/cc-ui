@@ -27,34 +27,42 @@ const showWarning = (minutes: number, onStay: () => void) =>
     id: toastId,
     type: 'warning',
     priority: 'high',
-    title: 'Are you still there?',
-    description: `You will be signed out in ${minutes === 1 ? 'one minute' : 'two minutes'}. Your draft is saved.`,
+    title: 'You will be signed out soon',
+    description: `In ${minutes === 1 ? 'one minute' : 'two minutes'}. Your draft is saved.`,
     timeout: 0,
     actionProps: { children: 'Stay signed in', onClick: closeToast },
     onClose: onStay,
   });
 
-const showSignedOut = () =>
+const showSignedOut = (onSignIn: () => void) =>
   toastManager.add({
     id: toastId,
     type: 'info',
     title: 'You are signed out',
     description: 'Your draft is saved.',
     timeout: 0,
-    actionProps: { children: 'Sign in', onClick: closeToast },
+    actionProps: {
+      children: 'Sign in',
+      onClick: () => {
+        closeToast();
+        onSignIn();
+      },
+    },
     onClose: undefined,
   });
 
+// The minutes that are left. Without a number somebody is there, and at zero the time is up.
 const useSignOut = () => {
-  const [minutes, setMinutes] = useState(0);
+  const [minutes, setMinutes] = useState<number | null>(null);
 
   useEffect(() => {
-    if (minutes === 0) return undefined;
+    if (minutes === null || minutes === 0) return undefined;
 
+    const stay = () => setMinutes(null);
     const timer = setTimeout(() => {
       const left = minutes - 1;
       setMinutes(left);
-      return left === 0 ? showSignedOut() : showWarning(left, () => setMinutes(0));
+      return left === 0 ? showSignedOut(stay) : showWarning(left, stay);
     }, minute);
 
     return () => clearTimeout(timer);
@@ -62,14 +70,21 @@ const useSignOut = () => {
 
   useEffect(() => closeToast, []);
 
-  return () => {
+  const stepAway = () => {
     setMinutes(2);
-    showWarning(2, () => setMinutes(0));
+    showWarning(2, () => setMinutes(null));
   };
+
+  const signIn = () => {
+    closeToast();
+    setMinutes(null);
+  };
+
+  return { signedOut: minutes === 0, signIn, stepAway };
 };
 
 export function Toast18() {
-  const stepAway = useSignOut();
+  const { signedOut, signIn, stepAway } = useSignOut();
 
   return (
     <Card className="w-full max-w-md">
@@ -78,12 +93,12 @@ export function Toast18() {
         <CardAction className="text-muted-foreground text-sm">Draft</CardAction>
       </CardHeader>
       <CardPanel>
-        <Textarea aria-label="Your answer" defaultValue={draft} />
+        <Textarea aria-label="Your answer" defaultValue={draft} readOnly={signedOut} />
       </CardPanel>
       <CardFooter>
-        <CardDescription>Draft saved</CardDescription>
-        <Button onClick={stepAway} variant="outline">
-          Step away
+        <CardDescription>{signedOut ? 'You are signed out' : 'Draft saved'}</CardDescription>
+        <Button onClick={signedOut ? signIn : stepAway} variant="outline">
+          {signedOut ? 'Sign in' : 'Step away'}
         </Button>
       </CardFooter>
     </Card>

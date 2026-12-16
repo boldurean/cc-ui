@@ -21,13 +21,13 @@ For lists of actions, the drawer has its own menu parts: items, groups, checkbox
 
 **Prefer the bottom edge on phones.** The bottom is where a thumb rests. A drawer from the bottom puts its actions in reach, and a swipe down closes it.
 
-**Show the bar on bottom drawers.** The bar is the one sign that the drawer follows a finger. Without it, people look for a close button instead of swiping.
+**Show the bar on bottom drawers.** The bar is the one sign that the drawer follows a finger. Without it, people look for a close button instead of swiping. A bare drawer draws no surface to put the bar on, so there a Close card at the end does the job, as in the Action sheet example.
 
 **Swap a dialog or a menu for a drawer on phones.** A dialog in the middle of a small screen is hard to reach, and a menu with small items is hard to tap. Show the same content in a bottom drawer below 800 px, as in the Responsive dialog and Responsive menu examples.
 
 **Keep nested drawers to one level.** Each drawer on top pushes the one behind back and leaves its edge in view. Two layers read as steps. More read as clutter.
 
-**Guard work people have typed.** A swipe closes the drawer at once, and a quick flick can be an accident. When the drawer holds a draft, ask before it is lost, as in the Close confirmation example on the [dialog](/docs/dialog) page.
+**Guard work people have typed.** A swipe closes the drawer at once, and a quick flick can be an accident. When the drawer holds a draft, keep the draft outside the drawer, so it is still there when people come back. Asking before it is lost is just as good, as in the Close confirmation example under Examples.
 
 <Callout tone="developer">
   A swipe asks to close through `onOpenChange`, with the reason `swipe`. Call
@@ -36,7 +36,7 @@ For lists of actions, the drawer has its own menu parts: items, groups, checkbox
 
 ## Content
 
-**Name the drawer in the title.** Order notes, Filter orders. People who swipe it open halfway should still know what it is.
+**Name the drawer in the title.** Order notes, Filter orders. People who swipe it open halfway should still know what it is. A question may be the title too, such as What next for this part?
 
 **Put the actions last.** The footer sits at the bottom of the drawer, under the content, where the thumb already is. Keep the main action there, not in the header.
 
@@ -713,7 +713,7 @@ Type a note, then swipe the drawer down or press Escape. An alert dialog asks be
 
 ### Action sheet
 
-The actions sit on one card, and Cancel order sits apart on its own, so a thumb doesn't hit it by mistake. `variant="bare"` drops the surface of the drawer, and each card draws its own.
+The actions sit on one card, and Cancel order sits apart on its own, so a thumb doesn't hit it by mistake. Close stands last, for people who want none of them. `variant="bare"` drops the surface of the drawer, and each card draws its own.
 
 <Example name="drawer-19" />
 

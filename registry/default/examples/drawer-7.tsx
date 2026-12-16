@@ -30,8 +30,7 @@ export function Drawer7() {
               <DrawerHeader className="text-center">
                 <DrawerTitle>Second step</DrawerTitle>
                 <DrawerDescription>
-                  You&apos;ve reached the second step. Tap the button below to continue to the next
-                  screen.
+                  This is the last step. The first one waits behind it.
                 </DrawerDescription>
               </DrawerHeader>
               <DrawerPanel>
@@ -40,23 +39,7 @@ export function Drawer7() {
                 </div>
               </DrawerPanel>
               <DrawerFooter className="justify-center sm:justify-center" variant="bare">
-                <DrawerClose render={<Button variant="ghost" />}>Back</DrawerClose>
-                <Drawer>
-                  <DrawerTrigger render={<Button variant="outline" />}>Continue</DrawerTrigger>
-                  <DrawerPopup showBar>
-                    <DrawerHeader className="text-center">
-                      <DrawerTitle>Third step</DrawerTitle>
-                      <DrawerDescription>
-                        You&apos;ve reached the final step. You can close this drawer or go back.
-                      </DrawerDescription>
-                    </DrawerHeader>
-                    <DrawerPanel>
-                      <div className="flex justify-center">
-                        <div className="size-32 shrink-0 rounded-full border bg-muted" />
-                      </div>
-                    </DrawerPanel>
-                  </DrawerPopup>
-                </Drawer>
+                <DrawerClose render={<Button variant="outline" />}>Back</DrawerClose>
               </DrawerFooter>
             </DrawerPopup>
           </Drawer>

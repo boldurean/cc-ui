@@ -13,10 +13,10 @@ import {
 export function Dialog5() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Terms & Conditions</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>Accept the terms…</DialogTrigger>
       <DialogPopup className="sm:max-w-md" showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Terms & Conditions</DialogTitle>
+          <DialogTitle>Accept the terms</DialogTitle>
         </DialogHeader>
         <DialogPanel>
           <div className="flex flex-col gap-4 [&_strong]:font-semibold [&_strong]:text-foreground">
@@ -108,7 +108,7 @@ export function Dialog5() {
         </DialogPanel>
         <DialogFooter>
           <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
-          <Button type="button">I agree</Button>
+          <DialogClose render={<Button />}>Accept</DialogClose>
         </DialogFooter>
       </DialogPopup>
     </Dialog>

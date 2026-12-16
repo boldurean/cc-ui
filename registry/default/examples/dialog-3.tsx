@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/registry/default/ui/button';
 import {
   Dialog,
@@ -11,12 +13,13 @@ import {
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
+import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
 export function Dialog3() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Open parent</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>Manage team member…</DialogTrigger>
       <DialogPopup showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Manage team member</DialogTitle>
@@ -33,8 +36,9 @@ export function Dialog3() {
           </div>
         </DialogPanel>
         <DialogFooter>
+          <DialogClose render={<Button variant="ghost" />}>Close</DialogClose>
           <Dialog>
-            <DialogTrigger render={<Button variant="outline" />}>Edit details</DialogTrigger>
+            <DialogTrigger render={<Button variant="outline" />}>Edit details…</DialogTrigger>
             <DialogPopup showCloseButton={false}>
               <DialogHeader>
                 <DialogTitle>Edit details</DialogTitle>
@@ -42,20 +46,22 @@ export function Dialog3() {
                   Make changes to the member&apos;s information.
                 </DialogDescription>
               </DialogHeader>
-              <DialogPanel className="grid gap-4">
-                <Field>
-                  <FieldLabel>Name</FieldLabel>
-                  <Input defaultValue="Anton Klymko" type="text" />
-                </Field>
-                <Field>
-                  <FieldLabel>Email</FieldLabel>
-                  <Input defaultValue="anton.klymko@example.com" type="text" />
-                </Field>
-              </DialogPanel>
-              <DialogFooter>
-                <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
-                <Button type="submit">Save changes</Button>
-              </DialogFooter>
+              <Form className="contents" onSubmit={(event) => event.preventDefault()}>
+                <DialogPanel className="grid gap-4">
+                  <Field>
+                    <FieldLabel>Name</FieldLabel>
+                    <Input defaultValue="Anton Klymko" type="text" />
+                  </Field>
+                  <Field>
+                    <FieldLabel>Email</FieldLabel>
+                    <Input defaultValue="anton.klymko@example.com" type="text" />
+                  </Field>
+                </DialogPanel>
+                <DialogFooter>
+                  <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+                  <Button type="submit">Save changes</Button>
+                </DialogFooter>
+              </Form>
             </DialogPopup>
           </Dialog>
         </DialogFooter>

@@ -63,7 +63,7 @@ export const AlertDialog5 = () => {
         ))}
       </ul>
       <Button className="self-center" onClick={discardOldest} size="sm" variant="outline">
-        Clean up the oldest draft
+        Clean up the oldest draft…
       </Button>
 
       <AlertDialog

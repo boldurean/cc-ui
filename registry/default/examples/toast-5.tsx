@@ -13,24 +13,24 @@ export function Toast5() {
               const shouldSucceed = Math.random() > 0.3;
               setTimeout(() => {
                 if (shouldSucceed) {
-                  resolve('Data loaded successfully');
+                  resolve('PO-48213');
                 } else {
-                  reject(new Error('Failed to load data'));
+                  reject(new Error('Hartmann does not answer'));
                 }
               }, 2000);
             }),
             {
               error: () => ({
-                description: 'Please try again.',
-                title: 'Something went wrong',
+                description: 'Try again in a minute.',
+                title: 'Couldn’t send the order',
               }),
               loading: {
-                description: 'The promise is loading.',
-                title: 'Loading…',
+                description: 'PO-48213 goes to Hartmann.',
+                title: 'Sending the order',
               },
-              success: (data: string) => ({
-                description: `Success: ${data}`,
-                title: 'This is a success toast!',
+              success: (order: string) => ({
+                description: `Hartmann has ${order} now.`,
+                title: 'Order sent',
               }),
             }
           );
@@ -40,7 +40,7 @@ export function Toast5() {
       }}
       variant="outline"
     >
-      Run Promise
+      Send order
     </Button>
   );
 }

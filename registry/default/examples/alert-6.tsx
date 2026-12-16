@@ -5,8 +5,8 @@ export function Alert6() {
   return (
     <Alert variant="warning">
       <TriangleAlertIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>Describe what can be done about it here.</AlertDescription>
+      <AlertTitle>Only 3 rack servers left</AlertTitle>
+      <AlertDescription>Order more this week. Hartmann delivers in 4 days.</AlertDescription>
     </Alert>
   );
 }

@@ -14,7 +14,7 @@ export function Sheet3() {
     <div className="flex flex-wrap gap-2">
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>Open right</SheetTrigger>
-        <SheetPopup showCloseButton={false}>
+        <SheetPopup>
           <SheetHeader>
             <SheetTitle>Right</SheetTitle>
             <SheetDescription>Right side of the screen.</SheetDescription>
@@ -33,7 +33,7 @@ export function Sheet3() {
       </Sheet>
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>Open left</SheetTrigger>
-        <SheetPopup showCloseButton={false} side="left">
+        <SheetPopup side="left">
           <SheetHeader>
             <SheetTitle>Left</SheetTitle>
             <SheetDescription>Left side of the screen.</SheetDescription>
@@ -52,7 +52,7 @@ export function Sheet3() {
       </Sheet>
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>Open top</SheetTrigger>
-        <SheetPopup showCloseButton={false} side="top">
+        <SheetPopup side="top">
           <SheetHeader>
             <SheetTitle>Top</SheetTitle>
             <SheetDescription>Top of the screen.</SheetDescription>
@@ -71,7 +71,7 @@ export function Sheet3() {
       </Sheet>
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>Open bottom</SheetTrigger>
-        <SheetPopup showCloseButton={false} side="bottom">
+        <SheetPopup side="bottom">
           <SheetHeader>
             <SheetTitle>Bottom</SheetTitle>
             <SheetDescription>Bottom of the screen.</SheetDescription>
