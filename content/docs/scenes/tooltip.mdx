@@ -5,19 +5,13 @@ description: Tooltip at work, in small pieces of real screens that are ready to 
 
 <Scenes>
 
+<Task title="Name it" about="An icon, a face or a short word says what it is">
+
 <Scene name="tooltip-6">
 
 ### A name for an icon
 
 `TooltipPopup` shows the same words as the `aria-label` of the [button](/docs/button).
-
-</Scene>
-
-<Scene name="tooltip-7">
-
-### Why a button is off
-
-`focusableWhenDisabled` keeps the button in reach, so hover and focus can both open the reason. The same words stand in the card, because a touch screen opens no tooltip.
 
 </Scene>
 
@@ -29,11 +23,55 @@ A [key](/docs/kbd) sits next to the name in `TooltipPopup`. Plus and minus also 
 
 </Scene>
 
+<Scene name="tooltip-14">
+
+### Who is on it
+
+Every [avatar](/docs/avatar) stands on its own and says the name and the role. The count opens all names in a [popover](/docs/popover), also on a touch screen.
+
+</Scene>
+
+<Scene name="tooltip-15">
+
+### What the short word means
+
+A dotted line marks a word with a tooltip in the head of the [table](/docs/table). On a touch screen the long words stand below it.
+
+</Scene>
+
+<Scene name="tooltip-7">
+
+### Why a button is off
+
+`focusableWhenDisabled` keeps the button in reach, so hover and focus can both open the reason. The same words stand in the card, because a touch screen opens no tooltip.
+
+</Scene>
+
+<Scene name="tooltip-16">
+
+### Copied
+
+`closeOnClick={false}` keeps the tooltip open after the press, so it can answer “Copied”. It closes by itself after two seconds.
+
+</Scene>
+
+</Task>
+
+<Task title="See more" about="The long version, or one fact on top">
+
 <Scene name="tooltip-9">
 
 ### A long name in full
 
 `onOpenChange` cancels the opening when the name fits. Only a name that is cut gets a tooltip.
+
+</Scene>
+
+<Scene name="tooltip-11">
+
+### Time in full
+
+“2 hours ago” is quick to read, and the tooltip adds the date and the time. One `TooltipProvider` opens the next ones without a wait.
 
 </Scene>
 
@@ -45,12 +83,42 @@ A [key](/docs/kbd) sits next to the name in `TooltipPopup`. Plus and minus also 
 
 </Scene>
 
-<Scene name="tooltip-11">
+<Scene name="tooltip-18">
 
-### Time in full
+### When it last came
 
-“2 hours ago” is quick to read, and the tooltip adds the date and the time. One `TooltipProvider` opens the next ones without a wait.
+The tooltip holds an extra: when the alert last came. What a setting does belongs in a line under its label, as the guide of the [switch](/docs/switch) says.
 
 </Scene>
+
+</Task>
+
+<Task title="Read a mark" about="What a dot, a number or a bar stands for">
+
+<Scene name="tooltip-12">
+
+### What a dot means
+
+Each dot is a `TooltipTrigger`, so Tab reaches it too. The tooltip says the state and the reason, and the line below the rack names the servers in trouble.
+
+</Scene>
+
+<Scene name="tooltip-17">
+
+### Where a number comes from
+
+The tooltip shows the sum behind the number. `side="bottom"` and `align="start"` keep the name above it in view.
+
+</Scene>
+
+<Scene name="tooltip-13" wide>
+
+### Rack space used
+
+All bars share one tooltip through `TooltipCreateHandle`. It slides from part to part, and the `payload` brings the name and the units.
+
+</Scene>
+
+</Task>
 
 </Scenes>
