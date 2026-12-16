@@ -51,6 +51,14 @@ Each number is a trigger and opens a [number field](/docs/number-field). A press
 
 </Scene>
 
+<Scene name="popover-16">
+
+### Rename a rack
+
+`PopoverTrigger` holds the name and opens a [field](/docs/field) for it. A name that is taken shows its error after Rename is pressed, and the focus goes back to the field.
+
+</Scene>
+
 <Scene name="popover-9">
 
 ### Filters with a count
@@ -67,11 +75,47 @@ A [segmented control](/docs/segmented-control) sets the row height, and each [sw
 
 </Scene>
 
+</Task>
+
+<Task title="Work together" about="A quick step that somebody else is part of">
+
+<Scene name="popover-15">
+
+### Assign a ticket
+
+An `inline` [combobox](/docs/combobox) lists the people right in the popover. A pick closes it, and the button shows the new name.
+
+</Scene>
+
 <Scene name="popover-13">
 
 ### Comments on a line
 
 The button shows how many comments there are. A reply joins the list, and a half-written one is still there after a press outside.
+
+</Scene>
+
+<Scene name="popover-18" wide>
+
+### Away until Monday
+
+A press on a day swaps the form for a [calendar](/docs/calendar) in the same popover, so a second one never lies on top. A new `payload` on the trigger makes it fit.
+
+</Scene>
+
+<Scene name="popover-17">
+
+### Share a link
+
+`align="end"` keeps the popover under its button. The [switch](/docs/switch) works at once, and the line under the list says who can open it.
+
+</Scene>
+
+<Scene name="popover-19">
+
+### Open the server room
+
+Each door on the plan is a `PopoverTrigger`. The popover asks for how long and for whom, and on an open door it only offers to lock it.
 
 </Scene>
 
