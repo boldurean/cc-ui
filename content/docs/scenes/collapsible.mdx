@@ -5,11 +5,49 @@ description: Collapsible at work, in small pieces of real screens that are ready
 
 <Scenes>
 
+<Task title="Choose" about="Filters, settings and pages that fold away">
+
+<Scene name="collapsible-8" wide>
+
+### Filter the stock
+
+Each group of filters is a `Collapsible`. A closed one still says what is picked, and the list grows and shrinks with the groups.
+
+</Scene>
+
 <Scene name="collapsible-3">
 
 ### More filters
 
 The filters people rarely need fold away. The badge in `CollapsibleTrigger` counts the ones in use, so nobody forgets them.
+
+</Scene>
+
+<Scene name="collapsible-11">
+
+### Open the rare settings
+
+What every rack needs stays in view, the rest has a good value from the start. The closed row shows the power limit.
+
+</Scene>
+
+<Scene name="collapsible-6" wide>
+
+### A side menu
+
+Every group is its own `Collapsible`, so several can be open. `defaultOpen` opens the one with the current page.
+
+</Scene>
+
+</Task>
+
+<Task title="Look closer" about="The detail behind a number or a message">
+
+<Scene name="collapsible-5">
+
+### What went wrong
+
+Plain words come first, the details for the engineer fold away below. The copy button sits next to the trigger, not inside it.
 
 </Scene>
 
@@ -21,28 +59,58 @@ The three largest lines stay in view. The trigger names how many more there are 
 
 </Scene>
 
-<Scene name="collapsible-5">
+<Scene name="collapsible-9">
 
-### What went wrong
+### Show the serial numbers
 
-Plain words come first, the details for the engineer fold away below. The copy button sits next to the trigger, not inside it.
-
-</Scene>
-
-<Scene name="collapsible-6">
-
-### A side menu
-
-Every group is its own `Collapsible`, so several can be open. `defaultOpen` opens the one with the current page.
+The count is enough for most people. The numbers open below for the one who checks the labels.
 
 </Scene>
 
-<Scene name="collapsible-7" wide>
+<Scene name="collapsible-12">
+
+### See who needs the part
+
+The whole warning is the `CollapsibleTrigger`, so it stays in view. The jobs and the order open under it, in the frame of an [alert](/docs/alert).
+
+</Scene>
+
+</Task>
+
+<Task title="Read" about="The short version first, the rest on request">
+
+<Scene name="collapsible-7">
 
 ### Older notes
 
 The newest note stays in view, the older ones fold away. The label changes from Show to Hide.
 
 </Scene>
+
+<Scene name="collapsible-13">
+
+### Look back in a ticket
+
+How it ended stays on top. The trigger counts the steps before, and its chevron stands in the column of the faces.
+
+</Scene>
+
+<Scene name="collapsible-10">
+
+### Read the terms
+
+Two sentences say what matters. The full text opens in a [scroll area](/docs/scroll-area), so the button to renew stays near.
+
+</Scene>
+
+<Scene name="collapsible-14">
+
+### Follow a delivery
+
+The map shows where it is now. The times at each stop open in `CollapsiblePanel` below.
+
+</Scene>
+
+</Task>
 
 </Scenes>
