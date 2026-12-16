@@ -5,6 +5,8 @@ description: Drawer at work, in small pieces of real screens that are ready to c
 
 <Scenes>
 
+<Task title="Choose" about="One pick, then back to the page">
+
 <Scene name="drawer-20" opened>
 
 ### The plainest one
@@ -21,6 +23,62 @@ What was scanned is on top, what people can do with it is below. Each row is a `
 
 </Scene>
 
+<Scene name="drawer-23" opened>
+
+### Filters on a phone
+
+The main button counts the orders while people change the filters. `data-base-ui-swipe-ignore` on the [slider](/docs/slider) keeps a drag from moving the drawer.
+
+</Scene>
+
+<Scene name="drawer-27" opened>
+
+### Pick a site
+
+A [radio group](/docs/radio-group) in `DrawerPanel`, and the main button names the pick. Cancel leaves the site as it was.
+
+</Scene>
+
+</Task>
+
+<Task title="Look up" about="The facts come up, and the page stays behind them">
+
+<Scene name="drawer-25" opened>
+
+### Track a parcel
+
+The day comes first, the steps of the [progress](/docs/progress) bar and the stops after it. Tell the team is a `DrawerClose`, so it also closes the drawer.
+
+</Scene>
+
+<Scene name="drawer-26" opened>
+
+### Next and previous ticket
+
+The arrows in `DrawerHeader` change the ticket and the drawer stays open. After Close ticket the next one takes its place.
+
+</Scene>
+
+<Scene name="drawer-28" opened>
+
+### Unread notices
+
+The count in `DrawerDescription`, the dots and the [badge](/docs/badge) on the button outside go away together.
+
+</Scene>
+
+<Scene name="drawer-30" opened>
+
+### Check a room
+
+With `snapPoints` the drawer opens low and shows one number. A pull on the bar or the arrow brings up the rest, and the footer stays in view.
+
+</Scene>
+
+</Task>
+
+<Task title="Do a step" about="A small job, done with one thumb">
+
 <Scene name="drawer-22" opened>
 
 ### A pick list
@@ -29,11 +87,11 @@ Each part is a [checkbox](/docs/checkbox), and `DrawerDescription` counts what i
 
 </Scene>
 
-<Scene name="drawer-23" opened>
+<Scene name="drawer-29" opened>
 
-### Filters on a phone
+### Reply above the keyboard
 
-The main button counts the orders while people change the filters. `data-base-ui-swipe-ignore` on the [slider](/docs/slider) keeps a drag from moving the drawer.
+`initialFocus` puts the cursor in the [textarea](/docs/textarea), and the drawer moves up with the keyboard of the phone. The draft lives outside `DrawerPopup`, so a swipe never loses it.
 
 </Scene>
 
@@ -44,5 +102,7 @@ The main button counts the orders while people change the filters. `data-base-ui
 People draw their name with a finger or a mouse. Write it for me signs without drawing, for people who use a keyboard.
 
 </Scene>
+
+</Task>
 
 </Scenes>
