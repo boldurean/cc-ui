@@ -14,7 +14,7 @@ import { ScrollArea } from '@/registry/default/ui/scroll-area';
 
 const parts = [
   { id: 'CN-018', name: 'Cage nuts, 100', price: 9 },
-  { id: 'SW-048', name: 'Core switch, 48 ports', price: 4200 },
+  { id: 'SW-480', name: 'Core switch, 48 ports', price: 2900 },
   { id: 'DK-040', name: 'Docking station', price: 95 },
   { id: 'FC-210', name: 'Fiber cable, 3 m', price: 6 },
   { id: 'FW-100', name: 'Firewall', price: 1850 },
