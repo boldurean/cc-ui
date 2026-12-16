@@ -5,11 +5,21 @@ description: Kbd at work, in small pieces of real screens that are ready to copy
 
 <Scenes>
 
+<Task title="Learn" about="See the keys where the work is">
+
 <Scene name="kbd-2">
 
 ### Keys in a menu
 
 `KbdGroup` with `ms-auto` moves the keys to the end of a [menu](/docs/menu) item. `border bg-background` keeps them visible on the highlighted row.
+
+</Scene>
+
+<Scene name="kbd-5">
+
+### Hold a key, see all
+
+While ⌥ is down, each word gives its place to a key, so nothing moves. A press on the hint shows the keys too.
 
 </Scene>
 
@@ -21,6 +31,18 @@ Keys in one `KbdGroup` are pressed together. The word “then” between two key
 
 </Scene>
 
+<Scene name="kbd-9">
+
+### Mac and Windows
+
+The page checks the computer and shows its keys. A [segmented control](/docs/segmented-control) shows the other set.
+
+</Scene>
+
+</Task>
+
+<Task title="Press" about="What the keys do, and which are free">
+
 <Scene name="kbd-4" wide>
 
 ### The key for search
@@ -28,5 +50,39 @@ Keys in one `KbdGroup` are pressed together. The word “then” between two key
 The keys sit in an `InputGroupAddon` with `align="inline-end"`. `Kbd` only shows the keys, your app listens for them.
 
 </Scene>
+
+<Scene name="kbd-6">
+
+### Hints under a palette
+
+`CommandFooter` holds the keys that move, open and close a [palette](/docs/command). On a small screen the arrows are left out.
+
+</Scene>
+
+<Scene name="kbd-7">
+
+### Waiting for the second key
+
+G opens a [popover](/docs/popover), and one more letter goes there. `bg-primary` marks the key that is already pressed.
+
+</Scene>
+
+<Scene name="kbd-8">
+
+### Key on a button
+
+On a filled [button](/docs/button) a key takes `bg-primary-foreground/16`. `aria-keyshortcuts` says the same keys to a screen reader.
+
+</Scene>
+
+<Scene name="kbd-10">
+
+### A key that is taken
+
+A `FieldError` says what the key already does. The free ones stand below it, one press away.
+
+</Scene>
+
+</Task>
 
 </Scenes>
