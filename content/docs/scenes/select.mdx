@@ -5,27 +5,29 @@ description: Select at work, in small pieces of real screens that are ready to c
 
 <Scenes>
 
-<Scene name="select-24">
-
-### State with a dot
-
-Each `SelectItem` has a colored dot before its words. The `SelectTrigger` shows the dot of the picked state.
-
-</Scene>
-
-<Scene name="select-25">
-
-### Priority
-
-Small bars in each `SelectItem` show how high the priority is. Urgent has a red sign in their place.
-
-</Scene>
+<Task title="Compare choices" about="The list shows more than a name">
 
 <Scene name="select-26">
 
 ### Delivery with a price
 
 For a form with little room. A `SelectItem` can hold a short second line and a price, and with `items` on the `Select`, `SelectValue` shows only the name.
+
+</Scene>
+
+<Scene name="select-34">
+
+### Payment terms
+
+Each `SelectItem` shows the day the money is due. The date and the line above follow the pick.
+
+</Scene>
+
+<Scene name="select-31" wide>
+
+### Site, then rack
+
+The site decides which racks the second list holds. Each `SelectItem` shows the free units, and a full rack is `disabled`.
 
 </Scene>
 
@@ -45,6 +47,46 @@ Each `SelectItem` has one short second line that says what the role allows. The 
 
 </Scene>
 
+</Task>
+
+<Task title="Set a state" about="One pick says how it stands">
+
+<Scene name="select-24">
+
+### State with a dot
+
+Each `SelectItem` has a colored dot before its words. The `SelectTrigger` shows the dot of the picked state.
+
+</Scene>
+
+<Scene name="select-25">
+
+### Priority
+
+Small bars in each `SelectItem` show how high the priority is. Urgent has a red sign in their place.
+
+</Scene>
+
+<Scene name="select-33" wide>
+
+### Status in a table row
+
+Each `SelectTrigger` has an `aria-label` with the tag of its device. The count above follows.
+
+</Scene>
+
+</Task>
+
+<Task title="Sort and filter" about="The chart or the list follows the pick">
+
+<Scene name="select-30">
+
+### Report period
+
+A small `SelectTrigger` in `CardAction`. The number, the bars and the note below follow the pick.
+
+</Scene>
+
 <Scene name="select-29">
 
 ### Several sites at once
@@ -52,5 +94,51 @@ Each `SelectItem` has one short second line that says what the role allows. The 
 `multiple` keeps the list open while people pick. A [badge](/docs/badge) counts the sites, and the last row picks all of them.
 
 </Scene>
+
+<Scene name="select-32">
+
+### Sort a list
+
+The label stands before the `SelectTrigger` in one line. The picked order shows at once.
+
+</Scene>
+
+<Scene name="select-37">
+
+### Rows on a page
+
+`side="top"` opens the list upward, since the `SelectTrigger` stands at the bottom. The first part in view stays in view.
+
+</Scene>
+
+</Task>
+
+<Task title="Set the format" about="What a number, a date or a column means">
+
+<Scene name="select-35">
+
+### Unit next to a number
+
+A [group](/docs/group) joins a [number field](/docs/number-field) and a select. The sum below follows both.
+
+</Scene>
+
+<Scene name="select-36">
+
+### Dates and numbers
+
+Every `SelectItem` is an example, such as today’s date, and not a pattern. A pick is saved at once.
+
+</Scene>
+
+<Scene name="select-38" wide>
+
+### Match the columns
+
+A field that is taken leaves the other lists. When one is missing, Import sets `aria-invalid` and moves the focus there.
+
+</Scene>
+
+</Task>
 
 </Scenes>
