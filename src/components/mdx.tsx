@@ -4,10 +4,12 @@ import type { ComponentProps } from 'react';
 import { LastVisit, NewMark, PullLink } from '@/components/docs/changes';
 import { Anatomy } from '@/components/docs/kit/anatomy';
 import { Callout } from '@/components/docs/kit/callout';
+import { Checks } from '@/components/docs/kit/checks';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { nodeText } from '@/components/docs/kit/node-text';
 import { Palette, Roles } from '@/components/docs/kit/colors';
+import { GuidelineSwitch } from '@/components/docs/kit/guideline-switch';
 import { Do, DoDont, Dont } from '@/components/docs/kit/guides';
 import { Install } from '@/components/docs/kit/install';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
@@ -180,6 +182,8 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Step,
     Palette,
     Roles,
+    GuidelineSwitch,
+    Checks,
     LastVisit,
     NewMark,
     PullLink,
