@@ -1,5 +1,11 @@
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Input } from '@/registry/default/ui/input';
 
 export function Input1() {
-  return <Input aria-label="Enter text" placeholder="Enter text" type="text" />;
+  return (
+    <Field>
+      <FieldLabel>Device name</FieldLabel>
+      <Input placeholder="e.g. Core switch 2" type="text" />
+    </Field>
+  );
 }

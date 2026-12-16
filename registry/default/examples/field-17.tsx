@@ -14,9 +14,9 @@ export function Field17() {
       <NumberField defaultValue={1} max={100} min={1}>
         <NumberFieldScrubArea label="Quantity" />
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="Decrease quantity" />
           <NumberFieldInput />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="Increase quantity" />
         </NumberFieldGroup>
       </NumberField>
       <FieldDescription>Choose a value between 1 and 100.</FieldDescription>

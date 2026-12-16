@@ -33,6 +33,11 @@ const tomorrow = new Date(2026, 11, 16);
 const firstFreeDay = new Date(2026, 11, 21);
 
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
+const fullDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
 
 const isWeekend = (date: Date) => date.getDay() % 6 === 0;
 
@@ -141,7 +146,7 @@ const DayField = ({ day, error, onChange }: DayFieldProps) => {
           className={cn(selectTriggerVariants(), 'min-w-0')}
           id={id}
         >
-          {dayFormat.format(day)}
+          {fullDate.format(day)}
           <CalendarIcon aria-hidden="true" />
         </PopoverTrigger>
         <PopoverPopup align="start">
@@ -194,7 +199,7 @@ export function Form14() {
         <Answer marked={Object.keys(errors).length} taken={state === 'taken'} />
         <Fieldset
           aria-label="What to order"
-          className="grid min-w-0 grid-cols-2 items-start gap-x-3 gap-y-5 @max-sm:grid-cols-1"
+          className="grid min-w-0 grid-cols-2 items-start gap-x-3 gap-y-5 @max-[27rem]:grid-cols-1"
           disabled={state !== 'refused'}
         >
           <ChoiceField items={partItems} label="Part" start="SD-018" />

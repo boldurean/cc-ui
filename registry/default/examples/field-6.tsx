@@ -1,4 +1,3 @@
-import { ArrowRightIcon } from 'lucide-react';
 import { Button } from '@/registry/default/ui/button';
 import { Field, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
@@ -6,16 +5,16 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default
 export function Field6() {
   return (
     <Field>
-      <FieldLabel>Subscribe</FieldLabel>
+      <FieldLabel>Email for the newsletter</FieldLabel>
       <InputGroup>
-        <InputGroupInput placeholder="Your best email" type="email" />
+        <InputGroupInput autoComplete="email" placeholder="e.g. tim@example.com" type="email" />
         <InputGroupAddon align="inline-end">
-          <Button aria-label="Subscribe" size="icon-xs" variant="ghost">
-            <ArrowRightIcon aria-hidden="true" />
+          <Button size="xs" variant="secondary">
+            Join
           </Button>
         </InputGroupAddon>
       </InputGroup>
-      <FieldError>Please enter a valid email address.</FieldError>
+      <FieldError>Enter an email such as tim@example.com.</FieldError>
     </Field>
   );
 }

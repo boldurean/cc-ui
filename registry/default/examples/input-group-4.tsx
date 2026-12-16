@@ -1,3 +1,4 @@
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   InputGroup,
   InputGroupAddon,
@@ -7,11 +8,21 @@ import {
 
 export function InputGroup4() {
   return (
-    <InputGroup>
-      <InputGroupInput aria-label="Choose a username" placeholder="Choose a username" type="text" />
-      <InputGroupAddon align="inline-end">
-        <InputGroupText>@example.com</InputGroupText>
-      </InputGroupAddon>
-    </InputGroup>
+    <Field>
+      <FieldLabel>User name</FieldLabel>
+      <InputGroup>
+        <InputGroupInput
+          autoCapitalize="off"
+          autoComplete="username"
+          autoCorrect="off"
+          placeholder="e.g. tim.collins"
+          spellCheck={false}
+          type="text"
+        />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>@example.com</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
   );
 }

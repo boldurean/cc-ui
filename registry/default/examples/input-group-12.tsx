@@ -1,31 +1,25 @@
-'use client';
-
-import { InfoIcon } from 'lucide-react';
-import { Button } from '@/registry/default/ui/button';
+import { useId } from 'react';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import { Label } from '@/registry/default/ui/label';
-import { Popover, PopoverPopup, PopoverTrigger } from '@/registry/default/ui/popover';
 
 export function InputGroup12() {
+  const id = useId();
   return (
     <InputGroup>
-      <InputGroupInput id="email-1" placeholder="team@example.com" type="email" />
+      <InputGroupInput
+        aria-describedby={`${id}-hint`}
+        autoComplete="email"
+        id={id}
+        placeholder="e.g. tim@example.com"
+        type="email"
+      />
       <InputGroupAddon align="block-start">
-        <Label className="text-foreground" htmlFor="email-1">
+        <Label className="text-foreground" htmlFor={id}>
           Email
         </Label>
-        <Popover>
-          <PopoverTrigger
-            className="ml-auto"
-            openOnHover
-            render={<Button className="-m-1" size="icon-xs" variant="ghost" />}
-          >
-            <InfoIcon />
-          </PopoverTrigger>
-          <PopoverPopup side="top" tooltipStyle>
-            <p>We&apos;ll use this to send you notifications</p>
-          </PopoverPopup>
-        </Popover>
+        <span className="ml-auto text-muted-foreground text-xs" id={`${id}-hint`}>
+          For news on your order
+        </span>
       </InputGroupAddon>
     </InputGroup>
   );

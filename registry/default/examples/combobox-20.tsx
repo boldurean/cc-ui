@@ -16,12 +16,12 @@ import { Spinner } from '@/registry/default/ui/spinner';
 type Person = { id: string; name: string; team: string };
 
 const directory: Person[] = [
-  { id: 'p1', name: 'Vasilii Boldurean', team: 'Site leads' },
-  { id: 'p2', name: 'Tim Collins', team: 'Field engineers' },
-  { id: 'p3', name: 'Michael Lever', team: 'Service desk' },
-  { id: 'p4', name: 'Fergal Coffey', team: 'Purchasing' },
-  { id: 'p5', name: 'Anthony Quane', team: 'Service desk' },
-  { id: 'p6', name: 'Anton Klymko', team: 'Field engineers' },
+  { id: 'p1', name: 'Anthony Quane', team: 'Service desk' },
+  { id: 'p2', name: 'Anton Klymko', team: 'Field engineers' },
+  { id: 'p3', name: 'Fergal Coffey', team: 'Purchasing' },
+  { id: 'p4', name: 'Michael Lever', team: 'Service desk' },
+  { id: 'p5', name: 'Tim Collins', team: 'Field engineers' },
+  { id: 'p6', name: 'Vasilii Boldurean', team: 'Site leads' },
 ];
 
 // Stands in for a request to your server.
@@ -82,9 +82,9 @@ export const Combobox20 = () => {
       }}
       value={selected}
     >
-      <div className="flex w-64 flex-col items-start gap-2">
+      <div className="flex w-64 max-w-full flex-col items-start gap-2">
         <Label htmlFor={id}>Assign to</Label>
-        <ComboboxInput id={id} placeholder="Search people…" />
+        <ComboboxInput id={id} placeholder="e.g. Tim Collins" />
       </div>
       <ComboboxPopup aria-busy={pending || undefined}>
         <ComboboxStatus className="flex items-center gap-2 text-muted-foreground">

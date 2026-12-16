@@ -12,21 +12,23 @@ export function OtpField12() {
   const wrong = code === wrongCode;
 
   return (
-    <Field className="w-fit" invalid={wrong}>
+    <Field className="w-full max-w-64 sm:max-w-58" invalid={wrong}>
       <FieldLabel>Code from the email</FieldLabel>
       <OTPField length={places.length} onValueChange={setCode} value={code}>
         {places.map((place) => (
           <OTPFieldInput
             aria-invalid={wrong || undefined}
-            aria-label={`Digit ${place} of ${places.length}`}
+            aria-label={place === 1 ? undefined : `Digit ${place} of ${places.length}`}
             key={place}
           />
         ))}
       </OTPField>
       {wrong ? (
-        <FieldError match>This code is not right. You can try two more times</FieldError>
+        <FieldError className="min-h-8" match>
+          That code didn’t work. Check the email or ask for a new one
+        </FieldError>
       ) : (
-        <FieldDescription>Two more tries</FieldDescription>
+        <FieldDescription className="min-h-8">You can try two more times</FieldDescription>
       )}
     </Field>
   );

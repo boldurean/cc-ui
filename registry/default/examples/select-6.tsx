@@ -1,3 +1,4 @@
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   Select,
   SelectGroup,
@@ -26,29 +27,32 @@ const backend = [
 
 export function Select6() {
   return (
-    <Select items={[...frontend, ...backend]}>
-      <SelectTrigger aria-label="Select framework">
-        <SelectValue placeholder="Select framework" />
-      </SelectTrigger>
-      <SelectPopup>
-        <SelectGroup>
-          <SelectGroupLabel>Frontend</SelectGroupLabel>
-          {frontend.map(({ label, value }) => (
-            <SelectItem key={value} value={value}>
-              {label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-        <SelectSeparator />
-        <SelectGroup>
-          <SelectGroupLabel>Backend</SelectGroupLabel>
-          {backend.map(({ label, value }) => (
-            <SelectItem key={value} value={value}>
-              {label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectPopup>
-    </Select>
+    <Field>
+      <FieldLabel>Framework</FieldLabel>
+      <Select items={[...frontend, ...backend]}>
+        <SelectTrigger>
+          <SelectValue placeholder="Select a framework" />
+        </SelectTrigger>
+        <SelectPopup>
+          <SelectGroup>
+            <SelectGroupLabel>Frontend</SelectGroupLabel>
+            {frontend.map(({ label, value }) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectGroupLabel>Backend</SelectGroupLabel>
+            {backend.map(({ label, value }) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectPopup>
+      </Select>
+    </Field>
   );
 }

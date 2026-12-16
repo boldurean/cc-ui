@@ -52,7 +52,7 @@ const personIds = Object.keys(people) as PersonId[];
 
 const today = new Date(2026, 11, 15);
 
-const weekday = new Intl.DateTimeFormat('en-GB', { weekday: 'long' });
+const weekday = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
 const fullDate = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',

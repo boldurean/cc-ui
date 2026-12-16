@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import {
   InputGroup,
   InputGroupAddon,
@@ -17,31 +17,49 @@ const readPrice = (text: string) =>
 
 export function InputGroup18() {
   const [text, setText] = useState('4.00');
+  const [checked, setChecked] = useState(false);
   const price = readPrice(text);
+  const wrong = checked && price === null;
+
+  // A price turns red only after people leave the box, and back as soon as it is right.
+  const type = (next: string) => {
+    setText(next);
+    setChecked(checked && readPrice(next) === null);
+  };
+  const check = () => {
+    setText(price?.toFixed(2) ?? text);
+    setChecked(price === null);
+  };
 
   return (
-    <Field className="w-full max-w-82" invalid={price === null}>
+    <Field className="w-full max-w-82" invalid={wrong}>
       <FieldLabel>Price per piece</FieldLabel>
       <InputGroup>
-        <InputGroupAddon>
-          <InputGroupText>€</InputGroupText>
-        </InputGroupAddon>
         <InputGroupInput
           autoComplete="off"
           inputMode="decimal"
-          onBlur={() => setText(price?.toFixed(2) ?? text)}
-          onValueChange={setText}
+          onBlur={check}
+          onValueChange={type}
           value={text}
         />
+        <InputGroupAddon>
+          <InputGroupText>€</InputGroupText>
+        </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <InputGroupText>EUR</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription aria-live="polite" className="tabular-nums">
-        {price === null
-          ? 'Type a price such as 4.00'
-          : `${pieces} patch cables make €${(pieces * price).toLocaleString('en', cents)}`}
-      </FieldDescription>
+      <div aria-live="polite">
+        {wrong ? (
+          <FieldError match>Type a price such as 4.00</FieldError>
+        ) : (
+          <FieldDescription className="tabular-nums">
+            {price === null
+              ? 'Type a price such as 4.00'
+              : `${pieces} patch cables make €${(pieces * price).toLocaleString('en', cents)}`}
+          </FieldDescription>
+        )}
+      </div>
     </Field>
   );
 }

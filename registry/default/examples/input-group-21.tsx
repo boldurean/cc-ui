@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from '@/registry/default/ui/card';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
+import { Label } from '@/registry/default/ui/label';
 import {
   Select,
   SelectItem,
@@ -33,22 +34,23 @@ const triggerClassName =
   'order-last min-h-0 w-fit min-w-0 shrink-0 self-stretch rounded-s-none border-0 border-s bg-transparent font-medium shadow-none before:hidden sm:min-h-0 dark:bg-transparent';
 
 const ShareField = () => {
-  const noteId = useId();
+  const id = useId();
   const [right, setRight] = useState('view');
 
   return (
-    <>
+    <div className="flex flex-col items-start gap-2">
+      <Label htmlFor={id}>Link to the order</Label>
       <InputGroup>
-        <InputGroupAddon className="@max-2xs:hidden">
-          <LinkIcon aria-hidden="true" />
-        </InputGroupAddon>
         <InputGroupInput
-          aria-describedby={noteId}
-          aria-label="Link to the order"
+          aria-describedby={`${id}-note`}
           className="*:text-ellipsis"
+          id={id}
           readOnly
           value={link}
         />
+        <InputGroupAddon className="@max-2xs:hidden">
+          <LinkIcon aria-hidden="true" />
+        </InputGroupAddon>
         <Select items={rights} onValueChange={(next) => setRight(next ?? right)} value={right}>
           <SelectTrigger aria-label="What people may do" className={triggerClassName}>
             <SelectValue />
@@ -62,10 +64,10 @@ const ShareField = () => {
           </SelectPopup>
         </Select>
       </InputGroup>
-      <p aria-live="polite" className="mt-2 text-muted-foreground text-xs" id={noteId}>
+      <p aria-live="polite" className="text-muted-foreground text-xs" id={`${id}-note`}>
         {rights.find(({ value }) => value === right)?.note}
       </p>
-    </>
+    </div>
   );
 };
 

@@ -16,7 +16,7 @@ Every textarea comes in three sizes, which differ in padding and starting height
 
 **Use a textarea when the answer can run over one line.** A one-line input hides the start of a long sentence as people type. A textarea shows all of it, so people can read back what they wrote.
 
-**Always give it a visible label.** As with an input, the placeholder goes away when people type. Put the textarea in a `Field` with a `FieldLabel`.
+**Always give it a visible label.** As with an input, the placeholder goes away when people type. Put the textarea in a `Field` with a `FieldLabel`. When it is the only field in a card, the card's title can be its label, linked with `aria-labelledby`.
 
 **Say how much people may write.** When there is a limit, put it in the description and set `maxLength`, so the browser stops at the limit instead of the server refusing the form.
 
@@ -34,7 +34,7 @@ Every textarea comes in three sizes, which differ in padding and starting height
 
 **Use the placeholder for an example.** e.g. Ring the bell at gate 3 shows the kind of note that helps. Rules belong in the description.
 
-**Ask a clear question in the label.** Reason for the return tells people what to write. Comments leaves them to guess.
+**Say in the label what people should write about.** Reason for the return tells them. Comments leaves them to guess.
 
 ## Variants
 

@@ -6,8 +6,8 @@ export function Textarea5() {
   const id = useId();
   return (
     <div className="flex flex-col items-start gap-2">
-      <Label htmlFor={id}>Message</Label>
-      <Textarea id={id} placeholder="Type your message here" />
+      <Label htmlFor={id}>Message to the supplier</Label>
+      <Textarea id={id} placeholder="e.g. One box is missing" />
     </div>
   );
 }

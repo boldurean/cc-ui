@@ -41,7 +41,7 @@ export function Fieldset6() {
       aria-describedby={noteId}
       className="@container flex w-full min-w-0 max-w-md flex-col gap-5"
     >
-      <FieldsetLegend>Who to call if you get hurt</FieldsetLegend>
+      <FieldsetLegend>Emergency contact</FieldsetLegend>
       <p
         className="flex items-start gap-2 rounded-lg bg-muted px-3 py-2.5 text-muted-foreground text-sm"
         id={noteId}

@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-const sites = ['Leeds', 'Bristol', 'Cork', 'Dublin'];
+const sites = ['Bristol', 'Cork', 'Dublin', 'Leeds'];
 
 // The last row is not a site. It picks every site, or none when all are picked.
 const everySite = 'every-site';
@@ -25,7 +25,7 @@ const nextSites = (picked: string[], next: string[]) => {
 const namesOf = (picked: string[]) => (picked.length === 0 ? 'Pick a site' : picked.join(', '));
 
 export function Select29() {
-  const [picked, setPicked] = useState(['Leeds', 'Bristol']);
+  const [picked, setPicked] = useState(['Bristol', 'Leeds']);
 
   return (
     <Field className="w-full max-w-82">

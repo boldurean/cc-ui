@@ -30,20 +30,20 @@ export function Fieldset4() {
       </Field>
       <Fieldset
         aria-label="Who comes"
-        className="grid min-w-0 grid-cols-[minmax(0,1fr)_8.75rem] gap-x-3 gap-y-5 ps-6 *:first:col-span-full @max-sm:grid-cols-1"
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)_9.5rem] gap-x-3 gap-y-5 ps-6 *:first:col-span-full @max-sm:grid-cols-1"
         disabled={!other}
       >
         <Field>
           <FieldLabel>Name</FieldLabel>
-          <Input autoComplete="off" placeholder="First and last name" />
+          <Input autoComplete="off" placeholder="e.g. Anton Klymko" />
         </Field>
         <Field>
           <FieldLabel>Phone</FieldLabel>
-          <Input autoComplete="off" placeholder="+353" type="tel" />
+          <Input autoComplete="off" placeholder="e.g. +353 20 915 0163" type="tel" />
         </Field>
         <Field>
           <FieldLabel>Number plate</FieldLabel>
-          <Input autoComplete="off" placeholder="262-D-1234" />
+          <Input autoComplete="off" placeholder="e.g. 262-D-1234" />
         </Field>
       </Fieldset>
     </Fieldset>

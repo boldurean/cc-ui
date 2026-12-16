@@ -15,11 +15,11 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 
 ## Best practices
 
-**Use a select for a short, fixed list.** People open it, see every option and pick one. For two to five options that people should compare, a [radio group](/docs/radio-group) shows them all without a press. For a list too long to scan, a [combobox](/docs/combobox) lets people type.
+**Use a select for a short, fixed list.** People open it, see every option and pick one. Two to five options that people should compare go in a [radio group](/docs/radio-group) when the page has room for them. For a list too long to scan, a [combobox](/docs/combobox) lets people type.
 
 **Show a value from the start.** When one answer is the usual one, make it the default. When there is no good default, show a placeholder that asks, such as Select a priority, so people see the field is still open.
 
-**Give the select a visible label.** Put it in a `Field` with a `FieldLabel`, or give it a `SelectLabel`. A trigger that only shows Normal does not say what is normal.
+**Give the select a visible label.** Put it in a `Field` with a `FieldLabel`, or give it a `SelectLabel`. A trigger that only shows Normal does not say what is normal. In a row or a table, where the words beside it say what it is about, an `aria-label` such as Role of Fergal Coffey is enough.
 
 **Use a menu for actions.** A select holds a value. When the options do something, such as Export or Delete, use a [menu](/docs/menu).
 
@@ -40,7 +40,7 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 
 **Use sentence case and no full stops.** An option is a name, not a sentence.
 
-**Explain the options under the select, not inside them.** When people need help to choose, add one short line in a `FieldDescription` below the trigger. The options stay short enough to compare, and the help stays in view while the list is closed.
+**Keep the help short.** Help for the whole choice goes in a `FieldDescription` below the trigger, where it stays in view while the list is closed. An option can have one short second line when its name does not say enough, such as what a role allows.
 
 ## Variants
 
@@ -509,6 +509,8 @@ For a label that screen readers announce and a message when the value is wrong, 
 
 ### With label
 
+`SelectLabel` names a select that is not in a `Field`.
+
 <Example name="select-23" />
 
 ### Multiple
@@ -535,7 +537,7 @@ For a label that screen readers announce and a message when the value is wrong, 
 
 ### In a form
 
-`Field` gives the select its label and its error message, and `Form` sends the value. Press Submit to see what the form sends.
+`Field` gives the select its label and its error message, and `Form` sends the value. Press Save choice to see what the form sends.
 
 <Example name="select-11" />
 

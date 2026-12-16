@@ -71,7 +71,7 @@ const Search = ({ value, onChange }: SearchProps) => {
         autoComplete="off"
         enterKeyHint="search"
         onValueChange={onChange}
-        placeholder="Name, number or supplier"
+        placeholder="Search the stock"
         ref={field}
         type="search"
         value={value}

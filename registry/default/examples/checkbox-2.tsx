@@ -5,7 +5,7 @@ export function Checkbox2() {
   return (
     <Label>
       <Checkbox defaultChecked disabled />
-      Accept terms and conditions
+      Include serial numbers
     </Label>
   );
 }

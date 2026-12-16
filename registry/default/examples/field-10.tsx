@@ -7,8 +7,8 @@ export function Field10() {
   return (
     <Field>
       <FieldLabel>Bio</FieldLabel>
-      <Textarea maxLength={500} placeholder="Tell us about yourself…" />
-      <FieldDescription>Write a short bio. Maximum 500 characters.</FieldDescription>
+      <Textarea maxLength={500} placeholder="e.g. I look after the racks in Dublin" />
+      <FieldDescription>Up to 500 characters</FieldDescription>
     </Field>
   );
 }

@@ -57,7 +57,12 @@ const today = new Date(2026, 11, 15);
 const tomorrow = new Date(2026, 11, 16);
 
 const weekday = new Intl.DateTimeFormat('en-GB', { weekday: 'long' });
-const dayAndMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
+const shortWeekday = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
+const fullDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
 
 const isWeekend = (date: Date) => date.getDay() % 6 === 0;
 
@@ -161,7 +166,7 @@ const DayField = ({ value, onChange }: DayFieldProps) => {
           id={id}
           type="button"
         >
-          {weekday.format(value)}, {dayAndMonth.format(value)}
+          {shortWeekday.format(value)}, {fullDate.format(value)}
           <CalendarIcon aria-hidden="true" />
         </PopoverTrigger>
         <PopoverPopup align="start">

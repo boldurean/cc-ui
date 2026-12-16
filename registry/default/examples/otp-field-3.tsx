@@ -9,7 +9,7 @@ const OTP_SLOT_KEYS = Array.from({ length: OTP_LENGTH }, (_, i) => `otp-slot-${i
 export function OtpField3() {
   return (
     <Field>
-      <FieldLabel className="sr-only">Verification code</FieldLabel>
+      <FieldLabel>Verification code</FieldLabel>
       <OTPField length={OTP_LENGTH}>
         {OTP_SLOT_KEYS.slice(0, GROUP_LENGTH).map((slotKey, index) => (
           <OTPFieldInput

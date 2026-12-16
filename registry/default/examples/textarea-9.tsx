@@ -4,6 +4,7 @@ import { PaperclipIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { InputGroup, InputGroupAddon, InputGroupTextarea } from '@/registry/default/ui/input-group';
 import { Toggle } from '@/registry/default/ui/toggle';
@@ -69,29 +70,31 @@ const CommentBox = ({ onSend }: { onSend: (text: string, file?: string) => void 
   };
 
   return (
-    <InputGroup className="**:[textarea]:min-h-0 **:[textarea]:py-2 **:[textarea]:max-sm:min-h-0">
-      <InputGroupTextarea
-        aria-label="Your comment"
-        onChange={(event) => setText(event.target.value)}
-        placeholder="Write a comment"
-        value={text}
-      />
-      <InputGroupAddon align="block-end" className="justify-between px-1.5 pb-1.5">
-        <Toggle
-          aria-label={`Attach ${plan}`}
-          className="font-normal text-xs"
-          onPressedChange={setAttached}
-          pressed={attached}
-          size="sm"
-        >
-          <PaperclipIcon aria-hidden="true" />
-          {attached ? plan : null}
-        </Toggle>
-        <Button disabled={text.trim() === ''} onClick={send} size="sm">
-          Send
-        </Button>
-      </InputGroupAddon>
-    </InputGroup>
+    <Field>
+      <FieldLabel>Your comment</FieldLabel>
+      <InputGroup className="**:[textarea]:min-h-0 **:[textarea]:py-2 **:[textarea]:max-sm:min-h-0">
+        <InputGroupTextarea
+          onChange={(event) => setText(event.target.value)}
+          placeholder="e.g. The plan fits"
+          value={text}
+        />
+        <InputGroupAddon align="block-end" className="justify-between px-1.5 pb-1.5">
+          <Toggle
+            aria-label={`Attach ${plan}`}
+            className="font-normal text-xs"
+            onPressedChange={setAttached}
+            pressed={attached}
+            size="sm"
+          >
+            <PaperclipIcon aria-hidden="true" />
+            {attached ? plan : null}
+          </Toggle>
+          <Button disabled={text.trim() === ''} onClick={send} size="sm">
+            Send
+          </Button>
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
   );
 };
 

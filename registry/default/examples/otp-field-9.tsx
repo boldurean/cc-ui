@@ -14,7 +14,7 @@ export function OtpField9() {
         {OTP_SLOT_KEYS.map((slotKey, index) => (
           <OTPFieldInput
             key={slotKey}
-            aria-label={`Character ${index + 1} of ${OTP_LENGTH}`}
+            aria-label={index === 0 ? undefined : `Character ${index + 1} of ${OTP_LENGTH}`}
             className={cn(
               'placeholder:text-muted-foreground focus-visible:placeholder:text-transparent'
             )}

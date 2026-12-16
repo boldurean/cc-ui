@@ -104,12 +104,12 @@ export const Autocomplete16 = () => {
       openOnInputClick
       virtualized
     >
-      <div className="flex w-72 flex-col items-start gap-2">
+      <div className="flex w-72 max-w-full flex-col items-start gap-2">
         <Label htmlFor={id}>Find an order</Label>
-        <AutocompleteInput id={id} placeholder="Search 10,000 orders…" />
+        <AutocompleteInput id={id} placeholder="e.g. Order 10042" />
       </div>
       <AutocompletePopup>
-        <AutocompleteEmpty>No orders found.</AutocompleteEmpty>
+        <AutocompleteEmpty>No orders match.</AutocompleteEmpty>
         <AutocompletePrimitive.List>
           <VirtualRows virtualizerRef={virtualizerRef} />
         </AutocompletePrimitive.List>

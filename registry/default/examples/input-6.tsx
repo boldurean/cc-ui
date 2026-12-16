@@ -7,7 +7,7 @@ export function Input6() {
   return (
     <div className="flex flex-col items-start gap-2">
       <Label htmlFor={id}>Email</Label>
-      <Input aria-label="Email" id={id} placeholder="you@example.com" type="email" />
+      <Input autoComplete="email" id={id} placeholder="e.g. tim@example.com" type="email" />
     </div>
   );
 }

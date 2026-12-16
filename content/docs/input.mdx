@@ -17,7 +17,7 @@ Every input comes in three sizes, 28, 32 and 36 px tall.
 
 ## Best practices
 
-**Always give an input a visible label.** A placeholder is gone as soon as people type, and with it the name of the box. Put the input in a `Field` with a `FieldLabel`, so the name stays above it and screen readers read it.
+**Always give an input a visible label.** A placeholder is gone as soon as people type, and with it the name of the box. Put the input in a `Field` with a `FieldLabel`, so the name stays above it and screen readers read it. Only a search box may go without one, when it has a search icon and an `aria-label`.
 
 **Use the placeholder for an example, not for instructions.** e.g. 5CD1234XYZ shows the shape of a serial number. Rules people must follow belong in the field's description, where they stay visible.
 
@@ -28,14 +28,20 @@ Every input comes in three sizes, 28, 32 and 36 px tall.
   <Do>
     <div className="flex w-full flex-col gap-2">
       <Label htmlFor="serial-do">Serial number</Label>
-      <Input id="serial-do" placeholder="e.g. 5CD1234XYZ" />
+      <Input
+        autoCapitalize="characters"
+        autoCorrect="off"
+        id="serial-do"
+        placeholder="e.g. 5CD1234XYZ"
+        spellCheck={false}
+      />
     </div>
   </Do>
 </DoDont>
 
 **Pick the type that fits the value.** `type="email"`, `tel` and `url` bring up the right keyboard on a phone and give the browser a check for free. Use `inputMode="numeric"` when the value is digits but not an amount, such as an account number. For amounts people count or nudge, use a [number field](/docs/number-field).
 
-**Turn off corrections for codes.** A phone capitalises the first letter and swaps a serial number for a word it knows, and people rarely notice. Set `autoCapitalize="off"`, `autoCorrect="off"` and `spellCheck={false}` on serial numbers, order numbers and user names.
+**Turn off corrections for codes.** A phone capitalises the first letter and swaps a serial number for a word it knows, and people rarely notice. Set `autoCorrect="off"` and `spellCheck={false}` on serial numbers, order numbers and user names. Add `autoCapitalize="off"` for a user name, and `autoCapitalize="characters"` for a code in capitals, such as PO-48213.
 
 **Size the input to the value people expect.** A postcode box as wide as the page suggests a long answer. A short box tells people the answer is short before they type.
 
@@ -110,7 +116,7 @@ Every input comes in three sizes, 28, 32 and 36 px tall.
 
 Put the input in a field with a label. It joins the field by itself.
 
-<Snippet name="input-usage" title="serial-number-field.tsx" highlight={[7]} />
+<Snippet name="input-usage" title="serial-number-field.tsx" highlight={[7, 8, 9, 10, 11, 12, 13]} />
 
 ## Anatomy
 

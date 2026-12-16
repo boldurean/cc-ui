@@ -12,6 +12,7 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from '@/registry/default/ui/combobox';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 
 interface Country {
   code: string;
@@ -433,31 +434,35 @@ const countries: Country[] = [
 
 export function Combobox10() {
   return (
-    <Combobox defaultValue={countries[0]} items={countries}>
-      <ComboboxTrigger
-        render={<Button className="w-full justify-between font-normal" variant="outline" />}
-      >
-        <ComboboxValue />
-        <ChevronsUpDownIcon className="-me-1!" />
-      </ComboboxTrigger>
-      <ComboboxPopup aria-label="Select country">
-        <div className="border-b p-2">
-          <ComboboxInput
-            className="rounded-md before:rounded-[calc(var(--radius-md)-1px)]"
-            placeholder="e.g. United Kingdom"
-            showTrigger={false}
-            startAddon={<SearchIcon />}
-          />
-        </div>
-        <ComboboxEmpty>No countries found.</ComboboxEmpty>
-        <ComboboxList>
-          {(country: Country) => (
-            <ComboboxItem key={country.code} value={country}>
-              {country.label}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxPopup>
-    </Combobox>
+    <Field className="w-full">
+      <FieldLabel>Country</FieldLabel>
+      <Combobox defaultValue={countries[0]} items={countries}>
+        <ComboboxTrigger
+          render={<Button className="w-full justify-between font-normal" variant="outline" />}
+        >
+          <ComboboxValue />
+          <ChevronsUpDownIcon className="-me-1!" />
+        </ComboboxTrigger>
+        <ComboboxPopup aria-label="Select country">
+          <div className="border-b p-2">
+            <ComboboxInput
+              className="rounded-md before:rounded-[calc(var(--radius-md)-1px)]"
+              aria-label="Find a country"
+              placeholder="e.g. United Kingdom"
+              showTrigger={false}
+              startAddon={<SearchIcon />}
+            />
+          </div>
+          <ComboboxEmpty>No countries match.</ComboboxEmpty>
+          <ComboboxList>
+            {(country: Country) => (
+              <ComboboxItem key={country.code} value={country}>
+                {country.label}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxPopup>
+      </Combobox>
+    </Field>
   );
 }

@@ -68,14 +68,14 @@ export function InputGroup22() {
         Shift on Thursday
       </p>
       <InputGroup aria-labelledby={id} className="h-9 sm:h-8">
-        <InputGroupAddon className="pe-1">
-          <ClockIcon aria-hidden="true" />
-        </InputGroupAddon>
         <TimePart label="Start" note={`${id}-note`} onChange={setStart} time={start} />
         <span aria-hidden="true" className="text-muted-foreground">
           –
         </span>
         <TimePart label="End" note={`${id}-note`} onChange={setEnd} time={end} />
+        <InputGroupAddon className="pe-1">
+          <ClockIcon aria-hidden="true" />
+        </InputGroupAddon>
         <InputGroupAddon
           align="inline-end"
           aria-live="polite"

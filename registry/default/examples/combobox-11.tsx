@@ -17,14 +17,14 @@ import { Form } from '@/registry/default/ui/form';
 const items = [
   { label: 'Apple', value: 'apple' },
   { label: 'Banana', value: 'banana' },
-  { label: 'Orange', value: 'orange' },
   { label: 'Grape', value: 'grape' },
-  { label: 'Strawberry', value: 'strawberry' },
-  { label: 'Mango', value: 'mango' },
-  { label: 'Pineapple', value: 'pineapple' },
   { label: 'Kiwi', value: 'kiwi' },
+  { label: 'Mango', value: 'mango' },
+  { label: 'Orange', value: 'orange' },
   { label: 'Peach', value: 'peach' },
   { label: 'Pear', value: 'pear' },
+  { label: 'Pineapple', value: 'pineapple' },
+  { label: 'Strawberry', value: 'strawberry' },
 ];
 
 export function Combobox11() {
@@ -37,17 +37,17 @@ export function Combobox11() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
-    alert(`Favorite item: ${itemValue || ''}`);
+    alert(`Favorite fruit: ${itemValue || ''}`);
   };
 
   return (
     <Form className="flex w-full max-w-64 flex-col gap-4" onSubmit={onSubmit}>
       <Field name="item">
-        <FieldLabel>Favorite item</FieldLabel>
+        <FieldLabel>Favorite fruit</FieldLabel>
         <Combobox items={items} required>
-          <ComboboxInput placeholder="Select an item..." />
+          <ComboboxInput placeholder="e.g. Mango" />
           <ComboboxPopup>
-            <ComboboxEmpty>No results found.</ComboboxEmpty>
+            <ComboboxEmpty>No fruits match.</ComboboxEmpty>
             <ComboboxList>
               {(item) => (
                 <ComboboxItem key={item.value} value={item}>
@@ -57,10 +57,10 @@ export function Combobox11() {
             </ComboboxList>
           </ComboboxPopup>
         </Combobox>
-        <FieldError>Please select a item.</FieldError>
+        <FieldError>Pick a fruit.</FieldError>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Save choice
       </Button>
     </Form>
   );

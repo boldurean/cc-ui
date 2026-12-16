@@ -4,6 +4,7 @@ description: A number field takes a number that people type, or nudge up and dow
 ---
 
 import { Input } from '../../registry/default/ui/input';
+import { Label } from '../../registry/default/ui/label';
 import {
   NumberField,
   NumberFieldDecrement,
@@ -28,16 +29,22 @@ A label above can also work as a scrub area: people drag it sideways to change t
 
 <DoDont>
   <Dont>
-    <NumberField defaultValue={48213}>
-      <NumberFieldGroup>
-        <NumberFieldDecrement />
-        <NumberFieldInput aria-label="Order number" />
-        <NumberFieldIncrement />
-      </NumberFieldGroup>
-    </NumberField>
+    <div className="flex w-full flex-col gap-2">
+      <Label htmlFor="order-number-dont">Order number</Label>
+      <NumberField defaultValue={48213} id="order-number-dont">
+        <NumberFieldGroup>
+          <NumberFieldDecrement />
+          <NumberFieldInput />
+          <NumberFieldIncrement />
+        </NumberFieldGroup>
+      </NumberField>
+    </div>
   </Dont>
   <Do>
-    <Input aria-label="Order number" placeholder="e.g. 48213" inputMode="numeric" />
+    <div className="flex w-full flex-col gap-2">
+      <Label htmlFor="order-number-do">Order number</Label>
+      <Input id="order-number-do" placeholder="e.g. 48213" inputMode="numeric" />
+    </div>
   </Do>
 </DoDont>
 
@@ -419,6 +426,8 @@ The value stays between 0 and 10.
 <Example name="number-field-8" />
 
 ### With step
+
+Cables go up by 10, the weight by 0.1.
 
 <Example name="number-field-9" />
 

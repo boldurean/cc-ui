@@ -51,7 +51,7 @@ export function Select11() {
       </Field>
 
       <Button loading={loading} type="submit">
-        Submit
+        Save choice
       </Button>
     </Form>
   );

@@ -16,9 +16,9 @@ For several picks, the input becomes a box of chips, one per item, each with an 
 
 ## Best practices
 
-**Use a combobox when the value must come from the list.** People type to find an item, but only items count. When any text is a valid answer, use an [autocomplete](/docs/autocomplete).
+**Use a combobox when the value must come from the list.** People type to find an item, but only items count. When people may add an item, offer it as a row of its own, as in Create new options below. When any text is a valid answer, use an [autocomplete](/docs/autocomplete).
 
-**Use a select for a short list.** Under about ten items, people read the whole list faster than they type. A [select](/docs/select) opens with one press and shows every option.
+**Use a select for a short list.** Under about ten items, people read the whole list faster than they type. A [select](/docs/select) opens with one press and shows every option. Count the items in your real data. The examples here show only a few of them.
 
 **Give the combobox a visible label.** The placeholder is gone as soon as people type. Put the combobox in a `Field` with a `FieldLabel`, so the name stays above it and screen readers read it.
 
@@ -68,7 +68,7 @@ A combobox should feel like a list that comes to meet people. It filters on ever
   who type a few letters never have to press Down first.
 </Callout>
 
-**Hold only real items.** When the list closes, the input shows the label of the picked item again. Text that matches nothing never stands in for a value.
+**Hold only real items.** When the list closes, the input shows the label of the picked item again. Text that matches nothing never stands in for a value. A new item counts once people pick its row.
 
 **Mark the pick.** A tick sits in front of each picked item, so people see the current value when they open the list again.
 
@@ -658,7 +658,9 @@ A line shown only when nothing matches, and a status line, such as 12 sites, tha
 
 <Example name="combobox-4" />
 
-### With label
+### With a description
+
+`FieldDescription` holds what people need to know first, so the placeholder can stay an example.
 
 <Example name="combobox-5" />
 
@@ -704,7 +706,7 @@ The first match is highlighted as you type, so Enter picks it.
 
 ### In a form
 
-`Field` gives the combobox its label and its error message, and `Form` sends the value. Press Submit to see what the form sends.
+`Field` gives the combobox its label and its error message, and `Form` sends the value. Press Save choice to see what the form sends.
 
 <Example name="combobox-11" />
 

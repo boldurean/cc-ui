@@ -28,14 +28,14 @@ export function OtpField7() {
           <OTPFieldInput
             key={slotKey}
             aria-invalid={invalid || undefined}
-            aria-label={`Character ${index + 1} of ${OTP_LENGTH}`}
+            aria-label={index === 0 ? undefined : `Character ${index + 1} of ${OTP_LENGTH}`}
           />
         ))}
       </OTPField>
       {!valid && !invalid && (
-        <FieldDescription>Enter `123456` to pass validation.</FieldDescription>
+        <FieldDescription>Type 123456. Any other code fails.</FieldDescription>
       )}
-      {invalid && <FieldError match>Code must be 123456.</FieldError>}
+      {invalid && <FieldError match>That code didn’t work. Type 123456.</FieldError>}
       {valid && <FieldDescription>Code verified.</FieldDescription>}
     </Field>
   );

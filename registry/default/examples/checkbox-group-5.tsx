@@ -47,7 +47,7 @@ export function CheckboxGroup5() {
         </CheckboxGroup>
       </Field>
       <Button loading={loading} type="submit">
-        Submit
+        Save choice
       </Button>
     </Form>
   );

@@ -26,9 +26,9 @@ const items = [
 export function Field7() {
   return (
     <Field>
-      <FieldLabel>Fruits</FieldLabel>
+      <FieldLabel>Fruit</FieldLabel>
       <Autocomplete items={items}>
-        <AutocompleteInput aria-label="Search items" placeholder="Search items…" />
+        <AutocompleteInput placeholder="e.g. Mango" />
         <AutocompletePopup>
           <AutocompleteEmpty>No items found.</AutocompleteEmpty>
           <AutocompleteList>
@@ -40,7 +40,7 @@ export function Field7() {
           </AutocompleteList>
         </AutocompletePopup>
       </Autocomplete>
-      <FieldDescription>Select a item.</FieldDescription>
+      <FieldDescription>Type one, or pick it from the list</FieldDescription>
     </Field>
   );
 }

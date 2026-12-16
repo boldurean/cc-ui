@@ -9,12 +9,12 @@ import {
 
 export function NumberField6() {
   return (
-    <NumberField defaultValue={0}>
+    <NumberField defaultValue={1} min={0}>
       <NumberFieldScrubArea label="Quantity" />
       <NumberFieldGroup>
-        <NumberFieldDecrement />
+        <NumberFieldDecrement aria-label="Decrease quantity" />
         <NumberFieldInput />
-        <NumberFieldIncrement />
+        <NumberFieldIncrement aria-label="Increase quantity" />
       </NumberFieldGroup>
     </NumberField>
   );

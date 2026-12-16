@@ -7,7 +7,7 @@ export function FieldWithValidityDemo() {
   return (
     <Field>
       <FieldLabel>Email</FieldLabel>
-      <Input placeholder="Enter your email" required type="email" />
+      <Input autoComplete="email" placeholder="e.g. tim@example.com" required type="email" />
       <FieldValidity>
         {(validity) => (
           <div className="flex w-full flex-col gap-2">

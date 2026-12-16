@@ -19,9 +19,9 @@ import { Input } from '@/registry/default/ui/input';
 type Address = { street: string; town: string; postcode: string };
 
 const addresses: Address[] = [
+  { street: '3 Canal Street', town: 'Cork', postcode: 'T12 0AA0' },
   { street: '8 Dock Road', town: 'Dublin', postcode: 'D02 0AA0' },
   { street: '7 Station Road', town: 'Dublin', postcode: 'D08 0AA0' },
-  { street: '3 Canal Street', town: 'Cork', postcode: 'T12 0AA0' },
 ];
 
 const addressOf = (text: string) => addresses.find(({ street }) => street === text);
@@ -45,12 +45,12 @@ const AddressField = ({ value, onChange }: { value: string; onChange: (next: str
       >
         <AutocompleteInput
           clearProps={{ 'aria-label': 'Clear the address' }}
-          placeholder="Street and number"
+          placeholder="e.g. 8 Dock Road"
           showClear
           startAddon={<MapPinIcon />}
         />
         <AutocompletePopup>
-          <AutocompleteEmpty>No address found</AutocompleteEmpty>
+          <AutocompleteEmpty>No address matches</AutocompleteEmpty>
           <AutocompleteList>
             {(item: Address) => (
               <AutocompleteItem className="justify-between gap-3" key={item.street} value={item}>
@@ -65,20 +65,50 @@ const AddressField = ({ value, onChange }: { value: string; onChange: (next: str
   );
 };
 
-const FilledField = ({ label, value = '' }: { label: string; value?: string }) => (
+type RestFieldProps = {
+  label: string;
+  value: string;
+  filled: boolean;
+  onChange: (next: string) => void;
+};
+
+// Filled means that the value came with the address, so there is nothing to type.
+const RestField = ({ label, value, filled, onChange }: RestFieldProps) => (
   <Field>
     <FieldLabel>{label}</FieldLabel>
-    <Input className="bg-muted dark:bg-muted" readOnly value={value} />
+    <Input
+      autoComplete="off"
+      className={filled ? 'bg-muted dark:bg-muted' : undefined}
+      onValueChange={onChange}
+      readOnly={filled}
+      value={value}
+    />
   </Field>
 );
 
+const noteFor = (street: string, filled: boolean) => {
+  if (filled) return 'Both came with the address';
+  return street.trim() === '' ? 'Both come with a known address' : 'A new address, type both';
+};
+
+const nothing = { town: '', postcode: '' };
+
 export function Autocomplete19() {
   const [street, setStreet] = useState('8 Dock Road');
+  // What people type for an address that is not in the list.
+  const [typed, setTyped] = useState(nothing);
   const [saved, setSaved] = useState(false);
-  const address = addressOf(street);
+  const known = addressOf(street);
+  const filled = known !== undefined;
+  const { town, postcode } = known ?? typed;
 
   const changeStreet = (next: string) => {
     setStreet(next);
+    setSaved(false);
+    if (next === '') setTyped(nothing);
+  };
+  const changeRest = (part: Partial<typeof nothing>) => {
+    setTyped({ ...typed, ...part });
     setSaved(false);
   };
 
@@ -87,10 +117,20 @@ export function Autocomplete19() {
       <FramePanel className="flex flex-col gap-4 p-4">
         <AddressField onChange={changeStreet} value={street} />
         <div className="grid grid-cols-[minmax(0,1fr)_7rem] gap-x-3 gap-y-2">
-          <FilledField label="Town" value={address?.town} />
-          <FilledField label="Postcode" value={address?.postcode} />
+          <RestField
+            filled={filled}
+            label="Town"
+            onChange={(next) => changeRest({ town: next })}
+            value={town}
+          />
+          <RestField
+            filled={filled}
+            label="Postcode"
+            onChange={(next) => changeRest({ postcode: next })}
+            value={postcode}
+          />
           <p aria-live="polite" className="col-span-full text-muted-foreground text-xs">
-            {address === undefined ? 'Both come with the address' : 'Both came with the address'}
+            {noteFor(street, filled)}
           </p>
         </div>
       </FramePanel>
@@ -98,7 +138,7 @@ export function Autocomplete19() {
         <p aria-live="polite" className="text-muted-foreground text-sm">
           {saved ? 'Saved' : 'For PO-48213'}
         </p>
-        <Button disabled={address === undefined || saved} onClick={() => setSaved(true)}>
+        <Button disabled={street.trim() === '' || saved} onClick={() => setSaved(true)}>
           Save address
         </Button>
       </FrameFooter>

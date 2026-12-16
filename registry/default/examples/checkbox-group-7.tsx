@@ -10,7 +10,13 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/registry/default/ui/collapsible';
-import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
+import {
+  Frame,
+  FrameFooter,
+  FrameHeader,
+  FramePanel,
+  FrameTitle,
+} from '@/registry/default/ui/frame';
 import { Label } from '@/registry/default/ui/label';
 
 const areas = [
@@ -85,6 +91,7 @@ export function CheckboxGroup7() {
     'See devices',
     'Hand out devices',
   ]);
+  const [saved, setSaved] = useState(false);
 
   return (
     <Frame className="w-full max-w-82">
@@ -100,12 +107,21 @@ export function CheckboxGroup7() {
             area={area}
             given={given.filter((right) => area.rights.includes(right))}
             key={area.name}
-            onGive={(next) =>
-              setGiven([...given.filter((right) => !area.rights.includes(right)), ...next])
-            }
+            onGive={(next) => {
+              setGiven([...given.filter((right) => !area.rights.includes(right)), ...next]);
+              setSaved(false);
+            }}
           />
         ))}
       </FramePanel>
+      <FrameFooter className="flex items-center justify-between gap-4 ps-4 pe-1 pt-2 pb-1">
+        <p aria-live="polite" className="text-muted-foreground text-sm">
+          {saved ? 'Saved' : 'Not saved yet'}
+        </p>
+        <Button onClick={() => setSaved(true)} variant="outline">
+          Save
+        </Button>
+      </FrameFooter>
     </Frame>
   );
 }

@@ -31,9 +31,16 @@ const problemOf = (text: string) => {
 
 export function Input14() {
   const [order, setOrder] = useState('PO-4821');
+  const [checked, setChecked] = useState(true);
   const field = useRef<HTMLInputElement>(null);
-  const problem = problemOf(order);
+  const problem = checked ? problemOf(order) : undefined;
   const wrong = problem !== undefined;
+
+  // A number that was right is checked again only when people leave the box.
+  const type = (text: string) => {
+    setOrder(text);
+    setChecked(checked && problemOf(text) !== undefined);
+  };
 
   return (
     <Card className="w-full max-w-82">
@@ -50,7 +57,9 @@ export function Input14() {
             <InputGroupInput
               autoCapitalize="characters"
               autoComplete="off"
-              onValueChange={setOrder}
+              autoCorrect="off"
+              onBlur={() => setChecked(problemOf(order) !== undefined)}
+              onValueChange={type}
               ref={field}
               spellCheck={false}
               value={order}
@@ -61,7 +70,7 @@ export function Input14() {
               </InputGroupAddon>
             )}
           </InputGroup>
-          <div aria-live="polite" className="empty:-mt-2">
+          <div aria-live="polite" className="min-h-4">
             <FieldError errors={[problem]} />
           </div>
         </Field>

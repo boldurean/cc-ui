@@ -8,34 +8,38 @@ import {
   ComboboxList,
   ComboboxPopup,
 } from '@/registry/default/ui/combobox';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 
 const items = [
   { label: 'Apple', value: 'apple' },
   { label: 'Banana', value: 'banana' },
-  { label: 'Orange', value: 'orange' },
   { label: 'Grape', value: 'grape' },
-  { label: 'Strawberry', value: 'strawberry' },
-  { label: 'Mango', value: 'mango' },
-  { label: 'Pineapple', value: 'pineapple' },
   { label: 'Kiwi', value: 'kiwi' },
+  { label: 'Mango', value: 'mango' },
+  { label: 'Orange', value: 'orange' },
   { label: 'Peach', value: 'peach' },
   { label: 'Pear', value: 'pear' },
+  { label: 'Pineapple', value: 'pineapple' },
+  { label: 'Strawberry', value: 'strawberry' },
 ];
 
 export function Combobox4() {
   return (
-    <Combobox items={items}>
-      <ComboboxInput aria-label="Select an item" placeholder="Select an item..." size="lg" />
-      <ComboboxPopup>
-        <ComboboxEmpty>No results found.</ComboboxEmpty>
-        <ComboboxList>
-          {(item) => (
-            <ComboboxItem key={item.value} value={item}>
-              {item.label}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxPopup>
-    </Combobox>
+    <Field className="w-full">
+      <FieldLabel>Fruit</FieldLabel>
+      <Combobox items={items}>
+        <ComboboxInput placeholder="e.g. Mango" size="lg" />
+        <ComboboxPopup>
+          <ComboboxEmpty>No fruits match.</ComboboxEmpty>
+          <ComboboxList>
+            {(item) => (
+              <ComboboxItem key={item.value} value={item}>
+                {item.label}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxPopup>
+      </Combobox>
+    </Field>
   );
 }

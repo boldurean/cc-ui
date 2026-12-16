@@ -85,7 +85,7 @@ export function Combobox23() {
         value={person}
       >
         <ComboboxInput
-          placeholder="Find a person"
+          placeholder="e.g. Tim Collins"
           triggerProps={{ 'aria-label': 'Show all people' }}
         />
         <ComboboxPopup>

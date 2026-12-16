@@ -7,7 +7,7 @@ export function InputGroup1() {
     <div className="flex w-full flex-col gap-2">
       <Label htmlFor="input-group-1-search">Search orders</Label>
       <InputGroup>
-        <InputGroupInput id="input-group-1-search" placeholder="Order number" type="search" />
+        <InputGroupInput id="input-group-1-search" placeholder="e.g. PO-48213" type="search" />
         <InputGroupAddon>
           <SearchIcon aria-hidden="true" />
         </InputGroupAddon>

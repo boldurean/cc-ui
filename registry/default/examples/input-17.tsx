@@ -38,7 +38,7 @@ const Rule = ({ name, done }: { name: string; done: boolean }) => (
 type PasswordFieldProps = { value: string; onChange: (value: string) => void };
 
 const PasswordField = ({ value, onChange }: PasswordFieldProps) => {
-  const [shown, setShown] = useState(true);
+  const [shown, setShown] = useState(false);
 
   return (
     <Field>

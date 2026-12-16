@@ -6,16 +6,16 @@ import { CheckboxGroup } from '@/registry/default/ui/checkbox-group';
 import { Label } from '@/registry/default/ui/label';
 
 const mainPermissions = [
-  { id: 'view-dashboard', name: 'View Dashboard' },
+  { id: 'view-dashboard', name: 'View dashboard' },
   { id: 'manage-users', name: 'Manage users' },
-  { id: 'access-reports', name: 'Access Reports' },
+  { id: 'access-reports', name: 'Access reports' },
 ];
 
 const userManagementPermissions = [
-  { id: 'create-user', name: 'Create User' },
-  { id: 'edit-user', name: 'Edit User' },
-  { id: 'delete-user', name: 'Delete User' },
-  { id: 'assign-roles', name: 'Assign Roles' },
+  { id: 'create-user', name: 'Create user' },
+  { id: 'edit-user', name: 'Edit user' },
+  { id: 'delete-user', name: 'Delete user' },
+  { id: 'assign-roles', name: 'Assign roles' },
 ];
 
 export function CheckboxGroup4() {

@@ -1,7 +1,7 @@
 'use client';
 
 import { InfoIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { cn } from 'cn';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -13,6 +13,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { Label } from '@/registry/default/ui/label';
 import {
   NumberField,
   NumberFieldDecrement,
@@ -40,6 +41,7 @@ const StockNote = ({ left }: { left: number }) => (
 );
 
 export function NumberField16() {
+  const id = useId();
   const [pieces, setPieces] = useState<number | null>(stock);
 
   return (
@@ -52,16 +54,18 @@ export function NumberField16() {
         <CardAction className="self-center">
           <NumberField
             className="w-32"
+            id={id}
             locale="en"
             max={stock}
             min={0}
             onValueChange={setPieces}
             value={pieces}
           >
+            <Label htmlFor={id}>Pieces</Label>
             <NumberFieldGroup>
-              <NumberFieldDecrement />
-              <NumberFieldInput aria-label="Pieces for floor 2" className="px-0" />
-              <NumberFieldIncrement />
+              <NumberFieldDecrement aria-label="Decrease pieces" />
+              <NumberFieldInput className="px-0" />
+              <NumberFieldIncrement aria-label="Increase pieces" />
             </NumberFieldGroup>
           </NumberField>
         </CardAction>

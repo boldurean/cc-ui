@@ -8,6 +8,8 @@ import { Fieldset, FieldsetLegend } from '@/registry/default/ui/fieldset';
 import { Form } from '@/registry/default/ui/form';
 import { Slider, SliderValue } from '@/registry/default/ui/slider';
 
+const percent = { style: 'unit', unit: 'percent' } as const;
+
 export function Slider23() {
   const [loading, setLoading] = useState<boolean>(false);
   const [value, setValue] = useState<number | readonly number[]>([25, 75]);
@@ -18,8 +20,8 @@ export function Slider23() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
-    const volumes = formData.getAll('volume');
-    alert(`Volume: ${volumes.join(', ')}`);
+    const ends = formData.getAll('humidity');
+    alert(`Humidity: ${ends.join(', ')}`);
   };
 
   return (
@@ -27,21 +29,23 @@ export function Slider23() {
       <Fieldset className="flex w-full flex-col items-stretch gap-3">
         <Field>
           <Slider
-            getAriaLabel={(index) => (index === 0 ? 'Minimum volume' : 'Maximum volume')}
-            name="volume"
+            getAriaLabel={(index) => (index === 0 ? 'Lowest humidity' : 'Highest humidity')}
+            format={percent}
+            locale="en"
+            name="humidity"
             onValueChange={setValue}
             value={value}
           >
             <div className="mb-2 flex items-center justify-between gap-1">
-              <FieldsetLegend>Volume</FieldsetLegend>
+              <FieldsetLegend>Humidity</FieldsetLegend>
               <SliderValue />
             </div>
           </Slider>
-          <FieldDescription>Choose a value between 0 and 100</FieldDescription>
+          <FieldDescription>Outside this range we send you an alert</FieldDescription>
         </Field>
       </Fieldset>
       <Button loading={loading} type="submit">
-        Submit
+        Save range
       </Button>
     </Form>
   );

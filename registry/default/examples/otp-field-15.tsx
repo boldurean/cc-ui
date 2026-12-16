@@ -40,7 +40,10 @@ export function OtpField15() {
             value={typed}
           >
             {places.map((place) => (
-              <OTPFieldInput aria-label={`Digit ${place} of ${places.length}`} key={place} />
+              <OTPFieldInput
+                aria-label={place === 1 ? undefined : `Digit ${place} of ${places.length}`}
+                key={place}
+              />
             ))}
           </OTPField>
         </Field>

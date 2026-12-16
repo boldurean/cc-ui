@@ -105,7 +105,7 @@ A slider should feel like a physical fader. It follows the finger and lands wher
 
 Put the label and the value inside the slider. They render above the track.
 
-<Snippet name="slider-usage" title="stock-alert.tsx" highlight={[6, 7, 8, 9, 10, 11]} />
+<Snippet name="slider-usage" title="heat-alert.tsx" highlight={[8, 9, 10, 11, 12, 13]} />
 
 ## Anatomy
 
@@ -300,6 +300,8 @@ For a label that screen readers announce, wrap the slider in a `Field` with a `F
 
 ### With label and value
 
+`format` writes the unit next to the number, here euros.
+
 <Example name="slider-2" />
 
 ### Range
@@ -308,7 +310,7 @@ For a label that screen readers announce, wrap the slider in a `Field` with a `F
 
 ### Steps
 
-Boxes hold 10 units, so the value moves in tens with `step`. `largeStep` sets the jump for Page Up, Page Down and Shift with an arrow key, here a pallet of 50.
+A rough size is enough here, so the value moves in tens with `step`. `largeStep` sets the jump for Page Up, Page Down and Shift with an arrow key, here 50 GB.
 
 <Example name="slider-24" />
 
@@ -318,7 +320,7 @@ Boxes hold 10 units, so the value moves in tens with `step`. `largeStep` sets th
 
 ### In a form
 
-Move the thumbs and press Submit to see what the form sends.
+Move the thumbs and press Save range to see what the form sends.
 
 <Example name="slider-23" />
 

@@ -19,7 +19,10 @@ const codeLength = firstHalf.length + secondHalf.length;
 
 const Digits = ({ places }: { places: readonly number[] }) =>
   places.map((place) => (
-    <OTPFieldInput aria-label={`Digit ${place} of ${codeLength}`} key={place} />
+    <OTPFieldInput
+      aria-label={place === 1 ? undefined : `Digit ${place} of ${codeLength}`}
+      key={place}
+    />
   ));
 
 export function OtpField11() {
@@ -35,7 +38,7 @@ export function OtpField11() {
       </CardHeader>
       <CardPanel>
         <Field>
-          <FieldLabel>Code</FieldLabel>
+          <FieldLabel>Sign-in code</FieldLabel>
           <OTPField className="gap-1.5" length={codeLength} onValueChange={setCode} value={code}>
             <Digits places={firstHalf} />
             <OTPFieldSeparator />

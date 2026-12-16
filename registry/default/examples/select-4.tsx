@@ -1,3 +1,4 @@
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   Select,
   SelectItem,
@@ -14,17 +15,20 @@ const items = [
 
 export function Select4() {
   return (
-    <Select items={items}>
-      <SelectTrigger aria-label="Select framework" disabled>
-        <SelectValue placeholder="Select framework" />
-      </SelectTrigger>
-      <SelectPopup>
-        {items.map(({ label, value }) => (
-          <SelectItem key={value} value={value}>
-            {label}
-          </SelectItem>
-        ))}
-      </SelectPopup>
-    </Select>
+    <Field>
+      <FieldLabel>Framework</FieldLabel>
+      <Select items={items}>
+        <SelectTrigger disabled>
+          <SelectValue placeholder="Select a framework" />
+        </SelectTrigger>
+        <SelectPopup>
+          {items.map(({ label, value }) => (
+            <SelectItem key={value} value={value}>
+              {label}
+            </SelectItem>
+          ))}
+        </SelectPopup>
+      </Select>
+    </Field>
   );
 }

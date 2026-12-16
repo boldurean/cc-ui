@@ -54,12 +54,12 @@ export const Form2 = () => {
     <Form className="flex w-full max-w-64 flex-col gap-4" errors={errors} onFormSubmit={submit}>
       <Field name="costCentre">
         <FieldLabel>Cost center</FieldLabel>
-        <Input placeholder="CC-1234" />
+        <Input placeholder="e.g. CC-1234" />
         <FieldError />
       </Field>
       <Field name="quantity">
         <FieldLabel>Quantity</FieldLabel>
-        <Input inputMode="numeric" placeholder="1 to 500" />
+        <Input inputMode="numeric" placeholder="e.g. 40" />
         <FieldError />
       </Field>
       <Button loading={pending} type="submit">

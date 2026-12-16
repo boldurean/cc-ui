@@ -26,7 +26,13 @@ export const Field19 = () => {
         <FieldLabel>
           Order number <FieldRequired />
         </FieldLabel>
-        <Input defaultValue="48213-A" required />
+        <Input
+          autoCapitalize="characters"
+          autoCorrect="off"
+          defaultValue="48213-A"
+          required
+          spellCheck={false}
+        />
         <FieldError errors={issues} />
       </Field>
       <Button type="submit">Find order</Button>

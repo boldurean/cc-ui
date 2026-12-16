@@ -1,3 +1,4 @@
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   InputGroup,
   InputGroupAddon,
@@ -7,16 +8,21 @@ import {
 
 export function InputGroup3() {
   return (
-    <InputGroup>
-      <InputGroupInput
-        aria-label="Set your URL"
-        className="*:[input]:ps-0!"
-        placeholder="example"
-        type="search"
-      />
-      <InputGroupAddon>
-        <InputGroupText>i.cal.com/</InputGroupText>
-      </InputGroupAddon>
-    </InputGroup>
+    <Field>
+      <FieldLabel>Page address</FieldLabel>
+      <InputGroup>
+        <InputGroupInput
+          autoCapitalize="off"
+          autoCorrect="off"
+          className="*:[input]:ps-0!"
+          defaultValue="dublin"
+          spellCheck={false}
+          type="text"
+        />
+        <InputGroupAddon>
+          <InputGroupText>example.com/</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
   );
 }

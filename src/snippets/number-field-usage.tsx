@@ -16,9 +16,9 @@ export const PartQuantity = () => {
       <Label htmlFor={id}>Quantity</Label>
       <NumberField id={id} name="quantity" defaultValue={1} min={1} max={500}>
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="One part less" />
           <NumberFieldInput />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="One part more" />
         </NumberFieldGroup>
       </NumberField>
     </div>

@@ -23,7 +23,7 @@ People meet checkbox groups when they pick several things from one list, such as
   you.
 </Callout>
 
-**Add a parent box only for a long list.** With three options people tick them one by one. With eight, a parent that turns them all on saves seven presses.
+**Add a parent box for a long list or a tree.** In a plain list of three, people tick the boxes one by one. With eight, a parent that turns them all on saves seven presses. In a tree of groups, such as rights per area, every group can have a parent, also a short one.
 
 **Keep the list short enough to scan.** Past about 10 options, people stop reading and start searching. Use a combobox with several values, or split the list under two headings.
 
@@ -80,7 +80,7 @@ A checkbox group has one look, a column of boxes 12 px apart. The layout changes
 
 Wrap the checkboxes in a group and give each one a `value`. The group keeps the list of values that are on.
 
-<Snippet name="checkbox-group-usage" title="shipping-alerts.tsx" highlight={[6]} />
+<Snippet name="checkbox-group-usage" title="shipping-alerts.tsx" highlight={[9]} />
 
 ## Anatomy
 
@@ -177,7 +177,7 @@ For a heading that screen readers announce and a message when the choice is wron
 
 ### Parent checkbox
 
-The parent turns every framework on or off. Tick one child, then press the parent three times to see the cycle.
+The parent turns the whole list on or off. Tick one child, then press the parent three times to see the cycle.
 
 <Example name="checkbox-group-3" />
 
@@ -189,7 +189,7 @@ Manage users is a parent of its own list and a child of User permissions.
 
 ### In a form
 
-`Field` and `Fieldset` give the group its legend, and `Form` sends every value under one name. Press Submit to see what the form sends.
+`Field` and `Fieldset` give the group its legend, and `Form` sends every value under one name. Press Save choice to see what the form sends.
 
 <Example name="checkbox-group-5" />
 

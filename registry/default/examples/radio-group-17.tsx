@@ -16,7 +16,7 @@ import { Label } from '@/registry/default/ui/label';
 import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
 import { Textarea } from '@/registry/default/ui/textarea';
 
-const answers = { yes: 'Yes', no: 'No' };
+const answers = { all: 'All 8 arrived', some: 'Some are missing' };
 
 type Answer = keyof typeof answers;
 type MissingProps = { value: string; onChange: (value: string) => void };
@@ -35,9 +35,9 @@ const Missing = ({ value, onChange }: MissingProps) => (
 );
 
 export function RadioGroup17() {
-  const [answer, setAnswer] = useState<Answer>('no');
+  const [answer, setAnswer] = useState<Answer>('some');
   const [missing, setMissing] = useState('One box of SSDs, 960 GB');
-  const unclear = answer === 'no' && missing.trim() === '';
+  const unclear = answer === 'some' && missing.trim() === '';
 
   return (
     <Card className="w-full max-w-82">
@@ -47,7 +47,7 @@ export function RadioGroup17() {
       <CardPanel>
         <RadioGroup
           aria-labelledby="boxes-arrived"
-          className="grid grid-cols-2 gap-2"
+          className="gap-2"
           onValueChange={(value) => setAnswer(value as Answer)}
           value={answer}
         >
@@ -61,7 +61,7 @@ export function RadioGroup17() {
             </Label>
           ))}
         </RadioGroup>
-        <Collapsible open={answer === 'no'}>
+        <Collapsible open={answer === 'some'}>
           {/* The panel cuts what sticks out, so the room for the focus ring lies inside it. */}
           <CollapsiblePanel className="-mx-1">
             <div className="px-1 pt-4">

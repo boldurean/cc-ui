@@ -14,7 +14,7 @@ People meet labels above fields and next to checkboxes, switches and radio butto
 
 ## Best practices
 
-**Give every control a visible label.** A placeholder disappears as soon as people type, and then they forget what the field was for. A label stays.
+**Give every control a visible label.** A placeholder disappears as soon as people type, and then they forget what the field was for. A label stays. An `aria-label` is enough for a search box with a search icon, and for a control in a toolbar or a table row, where the place already says what it is.
 
 **Connect the label to its control.** Point `htmlFor` at the control's `id`, or put the control inside the label. A press on the label then focuses the field or toggles the checkbox, which gives people a much bigger target.
 
@@ -25,7 +25,7 @@ People meet labels above fields and next to checkboxes, switches and radio butto
   If screen readers need more words, start with the visible text.
 </Callout>
 
-**Prefer `FieldLabel` inside a form.** `Field` connects the label, the description and the error message for you, and shows the validation state. Use `Label` on its own for a control outside a form, such as a single checkbox in a toolbar.
+**Prefer `FieldLabel` when a hint or an error belongs to the control.** `Field` connects the label, the description and the error message for you, and shows the validation state. Use `Label` on its own for a control that needs only a name, such as a single checkbox.
 
 **Use a label only to name a control.** A section title or a hint is not a label. Screen readers announce a label together with its control, so text that names nothing confuses them.
 
