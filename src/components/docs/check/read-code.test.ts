@@ -22,6 +22,12 @@ describe('readCode', () => {
     ]);
   });
 
+  it('reads the names of shadcn/ui as well as ours', () => {
+    const theirs = '<DialogContent>\n  <p>Delete this order?</p>\n</DialogContent>';
+    expect(found(theirs)).toEqual(['1 overlay-title']);
+    expect(found(theirs.replaceAll('DialogContent', 'DialogPopup'))).toEqual(['1 overlay-title']);
+  });
+
   it('reads elements that stand next to each other', () => {
     expect(found('<Button>OK</Button>\n<Button>Send order</Button>')).toEqual(['1 button-words']);
   });

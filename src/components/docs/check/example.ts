@@ -1,19 +1,19 @@
 // The example on the page. It mends itself, one fault after the other, and types every change.
 
 const broken = `<Dialog>
-  <DialogTrigger asChild>
-    <Button size="icon">
-      <Trash2 />
-    </Button>
+  <DialogTrigger
+    render={<Button size="icon" />}
+  >
+    <Trash2Icon />
   </DialogTrigger>
-  <DialogContent>
+  <DialogPopup>
     <p>Delete this order?</p>
     <Input placeholder="Reason" />
     <DialogFooter>
       <Button>No</Button>
       <Button>Yes</Button>
     </DialogFooter>
-  </DialogContent>
+  </DialogPopup>
 </Dialog>`;
 
 /** `line` is where the fix is typed, `faults` the lines our rules mark before it. */
@@ -24,41 +24,41 @@ const changes: readonly Change[] = [
     rule: 'icon-button-name',
     line: 3,
     faults: [3, 7, 9, 11, 12],
-    from: 'size="icon"',
-    to: 'size="icon" aria-label="Delete the order"',
+    from: 'render={',
+    to: 'aria-label="Delete the order"\n    render={',
   },
   {
     rule: 'overlay-title',
-    line: 8,
-    faults: [7, 9, 11, 12],
+    line: 9,
+    faults: [8, 10, 12, 13],
     from: '<p>Delete this order?</p>',
     to: '<DialogTitle>Delete this order?</DialogTitle>',
   },
   {
     rule: 'field-label',
-    line: 9,
-    faults: [9, 11, 12],
+    line: 10,
+    faults: [10, 12, 13],
     from: '<Input placeholder="Reason" />',
     to: '<Label htmlFor="reason">Reason</Label>\n    <Input id="reason" />',
   },
   {
     rule: 'button-words',
-    line: 12,
-    faults: [12, 13],
+    line: 13,
+    faults: [13, 14],
     from: '<Button>No</Button>',
     to: '<Button>Keep the order</Button>',
   },
   {
     rule: 'button-words',
-    line: 13,
-    faults: [13],
+    line: 14,
+    faults: [14],
     from: '<Button>Yes</Button>',
     to: '<Button variant="destructive">Delete the order</Button>',
   },
   {
     rule: 'one-main-button',
-    line: 12,
-    faults: [13],
+    line: 13,
+    faults: [14],
     from: '<Button>Keep',
     to: '<Button variant="outline">Keep',
   },

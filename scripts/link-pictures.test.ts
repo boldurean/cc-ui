@@ -1,42 +1,49 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { pictureSvg, square } from './link-picture.js';
 import { stamps } from './link-stamps.js';
+import site from '../registry/site.json';
 
 const root = new URL('../', import.meta.url);
 const components = readdirSync(new URL('content/docs/scenes/', root)).map((file) =>
   file.replace(/\.mdx$/, '')
 );
-const widthOf = (text: string, size: number) => text.length * size * 0.55;
+
+const tilesOf = (svg: string) =>
+  [
+    ...svg.matchAll(
+      /translate\(([\d.-]+) ([\d.-]+)\) scale\(([\d.]+)\)" clip-path="url\(#tile\)"><rect width="248" height="168" fill="(#\w+)"/g
+    ),
+  ].map(([, x, y, scale, fill]) => ({
+    from: Number(x),
+    to: Number(x) + 248 * Number(scale),
+    middle: Number(y) + 84 * Number(scale),
+    fill,
+  }));
 
 describe('the pictures for shared links', () => {
   // A new component needs a stamp, and then `pnpm link-pictures`.
   it.each(components)('%s has a stamp and a picture', (slug) => {
     expect(stamps[slug]).toBeDefined();
-    expect(existsSync(new URL(`public/og/${slug}.png`, root))).toBe(true);
-  });
-
-  it('puts one stamp in Cobalt, among eight others', () => {
-    const svg = pictureSvg({ slug: 'dialog', title: 'Dialog', widthOf });
-    expect(svg.match(/height="168" fill="#0D21A0"/g)).toHaveLength(1);
-    expect(svg.match(/height="168" fill="#F6F6F6"/g)).toHaveLength(8);
+    expect(existsSync(new URL(`public${site.pictures}/${slug}.png`, root))).toBe(true);
   });
 
   // Teams and WhatsApp show only the middle.
-  it('keeps the stamp and the name in the middle square, and the others out of it', () => {
-    const svg = pictureSvg({ slug: 'dialog', title: 'Dialog', widthOf });
-    const tiles = [...svg.matchAll(/translate\(([\d.-]+) [\d.-]+\) scale\(([\d.]+)\)/g)].map(
-      ([, x, scale]) => ({ from: Number(x), to: Number(x) + 248 * Number(scale) })
-    );
-    const inside = tiles.filter(({ from, to }) => from >= square.from && to <= square.to);
-    const outside = tiles.filter(({ from, to }) => to <= square.from || from >= square.to);
-    expect([inside.length, outside.length]).toEqual([1, 8]);
+  it('puts one stamp in Cobalt in the very middle, among many others', () => {
+    const tiles = tilesOf(pictureSvg('dialog'));
+    const [own, ...more] = tiles.filter(({ fill }) => fill === '#0D21A0');
+    expect(more).toHaveLength(0);
+    expect(own?.from).toBeGreaterThan(square.from);
+    expect(own?.to).toBeLessThan(square.to);
+    expect([(own?.from ?? 0) + (own?.to ?? 0), own?.middle]).toEqual([1200, 315]);
+    expect(tiles.length).toBeGreaterThan(12);
   });
 
-  it('makes a long name small enough for the square', () => {
-    const title = 'Navigation menu with a long name';
-    const svg = pictureSvg({ slug: 'navigation-menu', title, widthOf });
-    const [, size = '0'] = /font-weight="700" font-size="(\d+)"/.exec(svg) ?? [];
-    expect(widthOf(title, Number(size))).toBeLessThanOrEqual(square.room);
+  it('sends the old addresses to the pictures of today', () => {
+    const targets = readFileSync(new URL('public/_redirects', root), 'utf8')
+      .trim()
+      .split('\n')
+      .map((line) => line.split(' ').at(1));
+    expect(targets).toEqual([`${site.pictures}/site.png`, `${site.pictures}/:picture`]);
   });
 });
