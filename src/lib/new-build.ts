@@ -17,14 +17,16 @@ declare global {
 }
 
 /** Runs in the head, as without our files nothing else can. It adds window.loadNewBuild, which loads
- *  a page again: at once, then after longer and longer waits. It says false when it has tried often
- *  enough, so a file that is missing for good never makes a page reload forever, and when there is
- *  no network. People who went on to another page in the meantime stay there. React puts the styles
- *  above this script, so it first looks whether they came, then listens for the rest while the page
- *  loads. */
+ *  a page again: at once, then after longer and longer waits. Each page counts its own tries, as the
+ *  scenes in frames load at the same moment as the page around them. It says false when it has tried
+ *  often enough, so a file that is missing for good never makes a page reload forever, and when there
+ *  is no network. People who went on to another page in the meantime stay there. React puts the
+ *  styles above this script, so it first looks whether they came, then listens for the rest while the
+ *  page loads. */
 export const missingFileScript = `(() => {
 const own = (url) => String(url || '').startsWith(location.origin + '/assets/');
-const last = () => JSON.parse(sessionStorage.getItem('${key}')) || { tries: 0, at: 0 };
+const key = () => '${key} ' + location.pathname;
+const last = () => JSON.parse(sessionStorage.getItem(key())) || { tries: 0, at: 0 };
 const go = (href, from) => {
   window.loadNewBuild = load;
   if (location.href === href) return location.reload();
@@ -37,7 +39,7 @@ const load = (href) => {
     const done = Date.now() - at > ${calmMs} ? 0 : tries;
     const wait = ${JSON.stringify(waits)}[done];
     if (wait === undefined) return false;
-    sessionStorage.setItem('${key}', JSON.stringify({ tries: done + 1, at: Date.now() + wait }));
+    sessionStorage.setItem(key(), JSON.stringify({ tries: done + 1, at: Date.now() + wait }));
     window.loadNewBuild = () => true;
     setTimeout(go, wait, href, location.href);
     return true;
