@@ -18,6 +18,7 @@ import {
   absoluteUrl,
   breadcrumbs,
   componentDescription,
+  componentShare,
   componentTitle,
   pageTitle,
   pictureMeta,
@@ -174,7 +175,12 @@ const searchMeta = ({ slug, title, description, url, inScenes, guide }: PageData
     inScenes,
   };
   return examples > 0
-    ? { title: componentTitle(component), description: componentDescription(component), path: url }
+    ? {
+        title: componentTitle(component),
+        description: componentDescription(component),
+        share: componentShare(component),
+        path: url,
+      }
     : { title: pageTitle(title), description, path: url };
 };
 

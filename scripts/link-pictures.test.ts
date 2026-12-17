@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { pictureSvg } from './link-picture.js';
+import { pictureSvg, square } from './link-picture.js';
 import { stamps } from './link-stamps.js';
 
 const root = new URL('../', import.meta.url);
@@ -16,17 +16,27 @@ describe('the pictures for shared links', () => {
     expect(existsSync(new URL(`public/og/${slug}.png`, root))).toBe(true);
   });
 
-  it('puts one stamp in Cobalt, among eleven others', () => {
+  it('puts one stamp in Cobalt, among eight others', () => {
     const svg = pictureSvg({ slug: 'dialog', title: 'Dialog', widthOf });
     expect(svg.match(/height="168" fill="#0D21A0"/g)).toHaveLength(1);
-    expect(svg.match(/height="168" fill="#F6F6F6"/g)).toHaveLength(11);
+    expect(svg.match(/height="168" fill="#F6F6F6"/g)).toHaveLength(8);
   });
 
-  it('gives two words two lines, small enough for the longest', () => {
-    const svg = pictureSvg({ slug: 'segmented-control', title: 'Segmented control', widthOf });
-    expect(svg).toContain('>Segmented</text>');
-    expect(svg).toContain('>control</text>');
+  // Teams and WhatsApp show only the middle.
+  it('keeps the stamp and the name in the middle square, and the others out of it', () => {
+    const svg = pictureSvg({ slug: 'dialog', title: 'Dialog', widthOf });
+    const tiles = [...svg.matchAll(/translate\(([\d.-]+) [\d.-]+\) scale\(([\d.]+)\)/g)].map(
+      ([, x, scale]) => ({ from: Number(x), to: Number(x) + 248 * Number(scale) })
+    );
+    const inside = tiles.filter(({ from, to }) => from >= square.from && to <= square.to);
+    const outside = tiles.filter(({ from, to }) => to <= square.from || from >= square.to);
+    expect([inside.length, outside.length]).toEqual([1, 8]);
+  });
+
+  it('makes a long name small enough for the square', () => {
+    const title = 'Navigation menu with a long name';
+    const svg = pictureSvg({ slug: 'navigation-menu', title, widthOf });
     const [, size = '0'] = /font-weight="700" font-size="(\d+)"/.exec(svg) ?? [];
-    expect(Math.round(widthOf('Segmented', Number(size)))).toBeLessThanOrEqual(396);
+    expect(widthOf(title, Number(size))).toBeLessThanOrEqual(square.room);
   });
 });
