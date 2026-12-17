@@ -1,10 +1,10 @@
 'use client';
 
 import {
+  ClockIcon,
   CopyIcon,
   type LucideIcon,
   PencilIcon,
-  PrinterIcon,
   Trash2Icon,
   Undo2Icon,
   UserPlusIcon,
@@ -47,10 +47,10 @@ const actions: Action[] = [
   { letter: 'A', word: 'Assign', name: 'Assign to me', answer: 'yours now', Icon: UserPlusIcon },
   {
     letter: 'L',
-    word: 'Label',
-    name: 'Print a label',
-    answer: 'label printing',
-    Icon: PrinterIcon,
+    word: 'Later',
+    name: 'Remind me in an hour',
+    answer: 'back at 10:20',
+    Icon: ClockIcon,
   },
   { letter: 'C', word: 'Copy', name: 'Copy the title', answer: 'title copied', Icon: CopyIcon },
   remove,

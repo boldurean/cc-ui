@@ -112,7 +112,7 @@ export function Slider36() {
             <ClockIcon aria-hidden="true" />
             {/* Room for “24 hours”, so the words stay in place while people drag. */}
             <span>
-              Pass on after{' '}
+              Pass to Michael after{' '}
               <span className="inline-block min-w-17 text-start tabular-nums sm:min-w-15">
                 {inHours(hours)}
               </span>

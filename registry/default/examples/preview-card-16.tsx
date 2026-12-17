@@ -12,12 +12,12 @@ const linkClassName =
   'rounded-sm text-primary underline decoration-primary/40 underline-offset-4 outline-none hover:decoration-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background data-popup-open:decoration-primary';
 
 const events = [
-  { time: '01:05', text: 'Updates are done' },
-  { time: '02:14', device: 'SR-440', text: 'ended its backup late' },
-  { time: '03:30', text: 'Power test in Hall 2 went well' },
+  { time: '01:05', text: 'Backup of 24 servers started' },
+  { time: '02:14', device: 'SR-440', text: 'was slow, its disk is almost full' },
+  { time: '03:30', text: 'All 24 servers are saved' },
   { time: '04:10', text: 'Copies arrived in Leeds' },
-  { time: '05:00', text: 'Cooling is back to day mode' },
-  { time: '06:15', text: 'Morning report is ready' },
+  { time: '05:00', text: 'Copies checked, no faults' },
+  { time: '06:15', text: 'Report sent to Vasilii Boldurean' },
 ];
 
 const tones = {
@@ -77,11 +77,11 @@ export function PreviewCard16() {
   return (
     <Frame className="w-full max-w-md">
       <FrameHeader className="h-12 flex-row items-center justify-between gap-3 px-4 py-0">
-        <FrameTitle>Last night</FrameTitle>
+        <FrameTitle>Last night’s backup</FrameTitle>
         <p className="text-muted-foreground text-sm">{events.length} events</p>
       </FrameHeader>
       <FramePanel className="p-0 text-sm">
-        <ul aria-label="Events of last night">
+        <ul aria-label="Events of the backup">
           {events.map(({ time, device, text }) => (
             <li className="flex gap-4 px-4 py-3" key={time}>
               <time className="w-10 shrink-0 text-muted-foreground tabular-nums">{time}</time>

@@ -114,7 +114,7 @@ export function CheckboxGroup10() {
   return (
     <Frame className="@container w-full max-w-md">
       <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">
-        <FrameTitle id="early-shift">Early shift, Dublin</FrameTitle>
+        <FrameTitle id="stock-count">Stock count, Dublin</FrameTitle>
         <p className="text-muted-foreground text-sm">
           <span className="@max-sm:hidden">Wednesday, </span>16 December
         </p>
@@ -130,7 +130,7 @@ export function CheckboxGroup10() {
           <ShiftPlaces crew={crew} />
         </div>
         <CheckboxGroup
-          aria-labelledby="early-shift"
+          aria-labelledby="stock-count"
           className="items-stretch gap-0"
           onValueChange={(next) => {
             setPicked(next);

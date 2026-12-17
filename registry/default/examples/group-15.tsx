@@ -66,7 +66,7 @@ export function Group15() {
   return (
     <Card className="w-full max-w-82">
       <CardHeader>
-        <CardTitle>Rails for rack B4</CardTitle>
+        <CardTitle>Rails for Hall 1</CardTitle>
         <CardDescription aria-live="polite">{states[state]}</CardDescription>
       </CardHeader>
       <CardPanel>

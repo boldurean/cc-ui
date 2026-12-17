@@ -18,7 +18,7 @@ export function Timeline15() {
   return (
     <Card className="w-full max-w-72">
       <CardHeader>
-        <CardTitle>Lately</CardTitle>
+        <CardTitle>Server SR-440</CardTitle>
       </CardHeader>
       <CardPanel>
         <Timeline>

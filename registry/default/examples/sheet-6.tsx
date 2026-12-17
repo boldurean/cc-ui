@@ -25,7 +25,7 @@ const stops = [
   { name: 'Packed', note: '36 kg on one pallet', time: '9:12', state: 'done' },
   { name: 'On the truck', note: 'Left the supplier on time', time: '10:30', state: 'done' },
   { name: 'Past Naas', note: '40 minutes to go', time: 'Now', state: 'now' },
-  { name: 'Dublin, gate 2', note: 'Someone has to sign', time: '14:00', state: 'next' },
+  { name: 'Dublin, gate 2', note: 'Tim Collins signs for it', time: '14:00', state: 'next' },
 ] as const;
 
 type Stop = (typeof stops)[number];
@@ -78,7 +78,7 @@ const StopRow = ({ name, note, time, state }: Stop) => (
   </li>
 );
 
-const Driver = () => (
+const Receiver = () => (
   <div className="mx-6 flex items-center gap-3 border-t py-4 text-sm">
     <Avatar aria-hidden="true" className="[--avatar-size:--spacing(9)]">
       <AvatarFallback className="bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300">
@@ -87,7 +87,7 @@ const Driver = () => (
     </Avatar>
     <div className="min-w-0">
       <p className="font-medium leading-5">Tim Collins</p>
-      <p className="text-muted-foreground text-xs leading-4">Field engineer, 5 of 8 stops done</p>
+      <p className="text-muted-foreground text-xs leading-4">Field engineer, waits at gate 2</p>
     </div>
   </div>
 );
@@ -114,7 +114,7 @@ export function Sheet6() {
             <StopRow key={stop.name} {...stop} />
           ))}
         </SheetPanel>
-        <Driver />
+        <Receiver />
         <SheetFooter className="sm:*:flex-1">
           <Button onClick={copy} variant="outline">
             <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>

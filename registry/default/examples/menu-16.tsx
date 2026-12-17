@@ -96,7 +96,7 @@ export function Menu16() {
       className={`w-full max-w-82 overflow-hidden rounded-2xl border bg-background text-foreground shadow-xs/5 ${dark ? 'dark' : ''}`}
     >
       <div className="flex h-13 items-center gap-1 ps-4 pe-2">
-        <p className="flex-1 font-semibold text-base">Today</p>
+        <p className="flex-1 font-semibold text-base">Deliveries today</p>
         <Button aria-label="Notices" size="icon" variant="ghost">
           <BellIcon aria-hidden="true" />
         </Button>
