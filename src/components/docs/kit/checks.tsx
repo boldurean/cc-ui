@@ -70,7 +70,7 @@ type Check = { title: string; text: string; picture: ReactNode; open?: boolean }
 export const checks: readonly Check[] = [
   {
     title: 'On every width',
-    text: 'Each scene was measured at 14 widths, from 320 to 2560 px.',
+    text: 'Each scene is measured at 14 widths, from 320 to 2560 px, on every change.',
     picture: <Widths />,
   },
   {

@@ -22,7 +22,7 @@ export function Calendar9() {
     <Card className="@container w-full max-w-82">
       <CardPanel className="p-4 @max-2xs:p-3">
         <Calendar
-          className="w-full [--cell-size:--spacing(8.5)]"
+          className="w-full [--cell-size:min(--spacing(8.5),calc((100cqw-2rem)/7))]"
           classNames={{
             day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
             day_button: 'mx-auto',

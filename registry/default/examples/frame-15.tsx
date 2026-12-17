@@ -72,8 +72,8 @@ export function Frame15() {
           <OfferPanel id={id} key={id} offer={offer} />
         ))}
       </RadioGroup>
-      <FrameFooter className="flex items-center justify-between gap-4 ps-4 pe-1 pt-2 pb-1">
-        <p className="text-muted-foreground text-sm">60 needed by 18 December</p>
+      <FrameFooter className="flex items-center justify-between gap-x-4 gap-y-2 p-1 pt-2 @max-2xs:flex-col @max-2xs:items-stretch">
+        <p className="ps-3 text-muted-foreground text-sm">60 needed by 18 December</p>
         <Button>Order {offers[picked].order} licenses</Button>
       </FrameFooter>
     </Frame>

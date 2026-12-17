@@ -16,6 +16,7 @@
     "format:check": "oxfmt --check",
     "test": "vitest run",
     "registry:build": "node scripts/build-registry.mjs && node scripts/build-skill.mjs && node scripts/build-changelog.mjs && oxfmt registry.json skills content/docs/changelog.mdx src/lib/changes.json && shadcn build",
+    "scene-widths": "node scripts/scene-widths.js",
     "link-pictures": "node scripts/link-pictures.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
   },
@@ -49,6 +50,7 @@
     "oxc-transform-react": "0.158.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
+    "playwright-core": "1.65.2",
     "postcss": "^8.5.34",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
