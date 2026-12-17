@@ -25,12 +25,12 @@ const railKits = ['1U', '2U', '3U', '4U', '5U', '6U', '8U'].flatMap((height) => 
 ]);
 const cables = ['1 m', '2 m', '3 m', '5 m', '10 m'].map((length) => `Patch cable ${length}`);
 const orderNumbers = [148, 152, 157, 161, 166, 174, 179, 185, 190, 198, 204, 213];
-const supplierAreas = ['North', 'South', 'East', 'West', 'Central'];
+const suppliers = ['Hartmann, rail kits', 'Northlink, cables and rail kits'];
 
 const entries = [
   ...[...railKits, ...cables].map((text) => ({ scope: 'parts', text })),
   ...orderNumbers.map((number) => ({ scope: 'orders', text: `PO-48${number} rail kit` })),
-  ...supplierAreas.map((area) => ({ scope: 'suppliers', text: `${area} rail kits and racks` })),
+  ...suppliers.map((text) => ({ scope: 'suppliers', text })),
 ];
 
 const countIn = (scope: string, query: string) =>

@@ -184,7 +184,7 @@ export function Autocomplete21() {
         </CardPanel>
         <CardFooter>
           <CardDescription aria-live="polite">
-            {added === '' ? 'Starts at 11:30' : `${added} added`}
+            {added === '' ? 'Goes in at 11:30' : `${added} added`}
           </CardDescription>
           <Button type="submit">Add server</Button>
         </CardFooter>

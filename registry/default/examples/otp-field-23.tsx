@@ -37,14 +37,10 @@ const CodeNote = ({ locker, typed }: { locker: Locker; typed: string }) => {
       </FieldDescription>
     );
   if (typed.length === places.length)
-    return (
-      <FieldError match>
-        No match. {holder} has {code}
-      </FieldError>
-    );
+    return <FieldError match>No match. To try it here: {code}</FieldError>;
   return (
     <FieldDescription>
-      {holder} has the code, {code}
+      {holder} has the code. To try it here: {code}
     </FieldDescription>
   );
 };

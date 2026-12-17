@@ -30,7 +30,7 @@ const OldCount = ({ onCount }: { onCount: () => void }) => (
     <TriangleAlertIcon aria-hidden="true" />
     <AlertTitle>The last count is 104 days old</AlertTitle>
     <AlertDescription>
-      We sold 268 since then. The shelf may hold more or less than {lastStock}.
+      We used 268 since then. The shelf may hold more or less than {lastStock}.
     </AlertDescription>
     <AlertAction>
       <Button onClick={onCount} size="sm" variant="outline">

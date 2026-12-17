@@ -61,8 +61,8 @@ const entries: Entry[] = [
   },
   {
     kind: 'changes',
-    note: 'Every night at 2:00, before that 1:00',
-    title: 'Backup moved',
+    note: 'Backups to Leeds may run from 2:00, before that 1:00',
+    title: 'Rule 22 changed',
     when: 'Today, 8:40',
     who: 'VB',
   },
@@ -81,8 +81,8 @@ const entries: Entry[] = [
   },
   {
     kind: 'changes',
-    note: 'From port 3 to port 5',
-    title: 'Cable moved',
+    note: 'For the new server in rack B4',
+    title: 'Port 5 turned on',
     when: 'Yesterday, 16:25',
     who: 'AK',
   },

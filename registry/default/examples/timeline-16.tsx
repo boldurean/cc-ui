@@ -1,19 +1,13 @@
-'use client';
-
-import { ServerIcon } from 'lucide-react';
-import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
+import { Badge } from '@/registry/default/ui/badge';
 import {
   Card,
   CardAction,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
-import { RadioGroupPrimitive, RadioPrimitive } from '@/registry/default/ui/radio-group';
-import { SegmentedControl, SegmentedControlItem } from '@/registry/default/ui/segmented-control';
 import {
   Timeline,
   TimelineContent,
@@ -24,15 +18,22 @@ import {
   TimelineTime,
   TimelineTitle,
 } from '@/registry/default/ui/timeline';
+import { WifiIcon, WifiOffIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-const colors = {
-  azure: 'bg-azure-500/12 text-azure-700 dark:bg-azure-400/16 dark:text-azure-300',
-  jade: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
-};
-
-const Face = ({ initials, color }: { initials: string; color: keyof typeof colors }) => (
+const Anthony = () => (
   <Avatar>
-    <AvatarFallback className={colors[color]}>{initials}</AvatarFallback>
+    <AvatarFallback className="bg-azure-500/12 text-azure-700 dark:bg-azure-400/16 dark:text-azure-300">
+      AQ
+    </AvatarFallback>
+  </Avatar>
+);
+
+const Tim = () => (
+  <Avatar>
+    <AvatarFallback className="bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300">
+      TC
+    </AvatarFallback>
   </Avatar>
 );
 
@@ -40,68 +41,76 @@ type Event = {
   title: string;
   time: string;
   note?: string;
-  person?: { initials: string; color: keyof typeof colors };
+  state?: 'failed' | 'current' | 'next';
+  marker: ReactNode;
 };
 
-const anthony = { color: 'azure', initials: 'AQ' } as const;
-const tim = { color: 'jade', initials: 'TC' } as const;
-
 const events: Event[] = [
-  { time: '13:18', title: 'The switch stopped answering' },
-  { person: anthony, time: '13:20', title: 'Anthony Quane opened the ticket' },
-  { time: '13:21', title: 'A mail went to the service desk' },
-  { person: anthony, time: '13:40', title: 'Anthony Quane restarted the switch' },
-  { time: '13:46', title: 'The switch stopped answering again' },
-  { note: 'There at 15:30', person: tim, time: '14:05', title: 'Tim Collins drives to Cork' },
+  {
+    marker: <WifiOffIcon />,
+    note: 'The switch on floor 2 stopped answering',
+    state: 'failed',
+    time: '13:18',
+    title: 'The network went down',
+  },
+  {
+    marker: <Anthony />,
+    note: 'It helped for six minutes',
+    time: '13:40',
+    title: 'Anthony Quane restarted the switch',
+  },
+  {
+    marker: <WifiOffIcon />,
+    note: 'So the switch is broken and needs to be replaced',
+    state: 'failed',
+    time: '13:46',
+    title: 'The network went down again',
+  },
+  {
+    marker: <Tim />,
+    note: 'In Cork at 15:30',
+    state: 'current',
+    time: 'Since 14:05',
+    title: 'Tim Collins brings a new switch',
+  },
+  {
+    marker: <WifiIcon />,
+    state: 'next',
+    time: 'About 16:00',
+    title: 'The network is back',
+  },
 ];
 
 export function Timeline16() {
-  const [show, setShow] = useState('people');
-  const shown = events.filter(({ person }) => show === 'all' || person !== undefined);
-  const hidden = events.length - shown.length;
-
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>T-2038, switch in Cork</CardTitle>
+        <CardTitle>No network in the Cork office</CardTitle>
+        <CardDescription>18 people on floor 2 can’t work</CardDescription>
         <CardAction>
-          <SegmentedControl
-            aria-label="Show events of"
-            className="-my-1.5"
-            render={
-              <RadioGroupPrimitive onValueChange={(value) => setShow(String(value))} value={show} />
-            }
-          >
-            <SegmentedControlItem render={<RadioPrimitive.Root value="all" />}>
-              All
-            </SegmentedControlItem>
-            <SegmentedControlItem render={<RadioPrimitive.Root value="people" />}>
-              People
-            </SegmentedControlItem>
-          </SegmentedControl>
+          <Badge variant="warning">Help is on the way</Badge>
         </CardAction>
       </CardHeader>
       <CardPanel>
         <Timeline>
-          {shown.map(({ title, time, note, person }) => (
-            <TimelineItem key={title}>
-              <TimelineMarker>{person ? <Face {...person} /> : <ServerIcon />}</TimelineMarker>
+          {events.map(({ title, time, note, state, marker }) => (
+            <TimelineItem key={title} state={state}>
+              <TimelineMarker stateText={state === 'failed' ? '' : undefined}>
+                {marker}
+              </TimelineMarker>
               <TimelineContent>
                 <TimelineHeader>
                   <TimelineTitle>{title}</TimelineTitle>
                   <TimelineTime>{time}</TimelineTime>
                 </TimelineHeader>
-                {note !== undefined && <TimelineNote>{note}</TimelineNote>}
+                {note !== undefined && (
+                  <TimelineNote className="text-muted-foreground!">{note}</TimelineNote>
+                )}
               </TimelineContent>
             </TimelineItem>
           ))}
         </Timeline>
       </CardPanel>
-      <CardFooter className="min-h-12">
-        <CardDescription aria-live="polite">
-          {hidden === 0 ? 'Everything is shown' : `${hidden} automatic events are hidden`}
-        </CardDescription>
-      </CardFooter>
     </Card>
   );
 }
