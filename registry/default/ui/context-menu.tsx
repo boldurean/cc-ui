@@ -15,7 +15,12 @@ export function ContextMenuTrigger({
   ...props
 }: ContextMenuPrimitive.Trigger.Props): React.ReactElement {
   return (
-    <ContextMenuPrimitive.Trigger className={className} data-slot="context-menu-trigger" {...props}>
+    <ContextMenuPrimitive.Trigger
+      // A long press opens the menu. On a phone it would also select the text under the finger.
+      className={cn('pointer-coarse:select-none', className)}
+      data-slot="context-menu-trigger"
+      {...props}
+    >
       {children}
     </ContextMenuPrimitive.Trigger>
   );
