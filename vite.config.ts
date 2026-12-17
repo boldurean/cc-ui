@@ -6,7 +6,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
 import { defineConfig } from 'vite';
-import { fileGroups, pageExamples } from './scripts/page-examples.mjs';
+import { fileGroups, pageExamples } from './scripts/page-examples.js';
 
 const root = import.meta.dirname;
 

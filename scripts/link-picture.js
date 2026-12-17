@@ -1,6 +1,6 @@
-// Draws one picture for a shared link as SVG. Pure text in, text out: link-pictures.mjs turns it
+// Draws one picture for a shared link as SVG. Pure text in, text out: link-pictures.js turns it
 // into a PNG.
-import { stamps } from './link-stamps.mjs';
+import { stamps } from './link-stamps.js';
 
 const cobalt = '#0D21A0';
 const grounds = {

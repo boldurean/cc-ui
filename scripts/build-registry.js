@@ -1,7 +1,7 @@
 // Joins registry/items/*.json into registry.json, so parallel branches never edit one shared file.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { themeFields } from './registry-theme.mjs';
-import { installItem } from './skill-index.mjs';
+import { themeFields } from './registry-theme.js';
+import { installItem } from './skill-index.js';
 
 const itemsDir = new URL('../registry/items/', import.meta.url);
 const typeOrder = {

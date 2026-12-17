@@ -7,7 +7,7 @@ import {
   foundationsIndex,
   frontmatter,
   installItem,
-} from './skill-index.mjs';
+} from './skill-index.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');

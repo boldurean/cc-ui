@@ -15,9 +15,9 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",
-    "registry:build": "node scripts/build-registry.mjs && node scripts/build-skill.mjs && node scripts/build-changelog.mjs && oxfmt registry.json skills content/docs/changelog.mdx src/lib/changes.json && shadcn build",
+    "registry:build": "node scripts/build-registry.js && node scripts/build-skill.js && node scripts/build-changelog.js && oxfmt registry.json skills content/docs/changelog.mdx src/lib/changes.json && shadcn build",
     "scene-widths": "node scripts/scene-widths.js",
-    "link-pictures": "node scripts/link-pictures.mjs",
+    "link-pictures": "node scripts/link-pictures.js",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
   },
   "dependencies": {

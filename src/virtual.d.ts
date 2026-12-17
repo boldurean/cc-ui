@@ -1,6 +1,6 @@
 type PageExample = { component: import('react').ComponentType; code: string };
 
-// Built by scripts/page-examples.mjs.
+// Built by scripts/page-examples.js.
 declare module 'virtual:page-examples' {
   /** Loads the examples that live with a page, all in one file. */
   export const loaders: Record<string, () => Promise<{ examples: Record<string, PageExample> }>>;

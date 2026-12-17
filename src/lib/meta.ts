@@ -67,7 +67,7 @@ const imageSize = [
 
 type Share = { title: string; description: string; path: string };
 
-// A component has a picture of its own for shared links, drawn by scripts/link-pictures.mjs. Every
+// A component has a picture of its own for shared links, drawn by scripts/link-pictures.js. Every
 // other page keeps the one of the site.
 export const pictureMeta = (component: { slug: string; title: string }) => {
   const picture = `${site.url}/og/${component.slug}.png`;

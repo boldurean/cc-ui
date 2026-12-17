@@ -2,8 +2,8 @@
 // of all changes, which the sidebar compares with what a reader has seen. The registry build runs it,
 // so CI fails when the committed files are stale.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { changeIds, changeRows, changelogPage } from './changelog.mjs';
-import { frontmatter } from './skill-index.mjs';
+import { changeIds, changeRows, changelogPage } from './changelog.js';
+import { frontmatter } from './skill-index.js';
 
 const docsDir = new URL('../content/docs/', import.meta.url);
 const files = (await readdir(docsDir)).filter(
