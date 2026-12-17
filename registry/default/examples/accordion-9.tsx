@@ -84,7 +84,10 @@ const Face = ({ who }: { who: Initials }) => (
 
 // The names are read out when the section opens, so the faces stay silent.
 const Faces = ({ members }: { members: Member[] }) => (
-  <span aria-hidden="true" className="ms-auto flex gap-1 group-data-panel-open:invisible">
+  <span
+    aria-hidden="true"
+    className="ms-auto flex gap-1 group-data-panel-open:invisible @max-2xs:*:hidden"
+  >
     {members.slice(0, facesShown).map(({ who }) => (
       <Face key={who} who={who} />
     ))}

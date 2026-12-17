@@ -37,7 +37,7 @@ jobs:
   build:
     name: build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,3 +54,6 @@ jobs:
       # cf build is the same build deploy.yml publishes, with the Cloudflare Build Output.
       - name: Build the site
         run: pnpm exec cf build
+      # Every scene, from 320 to 2560 px, in the Chrome the runner already has.
+      - name: No scene sticks out of its card
+        run: pnpm scene-widths

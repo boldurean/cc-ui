@@ -53,7 +53,7 @@ export function Calendar19() {
       <CardPanel className="flex flex-col gap-4 @max-2xs:px-4">
         <div>
           <Calendar
-            className="mx-auto w-full max-w-84 [--cell-size:--spacing(8.5)]"
+            className="mx-auto w-full max-w-84 [--cell-size:min(--spacing(8.5),calc((100cqw-2rem)/7))]"
             classNames={{
               day: 'h-[calc(var(--cell-size)+--spacing(1))] w-auto py-0.5',
               day_button: 'w-full',

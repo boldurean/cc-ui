@@ -59,7 +59,7 @@ export function Table20() {
   const active = filterNamesInOrder.filter((name) => filters[name] !== undefined);
 
   return (
-    <Frame className="w-full max-w-2xl">
+    <Frame className="@container w-full max-w-2xl">
       <FrameHeader className="h-12 flex-row items-center gap-1.5 px-2 py-0">
         {active.map((name) => (
           <Button
@@ -68,7 +68,9 @@ export function Table20() {
             size="sm"
             variant="outline"
           >
-            <span className="font-normal text-muted-foreground">{filterNames[name]}</span>
+            <span className="font-normal text-muted-foreground @max-2xs:sr-only">
+              {filterNames[name]}
+            </span>
             {filters[name]}
             <XIcon aria-label="Remove" />
           </Button>

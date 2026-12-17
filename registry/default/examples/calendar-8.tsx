@@ -78,7 +78,7 @@ export function Calendar8() {
     <Card className="@container w-full max-w-2xl">
       <CardPanel className="grid grid-cols-2 p-0 @max-xl:grid-cols-1">
         <Calendar
-          className="w-full p-4 ps-5 [--cell-size:--spacing(8.5)] @max-xl:p-3"
+          className="w-full p-4 ps-5 [--cell-size:min(--spacing(8.5),calc((100cqw-2rem)/7))] @max-xl:p-3"
           classNames={{
             day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
             day_button: 'mx-auto',

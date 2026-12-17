@@ -60,7 +60,7 @@ export function Calendar11() {
     <Card className="@container w-full max-w-md">
       <CardPanel className="p-5 @max-sm:p-3">
         <Calendar
-          className="w-full [--cell-size:--spacing(8.5)]"
+          className="w-full [--cell-size:min(--spacing(8.5),calc((100cqw-2rem)/7))]"
           classNames={{
             day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5 sm:h-12',
             day_button: 'mx-auto flex-col text-sm sm:size-11 sm:gap-1',
