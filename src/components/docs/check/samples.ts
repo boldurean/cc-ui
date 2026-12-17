@@ -5,10 +5,10 @@ const laptop = `<Card>
   <CardHeader>
     <CardTitle>Add a laptop</CardTitle>
   </CardHeader>
-  <CardContent>
+  <CardPanel>
     <Input placeholder="Serial number" />
     <Input placeholder="Who gets it" />
-  </CardContent>
+  </CardPanel>
   <CardFooter>
     <Button variant="outline">Cancel</Button>
     <Button>Submit</Button>
@@ -18,13 +18,13 @@ const laptop = `<Card>
 const tooltip = `<Frame>
   <Button>Save draft</Button>
   <Tooltip>
-    <TooltipTrigger asChild>
-      <Button disabled>Send order</Button>
+    <TooltipTrigger render={<Button disabled />}>
+      Send order
     </TooltipTrigger>
-    <TooltipContent>Add a laptop first</TooltipContent>
+    <TooltipPopup>Add a laptop first</TooltipPopup>
   </Tooltip>
   <Button size="icon" variant="ghost">
-    <Printer />
+    <PrinterIcon />
   </Button>
 </Frame>`;
 

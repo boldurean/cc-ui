@@ -138,7 +138,7 @@ export const WatchExample = () => {
   const guideline = advice[(step ?? steps.at(-1))?.rule ?? ''];
 
   return (
-    <div ref={box} className="my-6">
+    <div ref={box} className="my-6 [--code-height:--spacing(109)]">
       <Stage
         bar={<ExampleBar {...example} />}
         code={
