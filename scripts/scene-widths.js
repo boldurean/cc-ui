@@ -75,9 +75,31 @@ const faultsAt = async (page, count) => {
 const inTurn = (items, work) =>
   items.reduce(async (done, item) => [...(await done), await work(item)], Promise.resolve([]));
 
+// Runs in the browser. A scene is there once its example shows, or once the dialog in its window is
+// open. The page of Dialog has nineteen windows, each a page of its own.
+const everySceneIsThere = () => {
+  const scenes = [...document.querySelectorAll('article[id]')];
+  const isThere = (scene) =>
+    scene.querySelector('[data-slot=preview]') !== null ||
+    !!scene
+      .querySelector('iframe')
+      ?.contentDocument?.querySelector('[role=dialog], [role=alertdialog]');
+  return scenes.length > 0 && scenes.every(isThere);
+};
+
+// A runner on GitHub is several times slower than a laptop. A scene that never comes is not an
+// error here: the check itself names it.
+const patience = 120_000;
+
 const checkComponent = async (browser, url, component) => {
   const page = await browser.newPage({ viewport: { width: 1440, height } });
-  await page.goto(`${url}/docs/scenes/${component}`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/docs/scenes/${component}`, {
+    waitUntil: 'domcontentloaded',
+    timeout: patience,
+  });
+  await page
+    .waitForFunction(everySceneIsThere, undefined, { polling: 250, timeout: patience })
+    .catch(() => undefined);
   const count = await page.locator('article[id]').count();
   const answers = await inTurn(widths, async (width) => {
     await page.setViewportSize({ width, height });
@@ -119,6 +141,11 @@ const run = async () => {
 await run()
   .catch((error) => {
     process.stderr.write(`Scene widths: ${error.message}\n`);
+    // On GitHub this puts the reason on the page of the pull request, so nobody has to dig for it.
+    if (process.env.GITHUB_ACTIONS)
+      process.stdout.write(
+        `::error title=Scene widths::${error.message.slice(0, 3000).replaceAll('%', '%25').replaceAll('\n', '%0A')}\n`
+      );
     process.exitCode = 1;
   })
   .finally(server.stop);
