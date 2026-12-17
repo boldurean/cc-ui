@@ -1,0 +1,14 @@
+{
+  "name": "description-list",
+  "type": "registry:ui",
+  "title": "Description list",
+  "description": "A description list shows the facts about one thing, each with its name.",
+  "dependencies": ["class-variance-authority", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/description-list.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

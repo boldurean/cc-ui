@@ -117,6 +117,16 @@ export const stamps = {
     rect('line', 198, 28, 16, 16, 5) +
     rect('plate', 96, 62, 128, 92, 13) +
     month(110, 76, 12, 18, 6, 4, 8),
+  'description-list': each(
+    [
+      [52, 92],
+      [70, 64],
+      [44, 104],
+      [60, 78],
+    ],
+    ([label, value], index) =>
+      bar('soft', 24, 38 + index * 28, label) + bar('strong', 112, 38 + index * 28, value)
+  ),
   dialog:
     rect('plate', 44, 28, 160, 112, 16) +
     bar('key', 60, 44, 70) +

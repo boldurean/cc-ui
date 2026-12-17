@@ -695,6 +695,21 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/context-menu.md"
     },
     {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "A description list shows the facts about one thing, each with its name.",
+      "dependencies": ["class-variance-authority", "cn"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/description-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/description-list.md"
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -1395,6 +1410,7 @@
         "https://cc-ui.dev/r/combobox.json",
         "https://cc-ui.dev/r/command.json",
         "https://cc-ui.dev/r/context-menu.json",
+        "https://cc-ui.dev/r/description-list.json",
         "https://cc-ui.dev/r/dialog.json",
         "https://cc-ui.dev/r/drawer.json",
         "https://cc-ui.dev/r/empty.json",
