@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { breadcrumbs, componentDescription, componentTitle, movedHostUrl } from '@/lib/meta';
+import {
+  breadcrumbs,
+  componentDescription,
+  componentShare,
+  componentTitle,
+  movedHostUrl,
+  pictureMeta,
+  shareMeta,
+} from '@/lib/meta';
 
 describe('movedHostUrl', () => {
   it('sends an old address to the same page on cc-ui.dev', () => {
@@ -24,10 +32,24 @@ describe('what a search result shows for a component', () => {
     inScenes: false,
   };
 
-  it('names the component first and then what people build with', () => {
-    expect(componentTitle(guide)).toBe('Date picker for React and Tailwind – CC UI');
-    expect(componentTitle({ ...guide, inScenes: true })).toBe(
-      'Date picker examples for React and Tailwind – CC UI'
+  it('says what people build with in a search result', () => {
+    expect(componentTitle(guide)).toBe('React Date picker component – CC UI');
+    expect(componentTitle({ ...guide, inScenes: true })).toBe('React Date picker examples – CC UI');
+    expect(componentDescription(guide)).toContain('React and Tailwind CSS');
+  });
+
+  it('keeps the plain name in a shared link', () => {
+    const share = componentShare(guide);
+    expect(share).toEqual({ title: 'Date picker – CC UI', description: guide.description });
+    const tags = shareMeta({ title: 'For search', description: 'For search', path: '/', share });
+    expect(tags).toContainEqual({ title: 'For search' });
+    expect(tags).toContainEqual({ property: 'og:title', content: 'Date picker – CC UI' });
+    expect(tags).toContainEqual({ name: 'twitter:title', content: 'Date picker – CC UI' });
+  });
+
+  it('gives the picture an address of its own for each version', () => {
+    expect(pictureMeta({ slug: 'alert', title: 'Alert' }).at(0)?.content).toMatch(
+      /\/og\/alert\.png\?v=\d+$/
     );
   });
 
