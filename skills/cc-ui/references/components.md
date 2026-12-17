@@ -138,6 +138,14 @@ A date picker opens a calendar from a button, so a form field stays one line tal
 
 - Docs: https://cc-ui.dev/docs/date-picker.md
 
+## Description list
+
+A description list shows the facts about one thing, each with its name.
+
+- Docs: https://cc-ui.dev/docs/description-list.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/description-list.json`
+- Import: `import { DescriptionList, DescriptionItem, DescriptionLabel, DescriptionValue, DescriptionNote } from '@/components/ui/description-list'`
+
 ## Dialog
 
 A dialog opens a short task over the page and returns people to it when they finish.

@@ -1,0 +1,263 @@
+---
+title: Description list
+description: A description list shows the facts about one thing, each with its name.
+---
+
+import {
+  DescriptionItem,
+  DescriptionLabel,
+  DescriptionList,
+  DescriptionValue,
+} from '../../registry/default/ui/description-list';
+
+<Example name="description-list-1" />
+
+People meet a description list wherever they open one thing to read about it: an order, a server, a person, a receipt. It is made of three parts.
+
+- **Item.** One fact, on a row of its own.
+- **Label.** The name of the fact. It is quiet, since people read it once and then know it.
+- **Value.** The answer. It has the full ink, because it is what people look for.
+
+## Best practices
+
+**Use it for one thing.** A description list is about a single order or a single server. Several of them, with the same facts to compare, belong in a [table](/docs/table).
+
+**Put the question people ask first at the top.** When does it arrive, before who typed it in. The order of a database is not the order of a reader.
+
+**Keep a fact that has no value.** An empty row says that nobody knows yet. A row that is gone looks like a mistake, and people search for it. The component shows a dash by itself.
+
+**Show a few facts, and the rest on demand.** Five to seven answer most questions. More of them go into groups with headings, or behind Show all.
+
+**Let people act on the fact itself.** Change, Copy and Add stand at the end of their own row, so nobody has to look for the form that holds it.
+
+## Content
+
+**One or two words for a label.** Supplier, Arrives, Delivery to. No colon, the two columns already say what belongs together.
+
+<DoDont>
+  <Dont>
+    <DescriptionList className="w-full">
+      <DescriptionItem>
+        <DescriptionLabel>Expected delivery date:</DescriptionLabel>
+        <DescriptionValue>2026-12-17T00:00</DescriptionValue>
+      </DescriptionItem>
+      <DescriptionItem>
+        <DescriptionLabel>Supplier name:</DescriptionLabel>
+        <DescriptionValue>HARTMANN</DescriptionValue>
+      </DescriptionItem>
+    </DescriptionList>
+  </Dont>
+  <Do>
+    <DescriptionList className="w-full">
+      <DescriptionItem>
+        <DescriptionLabel>Arrives</DescriptionLabel>
+        <DescriptionValue>Thursday 17 December</DescriptionValue>
+      </DescriptionItem>
+      <DescriptionItem>
+        <DescriptionLabel>Supplier</DescriptionLabel>
+        <DescriptionValue>Hartmann</DescriptionValue>
+      </DescriptionItem>
+    </DescriptionList>
+  </Do>
+</DoDont>
+
+**Write the value for people.** Thursday 17 December, not a timestamp. 31 of 48, not 0.645.
+
+**Never write N/A.** It can mean unknown, not needed or forgotten. Leave the value out for a dash, or say what is true, such as Not needed.
+
+## Variants
+
+- **Aside.** The value stands next to its label. The one to start with, for a page or a card about one thing.
+- **Between.** The value stands at the far end. For amounts that add up, and for a phone.
+- **Stacked.** The label stands over its value, in columns. For many short facts, such as the parts of a server.
+
+## Behavior
+
+**It fits its own place, not the window.** In a narrow panel the aside layout puts each value under its label. The columns of the stacked layout become fewer.
+
+**Long values wrap.** Nothing is cut off, because the end of a serial number is what tells two of them apart.
+
+**A screen reader hears pairs.** It is a real `<dl>`, so each value is read with its label. In place of the dash it says None.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Row', description: '40 px high with one line, and a hairline between two rows.' },
+    {
+      name: 'Label',
+      description:
+        '14 px in the quiet gray. 136 px wide in the aside layout, and never more than 40%.',
+    },
+    { name: 'Value', description: '14 px medium, in the full ink.' },
+    { name: 'Total', description: '16 px bold, with its label in semibold.' },
+    { name: 'Stacked', description: 'Columns from 120 px, 16 px apart.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the description list, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="description-list" dependencies={['class-variance-authority', 'cn']} />
+
+## Usage
+
+Import the parts. Pass the value as it is. When it is `undefined`, `null` or an empty string, the row shows a dash.
+
+<Snippet name="description-list-usage" title="order-facts.tsx" highlight={[18]} />
+
+## Anatomy
+
+A description list renders a `<dl>`. Each fact is a `<div>` with a `<dt>` and a `<dd>`. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'dl',
+    slot: 'description-list',
+    children: [
+      {
+        tag: 'div',
+        slot: 'description-item',
+        children: [
+          { tag: 'dt', slot: 'description-label' },
+          {
+            tag: 'dd',
+            slot: 'description-value',
+            children: [
+              {
+                tag: 'div',
+                slot: 'description-content',
+                children: [{ tag: 'span', slot: 'description-note' }],
+              },
+              { tag: 'div', slot: 'description-action' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+## API reference
+
+### DescriptionList
+
+The root, on a `<dl>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'layout',
+      type: "'aside' | 'between' | 'stacked'",
+      default: "'aside'",
+      description: 'Where the value stands: next to its label, at the far end, or under it.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description:
+        'Extra classes. Set --label-width to change the lane of the labels in the aside layout.',
+    },
+  ]}
+/>
+
+### DescriptionItem
+
+One fact, on a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'total',
+      type: 'boolean',
+      default: 'false',
+      description: 'Makes the row the sum of the ones above it.',
+    },
+  ]}
+/>
+
+### DescriptionLabel
+
+The name of the fact, on a `<dt>`.
+
+### DescriptionValue
+
+The answer, on a `<dd>`. Without children it shows a dash.
+
+<PropsTable
+  rows={[
+    {
+      name: 'action',
+      type: 'ReactNode',
+      description: 'Stands at the end of the row: a small button, such as Change or Copy.',
+    },
+    {
+      name: 'emptyText',
+      type: 'string',
+      default: "'None'",
+      description: 'What a screen reader says in place of the dash. Write it in your language.',
+    },
+  ]}
+/>
+
+### DescriptionNote
+
+A quiet second line inside the value.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-layout', description: 'On the list: aside, between or stacked.' },
+    { name: 'data-total', description: 'On an item that is the sum.' },
+    { name: 'data-missing', description: 'On a value that shows a dash.' },
+  ]}
+/>
+
+## Examples
+
+### Stacked
+
+Short facts in columns.
+
+<Example name="description-list-2" />
+
+### Between, with a total
+
+The amounts stand under each other, and `total` marks the sum.
+
+<Example name="description-list-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Table', href: '/docs/table' },
+        { label: 'Card', href: '/docs/card' },
+        { label: 'Skeleton', href: '/docs/skeleton' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'New. The facts about one thing in three layouts, with sixteen scenes from real work.',
+      pr: 77,
+      notify: true,
+    },
+  ]}
+/>

@@ -249,7 +249,7 @@ export const CheckYourScreen = () => {
           isEmpty ? (
             <Samples onPick={(sample) => put(sample.code)} />
           ) : (
-            <output className="block h-102 @max-3xl:h-auto @max-3xl:max-h-102">
+            <output className="block h-102 @max-3xl:h-auto">
               <ScrollArea scrollFade>
                 <Verdict outcome={outcome} findings={findings} picked={picked} onPick={pick} />
               </ScrollArea>
