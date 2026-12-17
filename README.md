@@ -57,4 +57,4 @@ Report a bug or ask for a component in the [issues](https://github.com/boldurean
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Some components adapt code that others released under the MIT license. Their notices are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE). [Third-party notices](THIRD-PARTY-NOTICES.md).

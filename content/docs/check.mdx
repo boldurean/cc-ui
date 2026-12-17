@@ -1,0 +1,41 @@
+---
+title: Check your screen
+description: Paste the code of a screen. See what trips people up, the rule behind it, and the fix.
+---
+
+<CheckYourScreen />
+
+## Watch one get fixed
+
+A dialog with six faults loses them one by one. On the right is the screen the code draws, and what a screen reader says about it.
+
+<WatchExample />
+
+## What it reads
+
+Screens built with [shadcn/ui](https://ui.shadcn.com) or CC UI. A whole file works, and so do a few elements from the middle of one. It knows the components by their names, such as `Button`, `DialogContent` or `DialogPopup`.
+
+It asks the same eight [lint rules](/docs/lint) that check every example on this site. They look at how the parts are used, such as a dialog without a title or a button that says only “Yes”.
+
+## What it can't tell
+
+Code says nothing about how a screen feels. Whether the words are clear, the order makes sense and the page stays calm, only people can tell. When a rule can't be sure, it says nothing.
+
+## Check every screen
+
+Add the [lint rules](/docs/lint) to your project, and the same checks run in your editor and before every change goes live. An agent that writes your screens can run them too.
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'New. Paste the code of a screen built with shadcn/ui or CC UI, and see what trips people up.',
+      pr: 72,
+      notify: true,
+    },
+  ]}
+/>

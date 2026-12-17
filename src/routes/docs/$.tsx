@@ -4,7 +4,7 @@ import { useFumadocsLoader } from 'fumadocs-core/source/client';
 import { type ReactNode, Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
 import { preloadExamples, sceneCount } from '@/components/docs/kit/sources';
-import { Hero, PageBar, pageColumn, Toc, Views } from '@/components/docs/page';
+import { Hero, PageBar, pageColumn, Toc, ToolHero, Views } from '@/components/docs/page';
 import { preloadDrawing } from '@/drawings/load';
 import { cn } from 'cn';
 import { PageEnd } from '@/components/docs/page-end';
@@ -73,7 +73,12 @@ type ContentProps = {
   end?: ReactNode;
 };
 
-const Guide = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
+// A page that is a tool takes the whole column, and keeps its text at a width people can read.
+const toolPages = new Set(['check']);
+const toolClass = 'max-w-none [&>:is(p,ul,h2)]:max-w-185';
+
+const Guide = ({ path, slug, end }: Pick<ContentProps, 'path' | 'slug' | 'end'>) => {
+  const isTool = toolPages.has(slug);
   const page = pageAt(path);
   const { toc } = use(page.load());
   const MDX = page.body;
@@ -81,11 +86,16 @@ const Guide = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
   return (
     <div className={cn(pageColumn, 'flex gap-12')}>
       {/* A name such as segmentedControlIndicatorSurfaceClassName is longer than a phone is wide. */}
-      <article className="max-w-185 min-w-0 flex-1 wrap-break-word text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0">
+      <article
+        className={cn(
+          'max-w-185 min-w-0 flex-1 wrap-break-word text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0',
+          isTool && toolClass
+        )}
+      >
         <MDX components={useMDXComponents()} />
         {end}
       </article>
-      <Toc toc={toc} />
+      {isTool ? null : <Toc toc={toc} />}
     </div>
   );
 };
@@ -109,12 +119,16 @@ const Content = (props: ContentProps) => {
   return (
     <div className="flex flex-col gap-2">
       <PageBar section={section} title={title} markdownUrl={markdownUrl} />
-      <Hero slug={slug} title={title} description={description} />
+      {toolPages.has(slug) ? (
+        <ToolHero title={title} description={description} />
+      ) : (
+        <Hero slug={slug} title={title} description={description} />
+      )}
       {scenes > 0 ? (
         <Views component={slug} title={title} scenes={scenes} inScenes={inScenes} />
       ) : null}
       <div className="px-3 pt-6 pb-8 lg:pr-8 lg:pl-10">
-        <Body path={path} end={end} />
+        <Body path={path} slug={slug} end={end} />
       </div>
     </div>
   );

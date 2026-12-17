@@ -13,6 +13,7 @@ import {
   AliasesTable,
   AnchoredToastProvider,
   Checks,
+  CheckYourScreen,
   Choice,
   Choices,
   GuidelineSwitch,
@@ -23,6 +24,7 @@ import {
   Scenes,
   Task,
   ToastProvider,
+  WatchExample,
 } from '@/components/docs/kit/page-parts';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
 import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
@@ -193,6 +195,8 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Roles,
     GuidelineSwitch,
     Checks,
+    CheckYourScreen,
+    WatchExample,
     Choices,
     Choice,
     LastVisit,

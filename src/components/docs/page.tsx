@@ -111,21 +111,36 @@ const Art = ({ slug }: { slug: string }) => {
 
 type HeroProps = { slug: string; title: ReactNode; description?: ReactNode };
 
+const HeroWords = ({ title, description }: Omit<HeroProps, 'slug'>) => (
+  <>
+    <h1 className="text-4xl leading-10 font-bold tracking-[-0.01em] text-foreground lg:text-5xl lg:leading-[52px]">
+      {title}
+    </h1>
+    {description ? (
+      <p className="text-base leading-6 text-muted-foreground lg:text-lg lg:leading-[26px]">
+        {description}
+      </p>
+    ) : null}
+  </>
+);
+
+/** The header of a page that is a tool: only the words, so the tool itself starts high up. */
+export const ToolHero = (words: Omit<HeroProps, 'slug'>) => (
+  <header className="px-3 pt-6 lg:pt-10 lg:pr-8 lg:pl-10">
+    <div className={cn(pageColumn, 'flex flex-col gap-3')}>
+      <HeroWords {...words} />
+    </div>
+  </header>
+);
+
 /** The header sits on the page itself: the name in ink, and the component drawn beside it in its
  *  own colors (owner, 15 December 2026, Paper boards "Docs header · A Color in the drawing"). */
 export const Hero = ({ slug, title, description }: HeroProps) => (
   <header className="px-3 pt-4 lg:flex lg:min-h-64 lg:items-center lg:pr-8 lg:pl-10">
     <div className={cn(pageColumn, 'flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12')}>
       {/* In a narrow window the drawing gives way first, so a long title keeps its words whole. */}
-      <div className="flex flex-1 flex-col gap-3 lg:min-w-80">
-        <h1 className="text-4xl leading-10 font-bold tracking-[-0.01em] text-foreground lg:text-5xl lg:leading-[52px]">
-          {title}
-        </h1>
-        {description ? (
-          <p className="max-w-md text-base leading-6 text-muted-foreground lg:text-lg lg:leading-[26px]">
-            {description}
-          </p>
-        ) : null}
+      <div className="flex flex-1 flex-col gap-3 lg:min-w-80 [&>p]:max-w-md">
+        <HeroWords title={title} description={description} />
       </div>
       {/* The small drawing also stands in wherever the large one would shrink past reading. */}
       <div className="@container flex w-full max-w-[480px] lg:min-w-0 lg:justify-end">
