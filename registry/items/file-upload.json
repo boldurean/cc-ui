@@ -1,0 +1,14 @@
+{
+  "name": "file-upload",
+  "type": "registry:ui",
+  "title": "File upload",
+  "description": "A file upload takes files from people, shows how far each one is, and says what to do when one fails.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/button", "@cc/files", "@cc/progress"],
+  "files": [
+    {
+      "path": "registry/default/ui/file-upload.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

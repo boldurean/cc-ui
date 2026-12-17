@@ -135,6 +135,15 @@ export const stamps = {
   fieldset:
     bar('strong', 24, 32, 90) +
     each([54, 100], (y) => rect('plate', 24, y, 94, 36, 11) + rect('plate', 130, y, 94, 36, 11)),
+  'file-upload':
+    each(
+      [-1, 1],
+      (side) =>
+        `<g transform="rotate(${side * 12} ${124 + side * 36} 78)">${rect('soft', 98 + side * 36, 46, 52, 66, 10)}</g>`
+    ) +
+    rect('strong', 95, 38, 58, 78, 12) +
+    stroke('inside', 'M124 92v-30M111 75l13 -13l13 13', 6) +
+    bar('soft', 64, 134, 120),
   form:
     rect('plate', 24, 26, 200, 34, 11) +
     rect('plate', 24, 70, 200, 34, 11) +

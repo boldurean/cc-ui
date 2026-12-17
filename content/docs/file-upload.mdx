@@ -1,0 +1,467 @@
+---
+title: File upload
+description: A file upload takes files from people, shows how far each one is, and says what to do when one fails.
+---
+
+import {
+  FileUpload,
+  FileUploadArea,
+  FileUploadDescription,
+  FileUploadHeader,
+  FileUploadItem,
+  FileUploadItemContent,
+  FileUploadItemIcon,
+  FileUploadItemName,
+  FileUploadItemNote,
+  FileUploadList,
+  FileUploadPapers,
+  FileUploadTitle,
+  FileUploadTrigger,
+} from '../../registry/default/ui/file-upload';
+
+<Example name="file-upload-1" />
+
+People meet a file upload when an app needs something they already have, such as a delivery note, a photo of a broken disk or a list of parts. A file upload is made of four parts.
+
+- **Area.** The place people drop a file on. A press anywhere on it opens the file picker too.
+- **Papers.** Three sheets in one pile. They open when the area appears, spread like a fan while a file is held over it, and gather once when it is taken.
+- **Button.** For everyone who does not drag: people on a phone, with a keyboard or with a screen reader.
+- **List.** The files that came in. Each one has a name, a note, and a bar while it is on its way.
+
+The file upload checks the files and hands them to you. Sending them to a server is up to your app.
+
+## Best practices
+
+**Say what fits before people try.** The kind of file and the largest size stand in the area, so nobody picks a video first and reads about photos after.
+
+**Always keep the button.** Nobody can drag a file on a phone, and dragging is hard with a keyboard or a shaking hand. The area is the short way, and the button is the one that works for all.
+
+**Keep a file that failed.** It stays in the list with its reason and a way to try again. A file that vanishes makes people wonder whether it was sent.
+
+**Let the good files through.** When one of five does not fit, take the other four. Asking people to pick all of them again costs more than the mistake did.
+
+**Ask for a file only when you need one.** If the app can read the number from a text field, a field is quicker. If people have the list in another window, let them paste it.
+
+**Keep the area small in a long form.** The [compact](#compact) one is as high as two lines of text, and fits under a label like any other field.
+
+## Content
+
+**Name the thing, not the act.** Drop the note here tells people which file. Upload is a word from the server's side.
+
+<DoDont>
+  <Dont>
+    <FileUpload className="w-full">
+      <FileUploadArea>
+        <FileUploadPapers />
+        <FileUploadHeader>
+          <FileUploadTitle>Upload file(s)</FileUploadTitle>
+        </FileUploadHeader>
+        <FileUploadTrigger>Browse</FileUploadTrigger>
+      </FileUploadArea>
+    </FileUpload>
+  </Dont>
+  <Do>
+    <FileUpload className="w-full">
+      <FileUploadArea>
+        <FileUploadPapers />
+        <FileUploadHeader>
+          <FileUploadTitle>Drop photos here</FileUploadTitle>
+          <FileUploadDescription>JPG or PNG, up to 10 MB</FileUploadDescription>
+        </FileUploadHeader>
+        <FileUploadTrigger>Choose photos</FileUploadTrigger>
+      </FileUploadArea>
+    </FileUpload>
+  </Do>
+</DoDont>
+
+**Say what went wrong and what fits.** 14 MB is too much, 10 MB is the most. Both numbers stand there, so people know what to look for.
+
+<DoDont>
+  <Dont>
+    <FileUploadList className="w-full">
+      <FileUploadItem state="failed">
+        <FileUploadItemIcon name="Label.png" />
+        <FileUploadItemContent>
+          <FileUploadItemName>Label, box 3.png</FileUploadItemName>
+          <FileUploadItemNote>Error: invalid file</FileUploadItemNote>
+        </FileUploadItemContent>
+      </FileUploadItem>
+    </FileUploadList>
+  </Dont>
+  <Do>
+    <FileUploadList className="w-full">
+      <FileUploadItem state="failed">
+        <FileUploadItemIcon name="Label.png" />
+        <FileUploadItemContent>
+          <FileUploadItemName>Label, box 3.png</FileUploadItemName>
+          <FileUploadItemNote>14 MB is too much. 10 MB is the most.</FileUploadItemNote>
+        </FileUploadItemContent>
+      </FileUploadItem>
+    </FileUploadList>
+  </Do>
+</DoDont>
+
+**Write sizes the way people read them.** 840 KB and 1.2 MB, never 1240000 bytes. `fileSize` does it for you, in the language you pass.
+
+## Variants
+
+- **Default.** A large area for a page or a card that is about files.
+- **Compact.** One row, for one file among other fields.
+- **Bare.** No look of its own. It lies around a card or a page, so a file can land anywhere on it. `FileUploadOverlay` covers it while a file is held over it.
+
+## Behavior
+
+**Show that the area is awake.** While a file is held over it, the edge turns Cobalt, the sheets open and the title says what letting go will do.
+
+**A file next to the area does no harm.** A browser opens a file that is dropped on the page, and everything people typed is gone. While a file upload is on the page, such a drop does nothing.
+
+**The same file can come twice.** People fix a list and pick it again under the same name. It is taken as a new one.
+
+**The camera is one press away.** On a phone, a button with `capture` opens the camera instead of the photos.
+
+**Less motion for those who ask for it.** With reduced motion the sheets change their place at once and never gather.
+
+**Say it to a screen reader too.** After each drop or pick it hears how many files were added and how many did not fit. In a [field](/docs/field) the button is read with its label, such as Delivery note, Choose file.
+
+<Callout tone="developer">
+  The check in the browser helps people, and it does not protect your server. Check the type and the
+  size there again.
+</Callout>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Area',
+      description: 'Dashed edge, 14 px corners, 24 px inside. Compact is 56 px high.',
+    },
+    {
+      name: 'Papers',
+      description: 'Move in 300 ms, and gather in 500 ms when a file is taken.',
+    },
+    { name: 'File', description: '56 px high, with a 36 px tile. A hairline between two files.' },
+    {
+      name: 'Tile',
+      description:
+        'The ending of the name, in a color for its kind: PDF, sheet, text, picture, archive or other. A picture shows itself.',
+    },
+    { name: 'Bar', description: '4 px high, Cobalt.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the file upload, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="file-upload" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Import the parts. `accept`, `maxSize` and `maxFiles` say what fits. `onFilesAdd` gets the files that do, and after them the ones that do not, each with a `reason`.
+
+<Snippet name="file-upload-usage" title="order-files.tsx" highlight={[14]} />
+
+The list is yours. Keep the files in your own state, and write the progress of your request into `FileUploadItemProgress`. The [first example](#file-upload) shows all of it together.
+
+## Anatomy
+
+A file upload renders a `<div>` with the area and the list inside. The file input is hidden, and the button opens it. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'file-upload',
+    children: [
+      {
+        tag: 'div',
+        slot: 'file-upload-area',
+        children: [
+          { tag: 'svg', slot: 'file-upload-papers' },
+          {
+            tag: 'div',
+            slot: 'file-upload-header',
+            children: [
+              { tag: 'div', slot: 'file-upload-title' },
+              { tag: 'div', slot: 'file-upload-description' },
+            ],
+          },
+          { tag: 'button', slot: 'file-upload-trigger' },
+        ],
+      },
+      {
+        tag: 'ul',
+        slot: 'file-upload-list',
+        children: [
+          {
+            tag: 'li',
+            slot: 'file-upload-item',
+            children: [
+              { tag: 'span', slot: 'file-upload-item-icon' },
+              {
+                tag: 'div',
+                slot: 'file-upload-item-content',
+                children: [
+                  { tag: 'span', slot: 'file-upload-item-name' },
+                  { tag: 'div', slot: 'file-upload-item-progress' },
+                  { tag: 'span', slot: 'file-upload-item-note' },
+                ],
+              },
+              { tag: 'button', slot: 'file-upload-item-remove' },
+            ],
+          },
+        ],
+      },
+      { tag: 'input', slot: 'file-upload-input', note: 'hidden' },
+      { tag: 'output', slot: 'file-upload-status', note: 'for screen readers' },
+    ],
+  }}
+/>
+
+## API reference
+
+### FileUpload
+
+The root. It holds the rules and the hidden file input, and takes every prop of a `<div>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'onFilesAdd',
+      type: '(files: File[], refused: RefusedFile[]) => void',
+      description:
+        'Gets the files that fit, and the others with their reason: type, size, count or folder.',
+    },
+    {
+      name: 'accept',
+      type: 'string',
+      description: 'What fits, in the words of the accept attribute: .pdf, image/* or image/png.',
+    },
+    { name: 'maxSize', type: 'number', description: 'The most bytes one file may have.' },
+    {
+      name: 'maxFiles',
+      type: 'number',
+      description: 'How many files still fit. Pass what is left, such as 6 - photos.length.',
+    },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description: 'Takes more than one file at a time.',
+    },
+    {
+      name: 'folder',
+      type: 'boolean',
+      default: 'false',
+      description: 'Takes a whole folder, with every file inside.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Switches the area and the button off.',
+    },
+    {
+      name: 'getStatusText',
+      type: '(files: readonly File[], refused: readonly RefusedFile[]) => string',
+      description: 'What a screen reader hears after files come in. Write it in your language.',
+    },
+  ]}
+/>
+
+### FileUploadArea
+
+The place people drop files on. Takes `render` to become another element.
+
+<PropsTable
+  rows={[
+    {
+      name: 'variant',
+      type: "'default' | 'compact' | 'bare'",
+      default: "'default'",
+      description: 'The size of the area, or no look at all with bare.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-over', description: 'While a file is held over the area.' },
+    { name: 'data-disabled', description: 'While the file upload is switched off.' },
+    { name: 'data-variant', description: 'default, compact or bare.' },
+  ]}
+/>
+
+### FileUploadPapers
+
+The three sheets. They follow the area, and need nothing from you.
+
+### FileUploadHeader
+
+Keeps the title and the description together. In a compact area it takes the free width.
+
+### FileUploadTitle
+
+<PropsTable
+  rows={[
+    {
+      name: 'over',
+      type: 'ReactNode',
+      description: 'Takes the place of the title while a file is held over the area.',
+    },
+  ]}
+/>
+
+### FileUploadDescription
+
+What fits. The button is described by it.
+
+### FileUploadTrigger
+
+Opens the file picker. It takes every prop of a [button](/docs/button), and is the control of a [field](/docs/field) around it.
+
+<PropsTable
+  rows={[
+    {
+      name: 'capture',
+      type: "'environment' | 'user'",
+      description: 'Opens the camera on a phone: the back one, or the front one.',
+    },
+  ]}
+/>
+
+### FileUploadOverlay
+
+Covers a bare area while a file is held over it.
+
+### FileUploadList
+
+The files, in a `<ul>`.
+
+### FileUploadItem
+
+One file, in an `<li>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'state',
+      type: "'waiting' | 'sending' | 'failed'",
+      description:
+        'Waiting makes the file quiet, failed turns its note red. Leave it out when the file is in.',
+    },
+  ]}
+/>
+
+### FileUploadItemIcon
+
+The tile at the start. Pass children to draw something else.
+
+<PropsTable
+  rows={[
+    {
+      name: 'name',
+      type: 'string',
+      description: 'The name of the file. Required. Its ending gives the word and the color.',
+    },
+    { name: 'file', type: 'File', description: 'The file itself. A picture then shows itself.' },
+  ]}
+/>
+
+### FileUploadItemContent
+
+The name, the bar and the note, one under the other.
+
+### FileUploadItemName
+
+The name on one line. A long one is cut.
+
+### FileUploadItemNote
+
+The size, how far it is, or why it failed.
+
+### FileUploadItemProgress
+
+A thin [progress bar](/docs/progress). Give it the name of the file as `aria-label`.
+
+### FileUploadItemRemove
+
+A small ghost button with a cross. It needs an `aria-label`, such as Remove Parts list.xlsx.
+
+### useFileUpload
+
+For a part of your own inside `FileUpload`. `open()` opens the file picker, and `take(files)` checks files that came another way, such as pasted ones.
+
+### Files
+
+The plain functions the component uses, in `lib/files`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'fileSize',
+      type: '(bytes: number, locale?: string) => string',
+      description: 'Writes a size, such as 840 KB or 1.2 MB.',
+    },
+    {
+      name: 'fileKind',
+      type: '(name: string) => { kind: FileKind; label: string }',
+      description: 'Reads the kind of a file from its name.',
+    },
+    {
+      name: 'sortFiles',
+      type: '(files: readonly File[], rules?: FileRules) => { fit: File[]; refused: RefusedFile[] }',
+      description: 'Splits files into those that fit and those that do not.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Compact
+
+In a [field](/docs/field), with `variant="compact"`.
+
+<Example name="file-upload-2" />
+
+### Disabled
+
+The title says why, and the description says what helps.
+
+<Example name="file-upload-3" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Input', href: '/docs/input' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Progress', href: '/docs/progress' },
+        { label: 'Empty', href: '/docs/empty' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'New. Takes files by drop, picker, camera, folder or clipboard, with sixteen scenes from real work.',
+      pr: 76,
+      notify: true,
+    },
+  ]}
+/>

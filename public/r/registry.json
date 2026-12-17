@@ -403,6 +403,18 @@
       ]
     },
     {
+      "name": "files",
+      "type": "registry:lib",
+      "title": "Files",
+      "description": "Plain rules for the files people pick: what fits, what kind it is and how to write its size.",
+      "files": [
+        {
+          "path": "registry/default/lib/files.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "cn",
@@ -764,6 +776,26 @@
         }
       ],
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/fieldset.md"
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "A file upload takes files from people, shows how far each one is, and says what to do when one fails.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/files.json",
+        "https://cc-ui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/file-upload.md"
     },
     {
       "name": "form",
@@ -1368,6 +1400,7 @@
         "https://cc-ui.dev/r/empty.json",
         "https://cc-ui.dev/r/field.json",
         "https://cc-ui.dev/r/fieldset.json",
+        "https://cc-ui.dev/r/file-upload.json",
         "https://cc-ui.dev/r/form.json",
         "https://cc-ui.dev/r/frame.json",
         "https://cc-ui.dev/r/group.json",
