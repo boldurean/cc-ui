@@ -68,7 +68,7 @@ export function FileUpload12() {
   };
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="@container w-full max-w-md">
       <CardHeader>
         <CardTitle>Import stock</CardTitle>
       </CardHeader>
@@ -103,8 +103,8 @@ export function FileUpload12() {
           )}
         </ul>
       </CardPanel>
-      <CardFooter>
-        <CardDescription>Nothing is saved yet</CardDescription>
+      <CardFooter className="@max-xs:flex-wrap @max-xs:*:data-[slot=button]:flex-1">
+        <CardDescription className="@max-xs:basis-full!">Nothing is saved yet</CardDescription>
         <Button variant="outline">Cancel</Button>
         <Button disabled={ready === 0}>Import {ready} parts</Button>
       </CardFooter>

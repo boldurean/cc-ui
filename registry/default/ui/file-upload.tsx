@@ -228,7 +228,7 @@ export function FileUploadArea({
             'data-disabled:cursor-default data-disabled:bg-muted data-disabled:opacity-64',
           ],
           variant === 'default' && 'flex-col justify-center px-6 py-6 text-center',
-          variant === 'compact' && 'min-h-14 px-3 py-2',
+          variant === 'compact' && '@container/file-upload-area min-h-14 px-3 py-2',
           className
         ),
         ...dropHandlers,
@@ -291,7 +291,7 @@ export function FileUploadPapers({
     <svg
       aria-hidden="true"
       className={cn(
-        'pointer-events-none h-auto w-27.5 shrink-0 overflow-visible fill-none in-data-[variant=compact]:w-14',
+        'pointer-events-none h-auto w-27.5 shrink-0 overflow-visible fill-none in-data-[variant=compact]:w-14 @max-[19rem]/file-upload-area:hidden',
         className
       )}
       data-slot="file-upload-papers"

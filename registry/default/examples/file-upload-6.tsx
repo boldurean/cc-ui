@@ -102,7 +102,7 @@ export function FileUpload6() {
   const remove = (id: string) => setEntries((all) => all.filter((entry) => entry.id !== id));
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="@container w-full max-w-md">
       <CardHeader>
         <CardTitle>Files for PO-48213</CardTitle>
       </CardHeader>
@@ -131,8 +131,8 @@ export function FileUpload6() {
           </FileUploadList>
         </FileUpload>
       </CardPanel>
-      <CardFooter>
-        <CardDescription aria-live="polite">
+      <CardFooter className="@max-xs:flex-wrap @max-xs:*:data-[slot=button]:flex-1">
+        <CardDescription aria-live="polite" className="@max-xs:basis-full!">
           {entries.filter(isSent).length} of {entries.length} are in
         </CardDescription>
         <Button onClick={() => setEntries([])} variant="outline">

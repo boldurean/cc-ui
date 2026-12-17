@@ -91,7 +91,7 @@ export function FileUpload7() {
     ]);
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="@container w-full max-w-md">
       <CardHeader>
         <CardTitle>Photos of the delivery</CardTitle>
       </CardHeader>
@@ -122,8 +122,8 @@ export function FileUpload7() {
           </FileUploadList>
         </FileUpload>
       </CardPanel>
-      <CardFooter>
-        <CardDescription aria-live="polite">
+      <CardFooter className="@max-xs:flex-wrap @max-xs:*:data-[slot=button]:flex-1">
+        <CardDescription aria-live="polite" className="@max-xs:basis-full!">
           {good} {good === 1 ? 'photo' : 'photos'} of 6
         </CardDescription>
         <Button onClick={() => setEntries((all) => all.filter(isGood))} variant="outline">

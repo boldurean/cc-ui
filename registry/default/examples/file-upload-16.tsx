@@ -62,7 +62,7 @@ export function FileUpload16() {
             Take a photo
           </FileUploadTrigger>
           <FileUploadTrigger className="w-full" size="xl">
-            Choose from your photos
+            Choose photos
           </FileUploadTrigger>
           <FileUploadList className="mt-2">
             {photos.map(({ file, id, name, note }) => (

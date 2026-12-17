@@ -178,6 +178,14 @@ A fieldset groups related fields under one heading.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/fieldset.json`
 - Import: `import { Fieldset, FieldsetLegend, FieldsetPrimitive } from '@/components/ui/fieldset'`
 
+## File upload
+
+A file upload takes files from people, shows how far each one is, and says what to do when one fails.
+
+- Docs: https://cc-ui.dev/docs/file-upload.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/file-upload.json`
+- Import: `import { useFileUpload, FileUpload, FileUploadArea, FileUploadOverlay, FileUploadPapers, FileUploadHeader, FileUploadTitle, FileUploadDescription, FileUploadTrigger, FileUploadList, FileUploadItem, FileUploadItemIcon, FileUploadItemContent, FileUploadItemName, FileUploadItemNote, FileUploadItemProgress, FileUploadItemRemove } from '@/components/ui/file-upload'`
+
 ## Form
 
 A form checks every field and sends the values in one go.
