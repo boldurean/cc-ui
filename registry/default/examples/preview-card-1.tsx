@@ -15,7 +15,7 @@ export function PreviewCard1() {
       <PreviewCardPopup>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <h4 className="font-medium text-sm">orders-api</h4>
+            <h2 className="font-medium text-sm">orders-api</h2>
             <p className="text-muted-foreground text-sm">
               The service behind every order: create, track and export them.
             </p>

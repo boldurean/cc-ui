@@ -23,7 +23,7 @@ export const ButtonOrders = () => (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p className="text-sm text-muted-foreground">Orders</p>
-        <h3 className="text-xl font-semibold">March orders</h3>
+        <h2 className="text-xl font-semibold">March orders</h2>
       </div>
       <div className="flex gap-2">
         <Button variant="outline">Export</Button>

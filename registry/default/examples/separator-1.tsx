@@ -4,7 +4,7 @@ export function Separator1() {
   return (
     <div className="max-w-72">
       <div className="flex flex-col gap-1">
-        <h4 className="font-medium text-sm">CC UI</h4>
+        <h2 className="font-medium text-sm">CC UI</h2>
         <p className="text-muted-foreground text-sm">
           Accessible components for fast product UI and design systems.
         </p>

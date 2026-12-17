@@ -41,7 +41,7 @@ function UserCard({ user }: { user: (typeof users)[0] }) {
         <AvatarFallback>{user.fallback}</AvatarFallback>
       </Avatar>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h4 className="line-clamp-1 font-medium text-sm">{user.name}</h4>
+        <h2 className="line-clamp-1 font-medium text-sm">{user.name}</h2>
         <div className="flex items-center gap-3 text-muted-foreground text-xs">
           <span className="truncate">{user.role}</span>
           <div className="flex min-w-0 items-center gap-1">
