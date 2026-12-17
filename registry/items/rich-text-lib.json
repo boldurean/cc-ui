@@ -1,0 +1,12 @@
+{
+  "name": "rich-text-lib",
+  "type": "registry:lib",
+  "title": "Rich text rules",
+  "description": "Plain rules for a stored text: its words, whether it is empty, and which links are safe.",
+  "files": [
+    {
+      "path": "registry/default/lib/rich-text.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

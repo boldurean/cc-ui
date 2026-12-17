@@ -76,11 +76,13 @@ const spots = around
   .flatMap((column) => around.map((row) => spotAt(column, row)))
   .filter((spot) => isSeen(spot) && !(spot.x === center.x && spot.y === center.y));
 
-// They come from all over the list, the same ones each time.
-const step = 7;
+// They come from all over the list, the same ones each time. A step that divides the length of the list
+// would walk in a circle and show the same few twice.
 const neighborOf = (slug, index) => {
-  const all = Object.keys(stamps);
-  return all[(all.indexOf(slug) + (index + 1) * step) % all.length];
+  const others = Object.keys(stamps).filter((other) => other !== slug);
+  const step = others.length % 7 === 0 ? 5 : 7;
+  const start = Object.keys(stamps).indexOf(slug);
+  return others[(start + (index + 1) * step) % others.length];
 };
 
 const textAt = (text, { y, size, weight, color }) =>

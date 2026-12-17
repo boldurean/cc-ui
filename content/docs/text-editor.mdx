@@ -1,0 +1,361 @@
+---
+title: Text editor
+description: A text editor takes an answer, a note or a guide, with lists, links and bold words.
+---
+
+import { Button } from '../../registry/default/ui/button';
+import { RichText } from '../../registry/default/ui/rich-text';
+
+<Example name="text-editor-1" />
+
+People write in a text editor when one plain line of words is not enough: an answer to a ticket, a note for the team, a guide for everybody. A text editor is made of three parts.
+
+- **Tools.** A bar above the words, with the looks this text may have. A pressed tool tells what the words under the caret look like.
+- **Words.** The sheet people write on. It grows with the text.
+- **Footer.** What to do with the text, such as Send answer, and what people should know before they do it.
+
+## Best practices
+
+**Take a text area for a few plain words.** A reason, a search or a short message needs no bold. A [text area](/docs/textarea) is lighter, and nobody wonders what the buttons do.
+
+**Offer only the tools this text needs.** Four are enough for a comment: bold, italic, list and link. Headings belong to a text that people scroll.
+
+**Keep the tools in view.** People see what is possible, and the pressed one tells them where they are. On a phone put the rare ones into the More menu.
+
+**Let people write the way they know.** A dash and a space start a list, and the usual keys make words bold. Nobody has to take the hand off the keyboard.
+
+**Never lose a word.** Keep a draft while people write, and keep the text when sending fails.
+
+**Show a stored text without the editor.** Fifty comments need no fifty editors. `RichText` draws them with the same look.
+
+## Content
+
+**Name the text, not the field.** Write an answer, What did you see? The placeholder says what helps, and it goes away with the first letter.
+
+**Say on the button what happens.** Send answer, Save note, Publish. Submit leaves people guessing who will read it.
+
+<DoDont>
+  <Dont>
+    <Button>Submit</Button>
+  </Dont>
+  <Do>
+    <Button>Send answer</Button>
+  </Do>
+</DoDont>
+
+**Use one look to say one thing.** A bold time is found at once. A line in which half is bold has no point that stands out.
+
+<DoDont>
+  <Dont>
+    <RichText
+      content={{
+        type: 'doc',
+        content: [
+          {
+            type: 'paragraph',
+            content: [
+              { type: 'text', text: 'Wi-Fi in Hall 2 is off ', marks: [{ type: 'bold' }] },
+              { type: 'text', text: 'today ', marks: [{ type: 'bold' }, { type: 'italic' }] },
+              { type: 'text', text: 'from 18:00 to 19:00.', marks: [{ type: 'bold' }] },
+            ],
+          },
+        ],
+      }}
+    />
+  </Dont>
+  <Do>
+    <RichText
+      content={{
+        type: 'doc',
+        content: [
+          {
+            type: 'paragraph',
+            content: [
+              { type: 'text', text: 'Wi-Fi in Hall 2 is off today from ' },
+              { type: 'text', text: '18:00 to 19:00', marks: [{ type: 'bold' }] },
+              { type: 'text', text: '.' },
+            ],
+          },
+        ],
+      }}
+    />
+  </Do>
+</DoDont>
+
+**Put a link on the words that name the page.** The port plan, not click here and not the whole address.
+
+## Behavior
+
+**A press on a tool keeps the caret.** People go on typing at once. With the keyboard the focus stays in the bar, so they can press the next tool.
+
+**The field for a link opens below its words.** They stay marked while people type the address. example.com is enough, and an address that could run a script is refused.
+
+**Typing makes the look.** A dash and a space start a list, 1. starts a numbered one, and > starts a quote. An address turns into a link by itself.
+
+**Tab moves an item of a list.** It goes one step in, and Shift and Tab bring it back. When there is nothing to move, Tab goes on to the next control.
+
+**There is a way to the bar and back.** Alt and F10 go to the tools, the arrow keys go through them, and Escape goes back to the words. In a dialog this Escape does not close it.
+
+**A limit cuts nothing off.** It says how many characters are too many, and people decide which words can go.
+
+**The text is there from the first moment.** The server draws it, and the editor takes its place without a jump.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Tools', description: '28 px each, in a bar of 44 px.' },
+    {
+      name: 'Words',
+      description: '14 px with lines of 22 px. 16 px on a phone, so it does not zoom in.',
+    },
+    { name: 'Sheet', description: 'At least 112 px tall. --words-height changes it.' },
+    { name: 'Between blocks', description: '10 px. 4 px between the items of a list.' },
+    { name: 'Headings', description: '18 px and 16 px, semibold.' },
+    { name: 'Focus', description: 'The ring of our other fields, around the sheet.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the text editor, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install
+  item="text-editor"
+  dependencies={[
+    '@tiptap/react',
+    '@tiptap/pm',
+    '@tiptap/starter-kit',
+    '@tiptap/extensions',
+    '@tiptap/extension-list',
+    'cn',
+    'lucide-react',
+  ]}
+/>
+
+[Tiptap](https://tiptap.dev) holds the text and the caret. Our parts draw the bar, the link field and the look of the words. The list of people after an @ is an item of its own, `text-editor-mentions`.
+
+## Usage
+
+`useTextEditor` holds the text, and `TextEditor` passes it to the parts inside. `useWritten` tells whether there is any text.
+
+<Snippet name="text-editor-usage" title="answer.tsx" highlight={[19, 20, 24]} />
+
+Store what `editor.getJSON()` gives back. `RichText` draws it, on the server too, and without loading Tiptap.
+
+<Snippet name="rich-text-usage" title="comments.tsx" highlight={[10]} />
+
+`RichText` makes elements and never puts HTML into the page, so a stored text cannot run a script. Check the size of the text on your server all the same.
+
+The editor is the heaviest part of this library. When people open it with a press, load it with that press.
+
+## Anatomy
+
+A text editor is a [frame](/docs/frame) with a [toolbar](/docs/toolbar) and a sheet. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'frame',
+    children: [
+      {
+        tag: 'div',
+        slot: 'toolbar',
+        children: [
+          { tag: 'button', slot: 'toggle' },
+          { tag: 'div', slot: 'toolbar-separator' },
+        ],
+      },
+      { tag: 'div', slot: 'frame-panel' },
+      { tag: 'div', slot: 'text-editor-footer' },
+    ],
+  }}
+/>
+
+## API reference
+
+### useTextEditor
+
+Takes every [option of Tiptap](https://tiptap.dev/docs/editor/api/editor) and gives back the state for `TextEditor`. The editor itself is in `state.editor`, and is null until the browser has it.
+
+<PropsTable
+  rows={[
+    {
+      name: 'label',
+      type: 'string',
+      description: 'Needed. What people write here, for screen readers.',
+    },
+    { name: 'placeholder', type: 'string', description: 'Stands there while there is no text.' },
+    {
+      name: 'content',
+      type: 'RichTextNode',
+      description: 'The text it starts with. To change it later, use editor.commands.setContent.',
+    },
+    {
+      name: 'editable',
+      type: 'boolean',
+      default: 'true',
+      description: 'False locks the words and the tools, such as while a text goes out.',
+    },
+    {
+      name: 'extensions',
+      type: 'Extensions',
+      description: 'More of Tiptap, such as the extension that useMentions gives back.',
+    },
+    {
+      name: 'onUpdate',
+      type: '({ editor }) => void',
+      description: 'Runs after every change of the text.',
+    },
+  ]}
+/>
+
+### useWritten
+
+Takes the state and gives back `isEmpty` and `length`. They are right from the first moment, on the server too.
+
+### TextEditor
+
+The frame. It passes the text to every part inside.
+
+<PropsTable
+  rows={[
+    {
+      name: 'state',
+      type: 'TextEditorState',
+      description: 'Needed. What useTextEditor gives back.',
+    },
+  ]}
+/>
+
+### TextEditorTools
+
+The bar, on our [toolbar](/docs/toolbar).
+
+### TextEditorTool
+
+One tool.
+
+<PropsTable
+  rows={[
+    {
+      name: 'tool',
+      type: "'bold' | 'italic' | 'strike' | 'code' | 'list' | 'numbers' | 'tasks' | 'quote' | 'undo' | 'redo'",
+      description: 'Needed. What it does.',
+    },
+  ]}
+/>
+
+### TextEditorLink
+
+The tool for links, with its field.
+
+### TextEditorKind
+
+Turns a line into a heading or a subheading, and back into text.
+
+### TextEditorMore
+
+A menu for the tools that find no room.
+
+<PropsTable
+  rows={[
+    { name: 'tools', type: 'ToolName[]', description: 'Needed. The tools in it, in this order.' },
+  ]}
+/>
+
+### TextEditorLine
+
+A thin line between two groups of tools.
+
+### TextEditorWords
+
+The sheet. `--words-height` sets its least height.
+
+### TextEditorFooter
+
+The bar below the words.
+
+### TextEditorLimit
+
+How many characters are left, or too many.
+
+<PropsTable
+  rows={[
+    { name: 'max', type: 'number', description: 'Needed. How many characters fit.' },
+    {
+      name: 'children',
+      type: '(left: number) => ReactNode',
+      description: 'Your own words, for another language. Below zero the text is too long.',
+    },
+  ]}
+/>
+
+### useMentions and TextEditorMentions
+
+The list of people after an @. Give `useMentions` the people, its `extension` to `useTextEditor`, and the whole to `TextEditorMentions`. Its child is a function that draws one person.
+
+### RichText
+
+Draws a stored text.
+
+<PropsTable
+  rows={[
+    {
+      name: 'content',
+      type: 'RichTextNode',
+      description: 'Needed. What editor.getJSON() gave back.',
+    },
+  ]}
+/>
+
+## Examples
+
+### Only a few tools
+
+<Example name="text-editor-2" />
+
+### Every tool
+
+<Example name="text-editor-3" />
+
+### A stored text
+
+<Example name="text-editor-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Textarea', href: '/docs/textarea' },
+        { label: 'Toolbar', href: '/docs/toolbar' },
+        { label: 'Field', href: '/docs/field' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [{ label: 'Tiptap', href: 'https://tiptap.dev' }],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'New. Lists, links, headings, things to do, people after an @ and a limit, with 16 scenes from real work. RichText draws a stored text without the editor.',
+      pr: 82,
+      notify: true,
+    },
+  ]}
+/>

@@ -1,0 +1,35 @@
+{
+  "name": "text-editor",
+  "type": "registry:ui",
+  "title": "Text editor",
+  "description": "A text editor takes an answer, a note or a guide, with lists, links and bold words.",
+  "dependencies": [
+    "@tiptap/extension-list",
+    "@tiptap/extensions",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@cc/style",
+    "@cc/button",
+    "@cc/frame",
+    "@cc/input",
+    "@cc/kbd",
+    "@cc/menu",
+    "@cc/popover",
+    "@cc/rich-text",
+    "@cc/rich-text-lib",
+    "@cc/toggle",
+    "@cc/toolbar",
+    "@cc/tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/text-editor.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

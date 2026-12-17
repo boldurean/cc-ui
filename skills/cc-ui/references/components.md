@@ -442,6 +442,14 @@ Tabs split related content into panels and show one at a time, so people switch 
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/tabs.json`
 - Import: `import { Tabs, TabsList, TabsTab, TabsPanel, TabsPrimitive, TabsTrigger, TabsContent } from '@/components/ui/tabs'`
 
+## Text editor
+
+A text editor takes an answer, a note or a guide, with lists, links and bold words.
+
+- Docs: https://cc-ui.dev/docs/text-editor.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/text-editor.json`
+- Import: `import { linkOptions, useTextEditor, useWritten, TextEditor, TextEditorTools, TextEditorLine, TextEditorTool, TextEditorMore, TextEditorKind, TextEditorLink, TextEditorWords, TextEditorFooter, TextEditorLimit } from '@/components/ui/text-editor'`
+
 ## Textarea
 
 A textarea takes text that runs over more than one line.

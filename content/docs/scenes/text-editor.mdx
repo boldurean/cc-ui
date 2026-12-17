@@ -1,0 +1,148 @@
+---
+title: Text editor scenes
+description: Text editor at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="Answer" about="Write to one person">
+
+<Scene name="text-editor-5" wide>
+
+### Answer a ticket
+
+The sent words are drawn by `RichText`, so only one editor runs, however long the ticket gets.
+
+</Scene>
+
+<Scene name="text-editor-6">
+
+### Name somebody
+
+An @ and a letter, and the list is short. `useMentions` holds the people, and the focus stays in the words.
+
+</Scene>
+
+<Scene name="text-editor-7">
+
+### An answer or a note
+
+The line below says who will read it, before it goes out. The [segmented control](/docs/segmented-control) stands next to the bar, not in it.
+
+</Scene>
+
+<Scene name="text-editor-8">
+
+### Start from a ready answer
+
+`insertContent` puts it where the caret is, so people can change every word before it goes out.
+
+</Scene>
+
+<Scene name="text-editor-9">
+
+### A draft comes back
+
+Nobody loses words because a tab was closed. The first new letter takes the line away.
+
+</Scene>
+
+<Scene name="text-editor-14">
+
+### The line was down
+
+While it goes out, nobody can change it. When it fails, every word is still there.
+
+</Scene>
+
+<Scene name="text-editor-20" opened>
+
+### In a dialog
+
+The caret stands in the words as soon as it opens. Escape in the bar goes back to the words, and does not close the dialog.
+
+</Scene>
+
+</Task>
+
+<Task title="Publish" about="Write to many">
+
+<Scene name="text-editor-10" wide>
+
+### A guide for everybody
+
+`TextEditorKind` turns a line into a heading. It saves a moment after the last word, not with every letter.
+
+</Scene>
+
+<Scene name="text-editor-19" wide>
+
+### Change your own comment
+
+An editor starts only for the one that is open. The others stay plain words.
+
+</Scene>
+
+<Scene name="text-editor-11">
+
+### A message with a limit
+
+`TextEditorLimit` says how much is too much. Nothing is cut off, because only people know which words can go.
+
+</Scene>
+
+<Scene name="text-editor-12">
+
+### See it as others will
+
+The second [tab](/docs/tabs) shows the text the way the page will.
+
+</Scene>
+
+</Task>
+
+<Task title="Write down" about="For yourself and your team">
+
+<Scene name="text-editor-17" wide>
+
+### What the server said
+
+Code keeps its spaces and its lines, so a log stays readable.
+
+</Scene>
+
+<Scene name="text-editor-13">
+
+### Read first, then edit
+
+The words keep their place when the tools come, since `RichText` and the editor share one look.
+
+</Scene>
+
+<Scene name="text-editor-15">
+
+### Things to do
+
+The boxes work while people write. The line below counts what is done.
+
+</Scene>
+
+<Scene name="text-editor-16">
+
+### A field that people must fill in
+
+The message stands below the sheet, and the caret goes where the words are missing.
+
+</Scene>
+
+<Scene name="text-editor-18">
+
+### Small, for a phone
+
+The bar can stand below the words. `TextEditorMore` holds the tools that find no room.
+
+</Scene>
+
+</Task>
+
+</Scenes>
