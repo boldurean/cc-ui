@@ -4,10 +4,8 @@ import site from '@/registry/site.json';
 export const siteName = 'CC UI';
 export const siteDescription = 'React components, and the guidelines for using them well.';
 
-// Teams and others keep a picture for days. A new number makes them fetch the new one.
-const pictureVersion = 2;
-const pictureAt = (path: string) => `${site.url}${path}?v=${pictureVersion}`;
-const image = pictureAt('/og.png');
+const pictureOf = (name: string) => `${site.url}${site.pictures}/${name}.png`;
+const image = pictureOf('site');
 
 export const pageTitle = (title?: string) =>
   title && title !== siteName ? `${title} – ${siteName}` : siteName;
@@ -83,7 +81,7 @@ type Share = Words & { path: string; share?: Words };
 // A component has a picture of its own for shared links, drawn by scripts/link-pictures.js. Every
 // other page keeps the one of the site.
 export const pictureMeta = (component: { slug: string; title: string }) => {
-  const picture = pictureAt(`/og/${component.slug}.png`);
+  const picture = pictureOf(component.slug);
   return [
     { property: 'og:image', content: picture },
     ...imageSize,

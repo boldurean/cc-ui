@@ -1,14 +1,14 @@
 // Draws the pictures for shared links as SVG. Pure text in, text out: link-pictures.js turns them
 // into PNGs.
 //
-// Teams, WhatsApp and others cut a square out of the middle, so everything that counts stands there.
-// What is left and right of it may go.
+// Teams, WhatsApp and others cut the middle out, down to a square, so everything that counts stands
+// there. What is left and right of it may go.
 import { stamps } from './link-stamps.js';
 
 const cobalt = '#0D21A0';
 const grounds = {
   gray: {
-    tile: '#F6F6F6',
+    tile: '#F3F3F4',
     parts: {
       soft: '#DFE0E4',
       strong: '#C4C7CC',
@@ -34,10 +34,10 @@ const grounds = {
 const picture = { width: 1200, height: 630 };
 const middle = picture.width / 2;
 
-/** The part every app shows, and the room in it that keeps clear of its edges. */
-export const square = { from: 285, to: 915, room: 540 };
+/** The part every app shows. */
+export const square = { from: 285, to: 915 };
 
-const tile = { width: 248, height: 168, gap: 20, round: 26 };
+const tile = { width: 248, height: 168, round: 26 };
 
 const painted = (shapes, parts) =>
   shapes
@@ -46,16 +46,35 @@ const painted = (shapes, parts) =>
     )
     .replace(/data-stroke="(\w+)"/g, (_, part) => `stroke="${parts[part]}"`);
 
-const tileAt = (slug, { x, y, scale = 1 }, { tile: ground, parts }) =>
-  `<g transform="translate(${x} ${y}) scale(${scale})" clip-path="url(#tile)"><rect width="${tile.width}" height="${tile.height}" fill="${ground}"/>${painted(stamps[slug], parts)}</g>`;
+const tileAt = (slug, { x, y }, { tile: ground, parts }) =>
+  `<g transform="translate(${x} ${y}) scale(${wall.scale})" clip-path="url(#tile)"><rect width="${tile.width}" height="${tile.height}" fill="${ground}"/>${painted(stamps[slug], parts)}</g>`;
 
-// One column of other components on each side, outside of the square. They run out of the picture, so
-// the wall goes on.
-const columns = [20, picture.width - tile.width - 20];
-const perColumn = 4;
-const spots = columns.flatMap((x) =>
-  Array.from({ length: perColumn }, (_, row) => ({ x, y: 24 + row * (tile.height + tile.gap) }))
-);
+// The component stands in the center of a wall of others. Every second column sits half a tile lower,
+// and the wall runs out of the picture on all sides.
+const wall = { scale: 1.3, gap: 24 };
+const cell = {
+  width: tile.width * wall.scale + wall.gap,
+  height: tile.height * wall.scale + wall.gap,
+};
+const around = [-2, -1, 0, 1, 2];
+
+const spotAt = (column, row) => ({
+  x: middle + column * cell.width - (tile.width * wall.scale) / 2,
+  y:
+    picture.height / 2 +
+    (row + (column % 2 === 0 ? 0 : 0.5)) * cell.height -
+    (tile.height * wall.scale) / 2,
+});
+const isSeen = ({ x, y }) =>
+  x < picture.width &&
+  x + tile.width * wall.scale > 0 &&
+  y < picture.height &&
+  y + tile.height * wall.scale > 0;
+
+const center = spotAt(0, 0);
+const spots = around
+  .flatMap((column) => around.map((row) => spotAt(column, row)))
+  .filter((spot) => isSeen(spot) && !(spot.x === center.x && spot.y === center.y));
 
 // They come from all over the list, the same ones each time.
 const step = 7;
@@ -64,20 +83,8 @@ const neighborOf = (slug, index) => {
   return all[(all.indexOf(slug) + (index + 1) * step) % all.length];
 };
 
-const wall = (slug) =>
-  spots.map((spot, index) => tileAt(neighborOf(slug, index), spot, grounds.gray)).join('');
-
-const large = { scale: 1.7, y: 74 };
-const ownTile = (slug) =>
-  tileAt(slug, { ...large, x: middle - (tile.width * large.scale) / 2 }, grounds.cobalt);
-
 const textAt = (text, { y, size, weight, color }) =>
   `<text x="${middle}" y="${y}" text-anchor="middle" font-family="Inter Tight" font-weight="${weight}" font-size="${size}" letter-spacing="${-0.03 * size}" fill="${color}">${text}</text>`;
-
-// A long name gets smaller until it fits.
-const largest = 92;
-const sizeFor = (title, widthOf) =>
-  Math.min(largest, Math.floor((square.room / widthOf(title, 100)) * 100));
 
 const svg = (defs, shapes) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${picture.width}" height="${picture.height}" viewBox="0 0 ${picture.width} ${picture.height}">
@@ -85,16 +92,14 @@ const svg = (defs, shapes) =>
 ${shapes}
 </svg>`;
 
-/** A component: its own stamp in Cobalt, its name, and the others around it. */
-export const pictureSvg = ({ slug, title, widthOf }) =>
+/** A component: its own stamp in Cobalt, one among many. The name stands next to the picture anyway. */
+export const pictureSvg = (slug) =>
   svg(
     `<clipPath id="tile"><rect width="${tile.width}" height="${tile.height}" rx="${tile.round}"/></clipPath>
 <filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.09"/></filter>`,
     `<rect width="${picture.width}" height="${picture.height}" fill="#FFFFFF"/>
-${wall(slug)}
-${ownTile(slug)}
-${textAt(title, { y: 478, size: sizeFor(title, widthOf), weight: 700, color: '#2A2A2B' })}
-${textAt('CC UI', { y: 556, size: 34, weight: 600, color: '#585B5F' })}`
+${spots.map((spot, index) => tileAt(neighborOf(slug, index), spot, grounds.gray)).join('')}
+${tileAt(slug, center, grounds.cobalt)}`
   );
 
 // The mark of the site: six dots in two rows, two of them resting.

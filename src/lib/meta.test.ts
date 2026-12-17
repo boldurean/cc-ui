@@ -49,7 +49,7 @@ describe('what a search result shows for a component', () => {
 
   it('gives the picture an address of its own for each version', () => {
     expect(pictureMeta({ slug: 'alert', title: 'Alert' }).at(0)?.content).toMatch(
-      /\/og\/alert\.png\?v=\d+$/
+      /\/og\/\d+\/alert\.png$/
     );
   });
 
