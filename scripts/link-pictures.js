@@ -4,8 +4,8 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
-import { frontmatter } from './skill-index.mjs';
-import { pictureSvg } from './link-picture.mjs';
+import { frontmatter } from './skill-index.js';
+import { pictureSvg } from './link-picture.js';
 
 const { resolve } = createRequire(import.meta.url);
 const fontFile = (weight) =>

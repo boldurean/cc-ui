@@ -1,5 +1,5 @@
 // Builds the reference indexes of the cc-ui agent skill from the docs and the registry, so the skill
-// never drifts from them. Pure text in, text out: build-skill.mjs reads the files and writes these.
+// never drifts from them. Pure text in, text out: build-skill.js reads the files and writes these.
 
 // The title and description in a page's frontmatter.
 export const frontmatter = (mdx) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { themeFields } from './registry-theme.mjs';
+import { themeFields } from './registry-theme.js';
 
 const sample = `
 /* A comment */

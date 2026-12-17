@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { pictureSvg } from './link-picture.mjs';
-import { stamps } from './link-stamps.mjs';
+import { pictureSvg } from './link-picture.js';
+import { stamps } from './link-stamps.js';
 
 const root = new URL('../', import.meta.url);
 const components = readdirSync(new URL('content/docs/scenes/', root)).map((file) =>

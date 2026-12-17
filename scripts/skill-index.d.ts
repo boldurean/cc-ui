@@ -1,4 +1,4 @@
-// Types for skill-index.mjs, which the registry build runs as plain Node.
+// Types for skill-index.js, which the registry build runs as plain Node.
 export type ComponentPage = {
   title: string;
   description: string;

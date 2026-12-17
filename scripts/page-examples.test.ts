@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { examplesIn, homeOf, homesOf } from './page-examples.mjs';
+import { examplesIn, homeOf, homesOf } from './page-examples.js';
 
 describe('examplesIn', () => {
   it('finds the examples a page names, each one once', () => {

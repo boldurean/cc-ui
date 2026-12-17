@@ -5,7 +5,7 @@ import {
   foundationsIndex,
   frontmatter,
   installItem,
-} from './skill-index.mjs';
+} from './skill-index.js';
 
 describe('frontmatter', () => {
   it('reads the title and the description', () => {

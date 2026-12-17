@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changeIds, changeRows, changelogPage, mdxText } from './changelog.mjs';
+import { changeIds, changeRows, changelogPage, mdxText } from './changelog.js';
 
 const page = `---
 title: Dialog
