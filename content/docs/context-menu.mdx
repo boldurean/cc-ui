@@ -59,7 +59,7 @@ People meet context menus when they right-click a row, a card or a file, or pres
   trigger, style the row with it.
 </Callout>
 
-**Open on a long press on touch.** Touch screens have no right-click. Holding a finger on the trigger area opens the same menu.
+**Open on a long press on touch.** Touch screens have no right-click. Holding a finger on the trigger area opens the same menu. There the text inside can't be selected, because one long press can't do both. With a mouse it still can.
 
 **Appear at once.** The menu has no open animation. People asked for it on purpose, and any delay feels slow.
 
@@ -550,6 +550,13 @@ Right-click the file, or press the ⋯ button. Both open the same actions. A con
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'On a phone, a long press opens only the menu. It no longer selects the text under the finger as well.',
+      pr: 71,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Nine new scenes. They are sorted by task now.',
