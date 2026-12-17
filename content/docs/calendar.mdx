@@ -94,7 +94,7 @@ A calendar should feel like a paper calendar on a desk. A press on a day marks i
       name: 'Outside and blocked days',
       description: 'Muted text at 72%. Blocked days are also dimmed to 64% and struck through.',
     },
-    { name: 'Weekdays', description: '12 px medium, muted at 72%.' },
+    { name: 'Weekdays', description: '12 px medium, muted.' },
     { name: 'Focus', description: '2 px azure-500 ring with a 1 px gap. Keyboard only.' },
     { name: 'Rows', description: 'Always six weeks.' },
   ]}
@@ -380,6 +380,13 @@ The month and year dropdowns swapped for a Combobox, so people can type to find 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'The names of the weekdays and the week numbers are darker, so people with low vision can read them.',
+      pr: 73,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',
