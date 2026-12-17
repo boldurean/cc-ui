@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactNode, useState } from 'react';
+import { type ComponentProps, type ReactNode, Suspense, useState } from 'react';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { asItArrived, Sleeping } from '@/components/docs/kit/sleeping';
 import { late } from '@/lib/late';
@@ -61,12 +61,10 @@ const Highlighted = late(
 // The server sends the code in its colors, and colored code has nothing to press. So on the first
 // page of a visit it stays as it arrived. Other code, or another page, is colored in the browser.
 const ColoredLines = (props: LinesProps) => (
-  <Sleeping
-    key={props.code}
-    until={asItArrived}
-    fallback={<PlainLines code={props.code} lineNumbers={props.lineNumbers} />}
-  >
-    <Highlighted {...props} />
+  <Sleeping key={props.code} until={asItArrived}>
+    <Suspense fallback={<PlainLines code={props.code} lineNumbers={props.lineNumbers} />}>
+      <Highlighted {...props} />
+    </Suspense>
   </Sleeping>
 );
 

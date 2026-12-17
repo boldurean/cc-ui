@@ -3,15 +3,16 @@ import { createServerFn } from '@tanstack/react-start';
 import { useFumadocsLoader } from 'fumadocs-core/source/client';
 import { type ReactNode, Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
-import { preloadParts } from '@/components/docs/kit/page-parts';
 import { preloadExamples, sceneCount } from '@/components/docs/kit/sources';
 import { Hero, PageBar, pageColumn, Toc, Views } from '@/components/docs/page';
 import { preloadDrawing } from '@/drawings/load';
 import { cn } from 'cn';
 import { PageEnd } from '@/components/docs/page-end';
+import { preloadPage } from '@/components/docs/page-files';
 import { DocsShell } from '@/components/docs/shell';
 import { sectionOf } from '@/components/docs/tree';
 import { docs } from '@/lib/docs';
+import { docsRoute } from '@/lib/shared';
 import { source } from '@/lib/source';
 import {
   absoluteUrl,
@@ -42,7 +43,8 @@ const serverLoader = createServerFn({
       url: page.url,
       title: page.data.title,
       description: page.data.description ?? siteDescription,
-      slug: slugs.at(-1) ?? 'index',
+      // The introduction lives at /docs itself, so its address has no name of its own.
+      slug: page.url === docsRoute ? 'index' : (slugs.at(-1) ?? 'index'),
       inScenes,
       guide: {
         url: guide?.url ?? page.url,
@@ -103,8 +105,6 @@ const Content = (props: ContentProps) => {
   const { path, slug, title, description, markdownUrl, inScenes, section, end } = props;
   const scenes = sceneCount(slug);
   const Body = inScenes ? ScenesPage : Guide;
-  // On the first page of a visit the browser asks for the parts here, before the text needs them.
-  void preloadParts(inScenes ? `scenes/${slug}` : slug);
 
   return (
     <div className="flex flex-col gap-2">
@@ -184,10 +184,8 @@ export const Route = createFileRoute('/docs/$')({
     // the answer of the server.
     const [data] = await Promise.all([
       serverLoader({ data: page.split('/') }),
-      docs.getPage(`${page}.mdx`)?.preload(),
-      preloadDrawing(page.replace(/^scenes\//, '')),
+      preloadPage(page),
       preloadExamples(page),
-      preloadParts(page === '' ? 'index' : page),
     ]);
     await Promise.all([docs.getPage(data.path)?.preload(), preloadDrawing(data.slug)]);
     return data;

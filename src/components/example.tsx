@@ -1,3 +1,4 @@
+import { useHydrated } from '@tanstack/react-router';
 import { type ComponentType, createElement, use } from 'react';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
@@ -24,19 +25,25 @@ type PreviewProps = {
 // an iframe of its own page.
 const Preview = ({ name, component, scene, className }: PreviewProps) => {
   const height = framedExamples[name];
+  const isHydrated = useHydrated();
   if (height !== undefined)
     return (
       <FramePanel className="overflow-hidden p-0">
         {/* Our own page, same origin: it needs scripts and the cookies for theme and sidebar,
             and a sandbox allowing both protects nothing. */}
-        {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
-        <iframe
-          title={`${name} example`}
-          src={`/examples/${name}`}
-          loading="lazy"
-          className="block w-full"
-          style={{ height }}
-        />
+        {/* A sleeping example is drawn anew when it wakes up, and a window would load twice. */}
+        {isHydrated ? (
+          // oxlint-disable-next-line react/iframe-missing-sandbox
+          <iframe
+            title={`${name} example`}
+            src={`/examples/${name}`}
+            loading="lazy"
+            className="block w-full"
+            style={{ height }}
+          />
+        ) : (
+          <div style={{ height }} />
+        )}
       </FramePanel>
     );
 
