@@ -8,6 +8,8 @@ import plugin from '@/registry/default/lint/cc-ui.mjs';
 // Every case is a whole file, the way it stands in an app. `wrong` has to be caught by the rule it
 // is listed under and by no other. `right` has to pass all of them.
 const imports = `import { Alert, AlertAction } from '@/components/ui/alert';
+import { DrawerContent, DrawerTitle } from '@workspace/ui/components/drawer';
+import { FormItem, FormLabel } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
 import { Card, CardFooter } from '@/components/ui/card';
 import { Dialog, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -48,12 +50,14 @@ const cases = {
     wrong: [
       '<DialogPopup><p>Delete this order?</p></DialogPopup>',
       '<SheetPopup><h2>Order</h2></SheetPopup>',
+      '<DrawerContent><h2>Order</h2></DrawerContent>',
     ],
     right: [
       '<DialogPopup><DialogTitle>Delete this order?</DialogTitle></DialogPopup>',
       '<DialogPopup aria-label="Search"><p>Type a name</p></DialogPopup>',
       '<DialogPopup><OrderForm /></DialogPopup>',
       '<DialogPopup>{children}</DialogPopup>',
+      '<DrawerContent><DrawerTitle>Order</DrawerTitle></DrawerContent>',
     ],
   },
   'icon-button-name': {
@@ -92,6 +96,7 @@ const cases = {
       '<Input aria-label="Search" placeholder="Search orders" />',
       '<Input id={id} placeholder="e.g. 5CD1234XYZ" />',
       '<SearchField><Input placeholder="Search orders" /></SearchField>',
+      '<FormItem><FormLabel>Serial number</FormLabel><Input placeholder="e.g. 5CD1234XYZ" /></FormItem>',
       '<Input aria-hidden="true" placeholder="Search orders" />',
     ],
   },
@@ -117,6 +122,7 @@ const cases = {
     wrong: [
       '<TooltipTrigger render={<Button disabled />}>Send order</TooltipTrigger>',
       '<TooltipTrigger><Button disabled={isEmpty}>Send order</Button></TooltipTrigger>',
+      '<TooltipTrigger asChild><Button disabled>Send order</Button></TooltipTrigger>',
     ],
     right: [
       '<TooltipTrigger render={<Button disabled focusableWhenDisabled />}>Send order</TooltipTrigger>',

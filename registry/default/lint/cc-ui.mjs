@@ -71,8 +71,9 @@ const withHosts = (element) => {
 
 // --- Our components -----------------------------------------------------------------------------
 
-// Components count as ours when they come from a file of the ui folder, under any local name.
-const fromUi = /(?:^|\/)ui\/[a-z-]+(?:\.[jt]sx?)?$/;
+// Components count as ours when they come from a file of the ui folder, under any local name. In a
+// monorepo that is ui/components. shadcn/ui gives its parts the same names, apart from the popups.
+const fromUi = /(?:^|\/)ui\/(?:components\/)?[a-z-]+(?:\.[jt]sx?)?$/;
 
 const importsOf = ({ source, specifiers }) =>
   fromUi.test(source.value)
@@ -81,9 +82,11 @@ const importsOf = ({ source, specifiers }) =>
         .map(({ imported, local }) => [local.name, imported.name ?? imported.value])
     : [];
 
-const overlays = ['DialogPopup', 'AlertDialogPopup', 'SheetPopup', 'DrawerPopup'];
-const surfaces = [...overlays, 'PopoverPopup', 'Card', 'Frame', 'Alert', 'Empty'];
+const popupsOf = (names) => names.flatMap((name) => [`${name}Popup`, `${name}Content`]);
+const overlays = popupsOf(['Dialog', 'AlertDialog', 'Sheet', 'Drawer']);
+const surfaces = [...overlays, ...popupsOf(['Popover']), 'Card', 'Frame', 'Alert', 'Empty'];
 const fields = ['Input', 'Textarea', 'InputGroupInput', 'InputGroupTextarea'];
+const labels = ['Field', 'Label', 'FieldLabel', 'FormItem'];
 const names = ['aria-label', 'aria-labelledby'];
 
 // Reads the imports of a file first and hands each rule the real name of every element.
@@ -158,7 +161,7 @@ const overlayTitle = ruleOf({
   check: ({ element, name, nameOf }) => {
     if (!overlays.includes(name) || hasSpread(element) || hasAny(element, names)) return nothing;
     const inside = below(element).filter(isElement);
-    const title = name.replace('Popup', 'Title');
+    const title = name.replace(/Popup$|Content$/, 'Title');
     // A component of the app may bring the title along. Nobody can tell from here.
     const isSettled = inside.some((node) => nameOf(node) === title || isOwnComponent(node, nameOf));
     const passesOn = below(element).some(
@@ -224,7 +227,7 @@ const fieldLabel = ruleOf({
     if (!fields.includes(name) || attributeOf(element, 'placeholder') === undefined) return nothing;
     if (hasSpread(element) || hasAny(element, [...names, 'id', 'aria-hidden'])) return nothing;
     const around = ancestorsOf(element).filter(isElement);
-    const isNamed = around.some((node) => ['Field', 'Label', 'FieldLabel'].includes(nameOf(node)));
+    const isNamed = around.some((node) => labels.includes(nameOf(node)));
     const isInOwnComponent = around.some((node) => isOwnComponent(node, nameOf));
     return isNamed || isInOwnComponent ? nothing : found(element, { name });
   },
@@ -267,16 +270,21 @@ const tooltipOnDisabled = ruleOf({
   page: 'tooltip',
   about: 'A disabled button with a tooltip keeps its focus',
   message:
-    'This button is disabled, so its tooltip never opens and nobody learns why it is off. Add focusableWhenDisabled to the button.',
+    'This button is disabled, so its tooltip never opens and nobody learns why it is off. {{fix}}',
   check: ({ element, name, nameOf }) => {
     if (name !== 'TooltipTrigger') return nothing;
     const inside = [attributeOf(element, 'render'), ...element.children].filter(Boolean);
+    // asChild is how shadcn/ui on Radix hands a trigger its button. Nothing there keeps the focus.
+    const fix =
+      attributeOf(element, 'asChild') === undefined
+        ? 'Add focusableWhenDisabled to the button.'
+        : 'Leave the button on, and say what is missing when people press it.';
     return inside
       .flatMap((node) => [node, ...below(node)])
       .filter(isElement)
       .filter((node) => nameOf(node) === 'Button' && !hasSpread(node))
       .filter((node) => hasAny(node, ['disabled']) && !hasAny(node, ['focusableWhenDisabled']))
-      .flatMap((node) => found(node));
+      .flatMap((node) => found(node, { fix }));
   },
 });
 

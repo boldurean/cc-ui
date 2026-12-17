@@ -1,15 +1,16 @@
 import { useHydrated } from '@tanstack/react-router';
 import { type ReactNode, startTransition, useEffect, useRef, useState } from 'react';
 
-/** Calls back once, when the element is about to scroll into view. Gives the way to stop waiting. */
-export const whenNear = (element: Element, act: () => void) => {
+/** Calls back once, when the element is about to scroll into view. Gives the way to stop waiting.
+ *  A margin below zero waits until it really is in view. */
+export const whenNear = (element: Element, act: () => void, rootMargin = '500px') => {
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
       observer.disconnect();
       act();
     },
-    { rootMargin: '500px' }
+    { rootMargin }
   );
   observer.observe(element);
   return () => observer.disconnect();

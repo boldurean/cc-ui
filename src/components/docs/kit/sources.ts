@@ -42,3 +42,8 @@ export const preloadExamples = (page: string) => Promise.all((needs[page] ?? [])
 
 /** How many scenes a component has. Their page lies next to its guide. */
 export const sceneCount = (component: string) => counts[`scenes/${component}`] ?? 0;
+
+/** The slugs of all components: each of them has a page with scenes. */
+export const componentNames = Object.keys(counts).flatMap((page) =>
+  page.startsWith('scenes/') ? [page.slice('scenes/'.length)] : []
+);

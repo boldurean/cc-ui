@@ -261,6 +261,14 @@ const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
   );
 };
 
+// The page is a tool for people. An agent runs the same rules in the project itself.
+const CheckYourScreen = () => {
+  asMarkdown();
+  return blocks(
+    'On the page, people paste code and see the findings. An agent runs the same rules with ESLint or Oxlint: [Lint rules](/docs/lint).'
+  );
+};
+
 // Mounted on a page only for people: live examples, or what is new to this reader. Nothing for an
 // agent to read.
 const LiveOnly = () => {
@@ -295,8 +303,10 @@ export const markdownComponents = {
   PullLink,
   GuidelineSwitch,
   Checks,
+  CheckYourScreen,
   Choices,
   Choice,
+  WatchExample: LiveOnly,
   LastVisit: LiveOnly,
   NewMark: LiveOnly,
   ToastProvider: LiveOnly,

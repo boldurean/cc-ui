@@ -5,7 +5,7 @@ description: Eight rules for ESLint and Oxlint that check how your app uses CC U
 
 A guideline helps only when somebody remembers it. These rules do the remembering. They read your code the way a linter does, find the spots where it goes against the guidelines, and say what to do instead. That works for people and for coding agents alike.
 
-The same rules check every example and scene on this site, and the site itself, before a change goes live.
+The same rules check every example and scene on this site, and the site itself, before a change goes live. To try them without installing anything, paste a screen on [Check your screen](/docs/check).
 
 ## Add the rules
 
@@ -56,7 +56,7 @@ export default [
 
 ## What each rule finds
 
-A rule looks at a component when your file imports it from a `ui` folder, such as `@/components/ui/button`. The name you give it there doesn't matter.
+A rule looks at a component when your file imports it from a `ui` folder, such as `@/components/ui/button`. The name you give it there doesn't matter. The parts of shadcn/ui count too, such as `DialogContent` or `SheetContent`.
 
 ### one-main-button
 
@@ -213,6 +213,13 @@ Every message names the fix and links to the guideline behind it, so the agent c
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'The rules know the names of shadcn/ui now, such as DialogContent, and the ui/components folder of a monorepo. A disabled button in a tooltip with asChild gets advice that works on Radix.',
+      pr: 72,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description:
