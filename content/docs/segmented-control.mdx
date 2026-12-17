@@ -63,7 +63,7 @@ Every segmented control comes in three sizes. The track is a little taller than 
 
 **Show the thumb before the page wakes up.** Before JavaScript runs, the chosen segment paints its own white pill. Once the page is ready, the sliding thumb takes over, so nothing jumps.
 
-**Answer hover with color.** Hover takes a muted label from 72% to the full muted color, so people see what they point at without a second thumb.
+**Answer hover with color.** Hover takes a muted label to the full text color, so people see what they point at without a second thumb.
 
 **Move with the keyboard.** The behavior underneath sets the keys. A radio group moves the choice with the arrow keys, links take Tab and Enter. Keyboard focus draws a 2 px ring around the segment.
 
@@ -93,7 +93,7 @@ Every segmented control comes in three sizes. The track is a little taller than 
     {
       name: 'Label',
       description:
-        '16 px medium, 14 px from 640 px. Muted ink at 72%, the full text color when chosen.',
+        '16 px medium, 14 px from 640 px. Muted ink, the full text color on hover and when chosen.',
     },
     { name: 'Icon', description: '18 px, 16 px from 640 px, at 80% opacity.' },
     { name: 'Focus', description: 'A 2 px ring in the focus color around the segment.' },
@@ -287,6 +287,13 @@ When each segment shows its own panel, use [tabs](/docs/tabs). They keep the Bas
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'The label of a segment that is not chosen is darker, 6.3:1 on its ground instead of 3.4:1.',
+      pr: 73,
+      notify: true,
+    },
     {
       name: '17 December 2026',
       description:

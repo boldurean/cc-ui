@@ -39,14 +39,9 @@ function CalendarDropdown(props: DropdownProps) {
   };
 
   return (
-    <Combobox
-      aria-label={ariaLabel}
-      autoHighlight
-      items={items}
-      onValueChange={handleValueChange}
-      value={selectedItem}
-    >
+    <Combobox autoHighlight items={items} onValueChange={handleValueChange} value={selectedItem}>
       <ComboboxInput
+        aria-label={ariaLabel}
         className="**:[input]:w-0 **:[input]:flex-1"
         onFocus={(e) => e.currentTarget.select()}
       />

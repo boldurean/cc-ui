@@ -34,7 +34,7 @@ export function Select11() {
     <Form className="flex w-full max-w-64 flex-col gap-4" onSubmit={onSubmit}>
       <Field>
         <FieldLabel>Framework</FieldLabel>
-        <Select aria-label="Select framework" items={items} name="framework" required>
+        <Select items={items} name="framework" required>
           <SelectTrigger>
             <SelectValue placeholder="Select a framework" />
           </SelectTrigger>

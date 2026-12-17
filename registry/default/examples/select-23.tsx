@@ -15,7 +15,7 @@ const items = [
 
 export function Select23() {
   return (
-    <Select aria-label="Select fruit" defaultValue={items[0]} items={items}>
+    <Select defaultValue={items[0]} items={items}>
       <SelectLabel>Fruits</SelectLabel>
       <SelectTrigger>
         <SelectValue />

@@ -44,10 +44,10 @@ export function Card16() {
         <CardAction className="font-semibold text-sm tabular-nums">€3,420</CardAction>
       </CardHeader>
       <CardFooter>
-        <NumberField aria-label="How many" className="w-28" defaultValue={2} max={8} min={1}>
+        <NumberField className="w-28" defaultValue={2} max={8} min={1}>
           <NumberFieldGroup>
             <NumberFieldDecrement />
-            <NumberFieldInput className="px-0" />
+            <NumberFieldInput aria-label="How many" className="px-0" />
             <NumberFieldIncrement />
           </NumberFieldGroup>
         </NumberField>
