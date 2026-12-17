@@ -1,0 +1,13 @@
+{
+  "name": "data-table-lib",
+  "type": "registry:lib",
+  "title": "Data table engine",
+  "description": "Which parts of TanStack Table the data table uses, and the plain rules for its words.",
+  "dependencies": ["@tanstack/react-table"],
+  "files": [
+    {
+      "path": "registry/default/lib/data-table.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

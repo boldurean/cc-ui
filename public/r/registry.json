@@ -390,6 +390,19 @@
       }
     },
     {
+      "name": "data-table-lib",
+      "type": "registry:lib",
+      "title": "Data table engine",
+      "description": "Which parts of TanStack Table the data table uses, and the plain rules for its words.",
+      "dependencies": ["@tanstack/react-table"],
+      "files": [
+        {
+          "path": "registry/default/lib/data-table.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "engine",
       "type": "registry:lib",
       "title": "Engine adapter",
@@ -693,6 +706,32 @@
         }
       ],
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/context-menu.md"
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A data table holds many rows of one kind, with the tools to find, sort and change some of them.",
+      "dependencies": ["@tanstack/react-table", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/checkbox.json",
+        "https://cc-ui.dev/r/data-table-lib.json",
+        "https://cc-ui.dev/r/frame.json",
+        "https://cc-ui.dev/r/input-group.json",
+        "https://cc-ui.dev/r/menu.json",
+        "https://cc-ui.dev/r/scroll-area.json",
+        "https://cc-ui.dev/r/skeleton.json",
+        "https://cc-ui.dev/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/data-table.md"
     },
     {
       "name": "description-list",
@@ -1425,6 +1464,7 @@
         "https://cc-ui.dev/r/combobox.json",
         "https://cc-ui.dev/r/command.json",
         "https://cc-ui.dev/r/context-menu.json",
+        "https://cc-ui.dev/r/data-table.json",
         "https://cc-ui.dev/r/description-list.json",
         "https://cc-ui.dev/r/dialog.json",
         "https://cc-ui.dev/r/drawer.json",

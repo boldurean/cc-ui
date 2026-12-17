@@ -1,0 +1,479 @@
+---
+title: Data table
+description: A data table holds many rows of one kind, with the tools to find, sort and change some of them.
+---
+
+import { Badge } from '../../registry/default/ui/badge';
+import { Button } from '../../registry/default/ui/button';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../../registry/default/ui/table';
+
+<Example name="data-table-1" />
+
+People open a data table to find a few rows among many, and then do something with them. A data table is made of four parts.
+
+- **Tools.** A search, filters and buttons above the rows. While rows are picked, what people can do with them stands here instead.
+- **Column names.** A press sorts by that column, another press turns the order around.
+- **Rows.** One record each. A row can be picked, opened, or hold a menu of its own.
+- **Footer.** How many rows there are, how many a filter left, and the pages.
+
+## Best practices
+
+**Take a plain table when there is little to find.** Ten rows that everybody reads from top to bottom are a [table](/docs/table). Search, filters and pages only pay off when people look for something.
+
+**Sort by what people came for.** The first look should already answer a question: the fullest disk, the oldest ticket, the warranty that ends next.
+
+**Offer two or three filters.** Take the ones people name when they ask a colleague: urgent ones, the ones in Cork, mine. Leave the rest to the search.
+
+**Start with few columns.** Five that fit on the screen help more than twelve that scroll. Hide the others, and let people add them.
+
+**Keep each action where its rows are.** What works on one row stands in the row. What works on many appears when rows are picked.
+
+**Show the rows as a list on a phone.** Two lines with the name, the state and one more fact read better than columns that scroll sideways.
+
+## Content
+
+**Name a column with the word people say.** In stock, not a field from the database. One or two words are enough.
+
+<DoDont>
+  <Dont>
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>PART_NAME</TableHead>
+          <TableHead className="text-end">STOCK_QTY</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Patch cable, 3 m</TableCell>
+          <TableCell className="text-end">340.00</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Dont>
+  <Do>
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Part</TableHead>
+          <TableHead className="text-end">In stock</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Patch cable, 3 m</TableCell>
+          <TableCell className="text-end">340</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Do>
+</DoDont>
+
+**Say what the rows are when you count them.** 5 of 25 tickets tells people that a filter is on. 5 results does not.
+
+**Say why nothing fits, and offer the way out.** Name the word and the filter that left no row, with a button that takes one of them away.
+
+<DoDont>
+  <Dont>
+    <p className="text-muted-foreground text-sm">No data</p>
+  </Dont>
+  <Do>
+    <div className="flex flex-col items-center gap-3 text-center text-sm">
+      <p className="font-medium">No “printer” in Cork</p>
+      <Button variant="outline">Search all sites</Button>
+    </div>
+  </Do>
+</DoDont>
+
+**Mark only what needs attention.** One [badge](/docs/badge) among plain numbers is seen at once. A badge in every cell is not.
+
+<DoDont>
+  <Dont>
+    <Table>
+      <TableBody>
+        <TableRow>
+          <TableCell>Docking station</TableCell>
+          <TableCell className="text-end">
+            <Badge variant="success">24 in stock</Badge>
+          </TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Rail kit, 1U</TableCell>
+          <TableCell className="text-end">
+            <Badge variant="error">None left</Badge>
+          </TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Dont>
+  <Do>
+    <Table>
+      <TableBody>
+        <TableRow>
+          <TableCell>Docking station</TableCell>
+          <TableCell className="text-end">24</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Rail kit, 1U</TableCell>
+          <TableCell className="text-end">
+            <Badge variant="error">None left</Badge>
+          </TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Do>
+</DoDont>
+
+## Behavior
+
+**A press on a column name sorts.** Words go from A to Z first, numbers from the largest. The arrow has its place from the start, so no column moves.
+
+**A filter counts before people choose.** Next to each choice stands how many rows it would leave, with the other filters and the search in mind.
+
+**Search and filters go back to the first page.** So people never land on a page that is empty now.
+
+**Picked rows stay picked.** They survive sorting, search and a change of page. Shift and a click pick everything in between.
+
+**The tools make way.** While rows are picked, the count and the actions stand in place of the search. Clear brings it back, and the focus goes to the box that picks all rows.
+
+**The next page keeps the height.** While it loads, gray lines stand in place of the rows, and the buttons stay under the pointer.
+
+**Every part works with the keyboard.** Tab goes through the tools, the column names and the rows. A table that scrolls takes the arrow keys. Screen readers hear the order of a column and the new count.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Row', description: '48 px, so two lines of text fit.' },
+    {
+      name: 'Column names',
+      description: '40 px, 14 px medium in the quiet gray. The sorted one is black.',
+    },
+    { name: 'Tools and footer', description: '44 px each, in the gray frame.' },
+    { name: 'Search', description: '240 px. The whole width below 448 px.' },
+    { name: 'First and last cell', description: '16 px to the edge.' },
+    { name: 'Picked row', description: '8 percent Cobalt.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the data table, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="data-table" dependencies={['@tanstack/react-table', 'cn', 'lucide-react']} />
+
+The table comes in two files. `lib/data-table.ts` holds the engine: [TanStack Table](https://tanstack.com/table) finds, sorts and counts. `ui/data-table.tsx` draws it with parts you know from here.
+
+## Usage
+
+Describe the columns once, outside the component. `useDataTable` takes them with your rows, and `DataTable` passes the result to the parts inside.
+
+<Snippet name="data-table-usage" title="parts.tsx" highlight={[16, 24, 32]} />
+
+Keep `data` and `columns` outside the component, in state, or in what your query library returns. A new array on every render makes the table start over every time.
+
+## Anatomy
+
+A data table is a [frame](/docs/frame) with a [table](/docs/table) inside. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'frame',
+    children: [
+      {
+        tag: 'div',
+        slot: 'data-table-tools',
+        children: [
+          { tag: 'div', slot: 'input-group' },
+          { tag: 'div', slot: 'data-table-filter' },
+          { tag: 'button', slot: 'data-table-columns' },
+        ],
+      },
+      {
+        tag: 'div',
+        slot: 'frame-panel',
+        children: [
+          {
+            tag: 'table',
+            slot: 'table',
+            children: [
+              { tag: 'thead', slot: 'table-header' },
+              { tag: 'tbody', slot: 'table-body' },
+            ],
+          },
+        ],
+      },
+      {
+        tag: 'div',
+        slot: 'data-table-footer',
+        children: [
+          { tag: 'p', slot: 'data-table-count' },
+          { tag: 'nav', slot: 'data-table-pages' },
+        ],
+      },
+    ],
+  }}
+/>
+
+## API reference
+
+### useDataTable
+
+Takes every [option of TanStack Table](https://tanstack.com/table/latest/docs/api/core/table) and gives back the table. These are the ones you meet first.
+
+<PropsTable
+  rows={[
+    {
+      name: 'data',
+      type: 'Row[]',
+      description: 'Needed. The rows. Keep the array stable.',
+    },
+    {
+      name: 'columns',
+      type: 'ColumnDef[]',
+      description: 'Needed. What columnsFor builds. Keep it outside the component.',
+    },
+    {
+      name: 'getRowId',
+      type: '(record: Row) => string',
+      description: 'The id of a row. Without it picked rows follow their place, not the record.',
+    },
+    {
+      name: 'pageSize',
+      type: 'number',
+      description: 'Rows per page. Without it all rows stand on one page.',
+    },
+    {
+      name: 'initialState',
+      type: 'TableState',
+      description:
+        'Where it starts: sorting, columnFilters, columnVisibility, rowSelection, expanded.',
+    },
+    {
+      name: 'manualPagination',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'For pages from a server, together with rowCount. Sorting and filters have the same switch.',
+    },
+  ]}
+/>
+
+### columnsFor
+
+`columnsFor<Row>()` gives the helper that builds columns with the types of your row. `meta` holds what our parts read.
+
+<PropsTable
+  rows={[
+    {
+      name: 'meta.className',
+      type: 'string',
+      description: 'Classes for the header and every cell, such as text-end for numbers.',
+    },
+    {
+      name: 'meta.label',
+      type: 'string',
+      description:
+        'The name for filters and the list of columns, where the header is not plain text.',
+    },
+  ]}
+/>
+
+### DataTable
+
+The frame. It passes the table to every part inside.
+
+<PropsTable
+  rows={[
+    {
+      name: 'table',
+      type: 'DataTableInstance',
+      description: 'Needed. What useDataTable gives back.',
+    },
+  ]}
+/>
+
+### DataTableTools
+
+The bar above the rows.
+
+<PropsTable
+  rows={[
+    {
+      name: 'picked',
+      type: 'ReactNode',
+      description: 'Stands in place of the tools while rows are picked.',
+    },
+  ]}
+/>
+
+### DataTableSearch
+
+A field that looks through every column.
+
+<PropsTable
+  rows={[
+    {
+      name: 'placeholder',
+      type: 'string',
+      description: 'Needed. Says what it looks through. It is the name for screen readers too.',
+    },
+  ]}
+/>
+
+### DataTableFilter
+
+A [menu](/docs/menu) with the values of one column.
+
+<PropsTable
+  rows={[
+    { name: 'column', type: 'string', description: 'Needed. The id of the column.' },
+    {
+      name: 'choices',
+      type: 'string[]',
+      description: 'The values in their own order. Without it they stand from A to Z.',
+    },
+  ]}
+/>
+
+### DataTableColumns
+
+A button with the list of columns. A column with `enableHiding: false` is not in it.
+
+### DataTableRows
+
+The table itself.
+
+<PropsTable
+  rows={[
+    {
+      name: 'aria-label',
+      type: 'string',
+      description: 'Needed. What the table holds.',
+    },
+    {
+      name: 'empty',
+      type: 'ReactNode',
+      default: "'Nothing fits'",
+      description: 'Stands there when no row fits.',
+    },
+    {
+      name: 'details',
+      type: '(record: Row) => ReactNode',
+      description: 'What a row shows below itself. People open it with openColumn.',
+    },
+    {
+      name: 'rowProps',
+      type: '(record: Row) => TrProps',
+      description: 'More for the row itself, such as a class.',
+    },
+    {
+      name: 'render',
+      type: 'ReactElement',
+      default: '<ScrollArea />',
+      description: 'Where the rows scroll. Give it a height for a long table.',
+    },
+  ]}
+/>
+
+### DataTableCards
+
+The same rows as a list, for a narrow place. Its child is a function that draws one row.
+
+### DataTableLoading
+
+Gray lines in place of the rows. `rows` says how many.
+
+### DataTableFooter
+
+The bar below the rows.
+
+### DataTableCount
+
+How many rows there are.
+
+<PropsTable
+  rows={[
+    { name: 'noun', type: 'string', description: 'Needed. What the rows are: tickets.' },
+    {
+      name: 'children',
+      type: '(count: CountWords) => ReactNode',
+      description: 'Your own words, for another language.',
+    },
+  ]}
+/>
+
+### DataTablePages
+
+The page people are on, with a button for each direction.
+
+### DataTablePicked, DataTableUnpick, DataTableReset
+
+How many rows are picked, a button that unpicks them, and a button that takes every filter away.
+
+### pickColumn and openColumn
+
+Two ready columns: the boxes that pick rows, and the button that opens one. Both take a function that names the row, for screen readers.
+
+### firstColumnStays and headerStays
+
+Classes for `DataTableRows`. The first column stays while the others scroll sideways, or the column names stay while the rows scroll below them.
+
+## Examples
+
+### Pick rows
+
+<Example name="data-table-2" />
+
+### Open a row
+
+<Example name="data-table-3" />
+
+### Pages from a server
+
+<Example name="data-table-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Table', href: '/docs/table' },
+        { label: 'Pagination', href: '/docs/pagination' },
+        { label: 'Empty', href: '/docs/empty' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [{ label: 'TanStack Table', href: 'https://tanstack.com/table' }],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'New. Search, filters with counts, sorting, pages, picked rows and rows that open, with 16 scenes from real work.',
+      pr: 81,
+      notify: true,
+    },
+  ]}
+/>
