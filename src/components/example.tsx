@@ -3,6 +3,7 @@ import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
 import { framedExamples, previewClasses } from '@/components/docs/kit/preview-widths';
+import { Sleeping } from '@/components/docs/kit/sleeping';
 import {
   loadExampleComponent,
   loadExampleSource,
@@ -75,7 +76,7 @@ export const Demo = ({ name }: { name: string }) => {
   return createElement(Component);
 };
 
-export const Example = ({ name, scene = false, highlight, className }: ExampleProps) => {
+const LiveExample = ({ name, scene = false, highlight, className }: ExampleProps) => {
   const Component = use(loadExampleComponent(name));
   const code = use(loadExampleSource(name));
 
@@ -84,10 +85,7 @@ export const Example = ({ name, scene = false, highlight, className }: ExamplePr
   }
 
   return (
-    // A whole-window example is a wide figure: it reaches 40 px into the margins on each side, so
-    // its window passes 800 px, where the sidebar's useMediaQuery stops calling it a phone, and a
-    // sidebar inside shows as on a desktop.
-    <Frame className={cn('not-prose my-4', framedExamples[name] !== undefined && 'lg:-mx-10')}>
+    <Frame>
       <Tabs defaultValue="preview" className="gap-1">
         {/* The row sits 4 px in from the frame padding: the track is then 8 px from the 18 px corner
             and its own 10 px radius nests exactly (outer = inner + gap). */}
@@ -113,3 +111,14 @@ export const Example = ({ name, scene = false, highlight, className }: ExamplePr
     </Frame>
   );
 };
+
+// A whole-window example is a wide figure: it reaches 40 px into the margins on each side, so its
+// window passes 800 px, where the sidebar's useMediaQuery stops calling it a phone, and a sidebar
+// inside shows as on a desktop.
+export const Example = (props: ExampleProps) => (
+  <Sleeping
+    className={cn('not-prose my-4', framedExamples[props.name] !== undefined && 'lg:-mx-10')}
+  >
+    <LiveExample {...props} />
+  </Sleeping>
+);

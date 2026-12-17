@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Sleeping } from '@/components/docs/kit/sleeping';
 import { cn } from 'cn';
 
 // Apple's pattern: two equal pictures, don't first, and under each only a mark.
@@ -74,5 +75,5 @@ export const Do = (props: VerdictProps) => <Verdict kind="do" {...props} />;
 export const Dont = (props: VerdictProps) => <Verdict kind="dont" {...props} />;
 
 export const DoDont = ({ children }: { children: ReactNode }) => (
-  <div className="not-prose my-7 grid gap-5 sm:grid-cols-2">{children}</div>
+  <Sleeping className="not-prose my-7 grid gap-5 sm:grid-cols-2">{children}</Sleeping>
 );

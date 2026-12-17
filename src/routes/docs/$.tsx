@@ -100,7 +100,6 @@ const ScenesPage = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
 const Content = (props: ContentProps) => {
   const { path, slug, title, description, markdownUrl, inScenes, section, end } = props;
   const scenes = sceneCount(slug);
-  void preloadExamples(inScenes ? `scenes/${slug}` : slug);
   const Body = inScenes ? ScenesPage : Guide;
 
   return (
