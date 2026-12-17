@@ -1,32 +1,74 @@
 import type { AnyRouter } from '@tanstack/react-router';
 
-// Every release gives our files new names and takes the old ones away. A page that opened at that
-// moment, or was open before it, then asks for a file that is gone. The new page has the new names,
-// so one reload sets it right.
-const key = 'cc-ui-reloaded-at';
-const pauseMs = 10_000;
+// Every release gives our files new names. For a minute after it, a page and its files can come from
+// two different releases: a page that was open before asks for a file that is gone, and a new page
+// asks a server that does not have its files yet. Loading the page again sets both right, the second
+// one maybe not at the first try.
+const key = 'cc-ui-new-build';
+const waits = [0, 3000, 8000, 20_000, 30_000];
+const calmMs = 120_000;
 
-/** One reload per pause, so a file that is missing for good never makes the page reload forever. */
-export const mayReload = (last: string | null, now: number) => now - Number(last ?? 0) > pauseMs;
+type LoadNewBuild = (href: string) => boolean;
 
-// Loads a page from the server instead of from the files we have. Assigning the address we are at
-// would only jump to its #part, so that one reloads.
-const loadOnce = (href: string) => {
-  if (!mayReload(sessionStorage.getItem(key), Date.now())) return;
-  sessionStorage.setItem(key, String(Date.now()));
-  if (href === window.location.href) return window.location.reload();
-  window.location.assign(href);
+declare global {
+  interface Window {
+    loadNewBuild?: LoadNewBuild;
+  }
+}
+
+/** Runs in the head, as without our files nothing else can. It adds window.loadNewBuild, which loads
+ *  a page again: at once, then after longer and longer waits. It says false when it has tried often
+ *  enough, so a file that is missing for good never makes a page reload forever, and when there is
+ *  no network. People who went on to another page in the meantime stay there. React puts the styles
+ *  above this script, so it first looks whether they came, then listens for the rest while the page
+ *  loads. */
+export const missingFileScript = `(() => {
+const own = (url) => String(url || '').startsWith(location.origin + '/assets/');
+const last = () => JSON.parse(sessionStorage.getItem('${key}')) || { tries: 0, at: 0 };
+const go = (href, from) => {
+  window.loadNewBuild = load;
+  if (location.href === href) return location.reload();
+  if (location.href === from) location.assign(href);
 };
-
-/** Runs in the head, as without our files nothing else can. React puts the styles above it, so it
- *  first looks whether they came, then listens for the rest while the page loads. Later a link to
- *  preload fails here too, and the router below takes care of it. */
-export const missingFileScript = `(function(){
-var own=function(u){return String(u||'').indexOf(location.origin+'/assets/')===0};
-var again=function(){try{var n=Date.now();if(n-Number(sessionStorage.getItem('${key}')||0)<=${pauseMs})return;sessionStorage.setItem('${key}',String(n));location.reload()}catch(_){}};
-addEventListener('error',function(e){var f=e.target;if(document.readyState!=='complete'&&f&&own(f.src||f.href))again()},true);
-document.querySelectorAll('link[rel=stylesheet]').forEach(function(l){if(own(l.href)&&!l.sheet)again()})
+const load = (href) => {
+  if (!navigator.onLine) return false;
+  try {
+    const { tries, at } = last();
+    const done = Date.now() - at > ${calmMs} ? 0 : tries;
+    const wait = ${JSON.stringify(waits)}[done];
+    if (wait === undefined) return false;
+    sessionStorage.setItem('${key}', JSON.stringify({ tries: done + 1, at: Date.now() + wait }));
+    window.loadNewBuild = () => true;
+    setTimeout(go, wait, href, location.href);
+    return true;
+  } catch { return false }
+};
+window.loadNewBuild = load;
+const again = () => window.loadNewBuild(location.href);
+addEventListener('error', ({ target }) => {
+  if (document.readyState !== 'complete' && target && own(target.src || target.href)) again();
+}, true);
+document.querySelectorAll('link[rel=stylesheet]').forEach((link) => own(link.href) && !link.sheet && again());
 })()`;
+
+/** Loads a page from the server instead of from the files we have. False when that did not help. */
+export const loadNewBuild: LoadNewBuild = (href) => window.loadNewBuild?.(href) ?? false;
+
+// What Chrome, Firefox, Safari and Vite say when a file does not come.
+const missingFile =
+  /dynamically imported module|importing a module script failed|unable to preload css/i;
+
+export const isMissingFile = (error: unknown) =>
+  error instanceof Error && missingFile.test(error.message);
+
+/** Runs when the files of the first page did not come. React would put an empty screen in place of
+ *  the page. So it waits for good instead, and the page stays as the server sent it: people can read
+ *  it and its links work, until the new one loads. */
+export const keepServerPage = (error: unknown) => {
+  reportError(error);
+  loadNewBuild(window.location.href);
+  return new Promise<never>(() => undefined);
+};
 
 /** A page that was open before the release. The page people asked for is loaded whole, with its new
  *  files. A link they only point at must not take them off the page they are reading: it waits for
@@ -34,7 +76,8 @@ document.querySelectorAll('link[rel=stylesheet]').forEach(function(l){if(own(l.h
 export const followNewBuild = (router: AnyRouter) => {
   if (typeof window === 'undefined') return;
 
-  const load = ({ href }: { href: string }) => loadOnce(new URL(href, window.location.origin).href);
+  const load = ({ href }: { href: string }) =>
+    void loadNewBuild(new URL(href, window.location.origin).href);
 
   const handleOldBuild = () => {
     if (router.state.status === 'pending') return load(router.latestLocation);

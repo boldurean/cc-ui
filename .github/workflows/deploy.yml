@@ -55,6 +55,9 @@ jobs:
         run: pnpm registry:build
       - name: Build the site
         run: pnpm exec cf build
+      # A page that was open before this release still finds its files.
+      - name: Keep the files of the last releases
+        run: node scripts/keep-old-files.js
       - name: Publish to Cloudflare
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
