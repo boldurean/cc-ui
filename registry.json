@@ -1305,6 +1305,21 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/textarea.md"
     },
     {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "A timeline shows what happened to one thing, in order, and what comes next.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/timeline.md"
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -1448,6 +1463,7 @@
         "https://cc-ui.dev/r/table.json",
         "https://cc-ui.dev/r/tabs.json",
         "https://cc-ui.dev/r/textarea.json",
+        "https://cc-ui.dev/r/timeline.json",
         "https://cc-ui.dev/r/toast.json",
         "https://cc-ui.dev/r/toggle-group.json",
         "https://cc-ui.dev/r/toggle.json",

@@ -162,6 +162,10 @@ export const previewClasses: Partial<Record<string, string>> = {
   'textarea-4': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'textarea-5': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'textarea-6': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
+  'timeline-1': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-md',
+  'timeline-2': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-md',
+  'timeline-3': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-md',
+  'timeline-4': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-xl',
 };
 
 // Examples that need a whole window run in an iframe at this height, in px.

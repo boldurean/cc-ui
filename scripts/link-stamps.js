@@ -318,6 +318,20 @@ export const stamps = {
     bar('line', 40, 72, 120) +
     stroke('key', 'M40 94v16', 4) +
     stroke('line', 'M212 118l-8 8', 3),
+  timeline:
+    stroke('soft', 'M60 56v18M60 98v14', 5) +
+    dot('strong', 60, 40, 9) +
+    dot('strong', 60, 86, 12) +
+    dot('inside', 60, 86, 5) +
+    dot('soft', 60, 128, 9) +
+    each(
+      [
+        ['strong', 40, 96],
+        ['strong', 86, 112],
+        ['soft', 128, 76],
+      ],
+      ([part, y, width]) => bar(part, 88, y - 5, width)
+    ),
   toast:
     page() +
     rect('plate', 92, 104, 144, 48, 15) +
