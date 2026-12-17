@@ -1,3 +1,5 @@
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 @import 'shadcn/tailwind.css';
 @import '../../registry/default/styles/cc.css';
