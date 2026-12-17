@@ -1,4 +1,4 @@
-import { useRouter } from '@tanstack/react-router';
+import { CatchBoundary, useRouter } from '@tanstack/react-router';
 import {
   createContext,
   type ReactNode,
@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useState,
 } from 'react';
+import { PartError } from '@/components/page-notices';
 import { late } from '@/lib/late';
 import { saveTheme, showsDark, type Theme } from '@/lib/preferences';
 
@@ -51,7 +52,11 @@ export const SearchProvider = ({ children }: { children: ReactNode }) => {
   return (
     <SearchContext value={{ open, setOpen }}>
       {children}
-      <Suspense>{wanted ? <DocsSearchDialog open={open} onOpenChange={setOpen} /> : null}</Suspense>
+      <CatchBoundary getResetKey={() => 'search'} errorComponent={PartError}>
+        <Suspense>
+          {wanted ? <DocsSearchDialog open={open} onOpenChange={setOpen} /> : null}
+        </Suspense>
+      </CatchBoundary>
     </SearchContext>
   );
 };
