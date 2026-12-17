@@ -421,8 +421,6 @@ const WholeRow = ({ className, children, ...props }: React.ComponentProps<'tr'>)
   );
 };
 
-const detailsId = (rowId: string) => `details-${rowId}`;
-
 export type DataTableRowsProps<Row extends RowData> = Omit<
   React.ComponentProps<typeof Table>,
   'children' | 'render' | 'variant'
@@ -471,7 +469,7 @@ export function DataTableRows<Row extends RowData>({
                 ))}
               </TableRow>
               {details && row.getIsExpanded() && (
-                <WholeRow className="bg-muted/48" id={detailsId(row.id)}>
+                <WholeRow className="bg-muted/48">
                   <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none starting:grid-rows-[0fr]">
                     <div className="min-h-0 overflow-hidden">{details(row.original as Row)}</div>
                   </div>
@@ -693,32 +691,33 @@ export const pickColumn = <Row extends RowData>(nameOf: (record: Row) => string)
   ),
 });
 
-/** A column with the button that opens a row. What is inside comes from `details`. */
+/** A column with the button that opens a row. What is inside comes from `details`, or it is the rows
+ *  below this one. A row that cannot open has no button. */
 export const openColumn = <Row extends RowData>(nameOf: (record: Row) => string) => ({
   id: 'open',
   enableHiding: false,
   enableSorting: false,
   meta: { className: 'w-px pe-0' },
   header: () => <span className="sr-only">Details</span>,
-  cell: ({ row }: CellOf<Row>) => (
-    <Button
-      aria-controls={detailsId(row.id)}
-      aria-expanded={row.getIsExpanded()}
-      aria-label={`Details of ${nameOf(row.original)}`}
-      className="-ms-1"
-      onClick={() => row.toggleExpanded()}
-      size="icon-sm"
-      variant="ghost"
-    >
-      <ChevronRightIcon
-        aria-hidden="true"
-        className={cn(
-          'transition-transform duration-200 ease-out motion-reduce:transition-none rtl:-scale-x-100',
-          row.getIsExpanded() && 'rotate-90'
-        )}
-      />
-    </Button>
-  ),
+  cell: ({ row }: CellOf<Row>) =>
+    row.getCanExpand() && (
+      <Button
+        aria-expanded={row.getIsExpanded()}
+        aria-label={`Details of ${nameOf(row.original)}`}
+        className="-ms-1"
+        onClick={() => row.toggleExpanded()}
+        size="icon-sm"
+        variant="ghost"
+      >
+        <ChevronRightIcon
+          aria-hidden="true"
+          className={cn(
+            'transition-transform duration-200 ease-out motion-reduce:transition-none rtl:-scale-x-100',
+            row.getIsExpanded() && 'rotate-90'
+          )}
+        />
+      </Button>
+    ),
 });
 
 /** Keeps the first column in place while the others scroll. Give it to DataTableRows as className. */

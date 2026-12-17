@@ -35,10 +35,9 @@ const spending: Spending[] = suppliers.map((name) => {
 const euros = (amount: number) => `€${amount.toLocaleString('en')}`;
 
 const column = columnsFor<Spending>();
-const { cell: openButton, ...open } = openColumn<Spending>(({ name }) => name);
 
 const columns = column.columns([
-  column.display({ ...open, cell: (context) => context.row.getCanExpand() && openButton(context) }),
+  column.display(openColumn<Spending>(({ name }) => name)),
   column.accessor('name', {
     header: 'Supplier and order',
     cell: ({ row, getValue }) => (

@@ -70,6 +70,7 @@ export const columnsFor = <Row extends RowData>() => createColumnHelper<DataTabl
 
 // A filter keeps the rows whose value is one of those people ticked.
 const defaultColumn = { filterFn: 'arrHas' } as const;
+const everyRowOpens = () => true;
 const everyRow = Number.MAX_SAFE_INTEGER;
 
 type DataTableOptions<Row extends RowData> = Omit<
@@ -81,7 +82,8 @@ type DataTableOptions<Row extends RowData> = Omit<
 };
 
 /** Keep data and columns outside the component or in state: new ones on every render start the table
- *  over every time. */
+ *  over every time. Every row can open, unless rows stand below others: then only those that have
+ *  some. What people opened stays open when the data changes. */
 export const useDataTable = <Row extends RowData>({
   pageSize = everyRow,
   initialState,
@@ -89,8 +91,10 @@ export const useDataTable = <Row extends RowData>({
 }: DataTableOptions<Row>) =>
   useTable<DataTableFeatures, Row>({
     features: dataTableFeatures,
+    autoResetExpanded: false,
     defaultColumn,
     enableSortingRemoval: false,
+    getRowCanExpand: options.getSubRows ? undefined : everyRowOpens,
     globalFilterFn: 'includesString',
     isRowRangeSelectionEvent: (event) => (event as { shiftKey?: boolean }).shiftKey === true,
     ...options,
