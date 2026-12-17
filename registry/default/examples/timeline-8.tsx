@@ -1,4 +1,4 @@
-import { LockIcon, ServerIcon, TruckIcon, UserPlusIcon } from 'lucide-react';
+import { CableIcon, CheckIcon, PackageIcon, PowerIcon, ServerIcon } from 'lucide-react';
 import { Card, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import {
   Timeline,
@@ -15,21 +15,25 @@ const days = [
   {
     name: 'Today',
     events: [
-      {
-        icon: TruckIcon,
-        title: '8 boxes arrived',
-        time: '09:12',
-        note: 'Order PO-48209 from Hartmann',
-      },
-      { icon: UserPlusIcon, title: 'Anton Klymko signed in at the gate', time: '08:30' },
+      { icon: CheckIcon, title: 'All 12 servers answer', time: '12:10' },
+      { icon: PowerIcon, title: 'Power switched on', time: '09:30' },
     ],
   },
   {
     name: 'Yesterday',
     events: [
-      { icon: LockIcon, title: 'The hall was locked', time: '19:00' },
-      { icon: ServerIcon, title: 'Rack A7 is ready', time: '17:20' },
+      { icon: CableIcon, title: 'Cables plugged in and labeled', time: '16:40' },
+      {
+        icon: ServerIcon,
+        title: '12 servers put in',
+        time: '11:00',
+        note: 'Anton Klymko and Tim Collins',
+      },
     ],
+  },
+  {
+    name: 'Monday',
+    events: [{ icon: PackageIcon, title: 'Rack and servers arrived', time: '09:12' }],
   },
 ];
 
@@ -37,7 +41,7 @@ export function Timeline8() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>Hall 1</CardTitle>
+        <CardTitle>Rack A7, from box to running</CardTitle>
       </CardHeader>
       <CardPanel className="flex flex-col gap-5">
         {days.map(({ name, events }) => (
