@@ -1,4 +1,4 @@
-import { useRouterState } from '@tanstack/react-router';
+import { Link, useRouterState } from '@tanstack/react-router';
 import { type CSSProperties, useEffect } from 'react';
 import {
   dotRadius,
@@ -75,4 +75,15 @@ export const useFavicon = (busy: boolean) => {
       link.href = restFavicon;
     };
   }, [busy]);
+};
+
+export const Brand = () => {
+  const busy = useNavigationBusy();
+
+  return (
+    <Link to="/" className="flex h-9 items-center gap-2.5 px-2.5">
+      <BrandMark busy={busy} className="size-7" />
+      <span className="text-[17px] leading-[22px] font-semibold text-foreground">CC UI</span>
+    </Link>
+  );
 };

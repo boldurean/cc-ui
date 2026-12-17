@@ -1,69 +1,45 @@
-import type { HighlightOptions } from 'fumadocs-core/highlight';
-import { useShiki } from 'fumadocs-core/highlight/shiki/react';
-import { getDocsHighlighter } from '@/components/docs/kit/highlighter';
-import { type ComponentProps, type ReactNode, Suspense, useState } from 'react';
+import { type ComponentProps, type ReactNode, useState } from 'react';
 import { CopyButton } from '@/components/docs/kit/copy-button';
+import { asItArrived, Sleeping } from '@/components/docs/kit/sleeping';
+import { late } from '@/lib/late';
 import { Button } from '@/registry/default/ui/button';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import { cn } from 'cn';
-
-type Transformer = NonNullable<HighlightOptions['transformers']>[number];
 
 const lineHeightPx = 20;
 const paddingPx = 24;
 
 export const lineCount = (code: string) => code.trimEnd().split('\n').length;
 
-const linesTransformer = (highlight: readonly number[]): Transformer => ({
-  code: (node) => ({ ...node, children: node.children.filter((child) => child.type !== 'text') }),
-  line: (node, line) =>
-    highlight.includes(line)
-      ? { ...node, properties: { ...node.properties, 'data-highlighted': '' } }
-      : node,
-});
-
 const numbered =
   '[counter-reset:line] [&_.line]:before:mr-3.5 [&_.line]:before:inline-block [&_.line]:before:w-4 [&_.line]:before:text-right [&_.line]:before:text-muted-foreground/64 [&_.line]:before:content-[counter(line)] [&_.line]:before:[counter-increment:line]';
 
-const Pre = ({ children, className, tabIndex }: ComponentProps<'pre'>) => (
+type PreProps = Pick<ComponentProps<'pre'>, 'children' | 'tabIndex'> & { lineNumbers: boolean };
+
+/** The box around the lines of a code block. */
+export const Lines = ({ children, tabIndex, lineNumbers }: PreProps) => (
   <pre
     tabIndex={tabIndex}
     data-code=""
     className={cn(
       'w-max min-w-full py-3 font-mono text-[13px] leading-5 text-foreground [&_.line]:min-h-5 [&_.line]:px-3.5 [&_[data-highlighted]]:bg-accent [&_[data-highlighted]]:shadow-[inset_2px_0_0_--theme(--color-muted-foreground/40%)] [&>code]:grid',
-      className
+      lineNumbers && numbered
     )}
   >
     {children}
   </pre>
 );
 
-type HighlightedProps = {
+export type LinesProps = {
   code: string;
   lang: string;
   highlight: readonly number[];
   lineNumbers: boolean;
 };
 
-const Highlighted = ({ code, lang, highlight, lineNumbers }: HighlightedProps) =>
-  useShiki(
-    getDocsHighlighter,
-    code.trimEnd(),
-    {
-      lang,
-      // GitHub's own pair (owner, 10 December 2026), the same as the markdown fences use.
-      themes: { light: 'github-light', dark: 'github-dark' },
-      transformers: [linesTransformer(highlight)],
-      components: {
-        pre: (props) => <Pre {...props} className={cn(lineNumbers && numbered)} />,
-      },
-    },
-    [code, lang, highlight.join(','), lineNumbers]
-  );
-
-const PlainLines = ({ code, lineNumbers }: { code: string; lineNumbers: boolean }) => (
-  <Pre className={cn(lineNumbers && numbered)}>
+const PlainLines = ({ code, lineNumbers }: Pick<LinesProps, 'code' | 'lineNumbers'>) => (
+  <Lines lineNumbers={lineNumbers}>
     <code>
       {code
         .trimEnd()
@@ -75,7 +51,23 @@ const PlainLines = ({ code, lineNumbers }: { code: string; lineNumbers: boolean 
           </span>
         ))}
     </code>
-  </Pre>
+  </Lines>
+);
+
+const Highlighted = late(
+  async () => (await import('@/components/docs/kit/highlighted')).Highlighted
+);
+
+// The server sends the code in its colors, and colored code has nothing to press. So on the first
+// page of a visit it stays as it arrived. Other code, or another page, is colored in the browser.
+const ColoredLines = (props: LinesProps) => (
+  <Sleeping
+    key={props.code}
+    until={asItArrived}
+    fallback={<PlainLines code={props.code} lineNumbers={props.lineNumbers} />}
+  >
+    <Highlighted {...props} />
+  </Sleeping>
 );
 
 const Fold = ({ lines, onExpand }: { lines: number; onExpand: () => void }) => (
@@ -93,9 +85,7 @@ const Fold = ({ lines, onExpand }: { lines: number; onExpand: () => void }) => (
 
 // Highlighted lines with no frame, for parts that draw their own: Anatomy.
 export const CodeLines = ({ code, lang = 'tsx' }: { code: string; lang?: string }) => (
-  <Suspense fallback={<PlainLines code={code} lineNumbers={false} />}>
-    <Highlighted code={code} lang={lang} highlight={[]} lineNumbers={false} />
-  </Suspense>
+  <ColoredLines code={code} lang={lang} highlight={[]} lineNumbers={false} />
 );
 
 type CodePanelProps = {
@@ -126,9 +116,7 @@ export const CodePanel = ({
         style={folded ? { maxHeight: foldAfter * lineHeightPx + paddingPx } : undefined}
       >
         <ScrollArea>
-          <Suspense fallback={<PlainLines code={code} lineNumbers={lineNumbers} />}>
-            <Highlighted code={code} lang={lang} highlight={highlight} lineNumbers={lineNumbers} />
-          </Suspense>
+          <ColoredLines code={code} lang={lang} highlight={highlight} lineNumbers={lineNumbers} />
         </ScrollArea>
         {folded ? <Fold lines={lines} onExpand={() => setExpanded(true)} /> : null}
       </div>

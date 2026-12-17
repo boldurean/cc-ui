@@ -7,7 +7,10 @@ export const homeOf: (example: string, pages: PageExamples) => string | undefine
 export const homesOf: (pages: PageExamples) => PageExamples;
 export const readPageExamples: (root: string) => PageExamples;
 export const pageExamples: (root: string) => Plugin;
-export const fileGroups: {
-  includeDependenciesRecursively: boolean;
-  groups: { name: (id: string) => string | null }[];
-};
+
+type ModuleInfo = { isEntry: boolean; importers: string[]; dynamicImporters: string[] };
+type Modules = { getModuleInfo: (id: string) => ModuleInfo | null };
+type GroupOf = (id: string, modules: Modules) => string | null;
+
+export const groupOf: GroupOf;
+export const fileGroups: { includeDependenciesRecursively: boolean; groups: { name: GroupOf }[] };

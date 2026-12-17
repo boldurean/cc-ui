@@ -107,12 +107,33 @@ export const pageExamples = (root) => ({
 });
 
 const partPaths = /\/registry\/default\/(ui|lib)\/|\/node_modules\/(@base-ui|@floating-ui)\//;
+const iconPaths = /\/node_modules\/lucide-react\//;
+const docsPage = /\/src\/routes\/docs\/\$\.tsx\?tsr-split=component$/;
 
-const groupOf = (id) => {
-  if (id.includes('?raw')) return null;
-  if (id.includes('/node_modules/lucide-react/')) return 'icons';
-  return partPaths.test(id) ? 'parts' : null;
+/** The files a module is loaded for: the start of the site, a page, or the examples of a page. */
+const startsOf = (id, infoOf, seen = new Set()) => {
+  if (seen.has(id)) return [];
+  seen.add(id);
+  const { isEntry, dynamicImporters, importers } = infoOf(id);
+  const above = importers.flatMap((importer) => startsOf(importer, infoOf, seen));
+  return isEntry || dynamicImporters.length > 0 ? [id, ...above] : above;
 };
 
-/** The parts and the icons, which nearly every page needs, in one file each. */
+// A part this many files ask for goes into the common file. With fewer, a page of scenes needs sixty
+// small files. With more, every guide loads parts it never shows.
+const often = 30;
+
+/** What a part is needed for decides its file: every page, every page of the docs, many examples, or
+ *  only a few, and then the bundler keeps it next to them. */
+export const groupOf = (id, context) => {
+  if (id.includes('?raw') || !(partPaths.test(id) || iconPaths.test(id))) return null;
+  const infoOf = (module) => context.getModuleInfo(module);
+  const starts = startsOf(id, infoOf);
+  if (starts.some((start) => infoOf(start).isEntry)) return 'start';
+  if (starts.some((start) => docsPage.test(start))) return 'docs-parts';
+  if (iconPaths.test(id)) return 'icons';
+  return starts.length >= often ? 'often-parts' : null;
+};
+
+/** The parts and the icons in a few files, so a page loads only what it needs of them. */
 export const fileGroups = { includeDependenciesRecursively: false, groups: [{ name: groupOf }] };

@@ -1,20 +1,12 @@
 import { AnchorProvider, ScrollProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
 import { Link } from '@tanstack/react-router';
 import { BugIcon } from 'lucide-react';
-import {
-  type ComponentType,
-  type ReactNode,
-  type RefObject,
-  use,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { type ReactNode, type RefObject, use, useEffect, useRef, useState } from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
 import { cn } from 'cn';
 import { absoluteUrl } from '@/lib/meta';
-import { once } from '@/lib/once';
+import { preloadDrawing } from '@/drawings/load';
 import { githubRepo } from '@/lib/shared';
 import {
   Breadcrumb,
@@ -100,16 +92,6 @@ export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
 
 /** The one reading column: article (740) + gap (48) + contents (180), centered on wide screens. */
 export const pageColumn = 'mx-auto w-full max-w-242';
-
-// A page's drawing is inline SVG, so it takes the theme's colors and our fonts, and follows the theme
-// switch at once. Each page loads only its own.
-type DrawingModule = { Hero: ComponentType; Compact: ComponentType };
-const drawingModules = import.meta.glob<DrawingModule>('/src/drawings/pages/*.tsx');
-
-/** Loads the drawing before the page shows, so it never pops in on a click. */
-export const preloadDrawing = once((slug) =>
-  Promise.resolve(drawingModules[`/src/drawings/pages/${slug}.tsx`]?.())
-);
 
 const Art = ({ slug }: { slug: string }) => {
   const drawing = use(preloadDrawing(slug));

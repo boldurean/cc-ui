@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { examplesIn, homeOf, homesOf } from './page-examples.js';
+import { examplesIn, groupOf, homeOf, homesOf } from './page-examples.js';
 
 describe('examplesIn', () => {
   it('finds the examples a page names, each one once', () => {
@@ -50,5 +50,42 @@ describe('homesOf', () => {
     const pages = { label: ['checkbox-1', 'label-1'], checkbox: ['checkbox-1'] };
 
     expect(homesOf(pages)).toEqual({ checkbox: ['checkbox-1'], label: ['label-1'] });
+  });
+});
+
+describe('groupOf', () => {
+  const part = (name: string) => `/site/registry/default/ui/${name}.tsx`;
+  const docsPage = '/site/src/routes/docs/$.tsx?tsr-split=component';
+  const guides = Array.from({ length: 40 }, (_, index) => `guide-${index}`);
+  const importersOf: Record<string, string[]> = {
+    [part('button')]: ['entry', docsPage],
+    [part('table')]: [docsPage, 'guide-1'],
+    [part('popover')]: guides,
+    [part('slider')]: ['guide-1', part('field')],
+    [part('field')]: ['guide-2', part('slider')],
+    '/site/node_modules/lucide-react/trash.js': ['guide-1'],
+    'entry.ts': ['entry'],
+  };
+  const modules = {
+    getModuleInfo: (id: string) => ({
+      isEntry: id === 'entry',
+      importers: importersOf[id] ?? [],
+      dynamicImporters: id === docsPage || id.startsWith('guide-') ? ['router'] : [],
+    }),
+  };
+
+  it.each([
+    ['what every page needs', part('button'), 'start'],
+    ['what every page of the docs needs', part('table'), 'docs-parts'],
+    ['what many examples need', part('popover'), 'often-parts'],
+    ['an icon of an example', '/site/node_modules/lucide-react/trash.js', 'icons'],
+  ])('puts %s into one file', (_, id, group) => {
+    expect(groupOf(id, modules)).toBe(group);
+  });
+
+  it('leaves a part of few examples, the code as text and everything else to the bundler', () => {
+    expect(groupOf(part('slider'), modules)).toBeNull();
+    expect(groupOf(`${part('button')}?raw`, modules)).toBeNull();
+    expect(groupOf('entry.ts', modules)).toBeNull();
   });
 });

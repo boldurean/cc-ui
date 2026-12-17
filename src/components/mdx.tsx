@@ -4,21 +4,30 @@ import type { ComponentProps } from 'react';
 import { LastVisit, NewMark, PullLink } from '@/components/docs/changes';
 import { Anatomy } from '@/components/docs/kit/anatomy';
 import { Callout } from '@/components/docs/kit/callout';
-import { Checks } from '@/components/docs/kit/checks';
-import { Choice, Choices } from '@/components/docs/kit/choices';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { nodeText } from '@/components/docs/kit/node-text';
-import { Palette, Roles } from '@/components/docs/kit/colors';
-import { GuidelineSwitch } from '@/components/docs/kit/guideline-switch';
 import { Do, DoDont, Dont } from '@/components/docs/kit/guides';
 import { Install } from '@/components/docs/kit/install';
+import {
+  AliasesTable,
+  AnchoredToastProvider,
+  Checks,
+  Choice,
+  Choices,
+  GuidelineSwitch,
+  Palette,
+  PrimitivesTable,
+  Roles,
+  Scene,
+  Scenes,
+  Task,
+  ToastProvider,
+} from '@/components/docs/kit/page-parts';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
 import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
 import { Step, Steps } from '@/components/docs/kit/steps';
-import { AliasesTable, PrimitivesTable } from '@/components/docs/kit/primitive-tables';
 import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/tables';
-import { Scene, Scenes, Task } from '@/components/docs/scenes';
 import { Demo, Example } from '@/components/example';
 import { cn } from 'cn';
 import { Button } from '@/registry/default/ui/button';
@@ -32,7 +41,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/registry/default/ui/table';
-import { AnchoredToastProvider, ToastProvider } from '@/registry/default/ui/toast';
 
 type SnippetProps = { name: string; title?: string; highlight?: readonly number[] };
 
