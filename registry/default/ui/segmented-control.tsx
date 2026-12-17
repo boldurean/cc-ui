@@ -39,7 +39,7 @@ export function SegmentedControl({
       </>
     ),
     className: cn(
-      'relative z-0 flex w-fit items-center justify-center gap-0.5 rounded-lg bg-muted p-0.5',
+      'group/segmented-control relative z-0 flex w-fit items-center justify-center gap-0.5 rounded-lg bg-muted p-0.5',
       className
     ),
     'data-size': size,
@@ -74,7 +74,7 @@ export function SegmentedControlItem({
       'data-checked:bg-background data-checked:text-foreground data-checked:shadow-sm/5 dark:data-checked:bg-input',
       'aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm/5 dark:aria-[current=page]:bg-input',
       'data-pressed:bg-background data-pressed:text-foreground data-pressed:shadow-sm/5 dark:data-pressed:bg-input',
-      '[:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:bg-transparent! [:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:shadow-none!',
+      'group-has-[>[data-slot=segmented-control-indicator]:not([hidden])]/segmented-control:bg-transparent! group-has-[>[data-slot=segmented-control-indicator]:not([hidden])]/segmented-control:shadow-none!',
       segmentedControlItemLayoutClassName,
       segmentedControlItemSizeClassNames[resolvedSize],
       className
