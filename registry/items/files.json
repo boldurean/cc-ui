@@ -1,0 +1,12 @@
+{
+  "name": "files",
+  "type": "registry:lib",
+  "title": "Files",
+  "description": "Plain rules for the files people pick: what fits, what kind it is and how to write its size.",
+  "files": [
+    {
+      "path": "registry/default/lib/files.ts",
+      "type": "registry:lib"
+    }
+  ]
+}
