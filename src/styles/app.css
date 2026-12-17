@@ -41,13 +41,6 @@ html > body[data-scroll-locked] {
   --code-chip-foreground: var(--color-navy-200);
 }
 
-/* The home page is one plain surface. The ground around it, such as the scrollbar's gutter and the
-   bounce at the page's ends, takes the same color. */
-html:has([data-home]),
-html:has([data-home]) body {
-  background-color: var(--background);
-}
-
 /* A dot of the glass mark comes and goes as the loader's dots do, and softly on both sides. */
 @keyframes glass-dot {
   0%,

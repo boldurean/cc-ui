@@ -212,7 +212,7 @@ export function CardAction({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'col-start-2 row-start-1 inline-flex items-center self-start justify-self-end in-[[data-slot=card-header]:has(>[data-slot=card-description])]:row-end-3 not-in-[[data-slot=card-header]:has(>[data-slot=card-description])]:h-5',
+      'col-start-2 row-start-1 inline-flex items-center self-start h-5 justify-self-end in-[[data-slot=card-header]:has(>[data-slot=card-description])]:row-end-3 in-[[data-slot=card-header]:has(>[data-slot=card-description])]:h-auto',
       className
     ),
     'data-slot': 'card-action',
