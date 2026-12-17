@@ -1,6 +1,14 @@
 import { useRouter } from '@tanstack/react-router';
-import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useState } from 'react';
-import { DocsSearchDialog } from '@/components/docs/search';
+import {
+  createContext,
+  type ReactNode,
+  Suspense,
+  use,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react';
+import { late } from '@/lib/late';
 import { saveTheme, showsDark, type Theme } from '@/lib/preferences';
 
 type SearchState = { open: boolean; setOpen: (open: boolean) => void };
@@ -9,6 +17,14 @@ const SearchContext = createContext<SearchState>({ open: false, setOpen: () => u
 
 export const useSearch = () => use(SearchContext);
 
+// Most people never open the search, so it loads when they reach for it: the pointer on the field,
+// or ⌘ and Ctrl going down before the K.
+const DocsSearchDialog = late(
+  async () => (await import('@/components/docs/search')).DocsSearchDialog
+);
+
+export const prepareSearch = () => void DocsSearchDialog.ready();
+
 const isSearchKey = (event: KeyboardEvent) =>
   event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey);
 
@@ -16,6 +32,7 @@ const isSearchKey = (event: KeyboardEvent) =>
 const useSearchHotkey = (setOpen: (open: boolean) => void) =>
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Meta' || event.key === 'Control') prepareSearch();
       if (!isSearchKey(event)) return;
       event.preventDefault();
       setOpen(true);
@@ -26,12 +43,15 @@ const useSearchHotkey = (setOpen: (open: boolean) => void) =>
 
 export const SearchProvider = ({ children }: { children: ReactNode }) => {
   const [open, setOpen] = useState(false);
+  // Stays once it is there, so it can close with its own motion.
+  const [wanted, setWanted] = useState(false);
+  if (open && !wanted) setWanted(true);
   useSearchHotkey(setOpen);
 
   return (
     <SearchContext value={{ open, setOpen }}>
       {children}
-      <DocsSearchDialog open={open} onOpenChange={setOpen} />
+      <Suspense>{wanted ? <DocsSearchDialog open={open} onOpenChange={setOpen} /> : null}</Suspense>
     </SearchContext>
   );
 };

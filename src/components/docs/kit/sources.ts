@@ -2,7 +2,6 @@ import { counts, homes, loaders, needs } from 'virtual:page-examples';
 import { once } from '@/lib/once';
 
 const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
-  eager: true,
   query: '?raw',
   import: 'default',
 });
@@ -17,13 +16,10 @@ export const toInstallCode = (code: string) =>
     .replaceAll('@/registry/default/ui/', '@/components/ui/')
     .replaceAll('@/registry/default/lib/', '@/lib/');
 
-export const uiSource = (item: string) => uiSources[`/registry/default/ui/${item}.tsx`];
-
-// Every component file by name, such as dialog.tsx.
-export const uiFiles = Object.entries(uiSources).map(([path, code]) => ({
-  file: path.split('/').at(-1) ?? path,
-  code,
-}));
+/** The code of one component. People see it only once they ask for it, so it loads then. */
+export const loadUiSource = once(
+  async (item) => (await uiSources[`/registry/default/ui/${item}.tsx`]?.()) ?? ''
+);
 
 export const snippetSource = (name: string) => snippetSources[`/src/snippets/${name}.tsx`];
 

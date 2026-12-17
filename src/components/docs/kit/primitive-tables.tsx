@@ -1,11 +1,19 @@
 import { Fragment } from 'react';
 import { baseUiDocs, primitiveRows } from '@/components/docs/kit/primitives';
 import { linkClassName } from '@/components/docs/kit/sections';
-import { uiFiles } from '@/components/docs/kit/sources';
 import { AttributesTable, type AttributeRow } from '@/components/docs/kit/tables';
 import { cn } from 'cn';
 
-const rows = primitiveRows(uiFiles);
+const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+
+const rows = primitiveRows(
+  // Every component file by name, such as dialog.tsx.
+  Object.entries(uiSources).map(([path, code]) => ({ file: path.split('/').at(-1) ?? path, code }))
+);
 
 const nameClassName = 'font-mono text-[13px] text-foreground';
 

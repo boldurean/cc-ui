@@ -15,6 +15,7 @@ import {
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
+import { Sleeping, whenNear } from '@/components/docs/kit/sleeping';
 import {
   loadExampleComponent,
   loadExampleSource,
@@ -183,15 +184,10 @@ const dialogWindow = { height: 'h-120', frame: centered };
 const useNear = (element: RefObject<HTMLElement | null>) => {
   const [near, setNear] = useState(false);
 
-  useEffect(() => {
-    if (!element.current) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => entries.some(({ isIntersecting }) => isIntersecting) && setNear(true),
-      { rootMargin: '500px' }
-    );
-    observer.observe(element.current);
-    return () => observer.disconnect();
-  }, [element]);
+  useEffect(
+    () => (element.current ? whenNear(element.current, () => setNear(true)) : undefined),
+    [element]
+  );
 
   return near;
 };
@@ -253,16 +249,15 @@ const OpenedWindow = ({ name, title, wide, presses, onPress }: WindowProps) => {
 type CardProps = {
   id?: string;
   title: ReactNode;
-  wide: boolean;
   actions: ReactNode;
   stage: ReactNode;
 };
 
-const Card = ({ id, title, wide, actions, stage }: CardProps) => (
+const Card = ({ id, title, actions, stage }: CardProps) => (
   <article
     id={id}
     aria-labelledby={`${id}-name`}
-    className={cn('flex min-w-0 scroll-mt-6 flex-col gap-1.5', wide && '@min-[56.5rem]:col-span-2')}
+    className="flex min-w-0 flex-1 scroll-mt-6 flex-col gap-1.5"
   >
     {stage}
     <div className="flex items-center justify-between gap-4 ps-1">
@@ -280,7 +275,7 @@ const OpenedScene = ({
   wide,
   actions,
   ...card
-}: Omit<CardProps, 'stage'> & { name: string }) => {
+}: Omit<CardProps, 'stage'> & { name: string; wide: boolean }) => {
   const [presses, setPresses] = useState(0);
   const press = () => setPresses((count) => count + 1);
 
@@ -288,7 +283,6 @@ const OpenedScene = ({
     <Card
       {...card}
       title={title}
-      wide={wide}
       stage={
         <OpenedWindow
           name={name}
@@ -313,22 +307,27 @@ const OpenedScene = ({
 type HeadingProps = { id?: string; children?: ReactNode };
 type SceneProps = { name: string; wide?: boolean; opened?: boolean; children: ReactNode };
 
-/** One live scene with its name. The heading and the text come from the page, the text stands next
- *  to the code it is about. A wide scene takes the whole row, an opened one shows its dialog. */
-export const Scene = ({ name, wide = false, opened = false, children }: SceneProps) => {
+const LiveScene = ({ name, wide = false, opened = false, children }: SceneProps) => {
   const code = use(loadExampleSource(name)) ?? '';
   const [heading, ...about] = Children.toArray(children).filter(isValidElement<HeadingProps>);
   const { id, children: title } = heading?.props ?? {};
   const card = {
     id,
     title,
-    wide,
     actions: <SceneCode name={name} title={title} about={about} code={toInstallCode(code)} />,
   };
 
   return opened ? (
-    <OpenedScene {...card} name={name} />
+    <OpenedScene {...card} name={name} wide={wide} />
   ) : (
     <Card {...card} stage={<Stage name={name} />} />
   );
 };
+
+/** One live scene with its name. The heading and the text come from the page, the text stands next
+ *  to the code it is about. A wide scene takes the whole row, an opened one shows its dialog. */
+export const Scene = (props: SceneProps) => (
+  <Sleeping className={cn('flex min-w-0 flex-col', props.wide && '@min-[56.5rem]:col-span-2')}>
+    <LiveScene {...props} />
+  </Sleeping>
+);

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Brand } from '@/components/docs/nav';
+import { Brand } from '@/components/docs/brand';
 import { buttonVariants } from '@/registry/default/ui/button';
 
 export const NotFound = () => (

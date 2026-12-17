@@ -1,7 +1,8 @@
 import { getRouteApi, useLocation } from '@tanstack/react-router';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import type { ReactNode } from 'react';
-import { Brand, DocsNav, NavFooter, SearchTrigger } from '@/components/docs/nav';
+import { Brand } from '@/components/docs/brand';
+import { DocsNav, NavFooter, SearchTrigger } from '@/components/docs/nav';
 import {
   Sidebar,
   SidebarContent,

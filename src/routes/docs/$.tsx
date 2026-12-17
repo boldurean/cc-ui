@@ -3,8 +3,10 @@ import { createServerFn } from '@tanstack/react-start';
 import { useFumadocsLoader } from 'fumadocs-core/source/client';
 import { type ReactNode, Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
+import { preloadParts } from '@/components/docs/kit/page-parts';
 import { preloadExamples, sceneCount } from '@/components/docs/kit/sources';
-import { Hero, PageBar, pageColumn, preloadDrawing, Toc, Views } from '@/components/docs/page';
+import { Hero, PageBar, pageColumn, Toc, Views } from '@/components/docs/page';
+import { preloadDrawing } from '@/drawings/load';
 import { cn } from 'cn';
 import { PageEnd } from '@/components/docs/page-end';
 import { DocsShell } from '@/components/docs/shell';
@@ -100,8 +102,9 @@ const ScenesPage = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
 const Content = (props: ContentProps) => {
   const { path, slug, title, description, markdownUrl, inScenes, section, end } = props;
   const scenes = sceneCount(slug);
-  void preloadExamples(inScenes ? `scenes/${slug}` : slug);
   const Body = inScenes ? ScenesPage : Guide;
+  // On the first page of a visit the browser asks for the parts here, before the text needs them.
+  void preloadParts(inScenes ? `scenes/${slug}` : slug);
 
   return (
     <div className="flex flex-col gap-2">
@@ -184,6 +187,7 @@ export const Route = createFileRoute('/docs/$')({
       docs.getPage(`${page}.mdx`)?.preload(),
       preloadDrawing(page.replace(/^scenes\//, '')),
       preloadExamples(page),
+      preloadParts(page === '' ? 'index' : page),
     ]);
     await Promise.all([docs.getPage(data.path)?.preload(), preloadDrawing(data.slug)]);
     return data;

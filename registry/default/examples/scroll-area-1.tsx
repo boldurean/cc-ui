@@ -9,7 +9,7 @@ export function ScrollArea1() {
       viewportProps={{ 'aria-label': 'Tags', role: 'region' }}
     >
       <div className="px-4 py-2">
-        <h4 className="mb-2 font-medium text-sm">Tags</h4>
+        <h2 className="mb-2 font-medium text-sm">Tags</h2>
         <div className="flex flex-col gap-1">
           {tags.map((tag) => (
             <div className="text-sm" key={tag}>

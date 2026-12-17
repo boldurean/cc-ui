@@ -9,13 +9,11 @@ import {
 import { SearchProvider, useFollowSystemTheme } from '@/components/docs/providers';
 import { missingFileScript } from '@/lib/new-build';
 import { getPreferences, systemThemeScript, themeClass } from '@/lib/preferences';
+import textFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import appCss from '@/styles/app.css?url';
 import { cn } from 'cn';
 import { shareMeta, siteDescription, siteMeta, siteName } from '@/lib/meta';
 import { restFavicon, useFavicon, useNavigationBusy } from '@/components/docs/brand';
-
-const fontsUrl =
-  'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap';
 
 const rootApi = getRouteApi('__root__');
 
@@ -55,9 +53,8 @@ export const Route = createRootRoute({
       ...shareMeta({ title: siteName, description: siteDescription, path: '/' }),
     ],
     links: [
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-      { rel: 'stylesheet', href: fontsUrl },
+      // Asked for at once, not only after the stylesheet names it, so words show in it sooner.
+      { rel: 'preload', as: 'font', type: 'font/woff2', href: textFont, crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
       { rel: 'icon', type: 'image/svg+xml', href: restFavicon },

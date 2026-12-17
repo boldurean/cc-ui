@@ -1,8 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import type * as PageTree from 'fumadocs-core/page-tree';
-import { BrandMark, useNavigationBusy } from '@/components/docs/brand';
 import { useUnreadChanges } from '@/components/docs/changes';
-import { useSearch } from '@/components/docs/providers';
+import { prepareSearch, useSearch } from '@/components/docs/providers';
 import { ThemeSwitch } from '@/components/docs/theme-switch';
 import { changelogUrl, githubRepo } from '@/lib/shared';
 import { Badge } from '@/registry/default/ui/badge';
@@ -25,17 +24,6 @@ import { cn } from 'cn';
 
 const splatOf = (url: string) => url.replace(/^\/docs\/?/, '');
 
-export const Brand = () => {
-  const busy = useNavigationBusy();
-
-  return (
-    <Link to="/" className="flex h-9 items-center gap-2.5 px-2.5">
-      <BrandMark busy={busy} className="size-7" />
-      <span className="text-[17px] leading-[22px] font-semibold text-foreground">CC UI</span>
-    </Link>
-  );
-};
-
 // Drawn as our InputGroup, so it reads as the search field it opens. A button over the whole
 // field takes the click and the keyboard, and the group shows its focus ring.
 export const SearchTrigger = ({ className }: { className?: string }) => {
@@ -56,6 +44,8 @@ export const SearchTrigger = ({ className }: { className?: string }) => {
       <button
         type="button"
         aria-label="Search the docs"
+        onPointerEnter={prepareSearch}
+        onFocus={prepareSearch}
         onClick={() => setOpen(true)}
         className="absolute inset-0 cursor-text rounded-[inherit] outline-none"
       />
