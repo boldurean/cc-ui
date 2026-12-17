@@ -2,7 +2,7 @@ import { createElement as make } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { columnsFor, type DataTableInstance, useDataTable } from '../lib/data-table';
-import { DataTable, DataTableCount, DataTableRows } from './data-table';
+import { DataTable, DataTableCount, DataTableRows, pickColumn } from './data-table';
 
 type Order = { id: string; total: number; lines?: Order[] };
 type Options = Partial<Parameters<typeof useDataTable<Order>>[0]>;
@@ -76,6 +76,30 @@ describe('a row that opens', () => {
     const { table } = draw({ getRowCanExpand: ({ original }) => original.total > 100 });
     expect(table.getRow('PO-1').getCanExpand()).toBe(false);
     expect(table.getRow('PO-2').getCanExpand()).toBe(true);
+  });
+});
+
+describe('the box that picks every row', () => {
+  const withBoxes = column.columns([column.display(pickColumn<Order>(({ id }) => id)), ...columns]);
+  const boxFor = (picked: string[], options: Options = {}) => {
+    const rowSelection = Object.fromEntries(picked.map((id) => [id, true as const]));
+    const { html } = draw({ columns: withBoxes, initialState: { rowSelection }, ...options });
+    return html.match(/<th[^>]*>.*?aria-checked="(\w+)"/)?.at(1);
+  };
+
+  it('is empty, has a line or has a tick', () => {
+    expect(boxFor([])).toBe('false');
+    expect(boxFor(['PO-1'])).toBe('mixed');
+    expect(boxFor(['PO-1', 'PO-2', 'PO-3'])).toBe('true');
+  });
+
+  it('has a tick when only rows are left that nobody can pick', () => {
+    const enableRowSelection: Options['enableRowSelection'] = ({ id }) => id !== 'PO-3';
+    expect(boxFor(['PO-1', 'PO-2'], { enableRowSelection })).toBe('true');
+  });
+
+  it('is empty when the table is', () => {
+    expect(boxFor([], { data: [] })).toBe('false');
   });
 });
 

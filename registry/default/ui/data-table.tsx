@@ -668,14 +668,18 @@ export const pickColumn = <Row extends RowData>(nameOf: (record: Row) => string)
   enableHiding: false,
   enableSorting: false,
   meta: { className: 'pe-1!' },
-  header: ({ table }: HeadOf<Row>) => (
-    <Checkbox
-      aria-label="All rows on this page"
-      checked={table.getIsAllPageRowsSelected()}
-      indeterminate={table.getIsSomePageRowsSelected()}
-      onCheckedChange={(on) => table.toggleAllPageRowsSelected(on)}
-    />
-  ),
+  header: ({ table }: HeadOf<Row>) => {
+    const hasAll = table.getIsAllPageRowsSelected();
+    return (
+      <Checkbox
+        aria-label="All rows on this page"
+        checked={hasAll}
+        // The engine says "some" when all of them are picked, too.
+        indeterminate={!hasAll && table.getIsSomePageRowsSelected()}
+        onCheckedChange={(on) => table.toggleAllPageRowsSelected(on)}
+      />
+    );
+  },
   cell: ({ row }: CellOf<Row>) => (
     <Checkbox
       aria-label={nameOf(row.original)}
