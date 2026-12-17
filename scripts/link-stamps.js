@@ -111,6 +111,18 @@ export const stamps = {
     bar('line', 122, 97, 60) +
     bar('key', 122, 121, 48) +
     pointer('strong', 78, 34),
+  'data-table':
+    rect('soft', 24, 22, 200, 124, 16) +
+    rect('plate', 30, 48, 188, 92, 11) +
+    rect('plate', 32, 28, 62, 15, 6) +
+    rect('plate', 190, 28, 26, 15, 6) +
+    each([58, 86, 114], (y, line) =>
+      [
+        rect(line === 1 ? 'key' : 'line', 42, y, 12, 12, 4),
+        bar(line === 1 ? 'key' : 'line', 66, y + 2, 62, 8),
+        bar(line === 1 ? 'key' : 'line', 176, y + 2, 30, 8),
+      ].join('')
+    ),
   'date-picker':
     field(18, 36) +
     bar('key', 40, 31, 72) +

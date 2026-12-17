@@ -3,11 +3,13 @@ import { isMissingFile, missingFileScript } from '@/lib/new-build';
 
 const here = 'https://cc-ui.dev/docs/check';
 const button = 'https://cc-ui.dev/docs/button';
+const key = 'cc-ui-new-build /docs/check';
 
 // Runs the script of the head as a browser does, in a page at `here`.
 const openPage = (store: Map<string, string>, { online = true, missingStyles = false } = {}) => {
   const location = {
     href: here,
+    pathname: '/docs/check',
     origin: 'https://cc-ui.dev',
     reload: vi.fn(),
     assign: vi.fn(),
@@ -59,7 +61,14 @@ describe('a file of another build is gone', () => {
   });
 
   it('starts over for a later release', () => {
-    const store = new Map([['cc-ui-new-build', JSON.stringify({ tries: 5, at: 0 })]]);
+    const store = new Map([[key, JSON.stringify({ tries: 5, at: 0 })]]);
+    expect(openPage(store).load()).toBe(true);
+  });
+
+  it('counts the tries of each page on its own', () => {
+    const store = new Map([
+      ['cc-ui-new-build /examples/sheet-6', JSON.stringify({ tries: 5, at: Date.now() })],
+    ]);
     expect(openPage(store).load()).toBe(true);
   });
 
@@ -84,7 +93,7 @@ describe('a file of another build is gone', () => {
 
   it('leaves people alone who went on to another page', () => {
     vi.useFakeTimers();
-    const store = new Map([['cc-ui-new-build', JSON.stringify({ tries: 2, at: Date.now() })]]);
+    const store = new Map([[key, JSON.stringify({ tries: 2, at: Date.now() })]]);
     const { load, location } = openPage(store);
     load();
     location.href = button;

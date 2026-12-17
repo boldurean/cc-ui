@@ -1,0 +1,152 @@
+---
+title: Data table scenes
+description: Data table at work, in small pieces of real screens that are ready to copy.
+---
+
+<Scenes>
+
+<Task title="Find" about="The few rows people came for">
+
+<Scene name="data-table-5" wide>
+
+### Open tickets
+
+Each choice in a filter says how many rows it would leave. `choices` puts the priorities in their own order, not from A to Z.
+
+</Scene>
+
+<Scene name="data-table-6" wide>
+
+### Views with a name
+
+A view sets the filters people would set again every morning. The [tabs](/docs/tabs) only call `setColumnFilters`.
+
+</Scene>
+
+<Scene name="data-table-7">
+
+### Nothing fits
+
+`empty` says why the table is empty, and its button takes away the one filter that is in the way.
+
+</Scene>
+
+<Scene name="data-table-8">
+
+### On a phone
+
+`DataTableCards` draws the same rows as a list. Search and filters work on it as they do on columns.
+
+</Scene>
+
+</Task>
+
+<Task title="Compare" about="Rows next to each other">
+
+<Scene name="data-table-9" wide>
+
+### Why a disk is full
+
+The fullest one stands first. `details` says what takes the room, with the one thing that helps.
+
+</Scene>
+
+<Scene name="data-table-11" wide>
+
+### Sums per supplier
+
+`getSubRows` puts the orders below their supplier. A closed group still shows its sum and how many orders it holds.
+
+</Scene>
+
+<Scene name="data-table-12" wide>
+
+### A sum that follows the filter
+
+The footer adds up `getFilteredRowModel`, so it always speaks about the rows in view.
+
+</Scene>
+
+<Scene name="data-table-10" wide>
+
+### A year in columns
+
+`firstColumnStays` keeps the name of the rack in place while the months scroll below the pointer.
+
+</Scene>
+
+</Task>
+
+<Task title="Act" about="On one row, or on many at once">
+
+<Scene name="data-table-16" wide>
+
+### Approve several
+
+The picked orders add up next to the button, so nobody approves a sum they have not seen.
+
+</Scene>
+
+<Scene name="data-table-14" wide>
+
+### Answer in the row
+
+A small [select](/docs/select) in the cell. Nobody has to open a ticket only to say who takes it.
+
+</Scene>
+
+<Scene name="data-table-13">
+
+### Update some servers
+
+`enableRowSelection` leaves out the server that has nothing to do. Each row tells how far it is.
+
+</Scene>
+
+<Scene name="data-table-15">
+
+### A menu per row
+
+The [menu](/docs/menu) offers only what makes sense for a laptop in this state.
+
+</Scene>
+
+</Task>
+
+<Task title="Set up" about="Long, wide and small tables">
+
+<Scene name="data-table-17" wide>
+
+### Only the columns you need
+
+Columns that few people look for start hidden. The first one has `enableHiding: false`, so it is not in the list.
+
+</Scene>
+
+<Scene name="data-table-18" wide>
+
+### Take it along
+
+Copy rows takes what the filters left, in the order on the screen. Pasted into a spreadsheet, each cell finds its column.
+
+</Scene>
+
+<Scene name="data-table-19">
+
+### A long night
+
+`headerStays` and a height in `render`. The rows scroll inside, and the names of the columns stay.
+
+</Scene>
+
+<Scene name="data-table-20">
+
+### A short one
+
+Four rows need no search, no pages and no footer. People can still sort them.
+
+</Scene>
+
+</Task>
+
+</Scenes>

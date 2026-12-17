@@ -132,6 +132,14 @@ A context menu opens at the pointer on a right-click or a long press, with actio
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/context-menu.json`
 - Import: `import { ContextMenu, ContextMenuPortal, ContextMenuTrigger, ContextMenuPopup, ContextMenuGroup, ContextMenuItem, ContextMenuLinkItem, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuGroupLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubPopup, ContextMenuPrimitive } from '@/components/ui/context-menu'`
 
+## Data table
+
+A data table holds many rows of one kind, with the tools to find, sort and change some of them.
+
+- Docs: https://cc-ui.dev/docs/data-table.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/data-table.json`
+- Import: `import { useDataTableContext, DataTable, DataTableTools, DataTableTitle, DataTableSearch, DataTableFilter, DataTableReset, DataTableColumns, DataTablePicked, DataTableUnpick, DataTableRows, DataTableLoading, DataTableCards, DataTableFooter, DataTableCount, DataTablePages, pickColumn, openColumn, firstColumnStays, headerStays } from '@/components/ui/data-table'`
+
 ## Date picker
 
 A date picker opens a calendar from a button, so a form field stays one line tall.
