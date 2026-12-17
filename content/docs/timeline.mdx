@@ -1,0 +1,336 @@
+---
+title: Timeline
+description: A timeline shows what happened to one thing, in order, and what comes next.
+---
+
+import {
+  Timeline,
+  TimelineContent,
+  TimelineHeader,
+  TimelineItem,
+  TimelineMarker,
+  TimelineNote,
+  TimelineTime,
+  TimelineTitle,
+} from '../../registry/default/ui/timeline';
+
+<Example name="timeline-1" />
+
+People meet a timeline when they ask where something is, or how it came to this: an order, a ticket, a server, a contract. A timeline is made of three parts.
+
+- **Marker.** A dot, an icon or a person. Its look says whether the event is done, happens now, comes next or failed.
+- **Line.** It leads from one event to the next. Behind the dots it fills as things move on.
+- **Event.** What happened in a few words, and when.
+
+## Best practices
+
+**Use it for one thing.** One order, one ticket, one server. A list of many orders with their dates is a [table](/docs/table).
+
+**Choose one direction and keep it.** Put the newest event first in a history, since people come to see what changed. Put the first step first when there is a way to go, such as a delivery.
+
+**Show what comes next.** When the steps are known, show all of them from the start. People worry less about a wait when they see where it ends.
+
+**Let the marker say one thing.** Take dots for steps, icons when the kind of event matters, and people when it matters who did it.
+
+**Fold what nobody asks for.** A machine can write hundreds of events. Keep the latest ones and the first one open, and the others one press away.
+
+**Use something else when people fill in steps.** A timeline is there to be read. Steps that people go through themselves belong in a form.
+
+## Content
+
+**Say what happened, in the past.** Packed at Hartmann, Moved to rack A4. One short line, with the name of who did it when that matters.
+
+<DoDont>
+  <Dont>
+    <Timeline>
+      <TimelineItem>
+        <TimelineMarker />
+        <TimelineContent>
+          <TimelineHeader>
+            <TimelineTitle>STATUS_CHANGED: PACKED</TimelineTitle>
+            <TimelineTime>2026-12-16T16:05Z</TimelineTime>
+          </TimelineHeader>
+        </TimelineContent>
+      </TimelineItem>
+      <TimelineItem>
+        <TimelineMarker />
+        <TimelineContent>
+          <TimelineHeader>
+            <TimelineTitle>STATUS_CHANGED: SHIPPED</TimelineTitle>
+            <TimelineTime>2026-12-17T08:40Z</TimelineTime>
+          </TimelineHeader>
+        </TimelineContent>
+      </TimelineItem>
+    </Timeline>
+  </Dont>
+  <Do>
+    <Timeline>
+      <TimelineItem>
+        <TimelineMarker />
+        <TimelineContent>
+          <TimelineHeader>
+            <TimelineTitle>Packed at Hartmann</TimelineTitle>
+            <TimelineTime>Yesterday</TimelineTime>
+          </TimelineHeader>
+        </TimelineContent>
+      </TimelineItem>
+      <TimelineItem state="current">
+        <TimelineMarker />
+        <TimelineContent>
+          <TimelineHeader>
+            <TimelineTitle>On its way to Dublin</TimelineTitle>
+            <TimelineTime>Today at 08:40</TimelineTime>
+          </TimelineHeader>
+        </TimelineContent>
+      </TimelineItem>
+    </Timeline>
+  </Do>
+</DoDont>
+
+**Write the time the way people say it.** Today at 08:40, Yesterday, 5 December. The further back, the less exact it needs to be.
+
+**Say why something failed, and what helps.** The note under the event holds the reason. The button to go on stands right below it.
+
+<DoDont>
+  <Dont>
+    <Timeline>
+      <TimelineItem state="failed">
+        <TimelineMarker />
+        <TimelineContent>
+          <TimelineHeader>
+            <TimelineTitle>Error</TimelineTitle>
+            <TimelineTime>01:25</TimelineTime>
+          </TimelineHeader>
+        </TimelineContent>
+      </TimelineItem>
+    </Timeline>
+  </Dont>
+  <Do>
+    <Timeline>
+      <TimelineItem state="failed">
+        <TimelineMarker />
+        <TimelineContent>
+          <TimelineHeader>
+            <TimelineTitle>Leeds did not answer</TimelineTitle>
+            <TimelineTime>01:25</TimelineTime>
+          </TimelineHeader>
+          <TimelineNote>The line was down until 01:40</TimelineNote>
+        </TimelineContent>
+      </TimelineItem>
+    </Timeline>
+  </Do>
+</DoDont>
+
+## Variants
+
+- **Vertical.** From top to bottom. The one to start with, since events can hold as many words as they need.
+- **Horizontal.** From left to right, for up to five short steps on a wide page.
+
+## Behavior
+
+**Horizontal only where it fits.** In a place narrower than 448 px it runs from top to bottom by itself.
+
+**The time finds its place.** It stands at the end of the line. Where the title needs the width, it goes under it.
+
+**State is never only a color.** The ring, the empty dot and the red dot differ in shape or come with words. A screen reader hears Now, Not yet or Failed before the event.
+
+**It is a list in order.** A screen reader says how many events there are, and which one people are at.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Dot', description: '8 px when done or failed, a 12 px ring for now, 10 px for next.' },
+    { name: 'Icon or person', description: 'A 28 px circle, with a 14 px icon.' },
+    { name: 'Line', description: '1.5 px, with 4 px of air at each marker.' },
+    { name: 'Between events', description: '24 px.' },
+    { name: 'Title', description: '14 px medium. Semibold for now, gray for next.' },
+    { name: 'Time and note', description: '13 px in the quiet gray.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the timeline, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="timeline" dependencies={['cn']} />
+
+## Usage
+
+Import the parts. Pass the step that is on now as `value`, and its number to each item as `step`. For a history, leave both out, and every event is done.
+
+<Snippet name="timeline-usage" title="order-steps.tsx" highlight={[15, 17]} />
+
+## Anatomy
+
+A timeline renders an `<ol>` in a `<div>` that knows its width. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'timeline-container',
+    children: [
+      {
+        tag: 'ol',
+        slot: 'timeline',
+        children: [
+          {
+            tag: 'li',
+            slot: 'timeline-item',
+            children: [
+              {
+                tag: 'div',
+                slot: 'timeline-marker',
+                children: [{ tag: 'span', slot: 'timeline-line' }],
+              },
+              {
+                tag: 'div',
+                slot: 'timeline-content',
+                children: [
+                  {
+                    tag: 'div',
+                    slot: 'timeline-header',
+                    children: [
+                      { tag: 'p', slot: 'timeline-title' },
+                      { tag: 'time', slot: 'timeline-time' },
+                    ],
+                  },
+                  { tag: 'p', slot: 'timeline-note' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+## API reference
+
+### Timeline
+
+The root, on an `<ol>`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'number',
+      description: 'The step that is on now. The ones before it are done, the ones after it next.',
+    },
+    {
+      name: 'orientation',
+      type: "'vertical' | 'horizontal'",
+      default: "'vertical'",
+      description: 'Horizontal runs from left to right where there is room for it.',
+    },
+  ]}
+/>
+
+### TimelineItem
+
+One event, on an `<li>`.
+
+<PropsTable
+  rows={[
+    { name: 'step', type: 'number', description: 'Its number, counted from 1.' },
+    {
+      name: 'state',
+      type: "'done' | 'current' | 'next' | 'failed'",
+      description: 'Sets the state by hand, such as failed. It wins over step.',
+    },
+  ]}
+/>
+
+### TimelineMarker
+
+A dot without children. Pass an icon or an [avatar](/docs/avatar) for the 28 px circle.
+
+<PropsTable
+  rows={[
+    {
+      name: 'stateText',
+      type: 'string',
+      description:
+        'What a screen reader says before the event: Now, Not yet or Failed. Write it in your language, or leave it empty when the title says it already.',
+    },
+  ]}
+/>
+
+### TimelineContent
+
+The words of the event, and anything else it holds.
+
+### TimelineHeader
+
+The title and the time on one line.
+
+### TimelineTitle
+
+What happened, on a `<p>`.
+
+### TimelineTime
+
+When it happened. With `dateTime` it is a `<time>`. Put it before the marker for a lane of its own.
+
+### TimelineNote
+
+A quiet line under the title. Red in an event that failed.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-orientation', description: 'On the list: vertical or horizontal.' },
+    { name: 'data-state', description: 'On each item: done, current, next or failed.' },
+    { name: 'data-with', description: 'On the marker: dot or plate.' },
+  ]}
+/>
+
+## Examples
+
+### Icons
+
+<Example name="timeline-2" />
+
+### People
+
+<Example name="timeline-3" />
+
+### Horizontal
+
+<Example name="timeline-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Description list', href: '/docs/description-list' },
+        { label: 'Progress', href: '/docs/progress' },
+        { label: 'Table', href: '/docs/table' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '17 December 2026',
+      description:
+        'New. What happened and what comes next, with dots, icons or people, and 17 scenes from real work.',
+      pr: 78,
+      notify: true,
+    },
+  ]}
+/>

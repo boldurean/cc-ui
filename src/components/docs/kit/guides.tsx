@@ -52,7 +52,7 @@ const Verdict = ({
       <div className="flex w-full flex-1 rounded-xl bg-muted p-1">
         <div
           className={cn(
-            'flex w-full flex-wrap items-end gap-2 rounded-lg border bg-background bg-clip-padding p-6 max-sm:px-4',
+            'flex w-full flex-wrap content-center items-center gap-2 rounded-lg border bg-background bg-clip-padding p-6 in-data-grows:content-start in-data-grows:items-start max-sm:px-4',
             alignments[align]
           )}
         >
@@ -74,6 +74,15 @@ export const Do = (props: VerdictProps) => <Verdict kind="do" {...props} />;
 
 export const Dont = (props: VerdictProps) => <Verdict kind="dont" {...props} />;
 
-export const DoDont = ({ children }: { children: ReactNode }) => (
-  <Sleeping className="not-prose my-7 grid gap-5 sm:grid-cols-2">{children}</Sleeping>
+type PairProps = {
+  children: ReactNode;
+  /** For parts that open, such as an accordion. They start at the top and grow from there. */
+  grows?: boolean;
+};
+
+// The two pictures are equally high, and the lower one stands in the middle of its own.
+export const DoDont = ({ children, grows = false }: PairProps) => (
+  <div data-grows={grows ? '' : undefined}>
+    <Sleeping className="not-prose my-7 grid gap-5 sm:grid-cols-2">{children}</Sleeping>
+  </div>
 );

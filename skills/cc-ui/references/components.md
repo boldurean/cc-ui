@@ -442,6 +442,14 @@ A textarea takes text that runs over more than one line.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/textarea.json`
 - Import: `import { Textarea, FieldPrimitive } from '@/components/ui/textarea'`
 
+## Timeline
+
+A timeline shows what happened to one thing, in order, and what comes next.
+
+- Docs: https://cc-ui.dev/docs/timeline.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/timeline.json`
+- Import: `import { Timeline, TimelineItem, TimelineMarker, TimelineContent, TimelineHeader, TimelineTitle, TimelineTime, TimelineNote } from '@/components/ui/timeline'`
+
 ## Toast
 
 A toast confirms an action with a short message that slides in and leaves on its own.
