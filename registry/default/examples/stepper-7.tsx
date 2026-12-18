@@ -25,7 +25,7 @@ const questions = {
   device: { title: 'What do you send back?', answers: ['A laptop', 'A server'] },
   disks: { title: 'What happens to the disks?', answers: ['Wipe them', 'Keep them here'] },
   reason: { title: 'Why?', answers: ['It is broken', 'Nobody needs it'] },
-  day: { title: 'When can we pick it up?', answers: ['Tomorrow', 'On Thursday'] },
+  day: { title: 'When can we pick it up?', answers: ['Tomorrow', 'Monday'] },
 };
 
 type Question = keyof typeof questions;
@@ -38,6 +38,7 @@ const pathFor = ({ device }: Answers): Question[] =>
 export function Stepper7() {
   const [answers, setAnswers] = useState<Answers>({ device: 'A server' });
   const [open, setOpen] = useState<Question>();
+  const [isAsked, setIsAsked] = useState(false);
   const path = pathFor(answers);
   const missing = path.find((question) => answers[question] === undefined);
   const current = open ?? missing;
@@ -45,6 +46,10 @@ export function Stepper7() {
   const answer = (question: Question, value: string) => {
     setAnswers({ ...answers, [question]: value });
     setOpen(undefined);
+  };
+  const startAgain = () => {
+    setAnswers({});
+    setIsAsked(false);
   };
 
   return (
@@ -70,7 +75,7 @@ export function Stepper7() {
                   )}
                 </StepperContent>
               </StepperTrigger>
-              {question !== current && answers[question] !== undefined && (
+              {question !== current && answers[question] !== undefined && !isAsked && (
                 <Button
                   aria-label={`Change: ${questions[question].title}`}
                   className="-my-0.5"
@@ -94,11 +99,19 @@ export function Stepper7() {
       </CardPanel>
       <CardFooter>
         <CardDescription>
-          {missing === undefined ? 'That is all we need' : `${path.length} short questions`}
+          {isAsked && `Pick-up: ${answers.day}`}
+          {!isAsked &&
+            (missing === undefined ? 'That is all we need' : `${path.length} short questions`)}
         </CardDescription>
-        <Button disabled={missing !== undefined} onClick={() => setAnswers({})}>
-          Ask for the pick-up
-        </Button>
+        {isAsked ? (
+          <Button onClick={startAgain} variant="outline">
+            Send more back
+          </Button>
+        ) : (
+          <Button disabled={missing !== undefined} onClick={() => setIsAsked(true)}>
+            Ask for the pick-up
+          </Button>
+        )}
       </CardFooter>
     </Card>
   );

@@ -83,7 +83,7 @@ export function Stepper12() {
                     readOnly={isLooking}
                     value={address}
                   />
-                  <FieldError>{problem}</FieldError>
+                  <FieldError errors={[problem]} />
                 </Field>
                 <Button loading={isLooking} type="submit">
                   Find it
