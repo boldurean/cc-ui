@@ -1,0 +1,378 @@
+---
+title: Stepper
+description: A stepper leads people through a task in steps, and shows where they are.
+---
+
+import {
+  Stepper,
+  StepperContent,
+  StepperItem,
+  StepperMarker,
+  StepperNote,
+  StepperTitle,
+  StepperTrigger,
+} from '../../registry/default/ui/stepper';
+
+<Example name="stepper-1" />
+
+A stepper cuts a long form into short parts: an order, a request, a setup. People see one part at a time, and they always know how much is left. A stepper is made of four parts.
+
+- **Circle.** The number of the step. It turns into a tick when the step is done, and into a cross when something is wrong.
+- **Line.** It leads from one step to the next, and fills as people go on.
+- **Words.** The name of the step, and what was picked in it.
+- **Panel.** The form of the step, when the steps stand on one page.
+
+## Best practices
+
+**Use it for three to five steps.** Two steps fit on one page. With six or more, put some of them together, or save the task so people can come back to it.
+
+**Pick the place by what people need to see.** Above a form when each step stands for itself. One below the other, with the form inside, when the next answer depends on the last one. At the side when there is width, and the answers are worth a look.
+
+**Let people go back.** Every step they got to can be pressed, and every answer is still there. Nobody types twice.
+
+**Check each step before the next one.** A wrong address is mended at once while the label is still at hand. At the end it costs the whole way back.
+
+**Show everything before it counts.** When a task costs money or cannot be undone, the last step lists all answers, each with a way to change it.
+
+**Use something else when the order does not matter.** Parts that people open in any order are [tabs](/docs/tabs). What already happened is a [timeline](/docs/timeline). Work that the computer does alone is a [progress](/docs/progress) bar.
+
+## Content
+
+**Name a step with one or two words.** Delivery, not Please enter your delivery information. The form below says the rest.
+
+<DoDont>
+  <Dont>
+    <Stepper orientation="vertical" value={2}>
+      <StepperItem step={1}>
+        <StepperTrigger>
+          <StepperMarker />
+          <StepperContent>
+            <StepperTitle>Step 1: Choose your device</StepperTitle>
+          </StepperContent>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperItem step={2}>
+        <StepperTrigger>
+          <StepperMarker />
+          <StepperContent>
+            <StepperTitle>Step 2: Enter delivery information</StepperTitle>
+          </StepperContent>
+        </StepperTrigger>
+      </StepperItem>
+    </Stepper>
+  </Dont>
+  <Do>
+    <Stepper orientation="vertical" value={2}>
+      <StepperItem step={1}>
+        <StepperTrigger>
+          <StepperMarker />
+          <StepperContent>
+            <StepperTitle>Device</StepperTitle>
+          </StepperContent>
+        </StepperTrigger>
+      </StepperItem>
+      <StepperItem step={2}>
+        <StepperTrigger>
+          <StepperMarker />
+          <StepperContent>
+            <StepperTitle>Delivery</StepperTitle>
+          </StepperContent>
+        </StepperTrigger>
+      </StepperItem>
+    </Stepper>
+  </Do>
+</DoDont>
+
+**Say what is missing, not that something is.** The note under the step names it, and the button next to it mends it.
+
+<DoDont>
+  <Dont>
+    <Stepper orientation="vertical" value={2}>
+      <StepperItem state="failed" step={1}>
+        <StepperTrigger>
+          <StepperMarker />
+          <StepperContent>
+            <StepperTitle>Delivery</StepperTitle>
+            <StepperNote>Invalid input</StepperNote>
+          </StepperContent>
+        </StepperTrigger>
+      </StepperItem>
+    </Stepper>
+  </Dont>
+  <Do>
+    <Stepper orientation="vertical" value={2}>
+      <StepperItem state="failed" step={1}>
+        <StepperTrigger>
+          <StepperMarker />
+          <StepperContent>
+            <StepperTitle>Delivery</StepperTitle>
+            <StepperNote>No day yet</StepperNote>
+          </StepperContent>
+        </StepperTrigger>
+      </StepperItem>
+    </Stepper>
+  </Do>
+</DoDont>
+
+**Let the last button name the result.** Continue leads from step to step. The last one says Order, Send or Add rack.
+
+## Variants
+
+- **Horizontal.** From left to right, above a form. The one to start with.
+- **Vertical.** From top to bottom, with a note under each name. At the side of a form, or on its own.
+- **In place.** Vertical, with a panel in each step. The form opens right under its name, and what was picked stays in view.
+
+## Behavior
+
+**It keeps what people did.** A panel that closes keeps every field as it is. Going back leaves the ticks of the later steps where they are.
+
+**Little room costs the names, not the steps.** From left to right and in a place narrower than 448 px, only the step people are at keeps its name. A screen reader still reads all of them.
+
+**The focus goes along.** When a panel opens, the focus moves into it, because the button that was pressed is gone. With a button below the stepper, the focus stays on that button.
+
+**State is never only a color.** The number, the tick and the cross differ in shape. A screen reader hears Done, Problem or Not yet before the name.
+
+**Changes are said aloud.** Put the words Step 3 of 4 into a `StepperStatus`, in view or only for screen readers.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Circle', description: '24 px, with a 13 px number or a 14 px icon.' },
+    { name: 'Line', description: '1.5 px. It fills in 300 ms.' },
+    { name: 'Between steps', description: '20 px from top to bottom.' },
+    {
+      name: 'Name',
+      description: '14 px medium. Semibold for the current step, gray for the next ones.',
+    },
+    { name: 'Note', description: '13 px in the quiet gray, red when something is wrong.' },
+    { name: 'Panel', description: 'Opens in 200 ms, 36 px from the edge, right under the name.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the stepper, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="stepper" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+`useSteps` knows the step people are at and how far they got. Pass both to the stepper, and draw the form of the step below it.
+
+<Snippet name="stepper-usage" title="order-form.tsx" highlight={[15, 19, 29, 30]} />
+
+For steps on one page, set `orientation="vertical"` and put each form into a `StepperPanel` inside its step. The [example](#opens-in-place) shows it.
+
+## Anatomy
+
+A stepper renders an `<ol>` in a `<div>` that knows its width. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'stepper-container',
+    children: [
+      {
+        tag: 'ol',
+        slot: 'stepper',
+        children: [
+          {
+            tag: 'li',
+            slot: 'stepper-item',
+            children: [
+              {
+                tag: 'button',
+                slot: 'stepper-trigger',
+                children: [
+                  { tag: 'span', slot: 'stepper-marker' },
+                  {
+                    tag: 'span',
+                    slot: 'stepper-content',
+                    children: [
+                      { tag: 'span', slot: 'stepper-title' },
+                      { tag: 'span', slot: 'stepper-note' },
+                    ],
+                  },
+                ],
+              },
+              { tag: 'section', slot: 'stepper-panel' },
+              { tag: 'span', slot: 'stepper-line' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+## API reference
+
+### useSteps
+
+Takes the first step, which is 1 on its own.
+
+<PropsTable
+  rows={[
+    { name: 'step', type: 'number', description: 'The step people are at.' },
+    { name: 'reached', type: 'number', description: 'The furthest step they got to.' },
+    {
+      name: 'goTo',
+      type: '(step: number) => void',
+      description: 'Goes to a step. One past the last step means that all of them are done.',
+    },
+    { name: 'restart', type: '() => void', description: 'Back to the first step, with no ticks.' },
+  ]}
+/>
+
+### Stepper
+
+The root, on an `<ol>`. Give it an `aria-label` with the name of the task.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'number',
+      description: 'The step people are at, counted from 1. Needed.',
+    },
+    {
+      name: 'reached',
+      type: 'number',
+      description:
+        'The furthest step they got to. The ones before it stay done when people go back.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(step: number) => void',
+      description:
+        'Called when people press a step. Without it the steps are only there to be read.',
+    },
+    {
+      name: 'canOpen',
+      type: '(step: number, state: StepperState) => boolean',
+      description:
+        'Which steps may be pressed. On its own: the ones people got to, and the ones that went wrong.',
+    },
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'Horizontal runs from left to right, vertical from top to bottom.',
+    },
+  ]}
+/>
+
+### StepperItem
+
+One step, on an `<li>`.
+
+<PropsTable
+  rows={[
+    { name: 'step', type: 'number', description: 'Its number, counted from 1. Needed.' },
+    {
+      name: 'state',
+      type: "'done' | 'current' | 'next' | 'failed'",
+      description: 'Sets the state by hand, such as failed. It wins over the numbers.',
+    },
+  ]}
+/>
+
+### StepperTrigger
+
+Holds the circle and the words. It is a `<button>` when the stepper has `onValueChange`, and a `<div>` when it does not.
+
+### StepperMarker
+
+The circle. Without children it shows the number, the tick or the cross. Pass an icon to show that instead.
+
+<PropsTable
+  rows={[
+    {
+      name: 'stateText',
+      type: 'string',
+      description:
+        'What a screen reader says before the name: Done, Problem or Not yet. Write it in your language.',
+    },
+  ]}
+/>
+
+### StepperContent
+
+Puts the name and the note one above the other.
+
+### StepperTitle
+
+The name of the step.
+
+### StepperNote
+
+A quiet line under the name: what was picked, or what is missing.
+
+### StepperPanel
+
+The form of the step, for a vertical stepper. It is open while people are at this step.
+
+### StepperStatus
+
+Where people are, in words, on a `<p>`. Screen readers hear it when it changes.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-orientation', description: 'On the list: horizontal or vertical.' },
+    { name: 'data-state', description: 'On each step: done, current, next or failed.' },
+    {
+      name: 'data-current',
+      description: 'On the step people are at, also when its state is failed.',
+    },
+  ]}
+/>
+
+## Examples
+
+### At the side
+
+<Example name="stepper-2" />
+
+### Opens in place
+
+<Example name="stepper-3" />
+
+### Something is wrong
+
+<Example name="stepper-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Timeline', href: '/docs/timeline' },
+        { label: 'Tabs', href: '/docs/tabs' },
+        { label: 'Form', href: '/docs/form' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '18 December 2026',
+      description:
+        'New. Leads people through a task in steps, above a form, at its side or opening in place, with 16 scenes from real work.',
+      pr: 83,
+      notify: true,
+    },
+  ]}
+/>

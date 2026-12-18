@@ -60,7 +60,7 @@ A rule looks at a component when your file imports it from a `ui` folder, such a
 
 ### one-main-button
 
-Finds a second filled button in the same card, dialog, sheet, drawer, popover, frame, alert or empty state. When two buttons fill, people stop knowing [where to press](/docs/button).
+Finds a second filled button in the same card, dialog, sheet, drawer, popover, frame, alert, empty state or step of a [stepper](/docs/stepper). When two buttons fill, people stop knowing [where to press](/docs/button).
 
 ```tsx
 // Found
@@ -213,6 +213,12 @@ Every message names the fix and links to the guideline behind it, so the agent c
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '18 December 2026',
+      description:
+        'one-main-button lets every step of a stepper have a filled button, since only one step is open at a time.',
+      pr: 83,
+    },
     {
       name: '17 December 2026',
       description:

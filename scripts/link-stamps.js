@@ -309,6 +309,17 @@ export const stamps = {
     part ? dot(part, 94 + (index % 3) * 30, 69 + Math.floor(index / 3) * 30, 12) : ''
   ),
   switch: rect('strong', 72, 54, 104, 60, 30) + dot('inside', 146, 84, 23),
+  stepper:
+    stroke('strong', 'M70 68h26', 5) +
+    stroke('soft', 'M152 68h26', 5) +
+    dot('strong', 44, 68, 17) +
+    stroke('inside', 'M36 68l6 6 11-12', 4) +
+    dot('strong', 124, 68, 20) +
+    dot('inside', 124, 68, 7) +
+    dot('soft', 204, 68, 17) +
+    bar('strong', 28, 104, 32) +
+    bar('strong', 98, 104, 52) +
+    bar('soft', 188, 104, 32),
   table:
     rect('plate', 24, 24, 200, 120, 15) +
     each([34, 64, 92, 120], (y, line) =>

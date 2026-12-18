@@ -1310,6 +1310,24 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/spinner.md"
     },
     {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "A stepper leads people through a task in steps, and shows where they are.",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/collapsible.json",
+        "https://cc-ui.dev/r/style.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/stepper.md"
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
@@ -1589,6 +1607,7 @@
         "https://cc-ui.dev/r/skeleton.json",
         "https://cc-ui.dev/r/slider.json",
         "https://cc-ui.dev/r/spinner.json",
+        "https://cc-ui.dev/r/stepper.json",
         "https://cc-ui.dev/r/switch.json",
         "https://cc-ui.dev/r/table.json",
         "https://cc-ui.dev/r/tabs.json",
