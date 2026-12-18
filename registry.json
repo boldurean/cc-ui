@@ -1561,6 +1561,26 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/tooltip.md"
     },
     {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "A tree shows things that lie in other things, such as files in folders or servers in racks.",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/checkbox.json",
+        "https://cc-ui.dev/r/loader.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/tree.md"
+    },
+    {
       "name": "ui",
       "type": "registry:ui",
       "title": "All components",
@@ -1632,7 +1652,8 @@
         "https://cc-ui.dev/r/toggle-group.json",
         "https://cc-ui.dev/r/toggle.json",
         "https://cc-ui.dev/r/toolbar.json",
-        "https://cc-ui.dev/r/tooltip.json"
+        "https://cc-ui.dev/r/tooltip.json",
+        "https://cc-ui.dev/r/tree.json"
       ]
     },
     {

@@ -69,7 +69,8 @@
     "https://cc-ui.dev/r/toggle-group.json",
     "https://cc-ui.dev/r/toggle.json",
     "https://cc-ui.dev/r/toolbar.json",
-    "https://cc-ui.dev/r/tooltip.json"
+    "https://cc-ui.dev/r/tooltip.json",
+    "https://cc-ui.dev/r/tree.json"
   ],
   "docs": "Add the fonts and finish the setup: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
   "type": "registry:ui"
