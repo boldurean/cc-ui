@@ -95,6 +95,12 @@
       }
     },
     {
+      "files": ["registry/default/ui/text-editor-mentions.tsx"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
       "files": ["registry/default/ui/drawer.tsx", "registry/default/ui/segmented-control.tsx"],
       "rules": {
         "no-use-before-define": "off"

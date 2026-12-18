@@ -1,0 +1,20 @@
+{
+  "name": "text-editor-mentions",
+  "type": "registry:ui",
+  "title": "Text editor mentions",
+  "description": "The list of people that opens after an @ in a text editor.",
+  "dependencies": [
+    "@tiptap/extension-mention",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/suggestion",
+    "cn"
+  ],
+  "registryDependencies": ["@cc/style", "@cc/popover", "@cc/text-editor"],
+  "files": [
+    {
+      "path": "registry/default/ui/text-editor-mentions.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

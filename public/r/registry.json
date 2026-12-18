@@ -428,6 +428,18 @@
       ]
     },
     {
+      "name": "rich-text-lib",
+      "type": "registry:lib",
+      "title": "Rich text rules",
+      "description": "Plain rules for a stored text: its words, whether it is empty, and which links are safe.",
+      "files": [
+        {
+          "path": "registry/default/lib/rich-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "cn",
@@ -1132,6 +1144,23 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/radio-group.md"
     },
     {
+      "name": "rich-text",
+      "type": "registry:ui",
+      "title": "Rich text",
+      "description": "Draws a stored text with lists, links and bold words, without an editor.",
+      "dependencies": ["cn"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/rich-text-lib.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/rich-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
@@ -1329,6 +1358,66 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/tabs.md"
     },
     {
+      "name": "text-editor",
+      "type": "registry:ui",
+      "title": "Text editor",
+      "description": "A text editor takes an answer, a note or a guide, with lists, links and bold words.",
+      "dependencies": [
+        "@tiptap/extension-list",
+        "@tiptap/extensions",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/frame.json",
+        "https://cc-ui.dev/r/input.json",
+        "https://cc-ui.dev/r/kbd.json",
+        "https://cc-ui.dev/r/menu.json",
+        "https://cc-ui.dev/r/popover.json",
+        "https://cc-ui.dev/r/rich-text.json",
+        "https://cc-ui.dev/r/rich-text-lib.json",
+        "https://cc-ui.dev/r/toggle.json",
+        "https://cc-ui.dev/r/toolbar.json",
+        "https://cc-ui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/text-editor.md"
+    },
+    {
+      "name": "text-editor-mentions",
+      "type": "registry:ui",
+      "title": "Text editor mentions",
+      "description": "The list of people that opens after an @ in a text editor.",
+      "dependencies": [
+        "@tiptap/extension-mention",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/suggestion",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/popover.json",
+        "https://cc-ui.dev/r/text-editor.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/text-editor-mentions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -1490,6 +1579,7 @@
         "https://cc-ui.dev/r/preview-card.json",
         "https://cc-ui.dev/r/progress.json",
         "https://cc-ui.dev/r/radio-group.json",
+        "https://cc-ui.dev/r/rich-text.json",
         "https://cc-ui.dev/r/scroll-area.json",
         "https://cc-ui.dev/r/segmented-control.json",
         "https://cc-ui.dev/r/select.json",
@@ -1502,6 +1592,8 @@
         "https://cc-ui.dev/r/switch.json",
         "https://cc-ui.dev/r/table.json",
         "https://cc-ui.dev/r/tabs.json",
+        "https://cc-ui.dev/r/text-editor-mentions.json",
+        "https://cc-ui.dev/r/text-editor.json",
         "https://cc-ui.dev/r/textarea.json",
         "https://cc-ui.dev/r/timeline.json",
         "https://cc-ui.dev/r/toast.json",

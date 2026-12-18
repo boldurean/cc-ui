@@ -324,6 +324,17 @@ export const stamps = {
     rect('soft', 24, 48, 200, 3, 1) +
     rect('strong', 24, 47, 46, 5, 2) +
     each([72, 98, 124], (y) => bar('soft', 24, y, 200 - (y - 72))),
+  'text-editor':
+    rect('soft', 24, 22, 200, 124, 16) +
+    rect('plate', 30, 50, 188, 90, 11) +
+    stroke('strong', 'M44 30h6a3 3 0 0 1 0 6h-6zM44 36h7a3 3 0 0 1 0 6h-7z', 3) +
+    stroke('strong', 'M74 30h7M70 42h7M78 30l-5 12', 3) +
+    each([30, 36, 42], (y) => stroke('strong', `M98 ${y}h.01M104 ${y}h10`, 3)) +
+    bar('line', 44, 64, 64, 8) +
+    bar('key', 114, 64, 42, 8) +
+    bar('line', 162, 64, 36, 8) +
+    each([86, 104], (y) => dot('key', 50, y + 4, 3) + bar('line', 62, y, 90, 8)) +
+    stroke('key', 'M162 100v16', 4),
   textarea:
     rect('plate', 24, 32, 200, 104, 14) +
     bar('line', 40, 50, 150) +

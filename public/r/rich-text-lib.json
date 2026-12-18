@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rich-text-lib",
+  "title": "Rich text rules",
+  "description": "Plain rules for a stored text: its words, whether it is empty, and which links are safe.",
+  "files": [
+    {
+      "path": "registry/default/lib/rich-text.ts",
+      "content": "// Plain rules for a text with lists, links and bold words. It is stored as JSON, the same that Tiptap\n// gives back, so it can be read, counted and drawn without an editor.\n\nexport type RichTextMark = { type: string; attrs?: Record<string, unknown> };\n\nexport type RichTextNode = {\n  type?: string;\n  attrs?: Record<string, unknown>;\n  marks?: RichTextMark[];\n  text?: string;\n  content?: RichTextNode[];\n};\n\nconst blocks = new Set(['paragraph', 'heading', 'codeBlock']);\n\n/** The words alone, one block per line. For a preview, a search or a title. */\nexport const wordsOf = ({ type = '', attrs, text = '', content = [] }: RichTextNode): string => {\n  if (type === 'mention') return `@${String(attrs?.label ?? attrs?.id ?? '')}`;\n  if (type === 'hardBreak') return '\\n';\n  const inside = content.map(wordsOf);\n  return text + (blocks.has(type) ? inside.join('') : inside.filter(Boolean).join('\\n'));\n};\n\nexport const isEmptyText = (node: RichTextNode) => wordsOf(node).trim() === '';\n\nconst allowed = /^(https?|mailto|tel):/i;\nconst scheme = /^[a-z][a-z\\d+.-]*:/i;\n// Only a name with a dot, or localhost, can have a port. So javascript:1/alert(1) is no host.\nconst hostWithPort = /^(localhost|[a-z\\d-]+(\\.[a-z\\d-]+)+):\\d{1,5}([/?#]|$)/i;\n// A browser skips these at the start of an address, and finds a script behind them.\nconst hidden = /[\\s\\p{Cc}\\p{Cf}]/u;\nconst mail = /^[^\\s/@]+@[^\\s/@]+\\.[^\\s/@]+$/;\n\n/** What people typed as a link, as an address that is safe to open. Null when it is none. Only web\n *  pages, mail and phone numbers get through, so a stored text can never run a script. */\nexport const toHref = (typed: unknown) => {\n  if (typeof typed !== 'string') return null;\n  const address = typed.trim();\n  if (address === '' || hidden.test(address)) return null;\n  if (/^[/#]/.test(address)) return address;\n  if (scheme.test(address) && !hostWithPort.test(address))\n    return allowed.test(address) ? address : null;\n  if (mail.test(address)) return `mailto:${address}`;\n  return /[.:]/.test(address) && URL.canParse(`https://${address}`) ? `https://${address}` : null;\n};\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

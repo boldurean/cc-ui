@@ -39,6 +39,16 @@ describe('the pictures for shared links', () => {
     expect(tiles.length).toBeGreaterThan(12);
   });
 
+  it.each(components)('shows %s and its neighbors once each', (slug) => {
+    const drawn = pictureSvg(slug).match(
+      /<g transform="translate.*?(?=<g transform="translate|<\/svg>)/gs
+    );
+    const shapes = (drawn ?? []).map((tile) =>
+      tile.replace(/^<g[^>]*>/, '').replace(/(fill|stroke)="#?\w+"/g, '')
+    );
+    expect(new Set(shapes).size).toBe(shapes.length);
+  });
+
   it('sends the old addresses to the pictures of today', () => {
     const targets = readFileSync(new URL('public/_redirects', root), 'utf8')
       .trim()
