@@ -269,6 +269,17 @@ export const stamps = {
       bar('soft', 78, y - 5, 90 + index * 16),
     ].join('')
   ),
+  resizable:
+    rect('soft', 20, 22, 76, 124, 13) +
+    rect('soft', 120, 22, 108, 124, 13) +
+    rect('strong', 103, 58, 10, 52, 5) +
+    bar('strong', 34, 40, 42, 9) +
+    bar('inside', 34, 64, 48, 9) +
+    bar('inside', 34, 88, 36, 9) +
+    bar('strong', 136, 40, 58, 9) +
+    bar('inside', 136, 64, 76, 9) +
+    bar('inside', 136, 88, 64, 9) +
+    bar('inside', 136, 112, 40, 9),
   'scroll-area':
     rect('plate', 44, 20, 160, 148, 15) +
     each([38, 62, 86, 110, 134], (y, index) => bar('line', 60, y, 108 - (index % 2) * 26)) +

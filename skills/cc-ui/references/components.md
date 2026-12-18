@@ -346,6 +346,14 @@ A radio group lets people pick exactly one option from a short list.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/radio-group.json`
 - Import: `import { RadioGroup, Radio, RadioGroupPrimitive, RadioPrimitive, RadioGroupItem } from '@/components/ui/radio-group'`
 
+## Resizable
+
+Panels side by side that people make wider, narrower or fold away.
+
+- Docs: https://cc-ui.dev/docs/resizable.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/resizable.json`
+- Import: `import { placeAt, placeAfterKey, useResizablePanel, ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@/components/ui/resizable'`
+
 ## Scroll area
 
 A scroll area lets content scroll inside a fixed space, with a thin scrollbar that shows only while people use it.

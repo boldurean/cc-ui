@@ -1,0 +1,14 @@
+{
+  "name": "resizable",
+  "type": "registry:ui",
+  "title": "Resizable",
+  "description": "Panels side by side that people make wider, narrower or fold away.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/resizable.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

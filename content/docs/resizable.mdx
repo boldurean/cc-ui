@@ -1,0 +1,331 @@
+---
+title: Resizable
+description: Panels side by side that people make wider, narrower or fold away.
+---
+
+import { Avatar, AvatarFallback } from '../../registry/default/ui/avatar';
+
+<Example name="resizable-1" />
+
+Two things belong on one screen, and only the person in front of it knows which one needs more room right now: a list and what is open from it, a form and its file, settings and their problems. Resizable panels leave that choice to people. They are made of three parts.
+
+- **Panels.** White sheets in one gray frame. One of them has a size of its own, the other takes the rest.
+- **Handle.** The grip in the gap between two panels. People pull it, or move it with the keys.
+- **Fold.** A panel can shrink down to its icons, or go away. The same handle or a button brings it back.
+
+## Best practices
+
+**Use it where people work for a while.** A desk with tickets, a handbook, a file and its preview. On a page that people leave after a minute, pick good widths for them.
+
+**Give the size to the list, not to the content.** The list keeps the width people picked, and the content takes the rest. When the window grows, the part they read gets the room.
+
+**Set the limits by what is inside.** The smallest size still shows the start of each name. The largest one shows the whole name, and not more.
+
+**Fold to something people know.** Pictures, icons or the title stay in view, so the way back is clear. Take a panel away completely only when a button with a name brings it back.
+
+<DoDont>
+  <Dont>
+    <div className="flex w-16 flex-col gap-2 rounded-xl border bg-background p-2 text-sm">
+      <span className="truncate">The laptop does not start</span>
+      <span className="truncate">No picture on the second screen</span>
+      <span className="truncate">VPN asks for a code twice</span>
+    </div>
+  </Dont>
+  <Do>
+    <div className="flex w-fit flex-col gap-2 rounded-xl border bg-background p-2">
+      <Avatar className="size-7">
+        <AvatarFallback>AK</AvatarFallback>
+      </Avatar>
+      <Avatar className="size-7">
+        <AvatarFallback>FC</AvatarFallback>
+      </Avatar>
+      <Avatar className="size-7">
+        <AvatarFallback>TC</AvatarFallback>
+      </Avatar>
+    </div>
+  </Do>
+</DoDont>
+
+**Remember what people picked.** Nobody wants to pull the same handle every morning. Save the place when they let go, and start with it the next time.
+
+**Stay with two or three panels.** With four, every one of them is too narrow, and each handle moves something that people did not mean.
+
+**Use something else when the size never matters.** Details that people open for a moment are a [sheet](/docs/sheet). A menu of the whole app is a [sidebar](/docs/sidebar). Two blocks that always share the room are a plain grid.
+
+## Content
+
+**Name the handle after what it moves.** Width of the ticket list, not Handle or Separator. Only screen readers say it, and it is all they have.
+
+**Let words fit the room.** Names in a list end with three dots when the panel is narrow. Long text breaks into more lines, and stays below about 70 letters a line when the panel is wide.
+
+**Put a name on the button that brings a panel back.** Details, Output, Help. An arrow alone does not say what is behind it.
+
+## Variants
+
+- **Side by side.** The one to start with. In a narrow place, such as a phone, the panels stand one below the other.
+- **One below the other.** For things that are wide and low: settings above and their problems below, a list of jobs and the output of one.
+- **Equal halves.** Without a size of its own, each panel starts with the same share. For two things people compare.
+- **A panel in a panel.** A list on the left, and the rest cut in two once more.
+
+## Behavior
+
+**The panel follows the hand.** It stops at its smallest and at its largest size. When it can fold, pulling on past the middle folds it, and pulling back opens it again.
+
+**Two presses bring back the first size.** People can try things out, and nothing gets lost.
+
+**It works without a mouse.** The handle takes the focus with Tab. The arrow keys move it by 16 px, with Shift by 64. Home and End go to the ends, Enter folds and opens, and Escape stops a pull and puts the panel back.
+
+**A folded panel keeps its size in mind.** It opens as wide as it was.
+
+**A panel that goes away is gone for everyone.** Its words are not read out, and Tab does not stop in it. When the focus was inside, it moves to the handle, or to the button that opens the panel.
+
+**Words stay in place while a panel closes.** The panel is covered from its edge, so no line breaks anew on the way.
+
+**A narrow place needs no handle.** Below 512 px the panels stand one below the other at their full width. A panel that folds to its icons shows its words there.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Gap', description: '10 px. With a finger, 34 px react to the touch.' },
+    {
+      name: 'Grip',
+      description: '4 by 28 px in light gray. Dark and 40 px long while people pull it.',
+    },
+    { name: 'Panel', description: 'White, with a radius of 12 px and a thin edge.' },
+    { name: 'Frame', description: '4 px of gray around the panels, with a radius of 16 px.' },
+    { name: 'Fold', description: 'Half way between the folded and the smallest size, in 200 ms.' },
+    { name: 'Smallest size', description: '160 px, unless you set another one.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the panels, what they render, and every prop they take.
+</Part>
+
+## Installation
+
+<Install item="resizable" dependencies={['cn']} />
+
+## Usage
+
+`useResizablePanel` holds the size of one panel. Pass what it returns to that panel and to the handle beside it. The other panel takes the rest of the room.
+
+<Snippet name="resizable-usage" title="tickets.tsx" highlight={[12, 16, 17]} />
+
+Give the group a height from 512 px on, with the container class `@lg/resizable:h-96`. Below that the panels stand one below the other, and each is as tall as its content. A group with `orientation="vertical"` needs a height everywhere.
+
+To keep the size, save what `onSettled` gives you, and pass it back as `savedPlace`. The [scene](/docs/scenes/resizable) It keeps the width shows it.
+
+What people see in a folded panel is up to you. The panel has `data-collapsed` then, so `group-data-collapsed/resizable-panel:hidden` hides the words and leaves the icons.
+
+## Anatomy
+
+A group renders a `<div>` that knows its width, with the row of panels in it. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'resizable-container',
+    children: [
+      {
+        tag: 'div',
+        slot: 'resizable-panel-group',
+        children: [
+          {
+            tag: 'div',
+            slot: 'resizable-panel',
+            children: [{ tag: 'div', slot: 'resizable-content' }],
+          },
+          { tag: 'hr', slot: 'resizable-handle' },
+          {
+            tag: 'div',
+            slot: 'resizable-panel',
+            children: [{ tag: 'div', slot: 'resizable-content' }],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+## API reference
+
+### useResizablePanel
+
+Takes the sizes of one panel, all in px.
+
+<PropsTable
+  rows={[
+    {
+      name: 'defaultSize',
+      type: 'number',
+      description: 'The size at the start. Without it the panels share the room.',
+    },
+    { name: 'minSize', type: 'number', default: '160', description: 'The smallest size.' },
+    {
+      name: 'maxSize',
+      type: 'number',
+      description:
+        'The largest size. Without it the panel grows until the next one is at its smallest.',
+    },
+    {
+      name: 'collapsedSize',
+      type: 'number',
+      description:
+        'The size when the panel is folded. With it, people can fold the panel. 0 takes it away.',
+    },
+    {
+      name: 'defaultCollapsed',
+      type: 'boolean',
+      default: 'false',
+      description: 'Starts folded.',
+    },
+    {
+      name: 'savedPlace',
+      type: 'PanelPlace',
+      description: 'Where people left the panel last time. It wins over the sizes above.',
+    },
+    {
+      name: 'onSettled',
+      type: '(place: PanelPlace) => void',
+      description: 'Called when people let go, with the place to save.',
+    },
+  ]}
+/>
+
+It returns what the parts need, and these for your own buttons:
+
+<PropsTable
+  rows={[
+    {
+      name: 'size',
+      type: 'number | undefined',
+      description: 'Its size in px, also while it is folded.',
+    },
+    { name: 'isCollapsed', type: 'boolean', description: 'Whether it is folded.' },
+    {
+      name: 'toggle',
+      type: '() => void',
+      description: 'Folds the panel, or opens it at the size it had.',
+    },
+    { name: 'reset', type: '() => void', description: 'Back to the size at the start.' },
+    { name: 'id', type: 'string', description: 'For the aria-controls of your button.' },
+  ]}
+/>
+
+### ResizablePanelGroup
+
+The gray frame, on a `<div>`. Inside a panel of another group the frame goes away.
+
+<PropsTable
+  rows={[
+    {
+      name: 'orientation',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'Horizontal puts the panels side by side, vertical one below the other.',
+    },
+  ]}
+/>
+
+### ResizablePanel
+
+A white sheet. `className` goes to the content in it.
+
+<PropsTable
+  rows={[
+    {
+      name: 'panel',
+      type: 'ResizablePanelState',
+      description:
+        'What useResizablePanel returns. Without it the panel takes the room that is left.',
+    },
+    {
+      name: 'minSize',
+      type: 'number',
+      default: '160',
+      description: 'The least it needs, in px, when it takes the room that is left.',
+    },
+  ]}
+/>
+
+### ResizableHandle
+
+The grip, on an `<hr>` that can be moved. Give it an `aria-label` with the name of what it moves.
+
+<PropsTable
+  rows={[
+    {
+      name: 'panel',
+      type: 'ResizablePanelState',
+      description: 'The panel it moves, the one right before or after it. Needed.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Holds the panels where they are.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-orientation', description: 'On the group and the handle.' },
+    {
+      name: 'data-stacked',
+      description: 'On the group when its panels stand one below the other for lack of room.',
+    },
+    { name: 'data-collapsed', description: 'On a folded panel.' },
+    { name: 'data-sized', description: 'On a panel with a size of its own.' },
+    { name: 'data-pulled', description: 'On the handle while people pull it.' },
+  ]}
+/>
+
+## Examples
+
+### One below the other
+
+<Example name="resizable-2" />
+
+### Fold it with a button
+
+<Example name="resizable-3" />
+
+### Equal halves
+
+<Example name="resizable-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Sidebar', href: '/docs/sidebar' },
+        { label: 'Sheet', href: '/docs/sheet' },
+        { label: 'Scroll area', href: '/docs/scroll-area' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '18 December 2026',
+      description:
+        'New. Panels that people make wider, narrower or fold away, with a handle for mouse, finger and keys, and 16 scenes from real work.',
+      pr: 84,
+      notify: true,
+    },
+  ]}
+/>
