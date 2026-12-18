@@ -28,6 +28,10 @@ export const GuidelineSwitch = late(
   async () => (await import('@/components/docs/kit/guideline-switch')).GuidelineSwitch
 );
 
+export const StartFromJob = late(
+  async () => (await import('@/components/docs/kit/start-from-job')).StartFromJob
+);
+
 export const CheckYourScreen = late(
   async () => (await import('@/components/docs/check/check-your-screen')).CheckYourScreen
 );
@@ -40,7 +44,9 @@ type Part = { ready: () => Promise<unknown> };
 
 const toastParts = [ToastProvider, AnchoredToastProvider];
 const partsOf: Partial<Record<string, readonly Part[]>> = {
-  index: [Checks, GuidelineSwitch],
+  index: [StartFromJob],
+  lint: [GuidelineSwitch],
+  about: [Checks],
   'which-component': [Choices, Choice],
   check: [CheckYourScreen, WatchExample],
   colors: [Palette, Roles],

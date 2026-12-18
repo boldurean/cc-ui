@@ -7,6 +7,7 @@ import { Callout } from '@/components/docs/kit/callout';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { nodeText } from '@/components/docs/kit/node-text';
+import { Door, Doors } from '@/components/docs/kit/doors';
 import { Do, DoDont, Dont } from '@/components/docs/kit/guides';
 import { Install } from '@/components/docs/kit/install';
 import {
@@ -22,6 +23,7 @@ import {
   Roles,
   Scene,
   Scenes,
+  StartFromJob,
   Task,
   ToastProvider,
   WatchExample,
@@ -193,6 +195,9 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Step,
     Palette,
     Roles,
+    StartFromJob,
+    Door,
+    Doors,
     GuidelineSwitch,
     Checks,
     CheckYourScreen,
