@@ -521,3 +521,11 @@ A tooltip names a control when the pointer rests on it or the keyboard moves to 
 - Docs: https://cc-ui.dev/docs/tooltip.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/tooltip.json`
 - Import: `import { TooltipCreateHandle, TooltipProvider, Tooltip, TooltipTrigger, TooltipPopup, TooltipPrimitive, TooltipContent } from '@/components/ui/tooltip'`
+
+## Tree
+
+A tree shows things that lie in other things, such as files in folders or servers in racks.
+
+- Docs: https://cc-ui.dev/docs/tree.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/tree.json`
+- Import: `import { checkedOf, toggleChecked, stepFrom, findFrom, Tree, TreeItem, TreeNote, TreeAction } from '@/components/ui/tree'`

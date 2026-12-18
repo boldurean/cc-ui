@@ -402,4 +402,12 @@ export const stamps = {
     rect('plate', 78, 34, 92, 34, 11) +
     bar('key', 96, 46, 56) +
     rect('strong', 102, 80, 44, 44, 13),
+  tree:
+    chevron('strong', 40, 34) +
+    bar('strong', 56, 29, 86) +
+    chevron('strong', 62, 68) +
+    bar('soft', 78, 63, 62) +
+    rect('soft', 88, 85, 136, 26, 8) +
+    bar('strong', 100, 93, 74) +
+    bar('soft', 100, 127, 92),
 };

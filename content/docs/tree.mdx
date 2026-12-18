@@ -1,0 +1,312 @@
+---
+title: Tree
+description: A tree shows things that lie in other things, such as files in folders or servers in racks.
+---
+
+import { Tree, TreeItem } from '../../registry/default/ui/tree';
+
+<Example name="tree-1" />
+
+People open a tree when they know where something is, but not what it is called: this room, that rack, the second server from the top. It shows the way down, one level at a time. A tree is made of four parts.
+
+- **Row.** One thing, with its name and an icon for its kind.
+- **Arrow.** It opens a branch, and closes it again. A row with nothing inside has no arrow.
+- **Indent.** What lies inside stands a little further to the right. There are no lines, the steps are enough.
+- **End.** A number, a badge or a small button, always at the same edge.
+
+## Best practices
+
+**Use it when things really lie in each other.** Files in folders, servers in racks, people in teams. Things with only one level are a list, and a tree with one branch is an [accordion](/docs/accordion).
+
+**Open it at the place people came for.** The branches on the way to the picked row stand open, the others are closed. With no place in mind, open the first level.
+
+**Stay with three or four levels.** Each one takes a step of the width. When it gets deeper, start the tree further down, and show the way to it as a [breadcrumb](/docs/breadcrumb).
+
+**Let trouble show through a closed branch.** Put the same sign on every branch above it, so people can follow it down to the one that is broken.
+
+**Give a large tree a search.** Show the matches together with the branches they lie in, and put the tree back as it was when the word is gone.
+
+**Tick what people choose many of.** A tick on a branch takes everything inside it. A dash says that only some of it is ticked.
+
+**Use something else for the pages of an app.** The menu of an app is a [sidebar](/docs/sidebar). Things people compare by their facts are a [data table](/docs/data-table).
+
+## Content
+
+**Name a row with the word people say.** Rack A4, not RACK_DUB_01_A4. The row above already says Dublin, so the name doesn't have to.
+
+<DoDont>
+  <Dont>
+    <Tree aria-label="Places, with long names" defaultOpen={['dublin']}>
+      <TreeItem label="Dublin" value="dublin">
+        <TreeItem label="Dublin, rack A4" value="a4" />
+        <TreeItem label="Dublin, rack A5" value="a5" />
+      </TreeItem>
+    </Tree>
+  </Dont>
+  <Do>
+    <Tree aria-label="Places, with short names" defaultOpen={['dublin']}>
+      <TreeItem label="Dublin" value="dublin">
+        <TreeItem label="Rack A4" value="a4" />
+        <TreeItem label="Rack A5" value="a5" />
+      </TreeItem>
+    </Tree>
+  </Do>
+</DoDont>
+
+**Take one icon for each kind.** All racks have the same one. An icon for every single row is a picture book, and nobody can read the kinds any more.
+
+**Say what an empty branch means.** Empty, No racks yet. A branch that opens to nothing looks broken.
+
+**Let the number at the end count one thing.** Servers in a rack, or tickets of a team. Say what it counts in the title above, or in the number itself, such as 10 tickets.
+
+## Variants
+
+- **Pick one.** A press picks a row, and the page shows it. The one to start with.
+- **Pick only the ends.** Folders open and close, files are picked. For a handbook, or a place that has to be exact.
+- **Tick many.** Each row has a box. For rights, filters and exports.
+- **Just to look.** Nothing is picked, branches open and close. For settings, or what changed since the last backup.
+
+## Behavior
+
+**A press picks the row, and opens it when it is a branch.** A second press on the same branch closes it. The arrow only opens and closes, and leaves the pick alone.
+
+**The tree is one stop for Tab.** The focus goes to the row people were at last, to the picked one, or to the first. The next Tab leaves the tree.
+
+**The arrow keys know the way.** Up and down go through the rows in view. Right opens a branch, and then goes into it. Left closes it, and then goes out. Home and End go to both ends, Enter and Space press the row.
+
+**Typing finds a row.** The letters of a name lead to the next row that starts with them.
+
+**Branches can load when they open.** Until then a quiet line says what is on its way. A screen reader can come to that line too.
+
+**Buttons in a row stay out of the way.** They show when people point at the row or come to it with the keys, and always on a touch screen.
+
+**A screen reader says where people are.** It hears the level, whether a branch is open, and whether the row is picked or ticked.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Row', description: '32 px high, 40 px on a touch screen, with a radius of 10 px.' },
+    { name: 'Step', description: '22 px for each level, 18 px on a phone.' },
+    { name: 'Arrow', description: '14 px, in a place 20 px wide. It turns in 200 ms.' },
+    { name: 'Icon', description: '16 px, in the quiet gray.' },
+    { name: 'Name', description: '14 px. Semibold on a light gray when the row is picked.' },
+    { name: 'End', description: '12 px in the quiet gray, at the edge of the row.' },
+    { name: 'Branch', description: 'Opens and closes in 200 ms.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the tree, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="tree" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Put a `TreeItem` into another one, and the outer one is a branch. Most trees come from data of the same shape, so one small component that calls itself is enough.
+
+<Snippet name="tree-usage" title="folders.tsx" highlight={[8, 9, 10, 11, 12, 19]} />
+
+Each `value` is there once in the whole tree. The tree keeps in mind what is open and what is picked. Pass `open` and `value` to keep them yourself.
+
+For ticks, give each item `checked` and `onCheckedChange`. `checkedOf` and `toggleChecked` work out the state of a branch from the ends inside it, as in the [example](#with-ticks).
+
+To load a branch when it opens, put a `TreeNote` with `loading` into it, and swap it for the rows when they arrive. The [example](#loads-when-it-opens) shows it.
+
+## Anatomy
+
+A tree is a `<ul>` with an `<li>` for each row. A branch holds one more `<ul>` while it is open. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'ul',
+    slot: 'tree',
+    children: [
+      {
+        tag: 'li',
+        slot: 'tree-item',
+        children: [
+          {
+            tag: 'div',
+            slot: 'tree-row',
+            children: [
+              { tag: 'span', slot: 'tree-turn' },
+              { tag: 'span', slot: 'tree-icon' },
+              { tag: 'span', slot: 'tree-label' },
+              {
+                tag: 'span',
+                slot: 'tree-end',
+                children: [{ tag: 'button', slot: 'tree-action' }],
+              },
+            ],
+          },
+          {
+            tag: 'ul',
+            slot: 'tree-group',
+            children: [
+              { tag: 'li', slot: 'tree-item' },
+              { tag: 'li', slot: 'tree-note' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+## API reference
+
+### Tree
+
+The root, on a `<ul>`. Give it an `aria-label` with the name of what it holds.
+
+<PropsTable
+  rows={[
+    { name: 'value', type: 'string', description: 'The row that is picked.' },
+    { name: 'defaultValue', type: 'string', description: 'The row that is picked at the start.' },
+    {
+      name: 'onValueChange',
+      type: '(value: string) => void',
+      description: 'Called when people pick a row.',
+    },
+    {
+      name: 'canPick',
+      type: '(value: string) => boolean',
+      description:
+        'Which rows can be picked. On its own: all of them. A press on any other branch only opens or closes it.',
+    },
+    { name: 'open', type: 'readonly string[]', description: 'The branches that are open.' },
+    {
+      name: 'defaultOpen',
+      type: 'readonly string[]',
+      description: 'The branches that are open at the start.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: string[]) => void',
+      description: 'Called when a branch opens or closes, with all that are open then.',
+    },
+  ]}
+/>
+
+### TreeItem
+
+One row, on an `<li>`. With other items inside it is a branch.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'string',
+      description: 'Its name in value and open, there once in the whole tree. Needed.',
+    },
+    { name: 'label', type: 'ReactNode', description: 'What people read. Needed.' },
+    { name: 'icon', type: 'ReactNode', description: 'Stands for the kind, in front of the label.' },
+    {
+      name: 'end',
+      type: 'ReactNode',
+      description: 'Stands at the end of the row: a number, a badge, or a TreeAction.',
+    },
+    {
+      name: 'checked',
+      type: "boolean | 'mixed'",
+      description: 'With it the row has a box, and a press ticks the row instead of picking it.',
+    },
+    {
+      name: 'onCheckedChange',
+      type: '(checked: boolean) => void',
+      description: 'Called when people tick the row.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Can still be opened, but not picked or ticked.',
+    },
+  ]}
+/>
+
+### TreeNote
+
+A quiet line in place of rows: nothing inside, or they are on their way.
+
+<PropsTable
+  rows={[
+    {
+      name: 'loading',
+      type: 'boolean',
+      default: 'false',
+      description: 'Puts the dots of the loader in front of the words.',
+    },
+  ]}
+/>
+
+### TreeAction
+
+A small [button](/docs/button) for the `end` of a row, with all props of `Button`. Name it with an `aria-label` that says the row too, such as Actions for Rack A4.
+
+### checkedOf
+
+`checkedOf(ends, checked)` gives the tick of a branch: `true` when all of its ends are ticked, `false` when none is, and `'mixed'` when only some are.
+
+### toggleChecked
+
+`toggleChecked(ends, checked)` gives the new list after a press: with all of the ends, or without them when all were ticked.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-value', description: 'On each item: its value.' },
+    { name: 'data-open', description: 'On the row of an open branch.' },
+    { name: 'data-picked', description: 'On the row that is picked.' },
+  ]}
+/>
+
+## Examples
+
+### With ticks
+
+<Example name="tree-2" />
+
+### Loads when it opens
+
+<Example name="tree-3" />
+
+### Only the ends are picked
+
+<Example name="tree-4" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Accordion', href: '/docs/accordion' },
+        { label: 'Sidebar', href: '/docs/sidebar' },
+        { label: 'Data table', href: '/docs/data-table' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '18 December 2026',
+      description:
+        'New. Shows things that lie in other things, to pick one, tick many or just look, with the arrow keys and 16 scenes from real work.',
+      pr: 85,
+      notify: true,
+    },
+  ]}
+/>

@@ -43,7 +43,9 @@ export function AvatarFallback({
   return (
     <AvatarPrimitive.Fallback
       className={cn(
-        'absolute inset-0 flex size-full items-center justify-center rounded-[inherit] bg-border',
+        // The height of the line stands here, where a text size on the avatar can't take it away.
+        // Without it the letters hang on the line of the text around them, and sit too high.
+        'absolute inset-0 flex size-full items-center justify-center rounded-[inherit] bg-border leading-none',
         className
       )}
       data-slot="avatar-fallback"
