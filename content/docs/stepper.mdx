@@ -32,6 +32,8 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 **Check each step before the next one.** A wrong address is mended at once while the label is still at hand. At the end it costs the whole way back.
 
+**Keep the button in its place.** Above a form, give every step the same height, so Continue stays under the finger.
+
 **Show everything before it counts.** When a task costs money or cannot be undone, the last step lists all answers, each with a way to change it.
 
 **Use something else when the order does not matter.** Parts that people open in any order are [tabs](/docs/tabs). What already happened is a [timeline](/docs/timeline). Work that the computer does alone is a [progress](/docs/progress) bar.
@@ -124,6 +126,8 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 ## Behavior
 
+**It never jumps.** When one step closes and the next one opens, the whole goes straight to its new height.
+
 **It keeps what people did.** A panel that closes keeps every field as it is. Going back leaves the ticks of the later steps where they are.
 
 **Little room costs the names, not the steps.** From left to right and in a place narrower than 448 px, only the step people are at keeps its name. A screen reader still reads all of them.
@@ -161,7 +165,7 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 ## Installation
 
-<Install item="stepper" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+<Install item="stepper" dependencies={['cn', 'lucide-react']} />
 
 ## Usage
 
@@ -314,7 +318,7 @@ The name of the step.
 
 ### StepperNote
 
-A quiet line under the name: what was picked, or what is missing.
+A quiet line under the name: what was picked, or what is missing. With nothing in it, it folds away.
 
 ### StepperPanel
 

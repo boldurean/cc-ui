@@ -31,18 +31,26 @@ const questions = {
 type Question = keyof typeof questions;
 type Answers = Partial<Record<Question, string>>;
 
+const all = Object.keys(questions) as Question[];
+
 // A laptop has no disks to take out, so nobody is asked about them.
-const pathFor = ({ device }: Answers): Question[] =>
-  device === 'A server' ? ['device', 'disks', 'reason', 'day'] : ['device', 'reason', 'day'];
+const isSkipped = (question: Question, { device }: Answers) =>
+  question === 'disks' && device === 'A laptop';
 
 export function Stepper7() {
   const [answers, setAnswers] = useState<Answers>({ device: 'A server' });
   const [open, setOpen] = useState<Question>();
   const [isAsked, setIsAsked] = useState(false);
-  const path = pathFor(answers);
-  const missing = path.find((question) => answers[question] === undefined);
+  const missing = all.find(
+    (question) => answers[question] === undefined && !isSkipped(question, answers)
+  );
   const current = open ?? missing;
-  const step = current === undefined ? path.length + 1 : path.indexOf(current) + 1;
+  const placeOf = (question?: Question) =>
+    question === undefined ? all.length + 1 : all.indexOf(question) + 1;
+  const noteOf = (question: Question) =>
+    isSkipped(question, answers)
+      ? 'Not needed for a laptop'
+      : question !== current && answers[question];
   const answer = (question: Question, value: string) => {
     setAnswers({ ...answers, [question]: value });
     setOpen(undefined);
@@ -61,31 +69,35 @@ export function Stepper7() {
         <Stepper
           aria-label="Send something back"
           orientation="vertical"
-          reached={missing === undefined ? path.length + 1 : path.indexOf(missing) + 1}
-          value={step}
+          reached={placeOf(missing)}
+          value={placeOf(current)}
         >
-          {path.map((question, index) => (
-            <StepperItem key={question} step={index + 1}>
+          {all.map((question, index) => (
+            <StepperItem
+              key={question}
+              state={isSkipped(question, answers) ? 'next' : undefined}
+              step={index + 1}
+            >
               <StepperTrigger>
                 <StepperMarker />
                 <StepperContent>
                   <StepperTitle>{questions[question].title}</StepperTitle>
-                  {question !== current && answers[question] !== undefined && (
-                    <StepperNote>{answers[question]}</StepperNote>
-                  )}
+                  <StepperNote>{noteOf(question)}</StepperNote>
                 </StepperContent>
               </StepperTrigger>
-              {question !== current && answers[question] !== undefined && !isAsked && (
-                <Button
-                  aria-label={`Change: ${questions[question].title}`}
-                  className="-my-0.5"
-                  onClick={() => setOpen(question)}
-                  size="sm"
-                  variant="ghost"
-                >
-                  Change
-                </Button>
-              )}
+              {answers[question] !== undefined &&
+                noteOf(question) === answers[question] &&
+                !isAsked && (
+                  <Button
+                    aria-label={`Change: ${questions[question].title}`}
+                    className="-my-1 sm:-my-0.5"
+                    onClick={() => setOpen(question)}
+                    size="sm"
+                    variant="ghost"
+                  >
+                    Change
+                  </Button>
+                )}
               <StepperPanel className="flex flex-wrap gap-2">
                 {questions[question].answers.map((value) => (
                   <Button key={value} onClick={() => answer(question, value)} variant="outline">
@@ -100,8 +112,7 @@ export function Stepper7() {
       <CardFooter>
         <CardDescription>
           {isAsked && `Pick-up: ${answers.day}`}
-          {!isAsked &&
-            (missing === undefined ? 'That is all we need' : `${path.length} short questions`)}
+          {!isAsked && (missing === undefined ? 'That is all we need' : 'Four short questions')}
         </CardDescription>
         {isAsked ? (
           <Button onClick={startAgain} variant="outline">

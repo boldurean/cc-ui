@@ -57,7 +57,7 @@ export function Stepper17() {
         ))}
       </Stepper>
       <Card>
-        <CardPanel className="flex min-h-48 flex-col gap-4">
+        <CardPanel className="flex min-h-53 flex-col gap-4">
           <StepperStatus>{isSent ? 'Sent' : `Step ${step} of ${steps.length}`}</StepperStatus>
           <p className="font-semibold text-lg/6">{now?.question ?? 'We are on it'}</p>
           {now !== undefined && now.answers.length > 0 && (

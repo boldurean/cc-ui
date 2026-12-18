@@ -48,7 +48,9 @@ export function Stepper10() {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Add rack C3</CardTitle>
-        {isOld && <CardDescription>You stopped here yesterday at 16:20</CardDescription>}
+        <CardDescription>
+          {isOld ? 'From yesterday at 16:20' : '42 units, still empty'}
+        </CardDescription>
         <CardAction>
           <Button onClick={startOver} size="sm" variant="ghost">
             Start over
@@ -69,9 +71,9 @@ export function Stepper10() {
                 <StepperMarker />
                 <StepperContent>
                   <StepperTitle>{title}</StepperTitle>
-                  {index + 1 < reached && index + 1 !== step && (
-                    <StepperNote>{values.at(index)}</StepperNote>
-                  )}
+                  <StepperNote>
+                    {index + 1 < reached && index + 1 !== step && values.at(index)}
+                  </StepperNote>
                 </StepperContent>
               </StepperTrigger>
               <StepperPanel className="flex flex-col items-start gap-4">
@@ -93,11 +95,11 @@ export function Stepper10() {
           ))}
         </Stepper>
       </CardPanel>
-      {isAdded && (
-        <CardFooter>
-          <CardDescription>Rack C3 is in the list now</CardDescription>
-        </CardFooter>
-      )}
+      <CardFooter className="min-h-13 sm:min-h-12">
+        <CardDescription>
+          {isAdded ? 'Rack C3 is in the list now' : 'Saved as you type'}
+        </CardDescription>
+      </CardFooter>
     </Card>
   );
 }

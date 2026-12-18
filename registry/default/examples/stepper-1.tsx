@@ -3,12 +3,6 @@
 import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardFrame, CardFrameFooter, CardPanel } from '@/registry/default/ui/card';
-import {
-  DescriptionItem,
-  DescriptionLabel,
-  DescriptionList,
-  DescriptionValue,
-} from '@/registry/default/ui/description-list';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Input } from '@/registry/default/ui/input';
 import {
@@ -81,14 +75,12 @@ const Delivery = (props: PartProps) => (
 );
 
 const Check = ({ order }: PartProps) => (
-  <DescriptionList>
-    {Object.entries(order).map(([fact, value]) => (
-      <DescriptionItem key={fact}>
-        <DescriptionLabel>{fact}</DescriptionLabel>
-        <DescriptionValue>{value}</DescriptionValue>
-      </DescriptionItem>
-    ))}
-  </DescriptionList>
+  <p className="text-sm">
+    {order.Device} for {order.Person}
+    <span className="block text-muted-foreground">
+      {order.Desk}, {order.Day}
+    </span>
+  </p>
 );
 
 export function Stepper1() {
@@ -121,7 +113,7 @@ export function Stepper1() {
         {isOrdered ? 'Ordered' : `Step ${step} of ${names.length}`}
       </StepperStatus>
       <Card>
-        <CardPanel>
+        <CardPanel className="min-h-45 sm:min-h-24">
           {step === 1 && <Choice fact="Device" {...shared} />}
           {step === 2 && <Choice fact="Person" {...shared} />}
           {step === 3 && <Delivery {...shared} />}

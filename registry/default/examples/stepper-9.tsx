@@ -32,7 +32,7 @@ const Head = ({ title, note }: { title: string; note?: string }) => (
     <StepperMarker />
     <StepperContent>
       <StepperTitle>{title}</StepperTitle>
-      {note !== undefined && <StepperNote>{note}</StepperNote>}
+      <StepperNote>{note}</StepperNote>
     </StepperContent>
   </StepperTrigger>
 );
@@ -85,7 +85,7 @@ export function Stepper9() {
           <StepperItem step={2}>
             <Head note={photo} title="A photo of the light" />
             <StepperPanel className="flex flex-col items-start gap-4">
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button onClick={() => goOnWith(true)} variant="outline">
                   <CameraIcon aria-hidden="true" />
                   Take a photo
@@ -107,14 +107,16 @@ export function Stepper9() {
           </StepperItem>
         </Stepper>
       </CardPanel>
-      {isSent && (
-        <CardFooter>
-          <CardDescription>Sent to the service desk</CardDescription>
+      <CardFooter className="min-h-13 sm:min-h-12">
+        <CardDescription>
+          {isSent ? 'Sent to the service desk' : 'Goes to the service desk'}
+        </CardDescription>
+        {isSent && (
           <Button onClick={restart} variant="outline">
             Report another one
           </Button>
-        </CardFooter>
-      )}
+        )}
+      </CardFooter>
     </Card>
   );
 }

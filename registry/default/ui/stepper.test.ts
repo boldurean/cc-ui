@@ -5,6 +5,7 @@ import {
   Stepper,
   StepperItem,
   StepperMarker,
+  StepperNote,
   StepperPanel,
   type StepperProps,
   StepperTitle,
@@ -92,7 +93,7 @@ describe('Stepper', () => {
     const panels = [
       ...html({ value: 2 }).matchAll(/<section[^>]*data-slot="stepper-panel"[^>]*>/g),
     ];
-    expect(panels.map(([tag]) => !tag.includes('hidden=""'))).toEqual([false, true, false, false]);
+    expect(panels.map(([tag]) => !tag.includes('inert=""'))).toEqual([false, true, false, false]);
     names.forEach((name) => expect(html({ value: 2 })).toContain(`${name} form`));
   });
 
@@ -108,6 +109,22 @@ describe('Stepper', () => {
     expect(marker(make('svg', { id: 'own' }))).toContain('id="own"');
     expect(marker(make('svg', { id: 'own' }))).not.toContain('lucide-check');
     expect(marker(false)).toContain('lucide-check');
+  });
+
+  it('folds the note away when there is nothing in it', () => {
+    const note = (children: ReactNode) =>
+      renderToStaticMarkup(
+        make(
+          Stepper,
+          { value: 1 },
+          make(StepperItem, { step: 1 }, make(StepperNote, null, children))
+        )
+      );
+    expect(note('Laptop, 14 inch')).toContain('grid-rows-[1fr]');
+    [undefined, false, ''].forEach((nothing) => {
+      expect(note(nothing)).toContain('grid-rows-[0fr]');
+      expect(note(nothing)).toContain('invisible');
+    });
   });
 
   it('says in words what the circle shows', () => {

@@ -4,7 +4,6 @@ import { cn } from 'cn';
 import { CheckIcon, XIcon } from 'lucide-react';
 import type React from 'react';
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
-import { Collapsible, CollapsiblePanel } from '@/registry/default/ui/collapsible';
 
 export type StepperState = 'done' | 'current' | 'next' | 'failed';
 type Orientation = 'horizontal' | 'vertical';
@@ -226,6 +225,10 @@ const Sign = ({ isShown, children }: SignProps) => (
   </span>
 );
 
+// {isOpen && <Icon />} gives false, which is nothing to show either.
+const isNothing = (children: React.ReactNode) =>
+  children === undefined || children === null || children === false || children === '';
+
 /** The sign of a step: a number, on a white plate for the current one, a tick when it is done and a
  *  cross when something is wrong. */
 export function StepperMarker({
@@ -239,8 +242,6 @@ export function StepperMarker({
 }): React.ReactElement {
   const { state, step } = useContext(StepperItemContext);
   const words = stateText ?? stateWords[state];
-  // {isOpen && <Icon />} gives false, and that is no sign of its own either.
-  const hasOwnSign = children !== undefined && children !== null && children !== false;
 
   return (
     <span
@@ -254,9 +255,7 @@ export function StepperMarker({
     >
       {words !== '' && <span className="sr-only">{words}</span>}
       <span aria-hidden="true" className="contents">
-        {hasOwnSign ? (
-          children
-        ) : (
+        {isNothing(children) ? (
           <>
             <Sign isShown={state === 'current' || state === 'next'}>{step}</Sign>
             <Sign isShown={state === 'done'}>
@@ -266,6 +265,8 @@ export function StepperMarker({
               <XIcon />
             </Sign>
           </>
+        ) : (
+          children
         )}
       </span>
     </span>
@@ -282,7 +283,8 @@ export function StepperContent({
     <span
       className={cn(
         'flex min-w-0 flex-col',
-        orientation === 'vertical' && 'flex-1 pt-0.5',
+        // As tall as the sign beside it, so a note adds its whole height from the first pixel on.
+        orientation === 'vertical' && 'flex-1 py-0.5',
         className
       )}
       data-slot="stepper-content"
@@ -318,21 +320,49 @@ export function StepperTitle({
   );
 }
 
-/** A quiet line under the title: what was picked, or what is missing. */
+// Everything in a step that opens or closes does it in one rhythm. So one part takes exactly the
+// height that another one gives up, and the whole goes straight to its new height.
+const foldClassName = (isOpen: boolean) =>
+  cn(
+    'grid grid-cols-[minmax(0,1fr)] duration-200 motion-reduce:transition-none',
+    isOpen
+      ? 'grid-rows-[1fr] transition-[grid-template-rows]'
+      : 'invisible grid-rows-[0fr] transition-[grid-template-rows,visibility]'
+  );
+
+/** A quiet line under the title: what was picked, or what is missing. With nothing in it, it folds
+ *  away. */
 export function StepperNote({
+  children,
   className,
   ...props
 }: React.ComponentProps<'span'>): React.ReactElement {
+  const { orientation } = useContext(StepperContext);
+  const isOpen = !isNothing(children);
+  // The words stay until the line has closed.
+  const [words, setWords] = useState(children);
+  if (isOpen && words !== children) setWords(children);
+
   return (
     <span
       className={cn(
         'min-w-0 text-muted-foreground text-sm group-data-[state=failed]/stepper-item:text-destructive-foreground sm:text-[0.8125rem]/4.5',
+        foldClassName(isOpen),
         useFit(),
         className
       )}
       data-slot="stepper-note"
       {...props}
-    />
+    >
+      <span
+        className={cn(
+          'min-h-0 overflow-hidden text-ellipsis',
+          orientation === 'vertical' && '-mt-0.5'
+        )}
+      >
+        {isOpen ? children : words}
+      </span>
+    </span>
   );
 }
 
@@ -370,23 +400,23 @@ export function StepperPanel({
   };
 
   return (
-    <Collapsible className="-me-1 basis-full ps-8" open={isCurrent}>
-      <CollapsiblePanel
-        aria-labelledby={titleId}
-        className="outline-none"
-        data-slot="stepper-panel"
-        keepMounted
-        onTransitionEnd={showWhole}
-        ref={panel}
-        render={<section />}
-        tabIndex={-1}
-      >
+    <section
+      aria-labelledby={titleId}
+      className={cn('-me-1 basis-full ps-8 outline-none', foldClassName(isCurrent))}
+      data-open={isCurrent ? '' : undefined}
+      data-slot="stepper-panel"
+      inert={!isCurrent}
+      onTransitionEnd={showWhole}
+      ref={panel}
+      tabIndex={-1}
+    >
+      <div className="min-h-0 overflow-hidden">
         {/* The air at the sides is for the ring of a field, which the closing panel would cut off. */}
         <div className={cn('px-1 pt-3 pb-1', className)} {...props}>
           {children}
         </div>
-      </CollapsiblePanel>
-    </Collapsible>
+      </div>
+    </section>
   );
 }
 

@@ -52,6 +52,7 @@ export function Stepper15() {
     setDone(all);
     setStep(tasks.findIndex((_task, index) => !all.includes(index + 1)) + 1);
   };
+  const undo = (one: number) => setDone(done.filter((other) => other !== one));
   const stateOf = (one: number) => {
     if (one === step && !done.includes(one)) return 'current';
     return done.includes(one) ? 'done' : 'next';
@@ -81,7 +82,11 @@ export function Stepper15() {
               </StepperTrigger>
               <StepperPanel className="flex flex-col items-start gap-4 text-sm">
                 <p className="text-muted-foreground">{help}</p>
-                {!done.includes(index + 1) && (
+                {done.includes(index + 1) ? (
+                  <Button onClick={() => undo(index + 1)} variant="ghost">
+                    Not done yet
+                  </Button>
+                ) : (
                   <Button onClick={() => finish(index + 1)} variant="outline">
                     {button}
                   </Button>

@@ -4,7 +4,7 @@
   "title": "Stepper",
   "description": "A stepper leads people through a task in steps, and shows where they are.",
   "dependencies": ["cn", "lucide-react"],
-  "registryDependencies": ["@cc/collapsible", "@cc/style"],
+  "registryDependencies": ["@cc/style"],
   "files": [
     {
       "path": "registry/default/ui/stepper.tsx",

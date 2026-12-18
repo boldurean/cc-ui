@@ -40,13 +40,13 @@ export function Stepper3() {
                 <StepperMarker />
                 <StepperContent>
                   <StepperTitle>{title}</StepperTitle>
-                  {isDone(index + 1) && <StepperNote>{value}</StepperNote>}
+                  <StepperNote>{isDone(index + 1) && value}</StepperNote>
                 </StepperContent>
               </StepperTrigger>
               {isDone(index + 1) && (
                 <Button
                   aria-label={`Change ${title.toLowerCase()}`}
-                  className="-my-0.5"
+                  className="-my-1 sm:-my-0.5"
                   onClick={() => goTo(index + 1)}
                   size="sm"
                   variant="ghost"

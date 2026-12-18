@@ -165,7 +165,7 @@ export function Stepper5() {
         {isSent ? 'Sent' : `Step ${step} of ${names.length}`}
       </StepperStatus>
       <Card>
-        <CardPanel className="min-h-38">
+        <CardPanel className="min-h-50 sm:min-h-41">
           {step === 1 && <Person {...shared} />}
           {step === 2 && <Access {...shared} />}
           {step === 3 && <End {...shared} />}

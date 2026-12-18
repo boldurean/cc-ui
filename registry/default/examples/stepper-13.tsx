@@ -121,7 +121,7 @@ export function Stepper13() {
         {isPlanned ? 'Planned' : `Step ${step} of ${last}`}
       </StepperStatus>
       <Card>
-        <CardPanel className="min-h-38">
+        <CardPanel className="min-h-41">
           {isPlanned && <p className="text-sm">Planned. Tim Collins has it in the calendar.</p>}
           {isLast && <Check onChange={goTo} visit={visit} />}
           {part !== undefined && (

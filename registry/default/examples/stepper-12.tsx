@@ -70,7 +70,7 @@ export function Stepper12() {
               <StepperMarker />
               <StepperContent>
                 <StepperTitle>Address</StepperTitle>
-                {step > 1 && <StepperNote>{address}</StepperNote>}
+                <StepperNote>{step > 1 && address}</StepperNote>
               </StepperContent>
             </StepperTrigger>
             <StepperPanel>
@@ -96,7 +96,7 @@ export function Stepper12() {
               <StepperMarker />
               <StepperContent>
                 <StepperTitle>Name</StepperTitle>
-                {isConnected && <StepperNote>{name}</StepperNote>}
+                <StepperNote>{isConnected && name}</StepperNote>
               </StepperContent>
             </StepperTrigger>
             <StepperPanel className="flex flex-col items-start gap-4">
@@ -109,14 +109,16 @@ export function Stepper12() {
           </StepperItem>
         </Stepper>
       </CardPanel>
-      {isConnected && (
-        <CardFooter>
-          <CardDescription>Connected, all 48 ports answer</CardDescription>
+      <CardFooter className="min-h-13 sm:min-h-12">
+        <CardDescription>
+          {isConnected ? 'Connected, all 48 ports answer' : 'Not connected yet'}
+        </CardDescription>
+        {isConnected && (
           <Button onClick={restart} variant="outline">
             Connect another one
           </Button>
-        </CardFooter>
-      )}
+        )}
+      </CardFooter>
     </Card>
   );
 }

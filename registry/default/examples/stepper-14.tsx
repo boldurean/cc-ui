@@ -79,14 +79,16 @@ export function Stepper14() {
           ))}
         </Stepper>
       </CardPanel>
-      {isDone && (
-        <CardFooter>
-          <CardDescription>The server copies its data now</CardDescription>
+      <CardFooter className="min-h-13 sm:min-h-12">
+        <CardDescription>
+          {isDone ? 'It copies its data now' : 'It takes about 5 minutes'}
+        </CardDescription>
+        {isDone && (
           <Button onClick={restart} variant="outline">
             Next disk
           </Button>
-        </CardFooter>
-      )}
+        )}
+      </CardFooter>
     </Card>
   );
 }

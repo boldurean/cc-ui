@@ -104,14 +104,14 @@ export function Stepper8() {
                   <StepperMarker />
                   <StepperContent>
                     <StepperTitle>{title}</StepperTitle>
-                    {index + 1 < reached && <StepperNote>{site[part]}</StepperNote>}
+                    <StepperNote>{index + 1 < reached && site[part]}</StepperNote>
                   </StepperContent>
                 </StepperTrigger>
               </StepperItem>
             ))}
           </Stepper>
         </div>
-        <Card className="min-h-52 min-w-0 flex-1">
+        <Card className="min-h-54 min-w-0 flex-1">
           <CardPanel className="flex flex-1 flex-col gap-4">
             <StepperStatus>{isOpen ? 'All done' : `Step ${step} of ${parts.length}`}</StepperStatus>
             {now === undefined ? (

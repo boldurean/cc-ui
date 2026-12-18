@@ -38,8 +38,8 @@ const money = (amount: number) => `€${amount.toLocaleString('en-US')}`;
 
 type HeadProps = {
   title: string;
-  /** What was picked. It stands under the title while the step is closed. */
-  picked?: string;
+  /** What was picked, once the step is done. */
+  picked?: string | false;
   onChange?: () => void;
 };
 
@@ -49,13 +49,13 @@ const Head = ({ title, picked, onChange }: HeadProps) => (
       <StepperMarker />
       <StepperContent>
         <StepperTitle>{title}</StepperTitle>
-        {onChange && <StepperNote>{picked}</StepperNote>}
+        <StepperNote>{picked}</StepperNote>
       </StepperContent>
     </StepperTrigger>
     {onChange && (
       <Button
         aria-label={`Change ${title.toLowerCase()}`}
-        className="-my-0.5"
+        className="-my-1 sm:-my-0.5"
         onClick={onChange}
         size="sm"
         variant="ghost"
@@ -92,8 +92,8 @@ export function Stepper6() {
   const isOrdered = step > 4;
   const servers = count === 1 ? 'One server' : `${count} servers`;
   const goOn = () => goTo(Math.max(step + 1, reached));
-  const changeAt = (one: number) =>
-    one < reached && one !== step && !isOrdered ? () => goTo(one) : undefined;
+  const isDone = (one: number) => one < reached && one !== step;
+  const changeAt = (one: number) => (isDone(one) && !isOrdered ? () => goTo(one) : undefined);
 
   return (
     <Card className="w-full max-w-md">
@@ -104,7 +104,7 @@ export function Stepper6() {
       <CardPanel>
         <Stepper aria-label="Order" orientation="vertical" reached={reached} value={step}>
           <StepperItem step={1}>
-            <Head onChange={changeAt(1)} picked={servers} title="How many" />
+            <Head onChange={changeAt(1)} picked={isDone(1) && servers} title="How many" />
             <StepperPanel className="flex flex-col items-start gap-4">
               <NumberField
                 className="max-w-36"
@@ -123,14 +123,14 @@ export function Stepper6() {
             </StepperPanel>
           </StepperItem>
           <StepperItem step={2}>
-            <Head onChange={changeAt(2)} picked={site} title="Where to" />
+            <Head onChange={changeAt(2)} picked={isDone(2) && site} title="Where to" />
             <StepperPanel className="flex flex-col items-start gap-4">
               <Choice choices={sites} label="Where to" onPick={setSite} value={site} />
               <Button onClick={goOn}>Continue</Button>
             </StepperPanel>
           </StepperItem>
           <StepperItem step={3}>
-            <Head onChange={changeAt(3)} picked={day} title="Which day" />
+            <Head onChange={changeAt(3)} picked={isDone(3) && day} title="Which day" />
             <StepperPanel className="flex flex-col items-start gap-4">
               <Choice choices={days} label="Which day" onPick={setDay} value={day} />
               <Button onClick={goOn}>Continue</Button>
@@ -140,21 +140,23 @@ export function Stepper6() {
             <Head title="Order" />
             <StepperPanel className="flex flex-col items-start gap-4">
               <p className="text-sm">
-                {servers}, {money(count * price)}
+                {servers} for {site}
               </p>
               <Button onClick={goOn}>Order</Button>
             </StepperPanel>
           </StepperItem>
         </Stepper>
       </CardPanel>
-      {isOrdered && (
-        <CardFooter>
-          <CardDescription>Ordered for {day}</CardDescription>
+      <CardFooter className="min-h-13 sm:min-h-12">
+        <CardDescription>
+          {isOrdered ? `It comes on ${day.split(',').at(0)}` : `${money(count * price)} in total`}
+        </CardDescription>
+        {isOrdered && (
           <Button onClick={restart} variant="outline">
             Order more
           </Button>
-        </CardFooter>
-      )}
+        )}
+      </CardFooter>
     </Card>
   );
 }

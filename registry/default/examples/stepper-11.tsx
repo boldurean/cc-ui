@@ -63,12 +63,12 @@ export function Stepper11() {
               <StepperMarker stateText={isMissing ? 'Something is missing:' : undefined} />
               <StepperContent>
                 <StepperTitle>Delivery</StepperTitle>
-                {step !== 3 && <StepperNote>{day ?? 'No day yet'}</StepperNote>}
+                <StepperNote>{step !== 3 && (day ?? 'No day yet')}</StepperNote>
               </StepperContent>
             </StepperTrigger>
             {step === 4 && (
               <Button
-                className="-my-0.5"
+                className="-my-1 sm:-my-0.5"
                 onClick={() => setStep(3)}
                 size="sm"
                 variant={isMissing ? 'default' : 'ghost'}
@@ -111,14 +111,16 @@ export function Stepper11() {
           </StepperItem>
         </Stepper>
       </CardPanel>
-      {isOrdered && (
-        <CardFooter>
-          <CardDescription>Ordered for {day}</CardDescription>
+      <CardFooter className="min-h-13 sm:min-h-12">
+        <CardDescription>
+          {isOrdered ? `It comes on ${day?.split(',').at(0)}` : 'Fergal Coffey gets the order'}
+        </CardDescription>
+        {isOrdered && (
           <Button onClick={startAgain} variant="outline">
             Order another one
           </Button>
-        </CardFooter>
-      )}
+        )}
+      </CardFooter>
     </Card>
   );
 }
