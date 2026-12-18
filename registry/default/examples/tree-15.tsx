@@ -111,7 +111,7 @@ export function Tree15() {
       </CardPanel>
       <CardFooter>
         <CardDescription aria-live="polite" className="flex-1 ps-3">
-          {before === undefined ? 'Point at a folder to change it' : 'Folder deleted'}
+          {before === undefined ? 'The three dots change a folder' : 'Folder deleted'}
         </CardDescription>
         <Button disabled={before === undefined} onClick={undo} variant="outline">
           Undo
