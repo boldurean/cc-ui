@@ -22,7 +22,7 @@ const answer = {
       content: [
         {
           type: 'text',
-          text: 'Your new docking station is here. I bring it to your desk before lunch.',
+          text: 'Your new docking station is here. I will bring it to your desk before lunch.',
         },
       ],
     },

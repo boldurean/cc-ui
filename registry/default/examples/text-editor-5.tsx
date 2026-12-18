@@ -51,7 +51,7 @@ const answer = {
       type: 'orderedList',
       content: [step('Restarted it at 13:40'), step('Down again after six minutes')],
     },
-    line('I bring a new one at 15:30.'),
+    line('I will bring a new one at 15:30.'),
   ],
 };
 

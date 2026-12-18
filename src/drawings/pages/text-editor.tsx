@@ -16,7 +16,7 @@ const tools = [
   { id: 'link', Glyph: LinkIcon, x: 128 },
 ];
 
-const rest = ' is the switch, not the cable.';
+const rest = ' the switch, not the cable.';
 
 export const { Hero, Compact } = makeDrawing({
   name: 'text-editor',
@@ -49,17 +49,17 @@ export const { Hero, Compact } = makeDrawing({
       ))}
       <Rule d="M75.5 12v16" />
       <g className="text-editor-mark">
-        <rect className="fill-ring/24" height={22} rx={2} width={50} x={16} y={line - 11} />
+        <rect className="fill-ring/24" height={22} rx={2} width={56} x={16} y={line - 11} />
       </g>
       <Text className="text-editor-plain" x={18} y={line}>
-        Broken{rest}
+        Replace{rest}
       </Text>
       <Text className="text-editor-strong" x={18} y={line}>
-        <tspan className="font-bold">Broken</tspan>
+        <tspan className="font-bold">Replace</tspan>
         {rest}
       </Text>
       <Text x={18} y={line + 28}>
-        I bring a new one at 15:30.
+        I will bring a new one at 15:30.
       </Text>
       <Box
         className="fill-foreground stroke-none"
@@ -67,7 +67,7 @@ export const { Hero, Compact } = makeDrawing({
         look="muted"
         r={1}
         w={2}
-        x={188}
+        x={212}
         y={line + 19}
       />
       <Tap className="text-editor-press" x={26} y={22} />

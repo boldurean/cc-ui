@@ -44,7 +44,7 @@ const first = {
         },
       ],
     },
-    { type: 'paragraph', content: [{ type: 'text', text: 'I bring a new one at 15:30.' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: 'I will bring a new one at 15:30.' }] },
   ],
 };
 
