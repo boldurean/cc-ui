@@ -418,6 +418,14 @@ A spinner shows that something is working when you can't tell how long it will t
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/spinner.json`
 - Import: `import { Spinner } from '@/components/ui/spinner'`
 
+## Stepper
+
+A stepper leads people through a task in steps, and shows where they are.
+
+- Docs: https://cc-ui.dev/docs/stepper.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/stepper.json`
+- Import: `import { useSteps, Stepper, StepperItem, StepperTrigger, StepperMarker, StepperContent, StepperTitle, StepperNote, StepperPanel, StepperStatus } from '@/components/ui/stepper'`
+
 ## Switch
 
 A switch turns a setting on or off, and the change applies at once.

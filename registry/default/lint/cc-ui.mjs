@@ -84,7 +84,16 @@ const importsOf = ({ source, specifiers }) =>
 
 const popupsOf = (names) => names.flatMap((name) => [`${name}Popup`, `${name}Content`]);
 const overlays = popupsOf(['Dialog', 'AlertDialog', 'Sheet', 'Drawer']);
-const surfaces = [...overlays, ...popupsOf(['Popover']), 'Card', 'Frame', 'Alert', 'Empty'];
+// Only one step of a stepper is open at a time, so each has a main button of its own.
+const surfaces = [
+  ...overlays,
+  ...popupsOf(['Popover']),
+  'Card',
+  'Frame',
+  'Alert',
+  'Empty',
+  'StepperPanel',
+];
 const fields = ['Input', 'Textarea', 'InputGroupInput', 'InputGroupTextarea'];
 const labels = ['Field', 'Label', 'FieldLabel', 'FormItem'];
 const names = ['aria-label', 'aria-labelledby'];

@@ -17,6 +17,7 @@ import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { PopoverPopup, PopoverTrigger } from '@/components/ui/popover';
 import { SheetPopup } from '@/components/ui/sheet';
+import { StepperPanel } from '@/components/ui/stepper';
 import { TooltipTrigger } from '@/components/ui/tooltip';
 `;
 
@@ -35,12 +36,14 @@ const cases = {
   'one-main-button': {
     wrong: [
       '<Card><CardFooter><Button>Save</Button><Button>Send order</Button></CardFooter></Card>',
+      '<StepperPanel><Button>Skip</Button><Button>Continue</Button></StepperPanel>',
       '<DialogPopup><DialogTitle>Delete</DialogTitle><Button>Keep it</Button><DialogClose render={<Button variant="destructive" />}>Delete order</DialogClose></DialogPopup>',
     ],
     right: [
       '<Card><Button variant="outline">Save draft</Button><Button>Send order</Button></Card>',
       '<Card>{isSent ? <Button>Order again</Button> : <Button>Send order</Button>}</Card>',
       '<Card><Button>Open</Button><DialogPopup><DialogTitle>Order</DialogTitle><Button>Send order</Button></DialogPopup></Card>',
+      '<Card><StepperPanel><Button>Continue</Button></StepperPanel><StepperPanel><Button>Send order</Button></StepperPanel></Card>',
       '<Card><Button {...props}>Save</Button><Button>Send order</Button></Card>',
       '<Card><Button variant={look}>Save</Button><Button>Send order</Button></Card>',
       '<div><Button>Small</Button><Button>Large</Button></div>',
