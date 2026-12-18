@@ -21,8 +21,8 @@ export const LaptopOrderWithoutGuidelines = () => (
           <Trash2Icon aria-hidden="true" />
         </Button>
       </div>
-      <Input defaultValue="Anton Klymko" />
-      <Input defaultValue="Fergal Coffey" />
+      <Input defaultValue="Tim Collins" />
+      <Input defaultValue="Anthony Quane" />
     </CardPanel>
     <CardFooter className="justify-end">
       <Button>Save</Button>

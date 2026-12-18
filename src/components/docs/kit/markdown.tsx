@@ -16,7 +16,9 @@ import {
   partRows,
 } from '@/components/docs/kit/primitive-tables';
 import type { RoleSample } from '@/components/docs/kit/colors';
+import type { DoorProps } from '@/components/docs/kit/doors';
 import { guidelineSides } from '@/components/docs/kit/guideline-switch';
+import { type Job, jobs } from '@/components/docs/kit/jobs';
 import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
 import type { ResourceGroup } from '@/components/docs/kit/sections';
@@ -200,6 +202,24 @@ const GuidelineSwitch = () => {
   );
 };
 
+const jobLine = ({ job, component, reasons, not }: Job) =>
+  `- **${job}:** [${component}](/docs/${slugOf(component)}). ${[...reasons, not].join(' ')} \`${addCommand('npm', slugOf(component))}\``;
+
+const StartFromJob = () => {
+  asMarkdown();
+  return blocks(jobs.map(jobLine).join('\n'));
+};
+
+const Doors = ({ children }: { children: ReactNode }) => {
+  asMarkdown();
+  return md`${children}`;
+};
+
+const Door = async ({ to, title, children }: DoorProps) => {
+  asMarkdown();
+  return `- [${title}](/docs/${to}). ${await inline(children)}\n`;
+};
+
 const Checks = () => {
   asMarkdown();
   return blocks(checks.map(({ title, text }) => `- **${title}.** ${text}`).join('\n'));
@@ -301,6 +321,9 @@ export const markdownComponents = {
   Palette,
   Roles,
   PullLink,
+  StartFromJob,
+  Door,
+  Doors,
   GuidelineSwitch,
   Checks,
   CheckYourScreen,

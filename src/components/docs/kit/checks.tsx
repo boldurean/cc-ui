@@ -15,7 +15,7 @@ const Widths = () => (
       <CardPanel className="flex flex-col gap-3 p-4">
         <Field>
           <FieldLabel>For</FieldLabel>
-          <Input defaultValue="Anton Klymko" />
+          <Input defaultValue="Tim Collins" />
         </Field>
         <Button className="w-full">Order laptop</Button>
       </CardPanel>

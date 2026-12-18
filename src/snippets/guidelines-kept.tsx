@@ -30,11 +30,11 @@ export const LaptopOrder = () => (
       </div>
       <Field>
         <FieldLabel>For</FieldLabel>
-        <Input defaultValue="Anton Klymko" />
+        <Input defaultValue="Tim Collins" />
       </Field>
       <Field>
         <FieldLabel>Approved by</FieldLabel>
-        <Input defaultValue="Fergal Coffey" />
+        <Input defaultValue="Anthony Quane" />
       </Field>
     </CardPanel>
     <CardFooter className="justify-end">

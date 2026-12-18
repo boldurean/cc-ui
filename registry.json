@@ -1144,6 +1144,21 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/radio-group.md"
     },
     {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels side by side that people make wider, narrower or fold away.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/resizable.md"
+    },
+    {
       "name": "rich-text",
       "type": "registry:ui",
       "title": "Rich text",
@@ -1594,6 +1609,7 @@
         "https://cc-ui.dev/r/preview-card.json",
         "https://cc-ui.dev/r/progress.json",
         "https://cc-ui.dev/r/radio-group.json",
+        "https://cc-ui.dev/r/resizable.json",
         "https://cc-ui.dev/r/rich-text.json",
         "https://cc-ui.dev/r/scroll-area.json",
         "https://cc-ui.dev/r/segmented-control.json",

@@ -32,7 +32,7 @@ export const guidelineSides: readonly Side[] = [
       },
       {
         title: 'Every field has a label',
-        text: 'The laptop is for Anton, and Fergal approves it.',
+        text: 'The laptop is for Tim, and Anthony approves it.',
         place: '@xl:top-46',
       },
       {

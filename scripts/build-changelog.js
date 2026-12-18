@@ -1,8 +1,9 @@
 // Writes content/docs/changelog.mdx from the Change log at the end of every docs page, and the names
 // of all changes, which the sidebar compares with what a reader has seen. The registry build runs it,
-// so CI fails when the committed files are stale.
+// so CI fails when the committed files are stale. The numbers on the introduction are counted here too.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { changeIds, changeRows, changelogPage } from './changelog.js';
+import { countsOf, withCounts } from './counts.js';
 import { frontmatter } from './skill-index.js';
 
 const docsDir = new URL('../content/docs/', import.meta.url);
@@ -30,3 +31,12 @@ await writeFile(
 process.stdout.write(
   `changelog.mdx: ${logged.reduce((sum, { rows }) => sum + rows.length, 0)} changes from ${logged.length} pages\n`
 );
+
+const scenesDir = new URL('scenes/', docsDir);
+const sceneFiles = (await readdir(scenesDir)).filter((file) => file.endsWith('.mdx'));
+const counts = countsOf(
+  await Promise.all(sceneFiles.map((file) => readFile(new URL(file, scenesDir), 'utf8')))
+);
+const introduction = new URL('index.mdx', docsDir);
+await writeFile(introduction, withCounts(await readFile(introduction, 'utf8'), counts));
+process.stdout.write(`index.mdx: ${counts.components} components, ${counts.scenes} scenes\n`);

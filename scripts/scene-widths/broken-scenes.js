@@ -3,7 +3,7 @@
 // The browser gets this one function as text, so everything it needs stands inside it.
 export const brokenScenes = () => {
   const slack = 2;
-  const surfaces = ['card', 'card-frame', 'frame', 'frame-panel', 'alert']
+  const surfaces = ['card', 'card-frame', 'frame', 'frame-panel', 'alert', 'resizable-panel']
     .map((slot) => `[data-slot=${slot}]`)
     .concat('[data-slot$=popup]')
     .join();

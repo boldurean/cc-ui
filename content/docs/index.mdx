@@ -1,35 +1,24 @@
 ---
 title: Introduction
-description: React components and the guidelines for using them well, shared as a shadcn registry.
+description: '65 React components to copy into your app. Each one comes with the guidelines for using it well, and with scenes from real work: 869 in all.'
 ---
 
-CC UI is a set of React components. You copy them into your own app with the shadcn CLI. The code then lives in your repo, so you can read it and change it.
+## What do people need to do on your screen?
 
-## The same parts, used well
+Pick a job. You get the part that does it, the reasons, and the line that adds it.
 
-One card, always the same components. Turn the guidelines off and see what people lose.
+<StartFromJob />
 
-<GuidelineSwitch />
+You need React 19 and Tailwind CSS 4. [Installation](/docs/installation) sets up the fonts and the layout once. More jobs are in [Which component?](/docs/which-component)
 
-Every component page has its own guidelines. The [lint rules](/docs/lint) find spots like these in your own code.
-
-## Install a component
-
-```bash title="Terminal"
-npx shadcn@latest add https://cc-ui.dev/r/button.json
-```
-
-You need React 19 and Tailwind CSS 4. The CLI sets up the theme for you. Add the fonts and set up the layout once. [Installation](/docs/installation) walks through it. If two components could do the job, [Which component?](/docs/which-component) helps you pick.
-
-## How we check our own examples
-
-A guideline counts only when the examples keep it too.
-
-<Checks />
-
-## How it looks
-
-- Calm color. Surfaces and text are neutral grays. Cobalt is the one accent: it fills the main button, so people see where to press, and it marks what is chosen, such as a ticked box or the line under the active tab. Body text is a softer gray, about 6:1 on white, because long reading is easier when it is not pure black on pure white. Apple sets its reading text the same way. Nothing goes under 4.5:1, the WCAG minimum for text, so the docs and the apps built from them stay readable for people with low vision.
-- Inter Tight for text, JetBrains Mono for codes. Numbers in tables use the tabular figures of Inter Tight.
-- Nested radius: outer radius = inner radius + padding.
-- The Paper Loader is an implementation of the Paper working indicator: round dots in two rows, each dot flashing on and fading out in its own rhythm.
+<Doors>
+  <Door to="check" title="Check a screen you have">
+    Paste its code, get the fixes.
+  </Door>
+  <Door to="agents" title="Let your agent choose">
+    The same advice, for agents.
+  </Door>
+  <Door to="scenes/data-table" title="See them at work">
+    Pieces of real screens, ready to copy.
+  </Door>
+</Doors>
