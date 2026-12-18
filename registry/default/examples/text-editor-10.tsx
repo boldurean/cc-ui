@@ -75,14 +75,14 @@ export function TextEditor10() {
         <TextEditorLine />
         <TextEditorTool tool="bold" />
         <TextEditorTool className="@max-md:hidden" tool="italic" />
-        <TextEditorLine />
-        <TextEditorTool tool="list" />
+        <TextEditorLine className="@max-md:hidden" />
+        <TextEditorTool className="@max-md:hidden" tool="list" />
         <TextEditorTool className="@max-md:hidden" tool="numbers" />
         <TextEditorTool className="@max-md:hidden" tool="quote" />
         <TextEditorLink />
         <TextEditorMore
           className="@md:hidden"
-          tools={['italic', 'numbers', 'quote', 'undo', 'redo']}
+          tools={['italic', 'list', 'numbers', 'quote', 'undo', 'redo']}
         />
         <TextEditorLine className="ms-auto @max-md:hidden" />
         <TextEditorTool className="@max-md:hidden" tool="undo" />

@@ -27,7 +27,17 @@ const guide = {
   ],
 };
 
-const rest = ['strike', 'code', 'numbers', 'tasks', 'quote'] as const;
+const rest = [
+  'italic',
+  'strike',
+  'code',
+  'list',
+  'numbers',
+  'tasks',
+  'quote',
+  'undo',
+  'redo',
+] as const;
 
 export function TextEditor3() {
   const text = useTextEditor({ label: 'Guide', content: guide });
@@ -38,19 +48,19 @@ export function TextEditor3() {
         <TextEditorKind />
         <TextEditorLine />
         <TextEditorTool tool="bold" />
-        <TextEditorTool tool="italic" />
+        <TextEditorTool className="@max-lg:hidden" tool="italic" />
         <TextEditorTool className="@max-lg:hidden" tool="strike" />
         <TextEditorTool className="@max-lg:hidden" tool="code" />
-        <TextEditorLine />
-        <TextEditorTool tool="list" />
+        <TextEditorLine className="@max-lg:hidden" />
+        <TextEditorTool className="@max-lg:hidden" tool="list" />
         <TextEditorTool className="@max-lg:hidden" tool="numbers" />
         <TextEditorTool className="@max-lg:hidden" tool="tasks" />
         <TextEditorTool className="@max-lg:hidden" tool="quote" />
         <TextEditorLink />
         <TextEditorMore className="@lg:hidden" tools={rest} />
-        <TextEditorLine className="ms-auto @max-sm:hidden" />
-        <TextEditorTool className="@max-sm:hidden" tool="undo" />
-        <TextEditorTool className="@max-sm:hidden" tool="redo" />
+        <TextEditorLine className="ms-auto @max-lg:hidden" />
+        <TextEditorTool className="@max-lg:hidden" tool="undo" />
+        <TextEditorTool className="@max-lg:hidden" tool="redo" />
       </TextEditorTools>
       <TextEditorWords />
     </TextEditor>
