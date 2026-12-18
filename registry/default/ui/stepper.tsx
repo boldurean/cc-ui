@@ -149,7 +149,7 @@ export function StepperItem({
         >
           <span
             className={cn(
-              'block size-full origin-top-left bg-primary/40 transition-transform duration-300 ease-out motion-reduce:transition-none rtl:origin-top-right',
+              'block size-full origin-top-left bg-jade-600 transition-transform duration-300 ease-out motion-reduce:transition-none rtl:origin-top-right',
               now !== 'done' && empty[orientation]
             )}
           />
@@ -186,7 +186,7 @@ export function StepperTrigger({
         'relative rounded-md outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-3',
         'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2',
         !isCurrent &&
-          'enabled:cursor-pointer enabled:hover:*:data-[slot=stepper-marker]:shadow-[0_0_0_3px_color-mix(in_srgb,currentColor_10%,transparent)]',
+          'enabled:cursor-pointer enabled:hover:*:data-[slot=stepper-marker]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--foreground)_10%,transparent)]',
         shared.className
       )}
       disabled={!isCurrent && !canOpen(step, state)}
@@ -205,10 +205,11 @@ const stateWords: Record<StepperState, string> = {
 };
 
 const plates: Record<StepperState, string> = {
-  current: 'border-primary bg-primary text-primary-foreground',
-  done: 'border-transparent bg-primary/8 text-primary dark:bg-primary/16',
-  failed: 'border-transparent bg-destructive/8 text-destructive-foreground dark:bg-destructive/16',
-  next: 'border-foreground/18 bg-background text-muted-foreground',
+  current:
+    'border-foreground/12 bg-background text-foreground shadow-[0_1px_3px_--theme(--color-black/12%)] dark:border-foreground/24 dark:bg-foreground/16',
+  done: 'border-jade-600 bg-jade-600 text-white',
+  failed: 'border-destructive bg-destructive text-white',
+  next: 'border-transparent text-muted-foreground',
 };
 
 type SignProps = { isShown: boolean; children: React.ReactNode };
@@ -225,7 +226,8 @@ const Sign = ({ isShown, children }: SignProps) => (
   </span>
 );
 
-/** The circle: a number, a tick when the step is done, a cross when something is wrong. */
+/** The sign of a step: a number, on a white plate for the current one, a tick when it is done and a
+ *  cross when something is wrong. */
 export function StepperMarker({
   children,
   className,

@@ -17,8 +17,8 @@ import {
 
 A stepper cuts a long form into short parts: an order, a request, a setup. People see one part at a time, and they always know how much is left. A stepper is made of four parts.
 
-- **Circle.** The number of the step. It turns into a tick when the step is done, and into a cross when something is wrong.
-- **Line.** It leads from one step to the next, and fills as people go on.
+- **Sign.** The number of the step. The current one stands on a plate of its own. It turns into a green tick when the step is done, and into a red cross when something is wrong.
+- **Line.** It leads from one step to the next, and turns green as people go on.
 - **Words.** The name of the step, and what was picked in it.
 - **Panel.** The form of the step, when the steps stand on one page.
 
@@ -130,7 +130,7 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 **The focus goes along.** When a panel opens, the focus moves into it, because the button that was pressed is gone. With a button below the stepper, the focus stays on that button.
 
-**State is never only a color.** The number, the tick and the cross differ in shape. A screen reader hears Done, Problem or Not yet before the name.
+**State is never only a color.** The plate, the tick and the cross differ in shape. A screen reader hears Done, Problem or Not yet before the name.
 
 **Changes are said aloud.** Put the words Step 3 of 4 into a `StepperStatus`, in view or only for screen readers.
 
@@ -139,7 +139,11 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 <FactsTable
   columns={['Part', 'Value']}
   rows={[
-    { name: 'Circle', description: '24 px, with a 13 px number or a 14 px icon.' },
+    {
+      name: 'Sign',
+      description:
+        '24 px, with a 13 px number or a 14 px icon. Steps to come show only the number.',
+    },
     { name: 'Line', description: '1.5 px. It fills in 300 ms.' },
     { name: 'Between steps', description: '20 px from top to bottom.' },
     {
@@ -283,11 +287,11 @@ One step, on an `<li>`.
 
 ### StepperTrigger
 
-Holds the circle and the words. It is a `<button>` when the stepper has `onValueChange`, and a `<div>` when it does not.
+Holds the sign and the words. It is a `<button>` when the stepper has `onValueChange`, and a `<div>` when it does not.
 
 ### StepperMarker
 
-The circle. Without children it shows the number, the tick or the cross. Pass an icon to show that instead.
+The sign. Without children it shows the number, the tick or the cross. Pass an icon to show that instead.
 
 <PropsTable
   rows={[

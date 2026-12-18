@@ -19,9 +19,9 @@ const Tick = ({ index }: StepProps) => {
   const { title, x } = places.at(index) ?? { title: '', x: 0 };
   return (
     <>
-      <circle className="fill-primary/12" cx={x} cy={row} r="12" />
+      <circle className="fill-jade-600" cx={x} cy={row} r="12" />
       <path
-        className="stroke-primary"
+        className="stroke-white"
         d={`M${x - 4.5} ${row + 0.5}l3 3 6-6.5`}
         strokeLinecap="round"
         strokeWidth="1.8"
@@ -37,14 +37,14 @@ const Now = ({ index }: StepProps) => {
   const { title, x } = places.at(index) ?? { title: '', x: 0 };
   return (
     <>
-      <circle className="fill-primary" cx={x} cy={row} r="12" />
-      <Label
-        anchor="middle"
-        className="fill-primary-foreground font-semibold"
-        size={13}
-        x={x}
-        y={row}
-      >
+      <circle className="fill-black/10" cx={x} cy={row + 1} r="12.5" />
+      <circle
+        className="fill-background stroke-foreground/12 dark:fill-[color-mix(in_srgb,var(--background),var(--foreground)_22%)]"
+        cx={x}
+        cy={row}
+        r="11.5"
+      />
+      <Label anchor="middle" className="font-semibold" size={13} x={x} y={row}>
         {index + 1}
       </Label>
       <Label className="font-semibold" x={x + 20} y={row}>
@@ -58,7 +58,6 @@ const Later = ({ index }: StepProps) => {
   const { title, x } = places.at(index) ?? { title: '', x: 0 };
   return (
     <>
-      <circle className="fill-background stroke-foreground/18" cx={x} cy={row} r="11.5" />
       <Quiet anchor="middle" className="font-semibold" size={13} x={x} y={row}>
         {index + 1}
       </Quiet>
@@ -71,7 +70,7 @@ const Later = ({ index }: StepProps) => {
 
 const Line = ({ from, isFull = false }: { from: number; isFull?: boolean }) => (
   <path
-    className={isFull ? 'stroke-primary/40' : 'stroke-foreground/14'}
+    className={isFull ? 'stroke-jade-600' : 'stroke-foreground/14'}
     d={`M${from} ${row}h22`}
     strokeLinecap="round"
     strokeWidth="1.5"
