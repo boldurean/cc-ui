@@ -55,5 +55,5 @@ jobs:
       - name: Build the site
         run: pnpm exec cf build
       # Every scene, from 320 to 2560 px, in the Chrome the runner already has.
-      - name: No scene sticks out of its card
+      - name: No scene sticks out of its card, no focus ring is cut off
         run: pnpm scene-widths

@@ -1,5 +1,6 @@
 // Opens every scene at every width, from a small phone to a large screen, and fails when words or
-// controls stick out of their card. CI runs it on each pull request.
+// controls stick out of their card. On a large screen and on a phone it also puts the focus on every
+// control, and fails when its ring is cut off or missing. CI runs it on each pull request.
 //
 //   pnpm build && pnpm scene-widths            every component, on the site you just built
 //   pnpm scene-widths dialog table             only these
@@ -12,8 +13,10 @@ import { readdirSync } from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
 import { brokenScenes } from './scene-widths/broken-scenes.js';
+import { hiddenFocus } from './scene-widths/hidden-focus.js';
 
 const widths = [320, 360, 390, 430, 600, 768, 834, 1024, 1152, 1280, 1440, 1728, 1920, 2560];
+const focusWidths = [1440, 390];
 // Tall enough for a whole page, because a window loads its dialog only when it comes near.
 const height = 14_000;
 const pagesAtOnce = 4;
@@ -75,6 +78,37 @@ const faultsAt = async (page, count) => {
 const inTurn = (items, work) =>
   items.reduce(async (done, item) => [...(await done), await work(item)], Promise.resolve([]));
 
+// The scenes of Dialog stand in windows of their own, so every frame of the page gets the check.
+const focusFaultsIn = async (frame) => {
+  const isPage = frame.parentFrame() === null;
+  const { count, faults } = await frame.evaluate(
+    hiddenFocus,
+    isPage ? '[data-slot=preview]' : '[role=dialog], [role=alertdialog]'
+  );
+  const words = faults.map(
+    ({ fault, name, scene }) => `${scene || 'a window'}: focus on "${name}", ${fault}`
+  );
+  return { count, faults: words };
+};
+
+const checkFocus = async (page, component) => {
+  // Rings show for people on a keyboard, so the page has to see a key first.
+  await page.keyboard.press('Tab');
+  const answers = await inTurn(focusWidths, async (width) => {
+    await page.setViewportSize({ width, height });
+    await wait(1000);
+    const found = await inTurn(page.frames(), focusFaultsIn);
+    return {
+      count: found.reduce((sum, { count }) => sum + count, 0),
+      faults: found.flatMap(({ faults }) => faults).map((fault) => ({ component, fault, width })),
+    };
+  });
+  return {
+    controls: answers.reduce((sum, { count }) => sum + count, 0),
+    faults: answers.flatMap(({ faults }) => faults),
+  };
+};
+
 // Runs in the browser. A scene is there once its example shows, or once the dialog in its window is
 // open. The page of Dialog has nineteen windows, each a page of its own.
 const everySceneIsThere = () => {
@@ -106,8 +140,9 @@ const checkComponent = async (browser, url, component) => {
     const faults = await faultsAt(page, count);
     return faults.map((fault) => ({ component, fault, width }));
   });
+  const focus = await checkFocus(page, component);
   await page.close();
-  return { count, faults: answers.flat() };
+  return { controls: focus.controls, count, faults: [...answers.flat(), ...focus.faults] };
 };
 
 // Each worker takes every fourth component, so the pages load side by side.
@@ -132,10 +167,13 @@ const run = async () => {
   const browser = await chromium.launch(chrome);
   const answers = await checkAll(browser, server.url).finally(() => browser.close());
   const count = answers.reduce((sum, answer) => sum + answer.count, 0);
+  const controls = answers.reduce((sum, answer) => sum + answer.controls, 0);
   const faults = answers.flatMap((answer) => answer.faults);
   if (count === 0) throw new Error('found no scenes to check');
   if (faults.length > 0) throw new Error(`these scenes break:\n${report(faults)}`);
-  process.stdout.write(`${count} scenes hold at ${widths.length} widths\n`);
+  process.stdout.write(
+    `${count} scenes hold at ${widths.length} widths, ${controls} controls show their focus\n`
+  );
 };
 
 await run()

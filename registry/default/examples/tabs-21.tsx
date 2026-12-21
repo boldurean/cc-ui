@@ -151,7 +151,7 @@ export function Tabs21() {
           defaultValue="Language"
           orientation={isPhone ? 'horizontal' : 'vertical'}
         >
-          <div className="max-sm:border-b max-sm:px-1 sm:w-34 sm:shrink-0 sm:border-e sm:py-3">
+          <div className="max-sm:border-b max-sm:px-1 max-sm:pt-1 sm:w-34 sm:shrink-0 sm:border-e sm:py-3">
             <TabsList
               aria-label="Settings"
               className={listClassName}

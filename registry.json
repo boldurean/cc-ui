@@ -428,6 +428,18 @@
       ]
     },
     {
+      "name": "focus-lib",
+      "type": "registry:lib",
+      "title": "Focus in a scrolling box",
+      "description": "Moves the whole of a control into view when people come to it with the keys.",
+      "files": [
+        {
+          "path": "registry/default/lib/focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "rich-text-lib",
       "type": "registry:lib",
       "title": "Rich text rules",
@@ -1181,7 +1193,10 @@
       "title": "Scroll Area",
       "description": "A scroll area lets content scroll inside a fixed space, with a thin scrollbar that shows only while people use it.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/focus-lib.json"
+      ],
       "files": [
         {
           "path": "registry/default/ui/scroll-area.tsx",
@@ -1360,7 +1375,10 @@
       "title": "Table",
       "description": "A table lines up records in rows and columns, so people can scan and compare them.",
       "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/focus-lib.json"
+      ],
       "files": [
         {
           "path": "registry/default/ui/table.tsx",
@@ -1377,7 +1395,8 @@
       "dependencies": ["@base-ui/react", "cn"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
-        "https://cc-ui.dev/r/segmented-control.json"
+        "https://cc-ui.dev/r/segmented-control.json",
+        "https://cc-ui.dev/r/focus-lib.json"
       ],
       "files": [
         {

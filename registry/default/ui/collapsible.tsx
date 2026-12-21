@@ -21,6 +21,8 @@ export function CollapsibleTrigger({
   );
 }
 
+// It cuts 4 px outside its box, so the ring of a control at its edge stays whole. While it opens and
+// closes it cuts right at the edge.
 export function CollapsiblePanel({
   className,
   ...props
@@ -28,7 +30,7 @@ export function CollapsiblePanel({
   return (
     <CollapsiblePrimitive.Panel
       className={cn(
-        'h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0',
+        'h-(--collapsible-panel-height) flow-root min-w-0 [clip-path:inset(--spacing(-1))] transition-[height,clip-path] duration-200 data-ending-style:h-0 data-starting-style:h-0 data-ending-style:overflow-hidden data-ending-style:[clip-path:inset(0)] data-starting-style:[clip-path:inset(0)]',
         className
       )}
       data-slot="collapsible-panel"

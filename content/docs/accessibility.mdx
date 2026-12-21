@@ -12,7 +12,7 @@ Every CC UI part is built on Base UI, so roles, keys and focus come with it. Som
 ## What the parts do for you
 
 - **Keyboard.** Every control works with Tab, Enter, Space and the arrow keys. Menus, tabs and toolbars take one Tab stop and move with the arrows inside.
-- **Focus.** Buttons and other controls draw a 2 px Azure ring with a 1 px gap when the keyboard reaches them, never when people press them with a mouse or a finger. A field turns its edge Azure while people type in it.
+- **Focus.** Buttons and other controls draw a 2 px Azure ring with a 1 px gap when the keyboard reaches them, never when people press them with a mouse or a finger. A field turns its edge Azure while people type in it. A control that is half out of view scrolls in, so people always see the whole ring.
 - **Overlays.** Dialogs, sheets and drawers keep focus inside, close with Escape and give focus back to the control that opened them.
 - **Touch.** Buttons, toggles, selects, checkboxes, radios, switches and slider thumbs grow an invisible area of at least 44 × 44 px on touch screens, so a thumb finds them the first time.
 - **Status.** The Paper Loader and toasts tell screen readers once, without moving focus.
@@ -31,6 +31,8 @@ Every CC UI part is built on Base UI, so roles, keys and focus come with it. Som
 **Keep the order on screen and in the code the same.** People who use Tab or a screen reader move in source order. Never reorder with CSS `order` or a positive `tabIndex`.
 
 **Let Enter send a form.** Give the main button `type="submit"`. A button renders `type="button"` unless you say so, and then neither Enter nor a press sends the form.
+
+**Leave the focus ring some room.** A box that scrolls or hides what sticks out of it cuts the ring off too, and people on a keyboard lose their place. Give the box 4 px of padding, or draw the ring inside the control with `focus-visible:ring-inset`.
 
 **Move focus only when people do.** When the focused row, tag or toast goes away, send focus to the next one, never to the top of the page.
 

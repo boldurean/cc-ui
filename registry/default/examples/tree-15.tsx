@@ -27,8 +27,9 @@ const NameField = ({ name, onDone }: NameFieldProps) => {
   return (
     <Input
       aria-label="Name of the folder"
+      autoComplete="off"
       autoFocus
-      className="-my-1 -ms-2 font-normal"
+      className="-my-1 -ms-0.5 font-normal *:data-[slot=input]:px-1"
       onBlur={done}
       onChange={({ target }) => setText(target.value)}
       onFocus={({ target }) => target.select()}

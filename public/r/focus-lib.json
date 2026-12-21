@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-lib",
+  "title": "Focus in a scrolling box",
+  "description": "Moves the whole of a control into view when people come to it with the keys.",
+  "files": [
+    {
+      "path": "registry/default/lib/focus.ts",
+      "content": "import type { FocusEvent } from 'react';\n\n/** For `onFocus` of a box that scrolls. A browser leaves a control where it is as long as a part of it\n *  is in view, so people would come to half a tab with half a ring. This moves the whole of it in.\n *  Under a press nothing moves, or the control would run away from the finger. */\nexport const bringIntoView = ({ currentTarget, target }: FocusEvent<HTMLElement>) => {\n  const isInside = target !== currentTarget && currentTarget.contains(target);\n  if (!isInside || !target.matches(':focus-visible') || target.matches(':active')) return;\n  target.scrollIntoView({ block: 'nearest', inline: 'nearest' });\n};\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

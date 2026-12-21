@@ -1,0 +1,12 @@
+{
+  "name": "focus-lib",
+  "type": "registry:lib",
+  "title": "Focus in a scrolling box",
+  "description": "Moves the whole of a control into view when people come to it with the keys.",
+  "files": [
+    {
+      "path": "registry/default/lib/focus.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

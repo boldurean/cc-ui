@@ -59,7 +59,7 @@ const LinkedTickets = ({ linked, onUnlink }: LinkedProps) => (
         <span className="min-w-0 flex-1 truncate text-muted-foreground">{ticket.title}</span>
         <Button
           aria-label={`Unlink ${ticket.id}`}
-          className="-my-1"
+          className="-my-1 focus-visible:ring-inset"
           onClick={() => onUnlink(ticket)}
           size="icon-sm"
           variant="ghost"
