@@ -117,7 +117,7 @@ export function Popover9() {
           </PopoverTrigger>
           <PopoverPopup
             align="end"
-            className="w-64 *:data-[slot=popover-viewport]:py-3 *:data-[slot=popover-viewport]:[--viewport-inline-padding:--spacing(3)]"
+            className="w-64 *:data-[slot=popover-viewport]:py-3 *:data-[slot=popover-viewport]:[--viewport-inline-padding:--spacing(3.5)]"
           >
             <FilterFields filters={filters} onChange={setFilters} />
             <p className="border-t pt-3 text-muted-foreground text-sm">{result}</p>

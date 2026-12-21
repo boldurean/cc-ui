@@ -4,7 +4,7 @@
   "title": "Table",
   "description": "A table lines up records in rows and columns, so people can scan and compare them.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/style", "@cc/focus-lib"],
   "files": [
     {
       "path": "registry/default/ui/table.tsx",

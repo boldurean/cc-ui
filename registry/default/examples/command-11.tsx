@@ -64,7 +64,7 @@ const EntryRow = ({ entry, onOpen }: { entry: Entry; onOpen: (entry: Entry) => v
 const ClearButton = ({ onClear }: { onClear: () => void }) => (
   <Button
     aria-label="Clear the recent list"
-    className="text-muted-foreground"
+    className="text-muted-foreground focus-visible:ring-inset"
     onClick={onClear}
     size="xs"
     variant="ghost"

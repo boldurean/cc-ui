@@ -2,6 +2,7 @@
 
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import type React from 'react';
+import { bringIntoView } from '@/registry/default/lib/focus';
 import { cn } from 'cn';
 
 export function ScrollArea({
@@ -36,15 +37,16 @@ export function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         className={cn(
-          'h-full rounded-[inherit] outline-none',
+          'h-full scroll-p-1 rounded-[inherit] outline-none',
           overscrollContain &&
             'data-has-overflow-y:overscroll-y-contain data-has-overflow-x:overscroll-x-contain',
           scrollFade &&
-            'mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))] mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))] [--fade-size:1.5rem]',
+            'scroll-p-6 mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))] mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))] [--fade-size:1.5rem]',
           scrollbarGutter && 'data-has-overflow-y:pe-2.5 data-has-overflow-x:pb-2.5',
           viewportClassName
         )}
         data-slot="scroll-area-viewport"
+        onFocus={bringIntoView}
         {...viewportRest}
       >
         <ScrollAreaPrimitive.Content

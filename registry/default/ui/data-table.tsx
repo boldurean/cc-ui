@@ -724,10 +724,12 @@ export const openColumn = <Row extends RowData>(nameOf: (record: Row) => string)
     ),
 });
 
-/** Keeps the first column in place while the others scroll. Give it to DataTableRows as className. */
+/** Keeps the first column in place while the others scroll. Give it to DataTableRows as className.
+ *  A control in another column stops 176 px before the edge, so the focus never goes under the first. */
 export const firstColumnStays =
-  '[&_:is(th,td):first-child]:sticky [&_:is(th,td):first-child]:start-0 [&_:is(th,td):first-child]:z-1 [&_:is(th,td):first-child]:bg-background [&_:is(th,td):first-child]:shadow-[1px_0_var(--border)]';
+  '[&_:is(th,td):first-child]:sticky [&_:is(th,td):first-child]:start-0 [&_:is(th,td):first-child]:z-1 [&_:is(th,td):first-child]:bg-background [&_:is(th,td):first-child]:shadow-[1px_0_var(--border)] [&_:is(th,td):not(:first-child)_*]:scroll-ms-44';
 
-/** Keeps the column names in place while the rows scroll below them, in a table with a height. */
+/** Keeps the column names in place while the rows scroll below them, in a table with a height. A
+ *  control in a row stops below them, so the focus never goes under the names. */
 export const headerStays =
-  '[&_th]:sticky [&_th]:top-0 [&_th]:z-1 [&_th]:bg-background [&_th]:shadow-[0_1px_var(--border)]';
+  '[&_th]:sticky [&_th]:top-0 [&_th]:z-1 [&_th]:bg-background [&_th]:shadow-[0_1px_var(--border)] [&_td_*]:scroll-mt-11';

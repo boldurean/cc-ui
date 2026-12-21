@@ -352,7 +352,12 @@ export function TreeItem({
             {icon}
           </span>
         )}
-        <span className="min-w-0 truncate" data-slot="tree-label" id={labelId}>
+        <span
+          // A long name ends in dots. A field in its place keeps its whole ring, and takes the row.
+          className="min-w-0 truncate has-[input]:flex-1 has-[input]:overflow-visible"
+          data-slot="tree-label"
+          id={labelId}
+        >
           {label}
         </span>
         {end !== undefined && (
@@ -366,7 +371,7 @@ export function TreeItem({
       </div>
       {isBranch && (
         <CollapsiblePrimitive.Panel
-          className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
+          className="h-(--collapsible-panel-height) flow-root min-w-0 [clip-path:inset(--spacing(-1))] transition-[height,clip-path] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 data-ending-style:overflow-hidden data-ending-style:[clip-path:inset(0)] data-starting-style:[clip-path:inset(0)] motion-reduce:transition-none"
           data-slot="tree-group"
           render={<ul />}
           // A list inside a tree is a group, and no tag of HTML says so.

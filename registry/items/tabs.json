@@ -4,7 +4,7 @@
   "title": "Tabs",
   "description": "Tabs split related content into panels and show one at a time, so people switch without leaving the page.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style", "@cc/segmented-control"],
+  "registryDependencies": ["@cc/style", "@cc/segmented-control", "@cc/focus-lib"],
   "files": [
     {
       "path": "registry/default/ui/tabs.tsx",

@@ -7,6 +7,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import type React from 'react';
+import { bringIntoView } from '@/registry/default/lib/focus';
 import { cn } from 'cn';
 
 export type TableVariant = 'default' | 'card';
@@ -33,9 +34,10 @@ export function Table({
         {...props}
       />
     ),
-    className: 'relative w-full overflow-x-auto',
+    className: 'relative w-full scroll-px-1 overflow-x-auto',
     'data-slot': 'table-container',
     'data-variant': variant,
+    onFocus: bringIntoView,
   };
 
   return useRender({

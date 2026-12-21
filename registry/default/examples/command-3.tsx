@@ -71,7 +71,7 @@ const PageRow = ({ page, onOpen }: PageRowProps) => (
 const ClearButton = ({ onClear }: { onClear: () => void }) => (
   <Button
     aria-label="Clear the last opened pages"
-    className="text-muted-foreground"
+    className="text-muted-foreground focus-visible:ring-inset"
     onClick={onClear}
     size="xs"
     variant="ghost"

@@ -3,6 +3,7 @@
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import * as React from 'react';
+import { bringIntoView } from '@/registry/default/lib/focus';
 import { cn } from 'cn';
 import {
   type SegmentedControlSize,
@@ -26,6 +27,11 @@ export function Tabs({ className, ...props }: TabsPrimitive.Root.Props): React.R
   );
 }
 
+// A press on a tab that is half out of view moves the whole of it in.
+const showWholeTab = ({ target }: React.MouseEvent<HTMLElement>) =>
+  target instanceof Element &&
+  target.closest('[role=tab]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
 // A row of tabs wider than its place scrolls sideways and fades at the edge that has more. It never
 // moves up and down. The padding keeps focus rings, the thumb's shadow and the underline inside the
 // scrolling box, and the margin takes that padding back.
@@ -35,7 +41,9 @@ const TabsScroller = ({ children }: { children: React.ReactNode }) => (
     data-slot="tabs-scroller"
   >
     <ScrollAreaPrimitive.Viewport
-      className="h-full p-1 [--fade-size:1.5rem] in-data-[orientation=horizontal]:overflow-y-hidden! mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))]"
+      className="h-full scroll-p-1 p-1 [--fade-size:1.5rem] in-data-[orientation=horizontal]:scroll-px-6 in-data-[orientation=horizontal]:overflow-y-hidden! mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))] mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))]"
+      onClick={showWholeTab}
+      onFocus={bringIntoView}
       tabIndex={-1}
     >
       {children}

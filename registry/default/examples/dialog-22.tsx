@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode, useState } from 'react';
+import { bringIntoView } from '@/registry/default/lib/focus';
 import { Button } from '@/registry/default/ui/button';
 import {
   Dialog,
@@ -204,7 +205,8 @@ const SectionList = () => (
     <p className="px-6 pt-4 pb-2 font-medium text-sm sm:px-3 sm:pt-5 sm:pb-3.5">Settings</p>
     <TabsPrimitive.List
       aria-label="Settings"
-      className="flex gap-0.5 max-sm:overflow-x-auto max-sm:px-3 max-sm:pt-1 max-sm:pb-3 sm:flex-col"
+      className="flex gap-0.5 max-sm:scroll-px-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pt-1 max-sm:pb-3 sm:flex-col"
+      onFocus={bringIntoView}
     >
       {Object.entries(sections).map(([id, { name }]) => (
         <TabsPrimitive.Tab
