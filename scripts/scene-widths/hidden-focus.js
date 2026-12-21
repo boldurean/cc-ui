@@ -141,9 +141,16 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
   const isSolid = (element) =>
     !/rgba\(.*, 0(\.\d+)?\)|transparent|\/ 0/.test(styleOf(element).backgroundColor);
 
+  // On a touch screen a small button answers in a wider zone than it paints. Only the paint covers.
+  const holds = (element, x, y) => {
+    const { bottom, left, right, top } = element.getBoundingClientRect();
+    return x >= left && x <= right && y >= top && y <= bottom;
+  };
+
   const coveredBy = (element, reach) => {
     const { bottom, left, right, top } = element.getBoundingClientRect();
-    const [x, y, out] = [(left + right) / 2, (top + bottom) / 2, reach / 2];
+    // Half a px inside the outer edge of the ring, so a neighbor that covers only a part counts too.
+    const [x, y, out] = [(left + right) / 2, (top + bottom) / 2, Math.max(reach - 0.5, 0.5)];
     const spots = {
       bottom: [x, bottom + out],
       left: [left - out, y],
@@ -151,8 +158,10 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
       top: [x, top - out],
     };
     return Object.entries(spots).flatMap(([side, [atX, atY]]) => {
-      const other = element.ownerDocument.elementFromPoint(atX, atY);
-      const isFree = other === null || other.contains(element) || element.contains(other);
+      const other = element.ownerDocument
+        .elementsFromPoint(atX, atY)
+        .find((there) => holds(there, atX, atY));
+      const isFree = !other || other.contains(element) || element.contains(other);
       return !isFree && isSolid(other) && isOver(other, element)
         ? [`${side} under ${other.dataset.slot ?? other.tagName.toLowerCase()}`]
         : [];

@@ -48,7 +48,7 @@ const Bar = ({ rack }: { rack: Rack }) => (
     {kinds.map(({ color, id, name }) => (
       <TooltipTrigger
         aria-label={`${rack.name}: ${name} ${rack[id]}U`}
-        className="group/part flex h-6 min-w-0 cursor-default items-center outline-none"
+        className="group/part relative flex h-6 min-w-0 cursor-default items-center outline-none focus-visible:z-10"
         handle={partTooltip}
         key={id}
         payload={{ name, units: rack[id] }}
