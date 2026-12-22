@@ -86,6 +86,18 @@ How many are left after each step.
 
 <Example name="bar-chart-10" />
 
+### Back to back
+
+For two groups and the same steps. Both grow away from the middle, so the shape says when one of them is stronger.
+
+<Example name="bar-chart-23" />
+
+### Against a goal
+
+The pale bar is all there is, the black line is the goal. A bar that ends before it is orange.
+
+<Example name="bar-chart-24" />
+
 ### Another order
 
 When the numbers change, each bar goes to its new place. People can follow one of them with their eyes, and see who moved up.
@@ -108,7 +120,7 @@ npx shadcn@latest add https://cc-ui.dev/r/charts.json
 
 ## Usage
 
-`barY` stands, `barX` lies. `layout` puts parts next to each other with `group()` or on top of each other with `stack()`. The lollipop and the two dots are a `link` with a `dot`.
+`barY` stands, `barX` lies. `layout` puts parts next to each other with `group()` or on top of each other with `stack()`. The lollipop and the two dots are a `link` with a `dot`. For back to back, one group counts below zero, and the axis writes its numbers without the minus. The goal is a `tickX` over the bar.
 
 ## Resources
 

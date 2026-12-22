@@ -56,6 +56,18 @@ A dashed line for the limit, and a word at the point where it went wrong.
 
 <Example name="line-chart-5" />
 
+### Who leads
+
+For places instead of amounts. The first place stands at the top, and one line has color.
+
+<Example name="line-chart-19" />
+
+### What comes next
+
+The dashed line goes on as before. The space around it grows, because nobody knows May as well as January.
+
+<Example name="line-chart-20" />
+
 ### One site after the other
 
 The line turns into the next one, so people see where it goes up and where it goes down. The axis stays the same for all sites.
@@ -84,7 +96,7 @@ npx shadcn@latest add https://cc-ui.dev/r/charts.json
 
 ## Usage
 
-`lineY` draws the line. `crosshair` adds the thin line under the pointer, and `differenceY` fills the space between two lines.
+`lineY` draws the line. `crosshair` adds the thin line under the pointer, and `differenceY` fills the space between two lines. For places, turn the domain of the axis around, `[4, 1]`, and the first one stands at the top. For what comes next, `areaY` with `y1` and `y2` fills the space between the lowest and the highest guess.
 
 ## Resources
 

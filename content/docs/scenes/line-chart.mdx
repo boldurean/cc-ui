@@ -5,6 +5,8 @@ description: Line chart at work, in small pieces of real screens that are ready 
 
 <Scenes>
 
+<Task title="Compare" about="Against last week, last year, a goal or the others">
+
 <Scene name="line-chart-6">
 
 ### This week and last week
@@ -13,11 +15,47 @@ The dashed gray line is last week. The big number says it all, and the line show
 
 </Scene>
 
+<Scene name="line-chart-13">
+
+### Better, step by step
+
+`curveStepAfter` from `d3-shape` draws steps, because the number stays the same all day. `ruleY` is the goal.
+
+</Scene>
+
+<Scene name="line-chart-16" wide>
+
+### This year and last year
+
+The name of a year stands at the end of its line, so the chart needs no legend.
+
+</Scene>
+
+<Scene name="line-chart-9" wide>
+
+### Bring one to the front
+
+Four sites, but only the picked one has color. The others stay as gray lines behind it.
+
+</Scene>
+
+</Task>
+
+<Task title="Look back" about="What happened, and when">
+
 <Scene name="line-chart-8">
 
 ### Over the limit
 
 `ruleY` draws the limit. The [badge](/docs/badge) says how warm it is now, and the button asks for help.
+
+</Scene>
+
+<Scene name="line-chart-21">
+
+### Who leads now
+
+Each line is a topic, and the first place stands at the top. Only the topic of the title has color.
 
 </Scene>
 
@@ -29,12 +67,58 @@ A [segmented control](/docs/segmented-control) goes from a day to a week or a mo
 
 </Scene>
 
-<Scene name="line-chart-9" wide>
+<Scene name="line-chart-17" wide>
 
-### Bring one to the front
+### What an update did
 
-Four sites, but only the picked one has color. The others stay as gray lines behind it.
+`ruleX` marks the minute of the update. The two numbers next to the chart say how much it helped.
 
 </Scene>
+
+<Scene name="line-chart-18" wide>
+
+### Nights without a backup
+
+A failed night has no number, so the line stays open there. An orange dot says why.
+
+</Scene>
+
+</Task>
+
+<Task title="Look ahead" about="When it is done, empty or full">
+
+<Scene name="line-chart-12">
+
+### How long the battery lasts
+
+The solid line is what was measured. The dashed one is what comes, if nothing changes.
+
+</Scene>
+
+<Scene name="line-chart-15">
+
+### Until when it works
+
+The area says how much is left. It ends where the measured part ends.
+
+</Scene>
+
+<Scene name="line-chart-22" wide>
+
+### When the storage is full
+
+The space around the dashed line grows, because the future gets less sure. The day stands next to it in big letters.
+
+</Scene>
+
+<Scene name="line-chart-14" wide>
+
+### Done in time
+
+The gray line is the plan. While the strong line stays below it, there is time to spare.
+
+</Scene>
+
+</Task>
 
 </Scenes>
