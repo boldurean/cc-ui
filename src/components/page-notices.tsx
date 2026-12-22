@@ -1,7 +1,7 @@
-import { type ErrorComponentProps, Link } from '@tanstack/react-router';
-import { type ReactNode, useEffect } from 'react';
+import { type ErrorComponentProps, Link, useHydrated } from '@tanstack/react-router';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Brand } from '@/components/docs/brand';
-import { isMissingFile, loadNewBuild } from '@/lib/new-build';
+import { isMissingFile, isNoAnswer, loadNewBuild } from '@/lib/new-build';
 import { Button, buttonVariants } from '@/registry/default/ui/button';
 import { useLoaderVisible } from '@/registry/default/ui/loader';
 
@@ -34,11 +34,19 @@ export const NotFound = () => (
   </Notice>
 );
 
-// The first try comes at once, so the words show only when it takes longer.
-const NewVersion = () => {
-  useEffect(() => void loadNewBuild(window.location.href), []);
+const DidNotLoad = () => (
+  <Notice
+    title="This page did not load"
+    text="Check your connection and load it again. If it still does not work, open another page."
+  >
+    <Button onClick={reload}>Load it again</Button>
+    <OpenDocs />
+  </Notice>
+);
 
-  return useLoaderVisible(true) ? (
+// The first try comes at once, so the words show only when it takes longer.
+const Loading = () =>
+  useLoaderVisible(true) ? (
     <Notice
       title="Getting the new version"
       text="The site was updated a moment ago. This page loads again by itself in a few seconds."
@@ -48,22 +56,31 @@ const NewVersion = () => {
       </Button>
     </Notice>
   ) : null;
+
+const NewVersion = () => {
+  useEffect(() => void loadNewBuild(window.location.href), []);
+
+  return <Loading />;
 };
 
-/** Stands in place of a page that broke. When only a file of another release is gone, it loads the
- *  page again. */
-export const PageError = ({ error }: ErrorComponentProps) =>
-  isMissingFile(error) && navigator.onLine ? (
-    <NewVersion />
-  ) : (
-    <Notice
-      title="This page did not load"
-      text="Check your connection and load it again. If it still does not work, open another page."
-    >
-      <Button onClick={reload}>Load it again</Button>
-      <OpenDocs />
-    </Notice>
-  );
+// A page that was open before a release can get an answer it does not understand, such as the name of
+// a page that is new. The server knows both, so the page people clicked on is loaded whole, once. When
+// it breaks again it is truly broken. A page that came broken from the server says so at once.
+const LoadedOnce = () => {
+  const isClick = useHydrated();
+  // Asked while it draws, as the answer says what to draw. Asking twice still loads the page once.
+  const [isLoading] = useState(() => isClick && loadNewBuild(window.location.href, 1));
+
+  return isLoading ? <Loading /> : <DidNotLoad />;
+};
+
+/** Stands in place of a page that broke. When that comes from another release, it loads the page
+ *  again. */
+export const PageError = ({ error }: ErrorComponentProps) => {
+  if (isNoAnswer(error)) return <DidNotLoad />;
+  if (isMissingFile(error) && navigator.onLine) return <NewVersion />;
+  return <LoadedOnce />;
+};
 
 /** The same for a part that people open on the page, such as the search. The page stays. */
 export const PartError = ({ error }: ErrorComponentProps) => {
