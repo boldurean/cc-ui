@@ -34,8 +34,7 @@ const definition = defineChart({
     },
     y: { scale: () => scaleBand<string>().padding(0.5) },
   },
-  focus: 'group-y',
-  focusRing: false,
+  focus: 'nearest-y',
   tooltip: {
     use: tooltip,
     items: [

@@ -30,14 +30,14 @@ const definition = defineChart({
       fillOpacity: 0.24,
       stroke: 'var(--chart-petrol)',
       comparisonStroke: 'var(--chart-gray)',
-      comparisonStrokeDasharray: '4 3',
+      comparisonStrokeDasharray: '4 6',
     }),
   ],
   scales: {
     x: { scale: scaleUtc },
     y: { scale: scaleLinear().domain([80, 180]), grid: true, axis: { ticks: { count: 4 } } },
   },
-  focus: 'nearest-x',
+  focus: 'group-x',
   tooltip: {
     use: tooltip,
     items: [

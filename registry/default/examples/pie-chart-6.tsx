@@ -12,7 +12,17 @@ const laptops = [
 ];
 
 const definition = defineChart({
-  marks: [waffleY(laptops, { y: 'share', color: 'state', columns: 20, gap: 3, radius: 3 })],
+  marks: [
+    waffleY(laptops, {
+      y: 'share',
+      color: 'state',
+      key: 'state',
+      columns: 20,
+      gap: 3,
+      radius: 3,
+      states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
+    }),
+  ],
   scales: { x: null, y: null },
   color: { legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }) },
   focusRing: false,

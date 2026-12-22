@@ -37,6 +37,11 @@ const definition = defineChart({
       guides: [
         radialGrid({
           values: [5, 10, 15, 20, 25],
+          labels: true,
+          labelDx: 4,
+          labelFill: 'var(--muted-foreground)',
+          labelFontSize: 11,
+          format: (value) => `${value} m`,
           stroke: 'var(--border)',
           strokeOpacity: 1,
         }),

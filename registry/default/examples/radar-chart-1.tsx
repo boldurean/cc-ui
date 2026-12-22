@@ -1,15 +1,9 @@
 import { colorLegend, colorLegendItems, defineChart } from '@tanstack/charts';
-import {
-  angleGrid,
-  focusGroupAngle,
-  polar,
-  radialArea,
-  radialGrid,
-  radialLine,
-} from '@tanstack/charts/polar';
+import { angleGrid, focusGroupAngle, polar, radialArea, radialGrid } from '@tanstack/charts/polar';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scalePoint } from '@tanstack/charts/scales/point';
 import { tooltip } from '@tanstack/charts/tooltip';
+import { curveLinearClosed } from 'd3-shape';
 import { Chart } from '@/registry/default/ui/charts';
 
 const topics = ['Speed', 'Battery', 'Screen', 'Weight', 'Price', 'Repair'];
@@ -17,13 +11,8 @@ const scores = {
   'Model A': [8, 6, 9, 5, 4, 7],
   'Model B': [6, 9, 7, 8, 8, 5],
 };
-// The first point comes once more at the end, so the shape closes.
 const points = Object.entries(scores).flatMap(([model, values]) =>
-  [...topics, 'Speed'].map((topic, index) => ({
-    model,
-    topic,
-    score: values.at(index % topics.length) ?? 0,
-  }))
+  values.map((score, index) => ({ model, score, topic: topics.at(index) ?? '' }))
 );
 
 const definition = defineChart({
@@ -44,8 +33,16 @@ const definition = defineChart({
         angleGrid({ labels: true, stroke: 'var(--border)', strokeOpacity: 1 }),
       ],
       marks: [
-        radialArea(points, { angle: 'topic', radius: 'score', color: 'model', fillOpacity: 0.12 }),
-        radialLine(points, { angle: 'topic', radius: 'score', color: 'model', strokeWidth: 2 }),
+        radialArea(points, {
+          angle: 'topic',
+          radius: 'score',
+          color: 'model',
+          curve: curveLinearClosed,
+          fillOpacity: 0.12,
+          stroke: ({ model }) =>
+            model === 'Model A' ? 'var(--chart-petrol)' : 'var(--chart-orange)',
+          strokeWidth: 2,
+        }),
       ],
     }),
   ],

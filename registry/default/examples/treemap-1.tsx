@@ -30,6 +30,7 @@ const definition = defineChart({
       labelFontWeight: 500,
       inset: 1,
       radius: 4,
+      states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
     }),
   ],
   scales: { x: null, y: null },

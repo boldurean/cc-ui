@@ -3,39 +3,44 @@ import { decorative } from '@tanstack/charts/mark/decorative';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
+import { waterfall } from '@tanstack/charts/transform/waterfall';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Each bar starts where the one before it ends. The first and the last stand on the ground.
-const steps = [
-  { step: 'In January', from: 0, to: 320, kind: 'total' },
-  { step: 'Bought', from: 320, to: 464, kind: 'more' },
-  { step: 'Repaired', from: 464, to: 502, kind: 'more' },
-  { step: 'Broken', from: 502, to: 441, kind: 'less' },
-  { step: 'Sold', from: 441, to: 386, kind: 'less' },
-  { step: 'In December', from: 0, to: 386, kind: 'total' },
+const moves = [
+  { step: 'In January', laptops: 320 },
+  { step: 'Bought', laptops: 144 },
+  { step: 'Repaired', laptops: 38 },
+  { step: 'Broken', laptops: -61 },
+  { step: 'Sold', laptops: -55 },
 ];
+// Each bar starts where the one before it ends. The first and the last stand on the ground.
+const steps = waterfall(moves, { value: 'laptops', total: true }).map((row) =>
+  row.kind === 'total'
+    ? { ...row, step: 'In December' }
+    : { ...row, kind: row.start === 0 ? ('total' as const) : row.kind }
+);
 const colors = {
   total: 'var(--chart-petrol)',
-  more: 'var(--chart-teal)',
-  less: 'var(--chart-orange)',
+  increase: 'var(--chart-teal)',
+  decrease: 'var(--chart-orange)',
 };
-const change = ({ from, to, kind }: (typeof steps)[number]) =>
-  kind === 'total' ? `${to}` : `${to > from ? '+' : '−'}${Math.abs(to - from)}`;
+const signs = { total: '', increase: '+', decrease: '−' };
+const change = ({ delta, kind }: (typeof steps)[number]) => `${signs[kind]}${Math.abs(delta)}`;
 
 const definition = defineChart({
   marks: [
     barY(steps, {
       x: 'step',
-      y1: 'from',
-      y2: 'to',
-      fill: ({ kind }) => colors[kind as keyof typeof colors],
+      y1: 'start',
+      y2: 'end',
+      fill: ({ kind }) => colors[kind],
       maxThickness: 40,
       radius: 3,
     }),
     decorative(
       text(steps, {
         x: 'step',
-        y: ({ from, to }) => Math.max(from, to),
+        y: ({ start, end }) => Math.max(start, end),
         text: change,
         dy: -12,
         fontSize: 12,

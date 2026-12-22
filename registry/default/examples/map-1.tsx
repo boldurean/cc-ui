@@ -22,9 +22,9 @@ const rooms = [
     coordinates: [
       [
         [left, top],
-        [right, top],
-        [right, bottom],
         [left, bottom],
+        [right, bottom],
+        [right, top],
         [left, top],
       ],
     ],
@@ -37,6 +37,7 @@ const definition = defineChart({
       projection: { type: geoIdentity, fit: 'data', inset: 4 },
       key: ({ properties }) => properties.room,
       color: ({ properties }) => properties.use,
+      states: [{ when: { focus: 'primary' }, style: { stroke: 'var(--ring)', strokeWidth: 2 } }],
     }),
   ],
   scales: { x: null, y: null },

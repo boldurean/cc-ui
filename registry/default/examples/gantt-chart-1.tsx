@@ -1,5 +1,4 @@
 import { colorLegend, colorLegendItems, defineChart, rect, ruleX } from '@tanstack/charts';
-import { decorative } from '@tanstack/charts/mark/decorative';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import { tooltip } from '@tanstack/charts/tooltip';
@@ -28,7 +27,7 @@ const definition = defineChart({
       inset: 0,
       radius: 4,
     }),
-    decorative(ruleX([day('11-27')], { stroke: 'var(--foreground)', strokeDasharray: '3 3' })),
+    ruleX([day('11-27')], { stroke: 'var(--foreground)', strokeDasharray: '3 3' }),
   ],
   scales: {
     x: {
@@ -54,6 +53,7 @@ const definition = defineChart({
     use: tooltip,
     items: [
       { field: 'task', label: 'Task' },
+      { field: 'state', label: 'State' },
       { id: 'start', label: 'Start', text: ({ datum }) => short.format(datum.start) },
       { id: 'end', label: 'End', text: ({ datum }) => short.format(datum.end) },
     ],

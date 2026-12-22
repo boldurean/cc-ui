@@ -1,4 +1,4 @@
-import { barY, colorLegend, colorLegendItems, defineChart, stack } from '@tanstack/charts';
+import { barY, colorLegend, colorLegendItems, defineChart } from '@tanstack/charts';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
@@ -20,7 +20,6 @@ const definition = defineChart({
       x: 'week',
       y: 'parts',
       color: 'move',
-      layout: stack(),
       maxThickness: 32,
       radius: { end: 4 },
       stroke: 'var(--background)',

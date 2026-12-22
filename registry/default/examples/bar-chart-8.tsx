@@ -25,11 +25,12 @@ const definition = defineChart({
         x2: 'after',
         y1: 'task',
         y2: 'task',
+        key: 'task',
         stroke: 'var(--chart-soft)',
         strokeWidth: 3,
       })
     ),
-    dot(ends, { x: 'hours', y: 'task', color: 'year', r: 5 }),
+    dot(ends, { x: 'hours', y: 'task', z: 'year', color: 'year', key: 'task', r: 5 }),
   ],
   scales: {
     x: {
@@ -44,12 +45,12 @@ const definition = defineChart({
     range: ['var(--chart-gray)', 'var(--chart-petrol)'],
     legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }),
   },
+  focus: 'group-y',
   tooltip: {
     use: tooltip,
     items: [
-      { field: 'task', label: 'Task' },
-      { field: 'year', label: 'Year' },
-      { channel: 'x', label: 'Time', text: ({ xValue }) => `${xValue} h` },
+      { channel: 'y', label: 'Task' },
+      { channel: 'x', text: ({ xValue }) => `${xValue} h` },
     ],
   },
 });

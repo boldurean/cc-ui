@@ -39,6 +39,7 @@ const definition = defineChart({
       inset: 1.5,
       radius: 3,
       color: 'level',
+      states: [{ when: { focus: 'primary' }, style: { stroke: 'var(--ring)', strokeWidth: 2 } }],
     }),
   ],
   scales: {

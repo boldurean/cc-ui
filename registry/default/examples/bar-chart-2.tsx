@@ -21,6 +21,7 @@ const definition = defineChart({
         x: 'tickets',
         y: 'reason',
         text: 'tickets',
+        key: 'reason',
         anchor: 'start',
         dx: 8,
         fontSize: 12,

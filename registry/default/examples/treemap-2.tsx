@@ -43,7 +43,6 @@ const definition = defineChart({
       placement: 'bottom',
     }),
   },
-  focusRing: false,
   tooltip: {
     use: tooltip,
     items: [

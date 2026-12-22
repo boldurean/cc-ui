@@ -1,5 +1,4 @@
 import { barX, colorLegend, colorLegendItems, defineChart, ruleX, stack } from '@tanstack/charts';
-import { decorative } from '@tanstack/charts/mark/decorative';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
@@ -36,7 +35,7 @@ const definition = defineChart({
       stroke: 'var(--background)',
       strokeWidth: 1,
     }),
-    decorative(ruleX([0], { stroke: 'var(--border)' })),
+    ruleX([0], { stroke: 'var(--border)' }),
   ],
   scales: {
     x: { scale: scaleLinear, axis: { ticks: { format: (value) => `${Math.abs(value)}%` } } },
@@ -47,12 +46,13 @@ const definition = defineChart({
     range: colors,
     legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }),
   },
+  focus: 'group-y',
   focusRing: false,
   tooltip: {
     use: tooltip,
     items: [
-      { field: 'topic', label: 'Topic' },
-      { id: 'share', label: 'Share', text: ({ datum }) => `${datum.share}%` },
+      { channel: 'y', label: 'Topic' },
+      { channel: 'x', text: ({ datum }) => `${datum.share}%` },
     ],
   },
 });

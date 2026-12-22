@@ -34,7 +34,6 @@ const definition = defineChart({
       linearRegressionY(servers, {
         x: 'load',
         y: 'heat',
-        ci: 0.95,
         stroke: 'var(--chart-orange)',
         strokeWidth: 2,
         fill: 'var(--chart-orange)',

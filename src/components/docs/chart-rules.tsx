@@ -47,11 +47,11 @@ export const WholeBars = () => (
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const load = {
-  Dublin: [42, 51, 48, 63, 71],
-  Leeds: [55, 47, 60, 52, 58],
-  Cork: [38, 56, 41, 59, 49],
-  York: [61, 44, 53, 46, 64],
-  Galway: [47, 62, 57, 40, 53],
+  'RK-01': [42, 51, 48, 63, 71],
+  'RK-02': [55, 47, 60, 52, 58],
+  'RK-03': [38, 56, 41, 59, 49],
+  'RK-04': [61, 44, 53, 46, 64],
+  'RK-05': [47, 62, 57, 40, 53],
 };
 const points = Object.entries(load).flatMap(([site, shares]) =>
   shares.map((share, index) => ({ site, share, day: days.at(index) ?? '' }))
@@ -68,11 +68,11 @@ const manyLines = defineChart({
 const oneLine = defineChart({
   marks: [
     lineY(
-      points.filter(({ site }) => site !== 'Dublin'),
+      points.filter(({ site }) => site !== 'RK-01'),
       { x: 'day', y: 'share', z: 'site', stroke: 'var(--chart-gray)', strokeOpacity: 0.4 }
     ),
     lineY(
-      points.filter(({ site }) => site === 'Dublin'),
+      points.filter(({ site }) => site === 'RK-01'),
       { x: 'day', y: 'share', stroke: 'var(--chart-petrol)', strokeWidth: 2.5 }
     ),
   ],

@@ -1,8 +1,9 @@
-import { defineChart, normalize } from '@tanstack/charts';
-import { violinY } from '@tanstack/charts/violin';
+import { defineChart, dot, groupBy, median, normalize } from '@tanstack/charts';
+import { decorative } from '@tanstack/charts/mark/decorative';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
+import { violinY } from '@tanstack/charts/violin';
 import { Chart } from '@/registry/default/ui/charts';
 
 const hours = {
@@ -25,18 +26,26 @@ const shapes = normalize(
   ),
   { value: 'tickets', by: 'topic', basis: 'max', as: 'width' }
 );
+// Half of the tickets are closed before this point, half after it.
+const middles = groupBy(
+  Object.entries(hours).flatMap(([topic, values]) => values.map((spent) => ({ topic, spent }))),
+  { by: 'topic', outputs: { middle: { value: 'spent', reduce: median } } }
+);
 
 const definition = defineChart({
   marks: [
-    violinY(shapes, {
-      x: 'topic',
-      y: 'hour',
-      width: 'width',
-      span: 0.7,
-      fill: 'var(--chart-soft)',
-      stroke: 'var(--chart-petrol)',
-      strokeWidth: 1.5,
-    }),
+    decorative(
+      violinY(shapes, {
+        x: 'topic',
+        y: 'hour',
+        width: 'width',
+        span: 0.7,
+        fill: 'var(--chart-soft)',
+        stroke: 'var(--chart-petrol)',
+        strokeWidth: 1.5,
+      })
+    ),
+    dot(middles, { x: 'topic', y: 'middle', key: 'topic', r: 4 }),
   ],
   scales: {
     x: { scale: scaleBand },
@@ -46,10 +55,13 @@ const definition = defineChart({
       axis: { ticks: { count: 5, format: (value) => `${value} h` } },
     },
   },
-  focusRing: false,
+  focus: 'nearest-x',
   tooltip: {
     use: tooltip,
-    items: [{ field: 'hour', label: 'Hours' }],
+    items: [
+      { field: 'topic', label: 'Topic' },
+      { id: 'middle', label: 'Middle', text: ({ datum }) => `${datum.middle} h` },
+    ],
   },
 });
 

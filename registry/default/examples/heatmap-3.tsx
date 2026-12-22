@@ -1,4 +1,4 @@
-import { defineChart } from '@tanstack/charts';
+import { colorLegend, colorLegendItems, defineChart } from '@tanstack/charts';
 import { contour } from '@tanstack/charts/spatial/contour';
 import { Chart } from '@/registry/default/ui/charts';
 
@@ -15,22 +15,29 @@ const heat = Array.from({ length: width * height }, (_, index) => {
   );
 });
 const steps = [23, 26, 29, 32, 35, 38];
+const levelOf = (degrees: number) => `${degrees}°`;
+const shades = steps.map(
+  (degrees) => `color-mix(in oklab, var(--chart-orange) ${(degrees - 20) * 5}%, var(--background))`
+);
 
 const definition = defineChart({
   marks: [
     contour(heat, {
       width,
       height,
-      value: (degrees) => degrees,
       thresholds: steps,
-      smooth: true,
-      fill: ({ value }) =>
-        `color-mix(in oklab, var(--chart-orange) ${(value - 20) * 5}%, var(--background))`,
+      color: ({ value }) => levelOf(value),
       stroke: 'var(--background)',
       strokeWidth: 1,
     }),
   ],
   scales: { x: null, y: null },
+  color: {
+    domain: steps.map(levelOf),
+    range: shades,
+    legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }),
+  },
+  keyboard: false,
 });
 
 export function Heatmap3() {

@@ -22,11 +22,14 @@ const definition = defineChart({
           key: 'kind',
           stroke: 'var(--background)',
           strokeWidth: 2,
+          states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
         }),
       ],
     }),
   ],
   scales: { x: null, y: null },
+  // The legend stands in the space below, so the ring keeps its middle at half of 248 px.
+  margin: { top: 0, right: 0, bottom: 32, left: 0 },
   color: {
     legend: colorLegend({
       items: colorLegendItems({ justify: 'center', gap: 16 }),

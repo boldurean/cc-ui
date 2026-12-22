@@ -15,10 +15,12 @@ const line = { stroke: 'var(--chart-petrol)', strokeWidth: 1.5 };
 
 const definition = defineChart({
   marks: [
-    decorative(link(guesses, { x1: 'low', x2: 'high', y1: 'task', y2: 'task', ...line })),
-    decorative(tickX(guesses, { x: 'low', y: 'task', inset: 14, ...line })),
-    decorative(tickX(guesses, { x: 'high', y: 'task', inset: 14, ...line })),
-    dot(guesses, { x: 'likely', y: 'task', r: 5 }),
+    decorative(
+      link(guesses, { x1: 'low', x2: 'high', y1: 'task', y2: 'task', key: 'task', ...line })
+    ),
+    decorative(tickX(guesses, { x: 'low', y: 'task', key: 'task', inset: 14, ...line })),
+    decorative(tickX(guesses, { x: 'high', y: 'task', key: 'task', inset: 14, ...line })),
+    dot(guesses, { x: 'likely', y: 'task', key: 'task', r: 5 }),
   ],
   scales: {
     x: {

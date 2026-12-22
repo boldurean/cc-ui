@@ -29,6 +29,7 @@ const definition = defineChart({
           radius: 'calls',
           fill: 'var(--chart-petrol)',
           cornerRadius: 2,
+          states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
         }),
       ],
     }),

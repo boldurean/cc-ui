@@ -1,22 +1,33 @@
-import { colorLegend, colorLegendItems, defineChart, lineY } from '@tanstack/charts';
+import { colorLegend, colorLegendItems, d3Curve, defineChart, lineY } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
+import { curveStepAfter } from 'd3-shape';
 import { Chart } from '@/registry/default/ui/charts';
 
 const minutes = {
   Phone: [1, 2, 2, 3, 4, 5, 6, 8, 11, 14, 18, 26],
   Mail: [6, 11, 16, 19, 24, 28, 33, 37, 41, 46, 52, 58],
 };
-// Two points for each step: the line runs flat until the next ticket, then goes up.
+// The line runs flat until the next ticket, then goes up.
 const steps = Object.entries(minutes).flatMap(([way, values]) =>
-  values.flatMap((wait, index) => [
-    { id: `${way} ${index} low`, way, wait, share: index / values.length },
-    { id: `${way} ${index} high`, way, wait, share: (index + 1) / values.length },
-  ])
+  [0, ...new Set(values)].map((wait) => ({
+    id: `${way} ${wait}`,
+    way,
+    wait,
+    share: values.filter((value) => value <= wait).length / values.length,
+  }))
 );
 
 const definition = defineChart({
-  marks: [lineY(steps, { x: 'wait', y: 'share', color: 'way', key: 'id' })],
+  marks: [
+    lineY(steps, {
+      x: 'wait',
+      y: 'share',
+      color: 'way',
+      key: 'id',
+      curve: d3Curve(curveStepAfter),
+    }),
+  ],
   scales: {
     x: {
       scale: scaleLinear().domain([0, 60]),

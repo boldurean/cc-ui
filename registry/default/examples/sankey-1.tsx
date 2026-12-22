@@ -1,7 +1,7 @@
-import { defineChart, link, rect, text } from '@tanstack/charts';
+import { d3Curve, defineChart, link, rect, text } from '@tanstack/charts';
 import { sankeyDiagram } from '@tanstack/charts/network/sankey';
 import { tooltip } from '@tanstack/charts/tooltip';
-import type { ChartCurve } from '@tanstack/charts';
+import { curveBumpX } from 'd3-shape';
 import { Chart } from '@/registry/default/ui/charts';
 
 const places = ['Bought', 'Returned', 'In use', 'In stock', 'Repair', 'Sold', 'Recycled'];
@@ -21,13 +21,6 @@ const colors: Record<string, string> = {
   Recycled: 'var(--chart-orange)',
 };
 const colorOf = (id: string) => colors[id] ?? 'var(--chart-petrol)';
-
-// A soft S from the end of one bar to the start of the next.
-const wave: ChartCurve = {
-  line: ([[x1, y1] = [0, 0], [x2, y2] = [0, 0]]) =>
-    `M${x1},${y1}C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`,
-  area: () => '',
-};
 
 const definition = defineChart({
   marks: [
@@ -49,7 +42,7 @@ const definition = defineChart({
             x2: 'x2',
             y2: 'y2',
             key: 'key',
-            curve: wave,
+            curve: d3Curve(curveBumpX),
             stroke: ({ targetNode }) => colorOf(targetNode.data.id),
             strokeOpacity: 0.24,
             strokeWidth: ({ width }) => Math.max(1, width),
@@ -81,7 +74,6 @@ const definition = defineChart({
   scales: { x: null, y: null },
   color: { domain: places, range: places.map(colorOf) },
   guides: false,
-  focusRing: false,
   tooltip: {
     use: tooltip,
     items: [

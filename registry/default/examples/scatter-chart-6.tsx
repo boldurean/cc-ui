@@ -1,5 +1,4 @@
 import { defineChart, dot } from '@tanstack/charts';
-import { decorative } from '@tanstack/charts/mark/decorative';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { densityContour } from '@tanstack/charts/spatial/density';
 import { tooltip } from '@tanstack/charts/tooltip';
@@ -19,19 +18,17 @@ const points = Array.from({ length: 300 }, (_, index) => {
 
 const definition = defineChart({
   marks: [
-    decorative(
-      densityContour(points, {
-        x: 'size',
-        y: 'seconds',
-        bandwidth: 18,
-        thresholds: 8,
-        fill: 'var(--chart-petrol)',
-        fillOpacity: 0.1,
-        stroke: 'var(--chart-petrol)',
-        strokeOpacity: 0.4,
-        strokeWidth: 1,
-      })
-    ),
+    densityContour(points, {
+      x: 'size',
+      y: 'seconds',
+      bandwidth: 18,
+      thresholds: 8,
+      fill: 'var(--chart-petrol)',
+      fillOpacity: 0.1,
+      stroke: 'var(--chart-petrol)',
+      strokeOpacity: 0.4,
+      strokeWidth: 1,
+    }),
     dot(points, { x: 'size', y: 'seconds', key: 'id', r: 1.5 }),
   ],
   scales: {

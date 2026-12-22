@@ -33,6 +33,7 @@ const definition = defineChart({
       inset: 1,
       radius: 4,
       color: 'level',
+      states: [{ when: { focus: 'primary' }, style: { stroke: 'var(--ring)', strokeWidth: 2 } }],
     }),
     decorative(
       text(cells, {

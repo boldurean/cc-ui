@@ -1,4 +1,5 @@
 import { colorLegend, colorLegendItems, defineChart } from '@tanstack/charts';
+import { decorative } from '@tanstack/charts/mark/decorative';
 import { polar, radialBarAngle } from '@tanstack/charts/polar';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
@@ -11,29 +12,41 @@ const goals = [
   { goal: 'Updates installed', done: 64 },
 ];
 
+const scales = {
+  angle: { scale: scaleLinear().domain([0, 100]) },
+  radius: {
+    scale: () => scaleBand<string>().padding(0.2),
+    range: [
+      ({ radius }: { radius: number }) => radius * 0.4,
+      ({ radius }: { radius: number }) => radius,
+    ] as const,
+  },
+};
+
 const definition = defineChart({
   marks: [
+    decorative(
+      polar({
+        scales,
+        marks: [
+          radialBarAngle(goals, {
+            angle: () => 100,
+            radius: 'goal',
+            fill: 'var(--muted)',
+            cornerRadius: 'full',
+          }),
+        ],
+      })
+    ),
     polar({
-      scales: {
-        angle: { scale: scaleLinear().domain([0, 100]), wrap: false },
-        radius: {
-          scale: () => scaleBand<string>().padding(0.2),
-          range: [({ radius }) => radius * 0.4, ({ radius }) => radius],
-        },
-      },
+      scales,
       marks: [
-        radialBarAngle(goals, {
-          angle: () => 100,
-          radius: 'goal',
-          fill: 'var(--muted)',
-          cornerRadius: 'full',
-          id: 'ground',
-        }),
         radialBarAngle(goals, {
           angle: 'done',
           radius: 'goal',
           color: 'goal',
           cornerRadius: 'full',
+          states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
         }),
       ],
     }),

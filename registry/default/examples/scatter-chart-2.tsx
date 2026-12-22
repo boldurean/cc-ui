@@ -8,8 +8,7 @@ const sites = [
   { site: 'Dublin', people: 420, tickets: 310, devices: 610 },
   { site: 'Leeds', people: 280, tickets: 260, devices: 390 },
   { site: 'Cork', people: 150, tickets: 84, devices: 210 },
-  { site: 'Galway', people: 90, tickets: 112, devices: 120 },
-  { site: 'York', people: 210, tickets: 141, devices: 260 },
+  { site: 'Bristol', people: 210, tickets: 141, devices: 260 },
 ];
 
 const definition = defineChart({
@@ -44,7 +43,7 @@ const definition = defineChart({
 export function ScatterChart2() {
   return (
     <Chart
-      ariaLabel="People, tickets and devices at five sites"
+      ariaLabel="People, tickets and devices at four sites"
       definition={definition}
       height={300}
     />

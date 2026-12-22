@@ -3,17 +3,18 @@ import { decorative } from '@tanstack/charts/mark/decorative';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import { tooltip } from '@tanstack/charts/tooltip';
+import { select } from '@tanstack/charts/transform/select';
 import { Chart } from '@/registry/default/ui/charts';
 
 const clock = (time: Date) => time.toISOString().slice(11, 16);
 const minute = (value: number) => new Date(Date.UTC(2026, 11, 14, 9, value));
 const values = [38, 41, 44, 43, 52, 78, 93, 91, 88, 62, 47, 42, 40];
 const heat = values.map((load, index) => ({ time: minute(index * 5), load }));
-const peak = heat.filter(({ load }) => load === Math.max(...values));
+const peak = select(heat, { value: 'load', select: 'max' });
 
 const definition = defineChart({
   marks: [
-    decorative(ruleY([85], { stroke: 'var(--chart-orange)', strokeDasharray: '4 3' })),
+    ruleY([85], { stroke: 'var(--chart-orange)', strokeDasharray: '4 3' }),
     decorative(
       text([{ time: minute(0), load: 85 }], {
         x: 'time',

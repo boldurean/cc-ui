@@ -27,13 +27,26 @@ const prices = [
   low: Number(low),
   close: Number(close),
 }));
-const color = ({ open, close }: (typeof prices)[number]) =>
-  close >= open ? 'var(--chart-teal)' : 'var(--chart-orange)';
+// A price that went up is a hollow box, so nobody has to tell green from orange.
+const rises = ({ open, close }: (typeof prices)[number]) => close >= open;
+const colorOf = (price: (typeof prices)[number]) =>
+  rises(price) ? 'var(--chart-teal)' : 'var(--chart-orange)';
 
 const definition = defineChart({
   marks: [
-    decorative(link(prices, { x1: 'day', x2: 'day', y1: 'low', y2: 'high', stroke: color })),
-    barY(prices, { x: 'day', y1: 'open', y2: 'close', fill: color, maxThickness: 14, radius: 2 }),
+    decorative(
+      link(prices, { x1: 'day', x2: 'day', y1: 'low', y2: 'high', key: 'day', stroke: colorOf })
+    ),
+    barY(prices, {
+      x: 'day',
+      y1: 'open',
+      y2: 'close',
+      fill: (price) => (rises(price) ? 'var(--background)' : colorOf(price)),
+      stroke: colorOf,
+      strokeWidth: 1.5,
+      maxThickness: 14,
+      radius: 2,
+    }),
   ],
   scales: {
     x: {

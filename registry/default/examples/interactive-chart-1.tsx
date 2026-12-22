@@ -4,7 +4,7 @@ import { defineChart, lineY } from '@tanstack/charts';
 import { type BrushRange, type BrushXChange, brushX } from '@tanstack/charts/interaction/brush';
 import { controlledSignal } from '@tanstack/charts/interaction/signal';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Chart } from '@/registry/default/ui/charts';
 
 const load = [
@@ -43,7 +43,7 @@ const chartOf = (
 
 export function InteractiveChart1() {
   const [range, setRange] = useState<BrushRange<number>>({ start: 8, end: 17 });
-  const definition = chartOf(range, (next) => setRange(next));
+  const definition = useMemo(() => chartOf(range, (next) => setRange(next)), [range]);
   const picked = load.filter(({ hour }) => hour >= range.start && hour <= range.end);
   const average = Math.round(picked.reduce((sum, { share }) => sum + share, 0) / picked.length);
 

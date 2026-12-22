@@ -26,6 +26,7 @@ const graph = forceLayout([...hubs, ...devices], cables, {
   source: 'from',
   target: 'to',
   domainPadding: 0.08,
+  iterations: 150,
   forces: [
     { type: 'link', distance: 30 },
     { type: 'manyBody', strength: -90 },
@@ -42,6 +43,7 @@ const definition = defineChart({
         y1: 'y1',
         x2: 'x2',
         y2: 'y2',
+        key: ({ source, target }) => `${source}->${target}`,
         stroke: 'var(--chart-soft)',
         strokeWidth: 1.5,
       })

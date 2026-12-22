@@ -9,7 +9,7 @@ const laptops = {
   Dublin: [148, 96, 41],
   Leeds: [82, 74, 63],
   Cork: [51, 22, 12],
-  Galway: [18, 26, 31],
+  Bristol: [18, 26, 31],
 };
 const ages = ['Up to 2 years', '2 to 4 years', 'Older'];
 const parts = mosaicY(
@@ -25,7 +25,16 @@ const middles = Object.keys(laptops).map((site) => ({
 
 const definition = defineChart({
   marks: [
-    rect(parts, { x1: 'x1', x2: 'x2', y1: 'y1', y2: 'y2', color: 'age', inset: 1, radius: 3 }),
+    rect(parts, {
+      x1: 'x1',
+      x2: 'x2',
+      y1: 'y1',
+      y2: 'y2',
+      color: 'age',
+      inset: 1,
+      radius: 3,
+      states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
+    }),
   ],
   scales: {
     x: {

@@ -30,14 +30,26 @@ const dayName = new Intl.DateTimeFormat('en-US', {
 
 const definition = defineChart({
   marks: [
-    lineY(tickets, { x: 'day', y: 'opened', stroke: 'var(--chart-soft)', strokeWidth: 1.5 }),
-    lineY(weeks, { x: 'day', y: 'mean', strokeWidth: 2.5 }),
+    lineY(tickets, {
+      x: 'day',
+      y: 'opened',
+      z: () => 'New',
+      stroke: 'var(--chart-soft)',
+      strokeWidth: 1.5,
+    }),
+    lineY(weeks, {
+      x: 'day',
+      y: 'mean',
+      z: () => 'Mean of 7 days',
+      stroke: 'var(--chart-petrol)',
+      strokeWidth: 2.5,
+    }),
   ],
   scales: {
     x: { scale: scaleUtc },
     y: { scale: scaleLinear().domain([0, 45]), grid: true, axis: { ticks: { count: 3 } } },
   },
-  focus: 'nearest-x',
+  focus: 'group-x',
   tooltip: {
     use: tooltip,
     items: [

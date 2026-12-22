@@ -1,4 +1,4 @@
-import { areaY, colorLegend, colorLegendItems, defineChart, stack } from '@tanstack/charts';
+import { areaY, colorLegend, colorLegendItems, defineChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scalePoint } from '@tanstack/charts/scales/point';
 import { tooltip } from '@tanstack/charts/tooltip';
@@ -20,7 +20,6 @@ const definition = defineChart({
       x: 'month',
       y: 'spent',
       color: 'team',
-      layout: stack(),
       fillOpacity: 1,
       stroke: 'var(--background)',
       strokeWidth: 1,

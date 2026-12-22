@@ -41,7 +41,8 @@ const definition = defineChart({
     items: [
       {
         channel: 'y',
-        text: ({ y1Value, y2Value }) => `${Math.round((Number(y2Value) - Number(y1Value)) * 100)}%`,
+        text: ({ datum, y1Value, y2Value }) =>
+          `${Math.round((Number(y2Value) - Number(y1Value)) * 100)}% (${datum.spent} h)`,
       },
     ],
   },

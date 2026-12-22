@@ -5,7 +5,7 @@ import { controlledSignal } from '@tanstack/charts/interaction/signal';
 import { type ZoomXChange, type ZoomXWindow, zoomX } from '@tanstack/charts/interaction/zoom';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Chart } from '@/registry/default/ui/charts';
 
@@ -30,6 +30,8 @@ const chartOf = (shown: ZoomXWindow<Date>, onChange: (next: ZoomXWindow<Date>) =
         window: controlledSignal<ZoomXWindow<Date>, ZoomXChange<Date>>(shown, onChange),
         extent: [year.start, year.end],
         scaleExtent: [1, 24],
+        // Without a key the wheel goes on scrolling the page.
+        wheelActivation: 'modifier',
         ariaLabel: 'Days to look at',
       }),
     ],
@@ -38,12 +40,14 @@ const chartOf = (shown: ZoomXWindow<Date>, onChange: (next: ZoomXWindow<Date>) =
 
 export function InteractiveChart2() {
   const [shown, setShown] = useState(year);
-  const definition = chartOf(shown, setShown);
+  const definition = useMemo(() => chartOf(shown, setShown), [shown]);
 
   return (
     <div className="grid w-full gap-3">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-muted-foreground text-sm">Click the chart, then scroll to zoom in.</p>
+        <p className="text-muted-foreground text-sm">
+          Pinch, or hold Ctrl or ⌘ and scroll, to zoom in.
+        </p>
         <Button onClick={() => setShown(year)} size="sm" variant="outline">
           Whole year
         </Button>

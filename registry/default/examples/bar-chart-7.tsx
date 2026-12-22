@@ -24,6 +24,7 @@ const definition = defineChart({
         x2: 'rack',
         y1: () => 0,
         y2: 'servers',
+        key: 'rack',
         stroke: 'var(--chart-soft)',
         strokeWidth: 2,
       })

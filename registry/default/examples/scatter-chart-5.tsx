@@ -1,4 +1,4 @@
-import { defineChart } from '@tanstack/charts';
+import { colorLegend, colorLegendItems, defineChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { hexbin } from '@tanstack/charts/spatial/hexbin';
 import { tooltip } from '@tanstack/charts/tooltip';
@@ -10,13 +10,16 @@ const points = Array.from({ length: 300 }, (_, index) => {
   const turn = ((index * 0.5698) % 1) * Math.PI * 2;
   const second = index % 3 === 0;
   return {
-    id: index,
     size: (second ? 66 : 32) + far * Math.cos(turn) * 9,
     seconds: (second ? 34 : 18) + far * Math.sin(turn) * 5,
   };
 });
 
-const shade = (count: number) => Math.min(100, 12 + count * 9);
+const levels = ['1 or 2', '3 to 5', '6 to 8', '9 or more'];
+const shades = [20, 46, 72, 100].map(
+  (part) => `color-mix(in oklab, var(--chart-petrol) ${part}%, var(--background))`
+);
+const levelOf = (count: number) => levels.at(Math.min(3, Math.floor(count / 3)));
 
 const definition = defineChart({
   marks: [
@@ -24,8 +27,7 @@ const definition = defineChart({
       x: 'size',
       y: 'seconds',
       binWidth: 22,
-      fill: ({ count }) =>
-        `color-mix(in oklab, var(--chart-petrol) ${shade(count)}%, var(--background))`,
+      color: ({ count }) => levelOf(count),
       stroke: 'var(--background)',
       strokeWidth: 1,
     }),
@@ -41,7 +43,11 @@ const definition = defineChart({
       axis: { ticks: { count: 5, format: (value) => `${value} s` } },
     },
   },
-  focusRing: false,
+  color: {
+    domain: levels,
+    range: shades,
+    legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }),
+  },
   tooltip: {
     use: tooltip,
     items: [{ id: 'count', label: 'Backups', text: ({ datum }) => `${datum.count}` }],

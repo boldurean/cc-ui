@@ -1,7 +1,8 @@
-import { defineChart, normalize } from '@tanstack/charts';
+import { defineChart, dot, groupBy, median, normalize } from '@tanstack/charts';
+import { decorative } from '@tanstack/charts/mark/decorative';
 import { ridgelineY } from '@tanstack/charts/ridgeline';
-import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { scalePoint } from '@tanstack/charts/scales/point';
 import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@/registry/default/ui/charts';
 
@@ -25,31 +26,42 @@ const shapes = normalize(
   ),
   { value: 'tickets', by: 'topic', basis: 'max', as: 'height' }
 );
+// Half of the tickets are closed before this point, half after it.
+const middles = groupBy(
+  Object.entries(hours).flatMap(([topic, values]) => values.map((spent) => ({ topic, spent }))),
+  { by: 'topic', outputs: { middle: { value: 'spent', reduce: median } } }
+);
 
 const definition = defineChart({
   marks: [
-    ridgelineY(shapes, {
-      x: 'hour',
-      y: 'topic',
-      height: 'height',
-      overlap: 0.6,
-      fill: 'var(--chart-petrol)',
-      fillOpacity: 0.24,
-      stroke: 'var(--chart-petrol)',
-      strokeWidth: 1.5,
-    }),
+    decorative(
+      ridgelineY(shapes, {
+        x: 'hour',
+        y: 'topic',
+        height: 'height',
+        overlap: 0.6,
+        fill: 'var(--chart-petrol)',
+        fillOpacity: 0.24,
+        stroke: 'var(--chart-petrol)',
+        strokeWidth: 1.5,
+      })
+    ),
+    dot(middles, { x: 'middle', y: 'topic', key: 'topic', r: 4 }),
   ],
   scales: {
     x: {
       scale: scaleLinear().domain([0, 100]),
       axis: { ticks: { count: 5, format: (value) => `${value} h` } },
     },
-    y: { scale: scaleBand },
+    y: { scale: () => scalePoint<string>().padding(0.6) },
   },
-  focusRing: false,
+  focus: 'nearest-y',
   tooltip: {
     use: tooltip,
-    items: [{ field: 'hour', label: 'Hours' }],
+    items: [
+      { field: 'topic', label: 'Topic' },
+      { id: 'middle', label: 'Middle', text: ({ datum }) => `${datum.middle} h` },
+    ],
   },
 });
 

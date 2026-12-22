@@ -21,6 +21,7 @@ const definition = defineChart({
           key: 'kind',
           stroke: 'var(--background)',
           strokeWidth: 2,
+          states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
         }),
       ],
     }),

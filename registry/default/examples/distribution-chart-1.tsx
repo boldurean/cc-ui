@@ -24,6 +24,7 @@ const definition = defineChart({
       inset: 1,
       radius: 3,
       fill: 'var(--chart-petrol)',
+      states: [{ when: { focus: 'primary' }, style: { stroke: 'var(--ring)', strokeWidth: 2 } }],
     }),
   ],
   scales: {

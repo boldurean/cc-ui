@@ -11,8 +11,8 @@ const devices = [
   { site: 'Leeds', state: 'In stock', count: 58 },
   { site: 'Cork', state: 'In use', count: 76 },
   { site: 'Cork', state: 'In stock', count: 19 },
-  { site: 'Galway', state: 'In use', count: 52 },
-  { site: 'Galway', state: 'In stock', count: 33 },
+  { site: 'Bristol', state: 'In use', count: 52 },
+  { site: 'Bristol', state: 'In stock', count: 33 },
 ];
 
 const definition = defineChart({
