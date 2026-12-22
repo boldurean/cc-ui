@@ -133,7 +133,7 @@ export function MultipleCharts9() {
 
   return (
     <Frame className="w-full max-w-2xl">
-      <FrameHeader className="h-12 flex-row items-center justify-between gap-4 ps-4 pe-2 py-0">
+      <FrameHeader className="min-h-12 flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 ps-4 pe-2 py-2">
         <FrameTitle>A year of tickets</FrameTitle>
         <SegmentedControl
           aria-label="How many weeks"

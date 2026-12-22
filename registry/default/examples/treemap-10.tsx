@@ -73,7 +73,7 @@ export function Treemap10() {
           initialWidth={286}
         />
       </CardPanel>
-      <CardFooter className="gap-4 px-5 pb-3 text-muted-foreground text-sm">
+      <CardFooter className="flex-wrap gap-x-4 gap-y-1 px-5 pb-3 text-muted-foreground text-sm">
         {groups.map(({ name, color }) => (
           <span className="flex items-center gap-2" key={name}>
             <span

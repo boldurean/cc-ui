@@ -67,7 +67,7 @@ export function LineChart7() {
 
   return (
     <Frame className="w-full max-w-2xl">
-      <FrameHeader className="h-12 flex-row items-center justify-between gap-4 px-4 py-0">
+      <FrameHeader className="min-h-12 flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
         <FrameTitle>Internet line, Dublin</FrameTitle>
         <SegmentedControl
           aria-label="Time to look at"

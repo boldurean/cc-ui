@@ -52,7 +52,7 @@ export function PieChart7() {
         <CardTitle>Devices in Dublin</CardTitle>
         <CardDescription>All that are in use today</CardDescription>
       </CardHeader>
-      <CardPanel className="flex items-center gap-5">
+      <CardPanel className="flex flex-wrap items-center justify-center gap-5">
         <div className="relative w-28 shrink-0">
           <Chart
             ariaLabel={`Devices in Dublin by kind, ${total} in all`}
@@ -64,7 +64,7 @@ export function PieChart7() {
             {total}
           </span>
         </div>
-        <ul className="grid flex-1 gap-1.5 text-sm">
+        <ul className="grid min-w-32 flex-1 gap-1.5 text-sm">
           {devices.map(({ kind, count, color }) => (
             <li className="flex items-center gap-2" key={kind}>
               <span
