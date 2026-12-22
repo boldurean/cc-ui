@@ -37,6 +37,6 @@
       "--chart-soft": "color-mix(in oklab, var(--chart-petrol) 48%, var(--background))"
     }
   },
-  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/treemap.md",
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/charts.md",
   "type": "registry:ui"
 }

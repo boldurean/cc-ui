@@ -55,18 +55,21 @@ const withTheme = (item) => ({ ...item, ...themes[item.name] });
 // Each item names its docs page in Markdown. The CLI prints it after it installs the item, so the
 // person or the agent who ran the command knows where the guidelines, props and examples are.
 const docsDir = new URL('../content/docs/', import.meta.url);
-const pageOfItem = Object.fromEntries(
-  (
-    await Promise.all(
-      (await readdir(docsDir))
-        .filter((file) => file.endsWith('.mdx'))
-        .map(async (file) => [
-          installItem(await readFile(new URL(file, docsDir), 'utf8')),
-          file.slice(0, -'.mdx'.length),
-        ])
-    )
-  ).filter(([item]) => item)
-);
+const installPages = (
+  await Promise.all(
+    (await readdir(docsDir))
+      .filter((file) => file.endsWith('.mdx'))
+      .map(async (file) => [
+        installItem(await readFile(new URL(file, docsDir), 'utf8')),
+        file.slice(0, -'.mdx'.length),
+      ])
+  )
+).filter(([item]) => item);
+// Every kind of chart installs the same item. The page with the name of the item comes last, so it wins.
+const pageOfItem = Object.fromEntries([
+  ...installPages,
+  ...installPages.filter(([item, page]) => item === page),
+]);
 const withDocs = (item) =>
   pageOfItem[item.name]
     ? {
