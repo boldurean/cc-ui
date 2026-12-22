@@ -44,6 +44,7 @@ const definition = defineChart({
     range: ['var(--chart-petrol)', 'var(--chart-amber)'],
     legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }),
   },
+  margin: { left: 98 },
   focusRing: false,
   tooltip: {
     use: tooltip,

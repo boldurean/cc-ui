@@ -26,7 +26,7 @@ const points = suppliers.flatMap(({ name, color, scores }) =>
 const definition = defineChart({
   marks: [
     polar({
-      radiusRatio: 0.76,
+      radiusRatio: 0.7,
       scales: {
         angle: { scale: scalePoint<string>().domain(topics), wrap: true },
         radius: { scale: scaleLinear().domain([0, 10]) },

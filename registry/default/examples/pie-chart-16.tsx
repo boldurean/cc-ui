@@ -13,10 +13,11 @@ const opened = [
 ].map((times, hour) => ({ hour: `${hour}`, times, atNight: hour < 6 || hour > 20 }));
 const sumOf = (hours: typeof opened) => hours.reduce((sum, { times }) => sum + times, 0);
 
-const definition = defineChart({
+// On a phone the circle is smaller, so the hours around it have room.
+const definition = defineChart(({ width }) => ({
   marks: [
     polar({
-      radiusRatio: 0.86,
+      radiusRatio: width < 320 ? 0.7 : 0.86,
       scales: {
         angle: { scale: () => scaleBand<string>().padding(0.16) },
         // The axis starts below zero, so the bars leave a hole in the middle.
@@ -48,11 +49,15 @@ const definition = defineChart({
   tooltip: {
     use: tooltip,
     items: [
-      { id: 'hour', label: 'From', text: ({ datum }) => `${datum.hour}:00` },
+      {
+        id: 'hour',
+        label: 'From',
+        text: ({ datum }: { datum: (typeof opened)[number] }) => `${datum.hour}:00`,
+      },
       { field: 'times', label: 'Opened' },
     ],
   },
-});
+}));
 
 export function PieChart16() {
   return (

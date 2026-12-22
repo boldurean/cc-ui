@@ -74,7 +74,7 @@ const chartOf = (picked: string) => {
       domain: ['Goes on', 'Stops'],
       range: ['var(--chart-petrol)', 'var(--chart-orange)'],
     },
-    margin: { top: 16, right: 96, bottom: 12, left: 20 },
+    margin: { top: 16, right: 102, bottom: 12, left: 20 },
   });
 };
 

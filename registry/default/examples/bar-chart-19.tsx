@@ -68,7 +68,7 @@ const definition = defineChart({
     x: { scale: scaleLinear().domain([0, 100]), axis: false },
     y: { scale: () => scaleBand<string>().padding(0.2) },
   },
-  margin: { top: 0, right: 44, bottom: 0 },
+  margin: { top: 0, right: 44, bottom: 0, left: 142 },
   focus: 'group-y',
   focusRing: false,
   tooltip: {

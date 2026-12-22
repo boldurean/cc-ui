@@ -65,6 +65,7 @@ const chartOf = (picked: string) =>
       x: { scale: scaleLinear, axis: false },
       y: { scale: scaleBand },
     },
+    margin: { left: 112 },
     focus: 'group-y',
     focusRing: false,
   });

@@ -50,7 +50,7 @@ const definition = defineChart(
         value: 'amount',
         nodeWidth: 8,
         nodePadding: 18,
-        inset: { right: width < 240 ? 80 : 112 },
+        inset: { right: width < 300 ? 80 : 112 },
         marks: (layout) =>
           [
             link(layout.links, {
@@ -78,11 +78,11 @@ const definition = defineChart(
             text(layout.nodes, {
               x: 'x1',
               y: 'y',
-              text: ({ data, value }) => (width < 240 ? data.id : `${data.id} ${value}`),
+              text: ({ data, value }) => (width < 300 ? data.id : `${data.id} ${value}`),
               key: 'key',
               anchor: 'start',
-              dx: width < 240 ? 6 : 8,
-              fontSize: width < 240 ? 11 : 12,
+              dx: width < 300 ? 6 : 8,
+              fontSize: width < 300 ? 11 : 12,
               fontWeight: 500,
             }),
           ] as const,
