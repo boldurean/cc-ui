@@ -23,8 +23,9 @@ const look = cn(
   '[&_.handle]:w-[2px] [&_.handle]:translate-x-[11px] [&_.handle--end]:translate-x-[3px] [&_.handle--start]:translate-x-[3px] [&_.handle]:rounded-full [&_.handle]:fill-(--chart-petrol) [&_.handle]:stroke-[20px] [&_.handle]:stroke-transparent [&_.handle]:outline-offset-4 [&_.handle]:[pointer-events:all] [&_.handle:focus-visible]:outline-2 [&_.handle:focus-visible]:outline-ring [&_.selection]:fill-(--chart-petrol) [&_.selection]:stroke-none [&_.selection]:[fill-opacity:0.1]',
   // While a zoom is active, TanStack draws a dashed frame. Ours is the ring of every component.
   '[&_[data-zoom-active=true]]:stroke-ring [&_[data-zoom-active=true]]:[stroke-dasharray:none] [&_[data-zoom-active=true]]:[stroke-width:2px]',
-  // The focus ring of every component.
-  '[--ts-chart-focus-fill:var(--background)] [&_.ts-chart]:rounded-md [&_.ts-chart]:outline-offset-4 [&_.ts-chart:focus-visible]:outline-2 [&_.ts-chart:focus-visible]:outline-ring'
+  // The focus ring of every component. Browsers give a drawing a ring of their own after a click too,
+  // so that one is off, and only the keyboard shows ours.
+  '[--ts-chart-focus-fill:var(--background)] [&_.ts-chart:focus:not(:focus-visible)]:outline-none [&_.ts-chart]:rounded-md [&_.ts-chart]:outline-offset-4 [&_.ts-chart:focus-visible]:outline-2 [&_.ts-chart:focus-visible]:outline-ring'
 );
 
 /** Chart of TanStack Charts, with our look. It takes the same props and the same definition. */
