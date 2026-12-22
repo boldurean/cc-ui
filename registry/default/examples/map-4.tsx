@@ -20,7 +20,7 @@ const rooms = [
   { room: 'Kitchen', kind: 'Room', box: [20, 0, 30, 7], x: 25, y: 3.5 },
   { room: 'Hall', kind: 'Hall', box: [0, 7, 30, 11], x: 15, y: 9 },
   { room: 'Pine', kind: 'Room', box: [0, 11, 11, 18], x: 5.5, y: 14.5 },
-  { room: 'Team room', kind: 'Room', box: [11, 11, 30, 18], x: 15.4, y: 14.5 },
+  { room: 'Team room', kind: 'Room', box: [11, 11, 30, 18], x: 14.7, y: 14.5 },
 ].map(({ box: [left = 0, top = 0, right = 0, bottom = 0], ...room }) => ({
   ...room,
   left,
@@ -30,8 +30,8 @@ const rooms = [
 }));
 const way = [
   { x: 0.8, y: 9 },
-  { x: 22.5, y: 9 },
-  { x: 22.5, y: 13.6 },
+  { x: 24, y: 9 },
+  { x: 24, y: 13.6 },
 ];
 
 const definition = defineChart({

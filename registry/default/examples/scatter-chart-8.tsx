@@ -2,6 +2,7 @@
 
 import { defineChart, dot } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { useMemo, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Chart } from '@/registry/default/ui/charts';
@@ -49,6 +50,14 @@ const chartOf = (picked: string) =>
       },
     },
     color: { domain: ['Other', 'Picked'], range: ['var(--chart-soft)', 'var(--chart-petrol)'] },
+    tooltip: {
+      use: tooltip,
+      items: [
+        { field: 'id', label: 'Server' },
+        { id: 'load', label: 'Load', text: ({ datum }) => `${datum.load}%` },
+        { id: 'heat', label: 'Heat', text: ({ datum }) => `${datum.heat}°` },
+      ],
+    },
   });
 
 const Details = ({ id, job, load, heat }: (typeof servers)[number]) => (

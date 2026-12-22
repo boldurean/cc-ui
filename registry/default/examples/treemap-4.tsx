@@ -2,6 +2,7 @@
 
 import { defineChart } from '@tanstack/charts';
 import { treemap } from '@tanstack/charts/hierarchy/treemap';
+import { tooltip } from '@tanstack/charts/tooltip';
 import { useMemo, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Chart } from '@/registry/default/ui/charts';
@@ -45,6 +46,13 @@ const chartOf = (picked: string) =>
     color: { domain: ['Other', 'Picked'], range: ['var(--chart-soft)', 'var(--chart-petrol)'] },
     margin: 0,
     focusRing: false,
+    tooltip: {
+      use: tooltip,
+      items: [
+        { id: 'folder', label: 'Folder', text: ({ datum }) => datum.name },
+        { id: 'size', label: 'Size', text: ({ datum }) => `${datum.value} TB` },
+      ],
+    },
   });
 
 const Details = ({ path, size, note }: (typeof folders)[number]) => (

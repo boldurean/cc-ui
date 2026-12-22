@@ -23,6 +23,11 @@ const look = cn(
   '[&_[class$=legend]_text]:fill-muted-foreground [&_[class$=legend]_text]:[fill-opacity:1]',
   // The legend people can press. Its buttons look like an outline Toggle, and a hidden name is gray.
   '[&_[class$=interactive-legend]]:flex! [&_[class$=interactive-legend]]:flex-wrap! [&_[class$=interactive-legend]]:gap-2! [&_[data-chart-legend-key]]:min-h-8! [&_[data-chart-legend-key]]:rounded-lg! [&_[data-chart-legend-key]]:border-input! [&_[data-chart-legend-key]]:bg-background! [&_[data-chart-legend-key]]:px-2.5! [&_[data-chart-legend-key]]:py-0! [&_[data-chart-legend-key]]:text-foreground! [&_[data-chart-legend-key]]:[font:500_14px/1_var(--font-sans)]! [&_[data-chart-legend-key][data-visible=false]]:border-transparent! [&_[data-chart-legend-key][data-visible=false]]:bg-input/64! [&_[data-chart-legend-key][data-visible=false]]:text-muted-foreground! [&_[data-chart-legend-key]:focus-visible]:outline-2 [&_[data-chart-legend-key]:focus-visible]:outline-ring [&_[data-chart-legend-swatch]]:size-2! [&_[data-chart-legend-swatch]]:rounded-full!',
+  // An outline goes around a tile of a treemap, never around the letters of its name.
+  '[&_[class*=treemap]_text]:stroke-none',
+  // The bands of a Sankey chart are lines, as wide as their number. On a phone the drawing of the server
+  // shrinks until the browser draws its own, and the bands shrink with it.
+  '[&_[class$=link]_path]:[vector-effect:none]',
   // The tooltip is a small popover.
   '[--ts-chart-tooltip-background:var(--popover)] [--ts-chart-tooltip-border-radius:var(--radius-lg)] [--ts-chart-tooltip-border:1px_solid_var(--border)] [--ts-chart-tooltip-color:var(--popover-foreground)] [--ts-chart-tooltip-font:400_12px/16px_var(--font-sans)] [--ts-chart-tooltip-padding:8px_10px] [--ts-chart-tooltip-shadow:0_4px_12px_rgb(0_0_0/8%)] [&_[class$=title]]:font-medium!',
   // It is as wide as its words, also over a tiny chart, and breaks only between words.

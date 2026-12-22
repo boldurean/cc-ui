@@ -85,13 +85,21 @@ const definition = defineChart(
       use: tooltip,
       items: [
         {
-          id: 'cost',
-          label: 'Cost',
-          text: ({ datum }) =>
-            datum.kind === 'node'
-              ? `${datum.data.id}: ${euros(datum.value)}`
-              : `${datum.data.from} to ${datum.data.to}: ${euros(datum.value)}`,
+          id: 'step',
+          label: 'Step',
+          text: ({ datum }) => (datum.kind === 'node' ? datum.data.id : null),
         },
+        {
+          id: 'from',
+          label: 'From',
+          text: ({ datum }) => (datum.kind === 'node' ? null : datum.data.from),
+        },
+        {
+          id: 'to',
+          label: 'To',
+          text: ({ datum }) => (datum.kind === 'node' ? null : datum.data.to),
+        },
+        { id: 'amount', label: 'Cost', text: ({ datum }) => euros(datum.value) },
       ],
     },
   }

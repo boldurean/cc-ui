@@ -42,41 +42,45 @@ const withSpan = ({ end }: Weeks, length: number): Weeks => {
 };
 
 const detailOf = (rows: typeof year) =>
-  defineChart(({ width }) => ({
-    marks: [
-      barY(rows, {
-        x: 'week',
-        y: 'tickets',
-        key: 'week',
-        fill: 'var(--chart-petrol)',
-        maxThickness: 36,
-        radius: { end: 4 },
-      }),
-    ],
-    scales: {
-      x: {
-        scale: () => scaleBand<number>().padding(0.25),
-        // Each word takes about 28 px. With less room only every other week has its number.
-        axis: {
-          ticks: {
-            values: rows
-              .map(({ week }) => week)
-              .filter((_, index) => index % Math.ceil((rows.length * 28) / width) === 0),
+  defineChart(
+    ({ width }) => ({
+      marks: [
+        barY(rows, {
+          x: 'week',
+          y: 'tickets',
+          key: 'week',
+          fill: 'var(--chart-petrol)',
+          maxThickness: 36,
+          radius: { end: 4 },
+        }),
+      ],
+      scales: {
+        x: {
+          scale: () => scaleBand<number>().padding(0.25),
+          // Each word takes about 28 px. With less room only every other week has its number.
+          axis: {
+            ticks: {
+              values: rows
+                .map(({ week }) => week)
+                .filter((_, index) => index % Math.ceil((rows.length * 28) / width) === 0),
+            },
           },
         },
+        y: { scale: scaleLinear().domain([0, 400]), grid: true, axis: { ticks: { count: 2 } } },
       },
-      y: { scale: scaleLinear().domain([0, 400]), grid: true, axis: { ticks: { count: 2 } } },
-    },
-    focus: 'group-x',
-    focusRing: false,
-    tooltip: {
-      use: tooltip,
-      items: [
-        { channel: 'x', label: 'Week' },
-        { channel: 'y', label: 'Tickets' },
-      ],
-    },
-  }));
+    }),
+    {
+      focus: 'group-x',
+      focusRing: false,
+      tooltip: {
+        use: tooltip,
+        items: [
+          { channel: 'x', label: 'Week' },
+          { channel: 'y', label: 'Tickets' },
+        ],
+      },
+    }
+  );
 
 const overviewOf = (range: Weeks, onChange: (next: Weeks) => void) =>
   defineChart({

@@ -68,7 +68,7 @@ Details: https://cc-ui.dev/docs/installation.md
 - Give links, ticks and labels a `key`. Wrap marks that only decorate in `decorative()`, so the keyboard skips them.
 - Take colors from `var(--chart-petrol)`, `-orange`, `-amber`, `-teal`, `-sky`, `-gray` and `-soft`. One line of data has one color. A second color means a second thing. White text goes on petrol only.
 - Next to a chart every button is `outline`: the chart is the colorful thing on the screen.
-- Set `initialWidth` on a small chart, so the server draws it at its real size. In a narrow place `defineChart(({ width }) => …)` leaves out what people need least.
+- Set `initialWidth` on a small chart, so the server draws it at its real size. In a narrow place `defineChart(({ width }) => …)` leaves out what people need least. Then `tooltip`, `focus`, `focusRing`, `svgAnimation`, `controls` and `cursor` go into a second argument, `defineChart(({ width }) => ({ … }), { tooltip })`. Inside of the function they do nothing.
 - When the numbers change, add `svgAnimation: { duration: 400, easing: 'ease-out' }` to the definition and a stable `key` to each mark. Only a line that rolls or a spring needs `RendererChart` with `motion()` from `@tanstack/charts/motion`. A chart that runs by itself has a Pause button.
 - To let people hide a series, use `interactiveColorLegend` with `controlledSignal`, and never build the buttons yourself. To point at several charts at once, give them one `createChartCursor()` with `match: 'x'`. For a part of a long time, put `brushX` on a small chart below the big one.
 

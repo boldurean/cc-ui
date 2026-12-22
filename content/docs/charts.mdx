@@ -197,14 +197,19 @@ Write a chart the way [TanStack Charts](https://tanstack.com/charts/latest/docs/
 A chart is as wide as its place, so most of them need nothing more. When words get in each other’s way, give `defineChart` a function. It gets the width, and leaves out what people need least:
 
 ```tsx title="tickets.tsx"
-const definition = defineChart(({ width }) => ({
-  marks: [barX(tickets, { x: 'count', y: 'reason' })],
-  scales: {
-    x: { scale: scaleLinear, axis: { ticks: { count: width < 240 ? 3 : 6 } } },
-    y: { scale: scaleBand },
-  },
-}));
+const definition = defineChart(
+  ({ width }) => ({
+    marks: [barX(tickets, { x: 'count', y: 'reason' })],
+    scales: {
+      x: { scale: scaleLinear, axis: { ticks: { count: width < 240 ? 3 : 6 } } },
+      y: { scale: scaleBand },
+    },
+  }),
+  { focus: 'group-y', tooltip }
+);
 ```
+
+What answers to people stands after the function: `tooltip`, `focus`, `focusRing`, `svgAnimation`, `controls` and `cursor`. Inside of the function they do nothing, and there is no error.
 
 ### Data that changes
 

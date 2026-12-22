@@ -49,7 +49,6 @@ const definition = defineChart({
     items: [
       { id: 'program', label: 'Program', text: ({ datum }) => datum.name },
       { id: 'cost', label: 'Cost', text: ({ datum }) => `€${datum.value}k a year` },
-      { id: 'use', label: 'Use', text: ({ datum }) => datum.data?.use ?? null },
     ],
   },
 });

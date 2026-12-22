@@ -56,6 +56,11 @@ describe('the look of the charts', () => {
     expect(packageFile('interaction-zoom')).toContain('zoomActive');
   });
 
+  it('finds the tiles of a treemap and the bands of a Sankey chart', () => {
+    expect(packageFile('hierarchy-treemap')).toContain('ts-chart__treemap');
+    expect(packageFile('link')).toContain('"ts-chart__link"');
+  });
+
   it('sets only variables that TanStack Charts reads', () => {
     const variables = [...new Set(source.match(/--ts-chart-[a-z0-9-]+(?=:)/g))];
     const files = `${packageFile('scene')}${packageFile('tooltip')}`;

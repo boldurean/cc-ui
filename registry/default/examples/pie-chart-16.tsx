@@ -14,50 +14,54 @@ const opened = [
 const sumOf = (hours: typeof opened) => hours.reduce((sum, { times }) => sum + times, 0);
 
 // On a phone the circle is smaller, so the hours around it have room.
-const definition = defineChart(({ width }) => ({
-  marks: [
-    polar({
-      radiusRatio: width < 320 ? 0.7 : 0.86,
-      scales: {
-        angle: { scale: () => scaleBand<string>().padding(0.16) },
-        // The axis starts below zero, so the bars leave a hole in the middle.
-        radius: { scale: scaleLinear().domain([-9, 32]) },
-      },
-      guides: [
-        radialGrid({ values: [0, 16, 32], stroke: 'var(--border)', strokeOpacity: 1 }),
-        angleGrid({
-          values: ['0', '3', '6', '9', '12', '15', '18', '21'],
-          labels: true,
-          format: (hour) => `${hour}:00`,
-          stroke: 'transparent',
-        }),
-      ],
-      marks: [
-        radialBarRadius(opened, {
-          angle: 'hour',
-          radius1: 0,
-          radius2: 'times',
-          fill: ({ atNight }) => (atNight ? 'var(--chart-orange)' : 'var(--chart-petrol)'),
-          cornerRadius: 2,
-          states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
-        }),
-      ],
-    }),
-  ],
-  scales: { x: null, y: null },
-  focusRing: false,
-  tooltip: {
-    use: tooltip,
-    items: [
-      {
-        id: 'hour',
-        label: 'From',
-        text: ({ datum }: { datum: (typeof opened)[number] }) => `${datum.hour}:00`,
-      },
-      { field: 'times', label: 'Opened' },
+const definition = defineChart(
+  ({ width }) => ({
+    marks: [
+      polar({
+        radiusRatio: width < 320 ? 0.7 : 0.86,
+        scales: {
+          angle: { scale: () => scaleBand<string>().padding(0.16) },
+          // The axis starts below zero, so the bars leave a hole in the middle.
+          radius: { scale: scaleLinear().domain([-9, 32]) },
+        },
+        guides: [
+          radialGrid({ values: [0, 16, 32], stroke: 'var(--border)', strokeOpacity: 1 }),
+          angleGrid({
+            values: ['0', '3', '6', '9', '12', '15', '18', '21'],
+            labels: true,
+            format: (hour) => `${hour}:00`,
+            stroke: 'transparent',
+          }),
+        ],
+        marks: [
+          radialBarRadius(opened, {
+            angle: 'hour',
+            radius1: 0,
+            radius2: 'times',
+            fill: ({ atNight }) => (atNight ? 'var(--chart-orange)' : 'var(--chart-petrol)'),
+            cornerRadius: 2,
+            states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
+          }),
+        ],
+      }),
     ],
-  },
-}));
+    scales: { x: null, y: null },
+  }),
+  {
+    focusRing: false,
+    tooltip: {
+      use: tooltip,
+      items: [
+        {
+          id: 'hour',
+          label: 'From',
+          text: ({ datum }) => `${datum.hour}:00`,
+        },
+        { field: 'times', label: 'Opened' },
+      ],
+    },
+  }
+);
 
 export function PieChart16() {
   return (

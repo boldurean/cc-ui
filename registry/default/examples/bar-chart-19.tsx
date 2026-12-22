@@ -98,7 +98,7 @@ export function BarChart19() {
         />
       </FramePanel>
       <FrameFooter className="px-4 py-3 text-muted-foreground text-sm">
-        The black line is the goal. Orange bars are not there yet.
+        The thin line is the goal. Orange bars are not there yet.
       </FrameFooter>
     </Frame>
   );

@@ -231,6 +231,7 @@ export function MultipleCharts2() {
               ariaLabel="New tickets by day this week. 43 today so far"
               definition={byDay}
               height={240}
+              initialWidth={312}
             />
           </Part>
           <Part
@@ -242,6 +243,7 @@ export function MultipleCharts2() {
               ariaLabel="How long 197 tickets waited. 161 had an answer within 30 minutes"
               definition={byWait}
               height={240}
+              initialWidth={312}
             />
           </Part>
         </div>
