@@ -194,6 +194,12 @@ export const stamps = {
     stroke('key', 'M84 84h14M91 77v14', 5) +
     stroke('line', 'M152 76v16M164 76l-10 8l10 8', 5),
   label: bar('strong', 24, 50, 100, 14) + field(76),
+  listbox:
+    rect('plate', 44, 18, 160, 132, 15) +
+    each([36, 64, 92, 120], (y, index) =>
+      bar(index === 1 ? 'key' : 'line', 86, y, [70, 92, 58, 80].at(index))
+    ) +
+    stroke('key', 'M60 69l5 5l9 -10', 4),
   menu:
     rect('plate', 60, 18, 128, 132, 15) +
     rect('line', 68, 26, 112, 28, 9) +
