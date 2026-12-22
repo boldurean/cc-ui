@@ -4,9 +4,9 @@
   "title": "Context Menu",
   "description": "A context menu opens at the pointer on a right click or a long press, with actions for the thing under it.",
   "dependencies": [
-    "@base-ui/react",
-    "cn",
-    "lucide-react"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

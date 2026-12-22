@@ -4,7 +4,7 @@
   "title": "Paper Loader",
   "description": "An implementation of the Paper Loader: two rows of dots that shimmer. Compact for small places, strip for containers.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

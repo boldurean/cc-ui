@@ -4,8 +4,8 @@
   "title": "OTP Field",
   "description": "An OTP field takes a short one-time code, one character to a box.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

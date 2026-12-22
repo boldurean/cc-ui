@@ -4,7 +4,7 @@
   "title": "Form",
   "description": "Checks every field on submit, focuses the first error and shows server errors on their fields.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

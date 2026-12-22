@@ -4,8 +4,8 @@
   "title": "Alert",
   "description": "An alert tells people about something that matters on the page they are on.",
   "dependencies": [
-    "class-variance-authority",
-    "cn"
+    "class-variance-authority@0.7.1",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

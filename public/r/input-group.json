@@ -4,8 +4,8 @@
   "title": "Input Group",
   "description": "An input group joins an input with the icons, text and buttons that belong to it, in one frame.",
   "dependencies": [
-    "class-variance-authority",
-    "cn"
+    "class-variance-authority@0.7.1",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

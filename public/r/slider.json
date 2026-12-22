@@ -4,8 +4,8 @@
   "title": "Slider",
   "description": "A slider sets a value inside a range when people drag a handle along a track.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

@@ -4,8 +4,8 @@
   "title": "Segmented Control",
   "description": "A segmented control shows a few related choices side by side, with a white thumb on the one that is on.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

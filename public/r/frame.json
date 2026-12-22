@@ -4,7 +4,7 @@
   "title": "Frame",
   "description": "Sets a section apart on a tinted ground, with its header outside and its content in white panels.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

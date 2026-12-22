@@ -4,7 +4,7 @@
   "title": "Engine adapter",
   "description": "The one place CC UI components reach their behavior engine (Base UI today).",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "files": [
     {

@@ -4,8 +4,8 @@
   "title": "Description list",
   "description": "A description list shows the facts about one thing, each with its name.",
   "dependencies": [
-    "class-variance-authority",
-    "cn"
+    "class-variance-authority@0.7.1",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

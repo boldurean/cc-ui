@@ -4,8 +4,8 @@
   "title": "Preview Card",
   "description": "A preview card shows a glimpse of what is behind a link while the pointer rests on it.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

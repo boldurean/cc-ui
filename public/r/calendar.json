@@ -4,9 +4,9 @@
   "title": "Calendar",
   "description": "Shows a month as a grid to pick one day, several days or a range, built on DayPicker.",
   "dependencies": [
-    "@daypicker/react",
-    "cn",
-    "lucide-react"
+    "@daypicker/react@10.0.3",
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

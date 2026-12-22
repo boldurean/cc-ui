@@ -4,8 +4,8 @@
   "title": "Field",
   "description": "Ties a label, a hint and an error message to one form control.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

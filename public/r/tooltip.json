@@ -4,8 +4,8 @@
   "title": "Tooltip",
   "description": "A tooltip names a control when the pointer rests on it or the keyboard moves to it.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

@@ -4,9 +4,9 @@
   "title": "Pagination",
   "description": "Pagination splits a long list into pages and lets people move between them.",
   "dependencies": [
-    "@base-ui/react",
-    "cn",
-    "lucide-react"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

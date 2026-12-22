@@ -4,8 +4,8 @@
   "title": "Stepper",
   "description": "A stepper leads people through a task in steps, and shows where they are.",
   "dependencies": [
-    "cn",
-    "lucide-react"
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

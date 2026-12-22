@@ -4,7 +4,7 @@
   "title": "Timeline",
   "description": "A timeline shows what happened to one thing, in order, and what comes next.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

@@ -4,8 +4,8 @@
   "title": "Card",
   "description": "Keeps the content and actions about one thing together on one surface, alone or grouped in a frame.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

@@ -4,10 +4,10 @@
   "title": "Select",
   "description": "A select lets people pick one option from a short list that opens over the page.",
   "dependencies": [
-    "@base-ui/react",
-    "class-variance-authority",
-    "cn",
-    "lucide-react"
+    "@base-ui/react@1.10.0",
+    "class-variance-authority@0.7.1",
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

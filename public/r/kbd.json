@@ -4,7 +4,7 @@
   "title": "Kbd",
   "description": "Shows people which key to press, alone or as a shortcut.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"
