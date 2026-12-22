@@ -194,6 +194,12 @@ export const stamps = {
     stroke('key', 'M84 84h14M91 77v14', 5) +
     stroke('line', 'M152 76v16M164 76l-10 8l10 8', 5),
   label: bar('strong', 24, 50, 100, 14) + field(76),
+  listbox:
+    rect('plate', 44, 18, 160, 132, 15) +
+    each([36, 64, 92, 120], (y, index) =>
+      bar(index === 1 ? 'key' : 'line', 86, y, [70, 92, 58, 80].at(index))
+    ) +
+    stroke('key', 'M60 69l5 5l9 -10', 4),
   menu:
     rect('plate', 60, 18, 128, 132, 15) +
     rect('line', 68, 26, 112, 28, 9) +
@@ -243,6 +249,11 @@ export const stamps = {
     (part, index) =>
       part ? dot(part, 54 + (index % 6) * 28, 70 + Math.floor(index / 6) * 28, 11) : ''
   ),
+  'password-field':
+    field(62) +
+    each([44, 60, 76, 92, 108], (x) => dot('line', x, 84, 5)) +
+    stroke('key', 'M178 84c8 -14 24 -14 32 0c-8 14 -24 14 -32 0', 4) +
+    dot('key', 194, 84, 4),
   popover:
     page() +
     rect('plate', 148, 18, 76, 24, 8) +

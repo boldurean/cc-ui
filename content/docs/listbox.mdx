@@ -1,0 +1,314 @@
+---
+title: Listbox
+description: A listbox is a list that is always open, to pick one thing or several.
+---
+
+import { Listbox, ListboxItem, ListboxLabel, ListboxList } from '../../registry/default/ui/listbox';
+
+<Example name="listbox-1" />
+
+People see all the choices at once and press the one they want. Nothing opens over the page, and what is picked stays in view. A listbox is made of three parts.
+
+- **Label.** What the list is about, above it.
+- **Item.** One thing to pick, with a tick when it is picked.
+- **Group.** A small gray name above things that belong together, for longer lists.
+
+## Best practices
+
+**Use it when the choice is the task.** Which columns go into the export, which logs to download, which server to look at. The list deserves its room then.
+
+**Use something smaller in a form.** Up to five options that people read side by side are a [radio group](/docs/radio-group). A longer list where one line is enough is a [select](/docs/select). Both send their value with the form, a listbox does not.
+
+**Keep it to about twenty things.** Give it a height and let it scroll. With more than that, people want to type, so take a [combobox](/docs/combobox).
+
+**Use a press to add for a few, and keys for many.** With `multiple` each press adds or takes away one thing. That is easy to find out. The way of a file manager, where a press starts over and a held key adds, is for people who work with long lists all day.
+
+**Keep buttons out of the rows.** A row is read as one line of text, so a button in it can't be reached. Actions stand under the list and work on what is picked.
+
+## Content
+
+**Start each row with the word that differs.** Floor 1, Floor 2, Warehouse. Typing the first letters jumps to a row, and that works only when they differ.
+
+<DoDont>
+  <Dont>
+    <Listbox defaultValue="1">
+      <ListboxLabel>Printer</ListboxLabel>
+      <ListboxList>
+        <ListboxItem value="1">The printer in the reception</ListboxItem>
+        <ListboxItem value="2">The printer in the warehouse</ListboxItem>
+      </ListboxList>
+    </Listbox>
+  </Dont>
+  <Do>
+    <Listbox defaultValue="1">
+      <ListboxLabel>Printer</ListboxLabel>
+      <ListboxList>
+        <ListboxItem value="1">Reception</ListboxItem>
+        <ListboxItem value="2">Warehouse</ListboxItem>
+      </ListboxList>
+    </Listbox>
+  </Do>
+</DoDont>
+
+**Say why something can't be picked.** Out of stock until 12 January. A gray row without a reason leaves people guessing.
+
+**Say how many are picked.** With several choices, put the number under the list. Part of the list may be out of view.
+
+## Variants
+
+- **Pick one.** A press moves the tick. The one to start with.
+- **Pick several.** Each press adds a tick or takes it away.
+- **Pick as in a file manager.** A press picks only that row. With Command or Control held, it adds one.
+- **Pick while moving.** The arrow keys pick as they go. For a list that shows something next to it.
+
+## Behavior
+
+**The list is one stop for Tab.** The focus goes to the picked row, or to the first. The next Tab leaves the list.
+
+**The arrow keys move, and Enter or Space picks.** Home and End go to both ends. Typing the first letters jumps to a row.
+
+**Shift takes a whole range.** Press one row, hold Shift and press another. It works with the arrow keys too, and the first row stays where it was.
+
+**A row that is off can't be picked.** Its text fades to 64%.
+
+**A press on the label moves the focus into the list.**
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'List',
+      description: 'White, 1 px input edge, radius lg (10 px), a soft shadow, 4 px of padding.',
+    },
+    {
+      name: 'Item',
+      description:
+        '28 px tall, 32 px below 640 px, 40 px on a touch screen. Radius sm (6 px). A 16 px column for the tick.',
+    },
+    { name: 'Under the pointer', description: 'Accent fill.' },
+    { name: 'Focus', description: 'A 2 px ring inside the row. Keyboard only.' },
+    { name: 'Group label', description: '12 px, medium weight, muted foreground.' },
+    { name: 'Disabled', description: 'Opacity 64%, one row or the whole list.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the listbox, what it renders, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="listbox" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Give each item a `value` that is there once and stays the same. The list keeps in mind what is picked, or you keep it yourself with `value` and `onValueChange`.
+
+<Snippet name="listbox-usage" title="printer-list.tsx" highlight={[14, 15, 16, 18, 19, 20]} />
+
+When there is no label to see, give `ListboxList` an `aria-label`.
+
+<Callout tone="developer">
+  Base UI calls its listbox a preview, so its parts may still change. `Listbox` keeps them in one
+  file.
+</Callout>
+
+## Anatomy
+
+The root renders nothing. Each part has a `data-slot`.
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'listbox-frame',
+    note: 'the edge, and our scroll area inside',
+    children: [
+      {
+        tag: 'div',
+        slot: 'listbox-list',
+        note: 'role="listbox"',
+        children: [
+          {
+            tag: 'div',
+            slot: 'listbox-group',
+            note: 'optional',
+            children: [
+              { tag: 'div', slot: 'listbox-group-label' },
+              { tag: 'div', slot: 'listbox-item', note: 'role="option"' },
+            ],
+          },
+        ],
+      },
+    ],
+  }}
+/>
+
+`ListboxLabel` is a `<div>` with the slot `listbox-label`. It stands before the list.
+
+## API reference
+
+### Listbox
+
+The root. It holds what is picked.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value, defaultValue',
+      type: 'Value | Value[] | null',
+      description: 'What is picked. A list of values with multiple.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value, details) => void',
+      description: 'Runs when people pick.',
+    },
+    {
+      name: 'multiple',
+      type: "boolean | 'opt-in'",
+      default: 'false',
+      description:
+        'Lets people pick several. With opt-in a press starts over, and Command or Control adds.',
+    },
+    {
+      name: 'activateOnFocus',
+      type: 'boolean',
+      default: 'false',
+      description: 'Picks a row as soon as the arrow keys reach it.',
+    },
+    {
+      name: 'onItemHighlighted',
+      type: '(value, details) => void',
+      description: 'Runs when the focus moves to another row.',
+    },
+    {
+      name: 'orientation',
+      type: "'vertical' | 'horizontal'",
+      default: "'vertical'",
+      description: 'Which arrow keys move through the list.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Switches the whole list off.',
+    },
+  ]}
+/>
+
+### ListboxLabel
+
+The name of the list. Screen readers read it with the list, and a press on it moves the focus in. It takes `render` and `className`.
+
+### ListboxList
+
+The box around the rows. `className` goes to its edge, so give it a `max-h` class there, and it scrolls. All other props go to the list.
+
+### ListboxItem
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'Value',
+      description:
+        'Needed. Its name in value. There once in the list, and the same on every render.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description:
+        'The text that typing looks for. Set it when the row holds more than its name, such as a size.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Can be read, but not picked.',
+    },
+  ]}
+/>
+
+<AttributesTable
+  rows={[
+    { name: 'data-selected', description: 'While the row is picked.' },
+    { name: 'data-highlighted', description: 'While the row has the focus.' },
+    { name: 'data-disabled', description: 'While the row, or the list, is off.' },
+  ]}
+/>
+
+### ListboxGroup and ListboxGroupLabel
+
+A group of rows, and its name. Screen readers read the name with the first row of the group. Both take `render` and `className`.
+
+## Examples
+
+### Several at once
+
+Press Site, then hold Shift and press Items.
+
+<Example name="listbox-2" />
+
+### As in a file manager
+
+A press picks one file. Hold Command or Control to add one, or Shift to take a range.
+
+<Example name="listbox-3" />
+
+### With groups
+
+<Example name="listbox-4" />
+
+### With a second line
+
+The second line helps people to choose. The last laptop is off, and its line says why.
+
+<Example name="listbox-5" />
+
+### With something next to it
+
+The arrow keys pick as they go, so the facts follow.
+
+<Example name="listbox-6" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Select', href: '/docs/select' },
+        { label: 'Combobox', href: '/docs/combobox' },
+        { label: 'Radio group', href: '/docs/radio-group' },
+        { label: 'Checkbox group', href: '/docs/checkbox-group' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'Listbox',
+          href: 'https://base-ui.com/react/components/listbox',
+          source: 'Base UI',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '22 December 2026',
+      description: 'New. A list that is always open, to pick one thing or several.',
+      pr: 87,
+      notify: true,
+    },
+  ]}
+/>

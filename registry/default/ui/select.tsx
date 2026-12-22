@@ -4,11 +4,21 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { ChevronDownIcon, ChevronsUpDownIcon, ChevronUpIcon } from 'lucide-react';
+import {
+  ChevronDownIcon,
+  ChevronsUpDownIcon,
+  ChevronUpIcon,
+  SearchIcon,
+  XIcon,
+} from 'lucide-react';
 import type * as React from 'react';
 import { cn } from 'cn';
+import { Input } from '@/registry/default/ui/input';
 
 export const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root;
+
+/** Goes around a Select whose popup has a `SelectSearch`. It holds what people typed. */
+export const SelectFilter: typeof SelectPrimitive.FilterProvider = SelectPrimitive.FilterProvider;
 
 // Read only is the same flat plate as in Input. The arrows stay, because the list still opens.
 export const selectTriggerVariants = cva(
@@ -108,9 +118,12 @@ export function SelectPopup({
   alignItemWithTrigger = true,
   anchor,
   portalProps,
+  search,
   ...props
 }: SelectPrimitive.Popup.Props & {
   portalProps?: SelectPrimitive.Portal.Props;
+  /** Stands above the list and does not scroll: a `SelectSearch` and a `SelectEmpty`. */
+  search?: React.ReactNode;
   side?: SelectPrimitive.Positioner.Props['side'];
   sideOffset?: SelectPrimitive.Positioner.Props['sideOffset'];
   align?: SelectPrimitive.Positioner.Props['align'];
@@ -142,8 +155,14 @@ export function SelectPopup({
             <ChevronUpIcon className="relative size-4.5 sm:size-4" />
           </SelectPrimitive.ScrollUpArrow>
           <div className="relative h-full min-w-(--anchor-width) rounded-lg border bg-popover not-dark:bg-clip-padding shadow-lg/5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]">
+            {search}
             <SelectPrimitive.List
-              className={cn('max-h-(--available-height) overflow-y-auto p-1', className)}
+              className={cn(
+                'max-h-(--available-height) overflow-y-auto p-1',
+                search !== undefined &&
+                  'max-h-[min(calc(var(--available-height)-3.5rem),20rem)] scroll-py-1 empty:p-0',
+                className
+              )}
               data-slot="select-list"
             >
               {children}
@@ -158,6 +177,54 @@ export function SelectPopup({
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
+  );
+}
+
+/** The field that narrows the list. Give it an `aria-label`, and put a `SelectFilter` around the Select. */
+export function SelectSearch({
+  className,
+  ...props
+}: Omit<SelectPrimitive.Input.Props, 'size'>): React.ReactElement {
+  return (
+    <div className="relative border-b p-2" data-slot="select-search">
+      <SearchIcon
+        aria-hidden="true"
+        className="pointer-events-none absolute start-4.5 top-1/2 z-10 size-4.5 -translate-y-1/2 opacity-80 sm:size-4"
+      />
+      <SelectPrimitive.Input
+        className={cn(
+          'rounded-md before:rounded-[calc(var(--radius-md)-1px)] *:data-[slot=select-input]:px-[calc(--spacing(8.5)-1px)] sm:*:data-[slot=select-input]:px-[calc(--spacing(8)-1px)]',
+          className
+        )}
+        data-slot="select-input"
+        render={<Input nativeInput />}
+        {...props}
+      />
+      {/* For the mouse and the finger. With keys and screen readers people empty the field itself. */}
+      <SelectPrimitive.Clear
+        className="absolute end-2.5 top-1/2 inline-flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md opacity-80 outline-none transition-opacity hover:opacity-100 sm:size-7 [&_svg]:size-4.5 sm:[&_svg]:size-4"
+        data-slot="select-clear"
+      >
+        <XIcon aria-hidden="true" />
+      </SelectPrimitive.Clear>
+    </div>
+  );
+}
+
+/** What people read when nothing in the list matches. */
+export function SelectEmpty({
+  className,
+  ...props
+}: SelectPrimitive.Empty.Props): React.ReactElement {
+  return (
+    <SelectPrimitive.Empty
+      className={cn(
+        'not-empty:p-2 text-center text-base text-muted-foreground sm:text-sm',
+        className
+      )}
+      data-slot="select-empty"
+      {...props}
+    />
   );
 }
 
