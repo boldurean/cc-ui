@@ -37,6 +37,9 @@ const sites = [
   },
 ];
 
+// The size of a circle is its area, so the radius grows with the square root.
+const radiusOf = ({ people }: { people: number }) => Math.sqrt(people) * 1.6;
+
 const chartOf = (year: number) => {
   const now = sites.map(({ site, people, tickets }) => ({
     site,
@@ -51,8 +54,7 @@ const chartOf = (year: number) => {
         x: 'people',
         y: 'tickets',
         key: 'site',
-        // The size of a circle is its area, so the radius grows with the square root.
-        r: ({ people }) => Math.sqrt(people) * 1.6,
+        r: radiusOf,
         fillOpacity: 0.24,
         stroke: 'var(--chart-petrol)',
         strokeWidth: 1.5,
@@ -63,6 +65,8 @@ const chartOf = (year: number) => {
           y: 'tickets',
           text: 'site',
           key: 'site',
+          // Above the circle, because the name of a small one is wider than the circle.
+          dy: (site) => -radiusOf(site) - 10,
           fontSize: 12,
           fontWeight: 500,
         })

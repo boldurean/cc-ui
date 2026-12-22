@@ -23,6 +23,10 @@ const look = cn(
   '[&_[class$=legend]_text]:fill-muted-foreground [&_[class$=legend]_text]:[fill-opacity:1]',
   // The tooltip is a small popover.
   '[--ts-chart-tooltip-background:var(--popover)] [--ts-chart-tooltip-border-radius:var(--radius-lg)] [--ts-chart-tooltip-border:1px_solid_var(--border)] [--ts-chart-tooltip-color:var(--popover-foreground)] [--ts-chart-tooltip-font:400_12px/16px_var(--font-sans)] [--ts-chart-tooltip-padding:8px_10px] [--ts-chart-tooltip-shadow:0_4px_12px_rgb(0_0_0/8%)] [&_[class$=title]]:font-medium!',
+  // It is as wide as its words, also over a tiny chart, and breaks only between words.
+  '[--ts-chart-tooltip-max-width:min(24rem,max(80%,14rem))] [&_.ts-chart-tooltip]:w-max [&_.ts-chart-tooltip]:[overflow-wrap:break-word]! [&_.ts-chart-tooltip_[class$=row]]:grid-cols-[.55rem_minmax(min-content,1fr)_auto]!',
+  // Every row keeps a place for a color. A tooltip without colors needs none, so its words start at the edge.
+  '[&_.ts-chart-tooltip:not(:has([class$=swatch]))_[class$=row]]:grid-cols-[minmax(min-content,1fr)_auto]! [&_.ts-chart-tooltip:not(:has([class$=swatch]))_[class$=row]]:gap-x-3! [&_.ts-chart-tooltip:not(:has([class$=swatch]))_[class$=row]>span:first-child]:hidden',
   // The handles of a brush are thin lines. The clear stroke keeps them 22 px wide for the pointer.
   // They are 8 px wide from the server and 24 px in the browser, so each has its own way to the middle.
   '[&_.handle]:w-[2px] [&_.handle]:translate-x-[11px] [&_.handle--end]:translate-x-[3px] [&_.handle--start]:translate-x-[3px] [&_.handle]:rounded-full [&_.handle]:fill-(--chart-petrol) [&_.handle]:stroke-[20px] [&_.handle]:stroke-transparent [&_.handle]:outline-offset-4 [&_.handle]:[pointer-events:all] [&_.handle:focus-visible]:outline-2 [&_.handle:focus-visible]:outline-ring [&_.selection]:fill-(--chart-petrol) [&_.selection]:stroke-none [&_.selection]:[fill-opacity:0.1]',

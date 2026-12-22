@@ -5,14 +5,14 @@ import { Chart } from '@/registry/default/ui/charts';
 import { still } from './still';
 
 const kinds = { Server: 5, Laptop: 6, Printer: 3 };
-const hubs = Object.keys(kinds).map((kind) => ({ id: `Switch ${kind}`, hub: true }));
+const hubs = Object.keys(kinds).map((kind) => ({ id: `${kind}s`, hub: true }));
 const devices = Object.entries(kinds).flatMap(([kind, count]) =>
   Array.from({ length: count }, (_, index) => ({ id: `${kind} ${index + 1}`, hub: false, kind }))
 );
 const cables = [
-  ...devices.map(({ id, kind }) => ({ from: id, to: `Switch ${kind}` })),
-  { from: 'Switch Server', to: 'Switch Laptop' },
-  { from: 'Switch Laptop', to: 'Switch Printer' },
+  ...devices.map(({ id, kind }) => ({ from: id, to: `${kind}s` })),
+  { from: 'Servers', to: 'Laptops' },
+  { from: 'Laptops', to: 'Printers' },
 ];
 const graph = forceLayout([...hubs, ...devices], cables, {
   nodeKey: 'id',
@@ -28,7 +28,20 @@ const graph = forceLayout([...hubs, ...devices], cables, {
   ],
 });
 
-const netWith = (named: (node: (typeof graph.nodes)[number]) => boolean) =>
+type Device = (typeof graph.nodes)[number];
+
+const above = { anchor: 'middle', dx: 0, dy: -13 } as const;
+// The side of each switch where no line goes.
+const freeSides: Record<string, { anchor: 'start' | 'end'; dx: number; dy: number }> = {
+  Servers: { anchor: 'end', dx: -6, dy: -15 },
+  Laptops: { anchor: 'start', dx: 10, dy: 15 },
+  Printers: { anchor: 'start', dx: 14, dy: 6 },
+};
+
+const netWith = (
+  named: (device: Device) => boolean,
+  sideOf: (device: Device) => { anchor: 'start' | 'middle' | 'end'; dx: number; dy: number }
+) =>
   defineChart({
     marks: [
       link(graph.links, {
@@ -53,8 +66,10 @@ const netWith = (named: (node: (typeof graph.nodes)[number]) => boolean) =>
         y: 'y',
         text: 'id',
         key: 'id',
-        dy: -13,
-        fontSize: 11,
+        anchor: (device) => sideOf(device).anchor,
+        dx: (device) => sideOf(device).dx,
+        dy: (device) => sideOf(device).dy,
+        fontSize: 12,
         fontWeight: 500,
       }),
     ],
@@ -65,8 +80,14 @@ const netWith = (named: (node: (typeof graph.nodes)[number]) => boolean) =>
     margin: { top: 16, right: 24, bottom: 8, left: 24 },
     ...still,
   });
-const allNames = netWith(() => true);
-const hubNames = netWith(({ hub }) => hub);
+const allNames = netWith(
+  () => true,
+  () => above
+);
+const hubNames = netWith(
+  ({ hub }) => hub,
+  ({ id }) => freeSides[id] ?? above
+);
 
 export const AllNames = () => (
   <Chart

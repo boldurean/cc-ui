@@ -27,6 +27,8 @@ const definition = defineChart({
           innerRadius: ({ radius }) => radius * 0.68,
           fill: ({ color }) => color,
           key: 'kind',
+          // The part gives the tooltip its title and its color.
+          z: 'kind',
           stroke: 'var(--background)',
           strokeWidth: 2,
           states: [{ when: { focus: 'unmatched' }, style: { opacity: 0.4 } }],
@@ -39,10 +41,7 @@ const definition = defineChart({
   focusRing: false,
   tooltip: {
     use: tooltip,
-    items: [
-      { field: 'kind', label: 'Kind' },
-      { field: 'count', label: 'Devices' },
-    ],
+    items: [{ field: 'count', label: 'Devices' }],
   },
 });
 

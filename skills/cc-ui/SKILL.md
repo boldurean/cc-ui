@@ -104,7 +104,7 @@ Details: https://cc-ui.dev/docs/installation.md
 
 ### Writing
 
-- American English, sentence case, and speak to "you".
+- English, spelled the way the code is (color, center, gray), in sentence case. Speak to "you".
 - Start a button with a verb that names the result: "Save changes", never "OK" or "Yes". End with an ellipsis when more is asked first: "Rename…".
 - Say what went wrong and how to fix it. Use the placeholder for an example, never for the label. Write numbers as digits. Keep it short.
 
