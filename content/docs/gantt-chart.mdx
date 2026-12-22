@@ -1,0 +1,81 @@
+---
+title: Gantt chart
+description: A gantt chart shows when each task starts and ends, and which ones run side by side.
+---
+
+<Example name="gantt-chart-1" />
+
+Every task has a line of its own, and time runs from left to right. People see what comes next, and what is late.
+
+## Best practices
+
+**Draw a line for today.** Without it nobody knows where they are.
+
+**Sort by the start.** The bars then run down like stairs, and the eye follows them.
+
+**Color the state, not the task.** Done, in work and next are three colors. The names of the tasks stand at the side.
+
+**About fifteen tasks at most.** For more, show the phases first and let people open one.
+
+## Kinds
+
+### How sure it is
+
+The dot is the likely number. The line goes from the best case to the worst.
+
+<Example name="gantt-chart-2" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`rect` with `x1`, `x2` and `y` draws the bars, `ruleX` the line for today. How sure it is needs a `link`, a `dot` and two `tickX`.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Timeline', href: '/docs/timeline' },
+        { label: 'Stepper', href: '/docs/stepper' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Bar and rect',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/bar-and-rect',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Intervals',
+          href: 'https://tanstack.com/charts/latest/docs/examples/intervals-and-financial',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.' }]}
+/>

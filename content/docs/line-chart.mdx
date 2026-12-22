@@ -1,0 +1,112 @@
+---
+title: Line chart
+description: A line chart shows how a number changes over time.
+---
+
+import { ManyLines, OneLine } from '../../src/components/docs/chart-rules';
+
+<Example name="line-chart-1" />
+
+A line answers one question: does it go up or down? People see the way it takes before they read a single number.
+
+## Best practices
+
+**Use it for time.** Hours, days, months. For things without an order, such as sites or models, use [bars](/docs/bar-chart).
+
+**Draw four lines at most.** With more of them nobody can follow one. Show many small charts next to each other, or make one line strong and the others gray.
+
+**The axis need not start at zero.** A line is read by its slope, so give the change some room. Say the range at the side, so a small change does not look like a big one.
+
+**Write on the line what happened.** A note at the point saves people the search for a reason.
+
+**Show a gap as a gap.** When there was no measurement, leave the line open. Joining the ends tells people something nobody measured.
+
+<DoDont>
+  <Dont>
+    <ManyLines />
+  </Dont>
+  <Do>
+    <OneLine />
+  </Do>
+</DoDont>
+
+## Kinds
+
+### Two lines
+
+The legend stands above the chart, in the order of the lines.
+
+<Example name="line-chart-2" />
+
+### With a mean
+
+The days jump up and down. The strong line is the mean of seven days and shows where it goes.
+
+<Example name="line-chart-3" />
+
+### Against a plan
+
+The space between the two lines is green where there is more than planned, and orange where there is less.
+
+<Example name="line-chart-4" />
+
+### With notes
+
+A dashed line for the limit, and a word at the point where it went wrong.
+
+<Example name="line-chart-5" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`lineY` draws the line. `crosshair` adds the thin line under the pointer, and `differenceY` fills the space between two lines.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Area chart', href: '/docs/area-chart' },
+        { label: 'Sparkline', href: '/docs/sparkline' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Line and area',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/line-and-area',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Difference',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/difference',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.' }]}
+/>

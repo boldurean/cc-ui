@@ -1,0 +1,87 @@
+---
+title: Treemap
+description: A treemap shows what takes up the most room, in groups.
+---
+
+<Example name="treemap-1" />
+
+The whole box is everything there is. Each part is as big as its share, and parts of one group lie together.
+
+## Best practices
+
+**Use it for many parts.** From about eight on. For fewer, [bars](/docs/bar-chart) are easier to compare.
+
+**One color for each group.** The parts inside share it, and a gap keeps them apart.
+
+**Leave out names that don't fit.** A cut name helps nobody. The tooltip has all of them.
+
+**Two levels are enough.** Let people open a group to see what is inside.
+
+## Kinds
+
+### Rings
+
+The groups are the inner ring, and their parts the outer one.
+
+<Example name="treemap-2" />
+
+### Two questions at once
+
+The width says how many laptops a site has, the height how old they are.
+
+<Example name="treemap-3" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`treemap` and `sunburst` take rows with a `path`, such as Backups/Servers. `mosaicY` works out the columns, and `rect` draws them.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Pie chart', href: '/docs/pie-chart' },
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Treemap',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/treemap',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Sunburst',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/sunburst',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.' }]}
+/>

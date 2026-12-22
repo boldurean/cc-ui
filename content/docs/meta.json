@@ -21,6 +21,23 @@
     "writing",
     "---Components---",
     "...",
+    "---Charts---",
+    "charts",
+    "line-chart",
+    "area-chart",
+    "bar-chart",
+    "pie-chart",
+    "radar-chart",
+    "scatter-chart",
+    "distribution-chart",
+    "heatmap",
+    "gantt-chart",
+    "candlestick-chart",
+    "treemap",
+    "sankey",
+    "network",
+    "map",
+    "sparkline",
     "!scenes"
   ]
 }

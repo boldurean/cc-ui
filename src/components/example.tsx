@@ -3,7 +3,7 @@ import { type ComponentType, createElement, use } from 'react';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
-import { framedExamples, previewClasses } from '@/components/docs/kit/preview-widths';
+import { framedExamples, previewClass } from '@/components/docs/kit/preview-widths';
 import { Sleeping } from '@/components/docs/kit/sleeping';
 import {
   loadExampleComponent,
@@ -51,7 +51,7 @@ const Preview = ({ name, component, scene, className }: PreviewProps) => {
     <FramePanel
       className={cn(
         'flex min-h-48 items-center justify-center p-8 font-sans text-foreground max-sm:px-2',
-        scene ? sceneClass : previewClasses[name],
+        scene ? sceneClass : previewClass(name),
         className
       )}
       onKeyDownCapture={holdStill}

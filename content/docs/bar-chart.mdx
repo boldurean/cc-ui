@@ -1,0 +1,142 @@
+---
+title: Bar chart
+description: A bar chart compares amounts. The longer the bar, the more there is.
+---
+
+import { CutBars, WholeBars } from '../../src/components/docs/chart-rules';
+
+<Example name="bar-chart-1" />
+
+Nothing is quicker to compare than two bars on the same line. When you are not sure which chart to take, take bars.
+
+## Best practices
+
+**Always start at zero.** People compare the length. An axis that starts at 40 turns a small difference into a big one.
+
+**Lay the bars down when the names are long.** From left to right there is room for a whole name. Nobody has to tilt their head.
+
+**Put the longest first.** Sort by the amount, unless the names have an order of their own, such as months or sizes.
+
+**Use one color.** The names already say which bar is which. A second color is for a second meaning.
+
+**Write the number at the bar when there are few.** Then the axis can go.
+
+<DoDont>
+  <Dont>
+    <CutBars />
+  </Dont>
+  <Do>
+    <WholeBars />
+  </Do>
+</DoDont>
+
+## Kinds
+
+### Lying down
+
+Sorted, with the number at the end of each bar and no axis.
+
+<Example name="bar-chart-2" />
+
+### Side by side
+
+Two or three numbers for each site. With more, stack them.
+
+<Example name="bar-chart-3" />
+
+### Stacked
+
+The whole bar is the total. The part at the bottom is the easiest one to compare.
+
+<Example name="bar-chart-4" />
+
+### Share
+
+Every bar is 100%, so only the mix counts.
+
+<Example name="bar-chart-5" />
+
+### Good and bad
+
+For answers on a scale. So-so stands in the middle, bad goes to the left and good to the right.
+
+<Example name="bar-chart-6" />
+
+### Lollipop
+
+A dot on a stick, for many bars that are all long. It is quieter than a wall of color.
+
+<Example name="bar-chart-7" />
+
+### Before and after
+
+Two dots and the way between them. The longer the way, the bigger the change.
+
+<Example name="bar-chart-8" />
+
+### Waterfall
+
+How one number became another. Green adds to it, orange takes from it.
+
+<Example name="bar-chart-9" />
+
+### Funnel
+
+How many are left after each step.
+
+<Example name="bar-chart-10" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`barY` stands, `barX` lies. `layout` puts parts next to each other with `group()` or on top of each other with `stack()`. The lollipop and the two dots are a `link` with a `dot`.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Line chart', href: '/docs/line-chart' },
+        { label: 'Distribution chart', href: '/docs/distribution-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Bar and rect',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/bar-and-rect',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Bars and rankings',
+          href: 'https://tanstack.com/charts/latest/docs/examples/bars-and-rankings',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.' }]}
+/>

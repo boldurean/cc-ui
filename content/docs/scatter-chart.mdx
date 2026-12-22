@@ -1,0 +1,115 @@
+---
+title: Scatter chart
+description: A scatter chart shows whether two numbers have to do with each other.
+---
+
+<Example name="scatter-chart-1" />
+
+One dot is one thing: a laptop, a server, a site. When the dots form a line, the two numbers belong together.
+
+## Best practices
+
+**Name both axes.** Without the words nobody knows what a dot means.
+
+**Let dots shine through.** With a little transparency, a crowd of dots looks darker than a single one.
+
+**From a few hundred dots on, count them.** The cells and the lines below show where the crowd is.
+
+**A line is not a reason.** Two numbers may rise together because of a third one. Say what is known, and not more.
+
+## Kinds
+
+### Bubbles
+
+The size is a third number. The area counts, so the radius is its square root.
+
+<Example name="scatter-chart-2" />
+
+### With a trend
+
+The orange line is the trend. It is most likely within the pale band.
+
+<Example name="scatter-chart-3" />
+
+### A way through time
+
+The dots are years, and the line joins them in their order.
+
+<Example name="scatter-chart-4" />
+
+### Cells
+
+Three hundred dots, counted. The darker a cell, the more of them it holds.
+
+<Example name="scatter-chart-5" />
+
+### Hills
+
+Lines like on a hiking map. The crowd is where they lie close together.
+
+<Example name="scatter-chart-6" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`dot` draws the dots. `linearRegressionY` adds the trend, `hexbin` the cells and `densityContour` the hills.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Distribution chart', href: '/docs/distribution-chart' },
+        { label: 'Heatmap', href: '/docs/heatmap' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Dot and hexagon',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/dot-and-hexagon',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Regression',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/regression',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Hexbin',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/hexbin',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Density',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/density',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.' }]}
+/>

@@ -635,6 +635,41 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/card.md"
     },
     {
+      "name": "charts",
+      "type": "registry:ui",
+      "title": "Charts",
+      "description": "Every chart of TanStack Charts, with the look and the colors of CC UI.",
+      "dependencies": ["@tanstack/charts@1.5.1", "cn@0.5.2"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/charts.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {}
+      },
+      "css": {
+        ":root": {
+          "--chart-petrol": "#104e64",
+          "--chart-orange": "#f54900",
+          "--chart-amber": "#ffb900",
+          "--chart-teal": "#009689",
+          "--chart-sky": "#00a6f4",
+          "--chart-gray": "#a1a1a1",
+          "--chart-soft": "color-mix(in oklab, var(--chart-petrol) 36%, var(--background))"
+        },
+        ".dark": {
+          "--chart-petrol": "#007595",
+          "--chart-teal": "#00d5be",
+          "--chart-gray": "#737373",
+          "--chart-soft": "color-mix(in oklab, var(--chart-petrol) 48%, var(--background))"
+        }
+      },
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/charts.md"
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -1646,7 +1681,7 @@
       "name": "ui",
       "type": "registry:ui",
       "title": "All components",
-      "description": "Every CC UI component, with the theme and the helpers they use.",
+      "description": "Every CC UI component, with the theme and the helpers they use. Charts have their own command.",
       "docs": "Add the fonts and finish the setup: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
       "registryDependencies": [
         "https://cc-ui.dev/r/accordion.json",

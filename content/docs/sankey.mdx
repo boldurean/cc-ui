@@ -1,0 +1,73 @@
+---
+title: Sankey
+description: A sankey shows where things come from and where they go.
+---
+
+<Example name="sankey-1" />
+
+Each band is as thick as the number of things that take this way. People follow it with their eyes from left to right.
+
+## Best practices
+
+**Three or four columns at most.** With more, the bands turn into spaghetti.
+
+**Put small ways together.** A band that is thinner than a line can't be seen, and can't be pointed at.
+
+**Color the ends that matter.** Give the good end and the bad end a color, and leave the rest calm.
+
+**What goes in must come out.** When the two sides don't add up, say where the rest is.
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`sankeyDiagram` works out the places. Inside it, `link` draws the bands, `rect` the bars and `text` the names.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Network', href: '/docs/network' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Sankey',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/sankey',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Networks and hierarchies',
+          href: 'https://tanstack.com/charts/latest/docs/examples/networks-and-hierarchies',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.' }]}
+/>

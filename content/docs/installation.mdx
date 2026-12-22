@@ -51,6 +51,14 @@ Every component page has its own command too. It uses the full address, so it al
 
 Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's default colors, and brings the helpers the components use. Components you add later reuse them.
 
+## Add the charts
+
+[Charts](/docs/charts) are not part of `@cc/ui`, because they bring a package of their own, TanStack Charts. When your app needs them, one command adds all kinds:
+
+```bash title="Terminal"
+npx shadcn@latest add @cc/charts
+```
+
 ## Add the fonts
 
 CC UI sets text in Inter Tight and code in JetBrains Mono. Add both once, after you give CC UI [its short name](#add-to-an-app-you-have):
@@ -98,6 +106,10 @@ It should be filled Cobalt with white text, set in Inter Tight. If it has no col
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '22 December 2026',
+      description: 'Charts have a command of their own, @cc/charts.',
+    },
     {
       name: '15 December 2026',
       description:
