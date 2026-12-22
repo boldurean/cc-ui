@@ -243,6 +243,11 @@ export const stamps = {
     (part, index) =>
       part ? dot(part, 54 + (index % 6) * 28, 70 + Math.floor(index / 6) * 28, 11) : ''
   ),
+  'password-field':
+    field(62) +
+    each([44, 60, 76, 92, 108], (x) => dot('line', x, 84, 5)) +
+    stroke('key', 'M178 84c8 -14 24 -14 32 0c-8 14 -24 14 -32 0', 4) +
+    dot('key', 194, 84, 4),
   popover:
     page() +
     rect('plate', 148, 18, 76, 24, 8) +

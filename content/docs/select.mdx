@@ -15,7 +15,7 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 
 ## Best practices
 
-**Use a select for a short, fixed list.** People open it, see every option and pick one. Two to five options that people should compare go in a [radio group](/docs/radio-group) when the page has room for them. For a list too long to scan, a [combobox](/docs/combobox) lets people type.
+**Use a select for a short, fixed list.** People open it, see every option and pick one. Two to five options that people should compare go in a [radio group](/docs/radio-group) when the page has room for them. From about ten options on, give the list a [search](#with-search). When people always type, a [combobox](/docs/combobox) lets them start right in the field.
 
 **Show a value from the start.** When one answer is the usual one, make it the default. When there is no good default, show a placeholder that asks, such as Select a priority, so people see the field is still open.
 
@@ -48,6 +48,7 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 - **Under the trigger.** `alignItemWithTrigger={false}` on `SelectPopup` opens the list below the trigger, as a dropdown. Use it for several picks and for selects near the bottom of a page.
 - **Multiple.** `multiple` lets people pick several options. Show them in the trigger with a function as the children of `SelectValue`.
 - **With icons.** An icon in the trigger or in each option, when it helps people tell options apart faster than words.
+- **With search.** A field above the options that narrows them. Use it from about ten options on, when people know the name of what they want.
 - **Grouped.** `SelectGroup` with a `SelectGroupLabel`, and a `SelectSeparator` between groups, for a list that mixes kinds of things.
 
 **Pick the size by the space, not by importance.** Set `size` on `SelectTrigger`. Small fits toolbars and dense tables, default fits forms, large fits one choice on its own.
@@ -59,6 +60,8 @@ A select should feel like a native menu. It opens where people look and closes a
 **Open on a press or from the keyboard.** A press on the trigger opens the list. With focus on the trigger, Enter, Space and the arrow keys open it too.
 
 **Find an option by typing.** While the list is open, typing the first letters jumps to the option that starts with them. Up and Down move one option at a time. Enter or Space picks, Escape closes without a change.
+
+**Search in the list.** With a `SelectSearch` the letters go into the field, and only the options that match stay. Capitals and accents make no difference. The arrow keys move through the options while the focus stays in the field. The word is gone the next time the list opens.
 
 **Close on a pick.** A single select closes as soon as people pick, and focus goes back to the trigger. A multiple select stays open, so people can pick several options in a row.
 
@@ -410,6 +413,12 @@ The list. Renders the portal, the positioner, the Base UI `Select.Popup` and the
       description: 'Props for the portal, such as container or keepMounted.',
     },
     {
+      name: 'search',
+      type: 'ReactNode',
+      description:
+        'Stands above the options and does not scroll: a SelectSearch and a SelectEmpty. The list then opens below the trigger.',
+    },
+    {
       name: 'className',
       type: 'string',
       description: 'Extra classes for the list inside the popup frame.',
@@ -464,6 +473,40 @@ One option. Renders the Base UI `Select.Item` on a `<div role="option">`, with a
     { name: 'data-disabled', description: 'While disabled.' },
   ]}
 />
+
+### SelectFilter
+
+Goes around a `Select` with a search and holds the word people type. Renders nothing.
+
+<PropsTable
+  rows={[
+    {
+      name: 'autoHighlight',
+      type: "boolean | 'always'",
+      default: 'false',
+      description: 'Marks the first match while people type, so Enter picks it.',
+    },
+    {
+      name: 'filter',
+      type: '((text: string, query: string) => boolean) | null',
+      description:
+        'Your own way to match. null leaves the options as they are, when a server does the search.',
+    },
+    {
+      name: 'value, onValueChange',
+      type: 'string, (value: string, details) => void',
+      description: 'The word people type, when you keep it yourself.',
+    },
+  ]}
+/>
+
+### SelectSearch
+
+The field above the options, with a magnifier and a button that empties it. Give it an `aria-label`, such as Find a site. It takes all props of an `<input>`.
+
+### SelectEmpty
+
+The line people read when nothing matches. It takes `render` and `className`.
 
 ### SelectGroup, SelectGroupLabel and SelectSeparator
 
@@ -537,6 +580,18 @@ The list still opens, so people can see what else there is. A press on an item c
 
 <Example name="select-9" />
 
+### With search
+
+Type a few letters, and Enter picks the first match.
+
+<Example name="select-40" />
+
+### Several, with search
+
+The list stays open after each pick, and the word is gone, so people can look for the next one.
+
+<Example name="select-41" />
+
 ### With object values
 
 <Example name="select-10" />
@@ -561,6 +616,7 @@ The list still opens, so people can see what else there is. A press on an item c
       title: 'Related',
       links: [
         { label: 'Combobox', href: '/docs/combobox' },
+        { label: 'Listbox', href: '/docs/listbox' },
         { label: 'Radio group', href: '/docs/radio-group' },
         { label: 'Menu', href: '/docs/menu' },
         { label: 'Field', href: '/docs/field' },
@@ -584,6 +640,12 @@ The list still opens, so people can see what else there is. A press on an item c
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '22 December 2026',
+      description:
+        'A long list can have a search now, with SelectFilter, SelectSearch and SelectEmpty.',
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description:

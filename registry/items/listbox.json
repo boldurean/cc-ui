@@ -1,0 +1,14 @@
+{
+  "name": "listbox",
+  "type": "registry:ui",
+  "title": "Listbox",
+  "description": "A listbox is a list that is always open, to pick one thing or several.",
+  "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+  "registryDependencies": ["@cc/style", "@cc/scroll-area"],
+  "files": [
+    {
+      "path": "registry/default/ui/listbox.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

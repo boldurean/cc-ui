@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "listbox",
+  "title": "Listbox",
+  "description": "A listbox is a list that is always open, to pick one thing or several.",
+  "dependencies": [
+    "@base-ui/react",
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://cc-ui.dev/r/style.json",
+    "https://cc-ui.dev/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/listbox.tsx",
+      "content": "'use client';\n\nimport { ListboxPreview as ListboxPrimitive } from '@base-ui/react/listbox';\nimport { CheckIcon } from 'lucide-react';\nimport type * as React from 'react';\nimport { cn } from 'cn';\nimport { ScrollArea } from '@/registry/default/ui/scroll-area';\n\n/** A list that is always open, to pick one thing or several. */\nexport function Listbox<Value, Multiple extends boolean | 'opt-in' | undefined = false>(\n  props: ListboxPrimitive.Root.Props<Value, Multiple>\n): React.ReactElement {\n  return <ListboxPrimitive.Root {...props} />;\n}\n\nexport function ListboxLabel({\n  className,\n  ...props\n}: ListboxPrimitive.Label.Props): React.ReactElement {\n  return (\n    <ListboxPrimitive.Label\n      className={cn(\n        'mb-2 flex w-fit cursor-default items-center gap-2 font-medium text-base/4.5 text-foreground sm:text-sm/4',\n        className\n      )}\n      data-slot=\"listbox-label\"\n      {...props}\n    />\n  );\n}\n\n/** The box around the rows. It scrolls when `className` gives it a height, such as `max-h-64`. */\nexport function ListboxList({\n  className,\n  ...props\n}: Omit<ListboxPrimitive.List.Props, 'className'> & { className?: string }): React.ReactElement {\n  return (\n    <div\n      className={cn(\n        'flex w-full min-w-0 flex-col rounded-lg border border-input bg-background not-dark:bg-clip-padding text-base text-foreground shadow-xs/5 has-[>*_[role=listbox][data-disabled]]:opacity-64 sm:text-sm dark:bg-input/32',\n        className\n      )}\n      data-slot=\"listbox-frame\"\n    >\n      {/* The rows are the stop for Tab, so the box that scrolls is not one more. */}\n      <ScrollArea\n        className=\"flex flex-col\"\n        scrollbarGutter\n        scrollFade\n        viewportProps={{ tabIndex: -1 }}\n      >\n        <ListboxPrimitive.List\n          className=\"flex select-none p-1 outline-none data-[orientation=vertical]:flex-col\"\n          data-slot=\"listbox-list\"\n          {...props}\n        />\n      </ScrollArea>\n    </div>\n  );\n}\n\n/** One thing to pick. Its text is read as one line, so no buttons, links or fields inside. */\nexport function ListboxItem({\n  className,\n  children,\n  ...props\n}: ListboxPrimitive.Item.Props): React.ReactElement {\n  return (\n    <ListboxPrimitive.Item\n      className={cn(\n        \"grid min-h-8 shrink-0 cursor-default grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-sm py-1 ps-2 pe-4 outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-disabled:pointer-events-none data-disabled:opacity-64 sm:min-h-7 pointer-coarse:min-h-10 hover:bg-accent hover:text-accent-foreground in-data-disabled:hover:bg-transparent [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n        className\n      )}\n      data-slot=\"listbox-item\"\n      {...props}\n    >\n      <ListboxPrimitive.ItemIndicator className=\"col-start-1\">\n        <CheckIcon aria-hidden=\"true\" />\n      </ListboxPrimitive.ItemIndicator>\n      <div className=\"wrap-anywhere col-start-2 min-w-0\">{children}</div>\n    </ListboxPrimitive.Item>\n  );\n}\n\nexport function ListboxGroup({\n  className,\n  ...props\n}: ListboxPrimitive.Group.Props): React.ReactElement {\n  return (\n    <ListboxPrimitive.Group\n      className={cn('flex shrink-0 flex-col [[role=group]+&]:mt-1.5', className)}\n      data-slot=\"listbox-group\"\n      {...props}\n    />\n  );\n}\n\nexport function ListboxGroupLabel({\n  className,\n  ...props\n}: ListboxPrimitive.GroupLabel.Props): React.ReactElement {\n  return (\n    <ListboxPrimitive.GroupLabel\n      className={cn('px-2 py-1.5 font-medium text-muted-foreground text-xs', className)}\n      data-slot=\"listbox-group-label\"\n      {...props}\n    />\n  );\n}\n\nexport { ListboxPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/listbox.md",
+  "type": "registry:ui"
+}

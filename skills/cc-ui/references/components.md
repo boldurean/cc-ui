@@ -258,6 +258,14 @@ A label names a control, so people know what to enter or choose.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/label.json`
 - Import: `import { Label } from '@/components/ui/label'`
 
+## Listbox
+
+A listbox is a list that is always open, to pick one thing or several.
+
+- Docs: https://cc-ui.dev/docs/listbox.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/listbox.json`
+- Import: `import { Listbox, ListboxLabel, ListboxList, ListboxItem, ListboxGroup, ListboxGroupLabel, ListboxPrimitive } from '@/components/ui/listbox'`
+
 ## Menu
 
 A menu opens a short list of actions or settings from a button, so they stay out of the way until people need them.
@@ -313,6 +321,14 @@ An implementation of the Paper Loader, the working indicator of the Paper design
 - Docs: https://cc-ui.dev/docs/paper-loader.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/loader.json`
 - Import: `import { loaderColumns, loaderRhythms, loaderWidth, seedFrom, dotTiming, cellsOf, useLoaderVisible, Loader } from '@/components/ui/loader'`
+
+## Password field
+
+A password field hides what people type, and shows it when they ask.
+
+- Docs: https://cc-ui.dev/docs/password-field.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/password-field.json`
+- Import: `import { PasswordField, PasswordFieldPrimitive } from '@/components/ui/password-field'`
 
 ## Popover
 
@@ -376,7 +392,7 @@ A select lets people pick one option from a short list that opens over the page.
 
 - Docs: https://cc-ui.dev/docs/select.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/select.json`
-- Import: `import { Select, selectTriggerVariants, selectTriggerIconClassName, SelectButton, SelectTrigger, SelectValue, SelectPopup, SelectItem, SelectSeparator, SelectGroup, SelectLabel, SelectGroupLabel, SelectPrimitive, SelectContent } from '@/components/ui/select'`
+- Import: `import { Select, SelectFilter, selectTriggerVariants, selectTriggerIconClassName, SelectButton, SelectTrigger, SelectValue, SelectPopup, SelectSearch, SelectEmpty, SelectItem, SelectSeparator, SelectGroup, SelectLabel, SelectGroupLabel, SelectPrimitive, SelectContent } from '@/components/ui/select'`
 
 ## Separator
 
