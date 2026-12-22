@@ -3,6 +3,7 @@
 @import 'tailwindcss';
 @import 'shadcn/tailwind.css';
 @import '../../registry/default/styles/cc.css';
+@import '../../registry/default/styles/charts.css';
 
 @source '../../registry';
 

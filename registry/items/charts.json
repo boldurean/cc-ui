@@ -1,0 +1,14 @@
+{
+  "name": "charts",
+  "type": "registry:ui",
+  "title": "Charts",
+  "description": "Every chart of TanStack Charts, with the look and the colors of CC UI.",
+  "dependencies": ["@tanstack/charts", "cn"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/charts.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

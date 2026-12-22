@@ -14,12 +14,14 @@ const read = (path) => readFile(new URL(path, root), 'utf8');
 const site = JSON.parse(await read('registry/site.json'));
 const meta = JSON.parse(await read('content/docs/meta.json'));
 
-// meta.json lists the setup pages, then the Foundations, then "..." for every component page.
+// meta.json lists the setup pages, then the Foundations, then "..." for every component page. The
+// charts are listed by name, to keep them in one group. They are components all the same.
 const separators = meta.pages.filter((page) => page.startsWith('---'));
 const between = (start, end) =>
   meta.pages.slice(meta.pages.indexOf(start) + 1, end ? meta.pages.indexOf(end) : undefined);
 const foundationSlugs = between(separators.at(0), separators.at(1));
-const listed = new Set(meta.pages);
+const charts = new Set(between(separators.at(2)));
+const listed = new Set(meta.pages.filter((page) => !charts.has(page)));
 
 const slugs = (await readdir(new URL('content/docs/', root)))
   .filter((file) => file.endsWith('.mdx'))
