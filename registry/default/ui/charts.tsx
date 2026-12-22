@@ -1,7 +1,12 @@
 'use client';
 
 import type { ChartValue } from '@tanstack/charts';
-import { Chart as ChartPrimitive, type ChartProps } from '@tanstack/charts/react/tooltip';
+import {
+  Chart as ChartPrimitive,
+  type ChartProps,
+  RendererChart as RendererChartPrimitive,
+  type RendererChartProps,
+} from '@tanstack/charts/react/tooltip';
 import { cn } from 'cn';
 
 // TanStack Charts draws the chart and gives each part a class. These lines put our look on them.
@@ -36,6 +41,19 @@ export function Chart<Datum, X extends ChartValue = ChartValue, Y extends ChartV
   return (
     <div className={cn(look, className)} data-slot="chart">
       <ChartPrimitive {...props} />
+    </div>
+  );
+}
+
+/** Chart with a renderer you choose, such as `motion()` for lines that roll and springs. */
+export function RendererChart<
+  Datum,
+  X extends ChartValue = ChartValue,
+  Y extends ChartValue = ChartValue,
+>({ className, ...props }: RendererChartProps<Datum, X, Y>) {
+  return (
+    <div className={cn(look, className)} data-slot="chart">
+      <RendererChartPrimitive {...props} />
     </div>
   );
 }

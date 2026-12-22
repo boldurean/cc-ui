@@ -34,7 +34,7 @@ An area chart shows how much there is over time, and what it is made of.
 
 - Docs: https://cc-ui.dev/docs/area-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Autocomplete
 
@@ -66,7 +66,7 @@ A bar chart compares amounts. The longer the bar, the more there is.
 
 - Docs: https://cc-ui.dev/docs/bar-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Breadcrumb
 
@@ -98,7 +98,7 @@ A candlestick chart shows how a price moved on each day.
 
 - Docs: https://cc-ui.dev/docs/candlestick-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Card
 
@@ -114,7 +114,7 @@ Every kind of chart, from bars to maps. TanStack Charts draws them, in our look 
 
 - Docs: https://cc-ui.dev/docs/charts.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Checkbox
 
@@ -200,7 +200,7 @@ A distribution chart shows where most values are, and how far the others go.
 
 - Docs: https://cc-ui.dev/docs/distribution-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Drawer
 
@@ -264,7 +264,7 @@ A gantt chart shows when each task starts and ends, and which ones run side by s
 
 - Docs: https://cc-ui.dev/docs/gantt-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Group
 
@@ -280,7 +280,7 @@ A heatmap shows a table of numbers as colors, so the high ones stand out.
 
 - Docs: https://cc-ui.dev/docs/heatmap.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Input
 
@@ -320,7 +320,7 @@ A line chart shows how a number changes over time.
 
 - Docs: https://cc-ui.dev/docs/line-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Listbox
 
@@ -336,7 +336,7 @@ A map shows numbers where they belong, in rooms, on floors or in countries.
 
 - Docs: https://cc-ui.dev/docs/map.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Menu
 
@@ -368,7 +368,7 @@ A network shows what hangs together, such as devices, teams or files.
 
 - Docs: https://cc-ui.dev/docs/network.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Number field
 
@@ -416,7 +416,7 @@ A pie chart shows the parts of one whole.
 
 - Docs: https://cc-ui.dev/docs/pie-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Popover
 
@@ -448,7 +448,7 @@ A radar chart compares a few things in many topics at once.
 
 - Docs: https://cc-ui.dev/docs/radar-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Radio group
 
@@ -472,7 +472,7 @@ A sankey shows where things come from and where they go.
 
 - Docs: https://cc-ui.dev/docs/sankey.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Scatter chart
 
@@ -480,7 +480,7 @@ A scatter chart shows whether two numbers have to do with each other.
 
 - Docs: https://cc-ui.dev/docs/scatter-chart.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Scroll area
 
@@ -552,7 +552,7 @@ A sparkline is a tiny chart next to a number.
 
 - Docs: https://cc-ui.dev/docs/sparkline.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Spinner
 
@@ -672,4 +672,4 @@ A treemap shows what takes up the most room, in groups.
 
 - Docs: https://cc-ui.dev/docs/treemap.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
-- Import: `import { Chart } from '@/components/ui/charts'`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`

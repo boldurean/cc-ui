@@ -93,6 +93,24 @@ For a year of days. Until people click the chart, the wheel scrolls the page and
 
 <Example name="interactive-chart-2" />
 
+## Motion
+
+Motion shows that a thing is still the same thing after its number changed. Here every reason keeps its bar, and the bar goes to its new place:
+
+<Example name="bar-chart-16" />
+
+**Move only what changed.** The bars go, the axis and the words around them stay.
+
+**Be done in under half a second.** 300 to 400 ms is enough to follow. A film through the years may take longer, because people started it.
+
+**No show at the start.** People came for the numbers. A chart that grows from nothing each time makes them wait.
+
+**What moves by itself has a Pause button.** This is also a rule of WCAG, for everything that runs longer than five seconds.
+
+**Less motion is less motion.** When people ask their system for it, the new numbers are there at once. TanStack Charts looks after that.
+
+More charts that move: [one site after the other](/docs/line-chart#one-site-after-the-other), [live values](/docs/line-chart#live), [through the years](/docs/scatter-chart#through-the-years), [into a folder](/docs/treemap#go-inside) and [one part at a time](/docs/pie-chart#one-part-at-a-time).
+
 ## Behavior
 
 **Point at anywhere.** The closest point answers, so nobody has to hit a thin line. On a touch screen a tap does the same.
@@ -146,6 +164,22 @@ const definition = defineChart(({ width }) => ({
 ### Data that changes
 
 Keep the definition outside of the component when the data never changes. When it does, build it inside. The React Compiler, or `useMemo`, keeps it from being built twice.
+
+### Add motion
+
+One line in the definition is enough. It costs no extra package, and works for bars, lines, dots, boxes and rings:
+
+```tsx title="tickets.tsx"
+const definition = defineChart({
+  svgAnimation: { duration: 400, easing: 'ease-out' },
+  marks: [barX(tickets, { x: 'count', y: 'reason', key: 'reason' })],
+  // …
+});
+```
+
+The `key` says which thing a mark stands for. Without one, a bar may turn into its neighbor instead of going to its place.
+
+For a line that rolls, and for springs, take `RendererChart` and give it `motion()` from `@tanstack/charts/motion`. That adds about 15 KB, only on the pages that use it. [Live values](/docs/line-chart#live) shows how.
 
 ### Pick colors
 
