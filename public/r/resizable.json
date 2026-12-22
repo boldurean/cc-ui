@@ -4,7 +4,7 @@
   "title": "Resizable",
   "description": "Panels side by side that people make wider, narrower or fold away.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

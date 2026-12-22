@@ -4,8 +4,8 @@
   "title": "Tabs",
   "description": "Tabs split related content into panels and show one at a time, so people switch without leaving the page.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

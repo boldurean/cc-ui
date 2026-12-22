@@ -4,7 +4,7 @@
   "title": "Rich text",
   "description": "Draws a stored text with lists, links and bold words, without an editor.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

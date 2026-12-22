@@ -4,8 +4,8 @@
   "title": "Avatar",
   "description": "Shows who a person is with their photo or initials, alone or in an overlapping group.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

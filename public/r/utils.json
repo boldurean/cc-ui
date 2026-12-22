@@ -4,7 +4,7 @@
   "title": "cn",
   "description": "Joins class names and resolves Tailwind conflicts.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "files": [
     {

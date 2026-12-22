@@ -394,7 +394,7 @@
       "type": "registry:lib",
       "title": "Data table engine",
       "description": "Which parts of TanStack Table the data table uses, and the plain rules for its words.",
-      "dependencies": ["@tanstack/react-table"],
+      "dependencies": ["@tanstack/react-table@9.3.1"],
       "files": [
         {
           "path": "registry/default/lib/data-table.ts",
@@ -407,7 +407,7 @@
       "type": "registry:lib",
       "title": "Engine adapter",
       "description": "The one place CC UI components reach their behavior engine (Base UI today).",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react@1.10.0"],
       "files": [
         {
           "path": "registry/default/lib/engine.ts",
@@ -456,7 +456,7 @@
       "type": "registry:lib",
       "title": "cn",
       "description": "Joins class names and resolves Tailwind conflicts.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "files": [
         {
           "path": "registry/default/lib/utils.ts",
@@ -481,7 +481,7 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "An accordion stacks sections under headings, so people open only the ones they need.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -496,7 +496,7 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "An alert tells people about something that matters on the page they are on.",
-      "dependencies": ["class-variance-authority", "cn"],
+      "dependencies": ["class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -511,7 +511,7 @@
       "type": "registry:ui",
       "title": "Alert Dialog",
       "description": "An alert dialog stops the work and asks people to confirm an action before it happens.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -526,7 +526,7 @@
       "type": "registry:ui",
       "title": "Autocomplete",
       "description": "An autocomplete suggests matches while people type, and still takes any text they write.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/input.json",
@@ -545,7 +545,7 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "Shows who a person is with their photo or initials, alone or in an overlapping group.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -560,7 +560,7 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Names the state of something in a word or a number, in eight tones, six colors for kinds and three sizes.",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -575,7 +575,7 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "A breadcrumb shows where a page sits in the site and leads back up in one click.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -590,7 +590,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Starts an action. Seven variants, three sizes and a pending state.",
-      "dependencies": ["class-variance-authority", "cn"],
+      "dependencies": ["class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/engine.json",
@@ -609,7 +609,7 @@
       "type": "registry:ui",
       "title": "Calendar",
       "description": "Shows a month as a grid to pick one day, several days or a range, built on DayPicker.",
-      "dependencies": ["@daypicker/react", "cn", "lucide-react"],
+      "dependencies": ["@daypicker/react@10.0.3", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -624,7 +624,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Keeps the content and actions about one thing together on one surface, alone or grouped in a frame.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -639,7 +639,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Turns one option on or off, with a mixed state for a parent of a group.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -654,7 +654,7 @@
       "type": "registry:ui",
       "title": "Checkbox Group",
       "description": "Keeps a list of related checkboxes in one value, with an optional parent box that turns them all on or off.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -669,7 +669,7 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "A collapsible hides extra content behind a button until people ask for it.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -684,7 +684,7 @@
       "type": "registry:ui",
       "title": "Combobox",
       "description": "A combobox lets people find and pick items from a long list by typing a few letters.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/input.json",
@@ -703,7 +703,7 @@
       "type": "registry:ui",
       "title": "Command",
       "description": "A command palette lets people type to find a page or an action and run it from the keyboard.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/autocomplete.json"
@@ -721,7 +721,7 @@
       "type": "registry:ui",
       "title": "Context Menu",
       "description": "A context menu opens at the pointer on a right click or a long press, with actions for the thing under it.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -736,7 +736,7 @@
       "type": "registry:ui",
       "title": "Data table",
       "description": "A data table holds many rows of one kind, with the tools to find, sort and change some of them.",
-      "dependencies": ["@tanstack/react-table", "cn", "lucide-react"],
+      "dependencies": ["@tanstack/react-table@9.3.1", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -762,7 +762,7 @@
       "type": "registry:ui",
       "title": "Description list",
       "description": "A description list shows the facts about one thing, each with its name.",
-      "dependencies": ["class-variance-authority", "cn"],
+      "dependencies": ["class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -777,7 +777,7 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A dialog opens a short task over the page and returns people to it when they finish.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -796,7 +796,7 @@
       "type": "registry:ui",
       "title": "Drawer",
       "description": "A drawer slides a panel in from the edge of the screen, and a swipe sends it back.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -815,7 +815,7 @@
       "type": "registry:ui",
       "title": "Empty",
       "description": "Tells people why a list or a page is empty and what to do next.",
-      "dependencies": ["class-variance-authority", "cn"],
+      "dependencies": ["class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -830,7 +830,7 @@
       "type": "registry:ui",
       "title": "Field",
       "description": "Ties a label, a hint and an error message to one form control.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -845,7 +845,7 @@
       "type": "registry:ui",
       "title": "Fieldset",
       "description": "Groups related fields under one legend, and can disable them all at once.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -860,7 +860,7 @@
       "type": "registry:ui",
       "title": "File upload",
       "description": "A file upload takes files from people, shows how far each one is, and says what to do when one fails.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -880,7 +880,7 @@
       "type": "registry:ui",
       "title": "Form",
       "description": "Checks every field on submit, focuses the first error and shows server errors on their fields.",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react@1.10.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -895,7 +895,7 @@
       "type": "registry:ui",
       "title": "Frame",
       "description": "Sets a section apart on a tinted ground, with its header outside and its content in white panels.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -910,7 +910,7 @@
       "type": "registry:ui",
       "title": "Group",
       "description": "Joins a few related buttons, inputs and menus into one row that reads as one tool.",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/separator.json"
@@ -928,7 +928,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Takes one line of text, in three sizes, and joins a Field by itself.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -943,7 +943,7 @@
       "type": "registry:ui",
       "title": "Input Group",
       "description": "An input group joins an input with the icons, text and buttons that belong to it, in one frame.",
-      "dependencies": ["class-variance-authority", "cn"],
+      "dependencies": ["class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/input.json",
@@ -962,7 +962,7 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Shows people which key to press, alone or as a shortcut.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -977,7 +977,7 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Names a control, so people know what to enter or choose.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -992,7 +992,7 @@
       "type": "registry:ui",
       "title": "Listbox",
       "description": "A listbox is a list that is always open, to pick one thing or several.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/scroll-area.json"
@@ -1010,7 +1010,7 @@
       "type": "registry:ui",
       "title": "Paper Loader",
       "description": "An implementation of the Paper Loader: two rows of dots that shimmer. Compact for small places, strip for containers.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1025,7 +1025,7 @@
       "type": "registry:ui",
       "title": "Menu",
       "description": "A menu opens a short list of actions or settings from a button, so they stay out of the way until people need them.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1040,7 +1040,7 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "A meter shows how much of something there is, as a bar filled between a low and a high value.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1055,7 +1055,7 @@
       "type": "registry:ui",
       "title": "Navigation menu",
       "description": "A navigation menu groups the links of a site under a few headings, with one panel that moves between them.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1070,7 +1070,7 @@
       "type": "registry:ui",
       "title": "Number Field",
       "description": "A number field takes a number that people type, or nudge up and down with buttons.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/label.json"],
       "files": [
         {
@@ -1085,7 +1085,7 @@
       "type": "registry:ui",
       "title": "OTP Field",
       "description": "An OTP field takes a short one-time code, one character to a box.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/separator.json"
@@ -1103,7 +1103,7 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Pagination splits a long list into pages and lets people move between them.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/button.json"],
       "files": [
         {
@@ -1118,7 +1118,7 @@
       "type": "registry:ui",
       "title": "Password Field",
       "description": "A password field hides what people type, and shows it when they ask.",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -1138,7 +1138,7 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "A popover opens a small panel next to a button, for a quick task that keeps the page in view.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1153,7 +1153,7 @@
       "type": "registry:ui",
       "title": "Preview Card",
       "description": "A preview card shows a glimpse of what is behind a link while the pointer rests on it.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1168,7 +1168,7 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "A progress bar shows how far a task has come and how much is left.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1183,7 +1183,7 @@
       "type": "registry:ui",
       "title": "Radio Group",
       "description": "Lets people pick exactly one option from a short list, with arrow keys between the options.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1198,7 +1198,7 @@
       "type": "registry:ui",
       "title": "Resizable",
       "description": "Panels side by side that people make wider, narrower or fold away.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1213,7 +1213,7 @@
       "type": "registry:ui",
       "title": "Rich text",
       "description": "Draws a stored text with lists, links and bold words, without an editor.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/rich-text-lib.json"
@@ -1230,7 +1230,7 @@
       "type": "registry:ui",
       "title": "Scroll Area",
       "description": "A scroll area lets content scroll inside a fixed space, with a thin scrollbar that shows only while people use it.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/focus-lib.json"
@@ -1248,7 +1248,7 @@
       "type": "registry:ui",
       "title": "Segmented Control",
       "description": "A segmented control shows a few related choices side by side, with a white thumb on the one that is on.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1263,7 +1263,12 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "A select lets people pick one option from a short list that opens over the page.",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn", "lucide-react"],
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2",
+        "lucide-react@1.94.0"
+      ],
       "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/input.json"],
       "files": [
         {
@@ -1278,7 +1283,7 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "Divides content into groups with a thin line that screen readers announce.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1293,7 +1298,7 @@
       "type": "registry:ui",
       "title": "Sheet",
       "description": "A sheet slides a full-height panel over the side of the page, for details or a task that needs room.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -1312,7 +1317,7 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "A sidebar holds the main navigation of an app. It collapses to icons or slides away, and turns into a sheet on phones.",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -1337,7 +1342,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Holds the shape of content while it loads, with a soft shimmer that moves across every block at once.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1352,7 +1357,7 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "A slider sets a value inside a range when people drag a handle along a track.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1367,7 +1372,7 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "Shows that something is working when you cannot tell how long it will take. It draws the compact Paper Loader.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json", "https://cc-ui.dev/r/loader.json"],
       "files": [
         {
@@ -1382,7 +1387,7 @@
       "type": "registry:ui",
       "title": "Stepper",
       "description": "A stepper leads people through a task in steps, and shows where they are.",
-      "dependencies": ["cn", "lucide-react"],
+      "dependencies": ["cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1397,7 +1402,7 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "Turns a setting on or off at once, with a thumb that slides and a size set by one CSS variable.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1412,7 +1417,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "A table lines up records in rows and columns, so people can scan and compare them.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/focus-lib.json"
@@ -1430,7 +1435,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Tabs split related content into panels and show one at a time, so people switch without leaving the page.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/segmented-control.json",
@@ -1450,13 +1455,13 @@
       "title": "Text editor",
       "description": "A text editor takes an answer, a note or a guide, with lists, links and bold words.",
       "dependencies": [
-        "@tiptap/extension-list",
-        "@tiptap/extensions",
-        "@tiptap/pm",
-        "@tiptap/react",
-        "@tiptap/starter-kit",
-        "cn",
-        "lucide-react"
+        "@tiptap/extension-list@3.35.3",
+        "@tiptap/extensions@3.35.3",
+        "@tiptap/pm@3.35.3",
+        "@tiptap/react@3.35.3",
+        "@tiptap/starter-kit@3.35.3",
+        "cn@0.5.2",
+        "lucide-react@1.94.0"
       ],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
@@ -1486,11 +1491,11 @@
       "title": "Text editor mentions",
       "description": "The list of people that opens after an @ in a text editor.",
       "dependencies": [
-        "@tiptap/extension-mention",
-        "@tiptap/pm",
-        "@tiptap/react",
-        "@tiptap/suggestion",
-        "cn"
+        "@tiptap/extension-mention@3.35.3",
+        "@tiptap/pm@3.35.3",
+        "@tiptap/react@3.35.3",
+        "@tiptap/suggestion@3.35.3",
+        "cn@0.5.2"
       ],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
@@ -1509,7 +1514,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "Takes text over several lines, grows as people write, and joins a Field by itself.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1524,7 +1529,7 @@
       "type": "registry:ui",
       "title": "Timeline",
       "description": "A timeline shows what happened to one thing, in order, and what comes next.",
-      "dependencies": ["cn"],
+      "dependencies": ["cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1539,7 +1544,7 @@
       "type": "registry:ui",
       "title": "Toast",
       "description": "A toast confirms an action with a short message that slides in and leaves on its own.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",
@@ -1558,7 +1563,7 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "A button that stays pressed until people press it again, for a format or view that is on or off.",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "class-variance-authority@0.7.1", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1573,7 +1578,7 @@
       "type": "registry:ui",
       "title": "Toggle Group",
       "description": "Keeps a row of related toggles in step, with one or any number on at a time.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/separator.json",
@@ -1592,7 +1597,7 @@
       "type": "registry:ui",
       "title": "Toolbar",
       "description": "A toolbar groups the controls for one area in a single bar that people move through with the arrow keys.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1607,7 +1612,7 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "A tooltip names a control when the pointer rests on it or the keyboard moves to it.",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2"],
       "registryDependencies": ["https://cc-ui.dev/r/style.json"],
       "files": [
         {
@@ -1622,7 +1627,7 @@
       "type": "registry:ui",
       "title": "Tree",
       "description": "A tree shows things that lie in other things, such as files in folders or servers in racks.",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
       "registryDependencies": [
         "https://cc-ui.dev/r/style.json",
         "https://cc-ui.dev/r/button.json",

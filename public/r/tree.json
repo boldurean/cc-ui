@@ -4,9 +4,9 @@
   "title": "Tree",
   "description": "A tree shows things that lie in other things, such as files in folders or servers in racks.",
   "dependencies": [
-    "@base-ui/react",
-    "cn",
-    "lucide-react"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

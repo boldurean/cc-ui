@@ -4,9 +4,9 @@
   "title": "Group",
   "description": "Joins a few related buttons, inputs and menus into one row that reads as one tool.",
   "dependencies": [
-    "@base-ui/react",
-    "class-variance-authority",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "class-variance-authority@0.7.1",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

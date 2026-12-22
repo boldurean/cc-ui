@@ -4,7 +4,7 @@
   "title": "Spinner",
   "description": "Shows that something is working when you cannot tell how long it will take. It draws the compact Paper Loader.",
   "dependencies": [
-    "cn"
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

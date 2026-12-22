@@ -4,8 +4,8 @@
   "title": "Meter",
   "description": "A meter shows how much of something there is, as a bar filled between a low and a high value.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

@@ -4,8 +4,8 @@
   "title": "Button",
   "description": "Starts an action. Seven variants, three sizes and a pending state.",
   "dependencies": [
-    "class-variance-authority",
-    "cn"
+    "class-variance-authority@0.7.1",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

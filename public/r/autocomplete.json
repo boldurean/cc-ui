@@ -4,9 +4,9 @@
   "title": "Autocomplete",
   "description": "An autocomplete suggests matches while people type, and still takes any text they write.",
   "dependencies": [
-    "@base-ui/react",
-    "cn",
-    "lucide-react"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json",

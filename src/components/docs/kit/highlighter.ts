@@ -1,11 +1,11 @@
-import { createShikiFactory } from 'fumadocs-core/highlight/shiki';
+import { createShikiHighlighter } from 'fumadocs-core/highlight/shiki';
 import { createHighlighterCore } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
 // Only the languages the docs show, in GitHub's light and dark themes. The full Shiki bundle
 // carries about 300 grammars and a WASM engine, which made the Worker too big to deploy.
-export const docsHighlighter = createShikiFactory({
-  init: () =>
+export const docsHighlighter = createShikiHighlighter(
+  () =>
     createHighlighterCore({
       langs: [
         import('shiki/dist/langs/tsx.mjs'),
@@ -21,6 +21,16 @@ export const docsHighlighter = createShikiFactory({
       ],
       engine: createJavaScriptRegexEngine(),
     }),
-});
+  // GitHub's own pair (owner, 10 December 2026), the same as the markdown fences use.
+  { themes: { light: 'github-light', dark: 'github-dark' } }
+);
 
-export const getDocsHighlighter = () => docsHighlighter.getOrInit();
+/** Every language above. Wait for it before you color code. */
+export const highlighterReady = docsHighlighter.loadLanguage(
+  'tsx',
+  'typescript',
+  'bash',
+  'css',
+  'html',
+  'json'
+);

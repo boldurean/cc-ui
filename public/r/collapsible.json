@@ -4,8 +4,8 @@
   "title": "Collapsible",
   "description": "A collapsible hides extra content behind a button until people ask for it.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

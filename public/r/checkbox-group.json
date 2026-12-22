@@ -4,8 +4,8 @@
   "title": "Checkbox Group",
   "description": "Keeps a list of related checkboxes in one value, with an optional parent box that turns them all on or off.",
   "dependencies": [
-    "@base-ui/react",
-    "cn"
+    "@base-ui/react@1.10.0",
+    "cn@0.5.2"
   ],
   "registryDependencies": [
     "https://cc-ui.dev/r/style.json"

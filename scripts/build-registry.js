@@ -28,6 +28,21 @@ const withUrls = (item) =>
     ? { ...item, registryDependencies: item.registryDependencies.map(toUrl) }
     : item;
 
+// Packages get the exact version we tested with, read from our own package.json, so an app never
+// ends up with one that a component was not made for.
+const { dependencies: tested } = JSON.parse(
+  await readFile(new URL('../package.json', import.meta.url), 'utf8')
+);
+const withVersion = (name) => {
+  if (!/^\d/.test(tested[name] ?? '')) {
+    throw new Error(`${name} needs an exact version in package.json, because components bring it.`);
+  }
+
+  return `${name}@${tested[name]}`;
+};
+const withVersions = (item) =>
+  item.dependencies ? { ...item, dependencies: item.dependencies.map(withVersion) } : item;
+
 // The style item carries the theme as data, read from the one stylesheet the docs site loads too.
 const themeCss = await readFile(
   new URL('../registry/default/styles/cc.css', import.meta.url),
@@ -59,7 +74,9 @@ const withDocs = (item) =>
     : item;
 
 const readItem = async (file) =>
-  withDocs(withTheme(withUrls(JSON.parse(await readFile(new URL(file, itemsDir), 'utf8')))));
+  withDocs(
+    withTheme(withVersions(withUrls(JSON.parse(await readFile(new URL(file, itemsDir), 'utf8')))))
+  );
 const byTypeThenName = (a, b) =>
   (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9) || a.name.localeCompare(b.name);
 
