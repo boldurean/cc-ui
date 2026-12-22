@@ -16,28 +16,35 @@ import {
 import { Chart } from '@/registry/default/ui/charts';
 
 const limit = 1000;
-const goodForCalls = 50;
-const results = [680, 724, 655, 38];
+const results = [680, 724, 655, 702];
+const turn = { startAngle: -0.6 * Math.PI, endAngle: 0.6 * Math.PI };
+const ring = { innerRadius: ({ radius }: { radius: number }) => radius * 0.82, cornerRadius: 4 };
 
 const dialOf = (speed: number) =>
   defineChart({
+    svgAnimation: { duration: 400, easing: 'ease-out' },
     marks: [
       polar({
         radiusRatio: 1,
         scales: { angle: null, radius: null },
         marks: [
+          // The way stays, only the speed moves on it.
+          radialArc(pie([{ id: 'way', share: limit }], { value: 'share', ...turn }), {
+            ...ring,
+            fill: 'var(--muted)',
+            key: 'id',
+          }),
           radialArc(
             pie(
               [
                 { id: 'speed', share: speed },
                 { id: 'rest', share: limit - speed },
               ],
-              { value: 'share', startAngle: -0.6 * Math.PI, endAngle: 0.6 * Math.PI }
+              { value: 'share', ...turn }
             ),
             {
-              innerRadius: ({ radius }) => radius * 0.82,
-              cornerRadius: 4,
-              fill: ({ id }) => (id === 'speed' ? 'var(--chart-petrol)' : 'var(--muted)'),
+              ...ring,
+              fill: ({ id }) => (id === 'speed' ? 'var(--chart-petrol)' : 'transparent'),
               key: 'id',
             }
           ),
@@ -81,14 +88,17 @@ export function PieChart14() {
           />
         </div>
         <p className="absolute inset-x-0 bottom-6 text-center text-muted-foreground text-xs">
-          <span className="block font-bold text-3xl text-foreground tabular-nums">{speed}</span>
+          <span
+            aria-live="polite"
+            className="block font-bold text-3xl text-foreground tabular-nums"
+          >
+            {speed}
+          </span>
           of {limit.toLocaleString('en')} Mbit/s
         </p>
       </CardPanel>
       <CardFooter>
-        <CardDescription aria-live="polite">
-          {speed > goodForCalls ? 'Good for calls' : 'Too slow for calls'}
-        </CardDescription>
+        <CardDescription>Good for calls</CardDescription>
         <Button loading={testing} onClick={test} size="sm" variant="outline">
           Test again
         </Button>

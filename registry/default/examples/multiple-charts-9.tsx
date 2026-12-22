@@ -41,7 +41,12 @@ const withSpan = ({ end }: Weeks, length: number): Weeks => {
   return { start: last - length + 1, end: last };
 };
 
-const detailOf = (rows: typeof year) =>
+type View = { range: Weeks; svgAnimation: false | { duration: number } };
+// While people drag the window the bars answer at once. Only a button sends them on a way of their own.
+const byHand = (range: Weeks): View => ({ range, svgAnimation: false });
+const byButton = (range: Weeks): View => ({ range, svgAnimation: { duration: 400 } });
+
+const detailOf = (rows: typeof year, svgAnimation: View['svgAnimation']) =>
   defineChart(
     ({ width }) => ({
       marks: [
@@ -70,6 +75,7 @@ const detailOf = (rows: typeof year) =>
       },
     }),
     {
+      svgAnimation,
       focus: 'group-x',
       focusRing: false,
       tooltip: {
@@ -115,13 +121,13 @@ const overviewOf = (range: Weeks, onChange: (next: Weeks) => void) =>
   });
 
 export function MultipleCharts9() {
-  const [range, setRange] = useState<Weeks>({ start: 30, end: 42 });
+  const [{ range, svgAnimation }, setView] = useState(byHand({ start: 30, end: 42 }));
   const rows = useMemo(
     () => year.filter(({ week }) => week >= range.start && week <= range.end),
     [range]
   );
-  const detail = useMemo(() => detailOf(rows), [rows]);
-  const overview = useMemo(() => overviewOf(range, (next) => setRange(next)), [range]);
+  const detail = useMemo(() => detailOf(rows, svgAnimation), [rows, svgAnimation]);
+  const overview = useMemo(() => overviewOf(range, (next) => setView(byHand(next))), [range]);
   const mean = Math.round(rows.reduce((sum, { tickets }) => sum + tickets, 0) / rows.length);
   const words = `Weeks ${range.start} to ${range.end}, ${mean} tickets a week`;
 
@@ -133,7 +139,7 @@ export function MultipleCharts9() {
           aria-label="How many weeks"
           render={
             <RadioGroupPrimitive
-              onValueChange={(value) => setRange(withSpan(range, Number(value)))}
+              onValueChange={(value) => setView(byButton(withSpan(range, Number(value))))}
               value={spans.find(({ name }) => name === spanOf(range))?.length ?? null}
             />
           }

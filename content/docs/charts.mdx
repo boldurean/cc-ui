@@ -122,7 +122,7 @@ The whole year is small below, the picked weeks are big above. Move the window, 
 
 ## Motion
 
-Motion shows that a thing is still the same thing after its number changed. Here every reason keeps its bar, and the bar goes to its new place:
+Motion shows that a thing is still the same thing after its number changed. Press Week, Month or Year: every reason keeps its bar, and the bar goes to its new place.
 
 <Example name="bar-chart-16" />
 
@@ -132,11 +132,29 @@ Motion shows that a thing is still the same thing after its number changed. Here
 
 **No show at the start.** People came for the numbers. A chart that grows from nothing each time makes them wait.
 
+**Follow the hand at once.** While people drag a window or zoom, the chart goes with them, without motion of its own. Only a button sends it on its way.
+
+**Move only on the same scale.** When people pick another site, one line turns into the next, and they see where it is higher. With another unit or other days the old line says nothing about the new one, so the new one is there at once.
+
 **What moves by itself has a Pause button.** This is also a rule of WCAG, for everything that runs longer than five seconds.
 
 **Less motion is less motion.** When people ask their system for it, the new numbers are there at once. TanStack Charts looks after that.
 
-More charts that move: [one site after the other](/docs/line-chart#one-site-after-the-other), [live values](/docs/line-chart#live), [through the years](/docs/scatter-chart#through-the-years), [into a folder](/docs/treemap#go-inside) and [one part at a time](/docs/pie-chart#one-part-at-a-time).
+### See it move
+
+A chart stands still until its numbers change. Here you change them:
+
+- **[A year of tickets](/docs/scenes/charts#pick-the-weeks).** Press Month or Year, and the picked weeks grow out of the year.
+- **[Next laptop](/docs/scenes/radar-chart#compare-two-laptops).** Pick another model, and one shape turns into the other.
+- **[Internet speed](/docs/scenes/pie-chart#a-result-on-a-dial).** Press Test again, and the dial goes to the new speed.
+- **[New tickets by site](/docs/scenes/charts#hide-a-line).** Press a name, and its line fades. The others stay.
+- **[How busy are the servers](/docs/scenes/charts#pick-a-row).** Pick a server, and the line turns into the one of that server.
+- **[Alerts of a year](#zoom).** Zoom in, then press Whole year.
+- **[One site after the other](/docs/line-chart#one-site-after-the-other).** Pick a site, and the line turns into the next one.
+- **[A folder](/docs/treemap#go-inside).** Press it, and its boxes take the whole room.
+- **[One part at a time](/docs/pie-chart#one-part-at-a-time).** Pick a kind of device, and its part comes forward.
+- **[Through the years](/docs/scatter-chart#through-the-years).** Press Play, and every dot goes its way.
+- **[Live values](/docs/line-chart#live).** This one runs by itself, so it has a Pause button.
 
 ## Behavior
 
@@ -228,6 +246,15 @@ const definition = defineChart({
 ```
 
 The `key` says which thing a mark stands for. Without one, a bar may turn into its neighbor instead of going to its place.
+
+A chart people move by hand gets its motion only from the button. Keep it next to the window:
+
+```tsx title="tickets.tsx"
+const byHand = (weeks: Weeks) => ({ weeks, svgAnimation: false });
+const byButton = (weeks: Weeks) => ({ weeks, svgAnimation: { duration: 400 } });
+```
+
+The end of a ring goes to its new place in a straight line. For a tenth of the circle nobody sees that. For more, the ring leaves its circle on the way, so change it at once.
 
 For a line that rolls, and for springs, take `RendererChart` and give it `motion()` from `@tanstack/charts/motion`. That adds about 15 KB, only on the pages that use it. [Live values](/docs/line-chart#live) shows how.
 

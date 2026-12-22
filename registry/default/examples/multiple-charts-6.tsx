@@ -31,6 +31,8 @@ const tickets = sites.flatMap(({ site, counts }) =>
 
 const chartOf = (shown: readonly string[], onChange: (next: readonly string[]) => void) =>
   defineChart({
+    // A line fades in and out. The others stay where they are.
+    svgAnimation: { duration: 200, easing: 'ease-out' },
     marks: [lineY(tickets, { x: 'month', y: 'count', color: 'site' })],
     scales: {
       x: { scale: () => scalePoint<string>().domain(months) },

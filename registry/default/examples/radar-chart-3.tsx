@@ -28,12 +28,16 @@ const models = {
 const others = Object.keys(models).filter((model) => model !== ours);
 const scoresOf = (model: string) => models[model as keyof typeof models];
 
+const next = 'Next laptop';
+const pointsOf = (laptop: string, model: string) =>
+  scoresOf(model).map((score, index) => ({ laptop, score, topic: topics.at(index) ?? '' }));
+
 const chartOf = (picked: string) => {
-  const points = [ours, picked].flatMap((model) =>
-    scoresOf(model).map((score, index) => ({ model, score, topic: topics.at(index) ?? '' }))
-  );
+  const points = [...pointsOf(ours, ours), ...pointsOf(next, picked)];
 
   return defineChart({
+    // Every model is the next laptop here, so one shape turns into the other.
+    svgAnimation: { duration: 400, easing: 'ease-out' },
     marks: [
       polar({
         radiusRatio: 0.8,
@@ -54,17 +58,17 @@ const chartOf = (picked: string) => {
           radialArea(points, {
             angle: 'topic',
             radius: 'score',
-            color: 'model',
+            color: 'laptop',
             curve: curveLinearClosed,
             fillOpacity: 0.12,
-            stroke: ({ model }) => (model === ours ? 'var(--chart-gray)' : 'var(--chart-petrol)'),
+            stroke: ({ laptop }) => (laptop === ours ? 'var(--chart-gray)' : 'var(--chart-petrol)'),
             strokeWidth: 2,
           }),
         ],
       }),
     ],
     scales: { x: null, y: null },
-    color: { domain: [ours, picked], range: ['var(--chart-gray)', 'var(--chart-petrol)'] },
+    color: { domain: [ours, next], range: ['var(--chart-gray)', 'var(--chart-petrol)'] },
     focus: focusGroupAngle,
     tooltip,
   });
@@ -90,7 +94,7 @@ export function RadarChart3() {
   return (
     <Frame className="@container w-full max-w-2xl">
       <FrameHeader className="h-12 flex-row items-center justify-between gap-4 px-4 py-0">
-        <FrameTitle>Next laptop</FrameTitle>
+        <FrameTitle>{next}</FrameTitle>
         <Select onValueChange={(model) => setPicked(model ?? picked)} value={picked}>
           <SelectTrigger aria-label="Model to compare" className="w-44" size="sm">
             <SelectValue />

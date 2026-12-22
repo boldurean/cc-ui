@@ -22,6 +22,8 @@ const chartOf = (loads: number[]) => {
   const hours = loads.map((load, index) => ({ load, hour: index * 2 }));
 
   return defineChart({
+    // Every server has the same hours and the same scale, so one line can turn into the next.
+    svgAnimation: { duration: 400, easing: 'ease-out' },
     marks: [
       crosshair({ x: true, y: false }),
       decorative(
