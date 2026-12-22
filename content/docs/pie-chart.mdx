@@ -56,6 +56,12 @@ Up to three goals, each with a ring of its own.
 
 <Example name="pie-chart-4" />
 
+### How full each one is
+
+Each ring is one hall, and the pale part is what is free. The fullest one is orange. The names stand next to the rings, in the same order.
+
+<Example name="pie-chart-20" />
+
 ### Clock
 
 For hours of the day or months of the year, where the end meets the start.
@@ -84,7 +90,7 @@ npx shadcn@latest add https://cc-ui.dev/r/charts.json
 
 ## Usage
 
-`pie` works out the angles and `radialArc` draws them inside `polar`. A hole is the `innerRadius`. The squares are `waffleY`.
+`pie` works out the angles and `radialArc` draws them inside `polar`. A hole is the `innerRadius`. A dial that is open at the bottom gets a `startAngle` and an `endAngle`. Rings inside each other are `radialBarAngle` with a band for each ring. The squares are `waffleY`.
 
 ## Resources
 
