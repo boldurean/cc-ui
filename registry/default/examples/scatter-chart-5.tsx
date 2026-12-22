@@ -42,7 +42,10 @@ const definition = defineChart({
     },
   },
   focusRing: false,
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [{ id: 'count', label: 'Backups', text: ({ datum }) => `${datum.count}` }],
+  },
 });
 
 export function ScatterChart5() {

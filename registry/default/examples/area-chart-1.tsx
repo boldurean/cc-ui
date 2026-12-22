@@ -11,6 +11,8 @@ const used = [21, 24, 26, 31, 33, 38, 44, 46, 51, 57, 63, 68].map((terabytes, in
   terabytes,
 }));
 
+const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' });
+
 const definition = defineChart({
   marks: [
     crosshair({ x: true, y: false }),
@@ -26,7 +28,13 @@ const definition = defineChart({
     },
   },
   focus: 'nearest-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Month', text: ({ xValue }) => monthName.format(xValue) },
+      { channel: 'y', label: 'In use', text: ({ yValue }) => `${yValue} TB` },
+    ],
+  },
 });
 
 export function AreaChart1() {

@@ -35,7 +35,13 @@ const definition = defineChart({
     y: { scale: scaleLinear().domain([0, 42]), grid: true, axis: { ticks: { count: 4 } } },
   },
   focus: 'nearest-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Rack' },
+      { channel: 'y', label: 'Servers' },
+    ],
+  },
 });
 
 export function BarChart7() {

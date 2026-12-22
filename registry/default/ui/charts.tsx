@@ -18,8 +18,11 @@ const look = {
   tooltip:
     '[--ts-chart-tooltip-background:var(--popover)] [--ts-chart-tooltip-border-radius:var(--radius-lg)] [--ts-chart-tooltip-border:1px_solid_var(--border)] [--ts-chart-tooltip-color:var(--popover-foreground)] [--ts-chart-tooltip-font:400_12px/16px_var(--font-sans)] [--ts-chart-tooltip-padding:8px_10px] [--ts-chart-tooltip-shadow:0_4px_12px_rgb(0_0_0/8%)] [&_[class$=title]]:font-medium!',
   // The handles of a brush are thin lines. The clear stroke keeps them 22 px wide for the pointer.
+  // They are 8 px wide from the server and 24 px in the browser, so each has its own way to the middle.
   brush:
-    '[&_.handle]:w-[2px] [&_.handle]:translate-x-[11px] [&_.handle]:rounded-full [&_.handle]:fill-(--chart-petrol) [&_.handle]:stroke-[20px] [&_.handle]:stroke-transparent [&_.handle]:outline-offset-4 [&_.handle]:[pointer-events:all] [&_.handle:focus-visible]:outline-2 [&_.handle:focus-visible]:outline-ring [&_.selection]:fill-(--chart-petrol) [&_.selection]:stroke-none [&_.selection]:[fill-opacity:0.1]',
+    '[&_.handle]:w-[2px] [&_.handle]:translate-x-[11px] [&_.handle--end]:translate-x-[3px] [&_.handle--start]:translate-x-[3px] [&_.handle]:rounded-full [&_.handle]:fill-(--chart-petrol) [&_.handle]:stroke-[20px] [&_.handle]:stroke-transparent [&_.handle]:outline-offset-4 [&_.handle]:[pointer-events:all] [&_.handle:focus-visible]:outline-2 [&_.handle:focus-visible]:outline-ring [&_.selection]:fill-(--chart-petrol) [&_.selection]:stroke-none [&_.selection]:[fill-opacity:0.1]',
+  // While a zoom is active, TanStack draws a dashed frame. Ours is the ring of every component.
+  zoom: '[&_[data-zoom-active=true]]:stroke-ring [&_[data-zoom-active=true]]:[stroke-dasharray:none] [&_[data-zoom-active=true]]:[stroke-width:2px]',
   focus:
     '[--ts-chart-focus-fill:var(--background)] [&_.ts-chart]:rounded-md [&_.ts-chart]:outline-offset-4 [&_.ts-chart:focus-visible]:outline-2 [&_.ts-chart:focus-visible]:outline-ring',
 };

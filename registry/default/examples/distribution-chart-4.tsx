@@ -29,7 +29,17 @@ const definition = defineChart({
     },
   },
   color: { legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }) },
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'After', text: ({ xValue }) => `${xValue} min` },
+      {
+        channel: 'y',
+        label: 'Answered',
+        text: ({ yValue }) => `${Math.round(Number(yValue) * 100)}%`,
+      },
+    ],
+  },
 });
 
 export function DistributionChart4() {

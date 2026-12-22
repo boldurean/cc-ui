@@ -1,4 +1,5 @@
 import { defineChart, dot } from '@tanstack/charts';
+import { decorative } from '@tanstack/charts/mark/decorative';
 import { linearRegressionY } from '@tanstack/charts/regression';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
@@ -29,15 +30,17 @@ const servers = [
 
 const definition = defineChart({
   marks: [
-    linearRegressionY(servers, {
-      x: 'load',
-      y: 'heat',
-      ci: 0.95,
-      stroke: 'var(--chart-orange)',
-      strokeWidth: 2,
-      fill: 'var(--chart-orange)',
-      fillOpacity: 0.12,
-    }),
+    decorative(
+      linearRegressionY(servers, {
+        x: 'load',
+        y: 'heat',
+        ci: 0.95,
+        stroke: 'var(--chart-orange)',
+        strokeWidth: 2,
+        fill: 'var(--chart-orange)',
+        fillOpacity: 0.12,
+      })
+    ),
     dot(servers, { x: 'load', y: 'heat', key: 'id', r: 4, fillOpacity: 0.8 }),
   ],
   scales: {
@@ -51,7 +54,14 @@ const definition = defineChart({
       axis: { ticks: { count: 5, format: (value) => `${value}°` } },
     },
   },
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { field: 'id', label: 'Server' },
+      { channel: 'x', label: 'Load', text: ({ xValue }) => `${xValue}%` },
+      { channel: 'y', label: 'Heat', text: ({ yValue }) => `${yValue}°` },
+    ],
+  },
 });
 
 export function ScatterChart3() {

@@ -44,8 +44,14 @@ const definition = defineChart({
     range: ['var(--chart-gray)', 'var(--chart-petrol)'],
     legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }),
   },
-  focus: 'group-y',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { field: 'task', label: 'Task' },
+      { field: 'year', label: 'Year' },
+      { channel: 'x', label: 'Time', text: ({ xValue }) => `${xValue} h` },
+    ],
+  },
 });
 
 export function BarChart8() {

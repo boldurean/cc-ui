@@ -32,10 +32,10 @@ const definition = defineChart({
   tooltip: {
     use: tooltip,
     items: [
-      'y',
-      { field: 'low', label: 'At best' },
-      { field: 'likely', label: 'Likely' },
-      { field: 'high', label: 'At worst' },
+      { channel: 'y', label: 'Task' },
+      { id: 'low', label: 'At best', text: ({ datum }) => `${datum.low} days` },
+      { id: 'likely', label: 'Likely', text: ({ datum }) => `${datum.likely} days` },
+      { id: 'high', label: 'At worst', text: ({ datum }) => `${datum.high} days` },
     ],
   },
 });

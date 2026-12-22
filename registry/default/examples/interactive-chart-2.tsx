@@ -33,6 +33,7 @@ const chartOf = (shown: ZoomXWindow<Date>, onChange: (next: ZoomXWindow<Date>) =
         ariaLabel: 'Days to look at',
       }),
     ],
+    clip: true,
   });
 
 export function InteractiveChart2() {

@@ -22,6 +22,12 @@ const weeks = rollingWindow(tickets, {
   outputs: { mean: { value: 'opened', reduce: 'mean' } },
 });
 
+const dayName = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
 const definition = defineChart({
   marks: [
     lineY(tickets, { x: 'day', y: 'opened', stroke: 'var(--chart-soft)', strokeWidth: 1.5 }),
@@ -32,7 +38,13 @@ const definition = defineChart({
     y: { scale: scaleLinear().domain([0, 45]), grid: true, axis: { ticks: { count: 3 } } },
   },
   focus: 'nearest-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Day', text: ({ xValue }) => dayName.format(xValue) },
+      { channel: 'y', label: 'Tickets', text: ({ yValue }) => `${Math.round(Number(yValue))}` },
+    ],
+  },
 });
 
 export function LineChart3() {

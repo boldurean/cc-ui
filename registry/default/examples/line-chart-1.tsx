@@ -21,7 +21,13 @@ const definition = defineChart({
     y: { scale: scaleLinear().domain([0, 400]), grid: true, axis: { ticks: { count: 4 } } },
   },
   focus: 'nearest-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Month' },
+      { channel: 'y', label: 'Closed' },
+    ],
+  },
 });
 
 export function LineChart1() {

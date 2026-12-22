@@ -47,7 +47,13 @@ const definition = defineChart({
     },
   },
   focus: 'nearest-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Time', text: ({ xValue }) => clock(xValue) },
+      { channel: 'y', label: 'Heat', text: ({ yValue }) => `${yValue}°` },
+    ],
+  },
 });
 
 export function LineChart5() {

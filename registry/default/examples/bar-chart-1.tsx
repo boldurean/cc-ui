@@ -21,7 +21,13 @@ const definition = defineChart({
   },
   focus: 'group-x',
   focusRing: false,
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Month' },
+      { channel: 'y', label: 'Laptops' },
+    ],
+  },
 });
 
 export function BarChart1() {

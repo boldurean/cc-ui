@@ -43,7 +43,14 @@ const definition = defineChart({
       axis: { label: 'Tickets for each person', ticks: { count: 4 } },
     },
   },
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { field: 'year', label: 'Year' },
+      { channel: 'x', label: 'People' },
+      { channel: 'y', label: 'Tickets for each' },
+    ],
+  },
 });
 
 export function ScatterChart4() {

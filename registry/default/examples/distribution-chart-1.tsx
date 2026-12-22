@@ -31,7 +31,13 @@ const definition = defineChart({
     y: { scale: scaleLinear().domain([0, 15]), grid: true, axis: { ticks: { count: 3 } } },
   },
   focusRing: false,
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { id: 'wait', label: 'Wait', text: ({ datum }) => `${datum.x1} to ${datum.x2} min` },
+      { field: 'tickets', label: 'Tickets' },
+    ],
+  },
 });
 
 export function DistributionChart1() {

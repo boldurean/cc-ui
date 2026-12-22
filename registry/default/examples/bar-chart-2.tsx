@@ -34,7 +34,13 @@ const definition = defineChart({
   },
   focus: 'group-y',
   focusRing: false,
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'y', label: 'Reason' },
+      { channel: 'x', label: 'Tickets' },
+    ],
+  },
 });
 
 export function BarChart2() {

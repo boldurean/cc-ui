@@ -36,7 +36,27 @@ const definition = defineChart({
   },
   focus: 'group-y',
   focusRing: false,
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'y', label: 'Topic' },
+      {
+        id: 'middle',
+        label: 'Middle',
+        text: ({ datum }) => (datum.kind === 'summary' ? `${datum.median} h` : null),
+      },
+      {
+        id: 'half',
+        label: 'Half of all',
+        text: ({ datum }) => (datum.kind === 'summary' ? `${datum.q1} to ${datum.q3} h` : null),
+      },
+      {
+        id: 'odd',
+        label: 'Odd one',
+        text: ({ datum }) => (datum.kind === 'outlier' ? `${datum.value} h` : null),
+      },
+    ],
+  },
 });
 
 export function DistributionChart2() {

@@ -35,7 +35,7 @@ const definition = defineChart({
   },
   color: { legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }) },
   focus: 'group-x',
-  tooltip,
+  tooltip: { use: tooltip, items: [{ channel: 'y', text: ({ yValue }) => `${yValue}%` }] },
 });
 
 export function LineChart2() {

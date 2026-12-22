@@ -14,6 +14,8 @@ const work = Object.entries(hours).flatMap(([team, values]) =>
   values.map((spent, index) => ({ team, spent, month: new Date(Date.UTC(2026, index)) }))
 );
 
+const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' });
+
 const definition = defineChart({
   marks: [
     areaY(work, {
@@ -32,7 +34,10 @@ const definition = defineChart({
   },
   color: { legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }) },
   focus: 'group-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [{ channel: 'x', text: ({ xValue }) => monthName.format(xValue) }],
+  },
 });
 
 export function AreaChart4() {

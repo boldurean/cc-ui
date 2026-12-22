@@ -41,7 +41,10 @@ const definition = defineChart({
   focusRing: false,
   tooltip: {
     use: tooltip,
-    items: ['y', { field: 'tickets', label: 'Tickets' }],
+    items: [
+      { channel: 'y', label: 'Step' },
+      { field: 'tickets', label: 'Tickets' },
+    ],
   },
 });
 

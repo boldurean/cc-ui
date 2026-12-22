@@ -30,7 +30,15 @@ const definition = defineChart({
     },
   },
   focus: 'nearest-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Month' },
+      { channel: 'y', label: 'Middle', text: ({ yValue }) => `${yValue} h` },
+      { id: 'half', label: 'Half of all', text: ({ datum }) => `${datum.low} to ${datum.high} h` },
+      { id: 'most', label: 'Nine of ten', text: ({ datum }) => `${datum.fast} to ${datum.slow} h` },
+    ],
+  },
 });
 
 export function AreaChart5() {

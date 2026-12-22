@@ -17,6 +17,8 @@ const stock = [
   { month: '2026-09-01', plan: 152, real: 166 },
 ].map((row) => ({ ...row, month: new Date(row.month) }));
 
+const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' });
+
 const definition = defineChart({
   marks: [
     differenceY(stock, {
@@ -36,7 +38,22 @@ const definition = defineChart({
     y: { scale: scaleLinear().domain([80, 180]), grid: true, axis: { ticks: { count: 4 } } },
   },
   focus: 'nearest-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Month', text: ({ xValue }) => monthName.format(xValue) },
+      {
+        id: 'real',
+        label: 'In stock',
+        text: ({ datum }) => ('real' in datum ? `${datum.real}` : null),
+      },
+      {
+        id: 'plan',
+        label: 'Plan',
+        text: ({ datum }) => ('plan' in datum ? `${datum.plan}` : null),
+      },
+    ],
+  },
 });
 
 export function LineChart4() {

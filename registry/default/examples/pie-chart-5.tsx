@@ -35,7 +35,13 @@ const definition = defineChart({
   ],
   scales: { x: null, y: null },
   focusRing: false,
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { field: 'hour', label: 'From' },
+      { field: 'calls', label: 'Calls' },
+    ],
+  },
 });
 
 export function PieChart5() {

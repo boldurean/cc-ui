@@ -36,7 +36,15 @@ const definition = defineChart({
   },
   color: { legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }) },
   focus: 'group-x',
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      {
+        channel: 'y',
+        text: ({ y1Value, y2Value }) => `${Math.round((Number(y2Value) - Number(y1Value)) * 100)}%`,
+      },
+    ],
+  },
 });
 
 export function AreaChart3() {

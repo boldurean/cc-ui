@@ -45,7 +45,13 @@ const definition = defineChart({
       axis: { ticks: { count: 5, format: (value) => `${value} s` } },
     },
   },
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: 'x', label: 'Size', text: ({ xValue }) => `${Math.round(Number(xValue))} GB` },
+      { channel: 'y', label: 'Time', text: ({ yValue }) => `${Math.round(Number(yValue))} s` },
+    ],
+  },
 });
 
 export function ScatterChart6() {

@@ -48,7 +48,13 @@ const definition = defineChart({
     legend: colorLegend({ items: colorLegendItems({ justify: 'start', gap: 16 }) }),
   },
   focusRing: false,
-  tooltip,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { field: 'topic', label: 'Topic' },
+      { id: 'share', label: 'Share', text: ({ datum }) => `${datum.share}%` },
+    ],
+  },
 });
 
 export function BarChart6() {

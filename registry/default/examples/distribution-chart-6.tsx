@@ -49,10 +49,7 @@ const definition = defineChart({
   focusRing: false,
   tooltip: {
     use: tooltip,
-    items: [
-      { field: 'topic', label: 'Topic' },
-      { field: 'hour', label: 'Hours' },
-    ],
+    items: [{ field: 'hour', label: 'Hours' }],
   },
 });
 

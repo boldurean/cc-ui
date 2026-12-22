@@ -57,7 +57,11 @@ const definition = defineChart({
   focusRing: false,
   tooltip: {
     use: tooltip,
-    items: ['y', 'x', { id: 'share', label: 'In use', text: ({ datum }) => `${datum.share}%` }],
+    items: [
+      { channel: 'y', label: 'Room' },
+      { channel: 'x', label: 'Day' },
+      { id: 'share', label: 'In use', text: ({ datum }) => `${datum.share}%` },
+    ],
   },
 });
 

@@ -18,10 +18,7 @@ const definition = defineChart({
   focusRing: false,
   tooltip: {
     use: tooltip,
-    items: [
-      { field: 'state', label: 'State' },
-      { id: 'share', label: 'Share', text: ({ datum }) => `${datum.share}%` },
-    ],
+    items: [{ id: 'share', label: 'Share', text: ({ datum }) => `${datum.share}%` }],
   },
 });
 

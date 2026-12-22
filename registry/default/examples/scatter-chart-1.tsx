@@ -41,7 +41,14 @@ const definition = defineChart({
       axis: { ticks: { count: 4, format: (value) => `${value}%` } },
     },
   },
-  tooltip: { use: tooltip, items: [{ field: 'id', label: 'Laptop' }, 'x', 'y'] },
+  tooltip: {
+    use: tooltip,
+    items: [
+      { field: 'id', label: 'Laptop' },
+      'x',
+      { channel: 'y', label: 'Battery', text: ({ yValue }) => `${yValue}%` },
+    ],
+  },
 });
 
 export function ScatterChart1() {

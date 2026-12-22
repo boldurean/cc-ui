@@ -51,8 +51,11 @@ const definition = defineChart({
   tooltip: {
     use: tooltip,
     items: [
-      'x',
-      ...(['open', 'high', 'low', 'close'] as const).map((field) => ({ field, label: field })),
+      { channel: 'x', label: 'Day' },
+      { id: 'open', label: 'First', text: ({ datum }) => `€${datum.open}` },
+      { id: 'high', label: 'Highest', text: ({ datum }) => `€${datum.high}` },
+      { id: 'low', label: 'Lowest', text: ({ datum }) => `€${datum.low}` },
+      { id: 'close', label: 'Last', text: ({ datum }) => `€${datum.close}` },
     ],
   },
 });
