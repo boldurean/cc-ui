@@ -30,67 +30,83 @@ const resultsOf = (picked: string) =>
     return { headset, votes, share: Math.round((votes / all) * 100), mine: headset === picked };
   });
 
+// A letter takes about 6 px, and the name keeps 10 px free on both sides.
+const roomFor = (name: string) => name.length * 6 + 20;
+
 const chartOf = (picked: string) => {
   const results = resultsOf(picked);
 
-  return defineChart({
-    marks: [
-      decorative(
-        barX(results, {
-          x: () => 100,
-          y: 'headset',
-          fill: 'var(--chart-petrol)',
-          fillOpacity: 0.08,
-          maxThickness: 32,
-          radius: 5,
-        })
-      ),
-      barX(results, {
-        x: 'share',
-        y: 'headset',
-        fill: ({ mine }) => (mine ? 'var(--chart-petrol)' : 'var(--chart-soft)'),
-        maxThickness: 32,
-        radius: 5,
-      }),
-      decorative(
-        text(results, {
-          x: () => 0,
-          y: 'headset',
-          text: 'headset',
-          anchor: 'start',
-          dx: 10,
-          fill: ({ mine }) => (mine ? 'var(--color-white)' : 'var(--foreground)'),
-          fontSize: 12,
-          fontWeight: 500,
-        })
-      ),
-      decorative(
-        text(results, {
-          x: () => 100,
-          y: 'headset',
-          text: ({ share }) => `${share}%`,
-          anchor: 'end',
-          dx: -10,
-          fontSize: 12,
-          fontWeight: 500,
-        })
-      ),
-    ],
-    scales: {
-      x: { scale: scaleLinear().domain([0, 100]), axis: false },
-      y: { scale: () => scaleBand<string>().padding(0.1), axis: false },
+  return defineChart(
+    ({ width }) => {
+      const isInside = ({ share, headset }: (typeof results)[number]) =>
+        (share / 100) * width > roomFor(headset);
+      // White is only for a name that is all on the dark bar. When the bar is too short, its name
+      // stands next to it.
+      const isWhite = (row: (typeof results)[number]) => row.mine && isInside(row);
+      const isNextTo = (row: (typeof results)[number]) => row.mine && !isInside(row);
+
+      return {
+        marks: [
+          decorative(
+            barX(results, {
+              x: () => 100,
+              y: 'headset',
+              fill: 'var(--chart-petrol)',
+              fillOpacity: 0.08,
+              maxThickness: 32,
+              radius: 5,
+            })
+          ),
+          barX(results, {
+            x: 'share',
+            y: 'headset',
+            fill: ({ mine }) => (mine ? 'var(--chart-petrol)' : 'var(--chart-soft)'),
+            maxThickness: 32,
+            radius: 5,
+          }),
+          decorative(
+            text(results, {
+              x: (row) => (isNextTo(row) ? row.share : 0),
+              y: 'headset',
+              text: 'headset',
+              anchor: 'start',
+              dx: 10,
+              fill: (row) => (isWhite(row) ? 'var(--color-white)' : 'var(--foreground)'),
+              fontSize: 12,
+              fontWeight: 500,
+            })
+          ),
+          decorative(
+            text(results, {
+              x: () => 100,
+              y: 'headset',
+              text: ({ share }) => `${share}%`,
+              anchor: 'end',
+              dx: -10,
+              fontSize: 12,
+              fontWeight: 500,
+            })
+          ),
+        ],
+        scales: {
+          x: { scale: scaleLinear().domain([0, 100]), axis: false },
+          y: { scale: () => scaleBand<string>().padding(0.1), axis: false },
+        },
+        margin: 0,
+      };
     },
-    margin: 0,
-    focus: 'group-y',
-    focusRing: false,
-    tooltip: {
-      use: tooltip,
-      items: [
-        { field: 'headset', label: 'Headset' },
-        { field: 'votes', label: 'Votes' },
-      ],
-    },
-  });
+    {
+      focus: 'group-y',
+      focusRing: false,
+      tooltip: {
+        use: tooltip,
+        items: [
+          { field: 'headset', label: 'Headset' },
+          { field: 'votes', label: 'Votes' },
+        ],
+      },
+    }
+  );
 };
 
 const Results = ({ picked }: { picked: string }) => {

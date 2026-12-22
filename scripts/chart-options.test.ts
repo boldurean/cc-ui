@@ -11,7 +11,7 @@ const charts = readdirSync(folder)
 // second argument. Inside of the function a tooltip is ignored without an error. The function ends
 // at the first closing bracket that stands as far to the left as the line it starts on.
 const insideFunction = (text: string) =>
-  [...text.matchAll(/^( *).*\(\{ width \}\) => \(\{\n([\s\S]*?)\n\1\}\)/gm)].map(
+  [...text.matchAll(/^( *).*\(\{ width \}\) => \(?\{\n([\s\S]*?)\n\1\}/gm)].map(
     ([, , body = '']) => body
   );
 const answersInside = (text: string) =>
@@ -33,6 +33,7 @@ it('sees a tooltip in the wrong place', () => {
     '}));',
   ].join('\n');
   expect(answersInside(wrong)).toBe(true);
+  expect(answersInside(wrong.replace('=> ({', '=> {').replace('}));', '});'))).toBe(true);
 });
 
 it('finds the charts that change with their width', () => {
