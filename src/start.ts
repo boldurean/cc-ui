@@ -35,8 +35,18 @@ const llmMiddleware = createMiddleware().server(({ next, request }) => {
   return next();
 });
 
+// Every answer names the files of its release, and the theme of whoever asked is in it. So a browser,
+// or a network on the way, asks again before it shows one it kept.
+const freshMiddleware = createMiddleware().server(async ({ next }) => {
+  const result = await next();
+  if (!result.response.headers.has('cache-control')) {
+    result.response.headers.set('cache-control', 'private, no-cache');
+  }
+  return result;
+});
+
 export const startInstance = createStart(() => {
   return {
-    requestMiddleware: [movedHostMiddleware, csrfMiddleware, llmMiddleware],
+    requestMiddleware: [freshMiddleware, movedHostMiddleware, csrfMiddleware, llmMiddleware],
   };
 });

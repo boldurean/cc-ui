@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { isMissingFile, missingFileScript } from '@/lib/new-build';
+import { isMissingFile, isNoAnswer, missingFileScript } from '@/lib/new-build';
 
 const here = 'https://cc-ui.dev/docs/check';
 const button = 'https://cc-ui.dev/docs/button';
@@ -21,7 +21,7 @@ const openPage = (store: Map<string, string>, { online = true, missingStyles = f
   const styles = [{ href: 'https://cc-ui.dev/assets/app-1.css', sheet: missingStyles ? null : {} }];
   const listeners = new Map<string, (event: object) => void>();
   const page = { readyState: 'loading', querySelectorAll: () => styles };
-  const window: { loadNewBuild?: (href: string) => boolean } = {};
+  const window: { loadNewBuild?: (href: string, most?: number) => boolean } = {};
 
   new Function(
     ...['window', 'document', 'location', 'sessionStorage', 'navigator', 'addEventListener'],
@@ -33,7 +33,7 @@ const openPage = (store: Map<string, string>, { online = true, missingStyles = f
   return {
     location,
     page,
-    load: (href = here) => window.loadNewBuild?.(href),
+    load: (href = here, most?: number) => window.loadNewBuild?.(href, most),
     fail: (src: string) => listeners.get('error')?.({ target: { src } }),
   };
 };
@@ -58,6 +58,13 @@ describe('a file of another build is gone', () => {
       [false, 0],
     ]);
     vi.useRealTimers();
+  });
+
+  it('tries only as often as asked', () => {
+    const store = new Map<string, string>();
+    expect(openPage(store).load(here, 1)).toBe(true);
+    expect(openPage(store).load(here, 1)).toBe(false);
+    expect(openPage(store).load()).toBe(true);
   });
 
   it('starts over for a later release', () => {
@@ -136,5 +143,23 @@ describe('isMissingFile', () => {
   it('leaves other faults alone', () => {
     expect(isMissingFile(new TypeError('x is not a function'))).toBe(false);
     expect(isMissingFile('gone')).toBe(false);
+  });
+});
+
+describe('isNoAnswer', () => {
+  it.each([
+    'Failed to fetch',
+    'NetworkError when attempting to fetch resource.',
+    'Load failed',
+    'Load failed (cc-ui.dev)',
+  ])('knows how a browser says it: %s', (message) => {
+    expect(isNoAnswer(new TypeError(message))).toBe(true);
+  });
+
+  it('leaves a missing file and a page we do not know alone', () => {
+    expect(
+      isNoAnswer(new TypeError('Failed to fetch dynamically imported module: /assets/one.js'))
+    ).toBe(false);
+    expect(isNoAnswer(new Error('unknown page: charts.mdx'))).toBe(false);
   });
 });
