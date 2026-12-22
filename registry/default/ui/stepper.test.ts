@@ -25,7 +25,7 @@ const html = (props: StepperProps, items = steps) =>
       ...items.map((item, index) =>
         make(
           StepperItem,
-          { key: index, ...item },
+          item,
           make(
             StepperTrigger,
             null,

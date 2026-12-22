@@ -10,9 +10,7 @@ const html = (items: ItemProps[], value?: number, marker?: ReactNode) =>
     make(
       Timeline,
       { value },
-      ...items.map((props, index) =>
-        make(TimelineItem, { key: index, ...props }, make(TimelineMarker, null, marker))
-      )
+      ...items.map((props) => make(TimelineItem, props, make(TimelineMarker, null, marker)))
     )
   );
 const statesIn = (markup: string) =>
