@@ -169,11 +169,36 @@ All of them take a number. How exact is it?
   </Choice>
 </Choices>
 
+## Line, bar or pie chart?
+
+All of them turn numbers into a picture. What do people want to know?
+
+<Choices>
+  <Choice component="Line chart" job="How it changes over time">
+    The line goes up or down, and people see it before they read a number.
+  </Choice>
+  <Choice component="Bar chart" job="Which one has the most">
+    Nothing is quicker to compare than two bars on the same line.
+  </Choice>
+  <Choice component="Pie chart" job="What the whole is made of">
+    Up to five parts. With more of them, take bars.
+  </Choice>
+  <Choice component="Table" job="The exact numbers">
+    People look one up, or copy it. It can stand below a chart.
+  </Choice>
+</Choices>
+
+There are twelve more kinds. [Charts](/docs/charts) sorts them by the question they answer.
+
 ## Change log
 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '22 December 2026',
+      description: 'A question about charts.',
+    },
     {
       name: '16 December 2026',
       description: 'New. Ten questions that help you pick between components that look alike.',

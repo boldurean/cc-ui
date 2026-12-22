@@ -8,8 +8,11 @@ export const frontmatter = (mdx) => {
   return { title: field('title'), description: field('description') };
 };
 
-// The registry item a page installs, from its <Install item="…" /> tag.
-export const installItem = (mdx) => /<Install\s+item="([\w-]+)"/.exec(mdx)?.[1];
+// The registry item a page installs, from its <Install item="…" /> tag. The page of one kind of
+// chart has no item of its own, so it writes the command for all charts out.
+export const installItem = (mdx) =>
+  /<Install\s+item="([\w-]+)"/.exec(mdx)?.[1] ??
+  /shadcn@latest add https:\/\/cc-ui\.dev\/r\/(charts)\.json/.exec(mdx)?.[1];
 
 const reexports = (list) =>
   list

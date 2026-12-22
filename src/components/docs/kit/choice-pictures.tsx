@@ -50,6 +50,24 @@ const Line = ({ children }: { children: ReactNode }) => (
   <span className="flex items-center gap-2">{children}</span>
 );
 
+const Drawing = ({ children }: { children: ReactNode }) => (
+  <svg aria-hidden="true" className="absolute inset-0 m-auto fill-none" viewBox="0 0 152 72">
+    {children}
+  </svg>
+);
+
+const parts = [
+  { part: 52, from: 0, color: 'stroke-(--chart-petrol)' },
+  { part: 30, from: 52, color: 'stroke-(--chart-orange)' },
+  { part: 18, from: 82, color: 'stroke-(--chart-amber)' },
+];
+
+const rows = [
+  { site: 'Dublin', tickets: 318 },
+  { site: 'Leeds', tickets: 181 },
+  { site: 'Cork', tickets: 103 },
+];
+
 const Controls = ({ className, children }: { className?: string; children: ReactNode }) => (
   <span
     className={cn('absolute inset-x-3 inset-y-0 flex flex-col justify-center gap-2', className)}
@@ -313,6 +331,51 @@ export const choicePictures: Record<string, ReactNode> = {
   input: (
     <Controls>
       <Input defaultValue="PO-48213" />
+    </Controls>
+  ),
+  'line-chart': (
+    <Drawing>
+      <path d="M8 60H144" className="stroke-foreground/12" />
+      <path
+        d="M8 50 35 40 62 45 90 27 117 31 144 12"
+        className="stroke-(--chart-petrol) stroke-2"
+      />
+    </Drawing>
+  ),
+  'bar-chart': (
+    <Drawing>
+      <path d="M8 60H144" className="stroke-foreground/12" />
+      <path
+        d="M26 60V12M59 60V28M93 60V36M126 60V46"
+        className="stroke-(--chart-petrol) stroke-18"
+      />
+    </Drawing>
+  ),
+  // Each part is a piece of a circle that is 100 units long, turned to where the last one ends.
+  'pie-chart': (
+    <Drawing>
+      {parts.map(({ part, from, color }) => (
+        <circle
+          className={cn('stroke-14', color)}
+          cx="76"
+          cy="36"
+          key={color}
+          pathLength={100}
+          r="22"
+          strokeDasharray={`${part - 2} 100`}
+          strokeDashoffset={-from}
+        />
+      ))}
+    </Drawing>
+  ),
+  table: (
+    <Controls className="gap-0">
+      {rows.map(({ site, tickets }) => (
+        <span className="flex justify-between border-b py-1 last:border-0" key={site}>
+          {site}
+          <span className="tabular-nums">{tickets}</span>
+        </span>
+      ))}
     </Controls>
   ),
 };

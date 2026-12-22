@@ -59,6 +59,17 @@ Details: https://cc-ui.dev/docs/installation.md
 - Show toasts with `toastManager.add({ title, description, type })` from `@/components/ui/toast`. Wrap the app once in `ToastProvider`, and in `AnchoredToastProvider` too for toasts tied to an element.
 - For behavior a styled part does not cover, a component built on a Base UI part also exports it, such as `DialogPrimitive`. The index and the Primitives page list them.
 
+### Charts
+
+- Charts have a command of their own: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`. It adds `Chart`, the colors, and `@tanstack/charts` in the version CC UI was tested with. `ui.json` leaves them out.
+- Write them with the API of TanStack Charts: `defineChart` with marks and scales, given to `Chart` from `@/components/ui/charts` in place of theirs. There are no wrappers such as `BarChart`. https://cc-ui.dev/docs/charts.md says which kind fits which question, and each kind has a page of its own.
+- Keep a definition outside of the component. When it needs state or props, build it with a function in `useMemo`, so it changes only with them.
+- Every `Chart` has an `ariaLabel` that says the news, such as "Tickets by site. Dublin has the most, 318", and a `height`. Next to a list or a button, `onSelect` tells what people pressed.
+- Give links, ticks and labels a `key`. Wrap marks that only decorate in `decorative()`, so the keyboard skips them.
+- Take colors from `var(--chart-petrol)`, `-orange`, `-amber`, `-teal`, `-sky`, `-gray` and `-soft`. One line of data has one color. A second color means a second thing. White text goes on petrol only.
+- Next to a chart every button is `outline`: the chart is the colorful thing on the screen.
+- Set `initialWidth` on a small chart, so the server draws it at its real size. In a narrow place `defineChart(({ width }) => …)` leaves out what people need least.
+
 ### Color
 
 - Fill one button per view: the main action uses the default variant, the rest are `outline`, `ghost` or `secondary`.
@@ -101,6 +112,7 @@ Details: https://cc-ui.dev/docs/installation.md
 - Every import, prop and part appears in the component's docs page.
 - One filled button per view, and only role colors.
 - Every field has a label, every icon-only control has a name.
+- Every chart has an `ariaLabel` with the news, starts its bars at zero, and has no filled button beside it.
 - Labels are verbs in sentence case, and errors say how to fix them.
 - Overlays keep the root, trigger, popup order, with `render` for custom triggers.
 - The linter reports no `cc-ui/` rule, when the project has `lint/cc-ui.mjs`. To add the rules: `npx shadcn@latest add https://cc-ui.dev/r/lint.json`, then https://cc-ui.dev/docs/lint.md to turn them on.

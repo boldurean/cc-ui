@@ -156,6 +156,24 @@ const Servers = () => (
   </Frame>
 );
 
+const tickets = [212, 188, 246, 291, 274, 318];
+const places = tickets.map((count, index) => `${index * 52 + 10} ${110 - count / 3.6}`);
+
+const Tickets = () => (
+  <Card className="w-full max-w-92">
+    <CardHeader>
+      <CardTitle>New tickets</CardTitle>
+      <CardDescription>Dublin, July to December</CardDescription>
+    </CardHeader>
+    <CardPanel>
+      <svg className="w-full fill-none" viewBox="0 0 280 114">
+        <path className="stroke-border" d="M0 14H280M0 62H280M0 110H280" />
+        <path className="stroke-(--chart-petrol) stroke-2" d={`M${places.join(' ')}`} />
+      </svg>
+    </CardPanel>
+  </Card>
+);
+
 const Answers = () => (
   <Card className="w-full max-w-92">
     <CardHeader>
@@ -267,6 +285,7 @@ export const jobPictures: Partial<Record<string, ReactNode>> = {
   alert: <Warning />,
   'alert-dialog': <Question />,
   combobox: <Search />,
+  charts: <Tickets />,
   'data-table': <Servers />,
   form: <Answers />,
   sheet: <Details />,

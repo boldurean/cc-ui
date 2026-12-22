@@ -129,6 +129,22 @@ Write a chart the way [TanStack Charts](https://tanstack.com/charts/latest/docs/
 - **Scales** turn data into places. `scaleBand` is for names, `scaleLinear` for numbers, `scaleUtc` for dates.
 - **Focus** says which point answers: `nearest-x` for lines, `group-x` for bars.
 
+### Narrow places
+
+A chart is as wide as its place, so most of them need nothing more. When words get in each other’s way, give `defineChart` a function. It gets the width, and leaves out what people need least:
+
+```tsx title="tickets.tsx"
+const definition = defineChart(({ width }) => ({
+  marks: [barX(tickets, { x: 'count', y: 'reason' })],
+  scales: {
+    x: { scale: scaleLinear, axis: { ticks: { count: width < 240 ? 3 : 6 } } },
+    y: { scale: scaleBand },
+  },
+}));
+```
+
+### Data that changes
+
 Keep the definition outside of the component when the data never changes. When it does, build it inside. The React Compiler, or `useMemo`, keeps it from being built twice.
 
 ### Pick colors
@@ -157,7 +173,7 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
     {
       name: 'definition',
       type: 'ChartDefinition',
-      description: 'What `defineChart` returns. Needed.',
+      description: 'What defineChart returns. Needed.',
     },
     {
       name: 'ariaLabel',
@@ -174,6 +190,13 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
       name: 'aspectRatio',
       type: 'number',
       description: 'Width by height, in place of a fixed height.',
+    },
+    {
+      name: 'initialWidth',
+      type: 'number',
+      default: '640',
+      description:
+        'The width the server draws. Give a small chart its real one, so it does not grow into place.',
     },
     {
       name: 'onSelect',
