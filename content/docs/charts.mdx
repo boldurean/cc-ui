@@ -15,6 +15,9 @@ Start from what people want to know:
 
 - **How does it change over time?** A [line](/docs/line-chart). An [area](/docs/area-chart) when the amount matters too. A [sparkline](/docs/sparkline) next to a number.
 - **Which one has the most?** [Bars](/docs/bar-chart), lying down when the names are long.
+- **Who leads?** [Lines by place](/docs/line-chart#who-leads), from the first to the last.
+- **Is it good enough?** [Bars against a goal](/docs/bar-chart#against-a-goal). [Rings](/docs/pie-chart#how-full-each-one-is) when each one can be full.
+- **What comes next?** A line with [an area that gets wider](/docs/line-chart#what-comes-next).
 - **What is it made of?** [Stacked bars](/docs/bar-chart). A [pie](/docs/pie-chart) for up to five parts, a [treemap](/docs/treemap) for many.
 - **How do the values spread?** A [distribution chart](/docs/distribution-chart).
 - **Do two numbers belong together?** A [scatter chart](/docs/scatter-chart).
@@ -234,6 +237,36 @@ color: {
 }
 ```
 
+### Names people can press
+
+`interactiveColorLegend` makes a button of every name. You keep the list of what is shown, and the chart does the rest. The mark needs `color`, not only `stroke`:
+
+```tsx title="tickets.tsx"
+marks: [lineY(tickets, { x: 'month', y: 'count', color: 'site' })],
+color: {
+  domain: ['Dublin', 'Leeds', 'Cork'],
+  range: ['var(--chart-petrol)', 'var(--chart-orange)', 'var(--chart-amber)'],
+  legend: interactiveColorLegend({
+    visible: controlledSignal(shown, (next) => setShown(next)),
+  }),
+}
+```
+
+### One pointer for many charts
+
+Make one cursor and give it to every definition. Then all of them show the same time:
+
+```tsx title="server.tsx"
+const [cursor] = useState(() => createChartCursor<number, number>());
+
+defineChart({
+  // …
+  cursor: { use: cursorHost, controller: cursor, mode: 'focus', match: 'x' },
+});
+```
+
+To write the numbers above the charts, read the cursor with `useSyncExternalStore`. [This example](#one-pointer-for-two-charts) shows how.
+
 ### Your own tooltip
 
 `renderTooltipBody` takes any JSX, so a tooltip can hold our components, such as a [badge](/docs/badge) or an [avatar](/docs/avatar).
@@ -278,6 +311,11 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
       name: 'onSelect',
       type: '(point: ChartPoint | null) => void',
       description: 'Called when people press a point.',
+    },
+    {
+      name: 'onFocusChange',
+      type: '(point: ChartPoint | null) => void',
+      description: 'Called when the pointer or an arrow key goes to another point.',
     },
     {
       name: 'renderTooltipBody',
@@ -331,7 +369,7 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
     {
       name: '22 December 2026',
       description:
-        'New. Fifteen kinds of charts, made with TanStack Charts. They install with a command of their own, and can move when their numbers change.',
+        'New. Fifteen kinds of charts with 119 scenes, made with TanStack Charts. They install with a command of their own, and can move when their numbers change.',
       notify: true,
     },
   ]}

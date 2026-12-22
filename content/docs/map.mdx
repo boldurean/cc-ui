@@ -44,7 +44,9 @@ npx shadcn@latest add https://cc-ui.dev/r/charts.json
 
 ## Usage
 
-`geoShape` draws GeoJSON, the format most maps come in. It needs a projection, which turns places into points on the screen. They come from a small package of their own:
+Rooms with straight walls need no map at all: one `rect` for each room, with its corners in meters. [Find a free room](/docs/scenes/map) is made that way.
+
+For everything else, `geoShape` draws GeoJSON, the format most maps come in. It needs a projection, which turns places into points on the screen. They come from a small package of their own:
 
 ```bash title="Terminal"
 npm install d3-geo@3.1.1
