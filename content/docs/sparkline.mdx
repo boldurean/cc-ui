@@ -3,6 +3,8 @@ title: Sparkline
 description: A sparkline is a tiny chart next to a number.
 ---
 
+import { LineAlone, LineWithNumber } from '../../src/components/docs/chart-rules/sparkline';
+
 <Example name="sparkline-1" />
 
 It has no axis and no legend. The number says how much, and the line says where it is going.
@@ -16,6 +18,15 @@ It has no axis and no legend. The number says how much, and the line says where 
 **Mark the last point.** It is the number people read next to it.
 
 **Say it in words as well.** A screen reader hears the label: Storage in use over 12 weeks, from 38% to 68%.
+
+<DoDont>
+  <Dont>
+    <LineAlone />
+  </Dont>
+  <Do>
+    <LineWithNumber />
+  </Do>
+</DoDont>
 
 <Part title="For developers">
   How to install the charts, and which parts of TanStack Charts this one is made of.

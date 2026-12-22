@@ -3,6 +3,8 @@ title: Area chart
 description: An area chart shows how much there is over time, and what it is made of.
 ---
 
+import { LaidOverAreas, StackedAreas } from '../../src/components/docs/chart-rules/area';
+
 <Example name="area-chart-1" />
 
 An area is a line with weight. Use it when the amount matters as much as the change, such as storage in use or work done.
@@ -16,6 +18,15 @@ An area is a line with weight. Use it when the amount matters as much as the cha
 **Stack four parts at most.** Put the small ones together and call them Other.
 
 **Never lay one area over another.** The one behind is hidden. Stack them, or use [lines](/docs/line-chart).
+
+<DoDont>
+  <Dont>
+    <LaidOverAreas />
+  </Dont>
+  <Do>
+    <StackedAreas />
+  </Do>
+</DoDont>
 
 ## Kinds
 

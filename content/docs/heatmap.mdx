@@ -3,6 +3,8 @@ title: Heatmap
 description: A heatmap shows a table of numbers as colors, so the high ones stand out.
 ---
 
+import { RainbowCells, ShadedCells } from '../../src/components/docs/chart-rules/heatmap';
+
 <Example name="heatmap-1" />
 
 The stronger the color, the more. People see at once which day and which room are full, before they read a single number.
@@ -16,6 +18,15 @@ The stronger the color, the more. People see at once which day and which room ar
 **Write the number when there is room.** Up to about fifty cells. Then the color finds the cell, and the number says how much.
 
 **Nothing is not the same as zero.** Leave a cell without data empty, and give zero the palest shade.
+
+<DoDont>
+  <Dont>
+    <RainbowCells />
+  </Dont>
+  <Do>
+    <ShadedCells />
+  </Do>
+</DoDont>
 
 ## Kinds
 

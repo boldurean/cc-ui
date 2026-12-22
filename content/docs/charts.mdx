@@ -3,7 +3,7 @@ title: Charts
 description: Every kind of chart, from bars to maps. TanStack Charts draws them, in our look and colors.
 ---
 
-import { ChartColors } from '../../src/components/docs/chart-rules';
+import { ChartColors } from '../../src/components/docs/chart-rules/colors';
 
 <Example name="line-chart-2" />
 
@@ -120,6 +120,24 @@ More charts that move: [one site after the other](/docs/line-chart#one-site-afte
 **It follows its place.** A chart is as wide as the room it is given. With less room there are fewer words on the axis, and none of them overlap.
 
 **It is there from the first moment.** The server draws the chart, so it does not jump into the page later.
+
+## Loading, empty and broken
+
+**Keep the place.** Give it the height of the chart from the start. Then nothing jumps when the numbers arrive.
+
+**Show the [Paper Loader](/docs/paper-loader) while it loads.** Don't draw a gray chart in its place. People would try to read it.
+
+**When it is empty, say why.** Bare axes look like a mistake. No tickets this week is good news, so write it that way.
+
+**When it breaks, offer another try.** If there are older numbers, keep them and say how old they are.
+
+## For everyone
+
+**Give every chart a name.** It is the first thing a screen reader says. Put the news into it: Closed tickets by month, most of them in September.
+
+**Never say it with color alone.** Write the name at the line, or use a second sign such as a dashed line or a hollow box.
+
+**Leave a way without the chart.** A sentence with the main point is often enough. For all the numbers, add a [table](/docs/table).
 
 <Part title="For developers">
   How to install the charts, how to write one, and what our look adds.
@@ -289,7 +307,7 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
     {
       name: '22 December 2026',
       description:
-        'New. Fifteen kinds of charts, made with TanStack Charts. They install with a command of their own.',
+        'New. Fifteen kinds of charts, made with TanStack Charts. They install with a command of their own, and can move when their numbers change.',
       notify: true,
     },
   ]}

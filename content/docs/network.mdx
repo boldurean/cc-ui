@@ -3,6 +3,8 @@ title: Network
 description: A network shows what hangs together, such as devices, teams or files.
 ---
 
+import { AllNames, HubNames } from '../../src/components/docs/chart-rules/network';
+
 <Example name="network-1" />
 
 Dots are things, lines say that two of them belong together. Take a tree when everything hangs on one root, and a net when it does not.
@@ -16,6 +18,15 @@ Dots are things, lines say that two of them belong together. Take a tree when ev
 **Point at a dot to see its name.** In a net, names on all dots cover each other.
 
 **Offer a list as well.** To find one device, people search. A [tree view](/docs/tree) or a [table](/docs/table) is quicker.
+
+<DoDont>
+  <Dont>
+    <AllNames />
+  </Dont>
+  <Do>
+    <HubNames />
+  </Do>
+</DoDont>
 
 ## Kinds
 

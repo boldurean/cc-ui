@@ -3,6 +3,8 @@ title: Map
 description: A map shows numbers where they belong, in rooms, on floors or in countries.
 ---
 
+import { BrightFloor, ShadedFloor } from '../../src/components/docs/chart-rules/map';
+
 <Example name="map-1" />
 
 Use it when the place explains the number. Two full rooms next to each other tell a story that a list does not.
@@ -16,6 +18,15 @@ Use it when the place explains the number. Two full rooms next to each other tel
 **Three to five shades of one color.** The same rule as in a [heatmap](/docs/heatmap).
 
 **Offer a list as well.** Small places are hard to hit, and a screen reader can't see a map.
+
+<DoDont>
+  <Dont>
+    <BrightFloor />
+  </Dont>
+  <Do>
+    <ShadedFloor />
+  </Do>
+</DoDont>
 
 <Part title="For developers">
   How to install the charts, and which parts of TanStack Charts this one is made of.

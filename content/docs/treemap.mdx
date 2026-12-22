@@ -3,6 +3,8 @@ title: Treemap
 description: A treemap shows what takes up the most room, in groups.
 ---
 
+import { LooseBoxes, GroupedBoxes } from '../../src/components/docs/chart-rules/treemap';
+
 <Example name="treemap-1" />
 
 The whole box is everything there is. Each part is as big as its share, and parts of one group lie together.
@@ -16,6 +18,15 @@ The whole box is everything there is. Each part is as big as its share, and part
 **Leave out names that don't fit.** A cut name helps nobody. The tooltip has all of them.
 
 **Two levels are enough.** Let people open a group to see what is inside.
+
+<DoDont>
+  <Dont>
+    <LooseBoxes />
+  </Dont>
+  <Do>
+    <GroupedBoxes />
+  </Do>
+</DoDont>
 
 ## Go inside
 

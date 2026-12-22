@@ -69,6 +69,7 @@ Details: https://cc-ui.dev/docs/installation.md
 - Take colors from `var(--chart-petrol)`, `-orange`, `-amber`, `-teal`, `-sky`, `-gray` and `-soft`. One line of data has one color. A second color means a second thing. White text goes on petrol only.
 - Next to a chart every button is `outline`: the chart is the colorful thing on the screen.
 - Set `initialWidth` on a small chart, so the server draws it at its real size. In a narrow place `defineChart(({ width }) => …)` leaves out what people need least.
+- When the numbers change, add `svgAnimation: { duration: 400, easing: 'ease-out' }` to the definition and a stable `key` to each mark. Only a line that rolls or a spring needs `RendererChart` with `motion()` from `@tanstack/charts/motion`. A chart that runs by itself has a Pause button.
 
 ### Color
 

@@ -3,6 +3,8 @@ title: Distribution chart
 description: A distribution chart shows where most values are, and how far the others go.
 ---
 
+import { TwoSteps, EightSteps } from '../../src/components/docs/chart-rules/distribution';
+
 <Example name="distribution-chart-1" />
 
 A mean hides a lot. Ten tickets of 20 minutes each, or nine quick ones and one that takes three hours: the mean is the same, the day at work is not.
@@ -16,6 +18,15 @@ A mean hides a lot. Ten tickets of 20 minutes each, or nine quick ones and one t
 **Explain a box once.** Not everybody knows it: half of all values are in the box, and the line in it is the middle one.
 
 **Show the odd ones.** A ticket that took 92 hours is often the reason to look at the chart.
+
+<DoDont>
+  <Dont>
+    <TwoSteps />
+  </Dont>
+  <Do>
+    <EightSteps />
+  </Do>
+</DoDont>
 
 ## Kinds
 

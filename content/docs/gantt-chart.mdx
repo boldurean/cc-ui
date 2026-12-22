@@ -3,6 +3,8 @@ title: Gantt chart
 description: A gantt chart shows when each task starts and ends, and which ones run side by side.
 ---
 
+import { LoosePlan, SortedPlan } from '../../src/components/docs/chart-rules/gantt';
+
 <Example name="gantt-chart-1" />
 
 Every task has a line of its own, and time runs from left to right. People see what comes next, and what is late.
@@ -16,6 +18,15 @@ Every task has a line of its own, and time runs from left to right. People see w
 **Color the state, not the task.** Done, in work and next are three colors. The names of the tasks stand at the side.
 
 **About fifteen tasks at most.** For more, show the phases first and let people open one.
+
+<DoDont>
+  <Dont>
+    <LoosePlan />
+  </Dont>
+  <Do>
+    <SortedPlan />
+  </Do>
+</DoDont>
 
 ## Kinds
 

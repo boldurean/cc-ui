@@ -3,6 +3,8 @@ title: Scatter chart
 description: A scatter chart shows whether two numbers have to do with each other.
 ---
 
+import { SolidDots, PaleDots } from '../../src/components/docs/chart-rules/scatter';
+
 <Example name="scatter-chart-1" />
 
 One dot is one thing: a laptop, a server, a site. When the dots form a line, the two numbers belong together.
@@ -16,6 +18,15 @@ One dot is one thing: a laptop, a server, a site. When the dots form a line, the
 **From a few hundred dots on, count them.** The cells and the lines below show where the crowd is.
 
 **A line is not a reason.** Two numbers may rise together because of a third one. Say what is known, and not more.
+
+<DoDont>
+  <Dont>
+    <SolidDots />
+  </Dont>
+  <Do>
+    <PaleDots />
+  </Do>
+</DoDont>
 
 ## Kinds
 

@@ -3,6 +3,8 @@ title: Sankey
 description: A sankey shows where things come from and where they go.
 ---
 
+import { LoudFlows, CalmFlows } from '../../src/components/docs/chart-rules/sankey';
+
 <Example name="sankey-1" />
 
 Each band is as thick as the number of things that take this way. People follow it with their eyes from left to right.
@@ -16,6 +18,15 @@ Each band is as thick as the number of things that take this way. People follow 
 **Color the ends that matter.** Give the good end and the bad end a color, and leave the rest calm.
 
 **What goes in must come out.** When the two sides don't add up, say where the rest is.
+
+<DoDont>
+  <Dont>
+    <LoudFlows />
+  </Dont>
+  <Do>
+    <CalmFlows />
+  </Do>
+</DoDont>
 
 <Part title="For developers">
   How to install the charts, and which parts of TanStack Charts this one is made of.

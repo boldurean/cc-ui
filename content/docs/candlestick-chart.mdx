@@ -3,6 +3,8 @@ title: Candlestick chart
 description: A candlestick chart shows how a price moved on each day.
 ---
 
+import { DailyCandles, WeeklyCandles } from '../../src/components/docs/chart-rules/candlestick';
+
 <Example name="candlestick-chart-1" />
 
 The thick part goes from the first price of the day to the last, the thin line from the lowest to the highest. Green went up, orange went down.
@@ -16,6 +18,15 @@ The thick part goes from the first price of the day to the last, the thin line f
 **The axis need not start at zero.** Here the change counts, not the amount.
 
 **Forty candles at most.** With more they turn into a hedge. Show weeks in place of days.
+
+<DoDont>
+  <Dont>
+    <DailyCandles />
+  </Dont>
+  <Do>
+    <WeeklyCandles />
+  </Do>
+</DoDont>
 
 <Part title="For developers">
   How to install the charts, and which parts of TanStack Charts this one is made of.
