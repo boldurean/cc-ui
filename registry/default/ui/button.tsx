@@ -108,3 +108,37 @@ export const Button = ({
     ) : null}
   </EngineButton>
 );
+
+const placeOf = { '-1': 'past', 0: 'now', 1: 'next' } as const;
+type Side = keyof typeof placeOf;
+
+type ButtonStatesProps<State extends string> = {
+  className?: string;
+  states: Record<State, ReactNode>;
+  value: State;
+};
+
+// All words lie on top of each other, so the button is as wide as the longest and never changes its
+// size. The words that are over go down, and the next ones come from above.
+export const ButtonStates = <State extends string>({
+  className,
+  states,
+  value,
+}: ButtonStatesProps<State>) => {
+  const names = Object.keys(states) as State[];
+
+  return (
+    <span className={cn('inline-grid gap-[inherit]', className)} data-slot="button-states">
+      {names.map((name, index) => (
+        <span
+          className="invisible col-start-1 row-start-1 inline-flex items-center justify-center gap-[inherit] opacity-0 transition-[opacity,translate,visibility] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-[place=now]:visible data-[place=now]:opacity-100 data-[place=now]:duration-250 motion-safe:data-[place=next]:-translate-y-3 motion-safe:data-[place=past]:translate-y-3"
+          data-place={placeOf[Math.sign(index - names.indexOf(value)) as Side]}
+          data-slot="button-state"
+          key={name}
+        >
+          {states[name]}
+        </span>
+      ))}
+    </span>
+  );
+};

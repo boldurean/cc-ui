@@ -53,6 +53,8 @@ Then finish this sentence: it moves so that people see where it came from, what 
 
 **Let people turn around halfway.** Anything people can open, they can close again before it has finished, and it turns back from where it is. Use CSS transitions for that. A keyframe animation starts again from the beginning and jumps.
 
+**Take CSS first, and Motion for the rest.** CSS does almost everything here. Two things it cannot do: keep a row on the screen after it was removed, and let its neighbors glide. For these there are the [animated list](/docs/animated-list) and the [animated steps](/docs/animated-steps), built with the package Motion. They have commands of their own, so other apps stay light.
+
 **Move things, don't resize them.** The browser moves and fades without effort. A change of width or height makes it lay out the page again for every frame, and a full screen starts to stutter. Animate `transform` and `opacity`. Where a size has to change, as in the Sidebar, keep it short.
 
 **Never let motion be the only sign.** A change also shows in a word, an icon or a color, so people who reduce motion, or who look away, still see it.
@@ -80,6 +82,7 @@ People who get dizzy or distracted by motion turn it down in their system settin
     { name: 'Press', description: 'A button shrinks to 97% in 100 ms.' },
     { name: 'Copy', description: 'The icon turns into a tick in 150 ms.' },
     { name: 'Popover and Tooltip', description: '150 ms.' },
+    { name: 'Animated list and Animated steps', description: '250 ms.' },
     { name: 'Dialog, Sheet, Accordion and Tabs', description: '200 ms.' },
     { name: 'Command', description: 'Instant.' },
     { name: 'Sidebar', description: '300 ms from its button. Instant with ⌘B.' },
@@ -152,6 +155,8 @@ A curve says how the speed changes along the way. The steeper it starts, the lon
     {
       title: 'Related',
       links: [
+        { label: 'Animated list', href: '/docs/animated-list' },
+        { label: 'Animated steps', href: '/docs/animated-steps' },
         { label: 'Paper Loader', href: '/docs/paper-loader' },
         { label: 'Sidebar', href: '/docs/sidebar' },
         { label: 'Toast', href: '/docs/toast' },

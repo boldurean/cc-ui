@@ -162,6 +162,18 @@ export const stamps = {
     bar('key', 56, 58, 96) +
     rect('line', 98, 92, 42, 20, 7) +
     rect('key', 148, 92, 44, 20, 7),
+  'animated-list':
+    rect('plate', 32, 24, 184, 120, 15) +
+    bar('line', 48, 44, 96) +
+    rect('key', 48, 72, 120, 24, 8) +
+    bar('line', 48, 114, 80) +
+    pointer('strong', 168, 82),
+  'animated-steps':
+    rect('soft', 20, 42, 96, 84, 13) +
+    rect('plate', 84, 30, 140, 108, 15) +
+    bar('key', 100, 48, 72) +
+    rect('line', 100, 72, 108, 20, 7) +
+    rect('key', 164, 106, 44, 20, 7),
   autocomplete:
     field(28, 36) +
     bar('key', 40, 41, 46) +

@@ -1,0 +1,127 @@
+---
+title: Animated steps
+description: Animated steps show whether people go on or back, and let the height follow each step.
+---
+
+<Example name="animated-steps-1" />
+
+A dialog with several steps swaps its whole content on one press. Without motion it looks like another dialog, and its height jumps. Here the next step comes from the side people go to, and the height follows.
+
+## Best practices
+
+**Use it for a task with an order.** An order, a setup, a request. Going on comes from the right and going back from the left, so people always know which way they went.
+
+**Take tabs when there is no order.** Parts that people open as they like are [tabs](/docs/tabs). They change at once.
+
+**Keep the buttons outside.** Back and Continue stand below the steps and only follow the height. People press Continue three times without looking for it.
+
+**Say where people are.** Step 2 of 3 in a line that screen readers hear, or a [stepper](/docs/stepper) above the form. The motion alone says it only to people who see it.
+
+**Keep the answers yourself.** A step that left is gone, with everything in it. Hold the answers next to the steps, so nobody types twice.
+
+## Behavior
+
+**It finds the way by itself.** A higher number goes on, a lower one goes back. You only pass the number.
+
+**The old step is gone first.** It fades in 100 ms, before the new one is easy to read, so their words never mix.
+
+**The height follows the content.** Also inside a step, when an error or one more field comes in.
+
+**The focus stays where it is.** People press Continue again and again with the keyboard. If your buttons are inside a step, move the focus yourself.
+
+**Less motion, same news.** When people ask for less motion, the steps only fade, and the new height is there at once.
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Comes in',
+      description: '24 px from the side in 250 ms, on a curve that lands softly.',
+    },
+    { name: 'Goes out', description: 'Fades in 100 ms and travels 24 px to the other side.' },
+    { name: 'Height', description: '250 ms on cubic-bezier(0.22, 1, 0.36, 1).' },
+    {
+      name: 'Room',
+      description: 'Leave 24 px of padding at both sides, as a dialog has, so nothing is cut off.',
+    },
+  ]}
+/>
+
+<Part title="For developers">How to install the animated steps, and every prop they take.</Part>
+
+## Installation
+
+They bring a package of their own, Motion, 38 KB when it is packed. So they are not part of `@cc/ui`, and only apps that use them carry the weight.
+
+<Install item="animated-steps" dependencies={['cn', 'motion']} />
+
+## Usage
+
+Pass the number of the step, and draw only that step inside.
+
+<Snippet name="animated-steps-usage" title="order-form.tsx" highlight={[10]} />
+
+## Anatomy
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'animated-steps',
+    children: [{ tag: 'div', slot: 'animated-step' }],
+  }}
+/>
+
+## API reference
+
+### AnimatedSteps
+
+Put the padding on the step or around the steps, never on `AnimatedSteps` itself, because its height is measured.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'number',
+      description: 'The step people are at. A higher number comes from the right. Needed.',
+    },
+    { name: 'children', type: 'ReactNode', description: 'The content of that step. Needed.' },
+  ]}
+/>
+
+## Examples
+
+### With a stepper
+
+<Example name="animated-steps-2" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Stepper', href: '/docs/stepper' },
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'Animated list', href: '/docs/animated-list' },
+        { label: 'Motion', href: '/docs/motion' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '23 December 2026',
+      description:
+        'New. Steps come from the side people go to, and the height follows. It has a command of its own.',
+      notify: true,
+    },
+  ]}
+/>

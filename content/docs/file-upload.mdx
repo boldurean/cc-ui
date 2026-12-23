@@ -341,11 +341,11 @@ Covers a bare area while a file is held over it.
 
 ### FileUploadList
 
-The files, in a `<ul>`.
+The files, in a `<ul>`. Takes `render`, for example an [animated list](/docs/animated-list).
 
 ### FileUploadItem
 
-One file, in an `<li>`.
+One file, in an `<li>`. Takes `render` too.
 
 <PropsTable
   rows={[
@@ -456,6 +456,11 @@ The title says why, and the description says what helps.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description: 'The list and its rows take render, so they can move with the animated list.',
+      notify: true,
+    },
     {
       name: '17 December 2026',
       description:

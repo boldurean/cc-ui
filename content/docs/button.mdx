@@ -79,6 +79,10 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 <Example name="button-saving" />
 
+**Say what happened, on the button itself.** Save changes turns into Saving and then Saved, right where people look. `ButtonStates` holds all the words, so the button is as wide as the longest and never jumps.
+
+<Example name="button-57" />
+
 **Confirm in a dialog, not in the button.** A button that changes its label to Are you sure? moves under the pointer. Open a dialog that asks, and keep the answer in its footer.
 
 <Example name="button-dialog" />
@@ -260,6 +264,21 @@ When `loading` is true, the button:
     { name: 'data-variant', description: 'Always. The variant name, such as default.' },
     { name: 'data-disabled', description: 'While disabled or loading. Set by Base UI.' },
     { name: 'data-loading', description: 'While loading is true.' },
+  ]}
+/>
+
+### ButtonStates
+
+Goes inside a Button whose words change. The next words come from above, and with reduced motion they only fade. Only the current words are read aloud as the name of the button, so say the result in an `aria-live` line too.
+
+<PropsTable
+  rows={[
+    {
+      name: 'states',
+      type: 'Record<string, ReactNode>',
+      description: 'All words the button can show, in the order they come. Needed.',
+    },
+    { name: 'value', type: 'string', description: 'The name of the state to show. Needed.' },
   ]}
 />
 
@@ -467,6 +486,12 @@ Every button example, grouped by what it shows. The link rendered as a button is
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description:
+        'New: ButtonStates. Save changes turns into Saving and Saved on the button itself, and the button keeps its width.',
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description:

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-list",
+  "title": "Animated list",
+  "description": "An animated list shows which row came or went, and lets the others glide to their new place.",
+  "dependencies": [
+    "cn@0.5.2",
+    "motion@15.0.3"
+  ],
+  "registryDependencies": [
+    "https://cc-ui.dev/r/style.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/animated-list.tsx",
+      "content": "'use client';\n\nimport { cn } from 'cn';\nimport { AnimatePresence, motion, MotionConfig, useIsPresent } from 'motion/react';\nimport type React from 'react';\n\nconst glide = { duration: 0.25, ease: [0.22, 1, 0.36, 1] } as const;\nconst faded = { opacity: 0, scale: 0.98 };\nconst shown = { opacity: 1, scale: 1 };\n\n// A row that leaves is taken out of the list at once and fades where it stood, so the rows below\n// start to close the gap right away.\nexport function AnimatedList({\n  children,\n  className,\n  ...props\n}: React.ComponentProps<'ul'>): React.ReactElement {\n  return (\n    <MotionConfig reducedMotion=\"user\" transition={glide}>\n      <ul\n        className={cn('relative flex min-w-0 flex-col', className)}\n        data-slot=\"animated-list\"\n        {...props}\n      >\n        <AnimatePresence initial={false} mode=\"popLayout\">\n          {children}\n        </AnimatePresence>\n      </ul>\n    </MotionConfig>\n  );\n}\n\n// A leaving row is inert, so nobody can press its button a second time.\nexport function AnimatedListItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof motion.li>): React.ReactElement {\n  const isPresent = useIsPresent();\n\n  return (\n    <motion.li\n      animate={shown}\n      className={cn('min-w-0', className)}\n      data-slot=\"animated-list-item\"\n      exit={{ ...faded, transition: { duration: 0.15 } }}\n      inert={!isPresent}\n      initial={faded}\n      layout=\"position\"\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/animated-list.md",
+  "type": "registry:ui"
+}
