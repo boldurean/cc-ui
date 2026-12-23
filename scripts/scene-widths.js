@@ -1,6 +1,7 @@
-// Opens every scene at every width, from a small phone to a large screen, and fails when words or
-// controls stick out of their card. On a large screen and on a phone it also puts the focus on every
-// control, and fails when its ring is cut off or missing. CI runs it on each pull request.
+// Asks for every page of the docs once, and fails when one breaks on the server. Then it opens every
+// scene at every width, from a small phone to a large screen, and fails when words or controls stick
+// out of their card. On a large screen and on a phone it also puts the focus on every control, and
+// fails when its ring is cut off or missing. CI runs it on each pull request.
 //
 //   pnpm build && pnpm scene-widths            every component, on the site you just built
 //   pnpm scene-widths dialog table             only these
@@ -156,6 +157,18 @@ const checkAll = async (browser, url) => {
   return answers.flat();
 };
 
+// The scenes are not all a page can lose. A guide that breaks on the server shows people an empty
+// screen, and only the built site finds that out. So every page has to answer.
+const everyPage = readdirSync(new URL('content/docs/', root))
+  .filter((file) => file.endsWith('.mdx'))
+  .map((file) => `/docs/${file.replace(/\.mdx$/, '').replace(/^index$/, '')}`)
+  .concat(everyComponent.map((component) => `/docs/scenes/${component}`));
+const brokenPages = (url) =>
+  inTurn(everyPage, async (page) => {
+    const { ok, status } = await fetch(`${url}${page}`);
+    return ok ? [] : [`${page} answers ${status}`];
+  }).then((answers) => answers.flat());
+
 const report = (faults) =>
   Object.entries(Object.groupBy(faults, ({ component, fault }) => `${component} / ${fault}`))
     .map(([what, found]) => `  ${what}, at ${found.map(({ width }) => width).join(', ')} px`)
@@ -164,6 +177,8 @@ const report = (faults) =>
 const server = process.env.SITE ? { url: process.env.SITE, stop: () => undefined } : serve();
 const run = async () => {
   await untilUp(server.url);
+  const broken = await brokenPages(server.url);
+  if (broken.length > 0) throw new Error(`these pages break:\n  ${broken.join('\n  ')}`);
   const browser = await chromium.launch(chrome);
   const answers = await checkAll(browser, server.url).finally(() => browser.close());
   const count = answers.reduce((sum, answer) => sum + answer.count, 0);
@@ -172,7 +187,7 @@ const run = async () => {
   if (count === 0) throw new Error('found no scenes to check');
   if (faults.length > 0) throw new Error(`these scenes break:\n${report(faults)}`);
   process.stdout.write(
-    `${count} scenes hold at ${widths.length} widths, ${controls} controls show their focus\n`
+    `${everyPage.length} pages answer, ${count} scenes hold at ${widths.length} widths, ${controls} controls show their focus\n`
   );
 };
 
