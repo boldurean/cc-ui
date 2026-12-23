@@ -1,0 +1,18 @@
+{
+  "name": "motion",
+  "type": "registry:ui",
+  "title": "Motion",
+  "description": "A list whose rows glide, and steps that slide the way people go. For what CSS cannot animate.",
+  "dependencies": ["cn", "motion"],
+  "registryDependencies": ["@cc/style"],
+  "files": [
+    {
+      "path": "registry/default/ui/animated-list.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/default/ui/animated-steps.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

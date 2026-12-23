@@ -42,7 +42,7 @@ const FileRow = ({ entry: { name, size }, onRemove, ref }: FileRowProps) => (
   </FileUploadItem>
 );
 
-export function AnimatedList2() {
+export function Motion2() {
   const [entries, setEntries] = useState(sent);
 
   return (

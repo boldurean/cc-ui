@@ -59,12 +59,12 @@ Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's def
 npx shadcn@latest add @cc/charts
 ```
 
-## Add the animated parts
+## Add motion
 
-The [animated list](/docs/animated-list) and the [animated steps](/docs/animated-steps) are not part of `@cc/ui` either, because they bring the package Motion. Add the ones you need:
+Most motion comes with the components. Two things CSS cannot do, [lists whose rows glide and steps that slide](/docs/motion#lists-that-change), need the package Motion. So they are not part of `@cc/ui` either:
 
 ```bash title="Terminal"
-npx shadcn@latest add @cc/animated-list @cc/animated-steps
+npx shadcn@latest add @cc/motion
 ```
 
 ## Add the fonts
@@ -116,7 +116,8 @@ It should be filled Cobalt with white text, set in Inter Tight. If it has no col
   rows={[
     {
       name: '23 December 2026',
-      description: 'The animated list and the animated steps have commands of their own.',
+      description:
+        'Lists whose rows glide and steps that slide have a command of their own, @cc/motion.',
     },
     {
       name: '22 December 2026',

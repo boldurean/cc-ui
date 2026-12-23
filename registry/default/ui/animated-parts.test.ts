@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { AnimatedList, AnimatedListItem } from './animated-list';
 import { AnimatedSteps } from './animated-steps';
-import { Button, ButtonStates } from './button';
 import { FileUploadItem, FileUploadList } from './file-upload';
 
 const html = renderToStaticMarkup;
@@ -44,21 +43,5 @@ describe('the animated steps', () => {
     expect(markup).toContain('Where does it go?');
     expect(markup).toContain('height:auto');
     expect(markup).not.toContain('opacity:0');
-  });
-});
-
-describe('the states of a button', () => {
-  const states = { rest: 'Save changes', saving: 'Saving', saved: 'Saved' };
-  const placesFor = (value: keyof typeof states) =>
-    [
-      ...html(
-        make(Button, null, make(ButtonStates<keyof typeof states>, { states, value }))
-      ).matchAll(/data-place="(\w+)"/g),
-    ].map(([, place]) => place);
-
-  it('puts the words that are over below and the next ones above', () => {
-    expect(placesFor('rest')).toEqual(['now', 'next', 'next']);
-    expect(placesFor('saving')).toEqual(['past', 'now', 'next']);
-    expect(placesFor('saved')).toEqual(['past', 'past', 'now']);
   });
 });

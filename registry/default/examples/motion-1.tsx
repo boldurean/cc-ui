@@ -22,7 +22,7 @@ const things = [
 
 const inEuros = (amount: number) => `€${amount.toLocaleString('en')}`;
 
-export function AnimatedList1() {
+export function Motion1() {
   const [removed, setRemoved] = useState<string[]>([]);
   const left = things.filter(({ name }) => !removed.includes(name));
   const total = left.reduce((sum, { price }) => sum + price, 0);

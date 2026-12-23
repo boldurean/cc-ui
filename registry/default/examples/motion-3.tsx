@@ -32,7 +32,7 @@ const firstAnswers: Record<string, string> = {
   Site: 'Leeds',
 };
 
-export function AnimatedSteps1() {
+export function Motion3() {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState(firstAnswers);

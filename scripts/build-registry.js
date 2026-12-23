@@ -88,7 +88,7 @@ const byTypeThenName = (a, b) =>
 // One item that installs every component in one command, built from the list so it never goes stale.
 // What brings a large package stays out of it and has a command of its own: the charts with TanStack
 // Charts, and the animated parts with Motion.
-const withOwnCommand = ['charts', 'animated-list', 'animated-steps'];
+const withOwnCommand = ['charts', 'motion'];
 const everyComponent = (items) => ({
   name: 'ui',
   type: 'registry:ui',

@@ -28,22 +28,6 @@ An alert dialog stops the work and asks people to confirm an action before it ha
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/alert-dialog.json`
 - Import: `import { AlertDialogCreateHandle, AlertDialog, AlertDialogPortal, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogViewport, AlertDialogPopup, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogClose, AlertDialogPrimitive, AlertDialogOverlay, AlertDialogContent } from '@/components/ui/alert-dialog'`
 
-## Animated list
-
-An animated list shows which row came or went, and lets the others glide to their new place.
-
-- Docs: https://cc-ui.dev/docs/animated-list.md
-- Install: `npx shadcn@latest add https://cc-ui.dev/r/animated-list.json`
-- Import: `import { AnimatedList, AnimatedListItem } from '@/components/ui/animated-list'`
-
-## Animated steps
-
-Animated steps show whether people go on or back, and let the height follow each step.
-
-- Docs: https://cc-ui.dev/docs/animated-steps.md
-- Install: `npx shadcn@latest add https://cc-ui.dev/r/animated-steps.json`
-- Import: `import { AnimatedSteps } from '@/components/ui/animated-steps'`
-
 ## Area chart
 
 An area chart shows how much there is over time, and what it is made of.
@@ -98,7 +82,7 @@ A button starts an action right away.
 
 - Docs: https://cc-ui.dev/docs/button.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/button.json`
-- Import: `import { buttonVariants, Button, ButtonStates } from '@/components/ui/button'`
+- Import: `import { buttonVariants, Button } from '@/components/ui/button'`
 
 ## Calendar
 

@@ -522,36 +522,6 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/alert-dialog.md"
     },
     {
-      "name": "animated-list",
-      "type": "registry:ui",
-      "title": "Animated list",
-      "description": "An animated list shows which row came or went, and lets the others glide to their new place.",
-      "dependencies": ["cn@0.5.2", "motion@15.0.3"],
-      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
-      "files": [
-        {
-          "path": "registry/default/ui/animated-list.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/animated-list.md"
-    },
-    {
-      "name": "animated-steps",
-      "type": "registry:ui",
-      "title": "Animated steps",
-      "description": "Animated steps show whether people go on or back, and let the height follow each step.",
-      "dependencies": ["cn@0.5.2", "motion@15.0.3"],
-      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
-      "files": [
-        {
-          "path": "registry/default/ui/animated-steps.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/animated-steps.md"
-    },
-    {
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
@@ -1118,6 +1088,25 @@
         }
       ],
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/meter.md"
+    },
+    {
+      "name": "motion",
+      "type": "registry:ui",
+      "title": "Motion",
+      "description": "A list whose rows glide, and steps that slide the way people go. For what CSS cannot animate.",
+      "dependencies": ["cn@0.5.2", "motion@15.0.3"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "files": [
+        {
+          "path": "registry/default/ui/animated-list.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/animated-steps.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/motion.md"
     },
     {
       "name": "navigation-menu",

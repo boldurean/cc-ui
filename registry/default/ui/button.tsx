@@ -24,6 +24,11 @@ export const buttonVariants = cva(
     // Loading hides the icon and label with opacity, not visibility: hidden. Opacity keeps them in
     // the accessibility tree, so a screen reader still reads "Save, button, dimmed" while it runs.
     'data-loading:select-none data-loading:*:data-[slot=button-icon]:opacity-0 data-loading:*:data-[slot=button-label]:opacity-0',
+    // They sink away while the loader comes from above, and rise again when the work is done. New
+    // words, such as Saved, rise in their place. With reduced motion all of it only fades.
+    '*:data-[slot=button-icon]:transition-[opacity,translate] *:data-[slot=button-icon]:duration-200 *:data-[slot=button-icon]:ease-[cubic-bezier(0.22,1,0.36,1)]',
+    '*:data-[slot=button-label]:transition-[opacity,translate] *:data-[slot=button-label]:duration-200 *:data-[slot=button-label]:ease-[cubic-bezier(0.22,1,0.36,1)]',
+    'motion-safe:data-loading:*:data-[slot=button-icon]:translate-y-2 motion-safe:data-loading:*:data-[slot=button-label]:translate-y-2',
     "[&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
     // Icons come inside children, so the label lays them out with the button's own gap.
     '*:data-[slot=button-label]:inline-flex *:data-[slot=button-label]:items-center *:data-[slot=button-label]:gap-[inherit]',
@@ -103,42 +108,8 @@ export const Button = ({
         size="compact"
         aria-hidden="true"
         data-slot="button-loading-indicator"
-        className="pointer-events-none absolute"
+        className="pointer-events-none absolute transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 motion-safe:starting:-translate-y-2"
       />
     ) : null}
   </EngineButton>
 );
-
-const placeOf = { '-1': 'past', 0: 'now', 1: 'next' } as const;
-type Side = keyof typeof placeOf;
-
-type ButtonStatesProps<State extends string> = {
-  className?: string;
-  states: Record<State, ReactNode>;
-  value: State;
-};
-
-// All words lie on top of each other, so the button is as wide as the longest and never changes its
-// size. The words that are over go down, and the next ones come from above.
-export const ButtonStates = <State extends string>({
-  className,
-  states,
-  value,
-}: ButtonStatesProps<State>) => {
-  const names = Object.keys(states) as State[];
-
-  return (
-    <span className={cn('inline-grid gap-[inherit]', className)} data-slot="button-states">
-      {names.map((name, index) => (
-        <span
-          className="invisible col-start-1 row-start-1 inline-flex items-center justify-center gap-[inherit] opacity-0 transition-[opacity,translate,visibility] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-[place=now]:visible data-[place=now]:opacity-100 data-[place=now]:duration-250 motion-safe:data-[place=next]:-translate-y-3 motion-safe:data-[place=past]:translate-y-3"
-          data-place={placeOf[Math.sign(index - names.indexOf(value)) as Side]}
-          data-slot="button-state"
-          key={name}
-        >
-          {states[name]}
-        </span>
-      ))}
-    </span>
-  );
-};

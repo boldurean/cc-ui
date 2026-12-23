@@ -30,7 +30,7 @@ const firstAnswers: Record<string, string> = {
   Rack: 'Leeds, hall 1, rack 7',
 };
 
-export function AnimatedSteps2() {
+export function Motion4() {
   const { step, reached, goTo, restart } = useSteps();
   const [answers, setAnswers] = useState(firstAnswers);
   const { next, fields } = steps.at(step - 1) ?? { next: '', fields: [] };
