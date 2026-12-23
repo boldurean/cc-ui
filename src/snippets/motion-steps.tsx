@@ -1,19 +1,19 @@
-import { type ReactNode, useState } from 'react';
-import { AnimatedSteps } from '@/registry/default/ui/animated-steps';
-import { Button } from '@/registry/default/ui/button';
+import { AnimatePresence, motion } from 'motion/react';
+import type { ReactNode } from 'react';
+import { useStepMotion } from '@/registry/default/lib/motion';
 
-export const OrderForm = ({ forms }: { forms: readonly ReactNode[] }) => {
-  const [step, setStep] = useState(1);
+export const OrderStep = ({ step, form }: { step: number; form: ReactNode }) => {
+  const { content, frame, presence, slide } = useStepMotion(step);
 
   return (
-    <>
-      <AnimatedSteps value={step}>{forms.at(step - 1)}</AnimatedSteps>
-      <Button disabled={step === 1} onClick={() => setStep(step - 1)} variant="outline">
-        Back
-      </Button>
-      <Button disabled={step === forms.length} onClick={() => setStep(step + 1)}>
-        Continue
-      </Button>
-    </>
+    <motion.div {...frame}>
+      <div {...content}>
+        <AnimatePresence {...presence}>
+          <motion.div key={step} {...slide}>
+            {form}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </motion.div>
   );
 };

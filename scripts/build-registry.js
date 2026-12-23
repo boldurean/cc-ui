@@ -86,18 +86,16 @@ const byTypeThenName = (a, b) =>
   (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9) || a.name.localeCompare(b.name);
 
 // One item that installs every component in one command, built from the list so it never goes stale.
-// What brings a large package stays out of it and has a command of its own: the charts with TanStack
-// Charts, and the animated parts with Motion.
-const withOwnCommand = ['charts', 'motion'];
+// Charts stay out of it. They bring TanStack Charts, so they have a command of their own.
 const everyComponent = (items) => ({
   name: 'ui',
   type: 'registry:ui',
   title: 'All components',
   description:
-    'Every CC UI component, with the theme and the helpers they use. Charts and the animated parts have their own commands.',
+    'Every CC UI component, with the theme and the helpers they use. Charts have their own command.',
   docs: `Add the fonts and finish the setup: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
   registryDependencies: items
-    .filter(({ type, name }) => type === 'registry:ui' && !withOwnCommand.includes(name))
+    .filter(({ type, name }) => type === 'registry:ui' && name !== 'charts')
     .map((item) => toUrl(`@cc/${item.name}`)),
 });
 

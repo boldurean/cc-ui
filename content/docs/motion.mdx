@@ -63,7 +63,7 @@ Then finish this sentence: it moves so that people see where it came from, what 
 
 ## Lists that change
 
-When a row disappears at once, the rows below jump up, and people have to look twice to see what is gone. In an animated list the row fades where it stood, and the others close the gap.
+When a row disappears at once, the rows below jump up, and people have to look twice to see what is gone. With motion the row fades where it stood, and the others close the gap.
 
 <Example name="motion-1" />
 
@@ -75,7 +75,7 @@ When a row disappears at once, the rows below jump up, and people have to look t
 
 ## Steps
 
-A dialog with several steps swaps its whole content on one press. Without motion it looks like another dialog, and its height jumps. Animated steps come from the side people go to, and the height follows.
+A dialog with several steps swaps its whole content on one press. Without motion it looks like another dialog, and its height jumps. With motion the next step comes from the side people go to, and the height follows.
 
 <Example name="motion-3" />
 
@@ -180,63 +180,38 @@ A curve says how the speed changes along the way. The steeper it starts, the lon
 />
 
 <Part title="For developers">
-  How to add the list and the steps, how to use them, and every prop they take.
+  How to add the motion of the list and the steps, and how to use it with the parts you have.
 </Part>
 
 ## Installation
 
-One command adds both. They bring the package Motion, 56 KB when it is packed, or 38 KB if you only use the steps. So they are not part of `@cc/ui`, and only apps that use them carry the weight.
+The command adds one file, `lib/motion.ts`, with two hooks. It brings the package Motion, 56 KB when it is packed. So it is not part of `@cc/ui`, and only apps that use it carry the weight.
 
-<Install item="motion" dependencies={['cn', 'motion']} />
+<Install item="motion" dependencies={['motion']} />
 
 ## Usage
 
+There is nothing new to draw. Your list and your form stay what they are, and the hooks return the props that move them. Both follow reduced motion on their own.
+
 ### A list
 
-Give each row a `key` that belongs to its content, never its place in the list. The key tells the list which row is gone.
+Render each row as a `motion.li` and spread the row motion on it. Give it a `key` that belongs to its content, never its place in the list. The key tells which row is gone.
 
-<Snippet name="motion-list" title="order-lines.tsx" highlight={[7, 9]} />
+<Snippet name="motion-list" title="order-lines.tsx" highlight={[5, 9, 11]} />
 
-### Rows you have
-
-The rows of a [file upload](/docs/file-upload) glide too. Pass the animated parts to `render`, and they keep their look. A row of your own takes a `ref` and passes it on, so the list can take the row out while it fades.
-
-<Snippet name="motion-rows" title="files.tsx" highlight={[8, 14]} />
+A part of ours glides too when you pass the row to its `render`, as the files of a [file upload](/docs/file-upload) do here. When the row is a component of your own, let it take a `ref` and pass it on.
 
 <Example name="motion-2" />
 
 ### A form in steps
 
-Pass the number of the step, and draw only that step inside. A step that left is gone with everything in it, so hold the answers next to the steps.
+`useStepMotion` takes the number of the step. A higher one comes from the right, a lower one from the left. It returns the props for four elements, from the outside in. Leave 24 px of padding at both sides, as a dialog has, so a step that slides is not cut off.
 
-<Snippet name="motion-steps" title="order-form.tsx" highlight={[10]} />
+<Snippet name="motion-steps" title="order-step.tsx" highlight={[6, 9, 10, 11, 12]} />
+
+A step that left is gone with everything in it, so hold the answers next to the steps.
 
 <Example name="motion-4" />
-
-## API reference
-
-### AnimatedList
-
-The list, on a `<ul>`. Give it an `aria-label` when no heading names it. Its rows are its direct children.
-
-### AnimatedListItem
-
-One row, on an `<li>`. It needs a `key`. It takes every prop of `motion.li`, such as `transition`, when one list has to move in another way.
-
-### AnimatedSteps
-
-A `<div>` as high as the step inside. Put the padding on the step or around the steps, never on `AnimatedSteps` itself, because its height is measured. Leave 24 px at both sides, as a dialog has, so a step that slides is not cut off.
-
-<PropsTable
-  rows={[
-    {
-      name: 'value',
-      type: 'number',
-      description: 'The step people are at. A higher number comes from the right. Needed.',
-    },
-    { name: 'children', type: 'ReactNode', description: 'The content of that step. Needed.' },
-  ]}
-/>
 
 ## Resources
 
@@ -264,7 +239,7 @@ A `<div>` as high as the step inside. Put the padding on the step or around the 
     {
       name: '23 December 2026',
       description:
-        'Written again. How often people see a move now decides whether it moves at all. Waits have a table of their own. New are lists whose rows glide and steps that slide, with the command @cc/motion.',
+        'Written again. How often people see a move now decides whether it moves at all. Waits have a table of their own. New: lists whose rows glide and forms whose steps slide, with the command @cc/motion.',
       notify: true,
     },
     { name: '10 December 2026', description: 'First version.' },

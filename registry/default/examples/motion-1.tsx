@@ -1,8 +1,9 @@
 'use client';
 
 import { XIcon } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { AnimatedList, AnimatedListItem } from '@/registry/default/ui/animated-list';
+import { useRowMotion } from '@/registry/default/lib/motion';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -23,6 +24,7 @@ const things = [
 const inEuros = (amount: number) => `€${amount.toLocaleString('en')}`;
 
 export function Motion1() {
+  const row = useRowMotion();
   const [removed, setRemoved] = useState<string[]>([]);
   const left = things.filter(({ name }) => !removed.includes(name));
   const total = left.reduce((sum, { price }) => sum + price, 0);
@@ -36,25 +38,28 @@ export function Motion1() {
         </CardDescription>
       </CardHeader>
       <CardPanel className="min-h-52">
-        <AnimatedList aria-label="Things in the order">
-          {left.map(({ name, price }) => (
-            <AnimatedListItem
-              className="flex min-h-11 items-center gap-3 border-b py-1.5 text-sm"
-              key={name}
-            >
-              <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
-              <span className="text-muted-foreground tabular-nums">{inEuros(price)}</span>
-              <Button
-                aria-label={`Remove ${name}`}
-                onClick={() => setRemoved([...removed, name])}
-                size="icon-sm"
-                variant="ghost"
+        <ul aria-label="Things in the order" className="relative">
+          <AnimatePresence initial={false} mode="popLayout">
+            {left.map(({ name, price }) => (
+              <motion.li
+                className="flex min-h-11 items-center gap-3 border-b py-1.5 text-sm"
+                key={name}
+                {...row}
               >
-                <XIcon aria-hidden="true" />
-              </Button>
-            </AnimatedListItem>
-          ))}
-        </AnimatedList>
+                <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
+                <span className="text-muted-foreground tabular-nums">{inEuros(price)}</span>
+                <Button
+                  aria-label={`Remove ${name}`}
+                  onClick={() => setRemoved([...removed.filter((one) => one !== name), name])}
+                  size="icon-sm"
+                  variant="ghost"
+                >
+                  <XIcon aria-hidden="true" />
+                </Button>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
       </CardPanel>
       <CardFooter className="justify-end">
         <Button

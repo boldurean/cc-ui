@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ui",
   "title": "All components",
-  "description": "Every CC UI component, with the theme and the helpers they use. Charts and the animated parts have their own commands.",
+  "description": "Every CC UI component, with the theme and the helpers they use. Charts have their own command.",
   "registryDependencies": [
     "https://cc-ui.dev/r/accordion.json",
     "https://cc-ui.dev/r/alert-dialog.json",

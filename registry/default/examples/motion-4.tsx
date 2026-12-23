@@ -1,7 +1,8 @@
 'use client';
 
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { AnimatedSteps } from '@/registry/default/ui/animated-steps';
+import { useStepMotion } from '@/registry/default/lib/motion';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardFooter, CardPanel } from '@/registry/default/ui/card';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
@@ -32,6 +33,7 @@ const firstAnswers: Record<string, string> = {
 
 export function Motion4() {
   const { step, reached, goTo, restart } = useSteps();
+  const { content, frame, presence, slide } = useStepMotion(step);
   const [answers, setAnswers] = useState(firstAnswers);
   const { next, fields } = steps.at(step - 1) ?? { next: '', fields: [] };
   const goOn = () => (step === steps.length ? restart() : goTo(step + 1));
@@ -49,19 +51,25 @@ export function Motion4() {
             </StepperItem>
           ))}
         </Stepper>
-        <AnimatedSteps value={step}>
-          <div className="flex flex-col gap-4">
-            {fields.map((name) => (
-              <Field key={name}>
-                <FieldLabel>{name}</FieldLabel>
-                <Input
-                  onChange={({ target }) => setAnswers({ ...answers, [name]: target.value })}
-                  value={answers[name]}
-                />
-              </Field>
-            ))}
+        <motion.div {...frame}>
+          <div {...content}>
+            <AnimatePresence {...presence}>
+              <motion.div key={step} {...slide}>
+                <div className="flex flex-col gap-4">
+                  {fields.map((name) => (
+                    <Field key={name}>
+                      <FieldLabel>{name}</FieldLabel>
+                      <Input
+                        onChange={({ target }) => setAnswers({ ...answers, [name]: target.value })}
+                        value={answers[name]}
+                      />
+                    </Field>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
-        </AnimatedSteps>
+        </motion.div>
       </CardPanel>
       <CardFooter className="justify-end">
         <Button onClick={goOn}>{next}</Button>

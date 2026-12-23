@@ -1,7 +1,8 @@
 'use client';
 
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { AnimatedSteps } from '@/registry/default/ui/animated-steps';
+import { useStepMotion } from '@/registry/default/lib/motion';
 import { Button } from '@/registry/default/ui/button';
 import {
   Dialog,
@@ -35,6 +36,7 @@ const firstAnswers: Record<string, string> = {
 export function Motion3() {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState(1);
+  const { content, frame, presence, slide } = useStepMotion(step);
   const [answers, setAnswers] = useState(firstAnswers);
   const { title, next, fields } = steps.at(step - 1) ?? { title: '', next: '', fields: [] };
   const isLast = step === steps.length;
@@ -55,20 +57,28 @@ export function Motion3() {
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
-          <AnimatedSteps value={step}>
-            <fieldset className="flex flex-col gap-4">
-              <legend className="mb-4 font-medium">{title}</legend>
-              {fields.map((name) => (
-                <Field key={name}>
-                  <FieldLabel>{name}</FieldLabel>
-                  <Input
-                    onChange={({ target }) => setAnswers({ ...answers, [name]: target.value })}
-                    value={answers[name]}
-                  />
-                </Field>
-              ))}
-            </fieldset>
-          </AnimatedSteps>
+          <motion.div {...frame}>
+            <div {...content}>
+              <AnimatePresence {...presence}>
+                <motion.div key={step} {...slide}>
+                  <fieldset className="flex flex-col gap-4">
+                    <legend className="mb-4 font-medium">{title}</legend>
+                    {fields.map((name) => (
+                      <Field key={name}>
+                        <FieldLabel>{name}</FieldLabel>
+                        <Input
+                          onChange={({ target }) =>
+                            setAnswers({ ...answers, [name]: target.value })
+                          }
+                          value={answers[name]}
+                        />
+                      </Field>
+                    ))}
+                  </fieldset>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
         </DialogPanel>
         <DialogFooter>
           <Button

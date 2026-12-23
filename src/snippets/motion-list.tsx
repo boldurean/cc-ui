@@ -1,17 +1,18 @@
-import { AnimatedList, AnimatedListItem } from '@/registry/default/ui/animated-list';
-import { Button } from '@/registry/default/ui/button';
+import { AnimatePresence, motion } from 'motion/react';
+import { useRowMotion } from '@/registry/default/lib/motion';
 
-type OrderLinesProps = { names: readonly string[]; onRemove: (name: string) => void };
+export const OrderLines = ({ names }: { names: readonly string[] }) => {
+  const row = useRowMotion();
 
-export const OrderLines = ({ names, onRemove }: OrderLinesProps) => (
-  <AnimatedList aria-label="Things in the order">
-    {names.map((name) => (
-      <AnimatedListItem className="flex items-center justify-between" key={name}>
-        {name}
-        <Button aria-label={`Remove ${name}`} onClick={() => onRemove(name)} variant="ghost">
-          Remove
-        </Button>
-      </AnimatedListItem>
-    ))}
-  </AnimatedList>
-);
+  return (
+    <ul aria-label="Things in the order" className="relative">
+      <AnimatePresence initial={false} mode="popLayout">
+        {names.map((name) => (
+          <motion.li key={name} {...row}>
+            {name}
+          </motion.li>
+        ))}
+      </AnimatePresence>
+    </ul>
+  );
+};

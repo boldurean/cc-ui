@@ -1,8 +1,9 @@
 'use client';
 
+import { AnimatePresence, motion } from 'motion/react';
 import { type Ref, useState } from 'react';
 import { fileSize } from '@/registry/default/lib/files';
-import { AnimatedList, AnimatedListItem } from '@/registry/default/ui/animated-list';
+import { useRowMotion } from '@/registry/default/lib/motion';
 import {
   FileUpload,
   FileUploadArea,
@@ -31,16 +32,20 @@ const sent: Entry[] = [
 const entryOf = ({ name, size }: File): Entry => ({ id: crypto.randomUUID(), name, size });
 
 // A row of your own passes the ref on, so the list can take the row out while it fades.
-const FileRow = ({ entry: { name, size }, onRemove, ref }: FileRowProps) => (
-  <FileUploadItem ref={ref} render={<AnimatedListItem />}>
-    <FileUploadItemIcon name={name} />
-    <FileUploadItemContent>
-      <FileUploadItemName>{name}</FileUploadItemName>
-      <FileUploadItemNote>{fileSize(size)}</FileUploadItemNote>
-    </FileUploadItemContent>
-    <FileUploadItemRemove aria-label={`Remove ${name}`} onClick={onRemove} />
-  </FileUploadItem>
-);
+const FileRow = ({ entry: { name, size }, onRemove, ref }: FileRowProps) => {
+  const row = useRowMotion();
+
+  return (
+    <FileUploadItem ref={ref} render={<motion.li {...row} />}>
+      <FileUploadItemIcon name={name} />
+      <FileUploadItemContent>
+        <FileUploadItemName>{name}</FileUploadItemName>
+        <FileUploadItemNote>{fileSize(size)}</FileUploadItemNote>
+      </FileUploadItemContent>
+      <FileUploadItemRemove aria-label={`Remove ${name}`} onClick={onRemove} />
+    </FileUploadItem>
+  );
+};
 
 export function Motion2() {
   const [entries, setEntries] = useState(sent);
@@ -58,14 +63,16 @@ export function Motion2() {
         </FileUploadHeader>
         <FileUploadTrigger>Choose files</FileUploadTrigger>
       </FileUploadArea>
-      <FileUploadList aria-label="Files" render={<AnimatedList />}>
-        {entries.map((entry) => (
-          <FileRow
-            entry={entry}
-            key={entry.id}
-            onRemove={() => setEntries(entries.filter(({ id }) => id !== entry.id))}
-          />
-        ))}
+      <FileUploadList aria-label="Files" className="relative">
+        <AnimatePresence initial={false} mode="popLayout">
+          {entries.map((entry) => (
+            <FileRow
+              entry={entry}
+              key={entry.id}
+              onRemove={() => setEntries(entries.filter(({ id }) => id !== entry.id))}
+            />
+          ))}
+        </AnimatePresence>
       </FileUploadList>
     </FileUpload>
   );

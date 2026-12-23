@@ -440,6 +440,20 @@
       ]
     },
     {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion",
+      "description": "Lets the rows of a list glide, and a form in steps slide with its height. For what CSS cannot animate.",
+      "dependencies": ["motion@15.0.3"],
+      "files": [
+        {
+          "path": "registry/default/lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/motion.md"
+    },
+    {
       "name": "rich-text-lib",
       "type": "registry:lib",
       "title": "Rich text rules",
@@ -1090,25 +1104,6 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/meter.md"
     },
     {
-      "name": "motion",
-      "type": "registry:ui",
-      "title": "Motion",
-      "description": "A list whose rows glide, and steps that slide the way people go. For what CSS cannot animate.",
-      "dependencies": ["cn@0.5.2", "motion@15.0.3"],
-      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
-      "files": [
-        {
-          "path": "registry/default/ui/animated-list.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/default/ui/animated-steps.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/motion.md"
-    },
-    {
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation menu",
@@ -1704,7 +1699,7 @@
       "name": "ui",
       "type": "registry:ui",
       "title": "All components",
-      "description": "Every CC UI component, with the theme and the helpers they use. Charts and the animated parts have their own commands.",
+      "description": "Every CC UI component, with the theme and the helpers they use. Charts have their own command.",
       "docs": "Add the fonts and finish the setup: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
       "registryDependencies": [
         "https://cc-ui.dev/r/accordion.json",
