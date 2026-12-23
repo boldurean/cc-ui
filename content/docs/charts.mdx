@@ -120,6 +120,16 @@ The whole year is small below, the picked weeks are big above. Move the window, 
 
 <Example name="interactive-chart-6" />
 
+## Take it along
+
+People put charts into mails and on slides. A quiet button at the corner makes a picture with the title, so nobody has to cut one out of the screen.
+
+<Example name="interactive-chart-7" />
+
+**Say in the picture what it shows.** Away from the page nobody sees the words around it. Give it a title, and say where the numbers come from and from which day they are.
+
+**Always light.** A dark picture looks wrong in a mail and costs ink on paper.
+
 ## Motion
 
 Motion shows that a thing is still the same thing after its number changed. Press Week, Month or Year: every reason keeps its bar, and the bar goes to its new place.
@@ -269,6 +279,23 @@ color: {
 }
 ```
 
+### Save as a picture
+
+TanStack Charts saves a chart, and `chartPicture` gets it ready: it adds the words and takes the light colors. It comes with the charts:
+
+```tsx title="tickets.tsx"
+const picture = chartPicture(box, {
+  title: 'New tickets by site',
+  source: 'Help desk, December 23',
+});
+
+copyPicture(picture);
+downloadChartImage(picture, 'tickets.png');
+downloadChartSvg(picture, 'tickets.svg');
+```
+
+`box` is any element around the chart. The last two come from `@tanstack/charts/export`. A picture is as wide as the chart on the page, and twice as sharp. `scale` makes it bigger. Names people can press are not in it, as they are buttons and no part of the drawing.
+
 ### Names people can press
 
 `interactiveColorLegend` makes a button of every name. You keep the list of what is shown, and the chart does the rest. The mark needs `color`, not only `stroke`:
@@ -398,6 +425,12 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description:
+        'People can copy a chart as a picture or save it, with its title and in light colors.',
+      notify: true,
+    },
     {
       name: '22 December 2026',
       description:

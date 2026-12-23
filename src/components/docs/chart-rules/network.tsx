@@ -1,6 +1,7 @@
 import { defineChart, dot, link, text } from '@tanstack/charts';
 import { forceLayout } from '@tanstack/charts/network/force';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
+import { useMemo } from 'react';
 import { Chart } from '@/registry/default/ui/charts';
 import { still } from './still';
 
@@ -14,21 +15,23 @@ const cables = [
   { from: 'Servers', to: 'Laptops' },
   { from: 'Laptops', to: 'Printers' },
 ];
-const graph = forceLayout([...hubs, ...devices], cables, {
-  nodeKey: 'id',
-  source: 'from',
-  target: 'to',
-  domainPadding: 0.12,
-  iterations: 120,
-  forces: [
-    { type: 'link', distance: 46 },
-    { type: 'manyBody', strength: -120 },
-    { type: 'center', x: 0, y: 0 },
-    { type: 'collide', radius: 10 },
-  ],
-});
+// Only while a chart is drawn: the layout touches a timer, and our server allows none while a file loads.
+const layOut = () =>
+  forceLayout([...hubs, ...devices], cables, {
+    nodeKey: 'id',
+    source: 'from',
+    target: 'to',
+    domainPadding: 0.12,
+    iterations: 120,
+    forces: [
+      { type: 'link', distance: 46 },
+      { type: 'manyBody', strength: -120 },
+      { type: 'center', x: 0, y: 0 },
+      { type: 'collide', radius: 10 },
+    ],
+  });
 
-type Device = (typeof graph.nodes)[number];
+type Device = ReturnType<typeof layOut>['nodes'][number];
 
 const above = { anchor: 'middle', dx: 0, dy: -13 } as const;
 // The side of each switch where no line goes.
@@ -41,8 +44,10 @@ const freeSides: Record<string, { anchor: 'start' | 'end'; dx: number; dy: numbe
 const netWith = (
   named: (device: Device) => boolean,
   sideOf: (device: Device) => { anchor: 'start' | 'middle' | 'end'; dx: number; dy: number }
-) =>
-  defineChart({
+) => {
+  const graph = layOut();
+
+  return defineChart({
     marks: [
       link(graph.links, {
         x1: 'x1',
@@ -80,28 +85,39 @@ const netWith = (
     margin: { top: 16, right: 24, bottom: 8, left: 24 },
     ...still,
   });
-const allNames = netWith(
-  () => true,
-  () => above
-);
-const hubNames = netWith(
-  ({ hub }) => hub,
-  ({ id }) => freeSides[id] ?? above
-);
+};
+const allNames = () =>
+  netWith(
+    () => true,
+    () => above
+  );
+const hubNames = () =>
+  netWith(
+    ({ hub }) => hub,
+    ({ id }) => freeSides[id] ?? above
+  );
 
-export const AllNames = () => (
-  <Chart
-    ariaLabel="A net where the names cover each other"
-    className="w-full"
-    definition={allNames}
-    height={210}
-  />
-);
-export const HubNames = () => (
-  <Chart
-    ariaLabel="A net where only the three switches have names"
-    className="w-full"
-    definition={hubNames}
-    height={210}
-  />
-);
+export const AllNames = () => {
+  const definition = useMemo(() => allNames(), []);
+
+  return (
+    <Chart
+      ariaLabel="A net where the names cover each other"
+      className="w-full"
+      definition={definition}
+      height={210}
+    />
+  );
+};
+export const HubNames = () => {
+  const definition = useMemo(() => hubNames(), []);
+
+  return (
+    <Chart
+      ariaLabel="A net where only the three switches have names"
+      className="w-full"
+      definition={definition}
+      height={210}
+    />
+  );
+};

@@ -9,6 +9,10 @@
     {
       "path": "registry/default/ui/charts.tsx",
       "type": "registry:ui"
+    },
+    {
+      "path": "registry/default/lib/chart-picture.ts",
+      "type": "registry:lib"
     }
   ]
 }
