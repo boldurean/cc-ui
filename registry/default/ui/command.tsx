@@ -37,7 +37,7 @@ export function CommandDialogBackdrop({
   return (
     <CommandDialogPrimitive.Backdrop
       className={cn(
-        'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm transition-all duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute',
+        'fixed inset-0 z-50 bg-black/32 backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute',
         className
       )}
       data-slot="command-dialog-backdrop"
@@ -62,6 +62,8 @@ export function CommandDialogViewport({
   );
 }
 
+// People open the palette with a shortcut, many times a day, so it stands there at once. The
+// transition only moves it back when another dialog opens on top.
 export function CommandDialogPopup({
   className,
   children,
@@ -76,7 +78,7 @@ export function CommandDialogPopup({
       <CommandDialogViewport>
         <CommandDialogPrimitive.Popup
           className={cn(
-            'relative row-start-2 flex max-h-120 min-h-0 w-full min-w-0 max-w-150 origin-top -translate-y-[calc(1.25rem*var(--nested-dialogs))] scale-[calc(1-0.1*var(--nested-dialogs))] flex-col gap-1 rounded-3xl border bg-card not-dark:bg-clip-padding p-2 text-card-foreground dark:border-input opacity-[calc(1-0.1*var(--nested-dialogs))] shadow-lg/5 outline-hidden transition-[scale,opacity,translate] duration-200 ease-out will-change-transform before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-3xl)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] motion-safe:data-nested:data-ending-style:translate-y-8 motion-safe:data-nested:data-starting-style:translate-y-8 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0 motion-reduce:transition-opacity motion-safe:data-ending-style:scale-98 motion-safe:data-starting-style:scale-97 **:data-[slot=scroll-area-scrollbar]:hidden **:data-[slot=scroll-area-viewport]:data-has-overflow-y:pe-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
+            'relative row-start-2 flex max-h-120 min-h-0 w-full min-w-0 max-w-150 origin-top -translate-y-[calc(1.25rem*var(--nested-dialogs))] scale-[calc(1-0.1*var(--nested-dialogs))] flex-col gap-1 rounded-3xl border bg-card not-dark:bg-clip-padding p-2 text-card-foreground dark:border-input opacity-[calc(1-0.1*var(--nested-dialogs))] shadow-lg/5 outline-hidden transition-[scale,opacity,translate] duration-200 ease-out will-change-transform before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-3xl)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] motion-reduce:transition-opacity **:data-[slot=scroll-area-scrollbar]:hidden **:data-[slot=scroll-area-viewport]:data-has-overflow-y:pe-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
             className
           )}
           data-slot="command-dialog-popup"

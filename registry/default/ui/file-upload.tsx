@@ -472,35 +472,41 @@ export function FileUploadTrigger({
 
 export function FileUploadList({
   className,
+  render,
   ...props
-}: React.ComponentProps<'ul'>): React.ReactElement {
-  return (
-    <ul
-      className={cn('flex min-w-0 flex-col *:not-first:border-t', className)}
-      data-slot="file-upload-list"
-      {...props}
-    />
-  );
+}: useRender.ComponentProps<'ul'>): React.ReactElement {
+  return useRender({
+    defaultTagName: 'ul',
+    props: {
+      'data-slot': 'file-upload-list',
+      ...props,
+      className: cn('flex min-w-0 flex-col *:not-first:border-t', className),
+    },
+    render,
+  });
 }
 
 export function FileUploadItem({
   className,
+  render,
   state,
   ...props
-}: React.ComponentProps<'li'> & {
+}: useRender.ComponentProps<'li'> & {
   state?: 'waiting' | 'sending' | 'failed';
 }): React.ReactElement {
-  return (
-    <li
-      className={cn(
+  return useRender({
+    defaultTagName: 'li',
+    props: {
+      'data-slot': 'file-upload-item',
+      'data-state': state,
+      ...props,
+      className: cn(
         'group/file-upload-item flex min-h-14 min-w-0 items-center gap-3 py-2 text-base sm:text-sm',
         className
-      )}
-      data-slot="file-upload-item"
-      data-state={state}
-      {...props}
-    />
-  );
+      ),
+    },
+    render,
+  });
 }
 
 const tiles: Record<FileKind, string> = {

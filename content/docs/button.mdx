@@ -79,6 +79,10 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 <Example name="button-saving" />
 
+**Say what happened, on the button itself.** When the work is done, change the words to Saved for a moment, right where people look. They come in as the loader goes. Give the button a `min-width` for its longest words, so it never jumps, and say the result in an `aria-live` line too.
+
+<Example name="button-57" />
+
 **Confirm in a dialog, not in the button.** A button that changes its label to Are you sure? moves under the pointer. Open a dialog that asks, and keep the answer in its footer.
 
 <Example name="button-dialog" />
@@ -247,6 +251,7 @@ When `loading` is true, the button:
 - sets `aria-disabled` and `data-loading`
 - hides the icon and label but keeps their space, so the width stays
 - shows the compact Paper Loader over them at once, with no delay
+- lets the words sink away and rise again in 200 ms, or only fade when people ask for less motion
 
 **Data attributes**
 
@@ -467,6 +472,13 @@ Every button example, grouped by what it shows. The link rendered as a button is
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description:
+        'Loading moves on its own. The words sink away while the loader comes, and rise again when the work is done.',
+      pr: 92,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description:

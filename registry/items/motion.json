@@ -1,0 +1,13 @@
+{
+  "name": "motion",
+  "type": "registry:lib",
+  "title": "Motion",
+  "description": "Lets the rows of a list glide, and a form in steps slide with its height. For what CSS cannot animate.",
+  "dependencies": ["motion"],
+  "files": [
+    {
+      "path": "registry/default/lib/motion.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

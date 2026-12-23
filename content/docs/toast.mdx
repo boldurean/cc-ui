@@ -84,7 +84,7 @@ A toast should feel like a nod: brief, out of the way, and gone without a press.
 
 **Speak politely.** Screen readers read a toast when it appears, after what they are reading now. Pass `priority: 'high'` for news that must interrupt.
 
-**Slide in, or fade with reduced motion.** A toast slides in from the edge in 500 ms with an ease-out. With reduced motion on, it fades in place instead.
+**Slide in, or fade with reduced motion.** A toast slides in from the edge in 400 ms with an ease-out. With reduced motion on, it fades in place instead.
 
 ### Specifications
 
@@ -121,7 +121,7 @@ A toast should feel like a nod: brief, out of the way, and gone without a press.
     {
       name: 'Motion',
       description:
-        '500 ms, cubic-bezier(.22, 1, .36, 1) for the slide, 500 ms for the fade. Update: grow to 102.5% in 320 ms, or shake 3 px in 280 ms for an error. Reduced motion: fade only.',
+        '400 ms, cubic-bezier(.22, 1, .36, 1) for the slide, 400 ms for the fade. Update: grow to 102.5% in 320 ms, or shake 3 px in 280 ms for an error. Reduced motion: fade only.',
     },
     {
       name: 'Anchored',
@@ -423,6 +423,12 @@ Press Send order. After 2 seconds the error shows next to the button. The toast 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description: 'A toast slides in within 400 ms instead of 500.',
+      pr: 92,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',

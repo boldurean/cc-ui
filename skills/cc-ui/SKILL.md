@@ -96,7 +96,9 @@ Details: https://cc-ui.dev/docs/installation.md
 
 ### Motion
 
-- Give every motion a job, and move less what happens more. Keep keyboard toggles instant.
+- Give every motion a job, and move less what happens more. Whatever a shortcut opens or folds is instant.
+- Stay under 300 ms, start fast and land softly. Animate `transform` and `opacity` with CSS transitions, not width, height or keyframes.
+- For a short list whose rows come and go, and for a form in steps, add `@cc/motion` and spread `useRowMotion()` or `useStepMotion(step)` on `motion` elements. Everything else moves with CSS.
 - Never make people wait for motion, and never let it be the only sign. Under reduced motion, slides and growth become fades.
 
 ### Accessibility

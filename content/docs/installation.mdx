@@ -59,6 +59,14 @@ Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's def
 npx shadcn@latest add @cc/charts
 ```
 
+## Add motion
+
+Most motion comes with the components. Two things CSS cannot do, [lists whose rows glide and steps that slide](/docs/motion#lists-that-change), need the package Motion. So they are not part of `@cc/ui` either:
+
+```bash title="Terminal"
+npx shadcn@latest add @cc/motion
+```
+
 ## Add the fonts
 
 CC UI sets text in Inter Tight and code in JetBrains Mono. Add both once, after you give CC UI [its short name](#add-to-an-app-you-have):
@@ -106,6 +114,12 @@ It should be filled Cobalt with white text, set in Inter Tight. If it has no col
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description:
+        'Lists whose rows glide and steps that slide have a command of their own, @cc/motion.',
+      pr: 92,
+    },
     {
       name: '22 December 2026',
       description:

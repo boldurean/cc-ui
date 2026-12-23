@@ -45,7 +45,7 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
 
 ## Behavior
 
-**Fold with the trigger, the rail or ⌘B.** The sidebar slides on the ease-out-circ curve, 500 ms, fast at first and with a long gentle stop. The page beside it grows in the same move.
+**Fold with the trigger, the rail or ⌘B.** From the trigger and the rail it slides in 300 ms, fast at first and with a gentle stop, and the page beside it grows in the same move. The shortcut folds it at once, because people who use it want no waiting.
 
 **Start open.** A folded sidebar hides the map of the app, and people new to it may never find the pages it holds. Leave `defaultOpen` on, unless the app remembers that people folded it.
 
@@ -84,7 +84,7 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
     {
       name: 'Motion',
       description:
-        'ease-out-circ, cubic-bezier(0.075, 0.82, 0.165, 1), 500 ms on width and margin. The trigger icon moves its inner panel in 300 ms.',
+        'ease-out-circ, cubic-bezier(0.075, 0.82, 0.165, 1), 300 ms on width and margin, and the same for the panel in the trigger icon. Instant with ⌘B and with reduced motion.',
     },
     {
       name: 'Ground',
@@ -305,6 +305,12 @@ The other parts, from `SidebarHeader` to `SidebarMenuSubButton`, take the props 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description: 'It folds in 300 ms instead of 500, and at once with ⌘B.',
+      pr: 92,
+      notify: true,
+    },
     {
       name: '21 December 2026',
       description:
