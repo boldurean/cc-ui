@@ -66,7 +66,7 @@ Most palettes live in a dialog. The same parts also work on the page, without on
 
 **Move with the keyboard.** Up and down arrows move the highlight, Enter runs the item, Escape closes the palette and focus goes back to the button that opened it.
 
-**Grow out of the page.** The palette opens near the top of the screen, where people's eyes already are. It fades in and grows from 97% in 200 ms, and fades out in 150 ms. People who ask for less motion get the fade only. The backdrop dims the page to 32% black and blurs it.
+**Open at once.** The palette stands near the top of the screen, where people's eyes already are. It opens and closes with no motion, because people call it with a shortcut many times a day and start to type right away. The backdrop dims the page to 32% black and blurs it.
 
 **Scroll inside, never the page.** The palette is at most 480 px tall. Longer lists scroll inside the panel and fade at the edge, so people see there is more.
 
@@ -118,8 +118,7 @@ Most palettes live in a dialog. The same parts also work on the page, without on
     },
     {
       name: 'Motion',
-      description:
-        'Opacity from 0 and scale from 0.97, 200 ms ease-out, from the top edge. Out in 150 ms to 0.98. Reduced motion: opacity only.',
+      description: 'None. It opens and closes at once.',
     },
   ]}
 />
@@ -483,6 +482,11 @@ The main example opens with ⌘J or Ctrl J. Listen on the document and toggle th
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description: 'The palette opens and closes at once, so people can type right away.',
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',

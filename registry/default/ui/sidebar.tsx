@@ -1,7 +1,7 @@
 'use client';
 
-// The sidebar moves on ease-out-circ (500 ms) for width and margin, with an animated trigger
-// icon and a hidden scrollbar with a fade. hsl() around the border tokens is
+// The sidebar moves on ease-out-circ (300 ms) for width and margin, with an animated trigger
+// icon and a hidden scrollbar with a fade. The shortcut folds it at once. hsl() around the border tokens is
 // dropped, since our tokens are full colors.
 
 import { mergeProps } from '@base-ui/react/merge-props';
@@ -34,14 +34,14 @@ const SIDEBAR_KEYBOARD_SHORTCUT: string = 'b';
 // What sits at the end of a row has no place in a folded menu. It leaves at once when the menu folds
 // and comes back when the menu is almost open, so it never lies on top of the icons.
 const atRowEndClassNames =
-  'transition-[opacity,visibility] delay-200 duration-150 group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:delay-0 group-data-[collapsible=icon]:duration-0 motion-reduce:transition-none';
+  'transition-[opacity,visibility] delay-120 duration-150 group-data-instant/sidebar-wrapper:transition-none group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:delay-0 group-data-[collapsible=icon]:duration-0 motion-reduce:transition-none';
 
 // The same for a button at the end of a row. It only waits, because its fade belongs to the hover.
 const actionAtRowEndClassNames =
-  'transition-[transform,visibility] [transition-delay:0s,200ms] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:[transition-delay:0s] group-data-[collapsible=icon]:[transition-duration:150ms,0s] motion-reduce:transition-none';
+  'transition-[transform,visibility] [transition-delay:0s,120ms] group-data-instant/sidebar-wrapper:transition-none group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:[transition-delay:0s] group-data-[collapsible=icon]:[transition-duration:150ms,0s] motion-reduce:transition-none';
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-inset active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pe-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-background data-[active=true]:hover:bg-background data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/6%),0_0_0_1px_--theme(--color-black/8%)] dark:data-[active=true]:bg-white/6 dark:data-[active=true]:hover:bg-white/6 dark:data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/24%),0_0_0_1px_--theme(--color-white/6%)] data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:h-8! group-data-[collapsible=icon]:[&>span:last-child]:text-clip group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[height,padding] group-data-instant/sidebar-wrapper:transition-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-inset active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pe-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-background data-[active=true]:hover:bg-background data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/6%),0_0_0_1px_--theme(--color-black/8%)] dark:data-[active=true]:bg-white/6 dark:data-[active=true]:hover:bg-white/6 dark:data-[active=true]:shadow-[0_1px_2px_--theme(--color-black/24%),0_0_0_1px_--theme(--color-white/6%)] data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:h-8! group-data-[collapsible=icon]:[&>span:last-child]:text-clip group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
   {
     defaultVariants: {
       size: 'default',
@@ -104,6 +104,8 @@ export function SidebarProvider({
   // We use openProp and setOpenProp for control from outside the component.
   const [_open, _setOpen] = React.useState(defaultOpen);
   const open = openProp ?? _open;
+  // The shortcut is the fast path, so it moves nothing. The trigger and the rail let the sidebar slide.
+  const [isInstant, setIsInstant] = React.useState(false);
   const setOpen = React.useCallback(
     async (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === 'function' ? value(open) : value;
@@ -126,6 +128,7 @@ export function SidebarProvider({
 
   // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {
+    setIsInstant(false);
     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
   }, [isMobile, setOpen]);
 
@@ -135,6 +138,7 @@ export function SidebarProvider({
       if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
         toggleSidebar();
+        setIsInstant(true);
       }
     };
 
@@ -166,6 +170,7 @@ export function SidebarProvider({
           'group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar',
           className
         )}
+        data-instant={isInstant ? '' : undefined}
         data-slot="sidebar-wrapper"
         style={
           {
@@ -254,7 +259,7 @@ export function Sidebar({
       {/* This is what handles the sidebar gap on desktop */}
       <div
         className={cn(
-          'relative h-svh w-(--sidebar-width) bg-transparent transition-[width] duration-500 ease-[var(--ease-out-circ)] will-change-[width] motion-reduce:transition-none',
+          'relative h-svh w-(--sidebar-width) bg-transparent transition-[width] duration-300 ease-[var(--ease-out-circ)] will-change-[width] group-data-instant/sidebar-wrapper:transition-none motion-reduce:transition-none',
           'group-data-[collapsible=offcanvas]:w-0',
           'group-data-[side=right]:rotate-180',
           variant === 'floating' || variant === 'inset'
@@ -265,7 +270,7 @@ export function Sidebar({
       />
       <nav
         className={cn(
-          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-500 ease-[var(--ease-out-circ)] will-change-[left,right,width] motion-reduce:transition-none md:flex',
+          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-300 ease-[var(--ease-out-circ)] will-change-[left,right,width] group-data-instant/sidebar-wrapper:transition-none motion-reduce:transition-none md:flex',
           side === 'left'
             ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
             : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
@@ -306,7 +311,7 @@ function SidebarTriggerIcon({ open }: { open: boolean }): React.ReactElement {
       <path d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2z" />
       <path
         className={cn(
-          'transition-transform duration-300 ease-[var(--ease-out-circ)] motion-reduce:transition-none',
+          'transition-transform duration-300 ease-[var(--ease-out-circ)] group-data-instant/sidebar-wrapper:transition-none motion-reduce:transition-none',
           open && 'translate-x-1.5'
         )}
         d="M3 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"
@@ -378,7 +383,7 @@ export function SidebarInset({
     <main
       className={cn(
         'relative flex w-full flex-1 flex-col bg-background',
-        'transition-[margin] duration-500 ease-[var(--ease-out-circ)] will-change-[margin] motion-reduce:transition-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-2 md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ms-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm/5',
+        'transition-[margin] duration-300 ease-[var(--ease-out-circ)] will-change-[margin] group-data-instant/sidebar-wrapper:transition-none motion-reduce:transition-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-2 md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ms-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm/5',
         className
       )}
       data-slot="sidebar-inset"
@@ -488,7 +493,7 @@ export function SidebarGroupLabel({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'flex h-8 shrink-0 items-center rounded-lg px-2 font-medium text-sidebar-foreground text-xs outline-hidden ring-sidebar-ring transition-[margin,opacity] duration-200 ease-[var(--ease-out-circ)] focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0',
+      'flex h-8 shrink-0 items-center rounded-lg px-2 font-medium text-sidebar-foreground text-xs outline-hidden ring-sidebar-ring transition-[margin,opacity] duration-200 ease-[var(--ease-out-circ)] group-data-instant/sidebar-wrapper:transition-none motion-reduce:transition-none focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0',
       'group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0',
       className
     ),

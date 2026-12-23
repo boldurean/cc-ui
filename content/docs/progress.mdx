@@ -71,7 +71,7 @@ Pass no children and the progress bar draws the track and the indicator alone. T
 
 A progress bar should feel steady. It moves only forward, and only as fast as the work.
 
-**Move smoothly.** Each new value slides the indicator to its new length in 500 ms. Small jumps blend into one even movement, so the bar never seems to stall and leap.
+**Move smoothly.** Each new value slides the indicator to its new length in 500 ms. Small jumps blend into one even movement, so the bar never seems to stall and leap. With reduced motion on, it jumps there.
 
 **Show when the task is done.** When the value reaches `max`, the parts get `data-complete`. Use it to change the label or the color, or replace the bar with a result.
 
@@ -276,6 +276,11 @@ The Base UI `Progress` namespace, for parts this file does not wrap.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description: 'The bar jumps to its new value when people ask for less motion.',
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description: 'Twelve scenes from real work, built only from our own components.',

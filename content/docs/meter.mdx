@@ -65,7 +65,7 @@ Pass no children and the meter draws the track and the indicator alone. Then say
 
 A meter is a quiet reading. It changes only when the value changes.
 
-**Move smoothly to a new value.** When the value changes, the indicator slides to its new length in 500 ms, so people see which way it went.
+**Move smoothly to a new value.** When the value changes, the indicator slides to its new length in 500 ms, so people see which way it went. With reduced motion on, it jumps there.
 
 **Stay inside the range.** A value below `min` shows an empty bar, a value above `max` a full one. The number and the bar always agree.
 
@@ -253,6 +253,11 @@ The range runs from 500 to 1000, so 700 fills 40% of the track. The two ends sta
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '23 December 2026',
+      description: 'The bar jumps to its new value when people ask for less motion.',
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description: 'Twelve scenes from real work, built only from our own components.',

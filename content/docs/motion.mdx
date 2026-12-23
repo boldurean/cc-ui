@@ -3,21 +3,57 @@ title: Motion
 description: When CC UI moves, how fast, and what changes when people ask for less motion.
 ---
 
-Motion in CC UI has a job. It shows where something came from or went, or that work is running. Everything else is instant, because the things people do most should cost them no waiting.
+Motion in CC UI has a job. It shows where something came from or went, that a press arrived, or that work is running. Everything else is instant, because the things people do most should cost them no waiting.
 
-- **Hover and press.** Instant. No fade.
-- **Things people open and close.** Short transitions that turn around if people change their mind.
+- **Hover, typing and shortcuts.** Instant. No fade.
+- **Things people open and close.** Short moves that turn around if people change their mind.
 - **Work in progress.** The Paper Loader, a loop people never toggle.
+
+## Before you add motion
+
+Ask how often one person will see it. The answer decides more than taste does.
+
+<FactsTable
+  columns={['How often', 'What to do']}
+  rows={[
+    {
+      name: 'All day long',
+      description: 'Shortcuts, arrow keys, hover, rows in a list. Nothing moves.',
+    },
+    {
+      name: 'Many times a day',
+      description: 'A menu, a popover, a tab. At once, or a short move.',
+    },
+    {
+      name: 'Now and then',
+      description: 'A dialog, a drawer, a toast. A calm move that people can follow.',
+    },
+    {
+      name: 'Once',
+      description: 'A first start, a finished setup. The one place for something special.',
+    },
+  ]}
+/>
+
+Then finish this sentence: it moves so that people see where it came from, what changed, or that their press arrived. If no ending fits, leave it still.
 
 ## Best practices
 
-**Give every motion a job.** A popover grows out of the button that opened it, a toast slides in from its corner, a drawer follows the finger. Motion with no job only makes people wait.
+**Move less what happens more.** A move that looks good in a demo gets in the way the fiftieth time. If you are not sure, leave it out and see whether anyone misses it.
 
-**Move less what happens more.** Hover changes a fill at once. A menu people open 40 times a day opens fast. A dialog that opens once a session may take a little longer.
+**Keep shortcuts instant.** People who use a shortcut chose the fast way. ⌘K shows the palette and ⌘B folds the sidebar with no motion at all. A press on the sidebar button lets it slide, so people see where it went.
 
-**Keep keyboard toggles instant.** A shortcut that opens a palette or folds a panel is the fast path. Animating it slows down the people who chose speed.
+**Stay under 300 ms.** An app with slow motion feels slow, even when the data is already there. Take longer only when something large moves, when it travels a long way, or when people should follow a number.
 
-**Never make people wait for motion to end.** Anything people can open, they can close again halfway, and it turns around where it is. Nothing ignores a press while it moves.
+**Start fast and land softly.** What comes in covers most of its way at the start and slows down at the end, so it seems to answer at once. A slow start feels like a late answer.
+
+**Grow out of what people pressed.** A popover comes from its button and a toast from its edge. Start close to full size, at 98%, since nothing real appears from a dot. A dialog belongs to the whole page, so it grows from its own center.
+
+**Leave the way you came, and no slower.** What slides in from the right goes out to the right. When people close something, they are already thinking about the next thing.
+
+**Let people turn around halfway.** Anything people can open, they can close again before it has finished, and it turns back from where it is. Use CSS transitions for that. A keyframe animation starts again from the beginning and jumps.
+
+**Move things, don't resize them.** The browser moves and fades without effort. A change of width or height makes it lay out the page again for every frame, and a full screen starts to stutter. Animate `transform` and `opacity`. Where a size has to change, as in the Sidebar, keep it short.
 
 **Never let motion be the only sign.** A change also shows in a word, an icon or a color, so people who reduce motion, or who look away, still see it.
 
@@ -25,38 +61,86 @@ Motion in CC UI has a job. It shows where something came from or went, or that w
 
 ## Reduced motion
 
-People who get dizzy or distracted by motion turn it down in their system settings. Follow that in everything you build with CC UI.
+People who get dizzy or distracted by motion turn it down in their system settings. Follow that in everything you build with CC UI. Less motion does not mean less meaning.
 
 **Turn slides and growth into a fade.** The change still shows, but nothing travels across the screen. A toast, for one, fades in place instead of sliding in.
+
+**Let numbers and bars jump.** A meter goes to its new length at once. The value is what counts, not the way there.
 
 **Slow loops down or stop them.** The Paper Loader switches its dots with no fade, at a third of the speed.
 
 **Keep motion that follows a finger.** A drawer dragged by hand still moves with it. People cause that motion, so it never surprises them.
 
-## Timing
+## How long things move
 
 <FactsTable
   columns={['Part', 'Value']}
   rows={[
-    { name: 'Hover and press', description: 'Instant.' },
+    { name: 'Hover', description: 'Instant.' },
+    { name: 'Press', description: 'A button shrinks to 97% in 100 ms.' },
+    { name: 'Copy', description: 'The icon turns into a tick in 150 ms.' },
+    { name: 'Popover and Tooltip', description: '150 ms.' },
+    { name: 'Dialog, Sheet, Accordion and Tabs', description: '200 ms.' },
+    { name: 'Command', description: 'Instant.' },
+    { name: 'Sidebar', description: '300 ms from its button. Instant with ⌘B.' },
     {
-      name: 'Tooltip',
-      description: 'Opens after 600 ms of hover. The next one along a toolbar opens at once.',
+      name: 'Menu',
+      description: 'Opens at once. Travels to the next button in 350 ms.',
     },
-    { name: 'Toast', description: 'Slides in over 500 ms with an ease-out.' },
-    { name: 'Meter and progress fills', description: 'Move to a new value in 500 ms.' },
+    { name: 'Navigation menu', description: '350 ms, also from one entry to the next.' },
+    { name: 'Toast', description: '400 ms.' },
+    { name: 'Drawer', description: '450 ms, because it is large and comes a long way.' },
     {
       name: 'Charts',
       description: 'Go to new numbers in 300 to 400 ms. They don’t move at the start.',
+    },
+    { name: 'Meter and Progress', description: 'Move to a new value in 500 ms.' },
+  ]}
+/>
+
+## How long things wait
+
+A wait is not motion. It keeps things from showing up when nobody asked for them.
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Tooltip',
+      description: 'Opens after 600 ms of hover. The next one along a toolbar opens at once.',
     },
     {
       name: 'Loaders',
       description:
         'Wait 300 ms before they show, so fast work never flashes. Once shown, stay at least 500 ms. A loading button shows its loader at once, since a press needs an answer.',
     },
+    { name: 'Copy', description: 'The tick goes back to the icon after 2 seconds.' },
+  ]}
+/>
+
+## Curves
+
+A curve says how the speed changes along the way. The steeper it starts, the longer a move may take before it feels slow.
+
+<FactsTable
+  columns={['Curve', 'Where']}
+  rows={[
     {
-      name: 'Copy',
-      description: 'The icon turns into a tick in 150 ms, and back after 2 seconds.',
+      name: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      description: 'Toast, Menu and Navigation menu. A fast start and a soft landing.',
+    },
+    {
+      name: 'cubic-bezier(0.075, 0.82, 0.165, 1)',
+      description: 'Sidebar. It is also the token --ease-out-circ.',
+    },
+    {
+      name: 'cubic-bezier(0.32, 0.72, 0, 1)',
+      description: 'Drawer. It feels like a sheet on a phone.',
+    },
+    {
+      name: 'ease-in-out',
+      description:
+        'Tabs and Segmented control. The mark is on the screen already and only moves over.',
     },
   ]}
 />
@@ -69,6 +153,7 @@ People who get dizzy or distracted by motion turn it down in their system settin
       title: 'Related',
       links: [
         { label: 'Paper Loader', href: '/docs/paper-loader' },
+        { label: 'Sidebar', href: '/docs/sidebar' },
         { label: 'Toast', href: '/docs/toast' },
         { label: 'Tooltip', href: '/docs/tooltip' },
         { label: 'Accessibility', href: '/docs/accessibility' },
@@ -81,5 +166,13 @@ People who get dizzy or distracted by motion turn it down in their system settin
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+  rows={[
+    {
+      name: '23 December 2026',
+      description:
+        'Written again. How often people see a move now decides whether it moves at all. Waits have a table of their own, and the curves are listed.',
+      notify: true,
+    },
+    { name: '10 December 2026', description: 'First version.' },
+  ]}
 />
