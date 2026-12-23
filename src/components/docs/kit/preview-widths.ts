@@ -1,6 +1,6 @@
 // Preview widths per example. Most form controls are narrowed to 256 px, so a field is shown at
 // the width people use it.
-export const previewClasses: Partial<Record<string, string>> = {
+const previewClasses: Partial<Record<string, string>> = {
   'button-38': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   // Our own examples: they set their own maximum width and fill up to it.
   'button-orders': '**:data-[slot=preview]:w-full',
@@ -208,3 +208,10 @@ export const framedExamples: Partial<Record<string, number>> = {
   'sidebar-customer': 680,
   'sidebar-levels': 560,
 };
+
+// Charts take the whole width they are given, so all of them share one line here.
+const chartNames =
+  /^(line|area|bar|pie|radar|scatter|distribution|gantt|candlestick|multiple|interactive)-charts?-|^(heatmap|treemap|sankey|network|map)-/;
+
+export const previewClass = (name: string) =>
+  previewClasses[name] ?? (chartNames.test(name) ? '**:data-[slot=preview]:w-full' : undefined);

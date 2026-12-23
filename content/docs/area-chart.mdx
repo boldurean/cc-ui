@@ -1,0 +1,110 @@
+---
+title: Area chart
+description: An area chart shows how much there is over time, and what it is made of.
+---
+
+import { LaidOverAreas, StackedAreas } from '../../src/components/docs/chart-rules/area';
+
+<Example name="area-chart-1" />
+
+An area is a line with weight. Use it when the amount matters as much as the change, such as storage in use or work done.
+
+## Best practices
+
+**Always start at zero.** The filled part stands for the amount. An axis that starts higher makes it lie.
+
+**Put the calmest part at the bottom.** Only the lowest part of a stack stands on a straight line. All others move with the ones below them.
+
+**Stack four parts at most.** Put the small ones together and call them Other.
+
+**Never lay one area over another.** The one behind is hidden. Stack them, or use [lines](/docs/line-chart).
+
+<DoDont>
+  <Dont>
+    <LaidOverAreas />
+  </Dont>
+  <Do>
+    <StackedAreas />
+  </Do>
+</DoDont>
+
+## Kinds
+
+### Stacked
+
+The top edge is the total, and each color is one part of it.
+
+<Example name="area-chart-2" />
+
+### Share
+
+Every month is 100%. It shows how the mix changes, and says nothing about how much there is.
+
+<Example name="area-chart-3" />
+
+### Stream
+
+The parts lie around a middle line. It is good for the big picture and bad for exact numbers.
+
+<Example name="area-chart-4" />
+
+### Range
+
+The strong band holds half of all tickets, the pale one nine out of ten. The line is the middle one.
+
+<Example name="area-chart-5" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`areaY` draws the area. Its `layout` stacks the parts: `stack()`, `stack({ offset: 'normalize' })` for shares and `stack({ offset: 'wiggle' })` for a stream. Give it `y1` and `y2` for a range.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Line chart', href: '/docs/line-chart' },
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Line and area',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/line-and-area',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Stacks and shares',
+          href: 'https://tanstack.com/charts/latest/docs/examples/stacked-and-composition',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

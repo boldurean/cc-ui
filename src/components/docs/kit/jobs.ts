@@ -51,6 +51,15 @@ export const jobs: readonly Job[] = [
     not: 'Not a plain table. That one is for ten rows that everybody reads.',
   },
   {
+    job: 'Show how numbers change',
+    component: 'Charts',
+    reasons: [
+      'People see in a second what a table shows in a minute.',
+      'The page says which kind fits the question.',
+    ],
+    not: 'Not a data table. That one is for the exact numbers.',
+  },
+  {
     job: 'Collect a few answers',
     component: 'Form',
     reasons: [

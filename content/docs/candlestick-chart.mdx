@@ -1,0 +1,79 @@
+---
+title: Candlestick chart
+description: A candlestick chart shows how a price moved on each day.
+---
+
+import { DailyCandles, WeeklyCandles } from '../../src/components/docs/chart-rules/candlestick';
+
+<Example name="candlestick-chart-1" />
+
+The thick part goes from the first price of the day to the last, the thin line from the lowest to the highest. Green went up, orange went down.
+
+## Best practices
+
+**Only for prices that move all day.** For one price a day, a [line](/docs/line-chart) is enough.
+
+**Explain the colors.** In some countries red means up. The tooltip names all four prices.
+
+**The axis need not start at zero.** Here the change counts, not the amount.
+
+**Forty candles at most.** With more they turn into a hedge. Show weeks in place of days.
+
+<DoDont>
+  <Dont>
+    <DailyCandles />
+  </Dont>
+  <Do>
+    <WeeklyCandles />
+  </Do>
+</DoDont>
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`barY` with `y1` and `y2` is the thick part, `link` the thin line behind it.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Line chart', href: '/docs/line-chart' },
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Intervals and prices',
+          href: 'https://tanstack.com/charts/latest/docs/examples/intervals-and-financial',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

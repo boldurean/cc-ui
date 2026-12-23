@@ -1,0 +1,126 @@
+---
+title: Distribution chart
+description: A distribution chart shows where most values are, and how far the others go.
+---
+
+import { TwoSteps, EightSteps } from '../../src/components/docs/chart-rules/distribution';
+
+<Example name="distribution-chart-1" />
+
+A mean hides a lot. Ten tickets of 20 minutes each, or nine quick ones and one that takes three hours: the mean is the same, the day at work is not.
+
+## Best practices
+
+**Start with the histogram.** It is bars, and everybody can read it.
+
+**Pick steps people think in.** Ten minutes, a week, 5 GB. Too few steps hide the shape, too many turn it into noise.
+
+**Explain a box once.** Not everybody knows it: half of all values are in the box, and the line in it is the middle one.
+
+**Show the odd ones.** A ticket that took 92 hours is often the reason to look at the chart.
+
+<DoDont>
+  <Dont>
+    <TwoSteps />
+  </Dont>
+  <Do>
+    <EightSteps />
+  </Do>
+</DoDont>
+
+## Kinds
+
+### Boxes
+
+Compares many groups in little room. The circles are the odd ones.
+
+<Example name="distribution-chart-2" />
+
+### One dot each
+
+Up to about a hundred things. Every dot can be pointed at.
+
+<Example name="distribution-chart-3" />
+
+### How many are done
+
+Goes up to 100%. It answers: how many people have an answer after ten minutes?
+
+<Example name="distribution-chart-4" />
+
+### Violins
+
+Like boxes, but with the shape. Two bellies mean two kinds of tickets.
+
+<Example name="distribution-chart-5" />
+
+### Hills
+
+The same shapes, lying down. Good for many groups in an order.
+
+<Example name="distribution-chart-6" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`binX` counts the values in steps and `rect` draws them. `boxX`, `violinY` and `ridgelineY` have entries of their own. `dodgeY` moves the dots, so none covers another.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Scatter chart', href: '/docs/scatter-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Box',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/box',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Violin',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/violin',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Ridgeline',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/ridgeline',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Dodge',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/dodge',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

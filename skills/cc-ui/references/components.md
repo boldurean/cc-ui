@@ -28,6 +28,14 @@ An alert dialog stops the work and asks people to confirm an action before it ha
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/alert-dialog.json`
 - Import: `import { AlertDialogCreateHandle, AlertDialog, AlertDialogPortal, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogViewport, AlertDialogPopup, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogClose, AlertDialogPrimitive, AlertDialogOverlay, AlertDialogContent } from '@/components/ui/alert-dialog'`
 
+## Area chart
+
+An area chart shows how much there is over time, and what it is made of.
+
+- Docs: https://cc-ui.dev/docs/area-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
 ## Autocomplete
 
 An autocomplete suggests matches while people type, and still takes any text they write.
@@ -51,6 +59,14 @@ A badge names the state of something in a word or a number.
 - Docs: https://cc-ui.dev/docs/badge.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/badge.json`
 - Import: `import { badgeVariants, Badge } from '@/components/ui/badge'`
+
+## Bar chart
+
+A bar chart compares amounts. The longer the bar, the more there is.
+
+- Docs: https://cc-ui.dev/docs/bar-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Breadcrumb
 
@@ -76,6 +92,14 @@ A calendar shows a month as a grid, so people can pick a day, several days or a 
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/calendar.json`
 - Import: `import { Calendar } from '@/components/ui/calendar'`
 
+## Candlestick chart
+
+A candlestick chart shows how a price moved on each day.
+
+- Docs: https://cc-ui.dev/docs/candlestick-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
 ## Card
 
 A card keeps the content and actions about one thing together on one surface.
@@ -83,6 +107,14 @@ A card keeps the content and actions about one thing together on one surface.
 - Docs: https://cc-ui.dev/docs/card.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/card.json`
 - Import: `import { Card, CardFrame, CardFrameHeader, CardFrameTitle, CardFrameDescription, CardFrameAction, CardFrameFooter, CardHeader, CardTitle, CardDescription, CardAction, CardPanel, CardFooter, CardContent } from '@/components/ui/card'`
+
+## Charts
+
+Every kind of chart, from bars to maps. TanStack Charts draws them, in our look and colors.
+
+- Docs: https://cc-ui.dev/docs/charts.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Checkbox
 
@@ -162,6 +194,14 @@ A dialog opens a short task over the page and returns people to it when they fin
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/dialog.json`
 - Import: `import { DialogCreateHandle, Dialog, DialogPortal, DialogTrigger, DialogClose, DialogBackdrop, DialogViewport, DialogPopup, DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogPanel, DialogPrimitive, DialogOverlay, DialogContent } from '@/components/ui/dialog'`
 
+## Distribution chart
+
+A distribution chart shows where most values are, and how far the others go.
+
+- Docs: https://cc-ui.dev/docs/distribution-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
 ## Drawer
 
 A drawer slides a panel in from the edge of the screen, and a swipe sends it back.
@@ -218,6 +258,14 @@ A frame sets a section apart on a tinted ground, with its content in white panel
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/frame.json`
 - Import: `import { Frame, FramePanel, FrameHeader, FrameTitle, FrameDescription, FrameFooter } from '@/components/ui/frame'`
 
+## Gantt chart
+
+A gantt chart shows when each task starts and ends, and which ones run side by side.
+
+- Docs: https://cc-ui.dev/docs/gantt-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
 ## Group
 
 A group joins a few related controls into one row, so people read them as one tool.
@@ -225,6 +273,14 @@ A group joins a few related controls into one row, so people read them as one to
 - Docs: https://cc-ui.dev/docs/group.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/group.json`
 - Import: `import { groupVariants, Group, GroupText, GroupSeparator, ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@/components/ui/group'`
+
+## Heatmap
+
+A heatmap shows a table of numbers as colors, so the high ones stand out.
+
+- Docs: https://cc-ui.dev/docs/heatmap.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Input
 
@@ -258,6 +314,14 @@ A label names a control, so people know what to enter or choose.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/label.json`
 - Import: `import { Label } from '@/components/ui/label'`
 
+## Line chart
+
+A line chart shows how a number changes over time.
+
+- Docs: https://cc-ui.dev/docs/line-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
 ## Listbox
 
 A listbox is a list that is always open, to pick one thing or several.
@@ -265,6 +329,14 @@ A listbox is a list that is always open, to pick one thing or several.
 - Docs: https://cc-ui.dev/docs/listbox.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/listbox.json`
 - Import: `import { Listbox, ListboxLabel, ListboxList, ListboxItem, ListboxGroup, ListboxGroupLabel, ListboxPrimitive } from '@/components/ui/listbox'`
+
+## Map
+
+A map shows numbers where they belong, in rooms, on floors or in countries.
+
+- Docs: https://cc-ui.dev/docs/map.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Menu
 
@@ -289,6 +361,14 @@ A navigation menu groups the links of a site under a few headings, with one pane
 - Docs: https://cc-ui.dev/docs/navigation-menu.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/navigation-menu.json`
 - Import: `import { navigationMenuTriggerStyle, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuIcon, NavigationMenuContent, NavigationMenuLink, NavigationMenuViewport, NavigationMenuPopup, NavigationMenuPrimitive } from '@/components/ui/navigation-menu'`
+
+## Network
+
+A network shows what hangs together, such as devices, teams or files.
+
+- Docs: https://cc-ui.dev/docs/network.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Number field
 
@@ -330,6 +410,14 @@ A password field hides what people type, and shows it when they ask.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/password-field.json`
 - Import: `import { PasswordField, PasswordFieldPrimitive } from '@/components/ui/password-field'`
 
+## Pie chart
+
+A pie chart shows the parts of one whole.
+
+- Docs: https://cc-ui.dev/docs/pie-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
 ## Popover
 
 A popover opens a small panel next to a button, for a quick task that keeps the page in view.
@@ -354,6 +442,14 @@ A progress bar shows how far a task has come and how much is left.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/progress.json`
 - Import: `import { Progress, ProgressLabel, ProgressTrack, ProgressIndicator, ProgressValue, ProgressPrimitive } from '@/components/ui/progress'`
 
+## Radar chart
+
+A radar chart compares a few things in many topics at once.
+
+- Docs: https://cc-ui.dev/docs/radar-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
 ## Radio group
 
 A radio group lets people pick exactly one option from a short list.
@@ -369,6 +465,22 @@ Panels side by side that people make wider, narrower or fold away.
 - Docs: https://cc-ui.dev/docs/resizable.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/resizable.json`
 - Import: `import { placeAt, placeAfterKey, useResizablePanel, ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@/components/ui/resizable'`
+
+## Sankey
+
+A sankey shows where things come from and where they go.
+
+- Docs: https://cc-ui.dev/docs/sankey.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
+
+## Scatter chart
+
+A scatter chart shows whether two numbers have to do with each other.
+
+- Docs: https://cc-ui.dev/docs/scatter-chart.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Scroll area
 
@@ -433,6 +545,14 @@ A slider sets a value inside a range when people drag a handle along a track.
 - Docs: https://cc-ui.dev/docs/slider.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/slider.json`
 - Import: `import { Slider, SliderValue, SliderPrimitive } from '@/components/ui/slider'`
+
+## Sparkline
+
+A sparkline is a tiny chart next to a number.
+
+- Docs: https://cc-ui.dev/docs/sparkline.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
 ## Spinner
 
@@ -545,3 +665,11 @@ A tree shows things that lie in other things, such as files in folders or server
 - Docs: https://cc-ui.dev/docs/tree.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/tree.json`
 - Import: `import { checkedOf, toggleChecked, stepFrom, findFrom, Tree, TreeItem, TreeNote, TreeAction } from '@/components/ui/tree'`
+
+## Treemap
+
+A treemap shows what takes up the most room, in groups.
+
+- Docs: https://cc-ui.dev/docs/treemap.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
+- Import: `import { Chart, RendererChart } from '@/components/ui/charts'`

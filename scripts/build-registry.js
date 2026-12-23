@@ -44,27 +44,32 @@ const withVersions = (item) =>
   item.dependencies ? { ...item, dependencies: item.dependencies.map(withVersion) } : item;
 
 // The style item carries the theme as data, read from the one stylesheet the docs site loads too.
-const themeCss = await readFile(
-  new URL('../registry/default/styles/cc.css', import.meta.url),
-  'utf8'
-);
-const withTheme = (item) => (item.name === 'style' ? { ...item, ...themeFields(themeCss) } : item);
+// The charts bring their own colors the same way, so an app without charts never gets them.
+const readStyles = async (file) =>
+  themeFields(
+    await readFile(new URL(`../registry/default/styles/${file}`, import.meta.url), 'utf8')
+  );
+const themes = { style: await readStyles('cc.css'), charts: await readStyles('charts.css') };
+const withTheme = (item) => ({ ...item, ...themes[item.name] });
 
 // Each item names its docs page in Markdown. The CLI prints it after it installs the item, so the
 // person or the agent who ran the command knows where the guidelines, props and examples are.
 const docsDir = new URL('../content/docs/', import.meta.url);
-const pageOfItem = Object.fromEntries(
-  (
-    await Promise.all(
-      (await readdir(docsDir))
-        .filter((file) => file.endsWith('.mdx'))
-        .map(async (file) => [
-          installItem(await readFile(new URL(file, docsDir), 'utf8')),
-          file.slice(0, -'.mdx'.length),
-        ])
-    )
-  ).filter(([item]) => item)
-);
+const installPages = (
+  await Promise.all(
+    (await readdir(docsDir))
+      .filter((file) => file.endsWith('.mdx'))
+      .map(async (file) => [
+        installItem(await readFile(new URL(file, docsDir), 'utf8')),
+        file.slice(0, -'.mdx'.length),
+      ])
+  )
+).filter(([item]) => item);
+// Every kind of chart installs the same item. The page with the name of the item comes last, so it wins.
+const pageOfItem = Object.fromEntries([
+  ...installPages,
+  ...installPages.filter(([item, page]) => item === page),
+]);
 const withDocs = (item) =>
   pageOfItem[item.name]
     ? {
@@ -81,14 +86,16 @@ const byTypeThenName = (a, b) =>
   (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9) || a.name.localeCompare(b.name);
 
 // One item that installs every component in one command, built from the list so it never goes stale.
+// Charts stay out of it. They bring TanStack Charts, so they have a command of their own.
 const everyComponent = (items) => ({
   name: 'ui',
   type: 'registry:ui',
   title: 'All components',
-  description: 'Every CC UI component, with the theme and the helpers they use.',
+  description:
+    'Every CC UI component, with the theme and the helpers they use. Charts have their own command.',
   docs: `Add the fonts and finish the setup: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
   registryDependencies: items
-    .filter((item) => item.type === 'registry:ui')
+    .filter(({ type, name }) => type === 'registry:ui' && name !== 'charts')
     .map((item) => toUrl(`@cc/${item.name}`)),
 });
 

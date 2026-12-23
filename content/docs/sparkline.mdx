@@ -1,0 +1,79 @@
+---
+title: Sparkline
+description: A sparkline is a tiny chart next to a number.
+---
+
+import { LineAlone, LineWithNumber } from '../../src/components/docs/chart-rules/sparkline';
+
+<Example name="sparkline-1" />
+
+It has no axis and no legend. The number says how much, and the line says where it is going.
+
+## Best practices
+
+**Never without the number.** The line alone has no scale, so it means nothing.
+
+**Give all of them the same time.** In a table every line starts and ends on the same day.
+
+**Mark the last point.** It is the number people read next to it.
+
+**Say it in words as well.** A screen reader hears the label: Storage in use over 12 weeks, from 38% to 68%.
+
+<DoDont>
+  <Dont>
+    <LineAlone />
+  </Dont>
+  <Do>
+    <LineWithNumber />
+  </Do>
+</DoDont>
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+It is a [line chart](/docs/line-chart) with `axis: false`, a small `margin` and `focusDisabled`, because there is nothing to point at.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Line chart', href: '/docs/line-chart' },
+        { label: 'Table', href: '/docs/table' },
+        { label: 'Card', href: '/docs/card' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Line and area',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/line-and-area',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

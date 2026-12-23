@@ -1,0 +1,92 @@
+---
+title: Map
+description: A map shows numbers where they belong, in rooms, on floors or in countries.
+---
+
+import { BrightFloor, ShadedFloor } from '../../src/components/docs/chart-rules/map';
+
+<Example name="map-1" />
+
+Use it when the place explains the number. Two full rooms next to each other tell a story that a list does not.
+
+## Best practices
+
+**Ask whether the place matters.** When people only want to know which site has the most, [bars](/docs/bar-chart) are quicker.
+
+**Color shares, not amounts.** A big room holds more people. How full it is can be compared, how many are in it can not.
+
+**Three to five shades of one color.** The same rule as in a [heatmap](/docs/heatmap).
+
+**Offer a list as well.** Small places are hard to hit, and a screen reader can't see a map.
+
+<DoDont>
+  <Dont>
+    <BrightFloor />
+  </Dont>
+  <Do>
+    <ShadedFloor />
+  </Do>
+</DoDont>
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+Rooms with straight walls need no map at all: one `rect` for each room, with its corners in meters. [Find a free room](/docs/scenes/map) is made that way.
+
+For everything else, `geoShape` draws GeoJSON, the format most maps come in. It needs a projection, which turns places into points on the screen. They come from a small package of their own:
+
+```bash title="Terminal"
+npm install d3-geo@3.1.1
+```
+
+`geoIdentity` is for floor plans. For the world, take `geoEqualEarth` and a file with countries, such as the package `world-atlas`.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Heatmap', href: '/docs/heatmap' },
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Maps',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/geo',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Maps and spatial',
+          href: 'https://tanstack.com/charts/latest/docs/examples/maps-and-spatial',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

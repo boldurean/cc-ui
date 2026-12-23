@@ -1,0 +1,98 @@
+---
+title: Heatmap
+description: A heatmap shows a table of numbers as colors, so the high ones stand out.
+---
+
+import { RainbowCells, ShadedCells } from '../../src/components/docs/chart-rules/heatmap';
+
+<Example name="heatmap-1" />
+
+The stronger the color, the more. People see at once which day and which room are full, before they read a single number.
+
+## Best practices
+
+**Use one color, from pale to strong.** A rainbow has no order. Pale to strong has one, also for people who don't see all colors.
+
+**Four or five steps.** More shades can't be told apart. The legend names the range of each.
+
+**Write the number when there is room.** Up to about fifty cells. Then the color finds the cell, and the number says how much.
+
+**Nothing is not the same as zero.** Leave a cell without data empty, and give zero the palest shade.
+
+<DoDont>
+  <Dont>
+    <RainbowCells />
+  </Dont>
+  <Do>
+    <ShadedCells />
+  </Do>
+</DoDont>
+
+## Kinds
+
+### Calendar
+
+One square for each day. It shows quiet weekends and bad weeks.
+
+<Example name="heatmap-2" />
+
+### Seen from above
+
+Heat, noise or signal in a room. Each edge is the next step.
+
+<Example name="heatmap-3" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`cell` draws one square for each row of the data. The colors are `color.range`, five mixes of one color with the background, so they fit the light and the dark theme. `contour` draws the shapes.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Table', href: '/docs/table' },
+        { label: 'Scatter chart', href: '/docs/scatter-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Bar, rect and cell',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/bar-and-rect',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Contour',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/contour',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

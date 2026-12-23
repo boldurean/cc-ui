@@ -1,0 +1,130 @@
+---
+title: Pie chart
+description: A pie chart shows the parts of one whole.
+---
+
+import { ManySlices, FewSlices } from '../../src/components/docs/chart-rules/pie';
+
+<Example name="pie-chart-1" />
+
+Use it when the parts add up to 100% and one of them is clearly bigger. For everything else, [bars](/docs/bar-chart) are easier to read.
+
+## Best practices
+
+**Five parts at most.** Put the small ones together and call them Other.
+
+**Start at the top with the biggest.** The others follow by size.
+
+**Take the ring when there is a total.** The hole in the middle is the best place for it.
+
+**Never compare two pies.** People can't measure angles. Use [stacked bars](/docs/bar-chart#share) instead.
+
+**Write the numbers next to it.** A pie shows that one part is about a half. Only a number says 47%.
+
+<DoDont>
+  <Dont>
+    <ManySlices />
+  </Dont>
+  <Do>
+    <FewSlices />
+  </Do>
+</DoDont>
+
+## Kinds
+
+### Ring
+
+The total stands in the middle, in plain HTML on top of the chart.
+
+<Example name="pie-chart-2" />
+
+### One part at a time
+
+The picked part comes forward and the middle says its number. The buttons do the same as a press on the ring, so small parts are easy to reach.
+
+<Example name="pie-chart-10" />
+
+### Gauge
+
+One number between nothing and full. For a line of text next to it, a [meter](/docs/meter) is smaller.
+
+<Example name="pie-chart-3" />
+
+### Rings of progress
+
+Up to three goals, each with a ring of its own.
+
+<Example name="pie-chart-4" />
+
+### How full each one is
+
+Each ring is one hall, and the pale part is what is free. The fullest one is orange. The names stand next to the rings, in the same order.
+
+<Example name="pie-chart-20" />
+
+### Clock
+
+For hours of the day or months of the year, where the end meets the start.
+
+<Example name="pie-chart-5" />
+
+### Squares
+
+A hundred squares. People can count them, which makes a share easy to grasp.
+
+<Example name="pie-chart-6" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`pie` works out the angles and `radialArc` draws them inside `polar`. A hole is the `innerRadius`. A dial that is open at the bottom gets a `startAngle` and an `endAngle`. Rings inside each other are `radialBarAngle` with a band for each ring. The squares are `waffleY`.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Meter', href: '/docs/meter' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Polar marks',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/polar',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Waffle',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/waffle',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

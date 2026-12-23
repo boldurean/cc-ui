@@ -1,0 +1,94 @@
+---
+title: Radar chart
+description: A radar chart compares a few things in many topics at once.
+---
+
+import { FiveShapes, TwoShapes } from '../../src/components/docs/chart-rules/radar';
+
+<Example name="radar-chart-1" />
+
+Each topic has a line of its own from the middle. The shape says at a glance where something is strong and where it is weak.
+
+## Best practices
+
+**Two or three shapes at most.** More of them cover each other.
+
+**Five to eight topics.** With three it is a triangle and says little. With ten nobody can read the names.
+
+**Use one scale for all topics.** A grade from 0 to 10 works. Kilos next to euros do not.
+
+**Keep the order of the topics.** The shape depends on it. Another order gives another shape from the same numbers.
+
+**Take bars when the numbers count.** A radar shows the character of a thing, not its exact values.
+
+<DoDont>
+  <Dont>
+    <FiveShapes />
+  </Dont>
+  <Do>
+    <TwoShapes />
+  </Do>
+</DoDont>
+
+## Kinds
+
+### Direction and distance
+
+Each dot has an angle and a way from the middle, like on a real radar.
+
+<Example name="radar-chart-2" />
+
+<Part title="For developers">
+  How to install the charts, and which parts of TanStack Charts this one is made of.
+</Part>
+
+## Installation
+
+One command adds every chart. Run it once per app, and all the kinds on these pages work:
+
+```bash title="Terminal"
+npx shadcn@latest add https://cc-ui.dev/r/charts.json
+```
+
+[Charts](/docs/charts) says what it adds, and how colors, axes and tooltips work.
+
+## Usage
+
+`polar` holds everything. `radialArea` fills the shape, `radialLine` draws its edge, and `radialDot` sets dots. `radialGrid` with `shape: 'polygon'` gives the web. Repeat the first topic at the end of the data, so the shape closes.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Bar chart', href: '/docs/bar-chart' },
+        { label: 'Scatter chart', href: '/docs/scatter-chart' },
+        { label: 'Charts', href: '/docs/charts' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Polar marks',
+          href: 'https://tanstack.com/charts/latest/docs/reference/marks/polar',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Polar and radar',
+          href: 'https://tanstack.com/charts/latest/docs/examples/polar-and-radar',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[{ name: '22 December 2026', description: 'New.', pr: 90 }]}
+/>

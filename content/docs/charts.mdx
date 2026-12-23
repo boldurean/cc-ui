@@ -1,0 +1,409 @@
+---
+title: Charts
+description: Every kind of chart, from bars to maps. TanStack Charts draws them, in our look and colors.
+---
+
+import { ChartColors } from '../../src/components/docs/chart-rules/colors';
+
+<Example name="line-chart-2" />
+
+A chart shows in a second what a table shows in a minute. These charts are made with [TanStack Charts](https://tanstack.com/charts), and look like the rest of CC UI. They have a [command of their own](#installation), so an app without charts stays small.
+
+## Which chart
+
+Start from what people want to know:
+
+- **How does it change over time?** A [line](/docs/line-chart). An [area](/docs/area-chart) when the amount matters too. A [sparkline](/docs/sparkline) next to a number.
+- **Which one has the most?** [Bars](/docs/bar-chart), lying down when the names are long.
+- **Who leads?** [Lines by place](/docs/line-chart#who-leads), from the first to the last.
+- **Is it good enough?** [Bars against a goal](/docs/bar-chart#against-a-goal). [Rings](/docs/pie-chart#how-full-each-one-is) when each one can be full.
+- **What comes next?** A line with [an area that gets wider](/docs/line-chart#what-comes-next).
+- **What is it made of?** [Stacked bars](/docs/bar-chart). A [pie](/docs/pie-chart) for up to five parts, a [treemap](/docs/treemap) for many.
+- **How do the values spread?** A [distribution chart](/docs/distribution-chart).
+- **Do two numbers belong together?** A [scatter chart](/docs/scatter-chart).
+- **When is it busy?** A [heatmap](/docs/heatmap).
+- **When does each task start and end?** A [gantt chart](/docs/gantt-chart).
+- **How do two things differ in many topics?** A [radar chart](/docs/radar-chart).
+- **How did a price move?** A [candlestick chart](/docs/candlestick-chart).
+- **Where does it go?** A [sankey](/docs/sankey).
+- **What hangs on what?** A [network](/docs/network).
+- **Where is it?** A [map](/docs/map).
+
+One number needs no chart. Write it big, and say what it means.
+
+## Best practices
+
+**Say what the chart shows.** A title above it, such as Closed tickets by month. When there is news, put the news into the title: Tickets doubled in September.
+
+**One chart, one question.** Two questions are two charts. Never put two axes with different numbers on one chart: people compare the lines, and there is nothing to compare.
+
+**Color means something.** One line of data needs one color. A second color is for a second thing, and it stays the same in every chart on the page.
+
+**Keep it quiet.** Pale lines behind the chart, no frame, no shadow, no 3D. The data is the only thing that stands out.
+
+**Write the name next to the line, or above it.** The legend stands at the top left, where people start to read.
+
+**Offer the numbers.** People who need the exact value get a [table](/docs/table), below the chart or behind a tab. It also helps those who don't see the chart.
+
+## Colors
+
+Six colors, always in this order. Two that stand next to each other are easy to tell apart, also for people who don't see all colors.
+
+<ChartColors />
+
+<FactsTable
+  columns={['Name', 'Use']}
+  rows={[
+    {
+      name: '--chart-petrol',
+      description: 'The first color. A chart with one line of data has only this one.',
+    },
+    {
+      name: '--chart-orange',
+      description: 'The second. Also for what is over a limit or went wrong.',
+    },
+    { name: '--chart-amber', description: 'The third.' },
+    { name: '--chart-teal', description: 'The fourth. Also for what is done or got better.' },
+    { name: '--chart-sky', description: 'The fifth.' },
+    {
+      name: '--chart-gray',
+      description: 'The sixth. Also for last year, for a plan, and for Other.',
+    },
+    {
+      name: '--chart-soft',
+      description: 'A pale petrol, for sticks, boxes and what stands behind.',
+    },
+  ]}
+/>
+
+With seven things or more, put the small ones together and call them Other.
+
+## Many small charts
+
+Better than eight lines on top of each other. All of them have the same axes, so people can compare them. The number of columns follows the room there is. Each one is a `Chart` of its own, so people can point at it and read the number.
+
+<Example name="multiple-charts-1" />
+
+## Pick a part
+
+People move the two lines, or press and pull in the chart. The number above follows. With the keyboard, Tab goes to a line and the arrow keys move it.
+
+<Example name="interactive-chart-1" />
+
+## Zoom
+
+For a year of days. Until people click the chart, the wheel scrolls the page and nothing gets stuck. A button leads back to the whole.
+
+<Example name="interactive-chart-2" />
+
+## Hide a line
+
+Press a name, and its line goes. The scale and the colors stay, so the other lines don't jump. The names are real buttons, and a screen reader says which lines are there.
+
+<Example name="interactive-chart-3" />
+
+## Pick a row
+
+A list and a chart with the same numbers. Pick one here, and it stands out there. It works both ways, so people can press a bar too.
+
+<Example name="interactive-chart-4" />
+
+## One pointer for two charts
+
+Two things with two units need two charts, never two axes in one. A cursor that both of them share shows the same hour in each.
+
+<Example name="interactive-chart-5" />
+
+## A window on a long time
+
+The whole year is small below, the picked weeks are big above. Move the window, or pull one of its sides.
+
+<Example name="interactive-chart-6" />
+
+## Motion
+
+Motion shows that a thing is still the same thing after its number changed. Press Week, Month or Year: every reason keeps its bar, and the bar goes to its new place.
+
+<Example name="bar-chart-16" />
+
+**Move only what changed.** The bars go, the axis and the words around them stay.
+
+**Be done in under half a second.** 300 to 400 ms is enough to follow. A film through the years may take longer, because people started it.
+
+**No show at the start.** People came for the numbers. A chart that grows from nothing each time makes them wait.
+
+**Follow the hand at once.** While people drag a window or zoom, the chart goes with them, without motion of its own. Only a button sends it on its way.
+
+**Move only on the same scale.** When people pick another site, one line turns into the next, and they see where it is higher. With another unit or other days the old line says nothing about the new one, so the new one is there at once.
+
+**What moves by itself has a Pause button.** This is also a rule of WCAG, for everything that runs longer than five seconds.
+
+**Less motion is less motion.** When people ask their system for it, the new numbers are there at once. TanStack Charts looks after that.
+
+### See it move
+
+A chart stands still until its numbers change. Here you change them:
+
+- **[A year of tickets](/docs/scenes/charts#pick-the-weeks).** Press Month or Year, and the picked weeks grow out of the year.
+- **[Next laptop](/docs/scenes/radar-chart#compare-two-laptops).** Pick another model, and one shape turns into the other.
+- **[Internet speed](/docs/scenes/pie-chart#a-result-on-a-dial).** Press Test again, and the dial goes to the new speed.
+- **[New tickets by site](/docs/scenes/charts#hide-a-line).** Press a name, and its line fades. The others stay.
+- **[How busy are the servers](/docs/scenes/charts#pick-a-row).** Pick a server, and the line turns into the one of that server.
+- **[Alerts of a year](#zoom).** Zoom in, then press Whole year.
+- **[One site after the other](/docs/line-chart#one-site-after-the-other).** Pick a site, and the line turns into the next one.
+- **[A folder](/docs/treemap#go-inside).** Press it, and its boxes take the whole room.
+- **[One part at a time](/docs/pie-chart#one-part-at-a-time).** Pick a kind of device, and its part comes forward.
+- **[Through the years](/docs/scatter-chart#through-the-years).** Press Play, and every dot goes its way.
+- **[Live values](/docs/line-chart#live).** This one runs by itself, so it has a Pause button.
+
+## Behavior
+
+**Point at anywhere.** The closest point answers, so nobody has to hit a thin line. On a touch screen a tap does the same.
+
+**The keyboard works too.** Tab goes to the chart, the arrow keys go from point to point, Home and End to the first and the last. The same tooltip opens.
+
+**It follows its place.** A chart is as wide as the room it is given. With less room there are fewer words on the axis, and none of them overlap.
+
+**It is there from the first moment.** The server draws the chart, so it does not jump into the page later.
+
+## Loading, empty and broken
+
+**Keep the place.** Give it the height of the chart from the start. Then nothing jumps when the numbers arrive.
+
+**Show the [Paper Loader](/docs/paper-loader) while it loads.** Don't draw a gray chart in its place. People would try to read it.
+
+**When it is empty, say why.** Bare axes look like a mistake. No tickets this week is good news, so write it that way.
+
+**When it breaks, offer another try.** If there are older numbers, keep them and say how old they are.
+
+## For everyone
+
+**Give every chart a name.** It is the first thing a screen reader says. Put the news into it: Closed tickets by month, most of them in September.
+
+**Never say it with color alone.** Write the name at the line, or use a second sign such as a dashed line or a hollow box.
+
+**Leave a way without the chart.** A sentence with the main point is often enough. For all the numbers, add a [table](/docs/table).
+
+<Part title="For developers">
+  How to install the charts, how to write one, and what our look adds.
+</Part>
+
+## Installation
+
+All charts come with one command. It is not part of the one that adds [every component](/docs/installation), because charts bring a package of their own.
+
+<Install item="charts" dependencies={['@tanstack/charts', 'cn']} />
+
+It adds three things:
+
+- `charts.tsx`, one small file with the look.
+- `@tanstack/charts`, in the version we tested.
+- The [colors](#colors), in your CSS file. Change one there, and it changes in every chart.
+
+## Usage
+
+Write a chart the way [TanStack Charts](https://tanstack.com/charts/latest/docs/overview) says, with `defineChart`. Then give it to our `Chart` in place of theirs. There is nothing else to learn, and every example in their docs works.
+
+<Snippet name="charts-usage" title="orders.tsx" highlight={[5, 13, 24]} />
+
+- **Marks** are what is drawn: bars, lines, dots. Put several into one chart to lay them over each other.
+- **Scales** turn data into places. `scaleBand` is for names, `scaleLinear` for numbers, `scaleUtc` for dates.
+- **Focus** says which point answers: `nearest-x` for lines, `group-x` for bars.
+
+### Narrow places
+
+A chart is as wide as its place, so most of them need nothing more. When words get in each other’s way, give `defineChart` a function. It gets the width, and leaves out what people need least:
+
+```tsx title="tickets.tsx"
+const definition = defineChart(
+  ({ width }) => ({
+    marks: [barX(tickets, { x: 'count', y: 'reason' })],
+    scales: {
+      x: { scale: scaleLinear, axis: { ticks: { count: width < 240 ? 3 : 6 } } },
+      y: { scale: scaleBand },
+    },
+  }),
+  { focus: 'group-y', tooltip }
+);
+```
+
+What answers to people stands after the function: `tooltip`, `focus`, `focusRing`, `svgAnimation`, `controls` and `cursor`. Inside of the function they do nothing, and there is no error.
+
+### Data that changes
+
+Keep the definition outside of the component when the data never changes. When it does, build it inside. The React Compiler, or `useMemo`, keeps it from being built twice.
+
+### Add motion
+
+One line in the definition is enough. It costs no extra package, and works for bars, lines, dots, boxes and rings:
+
+```tsx title="tickets.tsx"
+const definition = defineChart({
+  svgAnimation: { duration: 400, easing: 'ease-out' },
+  marks: [barX(tickets, { x: 'count', y: 'reason', key: 'reason' })],
+  // …
+});
+```
+
+The `key` says which thing a mark stands for. Without one, a bar may turn into its neighbor instead of going to its place.
+
+A chart people move by hand gets its motion only from the button. Keep it next to the window:
+
+```tsx title="tickets.tsx"
+const byHand = (weeks: Weeks) => ({ weeks, svgAnimation: false });
+const byButton = (weeks: Weeks) => ({ weeks, svgAnimation: { duration: 400 } });
+```
+
+The end of a ring goes to its new place in a straight line. For a tenth of the circle nobody sees that. For more, the ring leaves its circle on the way, so change it at once.
+
+For a line that rolls, and for springs, take `RendererChart` and give it `motion()` from `@tanstack/charts/motion`. That adds about 15 KB, only on the pages that use it. [Live values](/docs/line-chart#live) shows how.
+
+### Pick colors
+
+Without a color, a chart takes them in our order. To give a thing a color of its own, name both sides:
+
+```tsx title="tickets.tsx"
+color: {
+  domain: ['Done', 'In work', 'Late'],
+  range: ['var(--chart-teal)', 'var(--chart-petrol)', 'var(--chart-orange)'],
+}
+```
+
+### Names people can press
+
+`interactiveColorLegend` makes a button of every name. You keep the list of what is shown, and the chart does the rest. The mark needs `color`, not only `stroke`:
+
+```tsx title="tickets.tsx"
+marks: [lineY(tickets, { x: 'month', y: 'count', color: 'site' })],
+color: {
+  domain: ['Dublin', 'Leeds', 'Cork'],
+  range: ['var(--chart-petrol)', 'var(--chart-orange)', 'var(--chart-amber)'],
+  legend: interactiveColorLegend({
+    visible: controlledSignal(shown, (next) => setShown(next)),
+  }),
+}
+```
+
+### One pointer for many charts
+
+Make one cursor and give it to every definition. Then all of them show the same time:
+
+```tsx title="server.tsx"
+const [cursor] = useState(() => createChartCursor<number, number>());
+
+defineChart({
+  // …
+  cursor: { use: cursorHost, controller: cursor, mode: 'focus', match: 'x' },
+});
+```
+
+To write the numbers above the charts, read the cursor with `useSyncExternalStore`. [This example](#one-pointer-for-two-charts) shows how.
+
+### Your own tooltip
+
+`renderTooltipBody` takes any JSX, so a tooltip can hold our components, such as a [badge](/docs/badge) or an [avatar](/docs/avatar).
+
+## API reference
+
+### Chart
+
+The `Chart` of TanStack Charts with our look. It takes all of its props. These are the ones you need most:
+
+<PropsTable
+  rows={[
+    {
+      name: 'definition',
+      type: 'ChartDefinition',
+      description: 'What defineChart returns. Needed.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      description: 'Says what the chart shows, for screen readers. Needed.',
+    },
+    {
+      name: 'ariaDescription',
+      type: 'string',
+      description: 'One sentence with the news, when it is not written next to the chart.',
+    },
+    { name: 'height', type: 'number', description: 'In pixels. The width comes from the place.' },
+    {
+      name: 'aspectRatio',
+      type: 'number',
+      description: 'Width by height, in place of a fixed height.',
+    },
+    {
+      name: 'initialWidth',
+      type: 'number',
+      default: '640',
+      description:
+        'The width the server draws. Give a small chart its real one, so it does not grow into place.',
+    },
+    {
+      name: 'onSelect',
+      type: '(point: ChartPoint | null) => void',
+      description: 'Called when people press a point.',
+    },
+    {
+      name: 'onFocusChange',
+      type: '(point: ChartPoint | null) => void',
+      description: 'Called when the pointer or an arrow key goes to another point.',
+    },
+    {
+      name: 'renderTooltipBody',
+      type: '(context) => ReactNode',
+      description: 'Draws the inside of the tooltip.',
+    },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[{ name: 'data-slot="chart"', description: 'On the box around the chart.' }]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Table', href: '/docs/table' },
+        { label: 'Meter', href: '/docs/meter' },
+        { label: 'Colors', href: '/docs/colors' },
+      ],
+    },
+    {
+      title: 'Engine',
+      links: [
+        {
+          label: 'Overview',
+          href: 'https://tanstack.com/charts/latest/docs/overview',
+          source: 'TanStack Charts',
+        },
+        {
+          label: 'Choosing a chart',
+          href: 'https://tanstack.com/charts/latest/docs/guides/choosing-a-chart',
+          source: 'TanStack Charts',
+        },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '22 December 2026',
+      description:
+        'New. Fifteen kinds of charts with 119 scenes, made with TanStack Charts. They install with a command of their own, and can move when their numbers change.',
+      notify: true,
+      pr: 90,
+    },
+  ]}
+/>

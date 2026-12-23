@@ -35,6 +35,117 @@ const month = (x, y, size, gap, columns, lines, picked) =>
     )
   );
 
+const shape = (part, d) => `<path data-part="${part}" d="${d}"/>`;
+// Ends straight, for what touches another shape.
+const band = (part, d, width) =>
+  `<path data-stroke="${part}" d="${d}" fill="none" stroke-width="${width}"/>`;
+const floor = band('soft', 'M24 142H224', 4);
+const candle = ([part, x, top, bottom, high, low]) =>
+  band(part, `M${x} ${high}V${low}`, 4) + rect(part, x - 11, top, 22, bottom - top, 4);
+
+const charts = {
+  charts:
+    rect('plate', 34, 26, 180, 116, 16) +
+    each([50, 34, 62], (height, index) =>
+      rect(index === 2 ? 'key' : 'line', 56 + index * 34, 122 - height, 22, height, 4)
+    ) +
+    dot('line', 182, 96, 14),
+  'line-chart': floor + stroke('strong', 'M30 112L78 86L118 100L166 56L218 34', 8),
+  'area-chart':
+    shape('soft', 'M24 142V104L74 76L124 92L174 50L224 62V142z') +
+    stroke('strong', 'M28 102L74 76L124 92L174 50L220 61', 8),
+  'bar-chart':
+    floor +
+    each([58, 82, 104, 40], (height, index) =>
+      rect(index === 2 ? 'strong' : 'soft', 36 + index * 48, 140 - height, 32, height, 6)
+    ),
+  'pie-chart':
+    band('soft', 'M124 40a44 44 0 1 0 0.1 0', 28) + band('strong', 'M124 40a44 44 0 0 1 38 66', 28),
+  'radar-chart':
+    shape('soft', 'M124 22L188 68L164 144H84L60 68z') +
+    shape('strong', 'M124 40L160 76L152 126L98 122L88 76z'),
+  'scatter-chart':
+    each(
+      [
+        [44, 122],
+        [70, 102],
+        [92, 118],
+        [108, 82],
+        [140, 92],
+        [156, 64],
+        [188, 70],
+        [206, 44],
+      ],
+      ([x, y]) => dot('soft', x, y, 9)
+    ) + dot('strong', 84, 48, 13),
+  'distribution-chart':
+    shape('soft', 'M24 142C88 142 84 36 124 36S160 142 224 142z') +
+    rect('strong', 120, 24, 8, 118, 4),
+  heatmap: each(Array.from({ length: 24 }), (_, index) =>
+    rect(
+      [8, 9, 14, 15].includes(index) ? 'strong' : 'soft',
+      29 + (index % 6) * 32,
+      22 + Math.floor(index / 6) * 32,
+      28,
+      28,
+      6
+    )
+  ),
+  'gantt-chart':
+    bar('soft', 24, 34, 92, 24) + bar('strong', 78, 72, 96, 24) + bar('soft', 138, 110, 86, 24),
+  'candlestick-chart': each(
+    [
+      ['soft', 44, 84, 120, 72, 134],
+      ['soft', 84, 70, 98, 56, 112],
+      ['strong', 124, 54, 104, 38, 120],
+      ['soft', 164, 48, 76, 34, 92],
+      ['soft', 204, 36, 62, 24, 78],
+    ],
+    candle
+  ),
+  treemap:
+    rect('strong', 24, 24, 100, 120, 10) +
+    rect('soft', 132, 24, 92, 66, 10) +
+    rect('soft', 132, 98, 52, 46, 10) +
+    rect('soft', 192, 98, 32, 46, 10),
+  sankey:
+    band('soft', 'M40 52C124 52 124 44 208 44', 36) +
+    band('soft', 'M40 86C124 86 124 124 208 124', 28) +
+    band('soft', 'M40 124C124 124 124 76 208 76', 20) +
+    each(
+      [
+        ['strong', 30, 32, 70],
+        ['strong', 30, 112, 24],
+        ['strong', 208, 26, 62],
+        ['strong', 208, 108, 32],
+      ],
+      ([part, x, y, height]) => rect(part, x, y, 10, height, 3)
+    ),
+  network:
+    band('soft', 'M124 84L52 44M124 84L60 130M124 84L190 36M124 84L204 112', 5) +
+    each(
+      [
+        [52, 44],
+        [60, 130],
+        [190, 36],
+        [204, 112],
+      ],
+      ([x, y]) => dot('soft', x, y, 14)
+    ) +
+    dot('strong', 124, 84, 20),
+  map:
+    rect('soft', 24, 24, 62, 46, 8) +
+    rect('soft', 92, 24, 76, 46, 8) +
+    rect('soft', 174, 24, 50, 46, 8) +
+    rect('soft', 24, 98, 84, 46, 8) +
+    rect('strong', 114, 98, 110, 46, 8),
+  sparkline:
+    rect('plate', 24, 48, 200, 72, 14) +
+    bar('line', 42, 66, 44, 8) +
+    bar('key', 42, 84, 56, 18) +
+    stroke('key', 'M122 98L142 82L158 90L180 72L204 64', 5),
+};
+
 export const stamps = {
   accordion: each([38, 74, 110], (y, index) =>
     [
@@ -421,4 +532,5 @@ export const stamps = {
     rect('soft', 88, 85, 136, 26, 8) +
     bar('strong', 100, 93, 74) +
     bar('soft', 100, 127, 92),
+  ...charts,
 };
