@@ -1,5 +1,5 @@
 import { useHydrated } from '@tanstack/react-router';
-import { type ComponentType, createElement, use } from 'react';
+import { type ComponentType, createElement } from 'react';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
@@ -10,11 +10,7 @@ import {
 } from '@/components/docs/kit/preview-widths';
 import { ResizedWindow } from '@/components/docs/kit/resized-window';
 import { Sleeping } from '@/components/docs/kit/sleeping';
-import {
-  loadExampleComponent,
-  loadExampleSource,
-  toInstallCode,
-} from '@/components/docs/kit/sources';
+import { isExampleReady, toInstallCode, useExample } from '@/components/docs/kit/sources';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 import { cn } from 'cn';
@@ -73,22 +69,23 @@ type ExampleProps = {
 };
 
 export const Demo = ({ name }: { name: string }) => {
-  const Component = use(loadExampleComponent(name));
+  const example = useExample(name);
 
-  if (!Component) {
+  if (!example) {
     return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
   }
 
-  return createElement(Component);
+  return createElement(example.component);
 };
 
 const LiveExample = ({ name, scene = false, highlight, className }: ExampleProps) => {
-  const Component = use(loadExampleComponent(name));
-  const code = use(loadExampleSource(name));
+  const example = useExample(name);
 
-  if (!Component || code === undefined) {
+  if (!example) {
     return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
   }
+
+  const { code, component } = example;
 
   return (
     <Frame>
@@ -106,7 +103,7 @@ const LiveExample = ({ name, scene = false, highlight, className }: ExampleProps
           </span>
         </div>
         <TabsPanel value="preview">
-          <Preview name={name} component={Component} scene={scene} className={className} />
+          <Preview name={name} component={component} scene={scene} className={className} />
         </TabsPanel>
         <TabsPanel value="code">
           <CodePanel code={toInstallCode(code)} highlight={highlight} />
@@ -118,7 +115,9 @@ const LiveExample = ({ name, scene = false, highlight, className }: ExampleProps
 
 export const Example = (props: ExampleProps) => (
   <Sleeping
+    name={`example/${props.name}`}
     className={cn('not-prose my-4', framedExamples[props.name] !== undefined && 'lg:-mx-10')}
+    isReady={isExampleReady(props.name)}
   >
     <LiveExample {...props} />
   </Sleeping>

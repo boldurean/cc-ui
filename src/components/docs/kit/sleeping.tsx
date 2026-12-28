@@ -1,6 +1,5 @@
 import { useHydrated } from '@tanstack/react-router';
 import {
-  type ComponentProps,
   type MouseEvent,
   type ReactNode,
   startTransition,
@@ -9,6 +8,8 @@ import {
   useState,
 } from 'react';
 import { nodeAt, pathTo } from '@/components/docs/kit/kept-press';
+import { lastLook } from '@/components/docs/kit/last-visit';
+import { cn } from 'cn';
 
 export const whenNear = (element: Element, act: () => void, rootMargin = '500px') => {
   const observer = new IntersectionObserver(
@@ -46,18 +47,28 @@ const useKeptPress = (isAwake: boolean) => {
   return { awake, keep };
 };
 
+const usualHeight = 280;
+
 type SleepingProps = {
+  name?: string;
   className?: string;
-  waiting?: ComponentProps<'div'>;
+  isReady?: boolean;
   until?: (box: Element, wake: () => void) => (() => void) | undefined;
   children: ReactNode;
 };
 
-export const Sleeping = ({ className, waiting, until = whenNear, children }: SleepingProps) => {
+export const Sleeping = ({
+  name,
+  className,
+  isReady = true,
+  until = whenNear,
+  children,
+}: SleepingProps) => {
   const box = useRef<HTMLDivElement>(null);
   const isHydrated = useHydrated();
-  const [isAwake, setAwake] = useState(
-    typeof document === 'undefined' || (isHydrated && waiting === undefined)
+  const [isAwake, setAwake] = useState(typeof document === 'undefined' || (isHydrated && isReady));
+  const [emptyHeight] = useState(() =>
+    isHydrated ? (lastLook(name)?.height ?? usualHeight) : undefined
   );
 
   const { awake, keep } = useKeptPress(isAwake);
@@ -68,16 +79,17 @@ export const Sleeping = ({ className, waiting, until = whenNear, children }: Sle
   }, [isAwake, until]);
 
   return isAwake ? (
-    <div key="awake" ref={awake} className={className}>
+    <div key="awake" ref={awake} className={className} data-box={name}>
       {children}
     </div>
   ) : (
     <div
       key="asleep"
       ref={box}
-      className={className}
+      className={cn(className, emptyHeight !== undefined && 'rounded-2xl border')}
+      data-box={name}
+      style={{ minHeight: emptyHeight }}
       onClickCapture={keep}
-      {...waiting}
       suppressHydrationWarning
       dangerouslySetInnerHTML={htmlFromServer}
     />

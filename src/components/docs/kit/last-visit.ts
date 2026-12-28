@@ -1,27 +1,25 @@
 import { type RefObject, useLayoutEffect } from 'react';
 
-export type Seen = { height: number; inView: boolean };
-type Visit = { picked?: string; pieces: Readonly<Record<string, Seen>> };
+type Look = { height: number; inView: boolean };
 
-const firstVisit: Visit = { pieces: {} };
-const visits = new Map<'last', Visit>();
+const looks = new Map<string, Look>();
 
-export const lastVisit = () => visits.get('last') ?? firstVisit;
+export const lastLook = (box = '') => looks.get(box);
 
-const seenOf = (piece: HTMLElement): Seen => {
-  const { bottom, height, top } = piece.getBoundingClientRect();
+const lookOf = (box: HTMLElement): Look => {
+  const { bottom, height, top } = box.getBoundingClientRect();
   return { height, inView: bottom > 0 && top < window.innerHeight };
 };
 
-const piecesOn = (page: HTMLElement) =>
-  [...page.querySelectorAll<HTMLElement>('[data-piece]')].flatMap((piece) =>
-    piece.offsetHeight > 0 ? [[piece.dataset.piece ?? '', seenOf(piece)] as const] : []
+const looksOn = (page: HTMLElement) =>
+  [...page.querySelectorAll<HTMLElement>('[data-box]')].flatMap((box) =>
+    box.offsetHeight > 0 ? [[box.dataset.box ?? '', lookOf(box)] as const] : []
   );
 
-export const useRememberVisit = (page: RefObject<HTMLElement | null>, picked: string) =>
+export const useRememberLooks = (page: RefObject<HTMLElement | null>) =>
   useLayoutEffect(() => {
     const element = page.current;
     return () => {
-      if (element) visits.set('last', { picked, pieces: Object.fromEntries(piecesOn(element)) });
+      if (element) looksOn(element).forEach(([box, look]) => looks.set(box, look));
     };
-  }, [page, picked]);
+  }, [page]);

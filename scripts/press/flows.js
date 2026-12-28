@@ -481,6 +481,24 @@ const forms = {
   }),
 };
 
+const title = (page, name) => page.getByRole('heading', { exact: true, level: 1, name });
+
+const thereAndBack =
+  (spot) =>
+  ({ isInView, page, shows }) => ({
+    'people jump down the page': () =>
+      page
+        .evaluate((selector) => document.querySelector(selector).scrollIntoView(), spot)
+        .then(() => page.waitForTimeout(600)),
+    'a link opens another page': () =>
+      page
+        .getByRole('link', { exact: true, name: 'Tabs' })
+        .first()
+        .click()
+        .then(() => shows(title(page, 'Tabs'))),
+    'the way back leads to the same place': () => page.goBack().then(() => isInView(spot)),
+  });
+
 const site = {
   '/docs': ({ goes, keys, page, shows, type }) => {
     const search = page.getByRole('dialog');
@@ -495,7 +513,7 @@ const site = {
       'the menu is there': () => shows(menu),
     };
   },
-  '/docs/components': ({ button, dialog, goes, keys, page, shows }) => {
+  '/docs/components': ({ button, dialog, goes, isInView, keys, page, shows }) => {
     const piece = (slug) => page.locator(`article[id="${slug}"]`);
     return {
       'a button of a group leaves only that group': () =>
@@ -522,16 +540,12 @@ const site = {
           .scrollIntoViewIfNeeded()
           .then(() => page.waitForTimeout(400))
           .then(() => piece('tabs').getByRole('link', { name: 'Tabs' }).click())
-          .then(() => page.waitForURL('**/docs/tabs')),
-      'the way back leads to the same place': () =>
-        page.goBack().then(() =>
-          page.waitForFunction(() => {
-            const top = document.getElementById('tabs')?.getBoundingClientRect().top;
-            return top > 0 && top < innerHeight;
-          })
-        ),
+          .then(() => shows(title(page, 'Tabs'))),
+      'the way back leads to the same place': () => page.goBack().then(() => isInView('#tabs')),
     };
   },
+  '/docs/select': thereAndBack('#installation'),
+  '/docs/scenes/form': thereAndBack('#one-step-of-three'),
   '/docs/scenes/menu': ({ button, goes, page, shows }) => {
     const groups = page.locator('section:has(h2)');
     return {

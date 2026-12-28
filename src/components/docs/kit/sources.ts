@@ -1,3 +1,4 @@
+import { use } from 'react';
 import { counts, homes, loaders, needs } from 'virtual:page-examples';
 import { once } from '@/lib/once';
 import site from '@/registry/site.json';
@@ -40,16 +41,14 @@ export const snippetSource = (name: string) => snippetSources[`/src/snippets/${n
 
 const loadExamples = once(async (home) => (await loaders[home]?.())?.examples);
 
-const loadExample = async (name: string) => (await loadExamples(homes[name] ?? ''))?.[name];
+const homeOf = (name: string) => homes[name] ?? '';
 
-export const loadExampleSource = once(async (name) => (await loadExample(name))?.code);
+export const isExampleReady = (name: string) => loadExamples.isReady(homeOf(name));
 
-export const loadExampleComponent = once(async (name) => (await loadExample(name))?.component);
+export const useExample = (name: string) => use(loadExamples(homeOf(name)))?.[name];
 
-const prepare = async (home: string) => {
-  const names = Object.keys((await loadExamples(home)) ?? {});
-  await Promise.all(names.flatMap((name) => [loadExampleComponent(name), loadExampleSource(name)]));
-};
+export const loadExampleSource = async (name: string) =>
+  (await loadExamples(homeOf(name)))?.[name]?.code;
 
 const enoughForOneScreen = 12;
 
@@ -57,7 +56,7 @@ const neededFirst = (homesOfPage: readonly string[]) =>
   typeof document === 'undefined' ? homesOfPage : homesOfPage.slice(0, enoughForOneScreen);
 
 export const preloadExamples = (page: string) =>
-  Promise.all(neededFirst(needs[page] ?? []).map(prepare));
+  Promise.all(neededFirst(needs[page] ?? []).map(loadExamples));
 
 export const sceneCount = (component: string) => counts[`scenes/${component}`] ?? 0;
 

@@ -21,6 +21,11 @@ export const handsOn = (page) => ({
 
   shows: (locator) => locator.waitFor(),
   goes: (locator) => locator.waitFor({ state: 'hidden' }),
+  isInView: (selector) =>
+    page.waitForFunction((spot) => {
+      const top = document.querySelector(spot)?.getBoundingClientRect().top;
+      return top > 0 && top < innerHeight;
+    }, selector),
   count: (locator, value) =>
     page.waitForFunction(
       ({ selector, value: wanted }) => document.querySelectorAll(selector).length === wanted,

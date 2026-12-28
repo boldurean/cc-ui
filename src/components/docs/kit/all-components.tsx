@@ -1,17 +1,17 @@
 import { Link } from '@tanstack/react-router';
-import { createElement, use, useRef, useState } from 'react';
+import { createElement, useState } from 'react';
 import { slugOf } from '@/components/docs/kit/choices';
 import { all, Group, Groups } from '@/components/docs/kit/groups';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
-import { lastVisit, type Seen, useRememberVisit } from '@/components/docs/kit/last-visit';
+import { lastLook } from '@/components/docs/kit/last-visit';
 import { type Piece, pieceGroups, type Row } from '@/components/docs/kit/pieces';
 import { Sleeping } from '@/components/docs/kit/sleeping';
-import { loadExampleComponent } from '@/components/docs/kit/sources';
+import { isExampleReady, useExample } from '@/components/docs/kit/sources';
 import { cn } from 'cn';
 
 const Stage = ({ name }: { name: string }) => {
-  const Component = use(loadExampleComponent(name));
-  if (!Component)
+  const example = useExample(name);
+  if (!example)
     return <p className="text-sm text-destructive-foreground">Unknown example: {name}</p>;
 
   return (
@@ -23,23 +23,17 @@ const Stage = ({ name }: { name: string }) => {
       onKeyDownCapture={holdStill}
       onPointerDownCapture={holdStill}
     >
-      <div data-slot="preview">{createElement(Component)}</div>
+      <div data-slot="preview">{createElement(example.component)}</div>
     </div>
   );
 };
 
-const usualHeight = 280;
+type PieceProps = Piece & { atOnce: boolean };
 
-const boxFor = (height = usualHeight) => ({
-  className: 'rounded-2xl border',
-  style: { minHeight: height },
-});
-
-type PieceProps = Piece & { atOnce: boolean; seen?: Seen };
-
-const PieceCard = ({ component, example, tip, atOnce, seen }: PieceProps) => {
+const PieceCard = ({ component, example, tip, atOnce }: PieceProps) => {
   const slug = slugOf(component);
-  const isShown = atOnce || seen?.inView === true;
+  const box = `piece/${example}`;
+  const [isShown] = useState(() => atOnce || lastLook(box)?.inView === true);
 
   return (
     <article
@@ -47,11 +41,9 @@ const PieceCard = ({ component, example, tip, atOnce, seen }: PieceProps) => {
       aria-labelledby={`${slug}-name`}
       className="flex min-w-0 scroll-mt-6 flex-col gap-2"
     >
-      <div data-piece={example}>
-        <Sleeping waiting={isShown ? undefined : boxFor(seen?.height)}>
-          <Stage name={example} />
-        </Sleeping>
-      </div>
+      <Sleeping name={box} isReady={isShown && isExampleReady(example)}>
+        <Stage name={example} />
+      </Sleeping>
       <div className="flex flex-wrap items-baseline gap-x-2 ps-1 text-sm leading-5">
         <h3 id={`${slug}-name`} className="font-semibold text-foreground">
           <Link
@@ -76,9 +68,7 @@ const inPairs = `${wholeRow} @min-[38rem]:grid @min-[38rem]:grid-cols-2 @min-[57
 const hasNoNeighbor = (row: Row, index: number) =>
   row.some(({ wide }) => wide) || index === row.length - 1;
 
-type RowProps = { row: Row; atOnce: boolean; seen: Readonly<Record<string, Seen>> };
-
-const PieceRow = ({ row, atOnce, seen }: RowProps) => (
+const PieceRow = ({ row, atOnce }: { row: Row; atOnce: boolean }) => (
   <div className={cn('grid grid-cols-1 gap-x-4 gap-y-6', twoColumns, threeColumns)}>
     {row.map(({ wide, pieces }, index) => (
       <div
@@ -90,40 +80,36 @@ const PieceRow = ({ row, atOnce, seen }: RowProps) => (
         key={pieces.at(0)?.component}
       >
         {pieces.map((one) => (
-          <PieceCard key={one.component} atOnce={atOnce} seen={seen[one.example]} {...one} />
+          <PieceCard key={one.component} atOnce={atOnce} {...one} />
         ))}
       </div>
     ))}
   </div>
 );
 
+const picks = new Map<'last', string>();
+
 export const AllComponents = () => {
-  const page = useRef<HTMLDivElement>(null);
-  const [before] = useState(lastVisit);
-  const [picked, setPicked] = useState(before.picked ?? all);
-  useRememberVisit(page, picked);
+  const [picked, setPicked] = useState(() => picks.get('last') ?? all);
+  const pick = (title: string) => {
+    picks.set('last', title);
+    setPicked(title);
+  };
 
   return (
-    <div ref={page}>
-      <Groups
-        label="Show components for"
-        onPick={setPicked}
-        picked={picked}
-        titles={pieceGroups.map(({ title }) => title)}
-      >
-        {pieceGroups.map(({ title, about, rows }, index) => (
-          <Group about={about} key={title} title={title}>
-            {rows.map((row) => (
-              <PieceRow
-                atOnce={index === 0}
-                key={row.at(0)?.pieces.at(0)?.component}
-                row={row}
-                seen={before.pieces}
-              />
-            ))}
-          </Group>
-        ))}
-      </Groups>
-    </div>
+    <Groups
+      label="Show components for"
+      onPick={pick}
+      picked={picked}
+      titles={pieceGroups.map(({ title }) => title)}
+    >
+      {pieceGroups.map(({ title, about, rows }, index) => (
+        <Group about={about} key={title} title={title}>
+          {rows.map((row) => (
+            <PieceRow atOnce={index === 0} key={row.at(0)?.pieces.at(0)?.component} row={row} />
+          ))}
+        </Group>
+      ))}
+    </Groups>
   );
 };
