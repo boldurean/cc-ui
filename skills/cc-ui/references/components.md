@@ -610,6 +610,14 @@ A textarea takes text that runs over more than one line.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/textarea.json`
 - Import: `import { Textarea, FieldPrimitive } from '@/components/ui/textarea'`
 
+## Time field
+
+A time field takes a time of the day, typed in any way or picked from a list.
+
+- Docs: https://cc-ui.dev/docs/time-field.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/time-field.json`
+- Import: `import { TimeField } from '@/components/ui/time-field'`
+
 ## Timeline
 
 A timeline shows what happened to one thing, in order, and what comes next.

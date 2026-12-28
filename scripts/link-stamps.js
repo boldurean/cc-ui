@@ -485,6 +485,14 @@ export const stamps = {
     bar('line', 40, 72, 120) +
     stroke('key', 'M40 94v16', 4) +
     stroke('line', 'M212 118l-8 8', 3),
+  'time-field':
+    rect('plate', 32, 30, 184, 44, 12) +
+    bar('key', 50, 47, 56) +
+    stroke('line', 'M183 52a9 9 0 1 0 18 0a9 9 0 1 0 -18 0', 4) +
+    rect('plate', 32, 84, 184, 62, 12) +
+    rect('line', 40, 92, 168, 20, 7) +
+    bar('strong', 50, 97, 48) +
+    bar('line', 50, 124, 48),
   timeline:
     stroke('soft', 'M60 56v18M60 98v14', 5) +
     dot('strong', 60, 40, 9) +

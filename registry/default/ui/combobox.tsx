@@ -111,7 +111,7 @@ export function ComboboxInput({
           {...triggerProps}
         >
           <ComboboxPrimitive.Icon data-slot="combobox-icon">
-            <ChevronsUpDownIcon />
+            {triggerProps?.children ?? <ChevronsUpDownIcon />}
           </ComboboxPrimitive.Icon>
         </ComboboxTrigger>
       )}
