@@ -249,7 +249,7 @@ A form checks every field and sends the values in one go.
 
 - Docs: https://cc-ui.dev/docs/form.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/form.json`
-- Import: `import { Form, FormPrimitive } from '@/components/ui/form'`
+- Import: `import { Form, focusFirstError, FormPrimitive } from '@/components/ui/form'`
 
 ## Frame
 

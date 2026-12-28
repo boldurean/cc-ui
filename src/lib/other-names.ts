@@ -33,6 +33,7 @@ export const otherNames: Record<string, readonly string[]> = {
   fieldset: ['form group'],
   'file-upload': ['dropzone', 'uploader', 'attachments'],
   form: ['validation'],
+  forms: ['TanStack Form', 'React Hook Form', 'form library', 'validation'],
   'gantt-chart': ['schedule', 'roadmap'],
   group: ['button group', 'split button'],
   'image-viewer': ['lightbox', 'gallery', 'photo viewer'],

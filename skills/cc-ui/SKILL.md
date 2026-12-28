@@ -63,6 +63,13 @@ To update a component, add it again. `--dry-run` names the files that would chan
 - Show toasts with `toastManager.add({ title, description, type })` from `@/components/ui/toast`. Wrap the app once in `ToastProvider`, and in `AnchoredToastProvider` too for toasts tied to an element.
 - For behavior a styled part does not cover, a component built on a Base UI part also exports it, such as `DialogPrimitive`. The index and the Primitives page list them.
 
+### Forms
+
+- A few fields with simple rules need only `Form`. With rows, fields that depend on each other or changes to save, take TanStack Form and follow https://cc-ui.dev/docs/forms.md.
+- Join the library to our fields in one small `FormField`, with the label, the hint and the errors around a control. The control takes `value={field.state.value}` and `onValueChange={field.handleChange}`. Leave out `handleBlur`, it takes the answer of the server away.
+- Keep all rules in one Zod schema, each with its own message, and check with `revalidateLogic()`: when people send, then while they fix it. Never copy values into `useState`.
+- Frame it with a plain `<form noValidate>`. After `await form.handleSubmit()` call `focusFirstError(form)` from `@/components/ui/form`. The button takes `type="submit"`, `loading` and `focusableWhenDisabled`.
+
 ### Charts
 
 - Charts have a command of their own: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`. It adds `Chart`, the colors, and `@tanstack/charts` in the version CC UI was tested with. `ui.json` leaves them out.

@@ -65,7 +65,8 @@ The field wires these together for screen readers, so the label names the contro
   `FieldError` with no children shows the browser's own message, such as Please fill out this field.
   It is in the browser's words and never says how to fix the value. Write your own text, one
   `FieldError` per `match`, such as `valueMissing` or `patternMismatch`. With a form library or a
-  schema, pass what it gives to `errors` instead, and set `invalid` on `Field`.
+  schema, pass what it gives to `errors` instead, and set `invalid` on `Field`. [Forms](/docs/forms)
+  shows it.
 </Callout>
 
 **Mark what is required, or what is optional, never both.** When most fields are required, mark the few optional ones. When most are optional, mark the required ones with an asterisk.
@@ -400,6 +401,7 @@ Press Find order. A Zod schema checks the value, and `errors` takes its issues a
     {
       title: 'Related',
       links: [
+        { label: 'Forms', href: '/docs/forms' },
         { label: 'Form', href: '/docs/form' },
         { label: 'Fieldset', href: '/docs/fieldset' },
         { label: 'Input', href: '/docs/input' },

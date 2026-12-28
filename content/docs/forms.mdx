@@ -1,0 +1,205 @@
+---
+title: Forms
+description: How fields become a whole form. What to check and when, how to say what is wrong, and how to send it.
+---
+
+<Example name="forms-1" scene />
+
+Press Send report before you fill anything in. The form says what is missing, and the cursor lands in the first field that needs you. Then try SN-7731-0049, a number the server does not know.
+
+A [field](/docs/field) holds one value, and a [form](/docs/form) is the frame around the fields. This guide is about the work between them. A whole form does four things.
+
+- **It keeps the values.** What people typed and picked, in one place.
+- **It checks them.** Against rules that stand in one list.
+- **It says what is wrong.** In words, right at the field.
+- **It sends them.** Once, and then it says what came of it.
+
+## Which way to build it
+
+Take the smallest one that does the job.
+
+- **[Form](/docs/form) alone.** A few fields with simple rules, such as a sign-in or a search. The browser checks them, and there is nothing to install.
+- **[Form with a schema](/docs/form#using-with-zod).** The same rules run in the browser and on the server.
+- **A form library.** Fields depend on each other, people add rows, changes can get lost, or the app has many forms. This guide takes [TanStack Form](https://tanstack.com/form).
+
+## Best practices
+
+**Check when people send, then while they fix it.** Red under a word that is half typed feels like a scolding. After the first try it is the other way around: people want to see each error go as soon as they fixed it.
+
+**Keep all rules in one list.** One schema says what a right answer is. The types come from it, and the server can run it too. Rules that live in the fields drift apart.
+
+**Write the message next to the rule.** Whoever adds a rule knows what to do about it. Say that in one short line, as the [Field](/docs/field#content) page explains.
+
+**Take people to the first problem.** On a long form the red text can be off the screen. Move the focus into the field, and the page follows.
+
+**Keep what people typed.** When the server says no, every value stays. People change one field and send again. Empty the form only after it arrived.
+
+**Show that it is on its way.** The button shows the loader and takes no second press, so nothing is sent twice. It keeps the focus, so people on a keyboard don't lose their place.
+
+**Say what came of it.** Ticket T-2054 is open. When a form only goes empty, people wonder whether to send it again.
+
+**Ask the next question when it applies.** In the form above, What happened shows up after Something else. Everybody else never sees it.
+
+**Cut a long form into parts.** Give each topic a [fieldset](/docs/fieldset) with a name. When one answer decides what comes next, or when there are more than about ten fields, use [steps](/docs/stepper).
+
+<Part title="For developers">
+  How our fields and TanStack Form fit together, from one field to rows that people add.
+</Part>
+
+## Installation
+
+Add the library, and Zod for the rules:
+
+```bash title="Terminal"
+npm install @tanstack/react-form zod
+```
+
+## Usage
+
+The library keeps the values and runs the checks, and it draws nothing. One small part of your own joins it to our fields. It puts the label above the control and the errors below it.
+
+<Snippet name="form-field" title="form-field.tsx" highlight={[13, 14, 17, 21]} foldAfter={24} />
+
+A field stays calm until people changed it or sent the form. That is what `isTouched` is for.
+
+Now write the form. Give it the first values and the rules. Each field takes one value and gives a new one back.
+
+<Snippet
+  name="forms-usage"
+  title="report-form.tsx"
+  highlight={[18, 19, 26, 27, 34, 35]}
+  foldAfter={42}
+/>
+
+- `revalidateLogic()` checks when people send, and from then on with every change.
+- `focusFirstError` comes with our [Form](/docs/form#focusfirsterror). Call it when `handleSubmit` is done, and the first wrong field gets the focus.
+- A plain `<form noValidate>` is the right frame here. Our `Form` runs checks of its own, and one of the two is enough.
+
+<Callout tone="developer">
+  Leave out `handleBlur`. It checks a field again when people leave it, and takes the answer of the
+  server away with it. The line under the field goes, the button moves up, and a press on it misses.
+</Callout>
+
+### What each control takes
+
+Nearly all of them take a `value` and give the new one to `onValueChange`. These are the others.
+
+| Control          | Value goes in                 | New value comes out             |
+| ---------------- | ----------------------------- | ------------------------------- |
+| Textarea         | `value`                       | `onChange`, in `target.value`   |
+| Checkbox, Switch | `checked`                     | `onCheckedChange`               |
+| Calendar         | `selected`                    | `onSelect`                      |
+| File upload      | you list the files yourself   | `onFilesAdd`, only the new ones |
+| Text editor      | `content`, only the first one | `onUpdate`, from `getJSON()`    |
+
+An empty number field gives `null`, and so does a select or a combobox with nothing picked. Start them with `null`.
+
+<Snippet name="forms-controls" title="every-control.tsx" />
+
+### Rules
+
+A rule can let the empty start in and still ask for a real value. `nullable()` takes the `null` that a field starts with, and `pipe` refuses it with your own words. A rule about two fields goes to the end, and `path` names the field that shows the message.
+
+<Snippet name="forms-rules" title="order-rules.ts" highlight={[5, 6, 10, 11]} foldAfter={20} />
+
+`z.input` is the type of the values in the form, `z.output` the type after the check. Run `order.parse(value)` in `onSubmit`, and nothing is `null` any more.
+
+### The answer of the server
+
+Some things only the server knows. Ask it in `onSubmitAsync`, which runs after your own rules let the form through. What it says about a field goes under the name of that field.
+
+```tsx title="report-form.tsx"
+validators: {
+  onDynamic: report,
+  onSubmitAsync: async ({ value }) => {
+    const isKnown = await sendReport(value);
+    return isKnown ? undefined : { fields: { serial: 'No device has this number' } };
+  },
+},
+```
+
+While the server thinks, `isSubmitting` is true. Give it to `loading` on the button, together with `focusableWhenDisabled`, and the focus stays where it is.
+
+The message stays until people change that field. `onSubmit` runs only when nothing is wrong, so it is the place to say thank you and to `reset()` the form.
+
+## Rows that people add
+
+Press Send order. The second line is still empty, and each part of it says what it needs. A line that people add later starts calm again.
+
+<Example name="forms-2" scene />
+
+- **Give each row an `id`.** It is the `key` of the row. With its position as the key, React keeps the wrong row when one goes.
+- **Move the focus with the row.** A new row takes it. When a row goes, the button that adds one gets it, because the pressed button is gone.
+- **Leave one row.** An order without a line makes no sense, so the last cross is off.
+
+## Changes that are not saved
+
+People come to a page with settings, change three things, and forget one of them. Count what is not saved, and let one press take it back.
+
+<Example name="forms-3" scene />
+
+`isDefaultValue` is true again when people put the old value back, so the count goes down. Feed `defaultValues` from the place that holds the saved values, such as the answer of your server. After a save, `reset(value)` makes the new ones the start.
+
+## A check while people type
+
+Some answers are worth asking for early, such as a name that has to be free. Try CRK, the code of Cork.
+
+<Example name="forms-4" scene />
+
+`onChangeAsync` on the field asks the server, and `onChangeAsyncDebounceMs` waits until people pause. An answer to an older value is thrown away by itself.
+
+## Many forms in one app
+
+When you have written the same field for the fifth time, give it a name. It takes the `field` and everything our `Input` takes.
+
+<Snippet name="forms-text-field" title="text-field.tsx" foldAfter={18} />
+
+Start with the two or three you need most. One file per control is plenty, because labels, hints and errors already live in `FormField`. TanStack Form can also [hand such parts to every form](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition).
+
+<Callout tone="developer">
+  This guide is about version 1 of TanStack Form. Version 2 is in the making, and reads values and
+  errors in another way. When the joins live in a few small files, the move is a short one.
+</Callout>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Form', href: '/docs/form' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Fieldset', href: '/docs/fieldset' },
+        { label: 'Stepper', href: '/docs/stepper' },
+        { label: 'Writing', href: '/docs/writing' },
+      ],
+    },
+    {
+      title: 'Built on',
+      links: [
+        {
+          label: 'TanStack Form',
+          href: 'https://tanstack.com/form/latest/docs/overview',
+          source: 'TanStack',
+        },
+        { label: 'Forms', href: 'https://base-ui.com/react/handbook/forms', source: 'Base UI' },
+        { label: 'Zod', href: 'https://zod.dev', source: 'Zod' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '28 December 2026',
+      description: 'New. From one field to rows that people add, with four forms to try.',
+      pr: 100,
+      notify: true,
+    },
+  ]}
+/>
