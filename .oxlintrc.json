@@ -148,8 +148,14 @@
       "files": ["registry/default/ui/sidebar.tsx"],
       "rules": {
         "no-shadow": "off",
-        "no-param-reassign": "off",
-        "react/purity": "off"
+        "no-param-reassign": "off"
+      }
+    },
+    {
+      "files": ["registry/default/{ui,lib,hooks}/*.{ts,tsx}"],
+      "rules": {
+        "typescript/no-explicit-any": "error",
+        "no-unused-vars": ["error", { "argsIgnorePattern": "^$", "varsIgnorePattern": "^$" }]
       }
     }
   ]

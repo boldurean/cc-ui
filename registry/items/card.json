@@ -4,7 +4,7 @@
   "title": "Card",
   "description": "Keeps the content and actions about one thing together on one surface, alone or grouped in a frame.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/card.tsx",

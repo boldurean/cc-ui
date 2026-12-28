@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ui",
   "title": "All components",
-  "description": "Every CC UI component, with the theme and the helpers they use. Charts have their own command.",
+  "description": "Every CC UI component, with the helpers they use. The theme and the charts have commands of their own.",
   "registryDependencies": [
     "https://cc-ui.dev/r/accordion.json",
     "https://cc-ui.dev/r/alert-dialog.json",
@@ -76,6 +76,6 @@
     "https://cc-ui.dev/r/tooltip.json",
     "https://cc-ui.dev/r/tree.json"
   ],
-  "docs": "Add the fonts and finish the setup: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
+  "docs": "Add the theme and the fonts, and finish the setup: https://cc-ui.dev/docs/installation.md. For coding agents: https://cc-ui.dev/docs/agents.md",
   "type": "registry:ui"
 }

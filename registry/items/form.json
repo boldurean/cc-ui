@@ -4,7 +4,7 @@
   "title": "Form",
   "description": "Checks every field on submit, focuses the first error and shows server errors on their fields.",
   "dependencies": ["@base-ui/react"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/form.tsx",

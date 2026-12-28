@@ -24,15 +24,15 @@ export function Button38() {
     <div className="flex flex-col gap-2">
       <Button variant="outline">
         <GoogleIcon aria-hidden="true" />
-        <span className="flex-1">Sign in with Google</span>
+        Sign in with Google
       </Button>
       <Button variant="outline">
         <XIcon aria-hidden="true" />
-        <span className="flex-1">Sign in with X</span>
+        Sign in with X
       </Button>
       <Button variant="outline">
         <GitHubIcon aria-hidden="true" />
-        <span className="flex-1">Sign in with GitHub</span>
+        Sign in with GitHub
       </Button>
     </div>
   );

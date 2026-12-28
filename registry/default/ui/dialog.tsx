@@ -61,6 +61,7 @@ export function DialogPopup({
   variant = 'default',
   showCloseButton = true,
   bottomStickOnMobile = true,
+  backdropProps,
   closeProps,
   portalProps,
   viewportProps,
@@ -69,6 +70,7 @@ export function DialogPopup({
   variant?: 'default' | 'bare';
   showCloseButton?: boolean;
   bottomStickOnMobile?: boolean;
+  backdropProps?: DialogPrimitive.Backdrop.Props;
   closeProps?: DialogPrimitive.Close.Props;
   portalProps?: DialogPrimitive.Portal.Props;
   viewportProps?: DialogPrimitive.Viewport.Props;
@@ -78,7 +80,7 @@ export function DialogPopup({
 
   return (
     <DialogPortal {...portalProps}>
-      <DialogBackdrop />
+      <DialogBackdrop {...backdropProps} />
       <DialogViewport
         className={cn(
           bottomStickOnMobile && 'max-sm:grid-rows-[1fr_auto] max-sm:p-0 max-sm:pt-12',

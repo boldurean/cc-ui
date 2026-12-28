@@ -14,5 +14,5 @@
     }
   ],
   "dependencies": ["cn", "lucide-react"],
-  "registryDependencies": ["@cc/style"]
+  "registryDependencies": ["@cc/tokens"]
 }

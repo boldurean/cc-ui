@@ -4,7 +4,7 @@
   "title": "Checkbox",
   "description": "Turns one option on or off, with a mixed state for a parent of a group.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/checkbox.tsx",

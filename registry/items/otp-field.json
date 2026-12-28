@@ -4,7 +4,7 @@
   "title": "OTP Field",
   "description": "An OTP field takes a short one-time code, one character to a box.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style", "@cc/separator"],
+  "registryDependencies": ["@cc/tokens", "@cc/separator"],
   "files": [
     {
       "path": "registry/default/ui/otp-field.tsx",

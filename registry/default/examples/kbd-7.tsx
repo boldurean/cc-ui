@@ -37,7 +37,7 @@ const Places = ({ onGo }: PlacesProps) => (
         <li key={place.letter}>
           <Button
             aria-keyshortcuts={place.letter}
-            className="w-full justify-start px-2 font-normal *:data-[slot=button-label]:flex-1"
+            className="w-full justify-start px-2 font-normal"
             onClick={() => onGo(place)}
             variant="ghost"
           >

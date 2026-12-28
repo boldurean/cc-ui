@@ -4,7 +4,7 @@
   "title": "Tree",
   "description": "A tree shows things that lie in other things, such as files in folders or servers in racks.",
   "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-  "registryDependencies": ["@cc/style", "@cc/button", "@cc/checkbox", "@cc/loader"],
+  "registryDependencies": ["@cc/tokens", "@cc/button", "@cc/checkbox", "@cc/loader"],
   "files": [
     {
       "path": "registry/default/ui/tree.tsx",

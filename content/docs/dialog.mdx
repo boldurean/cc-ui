@@ -364,6 +364,12 @@ The dialog itself. Renders the portal, the backdrop, the viewport, the Base UI `
       description: 'Props for the portal, such as container or keepMounted.',
     },
     {
+      name: 'backdropProps',
+      type: 'Dialog.Backdrop.Props',
+      description:
+        'Props for the backdrop. A dialog that opens from another one has no backdrop of its own. forceRender gives it one.',
+    },
+    {
       name: 'viewportProps',
       type: 'Dialog.Viewport.Props',
       description:
@@ -602,6 +608,12 @@ The close button sits above the card, outside it. `variant="bare"` drops the sur
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'DialogPopup takes backdropProps, such as forceRender for a dialog that opens from another one.',
+      pr: 97,
+    },
     {
       name: '16 December 2026',
       description: 'Eight new scenes. They are sorted by task now.',

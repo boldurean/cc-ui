@@ -99,7 +99,7 @@ export function Checkbox10() {
           <NewJob onAdd={add} onLeave={() => setAdding(false)} />
         ) : (
           <Button
-            className="h-12 w-full justify-start rounded-none px-4 font-normal text-muted-foreground *:data-[slot=button-label]:gap-3 focus-visible:ring-inset focus-visible:ring-offset-0 sm:h-12 [&_svg]:mx-0"
+            className="h-12 w-full justify-start rounded-none px-4 font-normal text-muted-foreground gap-3 focus-visible:ring-inset focus-visible:ring-offset-0 sm:h-12 [&_svg]:mx-0"
             onClick={() => setAdding(true)}
             variant="ghost"
           >

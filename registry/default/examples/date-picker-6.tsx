@@ -99,14 +99,7 @@ const PeriodPicker = ({ period, onPick }: ShortcutsProps) => {
 
   return (
     <Popover onOpenChange={toggle} open={open}>
-      <PopoverTrigger
-        render={
-          <Button
-            className="font-normal *:data-[slot=button-label]:min-w-0 @max-md:w-full"
-            variant="outline"
-          />
-        }
-      >
+      <PopoverTrigger render={<Button className="font-normal @max-md:w-full" variant="outline" />}>
         <CalendarIcon aria-hidden="true" />
         <span className="sr-only">Period: </span>
         <span className="truncate">

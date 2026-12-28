@@ -90,7 +90,7 @@ const DayField = ({ day, firstDay, onChange, triggerRef }: DayFieldProps) => {
           ref={triggerRef}
           render={
             <Button
-              className="w-full justify-start font-normal *:data-[slot=button-label]:min-w-0 aria-invalid:border-destructive/36"
+              className="w-full justify-start font-normal aria-invalid:border-destructive/36"
               variant="outline"
             />
           }

@@ -66,7 +66,7 @@ const AddTile = ({ onAdd }: { onAdd: () => void }) => (
   <li>
     <Button
       aria-label="Add a photo"
-      className="h-17 w-full border-dashed font-normal text-xs sm:h-17 sm:text-xs *:data-[slot=button-label]:flex-col *:data-[slot=button-label]:gap-1"
+      className="h-17 w-full flex-col gap-1 border-dashed font-normal text-xs sm:h-17 sm:text-xs"
       onClick={onAdd}
       variant="ghost"
     >

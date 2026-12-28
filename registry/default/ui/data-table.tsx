@@ -42,8 +42,7 @@ import {
 
 type ButtonProps = React.ComponentProps<typeof Button>;
 
-// oxlint-disable-next-line typescript/no-explicit-any
-type AnyTable = DataTableInstance<any>;
+type AnyTable = DataTableInstance<RowData>;
 
 const DataTableContext = createContext<AnyTable | null>(null);
 
@@ -180,7 +179,7 @@ export function DataTableFilter({
           render={
             <Button
               className={cn(
-                'min-w-0 shrink *:data-[slot=button-label]:truncate',
+                'min-w-0 shrink justify-start *:data-[slot=button-label]:truncate',
                 isOn && 'pe-9 sm:pe-8'
               )}
               icon={isOn ? undefined : <PlusIcon aria-hidden="true" />}

@@ -659,6 +659,14 @@ export function SidebarMenuBadge({
   );
 }
 
+const shortestPercent = 50;
+const spreadPercent = 40;
+
+const widthFrom = (id: string): string => {
+  const sum = [...id].reduce((total, letter) => total + (letter.codePointAt(0) ?? 0), 0);
+  return `${shortestPercent + ((sum * 7) % spreadPercent)}%`;
+};
+
 export function SidebarMenuSkeleton({
   className,
   showIcon = false,
@@ -666,9 +674,7 @@ export function SidebarMenuSkeleton({
 }: React.ComponentProps<'div'> & {
   showIcon?: boolean;
 }): React.ReactElement {
-  const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`;
-  }, []);
+  const width = widthFrom(React.useId());
 
   return (
     <div

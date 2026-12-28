@@ -3,6 +3,7 @@ import type * as PageTree from 'fumadocs-core/page-tree';
 import { useUnreadChanges } from '@/components/docs/changes';
 import { prepareSearch, useSearch } from '@/components/docs/providers';
 import { ThemeSwitch } from '@/components/docs/theme-switch';
+import { showInMenu } from '@/lib/current-page';
 import { changelogUrl, githubRepo } from '@/lib/shared';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
@@ -63,6 +64,7 @@ const NavLink = ({ page, active, fresh = 0 }: NavLinkProps) => {
         className="focus-visible:ring-inset data-[active=true]:font-semibold data-[active=true]:text-docs-ink"
         render={
           <Link
+            ref={active ? showInMenu : undefined}
             to="/docs/$"
             params={{ _splat: splatOf(page.url) }}
             activeOptions={{ exact: true }}

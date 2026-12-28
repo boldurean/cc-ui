@@ -20,7 +20,8 @@ export const buttonVariants = cva(
     '*:data-[slot=button-label]:transition-[opacity,translate] *:data-[slot=button-label]:duration-200 *:data-[slot=button-label]:ease-[cubic-bezier(0.22,1,0.36,1)]',
     'motion-safe:data-loading:*:data-[slot=button-icon]:translate-y-2 motion-safe:data-loading:*:data-[slot=button-label]:translate-y-2',
     "[&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
-    '*:data-[slot=button-label]:inline-flex *:data-[slot=button-label]:items-center *:data-[slot=button-label]:gap-[inherit]',
+    '*:data-[slot=button-label]:inline-flex *:data-[slot=button-label]:min-w-0 *:data-[slot=button-label]:gap-[inherit]',
+    '*:data-[slot=button-label]:[align-items:inherit] *:data-[slot=button-label]:[flex-direction:inherit] *:data-[slot=button-label]:[justify-content:inherit]',
     '*:data-[slot=button-icon]:inline-flex *:data-[slot=button-icon]:shrink-0',
   ],
   {
@@ -62,7 +63,7 @@ export const buttonVariants = cva(
   }
 );
 
-type ButtonProps = Omit<EngineButtonProps, 'className'> &
+export type ButtonProps = Omit<EngineButtonProps, 'className'> &
   VariantProps<typeof buttonVariants> & {
     className?: string;
     icon?: ReactNode;
@@ -89,7 +90,9 @@ export const Button = ({
     {...props}
   >
     {icon === undefined ? null : <span data-slot="button-icon">{icon}</span>}
-    <span data-slot="button-label">{children}</span>
+    <span className={icon === undefined ? 'grow' : undefined} data-slot="button-label">
+      {children}
+    </span>
     {loading ? (
       <Loader
         size="compact"

@@ -12,7 +12,7 @@ Docs: https://cc-ui.dev
 Add every component to a new Vite app:
 
 ```bash
-npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/ui.json
+npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json
 ```
 
 Or add one component to an app you have:
@@ -21,7 +21,7 @@ Or add one component to an app you have:
 npx shadcn@latest add https://cc-ui.dev/r/button.json
 ```
 
-The CLI copies the code into your app and writes the theme into your CSS file. [Installation](https://cc-ui.dev/docs/installation) covers the fonts, the layout for popups and dark mode.
+The CLI copies the code into your app. The component takes the colors your app has. For ours, add the theme once with `npx shadcn@latest add https://cc-ui.dev/r/style.json`. [Installation](https://cc-ui.dev/docs/installation) covers the fonts, the layout for popups and dark mode.
 
 ## Use it with AI agents
 

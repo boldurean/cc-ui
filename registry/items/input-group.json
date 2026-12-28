@@ -4,7 +4,7 @@
   "title": "Input Group",
   "description": "An input group joins an input with the icons, text and buttons that belong to it, in one frame.",
   "dependencies": ["class-variance-authority", "cn"],
-  "registryDependencies": ["@cc/style", "@cc/input", "@cc/textarea"],
+  "registryDependencies": ["@cc/tokens", "@cc/input", "@cc/textarea"],
   "files": [
     {
       "path": "registry/default/ui/input-group.tsx",

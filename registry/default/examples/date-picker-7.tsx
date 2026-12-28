@@ -59,12 +59,7 @@ export function DatePicker7() {
           <PopoverTrigger
             aria-labelledby="warranty-end-label warranty-end"
             id="warranty-end"
-            render={
-              <Button
-                className="w-full font-normal *:data-[slot=button-label]:w-full"
-                variant="outline"
-              />
-            }
+            render={<Button className="w-full font-normal" variant="outline" />}
           >
             <CalendarIcon aria-hidden="true" />
             <span className="min-w-0 flex-1 truncate text-start">{dayFormat.format(end)}</span>

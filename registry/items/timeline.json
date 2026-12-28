@@ -4,7 +4,7 @@
   "title": "Timeline",
   "description": "A timeline shows what happened to one thing, in order, and what comes next.",
   "dependencies": ["cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/timeline.tsx",

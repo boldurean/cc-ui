@@ -9,7 +9,7 @@
     "cn@0.5.2"
   ],
   "registryDependencies": [
-    "https://cc-ui.dev/r/style.json"
+    "https://cc-ui.dev/r/tokens.json"
   ],
   "files": [
     {

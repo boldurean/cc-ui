@@ -20,6 +20,7 @@ import { OTPField, OTPFieldInput } from './otp-field';
 import { PasswordField } from './password-field';
 import { Progress, ProgressIndicator, ProgressTrack } from './progress';
 import { RichText } from './rich-text';
+import { SidebarMenuSkeleton } from './sidebar';
 import { Slider } from './slider';
 import { Spinner } from './spinner';
 import { Textarea } from './textarea';
@@ -124,5 +125,24 @@ describe('classes that are passed', () => {
 describe('the eye of a password field', () => {
   it('keeps its name when the password shows, and says with aria-pressed that it does', () => {
     expect(html(make(PasswordField))).toMatch(/aria-pressed="false"/);
+  });
+});
+
+describe('placeholder of a menu row', () => {
+  const widthOf = (markup: string) => /--skeleton-width:\s*([\d.]+)%/.exec(markup)?.at(1);
+
+  it('has the same width on the server and in the browser, so the page never jumps', () => {
+    const row = make(SidebarMenuSkeleton);
+    expect(html(row)).toBe(html(row));
+  });
+
+  it('differs from row to row, like real names do', () => {
+    const rows = html(
+      make('div', null, ...Array.from({ length: 6 }, () => make(SidebarMenuSkeleton)))
+    );
+    const widths = rows.split('sidebar-menu-skeleton').slice(1).map(widthOf).map(Number);
+    expect(new Set(widths).size).toBeGreaterThan(3);
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(50);
+    expect(Math.max(...widths)).toBeLessThan(90);
   });
 });

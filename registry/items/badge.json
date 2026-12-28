@@ -4,7 +4,7 @@
   "title": "Badge",
   "description": "Names the state of something in a word or a number, in eight tones, six colors for kinds and three sizes.",
   "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/badge.tsx",

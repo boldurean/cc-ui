@@ -48,6 +48,24 @@ describe('bestFirst', () => {
     expect(pagesOf(bestFirst(results, 'dark mode'))).toEqual(['Installation', 'Colors']);
   });
 
+  it('knows what other libraries call it, after the page that has the word as its name', () => {
+    const results = [page('Button'), page('Select'), page('Menu'), page('Toast')].map((result) => ({
+      ...result,
+      url: result.url.toLowerCase(),
+    }));
+    expect(pagesOf(bestFirst(results, 'dropdown')).slice(0, 2)).toEqual(['Menu', 'Select']);
+    expect(pagesOf(bestFirst(results, 'snack')).at(0)).toBe('Toast');
+    expect(pagesOf(bestFirst(results, 'button')).at(0)).toBe('Button');
+  });
+
+  it('shows the line with the other names before the rest of a page', () => {
+    const results = [
+      { ...page('Dialog'), url: '/docs/dialog' },
+      ...['a', 'b', 'c', 'Also called modal or popup window'].map((id) => text(id)),
+    ];
+    expect(bestFirst(results, 'modal').at(1)?.content).toBe('Also called modal or popup window');
+  });
+
   it('keeps the order of the engine when nothing tells two pages apart', () => {
     const results = ['Colors', 'Theming', 'About'].map(page);
     expect(pagesOf(bestFirst(results, 'cobalt'))).toEqual(['Colors', 'Theming', 'About']);

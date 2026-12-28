@@ -4,7 +4,7 @@
   "title": "Time field",
   "description": "A time field takes a time of the day, typed in any way or picked from a list.",
   "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-  "registryDependencies": ["@cc/style", "@cc/combobox"],
+  "registryDependencies": ["@cc/tokens", "@cc/combobox"],
   "files": [
     {
       "path": "registry/default/ui/time-field.tsx",

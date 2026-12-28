@@ -18,9 +18,12 @@ const SearchContext = createContext<SearchState>({ open: false, setOpen: () => u
 
 export const useSearch = () => use(SearchContext);
 
-const DocsSearchDialog = late(
-  async () => (await import('@/components/docs/search')).DocsSearchDialog
-);
+const wakeSearchIndex = () => fetch('/api/search?query=a').catch(() => undefined);
+
+const DocsSearchDialog = late(async () => {
+  void wakeSearchIndex();
+  return (await import('@/components/docs/search')).DocsSearchDialog;
+});
 
 export const prepareSearch = () => void DocsSearchDialog.ready();
 

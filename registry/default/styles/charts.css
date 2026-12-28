@@ -5,12 +5,12 @@
   --chart-teal: #009689;
   --chart-sky: #00a6f4;
   --chart-gray: #a1a1a1;
-  --chart-soft: color-mix(in oklab, var(--chart-petrol) 36%, var(--background));
+  --chart-soft: color-mix(in oklab, var(--chart-petrol) 36%, var(--background, var(--color-white)));
 }
 
 .dark {
   --chart-petrol: #007595;
   --chart-teal: #00d5be;
   --chart-gray: #737373;
-  --chart-soft: color-mix(in oklab, var(--chart-petrol) 48%, var(--background));
+  --chart-soft: color-mix(in oklab, var(--chart-petrol) 48%, var(--background, var(--color-black)));
 }
