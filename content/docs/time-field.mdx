@@ -1,0 +1,225 @@
+---
+title: Time field
+description: A time field takes a time of the day, typed in any way or picked from a list.
+---
+
+<Example name="time-field-1" />
+
+People meet it where they plan something: a visit, a delivery, a restart in the night. Most of them know the time already, so they type it. A time field is made of three parts.
+
+- **Field.** Takes 9, 930, 9.30 or 2 pm, and turns it into 09:30 when people leave it.
+- **List.** Opens under the field, with a time every 15 minutes. It starts at the time people type.
+- **Clock.** Opens the whole list, for people who would rather pick.
+
+## Best practices
+
+**Use it for a time of the day.** For how long something takes, use a [number field](/docs/number-field) with its unit. For a few fixed times, such as morning and afternoon, a [segmented control](/docs/segmented-control) is quicker.
+
+**Say what the time is for.** Start, Collect at, Send at. A label that says Time leaves the question open.
+
+**Show how long it takes.** When there is a start and an end, write the length next to each time in the list. People plan in hours, not in clock times.
+
+<Example name="time-field-2" />
+
+**Keep times that do not fit in view.** Gray, with a word at the end, such as Closed or Busy. A time that is simply missing makes people search for it.
+
+<Example name="time-field-3" />
+
+**Pick the steps from the work.** 15 minutes for visits, 5 for hours on a ticket, 60 for a night shift. People can still type any minute.
+
+**Let the end follow the start.** When people move the start of a visit, move the end with it, so the visit keeps its length.
+
+**Offer a way out of a wrong time.** Next to The warehouse closes at 18:00 belongs a button that says Take 18:00.
+
+## Content
+
+**Write times as 09:30, or as 9:30 AM where people count to 12.** The field does it by the language of the browser. In your own sentences, use the same form.
+
+**Name the day when it is not today.** 02:00 can be tonight or tomorrow night. A line under the field says it: In the night to Wednesday, 16 December.
+
+**Say what is wrong, not that something is.** There is no 25:00, or Not after 18:00. Invalid input helps nobody.
+
+## Behavior
+
+**It never guesses the half of the day.** 2 is 02:00. For the afternoon people type 14 or 2 pm. A wrong guess would be seen too late.
+
+**Enter takes the first time.** While people type, the time they mean stands at the top of the list and is marked, also when it lies between two steps, such as 09:37.
+
+**The list opens at the time in the field.** Not at midnight, so the times around it are one key away.
+
+**Wrong words stay in the field.** People see what they typed, and why it is no time. The message goes as soon as they type again.
+
+**A wrong time is never sent.** The field holds no time until it is right, and the form waits.
+
+**A phone shows the number keys.** 930 is enough, no sign is needed. Where people count to 12, it shows the letters too, for AM and PM.
+
+<Example name="time-field-4" />
+
+### Keyboard
+
+<FactsTable
+  columns={['Key', 'What it does']}
+  rows={[
+    { name: 'Down or Up', description: 'Opens the list, then moves through it.' },
+    { name: 'Enter', description: 'Takes the marked time. With no list open it sends the form.' },
+    { name: 'Escape', description: 'Closes the list. Pressed again, it empties the field.' },
+    { name: 'Tab', description: 'Goes on, and turns the words into a time.' },
+  ]}
+/>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    { name: 'Height', description: '28, 32 and 36 px. On a phone one step taller.' },
+    { name: 'Row in the list', description: '28 px, on a phone 32 px.' },
+    { name: 'Steps', description: '15 minutes, counted from midnight.' },
+    { name: 'Digits', description: 'All equally wide, so times line up.' },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the time field, what it hands over, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="time-field" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+The value is always a word such as `09:30`, or `null` when the field is empty or its words are no time. It never depends on the language, so you can store it and compare two of them with `<`.
+
+<Snippet name="time-field-usage" title="start-field.tsx" highlight={[6, 11]} />
+
+`lib/time.ts` comes with it. `addMinutes`, `minutesBetween` and `lengthText` do the counting, also over midnight.
+
+<Snippet name="time-field-length" title="end-field.tsx" highlight={[9, 10]} />
+
+## Anatomy
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'time-field',
+    children: [
+      { tag: 'input', slot: 'combobox-input' },
+      { tag: 'button', slot: 'combobox-trigger' },
+      {
+        tag: 'div',
+        slot: 'combobox-popup',
+        children: [{ tag: 'div', slot: 'time-field-item' }],
+      },
+      { tag: 'p', slot: 'time-field-problem' },
+    ],
+  }}
+/>
+
+## API reference
+
+### TimeField
+
+It takes every prop of an `<input>` too, such as `aria-label` or `placeholder`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'string | null',
+      description: 'The time, written as 09:30. Use it with onValueChange.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string | null',
+      default: 'null',
+      description: 'The first time, when the field keeps its own.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(time: string | null) => void',
+      description: 'Called when people pick a time, leave the field or press Enter.',
+    },
+    { name: 'min', type: 'string', description: 'The first time that fits.' },
+    { name: 'max', type: 'string', description: 'The last time that fits.' },
+    {
+      name: 'step',
+      type: 'number',
+      default: '15',
+      description: 'Minutes between two times in the list. People can type any minute.',
+    },
+    {
+      name: 'locale',
+      type: 'string',
+      description: 'The language that writes the time. On its own it is the one of the browser.',
+    },
+    {
+      name: 'noteFor',
+      type: '(time: string) => string | undefined',
+      description: 'A quiet word at the end of a row, such as 2 h 30 min.',
+    },
+    {
+      name: 'problemWith',
+      type: '(time: string) => string | undefined',
+      description: 'What is wrong with a time. The row turns gray, and the words stand below.',
+    },
+    {
+      name: 'messages',
+      type: '{ notATime, tooEarly, tooLate }',
+      description: 'The words for the three problems the field finds itself, in your language.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'default' | 'lg'",
+      default: "'default'",
+      description: 'The height of the field.',
+    },
+    {
+      name: 'showTrigger',
+      type: 'boolean',
+      default: 'true',
+      description: 'Take the clock away in tight rows. The list still opens.',
+    },
+    { name: 'name', type: 'string', description: 'Sends the time with the form, as 09:30.' },
+    { name: 'required', type: 'boolean', description: 'The form waits for a time.' },
+    { name: 'disabled', type: 'boolean', description: 'Turns the field off.' },
+    { name: 'readOnly', type: 'boolean', description: 'People can read the time, not change it.' },
+  ]}
+/>
+
+**Data attributes**
+
+<AttributesTable
+  rows={[{ name: 'data-invalid', description: 'On the root, while something is wrong.' }]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Date picker', href: '/docs/date-picker' },
+        { label: 'Combobox', href: '/docs/combobox' },
+        { label: 'Number field', href: '/docs/number-field' },
+        { label: 'Field', href: '/docs/field' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'New. Takes a time that people type in their own way or pick from a list, with 16 scenes from real work.',
+      pr: 93,
+      notify: true,
+    },
+  ]}
+/>

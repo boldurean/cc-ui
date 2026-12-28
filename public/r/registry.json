@@ -1578,6 +1578,28 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/textarea.md"
     },
     {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "Time field",
+      "description": "A time field takes a time of the day, typed in any way or picked from a list.",
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/time-field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/lib/time.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/time-field.md"
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
@@ -1764,6 +1786,7 @@
         "https://cc-ui.dev/r/text-editor-mentions.json",
         "https://cc-ui.dev/r/text-editor.json",
         "https://cc-ui.dev/r/textarea.json",
+        "https://cc-ui.dev/r/time-field.json",
         "https://cc-ui.dev/r/timeline.json",
         "https://cc-ui.dev/r/toast.json",
         "https://cc-ui.dev/r/toggle-group.json",
