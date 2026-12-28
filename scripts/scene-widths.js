@@ -14,8 +14,12 @@ const root = new URL('../', import.meta.url);
 const everyComponent = readdirSync(new URL('content/docs/scenes/', root)).map((file) =>
   file.replace(/\.mdx$/, '')
 );
+const everyPieceOnOnePage = 'components';
 const asked = process.argv.slice(2);
-const components = asked.length > 0 ? asked : everyComponent;
+const components = asked.length > 0 ? asked : [everyPieceOnOnePage, ...everyComponent];
+
+const pathOf = (component) =>
+  component === everyPieceOnOnePage ? `/docs/${component}` : `/docs/scenes/${component}`;
 
 const settled = async (page, count, before = '', tries = 40) => {
   await wait(150);
@@ -78,7 +82,7 @@ const patience = 120_000;
 
 const checkComponent = async (browser, url, component) => {
   const page = await browser.newPage({ viewport: { width: 1440, height } });
-  await page.goto(`${url}/docs/scenes/${component}`, {
+  await page.goto(`${url}${pathOf(component)}`, {
     waitUntil: 'domcontentloaded',
     timeout: patience,
   });
@@ -99,7 +103,7 @@ const checkComponent = async (browser, url, component) => {
 const everyPage = readdirSync(new URL('content/docs/', root))
   .filter((file) => file.endsWith('.mdx'))
   .map((file) => `/docs/${file.replace(/\.mdx$/, '').replace(/^index$/, '')}`)
-  .concat(everyComponent.map((component) => `/docs/scenes/${component}`));
+  .concat(everyComponent.map(pathOf));
 const brokenPages = (url) =>
   inTurn(everyPage, async (page) => {
     const { ok, status } = await fetch(`${url}${page}`);

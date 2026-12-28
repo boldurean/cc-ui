@@ -7,14 +7,19 @@ const namesIn = (folder, ending) =>
 
 export const examplesIn = (text, examples) => {
   const known = new Set(examples);
-  return [...new Set([...text.matchAll(/"([\w-]+)"/g)].map((match) => match.at(1)))].filter(
+  return [...new Set([...text.matchAll(/["']([\w-]+)["']/g)].map((match) => match.at(1)))].filter(
     (name) => known.has(name)
   );
 };
 
 const isNamedAfter = (example, page) => example.startsWith(`${page}-`);
 
+export const everyPieceOnOnePage = 'components';
+const alone = 'alone/';
+
 export const homeOf = (example, pages) => {
+  if (pages[everyPieceOnOnePage]?.includes(example)) return `${alone}${example}`;
+
   const showing = Object.keys(pages)
     .filter((page) => pages[page].includes(example))
     .toSorted((a, b) => b.length - a.length);
@@ -27,15 +32,17 @@ const pagesIn = (root) => [
   ...namesIn(`${root}/content/docs/scenes`, '.mdx').map((page) => `scenes/${page}`),
 ];
 
+const textOf = (root, page) =>
+  page === everyPieceOnOnePage
+    ? `${root}/src/components/docs/kit/pieces.ts`
+    : `${root}/content/docs/${page}.mdx`;
+
 export const readPageExamples = (root) => {
   const examples = namesIn(`${root}/registry/default/examples`, '.tsx');
 
   return Object.fromEntries(
     pagesIn(root)
-      .map((page) => [
-        page,
-        examplesIn(readFileSync(`${root}/content/docs/${page}.mdx`, 'utf8'), examples),
-      ])
+      .map((page) => [page, examplesIn(readFileSync(textOf(root, page), 'utf8'), examples)])
       .filter(([, names]) => names.length > 0)
   );
 };
@@ -88,7 +95,7 @@ export const pageExamples = (root) => ({
     const page = pageId.exec(name)?.at(1);
     if (name !== listId && !page) return undefined;
 
-    pagesIn(root).forEach((file) => this.addWatchFile(`${root}/content/docs/${file}.mdx`));
+    pagesIn(root).forEach((shown) => this.addWatchFile(textOf(root, shown)));
     const pages = readPageExamples(root);
     return page ? pageModule(homesOf(pages)[page] ?? []) : listModule(pages);
   },

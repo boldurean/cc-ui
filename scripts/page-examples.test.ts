@@ -40,6 +40,12 @@ describe('homeOf', () => {
     );
   });
 
+  it('keeps an example of the page with every component alone', () => {
+    expect(homeOf('table-1', { components: ['table-1'], table: ['table-1', 'table-2'] })).toBe(
+      'alone/table-1'
+    );
+  });
+
   it('finds no page for an example nobody shows', () => {
     expect(homeOf('table-1', pages)).toBeUndefined();
   });

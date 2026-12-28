@@ -15,6 +15,7 @@ import type { RoleSample } from '@/components/docs/kit/colors';
 import type { DoorProps } from '@/components/docs/kit/doors';
 import { guidelineSides } from '@/components/docs/kit/guideline-switch';
 import { type Job, jobs } from '@/components/docs/kit/jobs';
+import { pieceGroups, piecesIn } from '@/components/docs/kit/pieces';
 import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
 import type { ResourceGroup } from '@/components/docs/kit/sections';
@@ -202,6 +203,19 @@ const StartFromJob = () => {
   return blocks(jobs.map(jobLine).join('\n'));
 };
 
+const AllComponents = () => {
+  asMarkdown();
+  return blocks(
+    ...pieceGroups.flatMap((group) => [
+      `## ${group.title}`,
+      `${group.about}.`,
+      piecesIn(group)
+        .map(({ component }) => `- [${component}](/docs/${slugOf(component)})`)
+        .join('\n'),
+    ])
+  );
+};
+
 const Doors = ({ children }: { children: ReactNode }) => {
   asMarkdown();
   return md`${children}`;
@@ -309,6 +323,7 @@ export const markdownComponents = {
   Roles,
   PullLink,
   StartFromJob,
+  AllComponents,
   Door,
   Doors,
   GuidelineSwitch,
