@@ -80,7 +80,7 @@ const Person = ({ id }: { id: PersonId }) => {
 
   return (
     <span className="flex items-center gap-2">
-      <Avatar aria-hidden="true" className="-ms-1 [--avatar-size:--spacing(5)]">
+      <Avatar aria-hidden="true" className="[--avatar-size:--spacing(5)]">
         <AvatarFallback className={cn('text-[.5625rem]', color)}>{initials}</AvatarFallback>
       </Avatar>
       {name}
@@ -101,7 +101,7 @@ const PersonField = ({ laptop, onChange }: StepProps) => (
       <SelectPopup>
         {personIds.map((id) => (
           <SelectItem key={id} value={id}>
-            {people[id].name}
+            <Person id={id} />
           </SelectItem>
         ))}
       </SelectPopup>

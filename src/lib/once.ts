@@ -6,10 +6,12 @@ const readable = <Value>(promise: Promise<Value>) => {
   return promise;
 };
 
+const isHere = (promise: object = {}) => 'status' in promise && promise.status === 'fulfilled';
+
 export const once = <Value>(load: (name: string) => Promise<Value>) => {
   const started = new Map<string, Promise<Value>>();
 
-  return (name: string) => {
+  const start = (name: string) => {
     const running = started.get(name);
     if (running) return running;
 
@@ -17,4 +19,6 @@ export const once = <Value>(load: (name: string) => Promise<Value>) => {
     started.set(name, first);
     return first;
   };
+
+  return Object.assign(start, { isReady: (name: string) => isHere(started.get(name)) });
 };

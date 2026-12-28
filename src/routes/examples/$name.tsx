@@ -1,16 +1,15 @@
 import { createFileRoute, getRouteApi } from '@tanstack/react-router';
-import { createElement, Suspense, use, useEffect } from 'react';
-import { loadExampleComponent } from '@/components/docs/kit/sources';
+import { createElement, Suspense, useEffect } from 'react';
+import { useExample } from '@/components/docs/kit/sources';
 import { enterScene } from '@/lib/shared';
 
 const routeApi = getRouteApi('/examples/$name');
 
 const ExampleBody = () => {
   const { name } = routeApi.useParams();
-  const Component = use(loadExampleComponent(name));
-  if (!Component)
-    return <p className="p-6 text-sm text-muted-foreground">Unknown example: {name}</p>;
-  return createElement(Component);
+  const example = useExample(name);
+  if (!example) return <p className="p-6 text-sm text-muted-foreground">Unknown example: {name}</p>;
+  return createElement(example.component);
 };
 
 const press = () =>

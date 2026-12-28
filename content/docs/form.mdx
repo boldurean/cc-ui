@@ -141,6 +141,21 @@ The whole form. Renders the Base UI `Form`, so it takes every native form prop t
 
 <AttributesTable rows={[{ name: 'data-slot', description: 'Always. form on the root.' }]} />
 
+### focusFirstError
+
+Moves the focus into the first field that is wrong, whatever control it holds. `Form` does this by itself. Call it when a library runs the checks inside a plain `<form>`, as [Forms](/docs/forms) shows.
+
+<PropsTable
+  rows={[
+    {
+      name: 'form',
+      type: 'Element',
+      description:
+        'The form, or any element around the fields. A field counts as wrong when it is invalid.',
+    },
+  ]}
+/>
+
 ## Examples
 
 ### Using with Zod
@@ -151,6 +166,10 @@ One schema checks the whole form when people press Request delivery, and each me
 
 Add the package first with `pnpm add zod`. It runs the schema, here and on the server.
 
+### Using with a form library
+
+When fields depend on each other, or when people add rows, let a library keep the values. [Forms](/docs/forms) shows how our fields and TanStack Form fit together, from one field to a whole order.
+
 ## Resources
 
 <Resources
@@ -158,6 +177,7 @@ Add the package first with `pnpm add zod`. It runs the schema, here and on the s
     {
       title: 'Related',
       links: [
+        { label: 'Forms', href: '/docs/forms' },
         { label: 'Field', href: '/docs/field' },
         { label: 'Fieldset', href: '/docs/fieldset' },
         { label: 'Button', href: '/docs/button' },
@@ -177,6 +197,13 @@ Add the package first with `pnpm add zod`. It runs the schema, here and on the s
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '28 December 2026',
+      description:
+        '`focusFirstError` moves people to the first wrong field, for forms that run on a library.',
+      pr: 100,
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description: 'Twelve scenes from real work, built only from our own components.',

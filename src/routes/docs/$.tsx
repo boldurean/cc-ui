@@ -1,8 +1,9 @@
 import { createFileRoute, getRouteApi, notFound, redirect } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { useFumadocsLoader } from 'fumadocs-core/source/client';
-import { type ReactNode, Suspense, use } from 'react';
+import { type ReactNode, Suspense, use, useRef } from 'react';
 import { useMDXComponents } from '@/components/mdx';
+import { useRememberLooks } from '@/components/docs/kit/last-visit';
 import { preloadExamples, sceneCount } from '@/components/docs/kit/sources';
 import { Hero, PageBar, pageColumn, Toc, ToolHero, Views } from '@/components/docs/page';
 import { preloadDrawing } from '@/drawings/load';
@@ -76,13 +77,15 @@ const toolPages = new Set(['check', 'components']);
 const toolClass = 'max-w-none [&>:is(p,ul,h2)]:max-w-185';
 
 const Guide = ({ path, slug, end }: Pick<ContentProps, 'path' | 'slug' | 'end'>) => {
+  const column = useRef<HTMLDivElement>(null);
+  useRememberLooks(column);
   const isTool = toolPages.has(slug);
   const page = pageAt(path);
   const { toc } = use(page.load());
   const MDX = page.body;
 
   return (
-    <div className={cn(pageColumn, 'flex gap-12')}>
+    <div ref={column} className={cn(pageColumn, 'flex gap-12')}>
       <article
         className={cn(
           'max-w-185 min-w-0 flex-1 wrap-break-word text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0',
@@ -98,10 +101,12 @@ const Guide = ({ path, slug, end }: Pick<ContentProps, 'path' | 'slug' | 'end'>)
 };
 
 const ScenesPage = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
+  const column = useRef<HTMLDivElement>(null);
+  useRememberLooks(column);
   const MDX = pageAt(path).body;
 
   return (
-    <div className={pageColumn}>
+    <div ref={column} className={pageColumn}>
       <MDX components={useMDXComponents()} />
       {end}
     </div>
@@ -125,7 +130,7 @@ const Content = (props: ContentProps) => {
         <Views component={slug} title={title} scenes={scenes} inScenes={inScenes} />
       ) : null}
       <div className="px-3 pt-6 pb-8 lg:pr-8 lg:pl-10">
-        <Body path={path} slug={slug} end={end} />
+        <Body key={path} path={path} slug={slug} end={end} />
       </div>
     </div>
   );

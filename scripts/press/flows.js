@@ -392,6 +392,116 @@ const fields = {
   }),
 };
 
+const forms = {
+  'forms-1': ({ button, field, hasFocus, keys, option, page, shows, type, words }) => {
+    const serial = field('Serial number');
+    const fault = page.getByRole('combobox', { name: 'What is wrong' });
+    const send = () => button('Send report').click();
+    return {
+      'an empty form says what is missing': () =>
+        send()
+          .then(() => shows(words('Use the format SN-1234-5678')))
+          .then(() => shows(words('Pick what is wrong'))),
+      'the focus is in the first wrong field': () => hasFocus(serial),
+      'the last question comes only when it applies': () =>
+        fault
+          .click()
+          .then(() => option('Something else').click())
+          .then(() => shows(field('What happened'))),
+      'the focus skips the fields that are right': () =>
+        serial
+          .fill('SN-7731-0049')
+          .then(send)
+          .then(() => hasFocus(field('What happened'))),
+      'the server answers at its field': () =>
+        type('The fan is loud')
+          .then(send)
+          .then(() => shows(words('No device has this number. Check the label again')))
+          .then(() => hasFocus(serial)),
+      'leaving the field keeps the answer': () =>
+        keys('Tab').then(() => shows(words('No device has this number. Check the label again'))),
+      'the right number opens a ticket': () =>
+        serial
+          .fill('SN-7731-0048')
+          .then(send)
+          .then(() => shows(words('Ticket T-2054 is open'))),
+    };
+  },
+  'forms-2': ({ button, hasFocus, page, shows, words }) => {
+    const part = (line) => page.getByRole('combobox', { name: `Part in line ${line}` });
+    return {
+      'an empty line says what it needs': () =>
+        button('Send order')
+          .click()
+          .then(() => shows(words('Pick a part')))
+          .then(() => hasFocus(part(2))),
+      'a new line takes the focus': () =>
+        button('Add a line')
+          .click()
+          .then(() => hasFocus(part(3))),
+      'a line that goes hands the focus on': () =>
+        button('Take line 1 out')
+          .click()
+          .then(() => hasFocus(button('Add a line'))),
+    };
+  },
+  'forms-3': ({ button, checkbox, field, hasFocus, shows, words }) => {
+    const text = checkbox('Send a text');
+    return {
+      'it counts what is not saved': () =>
+        text.click().then(() => shows(words('1 change not saved'))),
+      'Undo takes it back': () =>
+        button('Undo')
+          .click()
+          .then(() => shows(words('All saved'))),
+      'an empty number takes the focus': () =>
+        field('Warn me at')
+          .fill('')
+          .then(() => button('Save').click())
+          .then(() => hasFocus(field('Warn me at')))
+          .then(() => button('Undo').click()),
+      'what is saved is the new start': () =>
+        text
+          .click()
+          .then(() => button('Save').click())
+          .then(() => shows(words('All saved')))
+          .then(() => text.click())
+          .then(() => shows(words('1 change not saved'))),
+    };
+  },
+  'forms-4': ({ field, shows, words }) => ({
+    'a taken code says who has it': () =>
+      field('Short code')
+        .fill('crk')
+        .then(() => shows(words('Cork has this code. Try another one'))),
+    'a free one says so': () =>
+      field('Short code')
+        .fill('gwy')
+        .then(() => shows(words('GWY is free'))),
+  }),
+};
+
+const title = (page, name) => page.getByRole('heading', { exact: true, level: 1, name });
+
+const thereAndBack =
+  (spot) =>
+  ({ comesAlive, isInView, page, shows }) => ({
+    'people who scroll before the page is alive stay where they are': () =>
+      page
+        .reload({ waitUntil: 'commit' })
+        .then(() => page.locator(spot).evaluate((place) => place.scrollIntoView()))
+        .then(comesAlive)
+        .then(() => page.waitForTimeout(1000))
+        .then(() => isInView(spot)),
+    'a link opens another page': () =>
+      page
+        .getByRole('link', { exact: true, name: 'Tabs' })
+        .first()
+        .click()
+        .then(() => shows(title(page, 'Tabs'))),
+    'the way back leads to the same place': () => page.goBack().then(() => isInView(spot)),
+  });
+
 const site = {
   '/docs': ({ goes, keys, page, shows, type }) => {
     const search = page.getByRole('dialog');
@@ -406,7 +516,7 @@ const site = {
       'the menu is there': () => shows(menu),
     };
   },
-  '/docs/components': ({ button, dialog, goes, keys, page, shows }) => {
+  '/docs/components': ({ button, dialog, goes, isInView, keys, page, shows }) => {
     const piece = (slug) => page.locator(`article[id="${slug}"]`);
     return {
       'a button of a group leaves only that group': () =>
@@ -433,16 +543,12 @@ const site = {
           .scrollIntoViewIfNeeded()
           .then(() => page.waitForTimeout(400))
           .then(() => piece('tabs').getByRole('link', { name: 'Tabs' }).click())
-          .then(() => page.waitForURL('**/docs/tabs')),
-      'the way back leads to the same place': () =>
-        page.goBack().then(() =>
-          page.waitForFunction(() => {
-            const top = document.getElementById('tabs')?.getBoundingClientRect().top;
-            return top > 0 && top < innerHeight;
-          })
-        ),
+          .then(() => shows(title(page, 'Tabs'))),
+      'the way back leads to the same place': () => page.goBack().then(() => isInView('#tabs')),
     };
   },
+  '/docs/select': thereAndBack('#installation'),
+  '/docs/scenes/form': thereAndBack('#one-step-of-three'),
   '/docs/scenes/menu': ({ button, goes, page, shows }) => {
     const groups = page.locator('section:has(h2)');
     return {
@@ -470,7 +576,7 @@ const site = {
   }),
 };
 
-const examples = { ...windows, ...lists, ...choices, ...fields };
+const examples = { ...windows, ...lists, ...choices, ...fields, ...forms };
 
 export const flows = [
   ...Object.entries(examples).map(([name, steps]) => ({ name, path: `/examples/${name}`, steps })),

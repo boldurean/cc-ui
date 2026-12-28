@@ -169,7 +169,8 @@ The whole slider. Renders the Base UI `Slider.Root` with the control, the track,
     {
       name: 'onValueChange',
       type: '(value, eventDetails: Slider.Root.ChangeEventDetails) => void',
-      description: 'Called on every move.',
+      description:
+        'Called on every move. It gets a number when the slider holds one, and an array for a range.',
     },
     {
       name: 'onValueCommitted',
@@ -379,6 +380,12 @@ Move the thumbs and press Save range to see what the form sends.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'The types know now whether a slider holds one number or a range, so onValueChange gives back the same kind.',
+      pr: 100,
+    },
     {
       name: '16 December 2026',
       description:

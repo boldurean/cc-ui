@@ -4,7 +4,7 @@ import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import * as React from 'react';
 import { cn } from 'cn';
 
-export function Slider({
+export function Slider<Value extends number | readonly number[]>({
   className,
   getAriaLabel,
   getAriaValueText,
@@ -14,7 +14,7 @@ export function Slider({
   min = 0,
   max = 100,
   ...props
-}: SliderPrimitive.Root.Props &
+}: SliderPrimitive.Root.Props<Value> &
   Pick<SliderPrimitive.Thumb.Props, 'getAriaLabel' | 'getAriaValueText'>): React.ReactElement {
   const _values = React.useMemo(() => {
     if (value !== undefined) {

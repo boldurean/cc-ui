@@ -47,13 +47,19 @@ import {
   TableRow,
 } from '@/registry/default/ui/table';
 
-type SnippetProps = { name: string; title?: string; highlight?: readonly number[] };
+type SnippetProps = {
+  name: string;
+  title?: string;
+  highlight?: readonly number[];
+  foldAfter?: number;
+};
 
-const Snippet = ({ name, title, highlight }: SnippetProps) => (
+const Snippet = ({ name, title = `${name}.tsx`, highlight, foldAfter }: SnippetProps) => (
   <CodeBlock
-    title={title ?? `${name}.tsx`}
+    title={title}
     code={toInstallCode(snippetSource(name) ?? '')}
     highlight={highlight}
+    foldAfter={foldAfter}
     className="my-4"
   />
 );

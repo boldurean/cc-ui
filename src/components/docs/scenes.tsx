@@ -5,7 +5,6 @@ import {
   isValidElement,
   type ReactNode,
   type RefObject,
-  use,
   useEffect,
   useRef,
   useState,
@@ -15,11 +14,7 @@ import { CopyButton } from '@/components/docs/kit/copy-button';
 import { all, Group, type GroupProps, Groups } from '@/components/docs/kit/groups';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
 import { Sleeping, whenNear } from '@/components/docs/kit/sleeping';
-import {
-  loadExampleComponent,
-  loadExampleSource,
-  toInstallCode,
-} from '@/components/docs/kit/sources';
+import { isExampleReady, toInstallCode, useExample } from '@/components/docs/kit/sources';
 import { textOf } from '@/components/docs/toc-groups';
 import { enterScene } from '@/lib/shared';
 import { Button } from '@/registry/default/ui/button';
@@ -92,9 +87,8 @@ const SceneCode = ({ name, title, about, code }: CodeProps) => (
 const stageClass = 'min-w-0 flex-1 rounded-2xl border bg-background text-foreground';
 
 const Stage = ({ name }: { name: string }) => {
-  const Component = use(loadExampleComponent(name));
-  if (!Component)
-    return <p className="text-sm text-destructive-foreground">Unknown scene: {name}</p>;
+  const scene = useExample(name);
+  if (!scene) return <p className="text-sm text-destructive-foreground">Unknown scene: {name}</p>;
 
   return (
     <div
@@ -106,7 +100,7 @@ const Stage = ({ name }: { name: string }) => {
       onKeyDownCapture={holdStill}
       onPointerDownCapture={holdStill}
     >
-      <div data-slot="preview">{createElement(Component)}</div>
+      <div data-slot="preview">{createElement(scene.component)}</div>
     </div>
   );
 };
@@ -245,7 +239,7 @@ type HeadingProps = { id?: string; children?: ReactNode };
 type SceneProps = { name: string; wide?: boolean; opened?: boolean; children: ReactNode };
 
 const LiveScene = ({ name, wide = false, opened = false, children }: SceneProps) => {
-  const code = use(loadExampleSource(name)) ?? '';
+  const code = useExample(name)?.code ?? '';
   const [heading, ...about] = Children.toArray(children).filter(isValidElement<HeadingProps>);
   const { id, children: title } = heading?.props ?? {};
   const card = {
@@ -262,7 +256,11 @@ const LiveScene = ({ name, wide = false, opened = false, children }: SceneProps)
 };
 
 export const Scene = (props: SceneProps) => (
-  <Sleeping className={cn('flex min-w-0 flex-col', props.wide && '@min-[56.5rem]:col-span-2')}>
+  <Sleeping
+    name={`scene/${props.name}`}
+    className={cn('flex min-w-0 flex-col', props.wide && '@min-[56.5rem]:col-span-2')}
+    isReady={isExampleReady(props.name)}
+  >
     <LiveScene {...props} />
   </Sleeping>
 );

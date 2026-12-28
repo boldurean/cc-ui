@@ -41,7 +41,7 @@ You need Node 24 and pnpm.
 make setup
 ```
 
-This installs the dependencies and runs the docs site at http://localhost:3000. `make` lists every other task, such as `make check` for types, lint, format and tests.
+This installs the dependencies and runs the docs site at http://localhost:3000. Safari asks for https: with [mkcert](https://github.com/FiloSottile/mkcert) installed, run `make https` once, and the site moves to https://cc-ui.localhost:3000. `make` lists every other task, such as `make check` for types, lint, format and tests.
 
 | Folder                      | What it holds                    |
 | --------------------------- | -------------------------------- |

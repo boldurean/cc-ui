@@ -48,6 +48,7 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 - **Under the trigger.** `alignItemWithTrigger={false}` on `SelectPopup` opens the list below the trigger, as a dropdown. Use it for several picks and for selects near the bottom of a page.
 - **Multiple.** `multiple` lets people pick several options. Show them in the trigger with a function as the children of `SelectValue`.
 - **With icons.** An icon in the trigger or in each option, when it helps people tell options apart faster than words.
+- **With an avatar.** A person's avatar before the name, the same one in the trigger and in the list. A 20 px avatar has as much space on its left as above and below.
 - **With search.** A field above the options that narrows them. Use it from about ten options on, when people know the name of what they want.
 - **Grouped.** `SelectGroup` with a `SelectGroupLabel`, and a `SelectSeparator` between groups, for a list that mixes kinds of things.
 
@@ -84,7 +85,7 @@ A select should feel like a native menu. It opens where people look and closes a
     {
       name: 'Trigger',
       description:
-        '28, 32 and 36 px tall, at least 144 px wide. Below 640 px: 32, 36 and 40 px. 1 px input edge, radius lg (10 px), a soft shadow.',
+        '28, 32 and 36 px tall, at least 144 px wide. Below 640 px: 32, 36 and 40 px. 1 px input edge, radius lg (10 px), a soft shadow. 12 px before the value, 6 px before an avatar.',
     },
     {
       name: 'Popup',
@@ -309,6 +310,8 @@ It also takes `id`, `form`, `autoComplete` and `inputRef` from Base UI.
 ### SelectTrigger
 
 The button that opens the list. Renders the Base UI `Select.Trigger` on a `<button>`, with the chevrons after the children.
+
+An `Avatar` in the value moves closer to the edge by itself. Give it the class `[--avatar-size:--spacing(5)]` and no margin of its own, because the value cuts off everything that sticks out of it.
 
 <PropsTable
   rows={[
@@ -640,6 +643,12 @@ The list stays open after each pick, and the word is gone, so people can look fo
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'An avatar at the start of the trigger has the same space on its left as above and below it. It was 6 px too far in.',
+      pr: 100,
+    },
     {
       name: '22 December 2026',
       description:

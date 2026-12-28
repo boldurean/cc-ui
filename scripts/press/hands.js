@@ -5,7 +5,18 @@ const untilTrue = async (page, locator, check, value) => {
   await page.waitForFunction(check, { element, value });
 };
 
+const calmsDown = () =>
+  new Promise((done) => {
+    requestIdleCallback(() => done(), { timeout: 10_000 });
+  });
+
 export const handsOn = (page) => ({
+  comesAlive: () =>
+    page
+      .locator('html[data-alive]')
+      .waitFor({ state: 'attached', timeout: 60_000 })
+      .then(() => page.evaluate(calmsDown)),
+
   button: named(page, 'button'),
   checkbox: named(page, 'checkbox'),
   dialog: named(page, 'dialog'),
@@ -21,6 +32,11 @@ export const handsOn = (page) => ({
 
   shows: (locator) => locator.waitFor(),
   goes: (locator) => locator.waitFor({ state: 'hidden' }),
+  isInView: (selector) =>
+    page.waitForFunction((spot) => {
+      const top = document.querySelector(spot)?.getBoundingClientRect().top;
+      return top > 0 && top < innerHeight;
+    }, selector),
   count: (locator, value) =>
     page.waitForFunction(
       ({ selector, value: wanted }) => document.querySelectorAll(selector).length === wanted,
