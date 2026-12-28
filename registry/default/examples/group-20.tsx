@@ -1,6 +1,5 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -10,6 +9,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Group, GroupSeparator } from '@/registry/default/ui/group';
 import { Input } from '@/registry/default/ui/input';
 
@@ -38,11 +38,7 @@ export function Group20() {
           />
           <GroupSeparator />
           <Button className="min-w-26 sm:min-w-24" onClick={() => copy(link)} variant="outline">
-            {state === 'copied' ? (
-              <CheckIcon aria-hidden="true" />
-            ) : (
-              <CopyIcon aria-hidden="true" />
-            )}
+            <CopyStateIcon state={state} />
             {words[state]}
           </Button>
         </Group>

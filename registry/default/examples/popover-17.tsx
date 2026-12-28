@@ -1,10 +1,11 @@
 'use client';
 
-import { Building2Icon, CheckIcon, CopyIcon, LockIcon } from 'lucide-react';
+import { Building2Icon, LockIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import {
   Frame,
   FrameFooter,
@@ -59,7 +60,7 @@ const CopyLink = () => {
         onClick={() => copy(`https://${link}`)}
         variant="outline"
       >
-        {state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+        <CopyStateIcon state={state} />
         {words[state]}
       </Button>
       <output className="sr-only">{said[state]}</output>

@@ -1,9 +1,9 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import {
   DescriptionItem,
   DescriptionLabel,
@@ -34,7 +34,7 @@ const CopyButton = ({ label, value }: { label: string; value: string }) => {
       size="icon-sm"
       variant="ghost"
     >
-      {state === 'copied' ? <CheckIcon className="text-success-foreground" /> : <CopyIcon />}
+      <CopyStateIcon state={state} />
     </Button>
   );
 };

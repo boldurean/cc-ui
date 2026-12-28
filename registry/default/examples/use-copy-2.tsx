@@ -1,8 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
 const servers = [
@@ -37,7 +37,7 @@ export function UseCopy2() {
                 size="icon"
                 variant="ghost"
               >
-                {serial === copied ? <CheckIcon /> : <CopyIcon />}
+                <CopyStateIcon state={serial === copied ? 'copied' : 'idle'} />
               </Button>
             </li>
           ))}

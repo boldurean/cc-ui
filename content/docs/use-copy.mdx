@@ -9,7 +9,7 @@ People copy numbers, links and codes all day, to put them into a mail or another
 
 ## Best practices
 
-**Show it where people pressed.** A tick in place of the icon is enough. It goes away after two seconds, and the button is ready again.
+**Show it where people pressed.** A tick in place of the icon is enough. It goes away after two seconds, and the button is ready again. Another press starts the two seconds anew.
 
 **Keep the label.** When Copy turns into Copied, the button changes its width and the things beside it jump. Swap the icon, or give the button room for both words.
 
@@ -25,11 +25,11 @@ People copy numbers, links and codes all day, to put them into a mail or another
 
 ## Installation
 
-<Install item="use-copy" />
+<Install item="use-copy" dependencies={['cn', 'lucide-react']} />
 
 ## Usage
 
-<Snippet name="use-copy-usage" title="copy-link.tsx" highlight={[4, 7, 9]} />
+<Snippet name="use-copy-usage" title="copy-link.tsx" highlight={[5, 8, 11]} />
 
 A picture goes in as a `ClipboardItem`. Give it the promise, not the finished file, or Safari refuses.
 
@@ -68,6 +68,20 @@ A picture goes in as a `ClipboardItem`. Give it the promise, not the finished fi
       name: 'state',
       type: "'idle' | 'copied' | 'failed'",
       description: 'Failed means that the browser did not allow it, or that there is no clipboard.',
+    },
+  ]}
+/>
+
+### CopyStateIcon
+
+It comes with the hook. The icon to copy gives way to a tick that draws itself, or to a cross when it did not work. With reduced motion they swap at once.
+
+<PropsTable
+  rows={[
+    {
+      name: 'state',
+      type: "'idle' | 'copied' | 'failed'",
+      description: 'What useCopy gives back. In a list, copied only for the row that was pressed.',
     },
   ]}
 />

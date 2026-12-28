@@ -1,6 +1,5 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -10,6 +9,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@/registry/default/ui/tooltip';
 
 const orderNumber = 'PO-48213';
@@ -39,11 +39,7 @@ const CopyNumber = () => {
             />
           }
         >
-          {state === 'copied' ? (
-            <CheckIcon aria-hidden="true" className="text-success-foreground" />
-          ) : (
-            <CopyIcon aria-hidden="true" />
-          )}
+          <CopyStateIcon state={state} />
         </TooltipTrigger>
         <TooltipPopup>{tips[state]}</TooltipPopup>
       </Tooltip>

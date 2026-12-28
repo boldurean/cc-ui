@@ -2,7 +2,7 @@ import { Suspense, use, useState } from 'react';
 import site from '@/registry/site.json';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { Step, Steps } from '@/components/docs/kit/steps';
-import { loadItemSource } from '@/components/docs/kit/sources';
+import { loadItemSources } from '@/components/docs/kit/sources';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 
 const managers = ['pnpm', 'npm', 'bun', 'yarn'] as const;
@@ -46,10 +46,10 @@ const ManagerTabs = ({ value, onChange }: ManagerTabsProps) => (
   </Tabs>
 );
 
-const SourceBlock = ({ item }: { item: string }) => {
-  const { code, title } = use(loadItemSource(item));
-  return <CodeBlock title={title} code={code} />;
-};
+const SourceBlocks = ({ item }: { item: string }) =>
+  use(loadItemSources(item)).map(({ code, title }) => (
+    <CodeBlock key={title} title={title} code={code} />
+  ));
 
 type InstallProps = { item: string; dependencies?: readonly string[] };
 
@@ -80,7 +80,7 @@ export const Install = ({ item, dependencies = [] }: InstallProps) => {
           ) : null}
           <Step title="Copy the source into your project.">
             <Suspense>
-              <SourceBlock item={item} />
+              <SourceBlocks item={item} />
             </Suspense>
           </Step>
           <Step title="Update the import paths to match your project." />

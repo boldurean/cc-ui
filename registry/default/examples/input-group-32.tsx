@@ -1,8 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 
@@ -25,11 +25,7 @@ export function InputGroup32() {
             size="icon-xs"
             variant="ghost"
           >
-            {state === 'copied' ? (
-              <CheckIcon aria-hidden="true" />
-            ) : (
-              <CopyIcon aria-hidden="true" />
-            )}
+            <CopyStateIcon state={state} />
           </Button>
         </InputGroupAddon>
       </InputGroup>

@@ -4,6 +4,7 @@ import { BugIcon } from 'lucide-react';
 import { type ReactNode, type RefObject, use, useEffect, useRef, useState } from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
 import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
+import { nameUnder } from '@/components/docs/tree';
 import { cn } from 'cn';
 import { absoluteUrl } from '@/lib/meta';
 import { preloadDrawing } from '@/drawings/load';
@@ -75,7 +76,7 @@ export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
             </>
           ) : null}
           <BreadcrumbItem className="min-w-0">
-            <BreadcrumbPage className="truncate">{title}</BreadcrumbPage>
+            <BreadcrumbPage className="truncate">{nameUnder(section, title)}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { findNeighbour, type Item, type Root } from 'fumadocs-core/page-tree';
 import type { ReactNode } from 'react';
-import { sectionOf } from '@/components/docs/tree';
+import { nameUnder, sectionOf } from '@/components/docs/tree';
 import { cn } from 'cn';
 
 const ring =
@@ -39,7 +39,7 @@ const UpNext = ({ item, section }: { item: Item; section?: ReactNode }) => (
         {section ? <> · {section}</> : null}
       </span>
       <span className="truncate text-[17px] leading-[22px] font-medium text-docs-ink">
-        {item.name}
+        {nameUnder(section, item.name)}
       </span>
     </span>
     {icon('M4 10h12M11 5l5 5-5 5', 'size-5 text-docs-ink')}

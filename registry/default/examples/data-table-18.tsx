@@ -1,9 +1,9 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { columnsFor, useDataTable } from '@/registry/default/lib/data-table';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import {
   DataTable,
   DataTableCount,
@@ -60,13 +60,7 @@ export function DataTable18() {
         <DataTableTitle>Office switch</DataTableTitle>
         <DataTableFilter column="room" />
         <DataTableFilter column="device" />
-        <Button
-          icon={
-            shown === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />
-          }
-          onClick={() => copy(text)}
-          variant="outline"
-        >
+        <Button icon={<CopyStateIcon state={shown} />} onClick={() => copy(text)} variant="outline">
           <span aria-live="polite">{words[shown]}</span>
         </Button>
       </DataTableTools>

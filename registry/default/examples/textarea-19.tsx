@@ -1,10 +1,10 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 import { Textarea } from '@/registry/default/ui/textarea';
 
@@ -19,7 +19,7 @@ const CopyNote = () => {
   return (
     <Button
       className="min-w-26 sm:min-w-23"
-      icon={state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+      icon={<CopyStateIcon state={state} />}
       onClick={() => copy(note)}
       variant="outline"
     >

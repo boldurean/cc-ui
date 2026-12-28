@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckIcon, CopyIcon, RefreshCwIcon } from 'lucide-react';
+import { RefreshCwIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
@@ -12,6 +12,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { PasswordField } from '@/registry/default/ui/password-field';
@@ -46,7 +47,7 @@ const CopyButton = ({ password }: { password: string }) => {
   return (
     <Button
       className="flex-1"
-      icon={shown === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+      icon={<CopyStateIcon state={shown} />}
       onClick={() => copy(password)}
       type="button"
       variant="outline"

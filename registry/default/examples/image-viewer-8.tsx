@@ -1,8 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import {
   ImageViewer,
   ImageViewerFooter,
@@ -39,13 +39,7 @@ export function ImageViewer8() {
           <ImageViewerPlace>{words[state]}</ImageViewerPlace>
           <ImageViewerZoom />
           <Button
-            icon={
-              state === 'copied' ? (
-                <CheckIcon aria-hidden="true" />
-              ) : (
-                <CopyIcon aria-hidden="true" />
-              )
-            }
+            icon={<CopyStateIcon state={state} />}
             onClick={() => copy(serial)}
             variant="outline"
           >

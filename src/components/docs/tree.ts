@@ -1,5 +1,6 @@
 import type * as PageTree from 'fumadocs-core/page-tree';
 import type { ReactNode } from 'react';
+import { nodeText } from '@/components/docs/kit/node-text';
 
 const containsPage = (node: PageTree.Node, url: string): boolean => {
   if (node.type === 'page') return node.url === url;
@@ -41,6 +42,15 @@ const withPage = (groups: NavGroup[], page: PageTree.Item): NavGroup[] => {
 const keyOf = (node: PageTree.Separator | PageTree.Folder, index: number) =>
   node.$id ?? `${node.type}-${index}`;
 
+export const nameUnder = (section: ReactNode, name: ReactNode) =>
+  nodeText(name) === nodeText(section) ? 'Overview' : name;
+
+const withOwnNames = ({ label, pages, ...group }: NavGroup): NavGroup => ({
+  ...group,
+  label,
+  pages: pages.map((page) => ({ ...page, name: nameUnder(label, page.name) })),
+});
+
 export const groupsOf = (nodes: PageTree.Node[]): NavGroup[] =>
   nodes
     .reduce<NavGroup[]>((groups, node, index) => {
@@ -49,4 +59,5 @@ export const groupsOf = (nodes: PageTree.Node[]): NavGroup[] =>
         return [...groups, { key: keyOf(node, index), label: node.name, pages: [] }];
       return [...groups, { key: keyOf(node, index), label: node.name, pages: pagesOf([node]) }];
     }, [])
-    .filter((group) => group.pages.length > 0);
+    .filter((group) => group.pages.length > 0)
+    .map(withOwnNames);

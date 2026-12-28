@@ -1,6 +1,5 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
@@ -12,6 +11,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@/registry/default/ui/tooltip';
@@ -51,11 +51,7 @@ const CopyButton = () => {
           closeOnClick={false}
           render={<Button aria-label={copyWords} onClick={copy} size="icon-xs" variant="ghost" />}
         >
-          {answer === 'copied' ? (
-            <CheckIcon aria-hidden="true" className="text-success-foreground" />
-          ) : (
-            <CopyIcon aria-hidden="true" />
-          )}
+          <CopyStateIcon state={answer ?? 'idle'} />
         </TooltipTrigger>
         <TooltipPopup>{answer === null ? copyWords : answers[answer].tip}</TooltipPopup>
       </Tooltip>

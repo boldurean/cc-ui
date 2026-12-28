@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckIcon, CopyIcon, LockIcon } from 'lucide-react';
+import { LockIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Badge } from '@/registry/default/ui/badge';
@@ -14,6 +14,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 
 const orderNumber = 'PO-48213';
@@ -39,7 +40,7 @@ const CopyNumber = () => {
         size="icon-xs"
         variant="ghost"
       >
-        {state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+        <CopyStateIcon state={state} />
       </Button>
       <output className="sr-only">{said[state]}</output>
     </>

@@ -1,9 +1,10 @@
 'use client';
 
-import { ArchiveIcon, ArrowUpRightIcon, CheckIcon, CopyIcon } from 'lucide-react';
+import { ArchiveIcon, ArrowUpRightIcon } from 'lucide-react';
 import { type ReactElement, type ReactNode, useState } from 'react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button, buttonVariants } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { Meter, MeterIndicator, MeterTrack } from '@/registry/default/ui/meter';
 import {
@@ -74,11 +75,7 @@ const RackActions = ({ id, isCopied, isBack, onCopy, onArchive }: RackActionsPro
       closeOnClick={false}
       name={isCopied ? 'Copied' : 'Copy the name'}
     >
-      {isCopied ? (
-        <CheckIcon aria-hidden="true" className="text-success-foreground" />
-      ) : (
-        <CopyIcon aria-hidden="true" />
-      )}
+      <CopyStateIcon state={isCopied ? 'copied' : 'idle'} />
     </IconAction>
     <IconAction
       button={

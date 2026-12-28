@@ -1,9 +1,10 @@
 'use client';
 
-import { CheckIcon, CopyIcon, MailIcon } from 'lucide-react';
+import { MailIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/registry/default/ui/otp-field';
 
@@ -33,9 +34,7 @@ const NewEmail = () => {
       </div>
       <Button
         className="min-w-24 sm:min-w-22"
-        icon={
-          state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />
-        }
+        icon={<CopyStateIcon state={state} />}
         onClick={() => copy(sentCode)}
         size="sm"
         variant="outline"

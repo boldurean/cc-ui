@@ -19,15 +19,21 @@ export const toInstallCode = (code: string) =>
     .replaceAll('@/registry/default/hooks/', '@/hooks/')
     .replaceAll("'/pictures/", `'${site.url}/pictures/`);
 
-const root = '/registry/default/';
-const placesOf = (item: string) => [`ui/${item}.tsx`, `hooks/${item}.ts`, `lib/${item}.ts`];
+type ItemFile = { path: string };
 
-export const loadItemSource = once(async (item) => {
-  const place = placesOf(item).find((path) => `${root}${path}` in itemSources) ?? '';
-  return {
-    code: toInstallCode((await itemSources[`${root}${place}`]?.()) ?? ''),
-    title: place.replace(/^ui\//, 'components/ui/'),
-  };
+const itemFiles = import.meta.glob<ItemFile[]>('/registry/items/*.json', { import: 'files' });
+
+const installedPath = (path: string) =>
+  path.replace('registry/default/', '').replace(/^ui\//, 'components/ui/');
+
+export const loadItemSources = once(async (item) => {
+  const files = (await itemFiles[`/registry/items/${item}.json`]?.()) ?? [];
+  return Promise.all(
+    files.map(async ({ path }) => ({
+      code: toInstallCode((await itemSources[`/${path}`]?.()) ?? ''),
+      title: installedPath(path),
+    }))
+  );
 });
 
 export const snippetSource = (name: string) => snippetSources[`/src/snippets/${name}.tsx`];

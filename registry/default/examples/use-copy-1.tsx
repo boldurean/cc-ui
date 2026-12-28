@@ -1,8 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 
 const orderNumber = 'PO-48213';
 
@@ -18,9 +18,7 @@ export function UseCopy1() {
   return (
     <div className="flex flex-col items-center gap-2">
       <Button
-        icon={
-          state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />
-        }
+        icon={<CopyStateIcon state={state} />}
         onClick={() => copy(orderNumber)}
         variant="outline"
       >

@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckIcon, ChevronRightIcon, CopyIcon, TriangleAlertIcon } from 'lucide-react';
+import { ChevronRightIcon, TriangleAlertIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
@@ -9,6 +9,7 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/registry/default/ui/collapsible';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Spinner } from '@/registry/default/ui/spinner';
 
 const events = [
@@ -43,7 +44,7 @@ const CopyButton = () => {
   const { copy, state } = useCopy();
   return (
     <Button
-      icon={state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+      icon={<CopyStateIcon state={state} />}
       onClick={() => copy(report)}
       size="sm"
       variant="ghost"

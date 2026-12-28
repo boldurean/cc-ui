@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckIcon, CopyIcon, PrinterIcon } from 'lucide-react';
+import { PrinterIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
@@ -12,6 +12,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 import { Input } from '@/registry/default/ui/input';
 import { PasswordField } from '@/registry/default/ui/password-field';
@@ -35,11 +36,7 @@ const CopyButton = ({ name, value }: { name: string; value: string }) => {
         size="icon"
         variant="outline"
       >
-        {state === 'copied' ? (
-          <CheckIcon aria-hidden="true" className="text-success-foreground" />
-        ) : (
-          <CopyIcon aria-hidden="true" />
-        )}
+        <CopyStateIcon state={state} />
       </Button>
       <span aria-live="polite" className="sr-only">
         {said[state]}
