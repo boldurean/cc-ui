@@ -46,11 +46,9 @@ const firstMine: PageRow[] = [
   { name: 'Patch cable, 3 m', Icon: PackageIcon },
 ];
 
-// A row is 32 px tall and 2 px away from the next one.
 const rowStep = 34;
 const keySteps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -68,7 +66,6 @@ const moveRow = (rows: PageRow[], from: number, to: number) =>
 
 const toTarget = ({ from, by }: Drag) => from + Math.round(by / rowStep);
 
-// The held row follows the pointer, the rows it passes step aside.
 const toShift = (index: number, drag: Drag | null) => {
   if (!drag) return 0;
   if (index === drag.from) return drag.by;
@@ -77,7 +74,6 @@ const toShift = (index: number, drag: Drag | null) => {
   return 0;
 };
 
-// Rows glide only during a drag. On the drop they already stand in their new place.
 const toRowClass = (index: number, drag: Drag | null) => {
   if (!drag) return undefined;
   if (index === drag.from) return 'z-10';
@@ -123,7 +119,6 @@ const Grip = ({ name, index, last, drag, onDrag, onMove }: GripProps) => {
     event.preventDefault();
     const grip = event.currentTarget;
     flushSync(() => onMove(index, clamp(index + step, 0, last)));
-    // A row that changes its place in the list loses the focus.
     grip.focus();
   };
 

@@ -46,7 +46,6 @@ const pages = [...adminPages, ...orderPages, stock];
 
 const addressOf = (title: string) => `#${title.toLowerCase().replaceAll(' ', '-')}`;
 
-// A page that stays closed is no link, so nobody presses it for nothing. The line says who can.
 const LockedPage = ({ title, note }: Page) => (
   <div className="flex items-center gap-3 px-3 py-2 text-base text-muted-foreground sm:text-sm">
     <span className="flex-1">
@@ -121,7 +120,6 @@ const phoneSections = [
   { name: 'More', links: [...orderPages, stock] },
 ];
 
-// On a phone one button holds every link of the bar.
 const PhoneMenu = ({ current, onGo }: LinksProps) => {
   const [open, setOpen] = useState(false);
   const go = (title: string) => {

@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react", "import", "jsx-a11y", "oxc"],
-  "jsPlugins": ["./registry/default/lint/cc-ui.mjs"],
+  "jsPlugins": ["./registry/default/lint/cc-ui.mjs", "./scripts/lint/house-rules.js"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -58,6 +58,7 @@
     "import/no-named-as-default": "off",
     "import/no-named-as-default-member": "off",
     "import/no-unassigned-import": "off",
+    "house/no-comments": "warn",
     "cc-ui/one-main-button": "error",
     "cc-ui/overlay-title": "error",
     "cc-ui/icon-button-name": "error",

@@ -21,7 +21,6 @@ import {
 
 const loaded = 6;
 
-// Two pallets stand side by side, and the truck fills up from the cab to the door.
 const places = Array.from({ length: 16 }, (_, place) => ({
   place,
   x: 42 + Math.floor(place / 2) * 30,

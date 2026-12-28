@@ -79,7 +79,6 @@ const team = [
   },
 ];
 
-// Stays in place and casts a soft shade once the hours go under it.
 const firstColumn =
   'sticky start-0 z-10 flex w-(--names) shrink-0 items-center gap-2 bg-background ps-4 after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:bg-linear-to-r after:from-foreground/8 after:to-transparent after:opacity-0 after:transition-opacity in-data-overflow-x-start:after:opacity-100';
 
@@ -150,7 +149,6 @@ export function ScrollArea9() {
   const viewport = useRef<HTMLDivElement>(null);
   const names = useRef<HTMLDivElement>(null);
 
-  // Opens with the present time in view, a little before the middle.
   useEffect(() => {
     const lane = (viewport.current?.clientWidth ?? 0) - (names.current?.offsetWidth ?? 0);
     viewport.current?.scrollTo({ left: placeOf(now) - lane * 0.4 });
@@ -163,7 +161,6 @@ export function ScrollArea9() {
         <p className="text-muted-foreground text-sm">Tue, 15 December</p>
       </FrameHeader>
       <FramePanel className="p-0">
-        {/* Only the far side fades, so the names stay sharp. */}
         <ScrollArea
           className="rounded-[calc(var(--radius-xl)-1px)]"
           overscrollContain

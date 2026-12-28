@@ -36,7 +36,6 @@ type WayProps = {
   Icon: LucideIcon;
   count: number;
   total: number;
-  // Takes the place of the percent. A way with a word does not run, so it turns gray.
   word?: string;
 };
 

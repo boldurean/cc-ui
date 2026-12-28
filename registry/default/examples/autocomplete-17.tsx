@@ -54,7 +54,6 @@ export function Autocomplete17() {
   const supplier = suppliers.find(({ name }) => name === text);
   const looking = supplier === undefined && searched !== text;
 
-  // Stands in for a slow search. Every new letter starts it again.
   useEffect(() => {
     const id = window.setTimeout(() => setSearched(text), 2000);
     return () => window.clearTimeout(id);

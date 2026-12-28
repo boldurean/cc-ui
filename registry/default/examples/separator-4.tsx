@@ -21,7 +21,6 @@ const factsOf = (state: State) => [
   { name: 'Delivery', value: states[state].day },
 ];
 
-// In a narrow place the facts stand under each other, so the lines between them go.
 const Facts = ({ state }: { state: State }) => (
   <dl className="flex gap-3 @max-sm:flex-col @max-sm:gap-1 text-sm leading-5">
     {factsOf(state).map(({ name, value }) => (

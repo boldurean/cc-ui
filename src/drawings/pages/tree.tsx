@@ -8,7 +8,6 @@ import {
   ServerIcon,
 } from 'lucide-react';
 
-// A press on Rack A4: its arrow turns, two servers come out of it, and the rows below make room.
 const loop = 7;
 const press = 2;
 const end = 5.6;

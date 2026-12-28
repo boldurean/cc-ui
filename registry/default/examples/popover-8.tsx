@@ -71,7 +71,6 @@ const StockForm = ({ part: { short, stock }, draft, onDraftChange, onSave }: Sto
 
 const PartRow = ({ part, onSave }: EditProps) => {
   const [open, setOpen] = useState(false);
-  // Lives outside the popup, so only Cancel forgets the number, never a stray press.
   const [draft, setDraft] = useState<number | null>(part.stock);
   const save = (stock: number) => {
     onSave(stock);

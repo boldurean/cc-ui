@@ -62,7 +62,6 @@ export function Kbd7() {
     setHere(place);
     setOpen(false);
   };
-  // The second key lands here too: events inside the popover reach the panel around its trigger.
   const handleKeyDown = ({ altKey, ctrlKey, key, metaKey }: KeyboardEvent) => {
     if (altKey || ctrlKey || metaKey) return;
     const letter = key.toUpperCase();

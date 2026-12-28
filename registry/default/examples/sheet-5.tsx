@@ -171,7 +171,6 @@ const totalOf = ({ lines, supplier }: Order) =>
 
 type OrderHeaderProps = { id: string; place: number; onMove: (step: number) => void };
 
-// The header is as tall as the close button, so the title, the arrows and the cross share a line.
 const OrderHeader = ({ id, place, onMove }: OrderHeaderProps) => (
   <SheetHeader className="flex-row items-center gap-0 pt-2 pe-12">
     <SheetTitle className="me-auto">{id}</SheetTitle>
@@ -298,7 +297,6 @@ export function Sheet5() {
           <OrderLines order={order} />
           <OrderSums order={order} />
         </SheetPanel>
-        {/* The two buttons stay and only change their words, so the focus stays on them. */}
         <SheetFooter className="sm:*:flex-1">
           <Button onClick={() => say(answer ? undefined : 'Declined')} variant="outline">
             {answer ? 'Undo' : 'Say no'}

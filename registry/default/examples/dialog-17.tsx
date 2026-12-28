@@ -87,7 +87,6 @@ export const Dialog17 = () => {
             </InputGroup>
           </Field>
         </DialogHeader>
-        {/* The rows reach almost to the edge, so their boxes line up with the title. */}
         <DialogPanel className="px-3 pb-3">
           <CheckboxGroup
             aria-label="Parts"

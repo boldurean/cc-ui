@@ -14,7 +14,6 @@ import {
 import { Chart } from '@/registry/default/ui/charts';
 
 const span = 5;
-// The first, the highest, the lowest and the last price of each day.
 const prices = [
   [58, 61.1, 55.7, 60.9],
   [60.9, 62.9, 59.2, 59.4],
@@ -45,7 +44,6 @@ const days = prices.map((price, index) => ({
   mean: meanOf(prices.slice(Math.max(0, index - span + 1), index + 1).map(({ last }) => last)),
 }));
 
-// A price that went up is a hollow box, so nobody has to tell green from orange.
 const rises = ({ first, last }: (typeof days)[number]) => last >= first;
 const colorOf = (price: (typeof days)[number]) =>
   rises(price) ? 'var(--chart-teal)' : 'var(--chart-orange)';

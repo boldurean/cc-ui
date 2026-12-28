@@ -52,7 +52,6 @@ const groupFor = (query: string, seen: Seen[]): Group =>
         items: devices.filter(({ tag, kind }) => `${tag} ${kind}`.toLowerCase().includes(query)),
       };
 
-// Nothing stays picked in a search, so the icon takes the place of the tick.
 const DeviceItem = ({ device, when }: { device: Device; when?: string }) => {
   const Icon = when === undefined ? icons[device.kind] : ClockIcon;
 

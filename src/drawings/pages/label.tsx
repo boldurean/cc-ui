@@ -1,7 +1,6 @@
 import { makeDrawing, Measure, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Check, Tap, Text } from '@/drawings/ui';
 
-// The whole label is the target: a press on the words ticks the box.
 const loop = 6.4;
 const real = { box: 16, gap: 8, text: 56.5, height: 20 };
 const width = real.box + real.gap + real.text;

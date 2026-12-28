@@ -14,7 +14,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Textarea } from '@/registry/default/ui/textarea';
 
-// Each photo is a small drawing: the pale shapes first, then the darker ones, then thin lines.
 const photos = [
   {
     name: 'Crushed corner',

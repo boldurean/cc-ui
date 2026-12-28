@@ -25,7 +25,6 @@ const total = lines.reduce((sum, line) => sum + line.pieces * line.price, 0);
 const euros = (amount: number) =>
   `€${amount.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-// A press while the order is on its way changes nothing.
 const steps = {
   draft: { note: `${pieces} pieces`, action: 'Send order', next: 'sending' },
   sending: { note: `${pieces} pieces`, action: 'Send order', next: 'sending' },

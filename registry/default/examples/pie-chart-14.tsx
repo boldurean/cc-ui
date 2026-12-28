@@ -28,7 +28,6 @@ const dialOf = (speed: number) =>
         radiusRatio: 1,
         scales: { angle: null, radius: null },
         marks: [
-          // The way stays, only the speed moves on it.
           radialArc(pie([{ id: 'way', share: limit }], { value: 'share', ...turn }), {
             ...ring,
             fill: 'var(--muted)',
@@ -78,7 +77,6 @@ export function PieChart14() {
         <CardDescription>Second floor, just now</CardDescription>
       </CardHeader>
       <CardPanel className="relative">
-        {/* The empty lower part of the circle is cut off. */}
         <div className="mx-auto h-28 w-43 overflow-hidden">
           <Chart
             ariaLabel={`${speed} of ${limit.toLocaleString('en')} megabits per second`}

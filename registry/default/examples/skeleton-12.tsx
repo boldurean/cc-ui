@@ -52,7 +52,6 @@ const people = {
   },
 };
 
-// The day in December when an answer is due.
 type Ticket = {
   id: string;
   title: string;
@@ -175,7 +174,6 @@ const ViewPicker = ({ view, onPick }: { view: View; onPick: (view: View) => void
   </SegmentedControl>
 );
 
-// The widths stand on the head, so the columns stay where they are when the words come.
 const TicketHead = ({ down, onSort }: { down: boolean; onSort: () => void }) => (
   <TableHeader>
     <TableRow>
@@ -195,7 +193,6 @@ const TicketHead = ({ down, onSort }: { down: boolean; onSort: () => void }) => 
 export function Skeleton12() {
   const [view, setView] = useState<View>('waiting');
   const [down, setDown] = useState(false);
-  // The bars stay until the first press, so there is time to look at them.
   const [step, setStep] = useState<Step>('held');
   const loaded = step === 'here';
   const { tickets, note } = views[view];

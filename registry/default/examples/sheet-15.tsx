@@ -20,7 +20,6 @@ import {
   SheetTrigger,
 } from '@/registry/default/ui/sheet';
 
-// Two parts are counted already, and one SSD is not where it should be.
 const shelf = [
   { id: 'patch', name: 'Patch cable, 3 m', listed: 340, counted: 340 },
   { id: 'fiber', name: 'Fiber cable, 3 m', listed: 96, counted: 96 },
@@ -164,7 +163,6 @@ const ShelfCount = ({ count, onChange, onFinish }: ShelfCountProps) => {
 
 export function Sheet15() {
   const [open, setOpen] = useState(false);
-  // Lives outside the popup, so people can close the sheet halfway and go on later.
   const [count, setCount] = useState(firstCount);
   const handleOpenChange = (next: boolean) => {
     setOpen(next);

@@ -2,7 +2,6 @@ import { LinkIcon, MailIcon } from 'lucide-react';
 import { across, makeDrawing, moves, opacity } from '@/drawings/kit';
 import { Backdrop, Btn, Icon, Label, Rule, Tap, Text, Window } from '@/drawings/ui';
 
-// A panel from the edge of the screen, and a swipe sends it back.
 const loop = 6.6;
 
 export const { Hero, Compact } = makeDrawing({

@@ -53,7 +53,6 @@ export function PieChart8() {
         </CardAction>
       </CardHeader>
       <CardPanel className="relative">
-        {/* The empty lower half of the circle is cut off. */}
         <div className="h-34 overflow-hidden">
           <Chart
             ariaLabel={`Rack RK-04 uses ${used} of ${limit} kilowatts`}

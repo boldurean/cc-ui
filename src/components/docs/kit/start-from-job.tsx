@@ -17,15 +17,11 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 import { CheckIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
 
-// People pick what they need to do, and see the part that does it, the reasons, and the command that
-// adds it. A row of jobs where there is room, a select where there is not.
-
 const Command = ({ slug }: { slug: string }) => {
   const command = addCommand('npm', slug);
   return (
     <div className="mt-auto flex items-center gap-1 rounded-lg bg-muted ps-3 pe-1">
       <code className="wrap-anywhere min-w-0 flex-1 bg-transparent! py-2.5 font-mono text-foreground! text-xs leading-5">
-        {/* The address stays in one piece, and goes to a line of its own when it has to. */}
         {command.slice(0, command.lastIndexOf(' '))}{' '}
         <span className="inline-block">{command.slice(command.lastIndexOf(' ') + 1)}</span>
       </code>
@@ -53,7 +49,6 @@ const Answer = ({ job, component, reasons, not }: Job) => {
   const slug = slugOf(component);
 
   return (
-    // All answers lie in one place, so the page below never moves when people pick another job.
     <TabsPanel
       className="col-start-1 row-start-1 flex min-w-0 flex-col overflow-hidden rounded-xl bg-background shadow-[0_1px_3px_--theme(--color-black/8%)] focus-visible:ring-2 focus-visible:ring-ring data-ending-style:invisible data-ending-style:flex data-hidden:invisible dark:shadow-[0_0_0_1px_var(--border)]"
       keepMounted

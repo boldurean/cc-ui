@@ -82,7 +82,6 @@ export function EmptyMedia({
   );
 }
 
-// Pass a heading to render, such as <h2 />, so screen readers can find the empty state.
 export function EmptyTitle({
   className,
   render,

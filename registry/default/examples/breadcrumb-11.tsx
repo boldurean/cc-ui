@@ -41,7 +41,6 @@ const facts = {
   Invoice: { Number: 'INV-3120', Total: total, 'Pay by': '14 January 2027' },
 };
 
-// These pages are outside of this piece, so a press stays here.
 const stay = (event: MouseEvent) => event.preventDefault();
 
 const FoldedStep = () => (
@@ -188,7 +187,6 @@ export function Breadcrumb11() {
     Invoice: '80 rail kits, 1U from Hartmann',
   };
 
-  // The button goes away with the page, so the focus moves to the title.
   const openInvoice = () => {
     setPage('Invoice');
     title.current?.focus({ preventScroll: true });

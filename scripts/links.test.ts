@@ -7,7 +7,6 @@ const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter(
 );
 const pages = new Set(files.map((file) => file.replace(/(\/?index)?\.mdx$/, '')));
 
-// Markdown links and href props that point to a page of the docs, without their anchor.
 const linksIn = (text: string) =>
   [...text.matchAll(/(?:\]\(|href=")\/docs\/([^)"#?]*)/g)].map(([, page = '']) =>
     page.replace(/\/$/, '')

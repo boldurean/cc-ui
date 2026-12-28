@@ -18,7 +18,6 @@ const Line = ({ className }: { className: string }) => (
   <div className={`h-2 rounded-full ${className}`} />
 );
 
-// The page behind the toast is only a drawing, so screen readers skip it.
 const PageDrawing = () => (
   <div aria-hidden="true" className="flex h-full flex-col">
     <div className="flex h-11 shrink-0 items-center gap-2.5 border-b px-4">
@@ -90,7 +89,6 @@ export function Progress12() {
           Copying, 35%
         </Button>
       ) : (
-        // The keyboard follows only after a press. The first paint never takes it.
         <CopyToast autoFocus={view === 'open'} onHide={() => setView('small')} />
       )}
     </div>

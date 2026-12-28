@@ -1,10 +1,3 @@
-// The picture people see when somebody shares a link. A component shows its stamp among others, every
-// other page the mark of the site. Run `pnpm link-pictures` after a new component. It writes site.png,
-// and one PNG for each page with scenes, into the folder `pictures` names in registry/site.json. The
-// ones that are there already stay as they are, or a new stamp would change the wall on all of them.
-//
-// Teams and others keep a picture for days, even when the query of its address changes. So a new look
-// needs a new folder: raise the number in registry/site.json and in public/_redirects.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';

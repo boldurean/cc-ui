@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 
-// In the order they came in.
 const parts = [
   { name: 'Power cable set', stock: 40 },
   { name: 'Patch cable, 3 m', stock: 340 },
@@ -46,7 +45,6 @@ export function ToggleGroup11() {
         </p>
         <ToggleGroup
           aria-label="Sort by stock"
-          // A second press on an arrow gives an empty list, so the rows go back to their first order.
           onValueChange={(next) => setPicked(next as Order[])}
           size="sm"
           value={picked}

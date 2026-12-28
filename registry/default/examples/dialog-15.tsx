@@ -67,7 +67,6 @@ const Row = ({ option, children }: { option: Option; children: ReactNode }) => (
   </Label>
 );
 
-// A closed section still shows its answer, so people check the whole list without opening it.
 const Section = ({ id, title, first, options }: Choice) => {
   const [picked, setPicked] = useState(first);
   const answer = options.find((option) => option.id === picked)?.name;

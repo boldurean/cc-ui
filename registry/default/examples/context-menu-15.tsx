@@ -73,7 +73,6 @@ const step = 100;
 type Act = 'add' | 'copy' | 'history' | 'zero';
 type ActionsProps = { part: Part; onAct: (act: Act) => void };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const CellActions = ({ part, onAct }: ActionsProps) => (
   <>
     <ContextMenuItem onClick={() => onAct('add')}>Add {step}</ContextMenuItem>
@@ -106,7 +105,6 @@ const PartRow = ({ part, isPicked, onAct, onPick }: PartRowProps) => {
         <p className="font-medium leading-5">{part.name}</p>
         <p className="text-muted-foreground text-xs leading-4">{part.id}</p>
       </TableCell>
-      {/* A right click picks the cell too, so the menu and the footer speak of the same one. */}
       <ContextMenu onOpenChange={(open) => (open ? onPick() : undefined)}>
         <ContextMenuTrigger className="select-none py-0 pe-0 text-right" render={<TableCell />}>
           <button
@@ -131,7 +129,6 @@ const PartRow = ({ part, isPicked, onAct, onPick }: PartRowProps) => {
   );
 };
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const PickedCell = ({ part, onAct }: ActionsProps) => (
   <FrameFooter className="flex items-center justify-between gap-4 ps-4 pe-1 pt-2 pb-1">
     <p className="text-muted-foreground text-sm tabular-nums">

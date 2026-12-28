@@ -33,7 +33,6 @@ export function Autocomplete13() {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const selectedItem = formData.get('item');
-    // Base UI extracts the 'label' property from objects, so we need to find the corresponding value
     const itemValue = items.find((item) => item.label === selectedItem)?.value || selectedItem;
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));

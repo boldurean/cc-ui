@@ -17,10 +17,7 @@ type ShellProps = { tree: PageTree.Root; children: ReactNode };
 
 const rootApi = getRouteApi('__root__');
 
-// The docs are built from our own Sidebar, inset variant (owner, 10 December 2026): the page is a
-// card on the sidebar ground. The card keeps our radius ladder: rounded-3xl around an 8 px pad.
 export const DocsShell = ({ tree, children }: ShellProps) => {
-  // The scenes of a component belong to its page in the menu.
   const path = useLocation({
     select: ({ pathname }) => pathname.replace(/\/$/, '').replace('/docs/scenes/', '/docs/'),
   });

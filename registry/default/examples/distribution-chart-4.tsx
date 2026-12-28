@@ -8,7 +8,6 @@ const minutes = {
   Phone: [1, 2, 2, 3, 4, 5, 6, 8, 11, 14, 18, 26],
   Mail: [6, 11, 16, 19, 24, 28, 33, 37, 41, 46, 52, 58],
 };
-// The line runs flat until the next ticket, then goes up.
 const steps = Object.entries(minutes).flatMap(([way, values]) =>
   [0, ...new Set(values)].map((wait) => ({
     id: `${way} ${wait}`,

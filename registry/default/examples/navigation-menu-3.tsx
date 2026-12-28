@@ -44,8 +44,6 @@ const audiences = [
   },
 ];
 
-// The second level stays in the same panel: a vertical list on the left and its own viewport on
-// the right, with no popup of its own.
 export const NavigationMenu3 = () => (
   <NavigationMenu>
     <NavigationMenuList>

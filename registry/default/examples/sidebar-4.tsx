@@ -38,7 +38,6 @@ const pages = [
   { name: 'Server room', Icon: ThermometerIcon },
 ];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,

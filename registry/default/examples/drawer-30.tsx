@@ -16,23 +16,18 @@ import {
   DrawerTrigger,
 } from '@/registry/default/ui/drawer';
 
-// As tall as the header and the footer together, so the panel between them starts out closed.
 const peek = '14rem';
 
 const safe = { from: 18, to: 27 };
 
-// In °C, one every two hours, from yesterday 10:30 until now.
 const readings = [23.6, 24.6, 25.4, 25, 24.2, 23.2, 22.6, 22.1, 21.8, 21.7, 22.2, 23, 24];
 const now = readings.at(-1) ?? safe.from;
 
 const steps = readings.length - 1;
 const degrees = safe.to - safe.from;
 
-// How far below the upper limit the line runs. Before the first reading and after the last one it
-// goes on flat.
 const depthAt = (index: number) => safe.to - (readings.at(Math.max(index, 0)) ?? now);
 
-// A soft curve through all readings. Each handle follows the readings on both sides of it.
 const curve = readings
   .slice(1)
   .map((_, index) => {
@@ -48,7 +43,6 @@ const alarm = 26;
 
 type RoomProps = { warned: boolean };
 
-// The line stretches with the drawer. The dot is a plain element, so it stays round.
 const Curve = ({ warned }: RoomProps) => (
   <div className="relative h-full flex-1 rounded-md bg-muted">
     <svg
@@ -137,7 +131,6 @@ const RoomHeader = ({ expanded, onToggle }: RoomHeaderProps) => {
           Safe
         </Badge>
       </div>
-      {/* The same as a pull on the bar, for a keyboard or a mouse. */}
       <Button
         aria-expanded={expanded}
         aria-label={expanded ? 'Show less' : 'Show more'}
@@ -169,7 +162,6 @@ export function Drawer30() {
       <DrawerPopup className="sm:mx-auto sm:max-w-90" showBar variant="inset">
         <RoomHeader expanded={expanded} onToggle={() => setExpanded(!expanded)} />
         <DrawerPanel className="flex flex-col gap-4">
-          {/* Empty room at the top, so nothing of the chart looks out while the drawer is low. */}
           <div className="pt-3">
             <p className="sr-only">
               Since yesterday, 10:30, the room was between 22 and 25 °C warm

@@ -46,7 +46,6 @@ const pages = [
   { name: 'People', Icon: UsersIcon },
 ];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -144,7 +143,6 @@ export function Sidebar6() {
 
   return (
     <SidebarContext.Provider value={ownState}>
-      {/* The ink of the current page is set again here, so it follows when only this window is dark. */}
       <div
         className={`@container w-full max-w-md [--sidebar-accent-foreground:var(--foreground)] ${dark ? 'dark' : ''}`}
       >

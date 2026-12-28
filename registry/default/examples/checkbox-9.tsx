@@ -30,7 +30,6 @@ export function Checkbox9() {
           {same && <p className="pt-1 leading-5">4 Dock Lane, Dublin</p>}
         </div>
         <Collapsible open={!same}>
-          {/* Closed fields stay in the page, so a typed address is not lost. */}
           <CollapsiblePanel className="-mx-1 -mb-1" keepMounted>
             <div className="flex flex-col gap-3 px-1 pt-4 pb-1">
               {fields.map(({ name, label, example }) => (

@@ -42,7 +42,6 @@ const marks = {
   ),
 };
 
-// A fast answer goes straight to Saved, so the dots never blink.
 const markOf = (state: State, showDots: boolean) => {
   if (showDots) return marks.saving;
   return state === 'saving' ? null : marks[state];
@@ -75,7 +74,6 @@ const Amount = ({ name, value, quiet, onChange }: AmountProps) => (
   </Menu>
 );
 
-// Every row saves on its own, so two can be on their way at once.
 const PartRow = ({ name, pieces, state }: Part) => {
   const [row, setRow] = useState({ pieces, state });
   const showDots = useLoaderVisible(row.state === 'saving');

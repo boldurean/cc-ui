@@ -2,7 +2,6 @@ import { hidden, makeDrawing, shown } from '@/drawings/kit';
 import { flowBetween, type Point } from '@/drawings/shapes';
 import { Label, Quiet } from '@/drawings/ui';
 
-// One switch stops, and everything that hangs on it stops too.
 const loop = 7.5;
 const from = 2.4;
 const to = 6.6;

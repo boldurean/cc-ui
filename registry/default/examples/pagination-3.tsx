@@ -59,7 +59,6 @@ const rowsOfRound = (round: number) =>
     return { row, name, id, shelf: `${shelfAt(row)}${place}`, stock: left, price };
   });
 
-// Stands in for your server, which sends only the rows of one page.
 const stock = Array.from({ length: Math.ceil(total / parts.length) }, (_, round) => round)
   .flatMap(rowsOfRound)
   .slice(0, total);
@@ -164,7 +163,6 @@ export function Pagination3() {
   const [first, setFirst] = useState(5);
   const rows = stock.slice(first, first + size);
 
-  // The first row in view stays in view when the pages get longer or shorter.
   const resize = (next: number) => {
     setSize(next);
     setFirst(Math.floor(first / next) * next);

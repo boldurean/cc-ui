@@ -18,7 +18,6 @@ const devices = [
   { device: 'FW-100', units: 1 },
 ];
 
-// One list per rack: how many of each device, in the order of the devices above.
 const hall = {
   A: [
     [5, 5, 2, 2],
@@ -77,7 +76,6 @@ const racks = Object.entries(hall).flatMap(([row, places]) =>
   places.map((counts, place) => toRack(`${row}${place + 1}`, counts))
 );
 
-// All racks share one card, so it slides along when the pointer moves to the next rack.
 const rackCard = PreviewCardCreateHandle<Rack>();
 
 const toWords = (used: number) => `${used} of ${rackUnits} units used`;

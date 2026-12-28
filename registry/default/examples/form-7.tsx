@@ -77,7 +77,6 @@ const CountField = ({ counted, known, onChange }: CountFieldProps) => (
   </Field>
 );
 
-// One reason is always chosen, so these are radios that look like buttons.
 const ReasonField = () => (
   <Fieldset className="flex min-w-0 flex-col gap-2">
     <FieldsetLegend className="font-medium text-sm leading-4">What happened</FieldsetLegend>
@@ -107,7 +106,6 @@ export function Form7() {
   const [counted, setCounted] = useState<number | null>(92);
   const [saved, setSaved] = useState(false);
 
-  // After a save the system knows the new number, so nothing differs anymore.
   const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (counted === null) return;

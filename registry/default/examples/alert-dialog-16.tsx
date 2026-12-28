@@ -20,7 +20,6 @@ export function AlertDialog16() {
       <AlertDialogPopup className="sm:max-w-96">
         <AlertDialogHeader>
           <AlertDialogTitle>Move 12 tickets to the trash?</AlertDialogTitle>
-          {/* The date is part of the description, so screen readers say it before people answer. */}
           <AlertDialogDescription>
             All from Cork, closed more than 90 days ago.
             <span className="mt-4 flex items-center gap-2 text-foreground max-sm:justify-center">

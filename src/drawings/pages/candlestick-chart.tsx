@@ -2,7 +2,6 @@ import { makeDrawing, opacity } from '@/drawings/kit';
 import { lineThrough, type Point } from '@/drawings/shapes';
 import { Label, Quiet, Rule } from '@/drawings/ui';
 
-// One day, twice: as the way the price went, and as one candle. Four places are the same in both.
 const loop = 9;
 const day: Point[] = [
   [8, 98],

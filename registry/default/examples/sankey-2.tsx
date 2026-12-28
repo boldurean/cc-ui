@@ -33,11 +33,9 @@ const moves = [
 ];
 const places = [...new Set(moves.flatMap(({ from, to }) => [from, to]))];
 const nodes = places.map((id) => ({ id }));
-// Only the tickets nobody has solved yet stand out.
 const colorOf = (id: string) =>
   id === 'Still open' ? 'var(--chart-orange)' : 'var(--chart-petrol)';
 
-// In a narrow place there is room for the names only. The tooltip still says the numbers.
 const definition = defineChart(
   ({ width }) => ({
     marks: [

@@ -21,7 +21,6 @@ type PlaceName = (typeof path)[number];
 type Block = { name: string; label?: string; style?: CSSProperties };
 type Place = { note: string; facts: Record<string, string>; plan: string; blocks: Block[] };
 
-// The highest unit of each device and its height in units. Unit 1 is at the bottom.
 const devices = [
   { top: 42, units: 1 },
   { top: 41, units: 1 },
@@ -168,7 +167,6 @@ const NextBlock = ({ block, onOpen }: { block: Block; onOpen: () => void }) => (
   </Tooltip>
 );
 
-// One drawing per level. The blue block is the way back down.
 const Plan = ({ here, onGo }: PlaceProps) => {
   const { plan, blocks } = places[here];
   const next = path.at(path.indexOf(here) + 1);
@@ -211,7 +209,6 @@ export function Breadcrumb9() {
   const title = useRef<HTMLParagraphElement>(null);
   const { note, facts } = places[here];
 
-  // The pressed step is gone on the next page, so the focus moves to the title.
   const goTo = (name: PlaceName) => {
     setHere(name);
     title.current?.focus({ preventScroll: true });

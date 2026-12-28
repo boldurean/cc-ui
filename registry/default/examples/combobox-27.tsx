@@ -27,7 +27,6 @@ type Order = {
   tone: keyof typeof tones;
 };
 
-// What is still on its way comes first.
 const orders: Order[] = [
   {
     id: 'PO-48207',
@@ -143,7 +142,6 @@ type SearchProps = { order: Order | null; onOpen: (order: Order | null) => void 
 
 const OrderSearch = ({ order, onOpen }: SearchProps) => {
   const [text, setText] = useState('');
-  // The number of the open order stands in the field. It is not a search.
   const query = text === order?.id ? '' : text.trim();
 
   return (

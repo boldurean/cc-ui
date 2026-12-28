@@ -29,14 +29,12 @@ const CopyButton = () => {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  // Opens by hand, so a quick press and a finger see the answer too.
   const copy = async () => {
     await navigator.clipboard.writeText(orderNumber);
     setCopied(true);
     setOpen(true);
   };
 
-  // The words go back only when the tooltip is gone, so they never change while it fades.
   const resetWhenClosed = (isOpen: boolean) => {
     if (!isOpen) setCopied(false);
   };

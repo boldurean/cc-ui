@@ -24,7 +24,6 @@ const icon = (children: ReactNode) => (
   </svg>
 );
 
-// Owner's pick, 10 December 2026 (Paper "Theme switch · R1" A): three icons, System first.
 const choices: { value: Theme; label: string; glyph: ReactNode }[] = [
   {
     value: 'system',
@@ -53,9 +52,6 @@ const choices: { value: Theme; label: string; glyph: ReactNode }[] = [
   },
 ];
 
-// System, Light or Dark. The thumb moves at once and stays: the cookie and the page data catch up in
-// the background. With useOptimistic it fell back to the old theme for a moment, between the end of
-// the save and the new page data. If the save fails, the thumb returns to the saved theme.
 export const ThemeSwitch = () => {
   const { theme } = rootApi.useLoaderData();
   const [chosen, setChosen] = useState<Theme>();

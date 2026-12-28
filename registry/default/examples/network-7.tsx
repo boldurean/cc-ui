@@ -20,7 +20,6 @@ const offices = [
   { name: 'Cork', x: 0, y: 2.8, side: 20 },
 ];
 
-// The width of a line is the traffic on it, in Gbit/s.
 const lines = [
   { from: 'Dublin', to: 'Leeds', traffic: 5 },
   { from: 'Leeds', to: 'Bristol', traffic: 3 },

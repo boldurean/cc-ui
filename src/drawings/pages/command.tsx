@@ -12,9 +12,6 @@ import type { ReactNode } from 'react';
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Icon, Quiet, Rule, Text, Typed } from '@/drawings/ui';
 
-// The palette at its real measures: a gray window with an 8 px inset, the field as a white plate, 40
-// px items and a white strip of key hints along the bottom. The list changes under the highlight,
-// and the highlight stays on the first match, so Enter runs it.
 const loop = 6.8;
 const size = { w: 340, h: 224, r: 22 };
 const firstRow = 92;

@@ -81,7 +81,6 @@ const StepLink = ({ children, onGo }: StepLinkProps) => (
 
 type PageProps = { order: Order; page: View['page']; onGo: (page: View['page']) => void };
 
-// The badge stands next to the number, outside of BreadcrumbPage, so the name stays the name.
 const OrderSteps = ({ order, page, onGo }: PageProps) => (
   <>
     <BreadcrumbItem>
@@ -220,7 +219,6 @@ export function Breadcrumb10() {
     edit: { title: 'Edit', note: `${order.id}, ${order.what}` },
   }[page];
 
-  // The pressed link is gone on the next page, so the focus moves to the title.
   const show = (view: View) => {
     setView(view);
     title.current?.focus({ preventScroll: true });

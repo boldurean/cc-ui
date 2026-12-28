@@ -38,7 +38,6 @@ const firstFiles: AttachedFile[] = [{ name: 'port-12.jpg', megabytes: 1.2 }];
 const firstText =
   'It was the cable. The new one is in, and port 12 has been back on since 10:20. Serial of the switch: SN-7731-0219';
 
-// What the scanner reads, one label after the other.
 const serials = ['SN-7731-0219', 'SN-7731-0224', 'SN-7731-0230'];
 
 const answers = [
@@ -47,14 +46,12 @@ const answers = [
   { name: 'Part on order', text: 'We wait for a part. It comes on Thursday.' },
 ];
 
-// Puts words where the caret was, with a space in front when a word ends there.
 const insert = ({ text, caret }: Draft, words: string): Draft => {
   const before = text.slice(0, caret);
   const start = `${before}${/\S$/.test(before) ? ' ' : ''}${words}`;
   return { text: `${start}${text.slice(caret)}`, caret: start.length };
 };
 
-// A file with a name that is already in the list stays out, so names can be keys.
 const addNew = (files: AttachedFile[], more: AttachedFile[]) => [
   ...files,
   ...more.filter(({ name }) => files.every((file) => file.name !== name)),
@@ -129,7 +126,6 @@ const AnswerMenu = ({ onInsert }: InsertProps) => (
   </Menu>
 );
 
-// On a narrow card the saved answers wait here.
 const MoreMenu = ({ onInsert }: InsertProps) => (
   <Menu>
     <Tool
@@ -180,7 +176,6 @@ const splitAtSerials = (text: string) => {
     .filter(({ part }) => part !== '');
 };
 
-// The same words in the same place behind the field. Only the wash under a serial number shows.
 const SerialWash = ({ text }: { text: string }) => (
   <div aria-hidden="true" className="whitespace-pre-wrap wrap-break-word px-2 text-transparent">
     {splitAtSerials(text).map(({ part, start }) =>
@@ -243,7 +238,6 @@ export function Toolbar13() {
   const attach = ({ target }: ChangeEvent<HTMLInputElement>) =>
     setFiles(addNew(files, [...(target.files ?? [])].map(toAttached)));
 
-  // The button goes away with its file, so the focus moves to the list.
   const remove = (file: AttachedFile) => {
     setFiles(files.filter((one) => one !== file));
     list.current?.focus();
@@ -266,7 +260,6 @@ export function Toolbar13() {
           onChange={(change) => setDraft((current) => ({ ...current, ...change }))}
           text={draft.text}
         />
-        {/* A new field for every list, so a file that was taken off can be picked again. */}
         <input
           aria-label="Attach a file"
           hidden

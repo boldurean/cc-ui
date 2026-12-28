@@ -64,7 +64,6 @@ const Person = ({ id }: { id: PersonId }) => {
   );
 };
 
-// The help sits next to the label, not inside it, so a press on it does not move to the field.
 const Help = ({ name, text }: { name: string; text: string }) => (
   <Popover>
     <PopoverTrigger

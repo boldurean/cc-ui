@@ -59,7 +59,6 @@ export function PaginationLink({
             size,
             variant: isActive ? 'outline' : 'ghost',
           }),
-          // Pages may stand 2 px apart and the focus ring is 3 px wide, so the ring goes on top.
           'focus-visible:z-10',
           className
         ),

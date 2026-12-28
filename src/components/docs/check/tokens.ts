@@ -1,6 +1,3 @@
-// Colors for code that changes with every key, such as the example that types and the field people
-// paste into. Shiki reads code better, and takes too long to do it on every key.
-
 export type Kind = 'plain' | 'tag' | 'attribute' | 'string' | 'keyword' | 'comment';
 export type Token = { at: number; kind: Kind; text: string };
 
@@ -19,7 +16,6 @@ const anyShape = new RegExp(shapes.map(([kind, shape]) => `(?<${kind}>${shape})`
 const kindOf = (groups: Partial<Record<string, string>> = {}): Kind =>
   shapes.map(([kind]) => kind).find((kind) => groups[kind] !== undefined) ?? 'plain';
 
-/** The pieces of one line of code, each with where it starts. Together they are the whole line. */
 export const tokensOf = (line: string): readonly Token[] => {
   const found = [...line.matchAll(anyShape)].map((match) => ({
     at: match.index,

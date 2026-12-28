@@ -2,7 +2,6 @@ import { ListFilterIcon } from 'lucide-react';
 import { makeDrawing, Note, pressed, shown, type Stop } from '@/drawings/kit';
 import { Box, Btn, Check, Icon, Label, Tap, Text } from '@/drawings/ui';
 
-// Every motion has a job: the panel grows out of its button, so people see where it came from.
 const loop = 6.4;
 const origin = '46px 36px';
 const grown: Stop[] = [

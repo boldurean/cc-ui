@@ -7,7 +7,6 @@ import { source } from '@/lib/source';
 const days = lastChanges(changes.all);
 const newest = Object.values(days).toSorted().at(-1);
 
-// The scenes of a component change together with its guide, and the changelog with every page.
 const changedOn = (slugs: readonly string[]) =>
   slugs.at(-1) === 'changelog' ? newest : days[slugs.at(-1) ?? 'index'];
 

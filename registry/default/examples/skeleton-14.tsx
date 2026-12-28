@@ -55,7 +55,6 @@ const StateBadge = ({ state }: Pick<Delivery, 'state'>) => (
   <Badge variant={states[state].tone}>{states[state].name}</Badge>
 );
 
-// Only the state is asked again. The widths are fixed, so a badge moves nothing when it comes.
 const DeliveryRow = ({ delivery, here }: { delivery: Delivery; here: boolean }) => (
   <TableRow className="h-11">
     <TableCell className="whitespace-normal font-medium leading-4.5">{delivery.part}</TableCell>
@@ -85,12 +84,10 @@ const DeliveryHead = () => (
 );
 
 export function Skeleton14() {
-  // One state is here already. The others wait for a press, so there is time to look.
   const [arrived, setArrived] = useState(1);
   const [asking, setAsking] = useState(false);
   const total = deliveries.length;
 
-  // The states come one by one, as each supplier answers.
   useEffect(() => {
     if (!asking) return undefined;
     const answer = window.setTimeout(() => {

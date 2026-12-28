@@ -62,8 +62,6 @@ export function CommandDialogViewport({
   );
 }
 
-// People open the palette with a shortcut, many times a day, so it stands there at once. The
-// transition only moves it back when another dialog opens on top.
 export function CommandDialogPopup({
   className,
   children,
@@ -250,7 +248,6 @@ export function CommandFooter({
     <div
       className={cn(
         'flex h-11 shrink-0 items-center justify-between gap-3 border-t bg-background px-3 text-muted-foreground text-xs dark:bg-muted',
-        // In the window it fills the bottom edge, so its middle is the real middle.
         'in-data-[slot=command-dialog-popup]:-mx-2 in-data-[slot=command-dialog-popup]:-mb-2 in-data-[slot=command-dialog-popup]:rounded-b-[calc(var(--radius-3xl)-1px)] in-data-[slot=command-dialog-popup]:px-5',
         className
       )}

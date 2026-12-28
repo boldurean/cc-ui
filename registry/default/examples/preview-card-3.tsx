@@ -34,7 +34,6 @@ export const PreviewCard3 = () => {
   const [triggerId, setTriggerId] = useState<string | null>(null);
   const part = findPart(triggerId);
 
-  // Keep the last trigger while the card closes, so its facts stay during the fade.
   const handleOpenChange = (
     nextOpen: boolean,
     eventDetails: PreviewCardPrimitive.Root.ChangeEventDetails

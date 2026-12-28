@@ -57,7 +57,6 @@ const Fact = ({ name, children }: { name: string; children: string }) => (
 
 export const Dialog18 = () => {
   const [open, setOpen] = useState(false);
-  // One number holds the whole split, so the two fields and the slider can never disagree.
   const [leeds, setLeeds] = useState(80);
   const bristol = total - leeds;
 

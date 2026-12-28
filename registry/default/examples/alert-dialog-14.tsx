@@ -35,7 +35,6 @@ const Rack = () => (
   </div>
 );
 
-// The line under the box is always there, so the buttons stay in place when the message comes.
 const ServiceDesk = () => (
   <Field className="gap-1 px-6 pt-4 pb-2" name="told">
     <FieldLabel className="font-normal">

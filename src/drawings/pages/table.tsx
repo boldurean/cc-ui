@@ -1,7 +1,6 @@
 import { hidden, makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Quiet, Rule, Text } from '@/drawings/ui';
 
-// Numbers end on one edge, so units, tens and cents line up and people compare them at a glance.
 const loop = 7;
 const rows = [
   ['Rack', '€1,250.00'],

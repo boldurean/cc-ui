@@ -73,7 +73,6 @@ const firstDoors: Door[] = [
   { id: 3, hall: 'Hall 2', side: 'end', visit: null },
 ];
 
-// The clock in this scene stands at 14:20.
 const lockTime = (minutes: number) => `14:${20 + minutes}`;
 
 const summaryOf = (doors: Door[]) => {
@@ -192,7 +191,6 @@ const OpenDoor = ({ door, visit, onChange }: OpenDoorProps) => (
 
 const DoorPopover = ({ door, onChange }: DoorProps) => {
   const { id, visit } = door;
-  // Lives outside the popup, so a stray press never resets the choices.
   const [draft, setDraft] = useState<Visit>({ person: 'anton', minutes: 5 });
   const Icon = visit === null ? LockIcon : LockOpenIcon;
 

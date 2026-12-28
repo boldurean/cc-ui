@@ -111,7 +111,6 @@ export function InputGroup26() {
   const problem = problemWith(text);
   const wrong = checked && problem !== null;
 
-  // Red comes only after people leave the field, and goes as soon as the rack is right.
   const type = (next: string) => {
     const rack = next.toUpperCase().replace(/\s/g, '');
     setText(rack);

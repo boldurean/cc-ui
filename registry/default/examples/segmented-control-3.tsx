@@ -47,7 +47,6 @@ const UnitControl = ({ unit, onChange }: { unit: Unit; onChange: (unit: Unit) =>
 );
 
 export function SegmentedControl3() {
-  // The weight stays in kilos, so going back and forth never rounds it away.
   const [kilos, setKilos] = useState<number | null>(480);
   const [unit, setUnit] = useState<Unit>('kg');
   const tooHeavy = (kilos ?? 0) > liftLimit;

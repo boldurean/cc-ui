@@ -11,7 +11,6 @@ import {
   PopoverTrigger,
 } from '@/registry/default/ui/popover';
 
-// The handle links a trigger to a popover that lives elsewhere in the tree.
 const notificationsPopover = PopoverCreateHandle();
 
 export const Popover5 = () => (

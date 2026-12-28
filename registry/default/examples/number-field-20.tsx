@@ -21,7 +21,6 @@ import {
   NumberFieldInput,
 } from '@/registry/default/ui/number-field';
 
-// The server goes in at the bottom of the free place, so what is left stays in one piece.
 const freePlace = { lowest: 17, units: 6 };
 const smallest = 1;
 
@@ -47,7 +46,6 @@ const rackWith = (height: number): Slot[] => {
   return slots.filter(({ units }) => units > 0);
 };
 
-// One unit is 24 px with the gap below it, so the rack keeps its height whatever goes in.
 const Rack = ({ height }: { height: number }) => (
   <ul
     aria-label="Rack A1"

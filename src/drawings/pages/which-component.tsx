@@ -1,7 +1,6 @@
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Btn, Check, Text } from '@/drawings/ui';
 
-// The same setting twice: it applies at once, or it waits for a button. The job picks the part.
 const loop = 8;
 
 export const { Hero, Compact } = makeDrawing({

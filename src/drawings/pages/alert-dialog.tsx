@@ -1,7 +1,6 @@
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Backdrop, Btn, Framed, Label, Quiet, Rule, Tap, Text, Window } from '@/drawings/ui';
 
-// It asks before the action happens. Only the answer writes the parts off.
 const loop = 7;
 
 export const { Hero, Compact } = makeDrawing({

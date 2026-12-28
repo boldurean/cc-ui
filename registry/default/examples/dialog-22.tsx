@@ -199,7 +199,6 @@ const sections = {
 
 type Section = keyof typeof sections;
 
-// The gray of the frame goes on behind the list, so the sheet next to it stays white.
 const SectionList = () => (
   <div className="sm:w-43 sm:shrink-0 sm:p-1">
     <p className="px-6 pt-4 pb-2 font-medium text-sm sm:px-3 sm:pt-5 sm:pb-3.5">Settings</p>
@@ -261,7 +260,6 @@ const SettingsForm = ({ settings, onChange, onDrop, onSave }: SettingsFormProps)
 
 export function Dialog22() {
   const [saved, setSaved] = useState(firstSettings);
-  // The draft lives outside the popup, so it is still there after a press outside.
   const [draft, setDraft] = useState(saved);
 
   return (

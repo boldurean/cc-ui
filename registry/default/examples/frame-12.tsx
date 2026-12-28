@@ -32,7 +32,6 @@ const toOrderFile = (file: File): OrderFile => ({
   kilobytes: Math.ceil(file.size / 1000),
 });
 
-// A file with a name that is already in the list stays out, so names can be keys.
 const addNew = (files: OrderFile[], more: OrderFile[]) => [
   ...files,
   ...more.filter(({ name }) => files.every((file) => file.name !== name)),

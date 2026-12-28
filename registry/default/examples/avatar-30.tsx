@@ -6,7 +6,6 @@ import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { RadioGroupPrimitive, RadioPrimitive } from '@/registry/default/ui/radio-group';
 
-// The spot and the way are in pixels of the map, which is 648 wide and 316 high.
 const people = {
   tim: {
     name: 'Tim Collins',
@@ -68,7 +67,6 @@ const Streets = ({ picked }: { picked: Id }) => (
 
 const CityMap = ({ picked }: { picked: Id }) => (
   <div className="relative h-79 overflow-hidden bg-foreground/8 @max-xl:h-62">
-    {/* On a narrow screen the map slides, so the people and the hall stay in view. */}
     <div className="absolute top-0 left-0 h-79 w-162 @max-xl:-top-13.5 @max-xl:left-[calc(50%-411px)]">
       <Streets picked={picked} />
       <span

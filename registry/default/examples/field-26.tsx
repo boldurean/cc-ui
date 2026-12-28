@@ -28,7 +28,6 @@ const problemOf = (value: unknown) => (Array.isArray(value) && value.length > 0 
 const hintFor = (count: number, saved: boolean) =>
   count === 0 ? rule : `${saved ? 'Saved, ' : ''}${count} of ${people.length} people can approve`;
 
-// The whole row is the label. Only the edge of the group turns red, not every box in it.
 const PersonRow = ({ id, name, role }: Person) => (
   <FieldItem className="w-full border-t first:border-t-0">
     <FieldLabel className="w-full cursor-pointer gap-3 px-4 py-2.5">
@@ -65,7 +64,6 @@ export function Field26() {
             <PersonRow key={person.id} {...person} />
           ))}
         </CheckboxGroup>
-        {/* The hint and the error share one line, so the button keeps its place. */}
         <div className="flex w-full items-center justify-between gap-3">
           <div aria-live="polite">
             <FieldDescription className="data-invalid:hidden">

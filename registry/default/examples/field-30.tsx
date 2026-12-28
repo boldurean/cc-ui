@@ -7,7 +7,6 @@ import { Popover, PopoverPopup, PopoverTrigger } from '@/registry/default/ui/pop
 
 const lockedSince = 'Locked since 1 December';
 
-// A popover that looks like a tooltip, so the date opens on a touch screen too.
 const LockNote = () => (
   <Popover>
     <PopoverTrigger

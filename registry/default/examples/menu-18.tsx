@@ -111,7 +111,6 @@ export function Menu18() {
     setMessage('Not saved yet');
   };
 
-  // The next part often goes on the same shelf, so only the words about this one are cleared.
   const save = (way: Way) => {
     if (part.name.trim() === '') return setMessage('Give the part a name first');
     setMessage(`${part.name} ${results[way]}`);

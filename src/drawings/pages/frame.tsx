@@ -1,8 +1,6 @@
 import { makeDrawing, Note, opacity, shown } from '@/drawings/kit';
 import { Box, Quiet, Text } from '@/drawings/ui';
 
-// A section set apart on a tinted ground: the panels belong together, the words about them sit
-// outside.
 const loop = 7;
 const settings = ['Order updates', 'Weekly summary'];
 

@@ -23,7 +23,6 @@ const people = {
   },
 } as const;
 
-// A row of small plates on the front of a device, as one path.
 const plates = (count: number, step: number, top: number, width: number, height: number) =>
   Array.from(
     { length: count },
@@ -93,7 +92,6 @@ type Device = (typeof devices)[number];
 
 const changedSinceVisit = ['FW-100', 'SW-480'];
 
-// The device that is open in the list lights up in the rack.
 const Rack = ({ open }: { open: string[] }) => (
   <div
     aria-hidden="true"
@@ -157,7 +155,6 @@ const Changes = ({ changes, who, day }: Pick<Device, 'changes' | 'who' | 'day'>)
 export function Accordion17() {
   const [open, setOpen] = useState<string[]>(['FW-100']);
   const [unread, setUnread] = useState(changedSinceVisit);
-  // A section that closes has been read, so its badge goes.
   const change = (next: string[]) => {
     setUnread(unread.filter((model) => !open.includes(model)));
     setOpen(next);

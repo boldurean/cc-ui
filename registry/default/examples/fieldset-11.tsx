@@ -21,7 +21,6 @@ type Size = keyof typeof servers;
 const sizes = Object.keys(servers) as Size[];
 const euros = (amount: number) => `€${amount.toLocaleString('en')}`;
 
-// Four units of a rack. The server takes the lowest ones.
 const Units = ({ size }: { size: Size }) => (
   <span
     aria-hidden="true"
@@ -39,7 +38,6 @@ const Units = ({ size }: { size: Size }) => (
   </span>
 );
 
-// On a phone the tiles stand under each other, with everything in one row.
 const SizeTile = ({ size }: { size: Size }) => {
   const { kind, price } = servers[size];
 

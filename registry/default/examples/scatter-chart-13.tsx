@@ -34,7 +34,6 @@ const memories = [
 ];
 
 const middleOf = (values: number[]) => values.toSorted((a, b) => a - b).at(values.length / 2) ?? 0;
-// Dots with the same number would hide each other, so each one moves a little to the side.
 const sideOf = (index: number) => (((index * 5) % 11) - 5) * 0.05;
 
 const starts = memories.flatMap(({ memory, seconds }, place) =>

@@ -17,7 +17,6 @@ import {
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 
-// The open tickets each person has besides this one.
 const people = {
   michael: {
     name: 'Michael Lever',

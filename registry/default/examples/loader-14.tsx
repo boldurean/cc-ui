@@ -67,7 +67,6 @@ const Results = () => (
 
 export function Loader14() {
   const [text, setText] = useState('SR-4');
-  // The list still shows the answer to the letters typed before.
   const [asked, setAsked] = useState('SR-');
   const waiting = text !== asked;
   const found = find(asked);

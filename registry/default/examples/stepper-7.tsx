@@ -33,7 +33,6 @@ type Answers = Partial<Record<Question, string>>;
 
 const all = Object.keys(questions) as Question[];
 
-// A laptop has no disks to take out, so nobody is asked about them.
 const isSkipped = (question: Question, { device }: Answers) =>
   question === 'disks' && device === 'A laptop';
 

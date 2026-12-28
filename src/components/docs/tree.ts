@@ -22,8 +22,6 @@ export const sectionOf = (
   return sectionOf(node.children, url, node.name) ?? section;
 };
 
-// The sidebar shows the tree as groups: pages above the first separator form a group with no
-// label, each separator starts a labeled group, and a folder is a group of its own pages.
 export type NavGroup = { key: string; label?: ReactNode; pages: PageTree.Item[] };
 
 const pagesOf = (nodes: PageTree.Node[]): PageTree.Item[] =>

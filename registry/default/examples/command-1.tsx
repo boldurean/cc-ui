@@ -71,7 +71,6 @@ const groupedItems: Group[] = [
   { items: commands, value: 'Commands' },
 ];
 
-// Says how many items match, for people who can't see the list. CommandEmpty speaks for none.
 const ResultCount = () => {
   const count = useAutocompleteFilteredItems<Group>().flatMap(({ items }) => items).length;
 

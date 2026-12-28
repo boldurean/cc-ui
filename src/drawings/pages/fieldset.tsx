@@ -1,7 +1,6 @@
 import { makeDrawing, Note, opacity, shown } from '@/drawings/kit';
 import { Box, Field, Label, Text } from '@/drawings/ui';
 
-// One switch for the whole group: disabling the fieldset dims every field, not the legend.
 const loop = 6.4;
 
 export const { Hero, Compact } = makeDrawing({

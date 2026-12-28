@@ -35,7 +35,6 @@ const known: Address[] = [
 
 const blank: Address = { id: '', name: '', street: '', note: '' };
 
-// The dialog stays outside the radio group, so arrow keys in its fields never move the choice.
 const addressDialog = DialogCreateHandle<Address>();
 
 const AddressTile = ({ address, picked }: { address: Address; picked: boolean }) => (

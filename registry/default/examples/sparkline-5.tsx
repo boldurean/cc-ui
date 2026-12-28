@@ -14,7 +14,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Chart } from '@/registry/default/ui/charts';
 
-// The last twelve working days.
 const days = [
   { day: 'Mon, Dec 7', tickets: 61 },
   { day: 'Tue, Dec 8', tickets: 58 },

@@ -2,7 +2,6 @@ import { CheckIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Lit, Tap, Text } from '@/drawings/ui';
 
-// A list that is always open: a press ticks another row, and nothing opens or closes.
 const loop = 6;
 const rows = ['Order number', 'Supplier', 'Due on', 'Total'];
 const top = 24;

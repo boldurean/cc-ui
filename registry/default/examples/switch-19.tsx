@@ -20,7 +20,6 @@ const today = 15;
 const wholeWeek = 'col-span-7';
 const fromToday = 'col-span-6 col-start-2';
 
-// Monday is over, so a change counts from tonight.
 const people = [
   {
     name: 'Tim Collins',
@@ -61,7 +60,6 @@ const Days = () => (
         </span>
       ))}
     </div>
-    {/* As wide as a switch, so the days stand above their nights. */}
     <span className="w-9.5 sm:w-7.5 @max-lg:hidden" />
   </div>
 );

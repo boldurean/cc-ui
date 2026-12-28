@@ -3,7 +3,6 @@ import { tooltip } from '@tanstack/charts/tooltip';
 import { waffleY } from '@tanstack/charts/waffle';
 import { Chart } from '@/registry/default/ui/charts';
 
-// One square is one laptop out of a hundred.
 const laptops = [
   { state: 'In use', share: 71 },
   { state: 'In stock', share: 16 },

@@ -40,7 +40,6 @@ const WayRow = ({ way: { name, note, password }, revealed, onReveal }: WayRowPro
 );
 
 export function PasswordField17() {
-  // One name and not a list, so a second password can't stay open.
   const [shown, setShown] = useState<Way['name'] | null>('Web page');
 
   return (

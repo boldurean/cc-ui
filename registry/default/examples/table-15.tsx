@@ -49,7 +49,6 @@ const SiteRows = ({ name, parts }: (typeof sites)[number]) => (
   </TableBody>
 );
 
-// The same 4 px that part two panels of a frame.
 const Gap = () => (
   <tbody aria-hidden="true">
     <tr className="h-1" />

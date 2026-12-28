@@ -58,7 +58,6 @@ const sites: Site[] = [
   },
 ];
 
-// One bar per hour. The last one is the hour that runs now, from 14:00.
 const hours = Array.from({ length: 24 }, (_, hour) => hour + 1);
 
 const StateBadge = ({ state, tone }: Site) => (

@@ -24,7 +24,6 @@ export function Loader8() {
   const showDots = useLoaderVisible(waiting);
   const found = find(asked);
 
-  // Asks once people stop typing, as a request to a server would.
   useEffect(() => {
     const answer = window.setTimeout(() => setAsked(word), answerTime);
     return () => window.clearTimeout(answer);

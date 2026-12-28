@@ -17,7 +17,6 @@ const disk = 960;
 const step = 20;
 const used = { data: 416, backup: 192 };
 
-// Neither side gets smaller than what is on it already.
 const smallest = Math.ceil(used.data / step) * step;
 const largest = Math.floor((disk - used.backup) / step) * step;
 const keepInside = (size: number) => Math.min(largest, Math.max(smallest, size));
@@ -50,7 +49,6 @@ const Level = ({ name, size, full }: ShareProps & { full: number }) => {
         </span>
       </div>
       <MeterTrack className="h-1.5 rounded-full">
-        {/* Follows the thumb at once, without a ride of its own. */}
         <MeterIndicator className="rounded-full bg-muted-foreground/64 transition-none" />
       </MeterTrack>
     </Meter>

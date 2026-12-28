@@ -52,7 +52,6 @@ const Shortcuts = ({ day, onPick }: DayProps) => (
   </ul>
 );
 
-// It starts from the day of the visit each time the drawer opens.
 const DayPanel = ({ day, onPick }: DayProps) => {
   const [next, setNext] = useState(day);
   const [month, setMonth] = useState(day);

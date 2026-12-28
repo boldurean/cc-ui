@@ -26,8 +26,6 @@ export function MenuTrigger({
 const viewportClassName = [
   'relative size-full max-h-(--available-height) overflow-clip p-(--viewport-padding) [--viewport-padding:--spacing(1)] not-data-transitioning:overflow-y-auto',
   '[&_[data-current],&_[data-previous]]:w-[calc(var(--popup-width)-2*var(--viewport-padding)-2px)]',
-  // The old items fade out quickly, then the new ones fade in and settle 12 px from the side the
-  // menu travels to, so the two lists never show on top of each other.
   '[&_[data-previous]]:transition-opacity [&_[data-previous]]:duration-100 [&_[data-previous]]:ease-out [&_[data-previous][data-ending-style]]:opacity-0',
   '[&_[data-current]]:translate-x-0 [&_[data-current]]:opacity-100 [&_[data-current]]:transition-[translate,opacity] [&_[data-current]]:duration-[350ms,200ms] [&_[data-current]]:delay-[0ms,80ms] [&_[data-current]]:ease-[cubic-bezier(0.22,1,0.36,1)] [&_[data-current][data-starting-style]]:opacity-0',
   "data-[activation-direction~='left']:[&_[data-current][data-starting-style]]:-translate-x-3 data-[activation-direction~='right']:[&_[data-current][data-starting-style]]:translate-x-3",
@@ -58,8 +56,6 @@ export function MenuPopup({
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        // When one menu serves several triggers, it glides to the next one and resizes over 350 ms
-        // (owner, 10 December 2026). The first open still appears at once.
         className="z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] data-instant:transition-none motion-reduce:transition-none"
         data-slot="menu-positioner"
         side={side}

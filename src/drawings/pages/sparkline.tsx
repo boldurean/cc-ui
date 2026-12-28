@@ -2,7 +2,6 @@ import { makeDrawing, shown, type Stop } from '@/drawings/kit';
 import { lineThrough, type Point } from '@/drawings/shapes';
 import { Box, Label, Quiet, Rule } from '@/drawings/ui';
 
-// Three servers in a list. New values come in on the right, and the lines move on without a stop.
 const loop = 9;
 const step = 12;
 const columns = 10;
@@ -16,7 +15,6 @@ const strokes: Record<string, string> = {
   orange: 'stroke-(--chart-orange)',
 };
 
-// The values are there twice, one after the other. After one round the picture is the same again.
 const pointsOf = (shares: readonly number[]) => {
   const low = Math.min(...shares);
   const range = Math.max(...shares) - low;

@@ -6,7 +6,6 @@ import { Button } from '@/registry/default/ui/button';
 import { Card, CardAction, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import { Loader } from '@/registry/default/ui/loader';
 
-// One bar an hour, from 15:00 yesterday to 13:00 today.
 const lastDay = [
   4, 3.8, 3.7, 3.5, 3.2, 3, 2.9, 2.7, 2.6, 2.6, 2.6, 2.6, 2.9, 3.3, 3.8, 4.3, 4.8, 5, 5.2, 5, 4.7,
   4.5, 4.3,
@@ -33,7 +32,6 @@ const barHeight = (power: number) => ({ height: `${(power / topOfChart) * 100}%`
 
 type ReadingProps = { power: number; waiting: boolean };
 
-// The last bar is a dashed outline until its number is there.
 const Chart = ({ power, waiting }: ReadingProps) => (
   <div aria-hidden="true">
     <div className="flex h-35 items-end gap-0.75 border-b">
@@ -54,7 +52,6 @@ const Chart = ({ power, waiting }: ReadingProps) => (
   </div>
 );
 
-// The strip is as wide as the number, so the unit never moves.
 const PowerNow = ({ power, waiting }: ReadingProps) => (
   <p className="flex h-10 items-center gap-3 font-bold text-3xl tabular-nums tracking-tight">
     <span className="flex w-11.25">

@@ -1,7 +1,6 @@
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Field, Quiet, Ring, Tap, Text, Typed } from '@/drawings/ui';
 
-// Text that runs over more than one line: it wraps inside the same frame.
 const loop = 8;
 const lines = [
   'Ring at gate B, then drive round to dock 4.',

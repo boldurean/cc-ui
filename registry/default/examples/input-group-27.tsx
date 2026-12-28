@@ -26,7 +26,6 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-// Times are kept as minutes after midnight.
 type Block = { name: string; start: number; end: number };
 
 const opens = 7 * 60;
@@ -44,7 +43,6 @@ const docks: Record<string, Block[]> = {
   'Dock 3': [lunch, { name: 'Taken', start: 15 * 60, end: 17 * 60 }],
 };
 
-// One digit counts as the hour only with a colon after it, so a half-typed time is not read.
 const readTime = (text: string) => {
   const [, hour, minute] = text.trim().match(/^(\d(?=:)|[01]\d|2[0-3]):?([0-5]\d)$/) ?? [];
   return hour === undefined ? null : Number(hour) * 60 + Number(minute);
@@ -130,7 +128,6 @@ const DayBar = ({ dock, start, end, wrong }: DayBarProps) => (
   </div>
 );
 
-// The group draws the border, so the trigger only keeps the line between the two parts.
 const triggerClassName =
   'order-last min-h-0 w-fit min-w-0 shrink-0 self-stretch rounded-s-none border-0 border-s bg-transparent font-medium shadow-none before:hidden sm:min-h-0 dark:bg-transparent';
 
@@ -255,7 +252,6 @@ export function InputGroup27() {
   const start = readTime(text);
   const end = (start ?? 0) + length;
   const problem = problemWith(dock, start, end);
-  // A full time that clashes is red at once, a half-typed one only after people leave the field.
   const wrong = problem !== null && (start !== null || checked);
   const span = `${writeTime(start ?? 0)} to ${writeTime(end)}`;
 

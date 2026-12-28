@@ -56,7 +56,6 @@ const dublin: Reader = { name: 'Everyone in Dublin', note: '14 people' };
 
 const readers = [michael, tim, vasilii, fergal, dublin];
 
-// A site has no initials, so it gets a pin in a square.
 const Face = ({ reader: { initials, color }, size }: { reader: Reader; size: string }) =>
   initials === undefined ? (
     <span

@@ -18,7 +18,6 @@ const parts = [
   { name: 'SSD, 960 GB', used: { 46: 6, 47: 9, 48: 4, 49: 12, 50: 7 } },
 ];
 
-// The first column takes the color of its row and casts a soft shade once the weeks go under it.
 const firstColumn =
   'sticky start-0 z-10 bg-inherit bg-clip-padding after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:bg-linear-to-r after:from-foreground/8 after:to-transparent after:opacity-0 after:transition-opacity in-data-overflow-x-start:after:opacity-100 rtl:after:bg-linear-to-l';
 
@@ -30,14 +29,12 @@ export function ScrollArea7() {
         <p className="text-muted-foreground text-sm">Dublin</p>
       </FrameHeader>
       <FramePanel className="p-0">
-        {/* Only the far side fades, so the first column stays sharp. */}
         <ScrollArea
           className="rounded-[calc(var(--radius-xl)-1px)] **:data-[slot=scroll-area-viewport]:mask-l-from-100%"
           overscrollContain
           scrollbarGutter
           scrollFade
         >
-          {/* The table brings its own scroll box, here the scroll area does that work. */}
           <Table
             aria-label="Used per week"
             className="w-max min-w-full"

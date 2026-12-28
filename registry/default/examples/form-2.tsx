@@ -7,7 +7,6 @@ import { Field, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { Form, type FormPrimitive } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
-// One schema checks the whole form. The same schema can run again on the server.
 const deliveryRequest = z.object({
   costCentre: z
     .string()
@@ -22,7 +21,6 @@ const deliveryRequest = z.object({
 
 type Errors = Record<string, string[]>;
 
-// Keeps the fields that have messages, in the shape the form takes.
 const toErrors = (fieldErrors: Record<string, string[] | undefined>): Errors =>
   Object.fromEntries(
     Object.entries(fieldErrors).flatMap(([name, messages]) =>
@@ -30,7 +28,6 @@ const toErrors = (fieldErrors: Record<string, string[] | undefined>): Errors =>
     )
   );
 
-// Stands in for a request to your server, which answers with errors by field name.
 const submitRequest = async (values: FormPrimitive.Values): Promise<Errors> => {
   await new Promise((resolve) => setTimeout(resolve, 400));
   const result = deliveryRequest.safeParse(values);

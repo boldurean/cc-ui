@@ -69,7 +69,6 @@ export function Checkbox11() {
         <Field disabled={closed} name="fix">
           <FieldLabel>What fixed it</FieldLabel>
           <Textarea onChange={(event) => setFix(event.target.value)} required value={fix} />
-          {/* The line for the message is always there, so the box below keeps its place. */}
           <div className="min-h-4">
             <FieldError>Say in a few words what fixed it</FieldError>
           </div>

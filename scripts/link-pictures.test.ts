@@ -22,13 +22,11 @@ const tilesOf = (svg: string) =>
   }));
 
 describe('the pictures for shared links', () => {
-  // A new component needs a stamp, and then `pnpm link-pictures`.
   it.each(components)('%s has a stamp and a picture', (slug) => {
     expect(stamps[slug]).toBeDefined();
     expect(existsSync(new URL(`public${site.pictures}/${slug}.png`, root))).toBe(true);
   });
 
-  // Teams and WhatsApp show only the middle.
   it('puts one stamp in Cobalt in the very middle, among many others', () => {
     const tiles = tilesOf(pictureSvg('dialog'));
     const [own, ...more] = tiles.filter(({ fill }) => fill === '#0D21A0');

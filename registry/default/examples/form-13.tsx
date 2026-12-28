@@ -59,7 +59,6 @@ const Person = ({ id }: { id: PersonId }) => (
   </span>
 );
 
-// The label keeps its place. A changed field gets a dot and the value it had before.
 const ChangeLabel = ({ was, children }: { was: ReactNode; children: ReactNode }) => (
   <div className="flex w-full items-center justify-between gap-3">
     <FieldLabel>

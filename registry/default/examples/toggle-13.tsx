@@ -10,7 +10,6 @@ import {
 } from '@/registry/default/ui/frame';
 import { Toggle } from '@/registry/default/ui/toggle';
 
-// Days of December, so the words about a late order come from one number.
 const today = 15;
 
 const orders = [

@@ -5,7 +5,6 @@ import { Button } from '@/registry/default/ui/button';
 
 const savingMs = 1600;
 
-// Press Save: the button blocks a second press, keeps its width and shows the loader in place.
 export const ButtonSaving = () => {
   const [saving, setSaving] = useState(false);
 

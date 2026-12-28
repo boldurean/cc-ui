@@ -56,7 +56,6 @@ const Message = ({ letter }: { letter: string | null }) => {
 const KeyField = ({ letter, onPick }: PickProps) => {
   const input = useRef<HTMLInputElement>(null);
   const handleKeyDown = (event: KeyboardEvent) => {
-    // The code names the key by its place, because ⌥ and L types a letter of its own.
     if (!event.altKey || !event.code.startsWith('Key')) return;
     event.preventDefault();
     onPick(event.code.slice(3));
@@ -75,7 +74,6 @@ const KeyField = ({ letter, onPick }: PickProps) => {
             <Keys letter={letter} />
           </InputGroupAddon>
         )}
-        {/* The keycaps show the value. The text behind them is for screen readers. */}
         <InputGroupInput
           autoComplete="off"
           className="*:text-transparent selection:bg-transparent selection:text-transparent"

@@ -6,31 +6,20 @@ import { EngineButton, type EngineButtonProps } from '@/registry/default/lib/eng
 import { cn } from 'cn';
 import { Loader } from '@/registry/default/ui/loader';
 
-// Radius follows our ladder at 28 px: sm and icon-sm take rounded-md (8), so corners nest. Neutral grays throughout, Navy for the darkest ink (owner, 10 December
-// 2026). The icon and label slots lay out the content, and loading shows the Paper Loader.
 export const buttonVariants = cva(
   [
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border font-medium text-base outline-none sm:text-sm',
-    // Pressing shrinks the button to 97%, so it feels pushed in. Links stay still, and so does a button
-    // that opens a popup next to itself: the popup takes its width and its place from the button, so it
-    // would open too narrow and grow. A dialog, a sheet or a drawer stands on its own and changes nothing.
     'transition-[box-shadow,scale] duration-100 ease-out motion-reduce:transition-none [-webkit-tap-highlight-color:transparent]',
     'active:not-data-disabled:not-data-loading:not-[[aria-haspopup]:not([data-slot$=dialog-trigger],[data-slot=sheet-trigger],[data-slot=drawer-trigger])]:scale-[0.97]',
     'before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]',
     'pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
-    // data-disabled is the look of a button that is off but keeps its focus, so a tooltip can say why.
     'disabled:pointer-events-none disabled:opacity-64 data-disabled:opacity-64',
-    // Loading hides the icon and label with opacity, not visibility: hidden. Opacity keeps them in
-    // the accessibility tree, so a screen reader still reads "Save, button, dimmed" while it runs.
     'data-loading:select-none data-loading:*:data-[slot=button-icon]:opacity-0 data-loading:*:data-[slot=button-label]:opacity-0',
-    // They sink away while the loader comes from above, and rise again when the work is done. New
-    // words, such as Saved, rise in their place. With reduced motion all of it only fades.
     '*:data-[slot=button-icon]:transition-[opacity,translate] *:data-[slot=button-icon]:duration-200 *:data-[slot=button-icon]:ease-[cubic-bezier(0.22,1,0.36,1)]',
     '*:data-[slot=button-label]:transition-[opacity,translate] *:data-[slot=button-label]:duration-200 *:data-[slot=button-label]:ease-[cubic-bezier(0.22,1,0.36,1)]',
     'motion-safe:data-loading:*:data-[slot=button-icon]:translate-y-2 motion-safe:data-loading:*:data-[slot=button-label]:translate-y-2',
     "[&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
-    // Icons come inside children, so the label lays them out with the button's own gap.
     '*:data-[slot=button-label]:inline-flex *:data-[slot=button-label]:items-center *:data-[slot=button-label]:gap-[inherit]',
     '*:data-[slot=button-icon]:inline-flex *:data-[slot=button-icon]:shrink-0',
   ],
@@ -95,8 +84,6 @@ export const Button = ({
     data-slot="button"
     data-variant={variant ?? 'default'}
     data-loading={loading ? '' : undefined}
-    // Only while it loads. An undefined here would wipe out what the engine says for a button that
-    // is off but keeps its focus.
     {...(loading ? { 'aria-disabled': true } : {})}
     className={cn(buttonVariants({ variant, size }), className)}
     {...props}

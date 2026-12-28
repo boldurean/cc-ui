@@ -49,7 +49,6 @@ const knownWords = ['patch cable', 'fiber cable', 'rail kit'];
 const find = (things: Thing[], query: string) =>
   things.filter(({ label }) => label.toLowerCase().includes(query.toLowerCase()));
 
-// Close means one letter is missing, as in “pach” for “patch”.
 const isClose = (word: string, query: string) => {
   const start = word.slice(0, query.length + 1);
   return [...start].some(

@@ -23,7 +23,6 @@ const network = '10.20.4.';
 const lastInUse = 17;
 const lastNumber = 254;
 
-// People may paste the whole address, the field keeps only its last number.
 const readNumber = (text: string) =>
   text.trim().replace(network, '').replace(/\D/g, '').slice(0, 3);
 
@@ -140,7 +139,6 @@ export function InputGroup31() {
   const [connected, setConnected] = useState(false);
   const problems = { name: nameProblem(values.name), number: addressProblem(values.number) };
 
-  // A message goes while people type, and comes back only when they leave the field.
   const change = (part: keyof typeof values, value: string) => {
     setValues({ ...values, [part]: value });
     setChecked({ ...checked, [part]: false });

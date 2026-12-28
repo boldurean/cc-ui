@@ -47,8 +47,6 @@ export function AccordionTrigger({
   );
 }
 
-// It cuts 4 px outside its box, so the ring of a control at its edge stays whole. While it opens and
-// closes it cuts right at the edge.
 export function AccordionPanel({
   className,
   children,

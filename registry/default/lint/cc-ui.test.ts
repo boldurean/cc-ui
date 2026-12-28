@@ -5,8 +5,6 @@ import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import plugin from '@/registry/default/lint/cc-ui.mjs';
 
-// Every case is a whole file, the way it stands in an app. `wrong` has to be caught by the rule it
-// is listed under and by no other. `right` has to pass all of them.
 const imports = `import { Alert, AlertAction } from '@/components/ui/alert';
 import { DrawerContent, DrawerTitle } from '@workspace/ui/components/drawer';
 import { FormItem, FormLabel } from '@/components/ui/form';
@@ -21,7 +19,6 @@ import { StepperPanel } from '@/components/ui/stepper';
 import { TooltipTrigger } from '@/components/ui/tooltip';
 `;
 
-// The docs show a found and a right case for every rule, under the name of the rule.
 const page = readFileSync(resolve('content/docs/lint.mdx'), 'utf8');
 const shownFor = (rule: string) => {
   const [, code = ''] =

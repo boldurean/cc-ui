@@ -1,9 +1,3 @@
-// The guidelines of CC UI as lint rules, for ESLint and Oxlint. They look at how the components are
-// used, not at their classes. Each message says what to do instead, so a person or a coding agent
-// can fix it without opening the docs. Setup: https://cc-ui.dev/docs/lint
-
-// --- Reading the code ---------------------------------------------------------------------------
-
 const isNode = (value) => typeof value?.type === 'string';
 
 const childrenOf = (node) =>
@@ -12,7 +6,6 @@ const childrenOf = (node) =>
     .flatMap(([, value]) => value)
     .filter(isNode);
 
-// Every node below this one. `enter` says whether to look inside a node.
 const below = (node, enter = () => true) =>
   childrenOf(node).flatMap((child) => [child, ...(enter(child) ? below(child, enter) : [])]);
 
@@ -26,23 +19,19 @@ const attributeOf = (element, name) =>
   attributesOf(element).find((attribute) => attribute.name.name === name);
 const hasAny = (element, names) => names.some((name) => attributeOf(element, name) !== undefined);
 
-// With {...props} on an element nobody can tell from here what it gets.
 const hasSpread = ({ openingElement }) =>
   openingElement.attributes.some(({ type }) => type === 'JSXSpreadAttribute');
 
-// The text of an attribute, or undefined when it is worked out while the app runs.
 const textOfAttribute = (attribute) => {
   const value = attribute?.value;
   const literal = value?.type === 'JSXExpressionContainer' ? value.expression : value;
   return typeof literal?.value === 'string' ? literal.value : undefined;
 };
 
-// on and on={true} switch a part on. on={isOn} may or may not.
 const isOn = (attribute) =>
   attribute !== undefined &&
   (attribute.value === null || attribute.value?.expression?.value === true);
 
-// The words inside an element, or undefined when a part of them comes from a variable.
 const wordsOf = (element) => {
   const parts = element.children.map((child) => {
     if (child.type === 'JSXText') return child.value;
@@ -58,8 +47,6 @@ const wordsOf = (element) => {
 const ancestorsOf = (node) =>
   isNode(node.parent) ? [node.parent, ...ancestorsOf(node.parent)] : [];
 
-// A button in render={<Button />} gets its name and its words from the element around it, which may
-// stand in a render of its own. This is the element with all of those around it.
 const withHosts = (element) => {
   const [container, attribute, , host] = ancestorsOf(element);
   const isRendered =
@@ -69,10 +56,6 @@ const withHosts = (element) => {
   return isRendered && isElement(host) ? [element, ...withHosts(host)] : [element];
 };
 
-// --- Our components -----------------------------------------------------------------------------
-
-// Components count as ours when they come from a file of the ui folder, under any local name. In a
-// monorepo that is ui/components. shadcn/ui gives its parts the same names, apart from the popups.
 const fromUi = /(?:^|\/)ui\/(?:components\/)?[a-z-]+(?:\.[jt]sx?)?$/;
 
 const importsOf = ({ source, specifiers }) =>
@@ -84,7 +67,6 @@ const importsOf = ({ source, specifiers }) =>
 
 const popupsOf = (names) => names.flatMap((name) => [`${name}Popup`, `${name}Content`]);
 const overlays = popupsOf(['Dialog', 'AlertDialog', 'Sheet', 'Drawer']);
-// Only one step of a stepper is open at a time, so each has a main button of its own.
 const surfaces = [
   ...overlays,
   ...popupsOf(['Popover']),
@@ -98,7 +80,6 @@ const fields = ['Input', 'Textarea', 'InputGroupInput', 'InputGroupTextarea'];
 const labels = ['Field', 'Label', 'FieldLabel', 'FormItem'];
 const names = ['aria-label', 'aria-labelledby'];
 
-// Reads the imports of a file first and hands each rule the real name of every element.
 const ruleOf = ({ page, about, message, check }) => ({
   meta: {
     type: 'suggestion',
@@ -126,15 +107,12 @@ const ruleOf = ({ page, about, message, check }) => ({
 const found = (node, data = {}) => [{ node, data }];
 const nothing = [];
 
-// --- The rules ----------------------------------------------------------------------------------
-
 const isFilled = (element) => {
   if (hasSpread(element)) return false;
   const variant = attributeOf(element, 'variant');
   return variant === undefined || ['default', 'destructive'].includes(textOfAttribute(variant));
 };
 
-// What stands behind a condition may never show together with the rest, so it does not count.
 const maybe = new Set([
   'ConditionalExpression',
   'LogicalExpression',
@@ -171,7 +149,6 @@ const overlayTitle = ruleOf({
     if (!overlays.includes(name) || hasSpread(element) || hasAny(element, names)) return nothing;
     const inside = below(element).filter(isElement);
     const title = name.replace(/Popup$|Content$/, 'Title');
-    // A component of the app may bring the title along. Nobody can tell from here.
     const isSettled = inside.some((node) => nameOf(node) === title || isOwnComponent(node, nameOf));
     const passesOn = below(element).some(
       ({ type, expression }) =>
@@ -181,8 +158,6 @@ const overlayTitle = ruleOf({
   },
 });
 
-// The elements a button hands its looks to, as in render={<a href="/orders" />}. A function or a
-// variable there may bring a name along, so those count as unsure.
 const renderedBy = (element) => {
   const render = attributeOf(element, 'render');
   const elements = render === undefined ? [] : below(render).filter(isElement);
@@ -201,7 +176,6 @@ const iconButtonName = ruleOf({
     const { elements, isUnsure } = renderedBy(element);
     const isSilent = (node) =>
       !hasSpread(node) && !hasAny(node, [...names, 'aria-hidden']) && wordsOf(node) === '';
-    // Without an icon it is a template that gets its content and its name somewhere else.
     const hasIcon = hosts.some((node) => node.children.some(isElement));
     return hasIcon && !isUnsure && [...hosts, ...elements].every(isSilent)
       ? found(element)
@@ -283,7 +257,6 @@ const tooltipOnDisabled = ruleOf({
   check: ({ element, name, nameOf }) => {
     if (name !== 'TooltipTrigger') return nothing;
     const inside = [attributeOf(element, 'render'), ...element.children].filter(Boolean);
-    // asChild is how shadcn/ui on Radix hands a trigger its button. Nothing there keeps the focus.
     const fix =
       attributeOf(element, 'asChild') === undefined
         ? 'Add focusableWhenDisabled to the button.'
@@ -310,7 +283,6 @@ const rules = {
 
 const plugin = { meta: { name: 'cc-ui', version: '1.0.0' }, rules };
 
-// For ESLint: spread it into eslint.config.mjs and every rule is on.
 export const recommended = {
   plugins: { 'cc-ui': plugin },
   rules: Object.fromEntries(Object.keys(rules).map((name) => [`cc-ui/${name}`, 'error'])),

@@ -69,7 +69,6 @@ const Letter = ({ answer: { text } }: { answer: Answer }) => (
   <div>
     <p className="font-semibold text-sm leading-4">T-2051, laptop needs a new battery</p>
     <p className="mt-1 text-muted-foreground text-xs">To Fergal Coffey, Leeds</p>
-    {/* As high as the longest answer, so the button keeps its place. */}
     <div aria-live="polite" className="mt-4 flex min-h-53 flex-col gap-3 text-sm/5.5">
       <p>Hello Fergal,</p>
       {text.map((part) => (

@@ -11,10 +11,8 @@ import { cn } from 'cn';
 type Words = string | ((data: Finding['data']) => string);
 
 export type Advice = {
-  /** What is wrong, and what to do about it, next to the line. */
   title: Words;
   fix: Words;
-  /** The guideline behind it, with a wrong and a right picture. */
   rule: string;
   why: string;
   guide: { slug: string; name: string };
@@ -22,7 +20,6 @@ export type Advice = {
   good: ReactNode;
 };
 
-/** What a screen reader says, as a small dark bubble. */
 export const Says = ({ children, className }: { children: ReactNode; className?: string }) => (
   <span
     className={cn(
@@ -43,7 +40,6 @@ const Row = ({ children }: { children: ReactNode }) => (
   <div className="flex flex-wrap justify-center gap-2">{children}</div>
 );
 
-// A window in plain shapes, where only its first line matters.
 const Window = ({ children }: { children: ReactNode }) => (
   <div className="flex w-45 flex-col gap-2 rounded-xl border bg-popover p-3.5 shadow-md/5">
     {children}

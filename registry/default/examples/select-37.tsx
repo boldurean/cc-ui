@@ -26,7 +26,6 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-// Name, part number and stock. The fullest shelf comes first.
 const stock = [
   ['Cage nuts, 100', 'CN-018', 2410],
   ['Patch cable, 3 m', 'PC-204', 340],
@@ -158,7 +157,6 @@ export function Select37() {
   const rows = stock.slice(first, first + size);
   const page = first / size + 1;
 
-  // The first part in view stays in view when the pages get longer or shorter.
   const resize = (next: number) => {
     setSize(next);
     setFirst(Math.floor(first / next) * next);
@@ -173,7 +171,6 @@ export function Select37() {
         </p>
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
-        {/* As high as 5 rows, so the footer stays in its place. A new page starts at its top. */}
         <ScrollArea className="h-63.75" key={`${first}-${size}`} scrollFade>
           <StockList rows={rows} />
         </ScrollArea>

@@ -5,7 +5,6 @@ import { isMissingFile, isNoAnswer, loadNewBuild } from '@/lib/new-build';
 import { Button, buttonVariants } from '@/registry/default/ui/button';
 import { useLoaderVisible } from '@/registry/default/ui/loader';
 
-// The screens that stand in place of a page.
 type NoticeProps = { title: string; text: string; children: ReactNode };
 
 const Notice = ({ title, text, children }: NoticeProps) => (
@@ -44,7 +43,6 @@ const DidNotLoad = () => (
   </Notice>
 );
 
-// The first try comes at once, so the words show only when it takes longer.
 const Loading = () =>
   useLoaderVisible(true) ? (
     <Notice
@@ -63,26 +61,19 @@ const NewVersion = () => {
   return <Loading />;
 };
 
-// A page that was open before a release can get an answer it does not understand, such as the name of
-// a page that is new. The server knows both, so the page people clicked on is loaded whole, once. When
-// it breaks again it is truly broken. A page that came broken from the server says so at once.
 const LoadedOnce = () => {
   const isClick = useHydrated();
-  // Asked while it draws, as the answer says what to draw. Asking twice still loads the page once.
   const [isLoading] = useState(() => isClick && loadNewBuild(window.location.href, 1));
 
   return isLoading ? <Loading /> : <DidNotLoad />;
 };
 
-/** Stands in place of a page that broke. When that comes from another release, it loads the page
- *  again. */
 export const PageError = ({ error }: ErrorComponentProps) => {
   if (isNoAnswer(error)) return <DidNotLoad />;
   if (isMissingFile(error) && navigator.onLine) return <NewVersion />;
   return <LoadedOnce />;
 };
 
-/** The same for a part that people open on the page, such as the search. The page stays. */
 export const PartError = ({ error }: ErrorComponentProps) => {
   useEffect(() => {
     if (isMissingFile(error)) loadNewBuild(window.location.href);

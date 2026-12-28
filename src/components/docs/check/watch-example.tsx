@@ -33,9 +33,6 @@ const useCalm = () =>
     () => false
   );
 
-// Starts once people see it, and runs once. They can stop it, and a press on a step shows that step
-// and stops it too. With less motion the example is mended from the start, and the steps are there
-// to press.
 const useExample = (box: RefObject<HTMLElement | null>) => {
   const isCalm = useCalm();
   const [isSeen, setSeen] = useState(false);
@@ -114,7 +111,6 @@ const ExampleBar = ({ clock, isRunning, toggle, show }: ReturnType<typeof useExa
   );
 };
 
-// The line on show, and a red dot at every fault that is still there.
 const marksAt = (step: number, isTyped: boolean): Partial<Record<number, Mark>> => {
   const current = steps[step];
   if (!current) return {};
@@ -125,7 +121,6 @@ const marksAt = (step: number, isTyped: boolean): Partial<Record<number, Mark>> 
   };
 };
 
-/** An example that mends itself, fault by fault, in the code and on the screen it draws. */
 export const WatchExample = () => {
   const box = useRef<HTMLDivElement>(null);
   const example = useExample(box);
@@ -134,7 +129,6 @@ export const WatchExample = () => {
   const progress = progressOf(clock);
   const isTyped = progress >= 1;
   const typing = step ? typedBetween(step.before, step.after, progress) : undefined;
-  // At the end the last guideline stays, so nothing below the example jumps.
   const guideline = advice[(step ?? steps.at(-1))?.rule ?? ''];
 
   return (

@@ -54,7 +54,6 @@ export function Toast8() {
       >
         Send order
       </Button>
-      {/* The line keeps its height, so nothing moves when the error comes. */}
       <p className="min-h-5 text-destructive-foreground text-sm leading-5" id={noteId}>
         {failed ? 'Not sent, Hartmann does not answer' : null}
       </p>

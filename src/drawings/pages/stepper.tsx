@@ -1,7 +1,6 @@
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Btn, Field, Framed, Label, Quiet, Tap, Text } from '@/drawings/ui';
 
-// A press on Continue: the second step gets its tick, the line fills, and the third one begins.
 const loop = 7;
 const press = 2.6;
 const end = 6.4;

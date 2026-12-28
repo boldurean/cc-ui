@@ -18,7 +18,6 @@ const speeds = { min: 20, max: 100, step: 5 };
 const speedBefore = 45;
 const warmestSafe = 27;
 
-// Faster fans bring in cooler air, and they are louder and need more power.
 const airAt = (speed: number) => 30.5 - speed / 10;
 const noiseAt = (speed: number) => 40 + speed / 5;
 const powerAt = (speed: number) => Math.round(speed * 1.5);

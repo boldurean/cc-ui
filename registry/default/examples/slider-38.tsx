@@ -14,7 +14,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Slider } from '@/registry/default/ui/slider';
 
-// Unit 1 is at the bottom of the rack.
 const devices = [
   { lowest: 1, size: 4 },
   { lowest: 5, size: 2 },
@@ -45,12 +44,10 @@ const placeFrom = (lowest: number) => {
   };
 };
 
-// The rack stands on feet of 9.5 cm, and a unit is 4.445 cm high.
 const heightOf = (unit: number) => Math.round(9.5 + (unit - 1) * 4.445);
 
 const inUnits = (count: number) => `${count} ${count === 1 ? 'unit' : 'units'}`;
 
-// Eight pixels for each unit. One of them stays free, so two devices never touch.
 const unitHeight = 8;
 
 type DeviceProps = { lowest: number; size: number; look: string };
@@ -138,7 +135,6 @@ export function Slider38() {
       </CardHeader>
       <CardPanel className="flex flex-wrap gap-5">
         <Rack lowest={lowest} place={place} />
-        {/* As tall as the units, so the thumb stays next to the server. */}
         <Slider
           className="h-84 shrink-0 self-center"
           getAriaLabel={() => 'Lowest unit of the server'}

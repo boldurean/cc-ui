@@ -29,7 +29,6 @@ const Facts = () => (
 
 type SheetProps = { page: number; writing: boolean };
 
-// The strip is 189 px wide and the sheet 221 px, so it keeps its clear space on both sides.
 const Sheet = ({ page, writing }: SheetProps) => (
   <div className="flex h-73 w-55.25 flex-col rounded-sm border bg-background shadow-md/5">
     <div className="px-5 pt-5">

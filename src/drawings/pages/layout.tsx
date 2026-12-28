@@ -1,8 +1,6 @@
 import { makeDrawing, Note, opacity, shown } from '@/drawings/kit';
 import { Label } from '@/drawings/ui';
 
-// The outer radius is the inner radius plus the padding, so the gap stays even around the corner.
-// Two corners of the same three parts, 8 px apart, drawn large.
 const loop = 7;
 const pad = 8;
 const size = { w: 84, h: 44 };

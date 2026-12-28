@@ -1,7 +1,6 @@
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Field, Text } from '@/drawings/ui';
 
-// The error joins the column at its end, so the label and the control never move.
 const loop = 6.4;
 
 export const { Hero, Compact } = makeDrawing({

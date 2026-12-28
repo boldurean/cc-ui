@@ -74,13 +74,6 @@ export function DialogPopup({
   viewportProps?: DialogPrimitive.Viewport.Props;
 }): React.ReactElement {
   const { className: viewportClassName, ...viewportRest } = viewportProps ?? {};
-  // With a footer the dialog is a white sheet in a gray frame, and the buttons stand on the frame
-  // (owner, 15 December 2026, Paper Dialog · R6 · 4c). The popup stays white and draws a 4 px ring
-  // along its edge, the footer paints the rest and rounds the sheet above it. So whatever is inside
-  // keeps the white ground. Fields get a darker edge here, or they would sink into the white. The tracks of a
-  // slider, a meter or a progress bar use the same token as a fill, so they keep the usual one.
-  // The bare variant keeps the motion, the focus and the layout, and drops the surface: no
-  // background, edge, shadow or width. Draw your own surface inside it.
   const hasSurface = variant === 'default';
 
   return (

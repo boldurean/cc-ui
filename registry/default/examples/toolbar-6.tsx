@@ -30,7 +30,6 @@ const corners = ['-start-1 -top-1', '-end-1 -top-1', '-start-1 -bottom-1', '-end
 const toggled = (list: string[], one: string) =>
   list.includes(one) ? list.filter((other) => other !== one) : [...list, one];
 
-// What a press on a place does to the plan, one way per tool.
 const tools = {
   pick: {
     name: 'Pick a place',
@@ -198,7 +197,6 @@ const Room = ({ plan, onPress }: { plan: Plan; onPress: (place: string) => void 
   </div>
 );
 
-// The view moves a little way in each direction, so the room never gets lost.
 const within = (offset: number) => Math.min(32, Math.max(-32, offset));
 
 export function Toolbar6() {

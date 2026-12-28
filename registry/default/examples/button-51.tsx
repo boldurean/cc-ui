@@ -27,7 +27,6 @@ type PartRowProps = {
   onCount: (count: number) => void;
 };
 
-// Both buttons keep their focus when they are off, so people on a keyboard never lose their place.
 const PartRow = ({ part: { name, price }, count, onCount }: PartRowProps) => (
   <li className="flex items-center gap-3 border-t py-3 first:border-t-0 first:pt-0 last:pb-0">
     <div className="min-w-0 flex-1">

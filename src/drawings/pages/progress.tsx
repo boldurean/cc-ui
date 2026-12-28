@@ -1,7 +1,6 @@
 import { makeDrawing, type Stop, shown } from '@/drawings/kit';
 import { Label, Quiet } from '@/drawings/ui';
 
-// Forward only: each new value slides the bar on, and it never goes back.
 const loop = 8;
 const steps = [
   { key: 'quarter', value: 0.25, words: '25%', from: 0, to: 1.8 },
@@ -9,7 +8,6 @@ const steps = [
   { key: 'most', value: 0.75, words: '75%', from: 3.4, to: 5 },
   { key: 'done', value: 1, words: 'Done', from: 5, to: 7.5 },
 ];
-// The next task starts on a new bar, so the old one fades instead of shrinking.
 const bar: Stop[] = [
   ...steps.flatMap(({ value, from, to }): Stop[] => [
     [from === 0 ? 0 : from + 0.5, `transform:scaleX(${value});opacity:1`],

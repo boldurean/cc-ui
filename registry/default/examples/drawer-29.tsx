@@ -32,7 +32,6 @@ export function Drawer29() {
   const titleId = useId();
   const field = useRef<HTMLTextAreaElement>(null);
   const [open, setOpen] = useState(false);
-  // The draft lives outside the drawer, so a swipe never throws it away.
   const [draft, setDraft] = useState(firstDraft);
   const [sent, setSent] = useState(false);
 

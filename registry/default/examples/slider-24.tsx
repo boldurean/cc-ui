@@ -3,8 +3,6 @@ import { Slider, SliderValue } from '@/registry/default/ui/slider';
 
 const gigabytes = { style: 'unit', unit: 'gigabyte' } as const;
 
-// A rough size is enough here, so the value moves in tens. Page Up, Page Down or Shift with an
-// arrow key moves 50.
 export const Slider24 = () => (
   <Field>
     <Slider

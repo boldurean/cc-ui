@@ -62,7 +62,6 @@ export function RadioGroup17() {
           ))}
         </RadioGroup>
         <Collapsible open={answer === 'some'}>
-          {/* The panel cuts what sticks out, so the room for the focus ring lies inside it. */}
           <CollapsiblePanel className="-mx-1">
             <div className="px-1 pt-4">
               <Missing onChange={setMissing} value={missing} />

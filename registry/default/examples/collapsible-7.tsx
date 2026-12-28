@@ -6,7 +6,6 @@ import {
   CollapsibleTrigger,
 } from '@/registry/default/ui/collapsible';
 
-// Newest first. The newest stays in view, the rest folds away.
 const notes = [
   {
     initials: 'ML',

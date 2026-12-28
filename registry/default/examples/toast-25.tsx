@@ -25,7 +25,6 @@ const today = 15;
 type Day = (typeof days)[number];
 type DayEvent = Day['events'][number];
 
-// The last server waits for this one. Its update can follow right after.
 const blocker = 'Fan swap';
 const update: DayEvent = { name: 'Update', start: 11, hours: 2 };
 
@@ -106,7 +105,6 @@ const EventBlock = ({ event, look }: { event: DayEvent; look: keyof typeof looks
   </li>
 );
 
-// The narrow calendar keeps the three days in the middle.
 const DayColumn = ({ day, step }: { day: Day; step: Step }) => {
   const isBlocked = day.events.some(({ name }) => name === blocker);
   const isShown = step === 'shown' || step === 'planned';

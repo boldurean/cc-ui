@@ -19,7 +19,6 @@ const vents = Array.from({ length: 10 }, (_, column) => 512 + column * 8);
 
 const picked = 'fill-primary/12 stroke-primary stroke-[1.5]';
 
-// The case with its two ears is the same on both sides.
 const Server = ({ label, children }: { label: string; children: ReactNode }) => (
   <svg
     aria-label={label}

@@ -85,8 +85,6 @@ export const DocsSearchDialog = ({ open, onOpenChange }: DocsSearchDialogProps) 
   const { search, onSearchChange, data } = useFetchSearch();
   const navigate = useNavigate();
   const hits = data ? hitsOf(data.items) : [];
-  // Before a query there is nothing to move through, so only the field shows. The list comes with
-  // the first query, and the footer with its key hints only once something is found.
   const asked = search.length > 0;
   const found = asked && hits.length > 0;
 
@@ -108,7 +106,6 @@ export const DocsSearchDialog = ({ open, onOpenChange }: DocsSearchDialogProps) 
           <CommandInput placeholder="Search components, tokens…" />
           {asked ? (
             <CommandPanel>
-              {/* While a query loads there is no data yet, so say nothing rather than No results. */}
               <CommandEmpty>{data ? 'No results' : null}</CommandEmpty>
               <CommandList>
                 {(hit: Hit) => <Row key={hit.id} hit={hit} query={search} onOpen={openHit} />}

@@ -13,7 +13,6 @@ import {
   DataTableTools,
 } from '@/registry/default/ui/data-table';
 
-// Minutes since the ticket came in.
 const tickets = [
   {
     title: 'No network on floor 2',

@@ -15,7 +15,6 @@ import { Textarea } from '@/registry/default/ui/textarea';
 
 export function Popover1() {
   const [open, setOpen] = useState(false);
-  // Lives outside the popup, so the text is still there after a stray press closes it.
   const [feedback, setFeedback] = useState('');
 
   const send = (event: FormEvent<HTMLFormElement>) => {

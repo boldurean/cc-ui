@@ -29,7 +29,6 @@ const definition = defineChart({
       y: 'topic',
       z: 'answer',
       color: 'answer',
-      // So-so stands in the middle, bad goes to the left and good to the right.
       layout: stack({ order: answers, anchor: { series: 'So-so', fraction: 0.5 } }),
       maxThickness: 24,
       stroke: 'var(--background)',

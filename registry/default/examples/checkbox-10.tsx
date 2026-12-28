@@ -29,7 +29,6 @@ const JobRow = ({ job, onTick }: { job: Job; onTick: (done: boolean) => void }) 
   </li>
 );
 
-// Stays the same function, so the field takes the focus once and not on every key.
 const takeFocus = (input: HTMLInputElement | null) => {
   input?.focus();
 };
@@ -45,7 +44,6 @@ const NewJob = ({ onAdd, onLeave }: { onAdd: (name: string) => void; onLeave: ()
     setName('');
   };
 
-  // An empty field that people leave turns back into the button.
   const leave = ({ currentTarget, relatedTarget }: FocusEvent<HTMLInputElement>) =>
     name === '' && !currentTarget.form?.contains(relatedTarget) && onLeave();
 

@@ -15,7 +15,6 @@ const cables = [
   { from: 'Servers', to: 'Laptops' },
   { from: 'Laptops', to: 'Printers' },
 ];
-// Only while a chart is drawn: the layout touches a timer, and our server allows none while a file loads.
 const layOut = () =>
   forceLayout([...hubs, ...devices], cables, {
     nodeKey: 'id',
@@ -34,7 +33,6 @@ const layOut = () =>
 type Device = ReturnType<typeof layOut>['nodes'][number];
 
 const above = { anchor: 'middle', dx: 0, dy: -13 } as const;
-// The side of each switch where no line goes.
 const freeSides: Record<string, { anchor: 'start' | 'end'; dx: number; dy: number }> = {
   Servers: { anchor: 'end', dx: -6, dy: -15 },
   Laptops: { anchor: 'start', dx: 10, dy: 15 },

@@ -16,7 +16,6 @@ import { Chart } from '@/registry/default/ui/charts';
 
 const all = 240;
 const days = 16;
-// Working days only, from Monday, December 7.
 const dateOf = (index: number) => `Dec ${7 + index + Math.floor(index / 5) * 2}`;
 const planned = (index: number) => Math.round(all - (all * index) / days);
 

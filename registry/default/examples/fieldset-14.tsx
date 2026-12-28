@@ -16,7 +16,6 @@ import { Fieldset, FieldsetLegend } from '@/registry/default/ui/fieldset';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
-// The two facts with a `fix` are the ones people can ask to change.
 const facts = [
   { name: 'Supplier', value: 'Northlink', fix: '' },
   { name: 'Covers', value: '3 core switches', fix: 'Type what it covers' },
@@ -71,7 +70,6 @@ const FactField = ({ fact, value, autoFocus, onChange }: FactFieldProps) => (
 
 type ActionsProps = { step: Step; moved: boolean; same: boolean; onStep: (step: Step) => void };
 
-// The focus follows the buttons that change places, but never on the first view of the page.
 const Actions = ({ step, moved, same, onStep }: ActionsProps) => {
   if (step === 'asking')
     return (

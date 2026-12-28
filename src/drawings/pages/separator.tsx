@@ -1,7 +1,6 @@
 import { makeDrawing, Note, opacity, shown } from '@/drawings/kit';
 import { Box, Rule, Text } from '@/drawings/ui';
 
-// One thin line between groups, never under every item.
 const loop = 7;
 const actions = ['Edit', 'Rename', 'Archive', 'Delete'];
 const links = [

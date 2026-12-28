@@ -15,7 +15,6 @@ import {
 const short = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const dateOf = (night: number) => short.format(new Date(Date.UTC(2026, 10, 22 + night)));
 
-// A night without a backup has no number, so the line stays open there.
 const nights = [
   45,
   48,

@@ -39,7 +39,6 @@ const talk: Message[] = [
   { id: 'thanks', from: 'Fergal Coffey', at: '13:31', text: 'You two saved my week' },
 ];
 
-// Runs once per message, when it appears, so typing never moves the talk.
 const showLatest = (row: HTMLLIElement | null) => {
   row?.scrollIntoView({ block: 'nearest' });
 };
@@ -101,7 +100,6 @@ const Composer = ({ draft, onDraftChange, onSend }: ComposerProps) => {
 
 export function Sheet10() {
   const [messages, setMessages] = useState(talk);
-  // Lives outside the popup, so a half-written message is still there after the sheet closes.
   const [draft, setDraft] = useState('Dublin is ready from 9:00');
   const send = (text: string) =>
     setMessages((sent) => [

@@ -2,7 +2,6 @@ import { EllipsisIcon, FileIcon, ImageIcon } from 'lucide-react';
 import { across, makeDrawing, moves, Note, opacity } from '@/drawings/kit';
 import { Box, Icon, Label, Rule } from '@/drawings/ui';
 
-// Where two controls meet, the corners go square and one line stays between them.
 const loop = 6.4;
 const widths = [78, 84, 36];
 const starts = [0, 78, 162];

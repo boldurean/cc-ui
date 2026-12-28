@@ -15,7 +15,6 @@ import {
   TableRow,
 } from '@/registry/default/ui/table';
 
-// A color per kind of work, the same on every page.
 const kindColors = {
   Build: 'cobalt',
   Repair: 'ember',

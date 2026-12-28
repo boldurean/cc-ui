@@ -24,7 +24,6 @@ type Laptop = (typeof firstLaptops)[number];
 
 const tones = { 'In stock': 'success', 'In repair': 'warning' } as const;
 
-// Where a laptop can go from here.
 const moves: Record<string, { name: string; state: string }[]> = {
   'In use': [
     { name: 'Take it back', state: 'In stock' },

@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves } from '@/drawings/kit';
 import { Quiet, Rule } from '@/drawings/ui';
 
-// One task takes longer, and everything that waits for it moves to the right.
 const loop = 8;
 const row = 34;
 const late = 44;

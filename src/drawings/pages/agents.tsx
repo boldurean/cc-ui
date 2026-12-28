@@ -2,7 +2,6 @@ import { ArrowUpIcon } from 'lucide-react';
 import { hidden, makeDrawing, Note, pressed, shown, type Stop } from '@/drawings/kit';
 import { Box, Btn, Icon, Label, Tap, Text, Typed } from '@/drawings/ui';
 
-// A sentence from this page goes in, and the dialog it asks for stands there.
 const loop = 9;
 const sent = 6.4;
 const typing = [

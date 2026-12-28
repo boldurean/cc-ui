@@ -20,7 +20,6 @@ import {
 import { Badge } from '@/registry/default/ui/badge';
 import { Kbd } from '@/registry/default/ui/kbd';
 
-// A ticket has a state, a rack and a device have a note.
 type Thing = { id: string; title: string; state?: string; note?: string };
 type Kind = { value: string; items: Thing[] };
 
@@ -156,7 +155,6 @@ export function Autocomplete20() {
           />
           <Results query={text.trim()} />
         </Autocomplete>
-        {/* Escape closes the list, and a second one empties the field. */}
         {text !== '' && (
           <Kbd
             aria-hidden="true"

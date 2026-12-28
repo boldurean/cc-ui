@@ -94,7 +94,6 @@ const Count = ({ id, count }: { id: string; count: number }) => {
       id={id}
     >
       {count} / {limit}
-      {/* Said once near the limit, not after every letter. */}
       <span aria-live="polite" className="sr-only">
         {close && ` Almost at ${limit} characters`}
       </span>
@@ -108,7 +107,6 @@ const Composer = ({ title, onPost }: ComposerProps) => {
   const count = useId();
   const field = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState(draft);
-  // A canceled note stays at hand until the next one, so a slip costs nothing.
   const [canceled, setCanceled] = useState('');
   const canUndo = text === '' && canceled !== '';
 

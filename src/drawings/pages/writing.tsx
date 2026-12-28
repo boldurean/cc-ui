@@ -1,7 +1,6 @@
 import { makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Btn, Label, Quiet, Ring, Tap } from '@/drawings/ui';
 
-// The same words lead to the same action: Move pieces… opens it, Move pieces does it.
 const loop = 7.5;
 
 export const { Hero, Compact } = makeDrawing({

@@ -2,7 +2,6 @@ import { ChevronRightIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Icon, Label, Quiet, Rule, Tap, Text } from '@/drawings/ui';
 
-// Where this page sits, and the way back up: a press on Orders makes it the page.
 const loop = 7;
 const trails = [
   {

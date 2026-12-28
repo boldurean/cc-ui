@@ -11,7 +11,6 @@ export type TextareaProps = React.ComponentPropsWithoutRef<'textarea'> &
     unstyled?: boolean;
   };
 
-// Read only is the same flat plate as in Input.
 export function Textarea({
   className,
   size = 'default',

@@ -11,7 +11,6 @@ const sites = [
   { site: 'Bristol', people: 210, tickets: 141, devices: 260 },
 ];
 
-// The size of a circle is its area, so the radius grows with the square root.
 const radiusOf = ({ devices }: { devices: number }) => Math.sqrt(devices) * 1.8;
 
 const definition = defineChart({
@@ -29,7 +28,6 @@ const definition = defineChart({
         x: 'people',
         y: 'tickets',
         text: 'site',
-        // Above the circle, because the name of a small one is wider than the circle.
         dy: (site) => -radiusOf(site) - 10,
         fontSize: 12,
         fontWeight: 500,

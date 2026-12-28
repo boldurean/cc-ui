@@ -14,7 +14,6 @@ const sites = [
   { name: 'Cork', free: 78 },
 ];
 
-// The page under test. It looks at its own width, not at the width of the screen.
 const Page = () => (
   <div className="@container flex-1 p-5">
     <div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">

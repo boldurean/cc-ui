@@ -22,7 +22,6 @@ const chartOf = (loads: number[]) => {
   const hours = loads.map((load, index) => ({ load, hour: index * 2 }));
 
   return defineChart({
-    // Every server has the same hours and the same scale, so one line can turn into the next.
     svgAnimation: { duration: 400, easing: 'ease-out' },
     marks: [
       crosshair({ x: true, y: false }),
@@ -54,7 +53,6 @@ const chartOf = (loads: number[]) => {
   });
 };
 
-// The load of yesterday, every two hours from midnight to midnight.
 const servers = [
   { name: 'SRV-01', work: 'Mail', loads: [18, 16, 15, 19, 38, 49, 44, 46, 42, 31, 24, 20, 18] },
   { name: 'SRV-02', work: 'Files', loads: [30, 28, 27, 31, 40, 48, 51, 57, 62, 50, 41, 35, 31] },

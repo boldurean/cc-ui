@@ -19,7 +19,6 @@ type AssetVirtualizer = Virtualizer<HTMLDivElement, Element>;
 
 const sites = ['Dublin', 'Dublin', 'Cork', 'Bristol', 'Dublin', 'Leeds', 'Cork'];
 
-// The tags that are in use between LT-1900 and LT-1999.
 const laptops1900 = [
   1903, 1904, 1906, 1908, 1911, 1912, 1915, 1917, 1920, 1921, 1924, 1926, 1929, 1931, 1932, 1935,
   1938, 1940, 1943, 1944, 1947, 1950, 1952, 1955, 1958, 1961, 1963, 1966, 1969, 1972, 1975, 1978,
@@ -35,7 +34,6 @@ const assetsOf = (kind: string, numbers: number[]): Asset[] =>
     site: sites.at(position % sites.length) ?? 'Dublin',
   }));
 
-// More than two thousand assets. Only the rows in view are on the page at any time.
 const assets: Asset[] = [
   ...assetsOf('LT', numbersFrom(1000, 900)),
   ...assetsOf('LT', laptops1900),
@@ -137,10 +135,8 @@ export function Combobox30() {
   const [asset, setAsset] = useState<Asset | null>(null);
   const [text, setText] = useState('');
   const listRef = useRef<AssetVirtualizer | null>(null);
-  // The tag of the picked asset stands in the field. It is not a search.
   const query = text === asset?.tag ? '' : text.trim();
 
-  // The keyboard can jump from the last row to the first. The list has to follow.
   const followHighlight = (
     item: Asset | undefined,
     { index, reason }: { index: number; reason: string }

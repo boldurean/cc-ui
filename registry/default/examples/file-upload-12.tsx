@@ -32,7 +32,6 @@ const firstStock: Stock = {
   size: 148_000,
 };
 
-// The first row holds the names of the columns. A row without a part number is left out.
 const readStock = async (file: File): Promise<Stock> => {
   const [, ...rows] = (await file.text()).trim().split('\n');
   const leftOut = rows.flatMap((row, index) => (/^\s*[^\s,;]/.test(row) ? [] : [index + 2]));

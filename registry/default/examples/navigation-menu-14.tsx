@@ -152,7 +152,6 @@ const MainMenu = ({ current, onGo }: LinksProps) => (
   </NavigationMenu>
 );
 
-// On a phone one button holds every link of the bar.
 const PhoneMenu = ({ current, onGo }: LinksProps) => {
   const [open, setOpen] = useState(false);
   const go = (title: string) => {

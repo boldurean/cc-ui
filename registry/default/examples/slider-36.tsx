@@ -12,7 +12,6 @@ const shortest = 1;
 const longest = 24;
 const marks = [1, 4, 8, 24];
 
-// The ticket came in at 9:30, so every answer ends on the half hour.
 const openedAt = 9;
 const timeAfter = (hours: number) => {
   const hour = openedAt + hours;
@@ -110,7 +109,6 @@ export function Slider36() {
         <Popover>
           <PopoverTrigger render={<Button className="w-full" variant="outline" />}>
             <ClockIcon aria-hidden="true" />
-            {/* Room for “24 hours”, so the words stay in place while people drag. */}
             <span>
               Pass to Michael after{' '}
               <span className="inline-block min-w-17 text-start tabular-nums sm:min-w-15">

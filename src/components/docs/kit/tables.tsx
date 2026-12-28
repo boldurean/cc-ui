@@ -13,18 +13,13 @@ import { cn } from 'cn';
 
 export type PropRow = { name: string; type: string; default?: string; description: ReactNode };
 export type AttributeRow = { name: string; description: ReactNode };
-/** A row of a change log also names the pull request it came with. `notify` counts it in the sidebar:
- *  for a change people have to act on, or a new thing they can use. Not for small fixes. */
 export type FactRow = AttributeRow & { pr?: number; notify?: true };
 
-// Docs tables are our Table in its card variant inside a Frame. Cells wrap,
-// and on a narrow screen the table keeps its columns and scrolls sideways.
 const table = 'table-fixed';
 const wrap = 'align-top leading-5 whitespace-normal';
 const name = 'font-mono text-[13px] font-medium text-foreground';
 const description = 'text-sm text-muted-foreground';
 
-// Long camelCase names, such as focusableWhenDisabled, may break before a capital letter only.
 type CamelPart = { part: string; at: number };
 
 const camelParts = (text: string) =>
@@ -110,7 +105,6 @@ const TwoColumns = ({ rows, columns, nameClassName }: TwoColumnsProps) => (
       <Head labels={columns} />
       <TableBody>
         {rows.map((row) => (
-          // A change log can hold two changes of one day, each with its own pull request.
           <TableRow key={`${row.name} ${row.pr ?? ''}`}>
             <TableCell className={cn(wrap, nameClassName)}>{row.name}</TableCell>
             <TableCell className={cn(wrap, description)}>
@@ -136,7 +130,6 @@ export const AttributesTable = ({
   columns = ['Attribute', 'When it is there'],
 }: AttributesTableProps) => <TwoColumns rows={rows} columns={columns} nameClassName={name} />;
 
-// Plain facts in two columns: specifications, a change log. The first column is words, not code.
 type FactsTableProps = { rows: readonly FactRow[]; columns: readonly [string, string] };
 
 export const FactsTable = ({ rows, columns }: FactsTableProps) => (

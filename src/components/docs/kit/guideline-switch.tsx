@@ -4,9 +4,6 @@ import { LaptopOrderWithoutGuidelines } from '@/snippets/guidelines-broken';
 import { LaptopOrder } from '@/snippets/guidelines-kept';
 import { cn } from 'cn';
 
-// One card, with the guidelines and against them. The words stand here once, for the page and for
-// its Markdown. On a wide page each note stands level with the part it talks about: the laptop, the
-// fields and the buttons. `place` is how far down that part is.
 type Note = { title: string; text: string; place: string };
 type Side = {
   id: string;
@@ -87,14 +84,12 @@ const NoteItem = ({ title, text, place, line }: Note & Pick<Side, 'line'>) => (
 );
 
 const Panel = ({ id, card: Scene, line, notes }: Side) => (
-  // Both panels lie in one place, so the page below never moves when people switch.
   <TabsPanel
     value={id}
     keepMounted
     render={<div hidden={false} />}
     className="col-start-1 row-start-1 grid content-start justify-items-center gap-5 rounded-2xl focus-visible:ring-2 focus-visible:ring-ring data-ending-style:invisible data-ending-style:grid data-hidden:invisible @xl:grid-cols-[minmax(0,1fr)_17.5rem] @xl:gap-0"
   >
-    {/* A picture of a card. The notes say in words what matters on it. */}
     <div inert className="w-full max-w-96 @xl:max-w-none">
       <Scene />
     </div>

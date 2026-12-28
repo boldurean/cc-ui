@@ -30,7 +30,6 @@ const RampRow = ({ ramp: { name, swatches } }: { ramp: Ramp }) => (
   </figure>
 );
 
-// A palette as rows of chips, each with its step and hex, read from the theme file.
 export const Palette = ({ names }: { names: string[] }) => (
   <div className="not-prose my-6 flex flex-col gap-6">
     {pickRamps(ramps, names).map((ramp) => (
@@ -93,7 +92,6 @@ const Half = ({ theme, children }: { theme: Block; children: ReactNode }) => (
   </span>
 );
 
-// Each role in light and dark, side by side, whatever theme the page is in.
 export const Roles = ({ samples }: { samples: RoleSample[] }) => (
   <div className="not-prose @container my-6">
     <ul className="grid grid-cols-1 gap-x-3 gap-y-4 @md:grid-cols-2 @2xl:grid-cols-3">

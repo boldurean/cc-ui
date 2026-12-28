@@ -79,7 +79,6 @@ const wordsFor = (order: Order) => {
       };
 };
 
-// The note stays when there is no such order, so the button below never moves.
 const SameOrder = ({ order }: { order: Order }) => {
   const { id, title, text } = wordsFor(order);
   const twice = sameOrder(order) !== undefined;

@@ -37,7 +37,6 @@ const people: Person[] = [
   },
 ];
 
-// The last row is not a person. Its name is empty, so the field stays empty after a click on it.
 const invite: Person = { name: '', initials: '', jobs: 0, color: '' };
 const choices = [...people, invite];
 

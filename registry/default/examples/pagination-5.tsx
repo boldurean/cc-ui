@@ -16,7 +16,6 @@ import { Pagination, PaginationLink } from '@/registry/default/ui/pagination';
 
 const lastPage = 214;
 
-// Each chapter starts on a page and shows its machines as the slots on their fronts.
 const chapters = [
   { from: 1, title: 'Patch panels', units: [{ slots: 12, height: 20 }] },
   { from: 41, title: 'Firewalls', units: [{ slots: 6, height: 20 }] },

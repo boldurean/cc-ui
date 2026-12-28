@@ -2,7 +2,6 @@ import { BoxIcon, ClipboardListIcon, MapPinIcon, PanelLeftIcon, TruckIcon } from
 import { across, makeDrawing, moves, opacity, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Rule, Tap, Text, Window } from '@/drawings/ui';
 
-// The frame of an app: the filled row says where people are, and it folds to a rail of icons.
 const loop = 9;
 const pages = [
   { name: 'Orders', icon: ClipboardListIcon },

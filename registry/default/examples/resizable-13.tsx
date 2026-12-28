@@ -58,7 +58,6 @@ const File = ({ title, lines }: FileProps) => (
     <h3 className="px-4 pt-4 pb-3 font-semibold text-sm">{title}</h3>
     <ol className="pb-4 font-mono text-[0.8125rem] leading-6">
       {lines.map((line, index) => (
-        // Two lines may say the same, and they never change places.
         <Row key={`${index + 1} ${line.text}`} {...line} />
       ))}
     </ol>

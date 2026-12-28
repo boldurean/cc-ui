@@ -1,7 +1,6 @@
 import { across, hidden, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
 import { Box, Label, Quiet, Rule, Tap, Text } from '@/drawings/ui';
 
-// A setting applied at once: the price changes with the switch, and there is no Save.
 const loop = 6.4;
 
 export const { Hero, Compact } = makeDrawing({

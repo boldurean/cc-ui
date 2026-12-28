@@ -13,7 +13,6 @@ import {
 } from '@/registry/default/ui/select';
 import { Spinner } from '@/registry/default/ui/spinner';
 
-// Each option is today written that way, so nobody has to read a pattern such as DD/MM/YYYY.
 const settings = [
   { label: 'Language', options: ['English', 'French', 'German'] },
   { label: 'Dates', options: ['15 Dec 2026', '15/12/2026', '2026-12-15'] },
@@ -63,7 +62,6 @@ export function Select36() {
   const [changes, setChanges] = useState(0);
   const [saved, setSaved] = useState(0);
 
-  // Stands in for your server. A new change starts the wait again.
   useEffect(() => {
     if (changes === saved) return undefined;
     const timer = window.setTimeout(() => setSaved(changes), savingMs);

@@ -68,7 +68,6 @@ const halls: Hall[] = [
   { name: 'Hall 3', racks: row('J', ['servers', 'mixed', 'spread', 'disks']) },
 ];
 
-// Every rack is 76 wide, and the next one starts 102 further.
 const placeRack = (index: number) => `translate(${index * 102} 0)`;
 
 const PowerLines = ({ racks }: { racks: Rack[] }) => (
@@ -99,7 +98,6 @@ const NetworkLines = ({ racks }: { racks: Rack[] }) => (
   </>
 );
 
-// The cooling units stand in the gaps between the racks and blow to both sides.
 const coolerPlaces = [89, 191, 293];
 const airHeights = [80, 138, 196];
 
@@ -240,7 +238,6 @@ const HallSelect = ({ hall, onHall }: ToolsProps) => (
 
 const moreButton = <MenuTrigger render={<Button size="icon" variant="ghost" />} />;
 
-// The tools that leave the bar on a narrow card wait here.
 const MoreMenu = ({ hall, layer, onHall, onLayer }: ToolsProps) => (
   <Menu>
     <Tooltip>

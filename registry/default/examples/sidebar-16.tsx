@@ -66,7 +66,6 @@ const usedInAll = racks.reduce((sum, rack) => sum + toUsed(rack), 0);
 
 type RackRowProps = { rack: Rack; buttonId: string; isOpen: boolean; onOpen: () => void };
 
-// The button in the first cell covers the whole row.
 const RackRow = ({ rack, buttonId, isOpen, onOpen }: RackRowProps) => (
   <TableRow className="*:h-11" data-state={isOpen ? 'selected' : undefined}>
     <TableCell className="ps-4">
@@ -207,7 +206,6 @@ export function Sidebar16() {
   const toButtonId = (id: string) => `${idBase}-${id}`;
   const toButton = (id: string) => document.getElementById(toButtonId(id));
 
-  // In a narrow place the details cover the table, and the focus goes with them.
   const show = (id: string) => {
     flushSync(() => {
       setRackId(id);

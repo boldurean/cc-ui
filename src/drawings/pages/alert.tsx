@@ -2,7 +2,6 @@ import { TriangleAlertIcon } from 'lucide-react';
 import { makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Btn, Icon, Label, Quiet, Tap, Text } from '@/drawings/ui';
 
-// A message about this page that stays until its reason is gone, not until the next press.
 const loop = 8;
 
 export const { Hero, Compact } = makeDrawing({

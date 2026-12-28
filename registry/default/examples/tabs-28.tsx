@@ -204,7 +204,6 @@ const Search = ({ label, onSearch, query }: SearchProps) => {
 
 type View = (typeof views)[number];
 
-// Each tab has a search of its own. It starts empty again when people come back.
 const Log = ({ value, word }: View) => {
   const [query, setQuery] = useState('');
   const words = query.trim();

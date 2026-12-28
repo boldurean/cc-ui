@@ -15,7 +15,6 @@ const facts = [
   { id: 'address', name: 'w-17', value: 'w-18', fade: 'opacity-60' },
 ];
 
-// The frame is gray already, so the light that runs over the bars is weaker there.
 const onFrame = '[--skeleton-highlight:--alpha(var(--color-white)/32%)]';
 
 const Steps = () => (

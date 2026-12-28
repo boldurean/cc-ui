@@ -16,8 +16,6 @@ const orders = [
   { id: 'PO-48209', site: 'Manchester · Dock 1', pieces: 8 },
 ];
 
-// One page, every weight of button: the main action is the only filled one, the page's other
-// actions are outline and ghost, and each row keeps its actions small.
 export const ButtonOrders = () => (
   <div className="flex w-full flex-col gap-4">
     <div className="flex flex-wrap items-end justify-between gap-4">

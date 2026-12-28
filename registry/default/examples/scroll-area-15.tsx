@@ -96,7 +96,6 @@ export function ScrollArea15() {
   const viewport = useRef<HTMLDivElement>(null);
   const [sent, setSent] = useState([{ id: 1, text: 'Friday it is, the hall is open' }]);
 
-  // Opens at the end, and goes there again with every message people send.
   useEffect(() => {
     viewport.current?.scrollTo({
       top: viewport.current.scrollHeight,

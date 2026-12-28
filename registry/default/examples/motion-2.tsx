@@ -31,7 +31,6 @@ const sent: Entry[] = [
 
 const entryOf = ({ name, size }: File): Entry => ({ id: crypto.randomUUID(), name, size });
 
-// A row of your own passes the ref on, so the list can take the row out while it fades.
 const FileRow = ({ entry: { name, size }, onRemove, ref }: FileRowProps) => {
   const row = useRowMotion();
 

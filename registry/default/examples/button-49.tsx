@@ -32,7 +32,6 @@ const documents = [
   },
 ];
 
-// The look of a button on a real link, so it can open in a new tab and is read out as a link.
 const DocumentCard = ({ name, note, size, action, Icon, link }: (typeof documents)[number]) => (
   <Card render={<li />}>
     <CardHeader>

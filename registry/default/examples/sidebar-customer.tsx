@@ -46,7 +46,6 @@ const initialsOf = (name: string) =>
     .map((word) => word.at(0))
     .join('');
 
-// The customer every page below works on. Changing it changes what the pages show.
 const CustomerSwitcher = ({
   customer,
   onPick,
@@ -121,7 +120,6 @@ const PageLink = ({ title, icon: Icon, current, onPick }: PageLinkProps) => (
 
 const Pages = ({ current, onPick }: PickProps) => {
   const { setOpenMobile } = useSidebar();
-  // On a phone the sidebar is a sheet, so it closes after the pick.
   const pick = (name: string) => {
     onPick(name);
     setOpenMobile(false);

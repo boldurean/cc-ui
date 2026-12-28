@@ -137,7 +137,6 @@ export function Collapsible10() {
             <span aria-live="polite">{state === 'renewed' ? 'Renewed' : 'Renew'}</span>
           </Button>
         </div>
-        {/* The message grows in the same way as the text above, so nothing jumps. */}
         <Collapsible aria-live="polite" open={state === 'missing'}>
           <CollapsiblePanel>
             <CardDescription

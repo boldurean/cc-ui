@@ -17,7 +17,6 @@ import { Label } from '@/registry/default/ui/label';
 
 const weeks = ['Week 45', 'Week 46', 'Week 47', 'Week 48'];
 
-// The power of each week, in percent of the highest one.
 const sites = [
   { name: 'Dublin', power: [74, 88, 80, 100] },
   { name: 'Leeds', power: [62, 72, 92, 84] },
@@ -27,7 +26,6 @@ const sites = [
 
 const names = sites.map(({ name }) => name);
 
-// The parent box may ask for no site at all, or for the list that is there already.
 const keepOne = (next: string[], now: string[]) => {
   const unchanged = next.length === now.length && next.every((name) => now.includes(name));
   if (unchanged) return now.length === names.length ? names.slice(0, 1) : names;

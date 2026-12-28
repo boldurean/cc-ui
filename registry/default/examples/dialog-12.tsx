@@ -40,7 +40,6 @@ const nextWorkday = (date: Date): Date => {
 
 type SlotsProps = { value: string; onValueChange: (value: string) => void };
 
-// One slot is always chosen, so these are radios that look like buttons.
 const Slots = ({ value, onValueChange }: SlotsProps) => (
   <RadioGroupPrimitive
     aria-label="Time"

@@ -47,7 +47,6 @@ type RowProps = {
   onChange: (right: Right) => void;
 };
 
-// The three choices share one cell, so the table stays a table and the radios stay one group.
 const PersonRow = ({ person: { first, last, role }, right, onChange }: RowProps) => (
   <TableRow>
     <TableCell className="pe-0">

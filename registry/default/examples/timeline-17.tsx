@@ -9,7 +9,6 @@ import {
   TimelineTitle,
 } from '@/registry/default/ui/timeline';
 
-// Drawn here, so the scene needs no picture files.
 const RackPicture = () => (
   <svg className="w-28 rounded-lg" role="img" viewBox="0 0 112 76">
     <title>The front of rack A7</title>

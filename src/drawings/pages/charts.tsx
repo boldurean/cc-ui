@@ -2,7 +2,6 @@ import { makeDrawing, shown } from '@/drawings/kit';
 import { arcBetween, lineThrough, type Point } from '@/drawings/shapes';
 import { Label, Quiet, Rule } from '@/drawings/ui';
 
-// The same four numbers, asked three questions. Each question has its own kind of chart.
 const loop = 9;
 const floor = 136;
 const sites = [

@@ -2,7 +2,6 @@ import { TextAlignCenterIcon, TextAlignEndIcon, TextAlignStartIcon } from 'lucid
 import { makeDrawing, shown } from '@/drawings/kit';
 import { Box, Btn, Icon, Quiet, Rule } from '@/drawings/ui';
 
-// One Tab stop, arrow keys inside. The focus ring walks from control to control and wraps back.
 const step = 1.9;
 const stops = [
   { key: 'start', x: 5, w: 36, press: 'Tab' },

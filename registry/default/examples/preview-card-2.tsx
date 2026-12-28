@@ -7,7 +7,6 @@ import {
   PreviewCardTrigger,
 } from '@/registry/default/ui/preview-card';
 
-// The handle links a trigger to a card that lives elsewhere in the tree.
 const partCard = PreviewCardCreateHandle();
 
 const linkClassName =

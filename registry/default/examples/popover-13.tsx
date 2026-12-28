@@ -103,7 +103,6 @@ const ReplyForm = ({ draft, onDraftChange, onSend }: ReplyFormProps) => (
 
 const LineRow = ({ line, onSend }: { line: Line; onSend: (text: string) => void }) => {
   const count = line.comments.length;
-  // Lives outside the popup, so a half-written reply is still there after a stray press.
   const [draft, setDraft] = useState('');
 
   return (
@@ -115,7 +114,6 @@ const LineRow = ({ line, onSend }: { line: Line; onSend: (text: string) => void 
       <Popover>
         <PopoverTrigger
           aria-label={`${line.name}, ${count} ${count === 1 ? 'comment' : 'comments'}`}
-          // A new payload makes the open popover measure itself again, so it grows with a reply.
           payload={count}
           render={<Button className="w-12" size="sm" variant="ghost" />}
         >

@@ -29,7 +29,6 @@ const expected: Device[] = [
   { serial: 'SN-7709', name: 'Docking station' },
 ];
 
-// What waits comes first, what is booked in already goes to the end.
 const devicesFor = (text: string, booked: string[]): Device[] => {
   const found = expected.filter(({ serial }) => serial.includes(text));
   const isBooked = ({ serial }: Device) => booked.includes(serial);
@@ -68,7 +67,6 @@ const SerialField = ({ booked, note, onBook }: SerialFieldProps) => {
         filter={null}
         items={devicesFor(typed, booked)}
         itemToStringValue={({ serial }: Device) => serial}
-        // A picked serial is booked in at once, and the field is empty for the next label.
         onValueChange={(next, { reason }) => {
           const isPicked = reason === 'item-press';
           setText(isPicked ? '' : next.toUpperCase());

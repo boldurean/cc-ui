@@ -64,7 +64,6 @@ const hints = {
 
 type Shown = keyof typeof hints;
 
-// A deleted ticket does nothing until it is brought back.
 const nextDone = (done: string | null, letter: string) => {
   if (done !== remove.letter) return letter;
   return letter === remove.letter ? null : done;
@@ -96,7 +95,6 @@ const Sender = ({ done }: { done: string | null }) => {
 
 type ToolProps = { action: Action; disabled: boolean; onRun: () => void };
 
-// The word and the key share one place, so nothing moves when they change over.
 const Tool = ({ action: { letter, word, name, Icon }, disabled, onRun }: ToolProps) => (
   <li className="flex flex-col items-center gap-1.5">
     <Button
@@ -150,7 +148,6 @@ export function Kbd5() {
       setShown('held');
       return;
     }
-    // The key is read by its place, because Option and C types a letter of its own.
     const action = actions.find(({ letter }) => event.code === `Key${letter}`);
     if (!event.altKey || action === undefined) return;
     event.preventDefault();

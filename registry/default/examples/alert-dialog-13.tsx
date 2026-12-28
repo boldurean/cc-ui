@@ -88,7 +88,6 @@ export function AlertDialog13() {
           <Versions />
         </div>
         <AlertDialogFooter className="sm:*:flex-1">
-          {/* First in the code, so the focus starts here and an early Enter replaces nothing. */}
           <AlertDialogClose render={<Button className="order-1" />}>
             Keep Tim’s version
           </AlertDialogClose>

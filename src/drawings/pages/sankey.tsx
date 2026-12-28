@@ -2,7 +2,6 @@ import { makeDrawing, type Stop } from '@/drawings/kit';
 import { flowBetween, type Point } from '@/drawings/shapes';
 import { Label, Quiet } from '@/drawings/ui';
 
-// Tickets come in on the left and go to their team. The wider the way, the more of them take it.
 const loop = 6;
 const gap = 24;
 const ways: { from: Point; to: Point; width: number; open?: boolean }[] = [
@@ -13,7 +12,6 @@ const ways: { from: Point; to: Point; width: number; open?: boolean }[] = [
   { from: [78, 133], to: [216, 143], width: 10, open: true },
 ];
 
-// The dots run the whole time, so the end of the loop is one dot further than its start.
 const run = (left: number) => `stroke-dashoffset:${left};animation-timing-function:linear`;
 const flow: Stop[] = [
   [0, run(0)],

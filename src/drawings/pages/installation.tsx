@@ -2,8 +2,6 @@ import { FileCodeIcon, FolderIcon } from 'lucide-react';
 import { makeDrawing, opacity, shown } from '@/drawings/kit';
 import { Box, Icon, Quiet, Text } from '@/drawings/ui';
 
-// Set up once, then copy in each component: a command brings the file and what it needs. The short
-// name @cc works once the app knows it, which is a step on this page.
 const loop = 9;
 const files = [
   { key: 'button', rows: ['button.tsx', 'loader.tsx'], at: 1.6 },

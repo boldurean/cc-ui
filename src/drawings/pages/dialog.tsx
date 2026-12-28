@@ -16,7 +16,6 @@ import {
   Window,
 } from '@/drawings/ui';
 
-// A short task over the page, and back when it is done: Save closes it and the row has the new name.
 const loop = 7.4;
 
 export const { Hero, Compact } = makeDrawing({

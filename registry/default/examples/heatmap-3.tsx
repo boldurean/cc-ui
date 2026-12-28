@@ -6,7 +6,6 @@ const width = 48;
 const height = 24;
 const near = (x: number, y: number, size: number) => Math.exp(-(x * x + y * y) / size);
 
-// One number for each spot on the floor: 21° in the room, more behind the racks.
 const heat = Array.from({ length: width * height }, (_, index) => {
   const x = index % width;
   const y = Math.floor(index / width);

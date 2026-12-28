@@ -47,7 +47,6 @@ const DaySelect = ({
   </Select>
 );
 
-// The button stays focusable while it is off, so hover and focus can both say why.
 const SendButton = ({ off }: { off: boolean }) => (
   <Tooltip disabled={!off}>
     <TooltipTrigger
@@ -89,7 +88,6 @@ export function Tooltip7() {
         </div>
       </FramePanel>
       <FrameFooter className="flex flex-wrap justify-end gap-2 px-1 pt-2 pb-1">
-        {/* A touch screen opens no tooltip, so the reason stands here too. */}
         <p className="w-full px-3 text-muted-foreground text-xs leading-4" id="send-order-reason">
           {picked === undefined ? reason : `Arrives on ${picked.label}`}
         </p>

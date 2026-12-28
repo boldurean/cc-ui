@@ -69,7 +69,6 @@ const Area = ({ area: { name, open, rights }, given, onGive }: AreaProps) => (
           {given.length} of {rights.length}
         </p>
       </div>
-      {/* Closed rights stay in the page, so the parent box can still name what it controls. */}
       <CollapsiblePanel keepMounted>
         <div className="flex flex-col ps-13.5 pb-1">
           {rights.map((right) => (

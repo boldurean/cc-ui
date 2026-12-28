@@ -16,12 +16,10 @@ import {
 } from '@/registry/default/ui/card';
 
 const today = new Date(2026, 11, 15);
-// A ticket keeps the hall open on these days.
 const ticket = { from: new Date(2026, 11, 16), to: new Date(2026, 11, 18) };
 
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
 
-// One press is a day already. The second press makes it longer.
 const lastOf = ({ from, to }: DateRange) => to ?? from ?? today;
 
 const daysIn = (closed: DateRange) =>

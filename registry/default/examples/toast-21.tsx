@@ -23,7 +23,6 @@ const facts = [
   { name: 'Support until', value: '12 March 2028' },
 ];
 
-// Where each disk starts, and the holes in the ears that hold the server in its rack.
 const disks = [22, 40, 58, 76, 94, 112, 130, 148];
 const ears = [1, 201];
 
@@ -69,7 +68,6 @@ const CopyButton = () => {
       timeout: 2000,
       data: { tooltipStyle: true },
       positionerProps: { anchor: button.current },
-      // The tick goes together with the toast.
       onClose: () => setCopied(false),
     });
   };

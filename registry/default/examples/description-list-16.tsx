@@ -25,7 +25,6 @@ const facts = [
   { label: 'Delivery to', value: 'Leeds, warehouse', shape: 'w-28' },
 ];
 
-// The labels are known from the start, so only the values wait.
 export function DescriptionList16() {
   const [loaded, setLoaded] = useState(false);
 

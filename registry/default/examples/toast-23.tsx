@@ -35,7 +35,6 @@ type Counts = Record<string, string>;
 
 const firstCounts: Counts = { patch: '338', fiber: '96', ssd: '17' };
 
-// The first try meets a dead line, every later one gets through.
 const steps = {
   ready: { note: 'Not sent yet', action: 'Send count', next: 'trying' },
   trying: { note: 'Not sent yet', action: 'Send count', next: 'trying' },
@@ -91,7 +90,6 @@ const useStockCount = () => {
   const [step, setStep] = useState<Step>('ready');
   const waiting = waitingIn(counts, sent);
 
-  // Typing starts the wait again, so the newest counts go out.
   useEffect(() => {
     if (step !== 'trying' && step !== 'sending') return undefined;
 

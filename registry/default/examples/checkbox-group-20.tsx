@@ -38,7 +38,6 @@ const firstKept = [
   'Cork: Patch cable',
 ];
 
-// The table gives its last column more room at the end. Here all four sites are equally wide.
 const siteLook =
   'h-10 px-1 py-0 text-center has-[[role=checkbox]]:w-11 in-data-[slot=frame]:last:pe-1 last:has-[[role=checkbox]]:ps-1';
 

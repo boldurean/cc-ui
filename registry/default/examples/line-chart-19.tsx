@@ -49,7 +49,6 @@ const definition = defineChart({
   ],
   scales: {
     x: { scale: () => scalePoint<string>().domain(months) },
-    // The first place stands at the top.
     y: { scale: scaleLinear().domain([4.4, 1]), axis: { ticks: { values: [1, 2, 3, 4] } } },
   },
   margin: { top: 12, right: 56 },

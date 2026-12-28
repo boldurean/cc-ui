@@ -15,7 +15,6 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/defa
 import { Form } from '@/registry/default/ui/form';
 import { PasswordField } from '@/registry/default/ui/password-field';
 
-// A real app makes up a new one each time. Here the next of four comes.
 const madeUp = [
   'river-lamp-47-cedar',
   'amber-rope-18-violin',

@@ -22,14 +22,11 @@ import { Progress } from '@/registry/default/ui/progress';
 type Camera = 'user' | 'environment';
 
 type FileUploadContextValue = {
-  /** Goes up by one each time files are taken. */
   added: number;
   disabled: boolean;
   folder: boolean;
   hintId: string;
-  /** Opens the file picker of the system, or the camera on a phone. */
   open: (capture?: Camera) => void;
-  /** Checks files that came another way, such as pasted ones, and hands them on. */
   take: (files: readonly File[], folders?: readonly File[]) => void;
 };
 
@@ -51,7 +48,6 @@ const inWords = (files: readonly File[], refused: readonly RefusedFile[]) =>
     .filter(Boolean)
     .join(' ');
 
-// A file let go next to the area would open in the browser, and the page with all its input is gone.
 const keepPage = (event: DragEvent) => {
   if (event.defaultPrevented || !hasFiles(event.dataTransfer)) return;
   event.preventDefault();
@@ -71,13 +67,9 @@ const useKeptPage = () =>
 export type FileUploadProps = React.ComponentProps<'div'> &
   FileRules & {
     disabled?: boolean;
-    /** Takes a whole folder with everything inside. */
     folder?: boolean;
-    /** Takes more than one file at a time. */
     multiple?: boolean;
-    /** Gets the files that fit, and the others with the reason. Sending them is up to the app. */
     onFilesAdd?: (files: File[], refused: RefusedFile[]) => void;
-    /** What a screen reader says after files are added. */
     getStatusText?: (files: readonly File[], refused: readonly RefusedFile[]) => string;
   };
 
@@ -124,7 +116,6 @@ export function FileUpload({
 
   const pick = ({ currentTarget }: React.ChangeEvent<HTMLInputElement>) => {
     take([...(currentTarget.files ?? [])]);
-    // An empty input lets people pick the same file again.
     currentTarget.value = '';
   };
 
@@ -161,7 +152,6 @@ export function FileUpload({
 const isControl = (target: EventTarget) =>
   target instanceof Element && target.closest('a,button,input,label,select,textarea') !== null;
 
-// How a file comes in: it is held over the area, let go there, or the area itself is pressed.
 const useArea = () => {
   const { disabled, folder, open, take } = useFileUpload();
   const [over, setOver] = useState(false);
@@ -187,7 +177,6 @@ const useArea = () => {
     take(files, folders);
   };
 
-  // A press anywhere on the area is a short way to its button, for people with a mouse.
   const press = ({ target }: React.MouseEvent) => {
     if (!disabled && !isControl(target)) open();
   };
@@ -206,10 +195,6 @@ export function FileUploadArea({
   variant = 'default',
   ...props
 }: useRender.ComponentProps<'div'> & {
-  /**
-   * Compact is one row, for a form with many fields. Bare has no look and no press of its own: it
-   * takes the files people drop on a whole card or page.
-   */
   variant?: 'default' | 'compact' | 'bare';
 }): React.ReactElement {
   const { disabled, dropHandlers, over, press } = useArea();
@@ -241,7 +226,6 @@ export function FileUploadArea({
   });
 }
 
-// Covers a bare area while a file is held over it, and says what happens on letting go.
 export function FileUploadOverlay({
   className,
   ...props
@@ -258,8 +242,6 @@ export function FileUploadOverlay({
   );
 }
 
-// Each sheet stands in the middle. Its place in the fan is a transform, so the sheets can gather into
-// one pile and open again.
 const sheet =
   '[transform-box:fill-box] [transform-origin:center] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none';
 
@@ -279,7 +261,6 @@ export function FileUploadPapers({
   const right = useRef<SVGGElement>(null);
   const front = useRef<SVGGElement>(null);
 
-  // The animation has no first and no last step, so it starts from wherever the sheets are.
   useEffect(() => {
     if (added === 0 || movesLess()) return;
     gather(left.current, pile.back);
@@ -394,7 +375,6 @@ export function FileUploadTitle({
   over,
   ...props
 }: React.ComponentProps<'div'> & {
-  /** Takes the place of the title while a file is held over the area. */
   over?: React.ReactNode;
 }): React.ReactElement {
   return (
@@ -433,15 +413,12 @@ export function FileUploadDescription({
 
 const together = (...ids: (string | undefined)[]) => ids.filter(Boolean).join(' ');
 
-// The button is the control of a Field. Its name is the label of the field and its own words, so a
-// screen reader says “Delivery note, Choose file”.
 export function FileUploadTrigger({
   capture,
   disabled = false,
   onClick,
   ...props
 }: React.ComponentProps<typeof Button> & {
-  /** Opens the camera on a phone: environment for the back one, user for the front one. */
   capture?: Camera;
 }): React.ReactElement {
   const { disabled: allDisabled, hintId, open } = useFileUpload();
@@ -518,7 +495,6 @@ const tiles: Record<FileKind, string> = {
   text: 'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300',
 };
 
-// The browser keeps the bytes of a picture until its address is given back.
 const FilePicture = ({ file }: { file: File }) => {
   const show = useCallback(
     (image: HTMLImageElement) => {
@@ -538,9 +514,7 @@ export function FileUploadItemIcon({
   name,
   ...props
 }: React.ComponentProps<'span'> & {
-  /** The name of the file. Its ending gives the word and the color. */
   name: string;
-  /** A picture shows itself. */
   file?: File;
 }): React.ReactElement {
   const { kind, label } = fileKind(name);

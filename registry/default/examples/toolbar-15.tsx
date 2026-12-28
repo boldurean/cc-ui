@@ -58,7 +58,6 @@ const hint = 'Press a place to add a rack or take one out';
 const inPlace = (racks: Rack[], place: string) => racks.find((rack) => rack.place === place);
 const withId = (racks: Rack[], id?: string) => racks.find((rack) => rack.id === id);
 
-// A press takes a rack out, brings back the one that was there, or adds a new one.
 const pressPlace = ({ saved, plan }: Hall, place: string) => {
   if (inPlace(plan, place)) return plan.filter((rack) => rack.place !== place);
   const before = inPlace(saved, place);
@@ -163,7 +162,6 @@ const ChangesMenu = (props: ChangesProps) => (
   </Menu>
 );
 
-// On a narrow card the changes and Undo all wait here.
 const MoreMenu = ({ onUndoAll, ...props }: Omit<BarProps, 'onSave'>) => (
   <Menu>
     <Tooltip>
@@ -224,7 +222,6 @@ export function Toolbar15() {
   });
   const press = (place: string) => setHall(withPress(place));
 
-  // The bar can go away with its button, so the focus moves to the racks.
   const leaveBar = (next: Hall) => {
     setHall(next);
     racks.current?.focus();

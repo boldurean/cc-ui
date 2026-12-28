@@ -51,7 +51,6 @@ const guide = {
 
 const saveTime = 1200;
 
-// Saves a moment after the last word, so not every letter goes to the server.
 const useSaved = () => {
   const [changes, setChanges] = useState(0);
   const [saved, setSaved] = useState(0);

@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
 import { Label, Quiet, Tap } from '@/drawings/ui';
 
-// The handle is pulled to the right: the list gets wider and shows the times, the rest gives way.
 const loop = 7;
 const frame = { w: 336, h: 176 };
 const edge = 116;
@@ -38,7 +37,6 @@ export const { Hero, Compact } = makeDrawing({
         x={0.5}
         y={0.5}
       />
-      {/* Each sheet is two pieces, so its round corners stay round while it grows. */}
       <rect className={sheetClass} height={168} rx={10} width={104} x={4} y={4} />
       <rect className={sheetClass} height={168} rx={10} width={130} x={frame.w - 134} y={4} />
       <g className="resizable-edge">

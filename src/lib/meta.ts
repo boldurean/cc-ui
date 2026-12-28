@@ -1,6 +1,5 @@
 import site from '@/registry/site.json';
 
-// What a tab, a search result and a shared link show for a page.
 export const siteName = 'CC UI';
 export const siteDescription = 'React components, and the guidelines for using them well.';
 
@@ -12,8 +11,6 @@ export const pageTitle = (title?: string) =>
 
 export const absoluteUrl = (path: string) => `${site.url}${path}`;
 
-// People search for a component together with what they build with, so a search result says both. A
-// shared link already shows where it leads, so there the component keeps its plain name.
 type ComponentPage = { title: string; description: string; examples: number; inScenes: boolean };
 
 export const componentTitle = ({ title, inScenes }: ComponentPage) =>
@@ -32,13 +29,11 @@ export const componentDescription = ({ title, description, examples, inScenes }:
     ? `${title} in ${examples} real screens, built with React and Tailwind CSS. Look at each one working, then copy its code.`
     : `${description} Built with React and Tailwind CSS. ${examples} examples, added with the shadcn CLI.`;
 
-// Facts for search engines, in the words of schema.org.
 const dataScript = (data: Record<string, unknown>) => ({
   type: 'application/ld+json',
   children: JSON.stringify({ '@context': 'https://schema.org', ...data }),
 });
 
-// The path to a page, which a search result shows above its title.
 type Crumb = { name: string; path: string };
 
 export const breadcrumbs = (crumbs: readonly Crumb[]) =>
@@ -52,7 +47,6 @@ export const breadcrumbs = (crumbs: readonly Crumb[]) =>
     })),
   });
 
-// The name of the site, so a search result says CC UI and not cc-ui.dev.
 export const siteData = dataScript({
   '@type': 'WebSite',
   name: siteName,
@@ -60,7 +54,6 @@ export const siteData = dataScript({
   description: siteDescription,
 });
 
-// Addresses the site moved away from. Their pages redirect to the same path on the site.
 const movedHosts = ['ui.boldurean.com'];
 
 export const movedHostUrl = (href: string) => {
@@ -68,18 +61,14 @@ export const movedHostUrl = (href: string) => {
   return movedHosts.includes(host) ? `${site.url}${pathname}${search}` : undefined;
 };
 
-// These describe the picture named just before them, so they always follow it.
 const imageSize = [
   { property: 'og:image:width', content: '1200' },
   { property: 'og:image:height', content: '630' },
 ];
 
 type Words = { title: string; description: string };
-/** `share` is what a shared link says, where that differs from a search result. */
 type Share = Words & { path: string; share?: Words };
 
-// A component has a picture of its own for shared links, drawn by scripts/link-pictures.js. Every
-// other page keeps the one of the site.
 export const pictureMeta = (component: { slug: string; title: string }) => {
   const picture = pictureOf(component.slug);
   return [

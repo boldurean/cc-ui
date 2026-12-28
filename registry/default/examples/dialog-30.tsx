@@ -49,7 +49,6 @@ const resultOf = (counted: number | null, expected: number) => {
 
 type CountProps = { counted: number | null; expected: number };
 
-// Every result has a title and one line, so the buttons below never move.
 const Result = ({ counted, expected }: CountProps) => {
   const { look, title, note } = resultOf(counted, expected);
   const { variant, icon: Icon } = look;
@@ -89,9 +88,7 @@ const Counted = ({ value, onChange }: CountedProps) => (
 export function Dialog30() {
   const [open, setOpen] = useState(false);
   const [shelf, setShelf] = useState({ expected: 340, counted: '2 September' });
-  // The count lives outside the popup, so a press beside the dialog loses nothing.
   const [counted, setCounted] = useState<number | null>(332);
-  // It ends with Save count or Cancel, and the next one starts when the dialog opens again.
   const [ended, setEnded] = useState<'saved' | 'canceled' | null>(null);
 
   const handleOpenChange = (next: boolean) => {

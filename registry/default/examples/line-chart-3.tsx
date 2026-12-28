@@ -13,7 +13,6 @@ const tickets = counts.map((opened, index) => ({
   opened,
 }));
 
-// The mean of seven days evens out the quiet weekends.
 const weeks = rollingWindow(tickets, {
   size: 7,
   orderBy: 'day',

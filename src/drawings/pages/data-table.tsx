@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
 import { Framed, Quiet, Rule, Tap, Text } from '@/drawings/ui';
 
-// A press on a column name, and every row glides to its new place.
 const loop = 7;
 const sort = 2;
 const back = 6;
@@ -11,7 +10,6 @@ const top = 56;
 const edge = 284;
 const height = 38 + lane * 5;
 
-// Where each row stands before the press, and after it.
 const rows = [
   { id: 'laptops', name: 'Laptops', stock: '8', from: 0, to: 3 },
   { id: 'cables', name: 'Patch cables', stock: '340', from: 1, to: 0 },

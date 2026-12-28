@@ -54,7 +54,6 @@ const inviteGroup: Group = { name: 'Invite', items: [invite] };
 const matching = (people: Person[], query: string) =>
   people.filter(({ name }) => name.toLowerCase().includes(query.toLowerCase()));
 
-// The way to invite someone stays, whatever people type.
 const toGroups = (query: string): Group[] => [
   ...[
     { name: 'At work now', items: matching(atWork, query) },

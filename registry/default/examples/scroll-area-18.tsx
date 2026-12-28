@@ -36,7 +36,6 @@ const lines = [
   { at: '11:37:22', server: 'All', text: '5 servers saved', note: '96 GB', copied: 0 },
 ];
 
-// `seen` is the last line people have looked at, `followed` says that they were at the end once.
 type Log = { count: number; seen: number; atEnd: boolean; followed: boolean };
 
 const firstLog: Log = { count: 14, seen: 11, atEnd: false, followed: false };
@@ -97,19 +96,16 @@ const useLog = (running: boolean) => {
   const [log, setLog] = useState(firstLog);
   const { count, seen, atEnd, followed } = log;
 
-  // Opens a little above the end, where reading stopped.
   useEffect(() => {
     viewport.current?.scrollTo({ top: 20, behavior: 'instant' });
   }, []);
 
-  // New lines come in once people follow the log.
   useEffect(() => {
     if (!running || !followed || count === lines.length) return undefined;
     const next = window.setTimeout(() => setLog(addLine), 3000);
     return () => window.clearTimeout(next);
   }, [running, followed, count]);
 
-  // At the end the view goes along with each new line. Further up it stays where people read.
   useEffect(() => {
     if (!atEnd || seen < count) return;
     viewport.current?.scrollTo({ top: viewport.current.scrollHeight, behavior: 'instant' });
@@ -123,7 +119,6 @@ const useLog = (running: boolean) => {
 
   const showNew = () => {
     setLog({ ...log, seen: count });
-    // The button goes away, so the focus moves on to the log.
     viewport.current?.focus({ preventScroll: true });
     viewport.current?.scrollTo({ top: viewport.current.scrollHeight });
   };

@@ -7,7 +7,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 
-// The last bar is the one that still grows: this hour, today, this week.
 const spans = [
   {
     bars: [

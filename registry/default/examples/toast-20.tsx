@@ -15,7 +15,6 @@ import { toastManager } from '@/registry/default/ui/toast';
 
 const toastId = 'delivery-in-dublin';
 
-// The fronts of two rows face each other across a cold aisle.
 const aisles = [
   { front: 'A', back: 'B' },
   { front: 'C', back: 'D' },

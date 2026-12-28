@@ -26,14 +26,12 @@ const shortcuts = [
   { name: 'This year', from: new Date(2026, 0, 1), to: today },
 ];
 
-// Orders on a day of the week, Sunday first.
 const ordersOn = [0, 9, 8, 7, 8, 5, 1];
 
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
 
 const isSameDay = (one: Date, other: Date) => one.getTime() === other.getTime();
 
-// Rounded, because a day is an hour shorter or longer when the clocks change.
 const lengthOf = ({ from, to }: Period) =>
   Math.round((to.getTime() - from.getTime()) / 86_400_000) + 1;
 

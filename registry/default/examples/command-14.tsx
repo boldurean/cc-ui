@@ -19,7 +19,6 @@ import { Popover, PopoverPopup } from '@/registry/default/ui/popover';
 
 type Person = { name: string; initials: string; tone: string };
 type Day = { label: string; words: string; date: Date; free: Person[] };
-// The start is where the text of the field begins, behind the name of the site.
 type Site = { label: string; lastVisit: string; start: string };
 
 const tim: Person = {
@@ -77,7 +76,6 @@ const sites: Site[] = [
   },
 ];
 
-// The way to another day stays, whatever people type.
 const findDays = (query: string) => [
   ...days.filter(({ label, date }) =>
     `${label} ${toText(date)}`.toLowerCase().includes(query.toLowerCase())
@@ -92,7 +90,6 @@ const toDay = (date: Date): Day =>
     date,
   };
 
-// The last row has no date of its own, only the one people picked.
 const noteOf = (item: Day, picked: Day) => {
   if (item !== anotherDay) return toText(item.date);
   return picked.label === anotherDay.label ? picked.words : '';
@@ -303,7 +300,6 @@ export function Command14() {
   const [site, setSite] = useState<Site | null>(cork);
   const [day, setDay] = useState(tomorrow);
   const [status, setStatus] = useState<Status>('open');
-  // The field takes the focus only after a step, so the page does not jump on load.
   const [moved, setMoved] = useState(false);
 
   const changeSite = (next: Site | null) => {

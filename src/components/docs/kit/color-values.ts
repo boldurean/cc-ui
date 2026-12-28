@@ -1,5 +1,3 @@
-// Reads the theme file, so the Colors page shows the values the components really use.
-
 export type Swatch = { step: string; hex: string };
 export type Ramp = { name: string; swatches: Swatch[] };
 export type Block = Record<string, string>;
@@ -25,7 +23,6 @@ export const rampsOf = (css: string): Ramp[] => {
 export const pickRamps = (ramps: Ramp[], names: readonly string[]): Ramp[] =>
   names.flatMap((name) => ramps.filter((ramp) => ramp.name === name));
 
-// The declarations of a top-level rule such as `:root` or `.dark`, comments left out.
 export const blockOf = (css: string, selector: string): Block => {
   const start = css.indexOf(`\n${selector} {`);
   if (start < 0) return {};
@@ -35,7 +32,6 @@ export const blockOf = (css: string, selector: string): Block => {
   );
 };
 
-// Dark overrides only some roles, so a dark sample starts from the light ones.
 export const themesOf = (css: string): { light: Block; dark: Block } => {
   const light = blockOf(css, ':root');
   return { light, dark: { ...light, ...blockOf(css, '.dark') } };

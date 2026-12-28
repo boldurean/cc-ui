@@ -25,7 +25,6 @@ const ways = [
   { way: 'Given out', color: 'var(--chart-petrol)' },
   { way: 'Came back', color: 'var(--chart-teal)' },
 ];
-// The left side counts below zero. People only see the number without the minus.
 const given = months.map(({ month, out }) => ({
   month,
   way: 'Given out',

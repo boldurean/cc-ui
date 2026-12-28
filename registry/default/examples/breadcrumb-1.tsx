@@ -47,7 +47,6 @@ export function Breadcrumb1() {
               >
                 Orders
               </MenuItem>
-              {/* A phone has no room for this step, so it moves in here. */}
               <MenuItem
                 className="sm:hidden"
                 render={({ children, ...props }) => (

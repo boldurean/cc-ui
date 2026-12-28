@@ -95,7 +95,6 @@ export function InteractiveChart6() {
         definition={detail}
         height={200}
       />
-      {/* The two sides of the window are as tall as the strip, not taller. */}
       <Chart
         ariaLabel="Tickets in all 52 weeks. Move the window to pick some"
         className="rounded-lg bg-muted [&_.handle]:[height:100%] [&_.handle]:[y:0px]"

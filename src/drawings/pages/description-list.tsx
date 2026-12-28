@@ -1,7 +1,6 @@
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Btn, Label, Quiet, Rule, Tap } from '@/drawings/ui';
 
-// Facts about one order. One of them is still missing, and it gets its value in the same place.
 const loop = 7;
 const added = 2.4;
 const row = 40;

@@ -12,7 +12,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Each room is a box with its corners in meters.
 const rooms = [
   { room: 'Oak', signal: 92, box: [0, 0, 12, 8] },
   { room: 'Birch', signal: 88, box: [12, 0, 21, 8] },
@@ -29,7 +28,6 @@ const rooms = [
   x: (left + right) / 2,
   y: (top + bottom) / 2,
 }));
-// The strongest first. The ink is the one that reads best on the color of the room.
 const levels = [
   { over: 80, level: 'Strong', ink: 'var(--color-white)' },
   { over: 40, level: 'Good', ink: 'var(--foreground)' },

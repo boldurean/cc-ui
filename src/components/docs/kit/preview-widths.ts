@@ -1,8 +1,5 @@
-// Preview widths per example. Most form controls are narrowed to 256 px, so a field is shown at
-// the width people use it.
 const previewClasses: Partial<Record<string, string>> = {
   'button-38': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
-  // Our own examples: they set their own maximum width and fill up to it.
   'button-orders': '**:data-[slot=preview]:w-full',
   'button-form': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-md',
   'button-card': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-md',
@@ -208,7 +205,6 @@ const previewClasses: Partial<Record<string, string>> = {
   'tree-4': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-xs',
 };
 
-// Examples that need a whole window run in an iframe at this height, in px.
 export const framedExamples: Partial<Record<string, number>> = {
   'sidebar-app': 560,
   'sidebar-icons': 560,
@@ -216,7 +212,6 @@ export const framedExamples: Partial<Record<string, number>> = {
   'sidebar-levels': 560,
 };
 
-// Charts take the whole width they are given, so all of them share one line here.
 const chartNames =
   /^(line|area|bar|pie|radar|scatter|distribution|gantt|candlestick|multiple|interactive)-charts?-|^(heatmap|treemap|sankey|network|map)-/;
 

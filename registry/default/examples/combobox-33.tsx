@@ -42,7 +42,6 @@ const Match = ({ text, query }: { text: string; query: string }) => {
 
 type LinkedProps = { linked: Ticket[]; onUnlink: (ticket: Ticket) => void };
 
-// Room for three from the start, so a new one moves nothing. With more, the list scrolls.
 const LinkedTickets = ({ linked, onUnlink }: LinkedProps) => (
   <ul
     aria-label="Linked tickets"
@@ -81,7 +80,6 @@ type SearchProps = { choices: Ticket[]; onLink: (ticket: Ticket) => void };
 const TicketSearch = ({ choices, onLink }: SearchProps) => {
   const [text, setText] = useState('');
 
-  // A picked ticket moves to the list below, so the field is free for the next search.
   return (
     <Combobox
       autoHighlight

@@ -53,7 +53,6 @@ const RackTile = ({ name, degrees, side }: Rack & { side: string }) => {
   );
 };
 
-// The fronts of both rows face the cold aisle between them.
 const RackRow = ({ racks: inRow, side }: { racks: Rack[]; side: string }) => (
   <div className="flex gap-2">
     {inRow.map((rack) => (
@@ -90,7 +89,6 @@ export function ScrollArea16() {
   const [picked, setPicked] = useState('A4');
   const shown = racks.find(({ name }) => name === picked);
 
-  // Opens with the picked rack in the middle.
   useEffect(() => {
     const plan = viewport.current;
     const rack = plan?.querySelector<HTMLElement>('[data-checked]');

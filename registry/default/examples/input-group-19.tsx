@@ -19,7 +19,6 @@ const countries = [
   { dial: '+31', label: 'Netherlands', value: 'NL' },
 ];
 
-// The group draws the border, so the trigger only keeps the line between the two parts.
 const triggerClassName =
   'min-h-0 w-fit min-w-0 shrink-0 self-stretch rounded-e-none border-0 border-e bg-transparent shadow-none before:hidden sm:min-h-0 dark:bg-transparent';
 

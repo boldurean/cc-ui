@@ -1,7 +1,3 @@
-// The CC UI mark (owner, 15 December 2026): the loader's 3 × 2 dots on a Cobalt tile, the flat twin
-// of the glass mark for small sizes. At rest two dots are dim, as if caught mid-shimmer. While a
-// page loads, the tab icon steps through the loading frames, a few lit and a few dim, as the loader
-// does. Cobalt reads on light and dark tab bars alike, so one icon serves both.
 export type MarkDot = { key: string; x: number; y: number };
 
 const columns = [9, 16, 23];

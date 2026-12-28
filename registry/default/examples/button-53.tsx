@@ -8,7 +8,6 @@ import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/u
 
 const syncingMs = 1200;
 
-// Every answer stands in the same place and names the one that a new try brings.
 const answers = {
   failed: {
     variant: 'error',

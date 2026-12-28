@@ -33,7 +33,6 @@ const pages = [
 
 const lines = ['w-3/5', 'w-18/25', 'w-1/2', 'w-2/3'];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,

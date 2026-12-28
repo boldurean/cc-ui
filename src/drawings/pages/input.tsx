@@ -1,7 +1,6 @@
 import { makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Field, Quiet, Ring, Tap, Typed } from '@/drawings/ui';
 
-// One line that people type into: focus lights the frame, and the value replaces the placeholder.
 const loop = 7.2;
 const typed = [
   { key: 'empty', text: '', from: 1.8, to: 2.5 },

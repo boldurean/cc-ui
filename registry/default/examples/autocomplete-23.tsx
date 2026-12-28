@@ -27,7 +27,6 @@ import { Textarea } from '@/registry/default/ui/textarea';
 type Reason = { text: string; times: number };
 type Reasons = { value: string; items: Reason[] };
 
-// The reason that people write most often stands first.
 const reasons: Reason[] = [
   { text: 'Damaged in transit', times: 4 },
   { text: 'Ordered one too many', times: 3 },
@@ -72,7 +71,6 @@ const ReasonField = () => {
   const [text, setText] = useState('');
   const [asked, setAsked] = useState(false);
   const groups = usedBefore(text);
-  // A reason in people's own words needs no list, so it goes away without a word.
   const open = asked && groups.length > 0;
 
   return (
@@ -91,7 +89,6 @@ const ReasonField = () => {
       >
         <AutocompleteInput
           onKeyDown={(event) => {
-            // With the list closed the arrow keys move through the text, and Escape keeps it.
             if (!open) event.preventBaseUIHandler();
           }}
           placeholder="e.g. Damaged in transit"

@@ -25,7 +25,6 @@ const pages = [
   { title: 'Reports', note: 'Numbers of the last 30 days' },
 ];
 
-// The same six pages twice. What finds no room in the bar stands on top of More.
 const bars = [
   {
     id: 'wide',
@@ -48,7 +47,6 @@ type Bar = (typeof bars)[number];
 
 const addressOf = (title: string) => `#${title.toLowerCase()}`;
 
-// More takes the color of the current page when that page is inside it.
 const holds = (folded: Bar['folded'], current: string) =>
   folded.some(({ titles }) => titles.includes(current));
 

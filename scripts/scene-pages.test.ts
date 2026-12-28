@@ -7,7 +7,6 @@ const pages = readdirSync(folder).map((file) => ({
   text: readFileSync(new URL(file, folder), 'utf8'),
 }));
 
-// Each grid of a page: one per task, or one for the whole page when it has no tasks.
 const gridsIn = (text: string) =>
   (text.match(/<Task [\s\S]*?<\/Task>/g) ?? [text]).map((grid) =>
     [...grid.matchAll(/<Scene name="([\w-]+)"([^>]*)>/g)].map(([, name, props]) => ({
@@ -16,8 +15,6 @@ const gridsIn = (text: string) =>
     }))
   );
 
-// Two scenes share a row and a wide one takes it alone, so a single scene before a wide one, or at
-// the end, leaves half a row empty.
 const leavesHole = (grid: readonly { wide: boolean }[]) =>
   grid
     .map(({ wide }) => (wide ? 'w' : 'n'))

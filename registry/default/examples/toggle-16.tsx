@@ -17,7 +17,6 @@ const costInAll = lines.reduce((sum, { count, price }) => sum + count * price, 0
 const inEuros = (amount: number) =>
   `€${amount.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-// The price keeps its place while it is hidden, so no line of the note moves.
 const NoteLine = ({ line, priced }: { line: Line; priced: boolean }) => (
   <li className="relative flex h-9 items-center gap-2 border-t">
     <span className="w-5 text-end text-muted-foreground tabular-nums">{line.count}</span>

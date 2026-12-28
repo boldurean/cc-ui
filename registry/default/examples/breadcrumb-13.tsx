@@ -44,7 +44,6 @@ const keep = (counts: Counts, id: 'racks' | 'repairs'): Counts => ({
 
 const freeAll = (counts: Counts): Counts => ({ free: totalOf(counts), racks: 0, repairs: 0 });
 
-// The site and the warehouse are other pages, so a press on a step stays here.
 const stay = (event: MouseEvent) => event.preventDefault();
 
 const Trail = () => (

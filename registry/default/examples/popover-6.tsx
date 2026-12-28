@@ -27,7 +27,6 @@ export const Popover6 = () => {
   const [triggerId, setTriggerId] = useState<string | null>(null);
   const warehouse = findWarehouse(triggerId);
 
-  // Keep the last trigger while the popover closes, so its text stays during the fade.
   const handleOpenChange = (
     nextOpen: boolean,
     eventDetails: PopoverPrimitive.Root.ChangeEventDetails

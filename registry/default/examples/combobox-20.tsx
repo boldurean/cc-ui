@@ -24,7 +24,6 @@ const directory: Person[] = [
   { id: 'p6', name: 'Vasilii Boldurean', team: 'Site leads' },
 ];
 
-// Stands in for a request to your server.
 const searchPeople = async (query: string, matches: (text: string, query: string) => boolean) => {
   await new Promise((resolve) => setTimeout(resolve, 500));
   return directory.filter((person) => matches(person.name, query) || matches(person.team, query));
@@ -46,7 +45,6 @@ export const Combobox20 = () => {
   const request = useRef<AbortController | null>(null);
   const { contains } = useComboboxFilter();
 
-  // Keep the chosen person in the list, so the field can show their name.
   const items =
     selected === null || results.some((person) => person.id === selected.id)
       ? results

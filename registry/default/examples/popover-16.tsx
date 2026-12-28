@@ -17,7 +17,6 @@ import {
 
 const longest = 4;
 
-// The other racks and the hall each one stands in.
 const otherRacks: Record<string, string> = {
   C1: 'Hall 1',
   C2: 'Hall 1',
@@ -63,7 +62,6 @@ const RenameForm = ({ name, draft, onDraftChange, onRename }: RenameFormProps) =
         spellCheck={false}
         value={draft}
       />
-      {/* The hint and the error share one line, so the buttons stay where they are. */}
       <div aria-live="polite" className="min-h-4">
         <FieldDescription className="data-invalid:hidden">
           No two racks share a name
@@ -82,7 +80,6 @@ const RenameForm = ({ name, draft, onDraftChange, onRename }: RenameFormProps) =
 
 const RenamePopover = ({ name, onChange }: { name: string; onChange: (name: string) => void }) => {
   const [open, setOpen] = useState(false);
-  // Lives outside the popup, so only Cancel forgets the name, never a stray press.
   const [draft, setDraft] = useState(name);
   const rename = () => {
     onChange(cleaned(draft));

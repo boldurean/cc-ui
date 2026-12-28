@@ -25,10 +25,8 @@ const pages = [
 const sites = ['Dublin', 'Leeds', 'Bristol', 'Cork'] as const;
 type Site = (typeof sites)[number];
 
-// Minutes since midnight, so 830 is 13:50.
 const firstCounts: Record<Site, number> = { Dublin: 845, Leeds: 830, Bristol: 838, Cork: 832 };
 
-// What a site held at its first count, and what has left its shelves since then.
 const parts = [
   { name: 'Patch cable, 3 m', code: 'PC-204', Dublin: 310, Leeds: 340, Bristol: 85, Cork: 40 },
   { name: 'Fiber cable, 3 m', code: 'FC-210', Dublin: 120, Leeds: 96, Bristol: 60, Cork: 24 },
@@ -44,7 +42,6 @@ const answerTime = 4000;
 const clock = (minutes: number) =>
   `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -81,7 +78,6 @@ type SiteRowProps = {
   onPick: () => void;
 };
 
-// The dots stand where the time was, so the row keeps its shape.
 const SiteRow = ({ site, time, syncing, isCurrent, onPick }: SiteRowProps) => (
   <SidebarMenuItem>
     <SidebarMenuButton
@@ -145,7 +141,6 @@ export function Spinner6() {
     syncing: queue.includes(site),
   });
 
-  // Sites sync one after the other. Each count ends three minutes after the newest one.
   useEffect(() => {
     if (next === undefined) return undefined;
     const answer = window.setTimeout(() => {

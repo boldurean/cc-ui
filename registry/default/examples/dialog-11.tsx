@@ -21,8 +21,6 @@ const shortcuts = [
   { keys: ['Esc'], label: 'Close a dialog' },
 ];
 
-// The bare popup draws no surface, so the close button can sit outside the card, above its
-// corner, and the card draws its own.
 export const Dialog11 = () => (
   <Dialog>
     <DialogTrigger render={<Button variant="outline" />}>Keyboard shortcuts</DialogTrigger>

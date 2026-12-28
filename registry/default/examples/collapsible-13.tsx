@@ -29,7 +29,6 @@ const people = {
 
 type Step = { what: string; person: keyof typeof people; time: string };
 
-// Newest first. The last word stays in view, the way there folds away.
 const lastStep: Step = { what: 'Closed', person: 'anthony', time: '9:40' };
 const earlierSteps: Step[] = [
   { what: 'Disk swapped', person: 'tim', time: '9:20' },

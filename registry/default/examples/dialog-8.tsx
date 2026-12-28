@@ -34,7 +34,6 @@ export const Dialog8 = () => {
   const [triggerId, setTriggerId] = useState<string | null>(null);
   const person = findPerson(triggerId);
 
-  // Keep the last trigger while the dialog closes, so its fields stay during the fade.
   const handleOpenChange = (
     nextOpen: boolean,
     eventDetails: DialogPrimitive.Root.ChangeEventDetails

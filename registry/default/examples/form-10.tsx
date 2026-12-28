@@ -36,7 +36,6 @@ type Filters = { states: string[]; supplier: Supplier; from: string; to: string 
 
 const totals = [1140, 360, 480, 200, 2280, 95, 840, 1235];
 
-// The list behind the filters: 32 orders, every third one from Hartmann.
 const orders: Order[] = states.flatMap(({ id, orders: count }) =>
   Array.from({ length: count }, (_, place) => ({
     state: id,
@@ -53,7 +52,6 @@ const hasSupplier = ({ supplier }: Filters, order: Order) =>
 const hasTotal = ({ from, to }: Filters, order: Order) =>
   order.total >= Number(from) && (to === '' || order.total <= Number(to));
 
-// No state ticked means that the state does not matter.
 const hasState = ({ states: ticked }: Filters, order: Order) =>
   ticked.length === 0 || ticked.includes(order.state);
 

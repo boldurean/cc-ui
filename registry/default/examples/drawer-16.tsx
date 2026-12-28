@@ -13,7 +13,6 @@ import {
   DrawerTitle,
 } from '@/registry/default/ui/drawer';
 
-// The frame stands in for a phone screen. The drawer and its swipe area stay inside it.
 export const Drawer16 = () => {
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
 

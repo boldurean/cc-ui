@@ -26,7 +26,6 @@ export const Tooltip5 = () => {
   const [open, setOpen] = useState(false);
   const [triggerId, setTriggerId] = useState<string | null>(null);
 
-  // Keep the last trigger while the tooltip closes, so its text stays during the fade.
   const handleOpenChange = (
     nextOpen: boolean,
     eventDetails: TooltipPrimitive.Root.ChangeEventDetails

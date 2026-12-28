@@ -15,9 +15,6 @@ export default defineConfig({
     port: 3000,
   },
   plugins: [
-    // The site runs on Cloudflare Workers. Pages render on each request, not at build time, so
-    // the theme cookie reaches the server and a pinned Light or Dark shows from the first paint.
-    // Unit tests run in Node, not in a Worker.
     ...(process.env.VITEST ? [] : [cloudflare()]),
     pageExamples(root),
     fumadocsMdx(),

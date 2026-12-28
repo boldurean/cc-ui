@@ -115,7 +115,6 @@ export function Pagination13() {
     turnTo(page + (steps[key.toLowerCase()] ?? 0));
   };
 
-  // A press anywhere in the frame gives it the focus, and from then on it hears the keys.
   return (
     <Frame className="w-full max-w-82 outline-none" onKeyDown={handleKeyDown} tabIndex={-1}>
       <FrameHeader className="h-12 flex-row items-center justify-between px-4 py-0">

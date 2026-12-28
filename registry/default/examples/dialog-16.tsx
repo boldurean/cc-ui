@@ -141,7 +141,6 @@ export const Dialog16 = () => {
   const [current, setCurrent] = useState(1);
   const last = current === steps.length - 1;
 
-  // Enter in a field does the same as the main button.
   const goOn = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setOpen(!last);
@@ -151,7 +150,6 @@ export const Dialog16 = () => {
   return (
     <Dialog onOpenChange={setOpen} open={open}>
       <DialogTrigger render={<Button variant="outline" />}>Add a site…</DialogTrigger>
-      {/* The popup and every step stay on the page, so nothing people filled in gets lost. */}
       <DialogPopup
         className="sm:max-w-115"
         portalProps={{ keepMounted: true }}

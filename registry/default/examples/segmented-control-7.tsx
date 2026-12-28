@@ -46,7 +46,6 @@ const SpeedControl = ({ speed, onChange }: { speed: Speed; onChange: (speed: Spe
   </SegmentedControl>
 );
 
-// The truck stands over the day of arrival. Both lines start in the middle of the first day.
 const Way = ({ daysAway }: { daysAway: number }) => (
   <div
     aria-hidden="true"

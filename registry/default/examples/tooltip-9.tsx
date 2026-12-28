@@ -19,7 +19,6 @@ const files = [
 const isCut = (element?: Element) =>
   element !== undefined && element.scrollWidth > element.clientWidth;
 
-// A name that fits needs no second copy, so its tooltip stays closed.
 const openOnlyWhenCut = (open: boolean, details: TooltipPrimitive.Root.ChangeEventDetails) => {
   if (open && !isCut(details.trigger)) details.cancel();
 };

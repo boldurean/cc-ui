@@ -83,7 +83,6 @@ const Setting = ({ risk, on, onChange }: SettingProps) => {
           {on ? risk.on : risk.off}
         </FieldDescription>
       </div>
-      {/* On waits for the answer, off happens at once. */}
       <Switch checked={on} onCheckedChange={(next) => (next ? setAsking(true) : onChange(false))} />
       <Question onAgree={() => onChange(true)} onOpenChange={setAsking} open={asking} risk={risk} />
     </Field>

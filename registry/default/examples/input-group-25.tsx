@@ -15,7 +15,6 @@ import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 
 const userName = 'floor3-desk12';
-// Three plain words are easy to read out. In a real app they come from the server.
 const firstWords = ['copper', 'window', 'seven'].join(' ');
 
 const CopyButton = ({ name, text }: { name: string; text: string }) => {
@@ -61,7 +60,6 @@ const PasswordField = () => {
     <Field>
       <div className="flex w-full items-center justify-between gap-4">
         <FieldLabel>First password</FieldLabel>
-        {/* The field keeps room for one button, so this one stands next to the label. */}
         <Button
           className="h-auto px-0 font-normal text-muted-foreground leading-4 sm:h-auto"
           onClick={() => setShown(!shown)}

@@ -48,7 +48,6 @@ const otherOrders = (round: number) =>
     return { what: `${count} ${name}`, total: count * price };
   });
 
-// Stands in for your server, which looks through all orders and sends one page of them.
 const orders = rackOrders
   .flatMap((order, round) => [order, ...otherOrders(round)])
   .slice(0, 110)
@@ -113,7 +112,6 @@ const Search = ({ query, onSearch }: SearchProps) => {
 
 type Slot = number | 'before' | 'after';
 
-// Up to five pages all have a link. After that the gaps take the place of the pages left out.
 const slotsFor = (page: number, lastPage: number): Slot[] => {
   if (lastPage <= 5) return Array.from({ length: lastPage }, (_, step) => step + 1);
   if (page <= 3) return [1, 2, 3, 'after', lastPage];
@@ -184,7 +182,6 @@ export function Pagination8() {
   const words = query.trim().toLowerCase();
   const found = orders.filter(({ what }) => what.toLowerCase().includes(words));
 
-  // Page 14 of all orders may not exist among the ones that are left, so a search starts over.
   const search = (next: string) => {
     setQuery(next);
     setPage(1);

@@ -95,7 +95,6 @@ export function PasswordField16() {
         <CardDescription aria-live="polite">
           {shown ? 'Each one works once' : 'Hidden'}
         </CardDescription>
-        {/* One button for both, so the focus has a place to come back to. */}
         <Button
           aria-haspopup={shown ? undefined : 'dialog'}
           onClick={() => (shown ? setShown(false) : setAsking(true))}

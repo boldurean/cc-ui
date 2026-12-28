@@ -84,7 +84,6 @@ const everyone = groups.flatMap(({ options }) => options);
 
 type Option = (typeof everyone)[number];
 
-// The team is part of the label, so typing a team finds its people too.
 const OwnerItem = ({ option }: { option: Option }) => (
   <SelectItem label={`${option.label} ${option.team}`} value={option.value}>
     <span className="flex items-center gap-2">

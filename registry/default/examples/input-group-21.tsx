@@ -29,8 +29,6 @@ const rights = [
   { label: 'Can edit', note: 'People can change the order', value: 'edit' },
 ];
 
-// The link is read only, so the group is a flat plate. The trigger stands on it as a part of its own,
-// because people can change it.
 const triggerClassName =
   'order-last -m-px min-h-0 w-fit min-w-0 shrink-0 self-stretch rounded-s-none font-medium sm:min-h-0';
 

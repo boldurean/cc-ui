@@ -2,7 +2,6 @@ import { XIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Btn, Icon, Label, Quiet, Ring, Tap, Typed } from '@/drawings/ui';
 
-// A quick task in a small panel next to its button. The page stays in view all along.
 const loop = 7;
 
 export const { Hero, Compact } = makeDrawing({

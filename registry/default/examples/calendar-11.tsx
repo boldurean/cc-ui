@@ -10,7 +10,6 @@ const today = new Date(2026, 11, 15);
 const holidays = [new Date(2026, 11, 25), new Date(2027, 0, 1)];
 const benches = 24;
 
-// Benches in use, from the first of the month on.
 const december = [
   14, 18, 12, 22, 0, 0, 24, 17, 13, 11, 22, 0, 0, 19, 16, 13, 18, 24, 0, 0, 20, 12, 9, 4, 0, 0, 0,
   6, 5, 2, 0,

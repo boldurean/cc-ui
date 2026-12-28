@@ -2,7 +2,6 @@ import { CalendarIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Btn, Icon, Label, Quiet, Rule, Tap, Text } from '@/drawings/ui';
 
-// Why there is nothing here yet, and the one thing to do next.
 const loop = 7;
 const meetings = [
   ['Stock review', 'Monday, 10:00'],

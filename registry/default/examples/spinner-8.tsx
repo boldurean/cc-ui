@@ -12,7 +12,6 @@ import {
 import { RadioGroupPrimitive, RadioPrimitive } from '@/registry/default/ui/radio-group';
 import { Spinner } from '@/registry/default/ui/spinner';
 
-// The bigger a device, the taller its row, as in the rack.
 const devices = [
   { id: 'switch', name: 'Core switch', place: 'Unit 42', front: 'ports', height: 'h-11' },
   { id: 'firewall', name: 'Firewall', place: 'Unit 41', front: 'bar', height: 'h-11' },
@@ -98,7 +97,6 @@ export function Spinner8() {
   const [picked, setPicked] = useState<DeviceId>('server-35');
   const [restarting, setRestarting] = useState<DeviceId | null>('server-35');
   const [back, setBack] = useState<Partial<Record<DeviceId, string>>>({});
-  // Minutes since midnight, so 848 is 14:08.
   const [minute, setMinute] = useState(848);
   const running = devices.filter(({ id }) => id !== restarting).length;
 

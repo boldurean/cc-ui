@@ -18,7 +18,6 @@ const suppliers = ['Hartmann', 'Northlink', 'Hartmann'];
 
 type Order = { id: string; name: string; supplier: string };
 
-// Stands in for a server, which sends one page at a time.
 const pageOf = (pageIndex: number): Order[] =>
   Array.from({ length: Math.min(pageSize, rowCount - pageIndex * pageSize) }, (_, place) => {
     const number = pageIndex * pageSize + place;

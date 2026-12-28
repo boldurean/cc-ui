@@ -1,7 +1,6 @@
 import { across, hidden, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
 import { Chevron, Label, Quiet, Rule, Tap } from '@/drawings/ui';
 
-// Open one section, and the one before closes.
 const loop = 7;
 const questions = [
   {
@@ -24,7 +23,6 @@ export const { Hero, Compact } = makeDrawing({
     'first-shut': shown(loop, 3, 6.4),
     second: shown(loop, 3, 6.4),
     'second-shut': hidden(loop, 3, 6.4),
-    // An answer leaves before the rows move and the next one comes once they stand.
     'first-answer': hidden(loop, 2.85, 6.7),
     'second-answer': shown(loop, 3.3, 6.2),
     slide: moves(loop, 0.3, [3, across(0)], [6.4, across(0, -32)]),

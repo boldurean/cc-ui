@@ -18,14 +18,12 @@ const week: Day[] = [
   { name: 'Friday', open: false, from: '7:00', to: '16:00' },
 ];
 
-// Minutes since midnight, or null when the text is not a time.
 const minutesOf = (time: string) => {
   const [, hours, minutes] = /^(\d{1,2}):([0-5]\d)$/.exec(time.trim()) ?? [];
   if (hours === undefined || Number(hours) > 24) return null;
   return Number(hours) * 60 + Number(minutes);
 };
 
-// Null means the two times don't make a day.
 const hoursOf = ({ from, to }: Day) => {
   const [start, end] = [minutesOf(from), minutesOf(to)];
   if (start === null || end === null || end <= start) return null;

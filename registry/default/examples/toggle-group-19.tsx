@@ -62,7 +62,6 @@ const PartDrawing = ({ children }: { children: ReactNode }) => (
   </svg>
 );
 
-// Both views fill the same height, so nothing below the frame moves when people switch.
 const viewHeight = 'h-37 @max-sm:h-46 @max-2xs:h-72';
 
 const Tiles = () => (
@@ -117,7 +116,6 @@ export function ToggleGroup19() {
         <p className="flex-1 text-muted-foreground text-sm">3 parts</p>
         <ToggleGroup
           aria-label="View"
-          // There is always one view, so a second press on it changes nothing.
           onValueChange={([next], details) => (next ? setView(next as View) : details.cancel())}
           value={[view]}
           variant="outline"

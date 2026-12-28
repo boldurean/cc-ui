@@ -13,7 +13,6 @@ const moves = [
   { step: 'Broken', laptops: -61 },
   { step: 'Sold', laptops: -55 },
 ];
-// Each bar starts where the one before it ends. The first and the last stand on the ground.
 const steps = waterfall(moves, { value: 'laptops', total: true }).map((row) =>
   row.kind === 'total'
     ? { ...row, step: 'In December' }

@@ -2,7 +2,6 @@ import { CopyIcon, PrinterIcon, Trash2Icon } from 'lucide-react';
 import { across, makeDrawing, moves, shown } from '@/drawings/kit';
 import { Box, Icon, Text } from '@/drawings/ui';
 
-// An icon button says its name when the pointer rests on it.
 const loop = 7.5;
 const turn = loop / 3;
 const buttons = [

@@ -1,5 +1,3 @@
-// Types for cc-ui.mjs, for the tests and the page that checks a screen. Apps load the plugin from a
-// lint config, which needs none.
 type Node = { type: string; loc?: { start: { line: number } } | null };
 type Report = { node: Node; messageId: string; data: Record<string, string | number> };
 type Visitors = { ImportDeclaration: (node: Node) => void; JSXElement: (node: Node) => void };

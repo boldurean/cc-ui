@@ -36,7 +36,6 @@ const Answer = ({ id, name, note }: (typeof answers)[number]) => (
 
 type PaperFieldProps = { email: string; onChange: (email: string) => void };
 
-// The error takes the place of the hint, so the buttons below stay where they are.
 const PaperField = ({ email, onChange }: PaperFieldProps) => (
   <Field className="group ps-7 pt-3.5 sm:ps-6.5">
     <FieldLabel>Send the paper to</FieldLabel>
@@ -74,7 +73,6 @@ export function Fieldset7() {
             ))}
           </RadioGroup>
           <Collapsible open={answer === 'destroy'}>
-            {/* The panel cuts off what sticks out. Four more pixels keep the focus ring whole. */}
             <CollapsiblePanel className="-me-1 pe-1">
               <PaperField email={email} onChange={setEmail} />
             </CollapsiblePanel>

@@ -9,7 +9,6 @@ import {
   firstColumnStays,
 } from '@/registry/default/ui/data-table';
 
-// The newest month comes first, as that is the one people ask about.
 const months = ['Dec', 'Nov', 'Oct', 'Sep', 'Aug', 'Jul', 'Jun', 'May', 'Apr', 'Mar', 'Feb', 'Jan'];
 const limit = 6;
 

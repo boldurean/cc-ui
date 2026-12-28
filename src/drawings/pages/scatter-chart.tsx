@@ -1,7 +1,6 @@
 import { hidden, makeDrawing, type Stop } from '@/drawings/kit';
 import { Box, Label, Quiet, Rule } from '@/drawings/ui';
 
-// The trend is drawn through the dots. The one that is far away from it shows up.
 const loop = 8;
 const floor = 136;
 const servers = [

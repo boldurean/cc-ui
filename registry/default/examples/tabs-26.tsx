@@ -48,7 +48,6 @@ const factTabs = [
 
 type Test = { about: string; dead: number[]; title: string };
 
-// What each test finds: somebody at the rack plugs the cables in again, one by one.
 const tests: Test[] = [
   {
     about: 'Check 17 and 32, both cables go to Rack B5',
@@ -67,7 +66,6 @@ const allFine: Test = {
 const wired = 40;
 const free = 8;
 
-// 48 ports in four blocks of twelve. The odd ones are on top, the even ones below.
 const blocks = [0, 12, 24, 36].map((start) => ({
   ports: [1, 3, 5, 7, 9, 11, 2, 4, 6, 8, 10, 12].map((step) => start + step),
   start,
@@ -162,7 +160,6 @@ const Facts = ({ facts }: { facts: typeof details }) => (
   </dl>
 );
 
-// The count keeps its place when the last port is fine, so the tabs after it stay where they are.
 const DeadCount = ({ count }: { count: number }) => (
   <Badge size="sm" variant={count > 0 ? 'error' : 'success'}>
     {count > 0 ? count : <CheckIcon aria-hidden="true" />}
@@ -170,7 +167,6 @@ const DeadCount = ({ count }: { count: number }) => (
   </Badge>
 );
 
-// As high as the ports with their alert, which is the tallest tab at every width.
 const panelClassName = 'h-59 flex-none max-sm:h-92 sm:@max-xl:h-79';
 
 const FactPanel = ({ facts, value }: { facts: typeof details; value: string }) => (

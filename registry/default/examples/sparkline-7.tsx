@@ -35,7 +35,6 @@ const chartOf = (prices: number[], color: string) => {
   });
 };
 
-// Both lines have one scale, so people can compare them.
 const suppliers = [
   { name: 'Hartmann', prices: [214, 211, 212, 204, 206, 199, 196, 192, 189] },
   { name: 'Northlink', prices: [181, 183, 180, 186, 188, 187, 192, 194, 196] },

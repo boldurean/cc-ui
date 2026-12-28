@@ -36,7 +36,6 @@ export function Input14() {
   const problem = checked ? problemOf(order) : undefined;
   const wrong = problem !== undefined;
 
-  // A number that was right is checked again only when people leave the box.
   const type = (text: string) => {
     setOrder(text);
     setChecked(checked && problemOf(text) !== undefined);

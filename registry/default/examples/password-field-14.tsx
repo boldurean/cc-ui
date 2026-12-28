@@ -58,7 +58,6 @@ const AnswerLine = ({ answer }: { answer: Answer }) => {
 
 type FieldsProps = { draft: Draft; onChange: (part: Partial<Draft>) => void };
 
-// These are the words of the server, not of the person, so no password manager fills them in.
 const ServerFields = ({ draft, onChange }: FieldsProps) => (
   <>
     <Field name="server">

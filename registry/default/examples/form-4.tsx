@@ -59,7 +59,6 @@ const fullDate = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
 });
 
-// The code people would pick anyway: the first three letters.
 const codeFrom = (name: string) => name.trim().slice(0, 3).toUpperCase();
 
 const Person = ({ id }: { id: PersonId }) => {

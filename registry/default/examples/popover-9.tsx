@@ -124,7 +124,6 @@ export function Popover9() {
           </PopoverPopup>
         </Popover>
       </div>
-      {/* The popover covers this line, and it also reads the result out while people filter. */}
       <p aria-live="polite" className="text-muted-foreground text-sm">
         {result}
       </p>

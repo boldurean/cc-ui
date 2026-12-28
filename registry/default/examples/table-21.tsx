@@ -10,7 +10,6 @@ import {
   TableRow,
 } from '@/registry/default/ui/table';
 
-// Each row fades a little more, so the list reads as one that goes on.
 const rows = [
   { id: 'first', supplier: 'w-20', state: 'w-18', total: 'w-12', fade: '' },
   { id: 'second', supplier: 'w-18', state: 'w-19', total: 'w-9', fade: 'opacity-80' },

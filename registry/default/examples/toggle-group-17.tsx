@@ -16,7 +16,6 @@ import {
   TooltipTrigger,
 } from '@/registry/default/ui/tooltip';
 
-// Every place is measured on the photo, in its own units.
 const photo = { width: 408, height: 428 };
 const redLight = { x: 291.5, y: 296 };
 
@@ -42,7 +41,6 @@ const arrowOf = (from: Point, to: Point) => {
   return `${lineOf([from, to])}${sides.map((side) => lineOf([to, side])).join('')}`;
 };
 
-// stamp is what one press leaves, path is how the points turn into a line.
 const tools = {
   box: {
     name: 'Box',
@@ -136,7 +134,6 @@ const Switch = ({ top }: { top: number }) => (
   </g>
 );
 
-// A photo looks the same in light and in dark, so its grays are fixed.
 const RackPhoto = () => (
   <svg
     aria-label="Rack B2, four rows of servers with green lights. One light in the third row is red"
@@ -182,7 +179,6 @@ const Lines = ({ marks }: { marks: Mark[] }) => (
   </svg>
 );
 
-// New words start empty and take the focus. Words that stay empty go away again.
 const Words = ({ mark, onEmpty }: { mark: Mark; onEmpty: () => void }) => {
   const { x, y } = mark.points.at(0) ?? redLight;
 
@@ -250,7 +246,6 @@ const UndoButton = ({ disabled, onUndo }: { disabled: boolean; onUndo: () => voi
 
 type SheetProps = { tool?: Tool; onMark: (points: Point[]) => void };
 
-// A drag draws from where it starts. One press, or Enter, leaves a mark of the usual size.
 const DrawingSheet = ({ tool, onMark }: SheetProps) => {
   const [draft, setDraft] = useState<Point[]>([]);
 

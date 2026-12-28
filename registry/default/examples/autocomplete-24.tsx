@@ -64,7 +64,6 @@ const people: Person[] = [
 
 const personAt = (address: string) => people.find(({ email }) => email === address);
 
-// Our own ending comes first, then the ones of the suppliers.
 const endings = ['example.com', 'hartmann.example', 'northlink.example'];
 
 const addressesFor = (text: string) => {
@@ -123,10 +122,8 @@ const AddressField = ({ label, value, required = false, onChange }: AddressField
         value={value}
       >
         <AutocompleteInput
-          // Home and End fail in an input of type email, so this only picks the keyboard of a phone.
           inputMode="email"
           onKeyDown={(event) => {
-            // With the list closed, Escape closes the dialog and keeps the address.
             if (!open) event.preventBaseUIHandler();
           }}
           placeholder="e.g. tim.collins@example.com"
@@ -185,7 +182,6 @@ const note = 'PO-48213, 2 rack servers, 1U';
 
 export function Autocomplete24() {
   const [open, setOpen] = useState(false);
-  // Both addresses live outside the dialog, so they are still there when people come back.
   const [to, setTo] = useState('michael.lever@example.com');
   const [copy, setCopy] = useState('');
   const [sent, setSent] = useState('');

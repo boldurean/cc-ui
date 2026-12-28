@@ -15,7 +15,6 @@ type LabelId = keyof typeof labels;
 
 const answerTime = 3500;
 
-// Each digit becomes a bar of 1 to 3 px with a gap of 2 px, so every serial number looks different.
 const barsOf = (serial: string) =>
   [...serial.replaceAll(/\D/g, '')].map((digit) => `${(Number(digit) % 3) + 1} 2`).join(' ');
 
@@ -67,14 +66,12 @@ export function Spinner7() {
     return () => window.clearTimeout(timer);
   }, [found]);
 
-  // The pressed button goes away, so the focus moves to the answer it stood in.
   const scanNext = () => {
     answer.current?.focus();
     setId(next);
     setFound(false);
   };
 
-  // A camera picture is dark in both themes.
   return (
     <div className="dark w-58 rounded-[2.125rem] bg-background p-1.5 text-foreground shadow-lg/10 ring-1 ring-foreground/16">
       <div className="flex h-92 flex-col items-center justify-between rounded-[1.75rem] bg-foreground/24 pt-3.5 pb-4.5">

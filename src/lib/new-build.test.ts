@@ -5,7 +5,6 @@ const here = 'https://cc-ui.dev/docs/check';
 const button = 'https://cc-ui.dev/docs/button';
 const key = 'cc-ui-new-build /docs/check';
 
-// Runs the script of the head as a browser does, in a page at `here`.
 const openPage = (store: Map<string, string>, { online = true, missingStyles = false } = {}) => {
   const location = {
     href: here,

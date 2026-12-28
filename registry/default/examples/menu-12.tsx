@@ -16,7 +16,6 @@ type MenuName = 'file' | 'edit' | 'view';
 
 type MenuEntry = { label: string; shortcut?: string };
 
-// Each trigger passes the name of its menu. One popup shows the items for it.
 const sharedMenu = MenuCreateHandle<MenuName>();
 
 const menus: Record<MenuName, { title: string; groups: MenuEntry[][] }> = {
@@ -78,7 +77,6 @@ export const Menu12 = () => (
       </MenuTrigger>
     ))}
 
-    {/* Not modal, so a press on the next trigger reaches it and the menu moves there at once. */}
     <Menu handle={sharedMenu} modal={false}>
       {({ payload }) => (
         <MenuPopup align="start" className="w-48">

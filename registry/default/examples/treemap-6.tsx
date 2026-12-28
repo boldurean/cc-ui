@@ -44,7 +44,6 @@ const chartOf = (open: string | null) =>
       ),
     ],
     scales: { x: null, y: null },
-    // A folder keeps its color, also when the others are gone.
     color: {
       domain: ['Backups', 'Video', 'Files', 'Mail'],
       range: [

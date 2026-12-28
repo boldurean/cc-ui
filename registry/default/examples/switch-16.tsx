@@ -56,7 +56,6 @@ const RoomOnPlan = ({ room: { name, place, door }, on, onFlip }: RoomProps) => (
     <span aria-hidden="true" className={`absolute ${door}`} />
     <FieldLabel>{name}</FieldLabel>
     <div className="flex w-full items-center justify-between gap-2">
-      {/* The switch says its state itself. */}
       <p aria-hidden="true" className="text-muted-foreground text-xs leading-4">
         {on ? 'On' : 'Off'}
       </p>
@@ -84,7 +83,6 @@ export function Switch16() {
         </p>
       </FrameHeader>
       <FramePanel className="p-3 @max-sm:p-2">
-        {/* The gaps between the rooms are the walls. */}
         <div className="grid h-66 grid-cols-[168fr_117fr_117fr] grid-rows-[156fr_99fr] gap-0.75 rounded-md bg-[color-mix(in_srgb,var(--background),var(--foreground)_40%)] p-0.75 @max-sm:h-72 @max-sm:grid-cols-2 @max-sm:grid-rows-3">
           {rooms.map((room) => (
             <RoomOnPlan

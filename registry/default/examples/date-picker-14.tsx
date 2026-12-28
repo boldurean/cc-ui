@@ -11,7 +11,6 @@ import { Popover, PopoverClose, PopoverPopup, PopoverTrigger } from '@/registry/
 const today = new Date(2026, 11, 15);
 const closed = [{ dayOfWeek: [0, 6] }, new Date(2026, 11, 25), new Date(2027, 0, 1)];
 
-// Where Anton is on a day of the week, Sunday first.
 const antonOn = [
   'is off',
   'is in Leeds',

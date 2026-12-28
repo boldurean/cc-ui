@@ -39,7 +39,6 @@ const definition = defineChart({
         radius: { scale: scaleLinear().domain([0, 100]) },
       },
       guides: [
-        // Round rings, because the signal really goes around in a circle.
         radialGrid({
           values: [25, 50, 75, 100],
           shape: 'circle',

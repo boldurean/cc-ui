@@ -1,7 +1,6 @@
 import { makeDrawing, opacity, shown } from '@/drawings/kit';
 import { Label, Quiet } from '@/drawings/ui';
 
-// One floor over a day. A room gets its color when people are in it, and gives it back.
 const loop = 9;
 const times = [
   { name: 'morning', words: '9:00', from: 0, to: 2.9 },

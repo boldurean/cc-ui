@@ -49,7 +49,6 @@ type QuestionProps = {
   wayOut: RefObject<HTMLButtonElement | null>;
 };
 
-// The popup leaves the page when it closes, so the box starts empty each time.
 const Question = ({ isDeleting, onDelete, wayOut }: QuestionProps) => {
   const [ticked, setTicked] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -118,7 +117,6 @@ export function Button52() {
     return () => window.clearTimeout(timer);
   }, [isDeleting]);
 
-  // Escape does not close the question while the rack is being deleted.
   const changeOpen = (open: boolean) => {
     if (isDeleting) return;
     setStep(open ? 'asking' : 'idle');
@@ -157,7 +155,6 @@ export function Button52() {
             The plan forgets it, and nobody can bring it back.
           </AlertDialogDescription>
         </AlertDialogHeader>
-        {/* Still off while the popup fades out, so the loader does not turn back into words. */}
         <Question
           isDeleting={isDeleting || isDeleted}
           onDelete={() => setStep('deleting')}

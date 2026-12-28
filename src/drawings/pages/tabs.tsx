@@ -1,7 +1,5 @@
 import { Drawing, Measure, opacity, type Stop, Timeline, Words } from '@/drawings/kit';
 
-// The underline takes the place and the width of the chosen tab, and the panel shows only that tab.
-// Sizes are the real ones in px: the underline variant, tabs 30 px tall with 2 px between them.
 const real = { height: 30, gap: 2, pad: 10, line: 2, panelGap: 8, type: 14 };
 
 const content = [
@@ -50,8 +48,6 @@ const move = 0.6;
 const slot = hold + move;
 const loop = slot * tabs.length;
 
-// Shown while its tab is chosen. `lead` and `tail` move the two ends: the words change as the
-// underline sets off, as in the product, and a measure only shows while the underline rests.
 const fade = 0.15;
 const during = (at: number, lead: number, tail: number): Stop[] => {
   const on = slot * at + lead;

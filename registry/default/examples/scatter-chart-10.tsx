@@ -28,7 +28,6 @@ const others = ideas.filter((idea) => !doFirst.includes(idea));
 
 const definition = defineChart({
   marks: [
-    // The corner with little work and much gain.
     decorative(
       rect([{ x1: 0, x2: quick, y1: useful, y2: 80 }], {
         x1: 'x1',

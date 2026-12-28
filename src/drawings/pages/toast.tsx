@@ -2,7 +2,6 @@ import { ArchiveIcon } from 'lucide-react';
 import { across, makeDrawing, moves, opacity, pressed, shown } from '@/drawings/kit';
 import { Box, Btn, Icon, Label, Quiet, Rule, Tap, Text, Window } from '@/drawings/ui';
 
-// Confirms what people just did, offers a way back, then leaves on its own.
 const loop = 7;
 
 export const { Hero, Compact } = makeDrawing({

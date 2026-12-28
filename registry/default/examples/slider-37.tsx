@@ -26,7 +26,6 @@ const highest = 10;
 const inKilowatts = (power: number) => `${power.toFixed(1)} kW`;
 const shareOf = (power: number) => `${(power / highest) * 100}%`;
 
-// The bars start and end where the middle of the thumb can go, so the line meets the thumb.
 const scale = 'mx-3 sm:mx-2.5';
 const columns = 'grid grid-cols-[2.25rem_minmax(0,1fr)_4rem]';
 

@@ -2,7 +2,6 @@ import { BoldIcon, ItalicIcon, LinkIcon, ListIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Rule, Tap, Text } from '@/drawings/ui';
 
-// One word is picked, a press on the B, and the word is bold.
 const loop = 7;
 const pick = 1.2;
 const press = 2.8;

@@ -33,7 +33,6 @@ const AddressField = ({ value, onChange }: { value: string; onChange: (next: str
       <FieldLabel>Address</FieldLabel>
       <Autocomplete
         autoHighlight
-        // A picked address is not a search, so the list shows every address again.
         filter={({ street, town }: Address, query) =>
           addressOf(query) !== undefined || contains(`${street} ${town}`, query)
         }
@@ -72,7 +71,6 @@ type RestFieldProps = {
   onChange: (next: string) => void;
 };
 
-// Filled means that the value came with the address, so there is nothing to type.
 const RestField = ({ label, value, filled, onChange }: RestFieldProps) => (
   <Field>
     <FieldLabel>{label}</FieldLabel>
@@ -89,7 +87,6 @@ const nothing = { town: '', postcode: '' };
 
 export function Autocomplete19() {
   const [street, setStreet] = useState('8 Dock Road');
-  // What people type for an address that is not in the list.
   const [typed, setTyped] = useState(nothing);
   const [saved, setSaved] = useState(false);
   const known = addressOf(street);

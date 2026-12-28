@@ -39,7 +39,6 @@ const checks = sections.flatMap((section) => section.checks);
 
 const isDone = (names: string[], ticked: string[]) => names.every((name) => ticked.includes(name));
 
-// The ring fills up with every check and turns into a tick at the end.
 const Mark = ({ done, total }: { done: number; total: number }) => {
   if (done === total)
     return (
@@ -204,7 +203,6 @@ export function Accordion16() {
   };
   const send = () => {
     if (missing === undefined) return setStatus('sent');
-    // The section has to be on the page before its first empty box can take the focus.
     flushSync(() => {
       setStatus('asked');
       setOpen([missing.name]);

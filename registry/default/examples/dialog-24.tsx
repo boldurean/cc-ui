@@ -38,7 +38,6 @@ type QuoteId = keyof typeof quotes;
 
 const quoteIds = Object.keys(quotes) as QuoteId[];
 
-// The label reaches over the whole card, so a press anywhere on it picks the quote.
 const QuoteCard = ({ id }: { id: QuoteId }) => {
   const factsId = useId();
   const { name, plus, price, facts } = quotes[id];
@@ -99,7 +98,6 @@ export function Dialog24() {
         </DialogPanel>
         <DialogFooter>
           <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
-          {/* As wide as the longer name, so Cancel keeps its place. */}
           <DialogClose render={<Button className="sm:min-w-35" />}>
             Choose {quotes[picked].name}
           </DialogClose>

@@ -23,7 +23,6 @@ const suppliers: Supplier[] = [
   { name: 'Northlink', sells: 'Storage and docking stations' },
 ];
 
-// How many letters to add, drop or swap until one word turns into the other.
 const distance = (one: string, other: string) =>
   [...one]
     .reduce<number[]>(
@@ -43,7 +42,6 @@ const distance = (one: string, other: string) =>
     )
     .at(-1) ?? 0;
 
-// One wrong letter in three is fine. People may still be typing, so the start of the name counts too.
 const soundsLike = (name: string, typed: string) =>
   Math.min(distance(typed, name), distance(typed, name.slice(0, typed.length))) <=
   Math.floor(typed.length / 3);
@@ -62,7 +60,6 @@ const noteFor = (text: string) => {
   return known?.sells ?? 'A new supplier, not in the list yet';
 };
 
-// Bold up to the letter that went wrong.
 const SameStart = ({ name, typed }: { name: string; typed: string }) => {
   const wrong = [...name.toLowerCase()].findIndex(
     (letter, place) => letter !== typed.toLowerCase().at(place)
@@ -112,7 +109,6 @@ export function Autocomplete22() {
           itemToStringValue={({ name }: Supplier) => name}
           onOpenChange={setOpen}
           onValueChange={setText}
-          // A new name that looks like nobody else's gets no list at all.
           open={open && suggestions.length > 0}
           openOnInputClick
           value={text}

@@ -14,7 +14,6 @@ import {
 import { Label } from '@/registry/default/ui/label';
 import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
 
-// The laptop is bought on 15 December 2026, so each year of cover ends on the same day.
 const lengths = {
   one: { name: '1 year', until: 2027, price: 'Included', action: 'Keep 1 year', liked: false },
   three: { name: '3 years', until: 2029, price: '€120', action: 'Add for €120', liked: true },
@@ -58,7 +57,6 @@ const LengthOption = ({ id }: { id: Length }) => {
   );
 };
 
-// The years stand under the bars, so the room on the left is the radio and its gap.
 const YearNames = () => (
   <div
     aria-hidden="true"

@@ -47,7 +47,6 @@ export const Combobox21 = () => {
   const [query, setQuery] = useState('');
   const text = query.trim();
 
-  // When no tag has the typed name, offer one that does.
   const offerNew = text !== '' && !tags.some((tag) => sameLabel(tag.label, text));
   const items = offerNew ? [...tags, { id: `new:${toId(text)}`, isNew: true, label: text }] : tags;
 

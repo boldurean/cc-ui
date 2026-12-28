@@ -25,7 +25,6 @@ const stateOf = (port: number) => {
   return freePorts.includes(port) ? 'Free' : 'In use';
 };
 
-// As on the front of the switch: odd ports in the upper row, even ones below.
 const ports = Array.from({ length: 24 }, (_, index) => ({
   port: index + 1,
   state: stateOf(index + 1),

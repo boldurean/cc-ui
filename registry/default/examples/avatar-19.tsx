@@ -45,7 +45,6 @@ const others = [
 const more = ['Anthony Quane', 'Anton Klymko'];
 const places = 7;
 
-// The span keeps the count the last child of the group, also while the list is open.
 const MorePeople = () => (
   <span className="inline-flex rounded-full">
     <Popover>

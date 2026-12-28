@@ -28,8 +28,6 @@ type Step = keyof typeof steps;
 
 const answerTime = 3500;
 
-// Outside of a draft the field loses its edge and reads as a message. The text stays in its place.
-// A sent reply is text in the talk, so it gives up the gray ground of a field that is read only.
 const flat = 'has-[[readonly]]:bg-transparent dark:has-[[readonly]]:bg-transparent';
 const fieldLooks = {
   draft: '',

@@ -31,7 +31,6 @@ const chartOf = (values: number[], color: string) => {
   });
 };
 
-// Only the news that needs work is orange.
 const news = [
   { text: 'Tickets went down to 48', values: [61, 58, 66, 57, 63, 55, 54, 58, 50, 52, 49, 48] },
   { text: 'Answers take 22 minutes', values: [31, 30, 32, 28, 29, 27, 28, 25, 26, 24, 23, 22] },

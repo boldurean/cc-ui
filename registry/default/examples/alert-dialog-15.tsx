@@ -14,7 +14,6 @@ import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Meter, MeterIndicator, MeterTrack } from '@/registry/default/ui/meter';
 
-// The bar ends a little above the total, so people see how far it runs past the limit.
 const order = { total: 38000, limit: 30000, barEnd: 40000 };
 const limitShare = `${(order.limit / order.barEnd) * 100}%`;
 

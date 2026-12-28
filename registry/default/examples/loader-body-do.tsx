@@ -1,6 +1,5 @@
 import { Loader } from '@/registry/default/ui/loader';
 
-// Do: the strip at its own width, centered in the space the content will take.
 export const LoaderBodyDo = () => (
   <section
     aria-busy="true"

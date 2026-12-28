@@ -83,7 +83,6 @@ const ViewTable = ({ name, columns, rows }: View) => (
   </Table>
 );
 
-// The banner runs from edge to edge, so it gives up its own corners and side borders.
 const PlannedWork = ({ onClose }: { onClose: () => void }) => (
   <Alert className="gap-x-3 rounded-none border-x-0 border-t-0 px-4" variant="info">
     <ClockIcon aria-hidden="true" />

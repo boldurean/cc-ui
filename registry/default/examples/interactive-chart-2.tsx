@@ -20,7 +20,6 @@ const year: ZoomXWindow<Date> = { start: day(0), end: day(349) };
 
 type View = { days: ZoomXWindow<Date>; svgAnimation: false | { duration: number } };
 
-// Under the fingers of people the chart answers at once. Only the button sends it on a way of its own.
 const byHand = (days: ZoomXWindow<Date>): View => ({ days, svgAnimation: false });
 const byButton = (days: ZoomXWindow<Date>): View => ({ days, svgAnimation: { duration: 400 } });
 
@@ -37,7 +36,6 @@ const chartOf = ({ days, svgAnimation }: View, onChange: (next: ZoomXWindow<Date
         window: controlledSignal<ZoomXWindow<Date>, ZoomXChange<Date>>(days, onChange),
         extent: [year.start, year.end],
         scaleExtent: [1, 24],
-        // Without a key the wheel goes on scrolling the page.
         wheelActivation: 'modifier',
         ariaLabel: 'Days to look at',
       }),

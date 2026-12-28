@@ -69,7 +69,6 @@ export function Combobox24() {
   const [part, setPart] = useState<Part | null>(null);
   const [text, setText] = useState('');
   const { contains } = useComboboxFilter();
-  // The name of the picked part stands in the field. It is not a search.
   const query = text === part?.name ? '' : text.trim();
 
   return (

@@ -7,7 +7,6 @@ import {
 } from '@/registry/default/ui/frame';
 import { Kbd, KbdGroup } from '@/registry/default/ui/kbd';
 
-// Keys with a word between them are pressed one after the other, the rest together.
 const shortcuts = [
   { name: 'Find anything', keys: ['⌘', 'K'] },
   { name: 'New ticket', keys: ['N'] },

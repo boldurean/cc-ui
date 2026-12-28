@@ -26,7 +26,6 @@ const shortcuts: ({ name: string } & Record<System, string[]>)[] = [
   { name: 'Zoom to one rack', mac: ['⌥', 'Enter'], windows: ['Alt', 'Enter'] },
 ];
 
-// The system never changes while the page is open, so there is nothing to listen to.
 const listen = () => () => undefined;
 
 const readSystem = (): System | null => {
@@ -34,7 +33,6 @@ const readSystem = (): System | null => {
   return /^win/i.test(navigator.platform) ? 'windows' : null;
 };
 
-// The server can't know the system, so the page starts with Windows and corrects itself.
 const useSystem = () => useSyncExternalStore(listen, readSystem, (): System => 'windows');
 
 const noteFor = (system: System | null, shown: System) => {

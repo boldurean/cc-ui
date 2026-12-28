@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { Slider } from '@/registry/default/ui/slider';
 
-// One date per working day from today, 15 December. Nobody works on 25 and 28 December.
 const deliveries = [
   { workingDays: 0, weekday: 'Tuesday', date: 15 },
   { workingDays: 1, weekday: 'Wednesday', date: 16 },

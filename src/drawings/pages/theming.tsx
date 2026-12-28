@@ -2,8 +2,6 @@ import { makeDrawing, Note, opacity } from '@/drawings/kit';
 import { Label, Text } from '@/drawings/ui';
 import { cn } from 'cn';
 
-// One role, two shades: a class on the page moves every role at once, and the card keeps its place.
-// Both themes are drawn here side by side in time, so the shades are named, not taken from the page.
 const loop = 7;
 const themes = [
   {

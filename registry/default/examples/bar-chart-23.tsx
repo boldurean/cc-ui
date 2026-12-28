@@ -11,7 +11,6 @@ const hours = [
   { hour: '14:00', phone: 48, email: 36 },
   { hour: '16:00', phone: 22, email: 31 },
 ];
-// The left side counts below zero. The axis and the tooltip write the numbers without the minus.
 const tickets = hours.flatMap(({ hour, phone, email }) => [
   { hour, way: 'By phone', count: phone, side: -phone },
   { hour, way: 'By email', count: email, side: email },

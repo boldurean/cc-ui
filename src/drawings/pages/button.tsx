@@ -2,8 +2,6 @@ import type { CSSProperties } from 'react';
 import { Drawing, Measure, Note, opacity, Timeline, Words } from '@/drawings/kit';
 import { dotTiming, loaderRhythms, seedFrom } from '@/registry/default/ui/loader';
 
-// Loading keeps the width. The icon and the label go, their space stays, so the row around the
-// button never jumps. Sizes are the real ones in px: the default button, New order with an icon.
 const real = {
   height: 36,
   radius: 10,
@@ -24,7 +22,6 @@ const tracks = {
   dim: opacity([0, 1], [2.4, 1], [2.8, 0.64], [5.8, 0.64], [6.4, 1]),
 };
 
-// A word whose rhythm leaves the fewest empty moments.
 const seed = seedFrom('wait');
 const dots = [0, 1, 2, 3, 4, 5].map((index) => {
   const { cycle, delay } = dotTiming(seed, index, loaderRhythms.compact);
@@ -98,7 +95,6 @@ const ButtonPart = ({ x, y, scale }: PartProps) => {
 };
 
 const scale = 3;
-// Right up to the edge of the sheet, less the slash of the measure.
 const hero = { x: 476 - width * scale, y: 56, scale };
 const left = hero.x;
 const right = hero.x + width * hero.scale;

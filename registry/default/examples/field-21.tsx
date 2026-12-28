@@ -52,7 +52,6 @@ const SerialField = ({ name, label, serial, onChange }: SerialFieldProps) => (
       spellCheck={false}
       value={serial}
     />
-    {/* The hint and the error share one line, so the card keeps its height. */}
     <div aria-live="polite" className="@max-2xs:min-h-8">
       <FieldDescription className="data-invalid:hidden">
         {serialLength} characters, on the sticker under the device

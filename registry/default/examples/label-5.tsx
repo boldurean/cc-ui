@@ -32,7 +32,6 @@ const sites = ['Cork', 'Dublin', 'Galway'];
 type SiteSelectProps = {
   id?: string;
   value: string;
-  // The site of the other field. A copy next to the original helps nobody.
   taken: string;
   onChange: (site: string) => void;
 };

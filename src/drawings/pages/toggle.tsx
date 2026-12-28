@@ -2,7 +2,6 @@ import { Grid2x2Icon } from 'lucide-react';
 import { hidden, makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Tap } from '@/drawings/ui';
 
-// The fill holds what the press turned on: the view beside it is a grid while Grid is on.
 const loop = 6.4;
 const items = ['Laptop', 'Monitor', 'Dock', 'Server'];
 const view = { x: 104, w: 236, gap: 8 };

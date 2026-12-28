@@ -2,7 +2,6 @@ import { ChevronDownIcon } from 'lucide-react';
 import { makeDrawing, type Stop, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Lit, Quiet } from '@/drawings/ui';
 
-// One panel moves between the headings and takes the size of what it shows.
 const loop = 6.8;
 const menus = [
   {
@@ -26,7 +25,6 @@ const menus = [
   },
 ];
 
-// The outgoing panel leaves toward the new heading, the incoming one arrives from the old.
 const glide = (here: number, there: number, first: boolean): Stop[] => {
   const still = 'transform:translateX(0)';
   const away = `transform:translateX(${(there - here) / 2}px)`;

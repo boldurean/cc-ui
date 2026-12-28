@@ -34,9 +34,7 @@ export function Toast5() {
               }),
             }
           );
-        } catch {
-          // The promise toast already presents the failure.
-        }
+        } catch {}
       }}
       variant="outline"
     >

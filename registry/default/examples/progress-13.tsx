@@ -38,7 +38,6 @@ const stateOf = (index: number, done: number) => {
   return index === done ? 'next' : 'later';
 };
 
-// One turn of the ring is as long as the list, so one step is one part of the circle.
 const Ring = ({ done }: { done: number }) => (
   <Progress
     aria-label="Steps done"
@@ -121,7 +120,6 @@ export function Progress13() {
       <FramePanel className="overflow-hidden p-0">
         <ul>
           {steps.map((step, index) => (
-            // The button moves down one row, and the keyboard goes with it.
             <StepRow
               autoFocus={done > doneAtFirst}
               key={step.name}

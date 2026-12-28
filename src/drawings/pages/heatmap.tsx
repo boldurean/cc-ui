@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves, shown } from '@/drawings/kit';
 import { Box, Label, Quiet } from '@/drawings/ui';
 
-// A week of tickets. The strong colors are the busy hours, and pointing at one says how busy.
 const loop = 8;
 const cell = 32;
 const days = [
@@ -44,7 +43,6 @@ export const { Hero, Compact } = makeDrawing({
               className="fill-(--chart-petrol)"
               fillOpacity={0.08 + (count / 31) * 0.92}
               height={cell - 3}
-              // The seven hours of a day never change places.
               key={`${day} ${column + 8}`}
               rx={5}
               width={cell - 3}

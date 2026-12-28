@@ -1,6 +1,5 @@
 import { CodeLines } from '@/components/docs/kit/code-block';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
-// The part tree of a component as it renders, one line per element, with a note on the right.
 export type AnatomyPart = {
   tag: string;
   slot?: string;
@@ -13,7 +12,6 @@ export type AnatomyLine = { key: string; depth: number; text: string; note?: str
 const openTag = ({ tag, slot }: AnatomyPart, close: string) =>
   `<${tag}${slot ? ` data-slot="${slot}"` : ''}${close}>`;
 
-// One line per element, opening and closing tags apart, for the page and its Markdown form.
 export const anatomyLines = (part: AnatomyPart, depth = 0, path = '0'): readonly AnatomyLine[] => {
   const { tag, note, children = [] } = part;
   if (children.length === 0) return [{ key: path, depth, text: openTag(part, ' /'), note }];
@@ -25,8 +23,6 @@ export const anatomyLines = (part: AnatomyPart, depth = 0, path = '0'): readonly
   ];
 };
 
-// The tree is code, so it is highlighted like every other code block. Notes sit in their own
-// column, one per line, at the same 20 px line height.
 export const Anatomy = ({ root }: { root: AnatomyPart }) => {
   const lines = anatomyLines(root);
 

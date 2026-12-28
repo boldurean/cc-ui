@@ -14,7 +14,6 @@ import {
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { SelectButton } from '@/registry/default/ui/select';
 
-// Free units of the racks 1 to 8 in each row.
 const rows = [
   { row: 'A', hall: 'Hall 1', free: [9, 14, 4, 0, 12, 8, 20, 2] },
   { row: 'B', hall: 'Hall 1', free: [16, 6, 0, 11, 24, 3, 10, 18] },
@@ -52,7 +51,6 @@ export function ScrollArea10() {
         <ComboboxTrigger render={<SelectButton />}>
           <ComboboxValue />
         </ComboboxTrigger>
-        {/* A low popup cuts a row in half, so people see that the list goes on. */}
         <ComboboxPopup aria-label="Rack for the new server" className="max-h-64">
           <div className="border-b p-2">
             <ComboboxInput

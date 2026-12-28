@@ -45,7 +45,6 @@ const fields = [
   'Warranty',
 ];
 
-// Any number of columns can stay out, so this one never leaves the list.
 const leftOut = 'Leave it out';
 
 type Fields = Record<string, string | null>;
@@ -134,7 +133,6 @@ export function Select38() {
   const open = columns.filter(({ name }) => fieldOf(name) === null);
   const ready = columns.length - open.length;
 
-  // A field that another column has taken is not in the list.
   const freeFor = (name: string) =>
     fields.filter((field) => field === fieldOf(name) || !Object.values(picked).includes(field));
 

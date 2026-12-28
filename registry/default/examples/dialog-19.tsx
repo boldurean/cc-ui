@@ -21,7 +21,6 @@ const taxRate = 0.19;
 const money = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
 const net = lines.reduce((sum, { cents }) => sum + cents, 0);
 
-// The dialog is a frame already. A list inside it is parted by lines, not by a frame of its own.
 const Lines = () => (
   <table className="w-full text-sm">
     <caption className="pb-2 text-start font-semibold">{lines.length} lines</caption>

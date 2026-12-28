@@ -17,7 +17,6 @@ type Part = (typeof parts)[number];
 
 const euros = (amount: number) => `€${amount.toLocaleString('en')}`;
 
-// No timeout: people need time to reach Undo with the keyboard.
 const showUndo = ({ id, name, pieces }: Part, onUndo: () => void) => {
   const toastId = `off-the-list-${id}`;
 

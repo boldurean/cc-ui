@@ -52,12 +52,10 @@ const NumberCard = ({ metric, here }: { metric: Metric; here: boolean }) => {
 };
 
 export function Skeleton13() {
-  // The first number is here already. The others wait for a press, so there is time to look.
   const [arrived, setArrived] = useState(1);
   const [asking, setAsking] = useState(false);
   const all = arrived === numbers.length;
 
-  // Every number comes on its own, as from three different services.
   useEffect(() => {
     if (!asking || all) return undefined;
     const answer = window.setTimeout(() => setArrived(arrived + 1), answerTime);

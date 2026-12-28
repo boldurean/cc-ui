@@ -65,7 +65,6 @@ const places: Place[] = [
   },
 ];
 
-// The way from the top down to a place, such as Dublin, Room 1, Rack A4.
 const pathTo = (id: string, from: Place[]): string[] =>
   from.flatMap((place) => {
     if (place.id === id) return [place.name];

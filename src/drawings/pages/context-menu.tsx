@@ -2,7 +2,6 @@ import { CheckIcon, FileTextIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Lit, Quiet, Rule, Tap, Text } from '@/drawings/ui';
 
-// The actions for the thing people right-clicked: they open at the pointer and act on that row.
 const loop = 7;
 const rows = ['Quote 4480', 'Quote 4481', 'Quote 4482'];
 const menu = { x: 130, y: 56 };

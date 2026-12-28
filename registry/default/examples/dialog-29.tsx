@@ -59,7 +59,6 @@ const allRows = groups.flatMap(({ rows }) => rows);
 const startsWith = (keys: string[], pressed: string[]) =>
   pressed.every((key, index) => keys.at(index) === key);
 
-// A key goes on with the keys before it, such as G and then O. When no row fits, it starts anew.
 const addKey = (pressed: string[], key: string) =>
   [[...pressed, key], [key]].find((keys) => allRows.some((row) => startsWith(row.keys, keys))) ??
   [];
@@ -163,7 +162,6 @@ export function Dialog29() {
   const [search, setSearch] = useState('');
   const [pressed, setPressed] = useState<string[]>([]);
 
-  // In the search a key is a letter, and on a button Enter presses it.
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const { target, key, repeat } = event;
     const busy = target instanceof Element && target.closest('input, button') !== null;
@@ -171,7 +169,6 @@ export function Dialog29() {
 
     const keys = addKey(pressed, nameOf(key));
     setPressed(keys);
-    // These two also do something in some browsers.
     if (key === '/' || keys.join() === '⌘,K') event.preventDefault();
     if (key === '/') searchRef.current?.focus();
   };
@@ -179,7 +176,6 @@ export function Dialog29() {
   return (
     <Dialog onOpenChange={() => setPressed([])}>
       <DialogTrigger render={<Button variant="outline" />}>Show all keys</DialogTrigger>
-      {/* The focus starts on the popup, so people can try the keys at once. */}
       <DialogPopup
         className="sm:max-w-152"
         initialFocus={popupRef}
@@ -190,7 +186,6 @@ export function Dialog29() {
           <DialogTitle>Keyboard shortcuts</DialogTitle>
           <KeySearch onChange={setSearch} ref={searchRef} value={search} />
         </DialogHeader>
-        {/* As high as the whole list, so the search keeps its place while people type. */}
         <DialogPanel className="min-h-171 sm:min-h-86">
           <KeyList pressed={pressed} search={search} />
         </DialogPanel>

@@ -40,7 +40,6 @@ const noteFor = (running: boolean, left: number) => {
   return running ? `About ${left} seconds left` : 'Stopped';
 };
 
-// A clock stands in for your servers.
 export function Timeline10() {
   const [seconds, setSeconds] = useState(secondsPerStep * 2);
   const [running, setRunning] = useState(true);

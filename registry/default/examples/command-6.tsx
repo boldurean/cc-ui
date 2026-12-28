@@ -107,7 +107,6 @@ export function Command6() {
     cancel: () => setCanceled(!canceled),
   };
   const run = (id: string) => handlers[id]?.();
-  // The key is read by its place, because Option and C types a letter of its own.
   const handleKeyDown = (event: KeyboardEvent) => {
     const action = everyday.items.find(({ code }) => code === event.code);
     if (!event.altKey || action === undefined) return;

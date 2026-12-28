@@ -3,7 +3,6 @@ import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/u
 import { Label } from '@/registry/default/ui/label';
 import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
 
-// Where the devices sit in each drawn rack. The gaps are empty places.
 const racks = [
   { x: 14, units: [14, 21, 28, 35, 42] },
   { x: 31, units: [14, 28, 35, 42] },

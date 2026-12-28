@@ -2,7 +2,6 @@ import { EllipsisIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Icon, Lit, Rule, Text } from '@/drawings/ui';
 
-// One icon for each action, the same on every screen, so people learn it once.
 const loop = 7.5;
 const turn = loop / 3;
 const actions = [

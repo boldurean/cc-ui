@@ -13,7 +13,6 @@ import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
-// A form footer: the way out on the far left, the quiet step, then the main action last.
 export const ButtonForm = () => (
   <Card
     className="@container w-full"

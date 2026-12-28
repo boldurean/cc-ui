@@ -1,11 +1,5 @@
 'use client';
 
-// TanStack Table finds, sorts and counts, our own parts draw. The tools stand in the gray frame, as the
-// header of a Card does (owner, 17 December 2026, round 1 · A).
-//
-// The parts below read the table through its methods. The React Compiler cannot see such a read and
-// would keep an old answer, so those parts opt out of it with 'use no memo'.
-
 import type { CellContext, HeaderContext, RowData } from '@tanstack/react-table';
 import {
   ArrowDownIcon,
@@ -48,8 +42,6 @@ import {
 
 type ButtonProps = React.ComponentProps<typeof Button>;
 
-// One context serves tables with any kind of row. The parts that hand rows out take their type from
-// the function they get.
 // oxlint-disable-next-line typescript/no-explicit-any
 type AnyTable = DataTableInstance<any>;
 
@@ -78,7 +70,6 @@ export function DataTable<Row extends RowData>({
 }
 
 export type DataTableToolsProps = React.ComponentProps<'div'> & {
-  /** What people can do with the picked rows. It stands in place of the tools while some are picked. */
   picked?: ReactNode;
 };
 
@@ -103,7 +94,6 @@ export function DataTableTools({
   );
 }
 
-/** A title, or any words at the start of the tools. */
 export function DataTableTitle({
   className,
   ...props
@@ -121,7 +111,6 @@ export type DataTableSearchProps = Omit<
   React.ComponentProps<typeof InputGroupInput>,
   'onValueChange' | 'value'
 > & {
-  /** Says what it looks through, such as Search tickets. Screen readers get it as the name. */
   placeholder: string;
 };
 
@@ -158,9 +147,7 @@ const labelOf = ({ id, columnDef }: AnyColumn) => {
 };
 
 export type DataTableFilterProps = {
-  /** The id of the column whose values people choose from. */
   column: string;
-  /** The values in the order they should stand. Without it they stand from A to Z. */
   choices?: readonly string[];
   className?: string;
 };
@@ -235,7 +222,6 @@ export function DataTableFilter({
   );
 }
 
-/** Takes every filter and the search away. It stands there only while there is something to take away. */
 export function DataTableReset({
   children = 'Clear filters',
   ...props
@@ -291,7 +277,6 @@ export function DataTableColumns({
   );
 }
 
-/** How many rows are picked, across all pages. */
 export function DataTablePicked({
   children,
   className,
@@ -314,7 +299,6 @@ export function DataTablePicked({
   );
 }
 
-/** Unticks every row, then puts the focus back on the box that ticks them all. */
 export function DataTableUnpick({ children = 'Clear', ...props }: ButtonProps): React.ReactElement {
   'use no memo';
   const table = useDataTableContext();
@@ -339,8 +323,6 @@ const ariaSort = { asc: 'ascending', desc: 'descending' } as const;
 
 type SortWordsProps = { sorted: false | 'asc' | 'desc'; next: 'asc' | 'desc'; children: ReactNode };
 
-// The arrow always has its place, so no column moves when people sort. Over numbers it stands before
-// the word, and the word stays above the last digit. At rest it shows where a press would lead.
 const SortWords = ({ sorted, next, children }: SortWordsProps) => {
   const Arrow = (sorted || next) === 'asc' ? ArrowUpIcon : ArrowDownIcon;
 
@@ -425,15 +407,10 @@ export type DataTableRowsProps<Row extends RowData> = Omit<
   React.ComponentProps<typeof Table>,
   'children' | 'render' | 'variant'
 > & {
-  /** What the table holds, such as Tickets. Screen readers say it first. */
   'aria-label': string;
-  /** Stands there when no row fits: why that is, and the way out. */
   empty?: ReactNode;
-  /** What a row shows below itself when people open it. */
   details?: (record: Row) => ReactNode;
-  /** Where the rows scroll. For a fixed height give it a ScrollArea with a height. */
   render?: React.ComponentProps<typeof Table>['render'];
-  /** More for the row itself, such as a class for a heading over a group. */
   rowProps?: (record: Row) => React.ComponentProps<'tr'>;
 };
 
@@ -491,11 +468,9 @@ export type DataTableLoadingProps = Omit<
   'children' | 'variant'
 > & {
   'aria-label': string;
-  /** As many rows as the page will have, so nothing below moves when they come. */
   rows: number;
 };
 
-/** Stands in place of the rows while they are on their way. The column names are there already. */
 export function DataTableLoading({ rows, ...props }: DataTableLoadingProps): React.ReactElement {
   'use no memo';
   const table = useDataTableContext();
@@ -539,12 +514,9 @@ export type DataTableCardsProps<Row extends RowData> = Omit<
 > & {
   'aria-label': string;
   empty?: ReactNode;
-  /** Draws one row, where there is no room for columns. */
   children: (record: Row) => ReactNode;
 };
 
-/** The same rows as a list, for a phone. Show one of the two by the width of the frame: @max-md:hidden
- *  on DataTableRows and @md:hidden here. */
 export function DataTableCards<Row extends RowData>({
   className,
   empty,
@@ -586,9 +558,7 @@ export function DataTableFooter({
 }
 
 export type DataTableCountProps = Omit<React.ComponentProps<'p'>, 'children'> & {
-  /** What the rows are, in the plural: tickets. */
   noun: string;
-  /** Your own words, for another language. */
   children?: (count: CountWords) => ReactNode;
 };
 
@@ -601,7 +571,6 @@ export function DataTableCount({
   'use no memo';
   const table = useDataTableContext();
   const found = table.getRowCount();
-  // With pages from a server only the server knows how many there are.
   const total = table.options.manualPagination ? found : table.getCoreRowModel().rows.length;
 
   return (
@@ -661,8 +630,6 @@ export function DataTablePages({
 type HeadOf<Row extends RowData> = HeaderContext<DataTableFeatures, Row, unknown>;
 type CellOf<Row extends RowData> = CellContext<DataTableFeatures, Row, unknown>;
 
-/** A column of boxes. Shift and a click tick everything in between. `nameOf` says which row a box
- *  belongs to. */
 export const pickColumn = <Row extends RowData>(nameOf: (record: Row) => string) => ({
   id: 'pick',
   enableHiding: false,
@@ -674,7 +641,6 @@ export const pickColumn = <Row extends RowData>(nameOf: (record: Row) => string)
       <Checkbox
         aria-label="All rows on this page"
         checked={hasAll}
-        // The engine says "some" when all of them are picked, too.
         indeterminate={!hasAll && table.getIsSomePageRowsSelected()}
         onCheckedChange={(on) => table.toggleAllPageRowsSelected(on)}
       />
@@ -695,8 +661,6 @@ export const pickColumn = <Row extends RowData>(nameOf: (record: Row) => string)
   ),
 });
 
-/** A column with the button that opens a row. What is inside comes from `details`, or it is the rows
- *  below this one. A row that cannot open has no button. */
 export const openColumn = <Row extends RowData>(nameOf: (record: Row) => string) => ({
   id: 'open',
   enableHiding: false,
@@ -724,12 +688,8 @@ export const openColumn = <Row extends RowData>(nameOf: (record: Row) => string)
     ),
 });
 
-/** Keeps the first column in place while the others scroll. Give it to DataTableRows as className.
- *  A control in another column stops 176 px before the edge, so the focus never goes under the first. */
 export const firstColumnStays =
   '[&_:is(th,td):first-child]:sticky [&_:is(th,td):first-child]:start-0 [&_:is(th,td):first-child]:z-1 [&_:is(th,td):first-child]:bg-background [&_:is(th,td):first-child]:shadow-[1px_0_var(--border)] [&_:is(th,td):not(:first-child)_*]:scroll-ms-44';
 
-/** Keeps the column names in place while the rows scroll below them, in a table with a height. A
- *  control in a row stops below them, so the focus never goes under the names. */
 export const headerStays =
   '[&_th]:sticky [&_th]:top-0 [&_th]:z-1 [&_th]:bg-background [&_th]:shadow-[0_1px_var(--border)] [&_td_*]:scroll-mt-11';

@@ -83,8 +83,6 @@ export function Listbox17() {
           picked={picked}
           title="Available columns"
         />
-        {/* What was moved stays picked on the other side, so one press brings it back. A button that
-            is off keeps its focus, so people on a keyboard never lose their place. */}
         <div className="flex flex-col gap-2 @max-lg:flex-row @max-lg:justify-center">
           <Button
             disabled={toShow.length === 0}

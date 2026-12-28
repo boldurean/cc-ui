@@ -17,7 +17,6 @@ import {
   FrameTitle,
 } from '@/registry/default/ui/frame';
 
-// One number every 20 minutes, from midnight to 8:00. The backup ran in the marked time.
 const backup = { from: 2, to: 4.4 };
 const strips = [
   {
@@ -89,7 +88,6 @@ const chartOf = ({ name, unit, domain, values }: Strip, cursor: Cursor) => {
   });
 };
 
-/** The step the pointer is on, in any of the three charts. */
 const useStep = (cursor: Cursor) => {
   const state = useSyncExternalStore(cursor.subscribe, cursor.getState, cursor.getState);
   if (state?.anchor !== 'value' || state.value.x === undefined) return null;
@@ -114,7 +112,6 @@ const Reading = ({
 );
 
 export function MultipleCharts5() {
-  // One pointer for all three charts.
   const [cursor] = useState<Cursor>(() => createChartCursor<number, number>());
   const [charts] = useState(() =>
     strips.map((strip) => ({ strip, definition: chartOf(strip, cursor) }))

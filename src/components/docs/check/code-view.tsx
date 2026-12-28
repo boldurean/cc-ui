@@ -2,7 +2,6 @@ import type { ChangeEvent, Ref } from 'react';
 import { type Kind, tokensOf } from '@/components/docs/check/tokens';
 import { cn } from 'cn';
 
-// GitHub's own pair of colors, as everywhere else in the docs.
 const colors: Record<Kind, string> = {
   plain: '',
   tag: 'text-[#005cc5] dark:text-[#79b8ff]',
@@ -29,7 +28,6 @@ type LineProps = { text: string; number: number; mark?: Mark; typed?: Span; care
 
 const isIn = (at: number, { start, end }: Span) => at >= start && at < end;
 
-// Words that were just typed stand on green, and the caret after the last of them.
 const Letters = ({ text, typed, caret }: Pick<LineProps, 'text' | 'typed' | 'caret'>) => {
   const cuts = [typed?.start, typed?.end, caret].filter((cut) => cut !== undefined);
   const pieces = tokensOf(text).flatMap(({ at, kind, text: words }) => {
@@ -93,15 +91,12 @@ type CodeViewProps = {
   ref?: Ref<HTMLDivElement>;
   field?: Ref<HTMLTextAreaElement>;
   code: string;
-  /** Line numbers to their marks. */
   marked?: Partial<Record<number, Mark>>;
   typed?: Span;
   caret?: number;
-  /** Makes it a field. People type over the colored lines, which follow every key. */
   onChange?: (code: string) => void;
 };
 
-/** Code with line numbers and marks. A span of letters counts from the start of the whole code. */
 export const CodeView = ({
   ref,
   field,
@@ -121,7 +116,6 @@ export const CodeView = ({
       ref={ref}
       className="relative min-h-[calc(var(--code-height,--spacing(102))-4px)] w-max min-w-full py-3 font-mono text-[13px] leading-6 text-foreground"
     >
-      {/* Neither pre nor code: the docs give both a look of their own. */}
       <div aria-hidden={onChange !== undefined} className="grid whitespace-pre">
         {lines.map(({ text, from }, index) => (
           <Line

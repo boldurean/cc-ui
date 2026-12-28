@@ -6,7 +6,6 @@ import { Badge } from '@/registry/default/ui/badge';
 import { Card, CardAction, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import { Toggle } from '@/registry/default/ui/toggle';
 
-// One reading a second. The line ends at 72% of the width, the rest is room for what comes after.
 const readingsBefore = 21;
 const readingsAfter = 8;
 const stepWidth = 8;

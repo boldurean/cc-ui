@@ -7,7 +7,6 @@ import { Chart } from '@/registry/default/ui/charts';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
 const short = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-// The first, the highest, the lowest and the last rate of each week since June 29.
 const weeks = [
   [1.06, 1.072, 1.051, 1.062],
   [1.062, 1.075, 1.051, 1.07],
@@ -51,7 +50,6 @@ const months = new Map([
 const now = weeks.slice(-1);
 const eurosFor = (dollars: number, rate = 1) => Math.round(dollars / rate);
 
-// A rate that went up is a hollow box, so nobody has to tell green from orange.
 const rises = ({ first, last }: (typeof weeks)[number]) => last >= first;
 const colorOf = (rate: (typeof weeks)[number]) =>
   rises(rate) ? 'var(--chart-teal)' : 'var(--chart-orange)';

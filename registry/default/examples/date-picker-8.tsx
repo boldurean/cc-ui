@@ -25,7 +25,6 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-// How many days the server is on its way to each site.
 const daysTo = { 'Dublin, Hall 1': 14, 'Cork, Hall 1': 16, 'Leeds, Hall 1': 6 };
 
 type Site = keyof typeof daysTo;
@@ -39,7 +38,6 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lon
 const nameOf = (day: Date) => `${weekdayFormat.format(day)} ${dayFormat.format(day)}`;
 const firstDayIn = (site: Site) => new Date(2026, 11, 15 + daysTo[site]);
 
-// Rounded, because a day is an hour shorter or longer when the clocks change.
 const daysBetween = (from: Date, to: Date) =>
   Math.round((to.getTime() - from.getTime()) / 86_400_000);
 
@@ -164,7 +162,6 @@ export function DatePicker8() {
   const [day, setDay] = useState(new Date(2026, 11, 21));
   const firstDay = firstDayIn(site);
   const isLate = day < firstDay;
-  // A day that is too soon orders nothing. The focus shows where to go, the note says why.
   const order = () => isLate && dayRef.current?.focus({ focusVisible: true });
 
   return (

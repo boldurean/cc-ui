@@ -25,7 +25,6 @@ const firstFiles: Attachment[] = [
 const firstText =
   'The switch restarts every night at 02:10. I added the log and a photo of the back, please look at the second power supply first.';
 
-// A screenshot comes from the clipboard, so pasting one adds it like any other file.
 const ReplyText = () => {
   const { take } = useFileUpload();
 

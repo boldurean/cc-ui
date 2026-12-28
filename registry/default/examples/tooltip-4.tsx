@@ -9,7 +9,6 @@ import {
   TooltipTrigger,
 } from '@/registry/default/ui/tooltip';
 
-// The handle links a trigger to a tooltip that lives elsewhere in the tree.
 const archiveTooltip = TooltipCreateHandle();
 
 export const Tooltip4 = () => (

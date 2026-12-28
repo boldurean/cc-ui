@@ -44,7 +44,6 @@ const resume = (setStep: (step: Step) => void) => {
   });
 };
 
-// No timeout: the reason stays until people read it.
 const showStopped = (onRetry: () => void) =>
   toastManager.add({
     id: toastId,

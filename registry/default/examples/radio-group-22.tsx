@@ -36,7 +36,6 @@ type Version = keyof typeof versions;
 
 const sameInBoth = 'The switch in rack A8 now runs on the second power supply.';
 
-// What both versions say is gray. What differs is dark, so people compare only that.
 const VersionTile = ({ id }: { id: Version }) => {
   const { name, by, initials, color, changed } = versions[id];
 

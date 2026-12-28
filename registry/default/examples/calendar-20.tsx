@@ -97,7 +97,6 @@ const DeliveryRow = ({ id, goods, supplier, time, isLate = false }: Delivery) =>
   </li>
 );
 
-// Two rows of room, as many as a day ever has, so the frame keeps its height.
 const DayDeliveries = ({ day }: { day: Date }) => {
   const arriving = arrivingOn(day);
 

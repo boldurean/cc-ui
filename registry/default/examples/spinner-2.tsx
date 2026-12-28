@@ -39,7 +39,6 @@ export function Spinner2() {
   const waiting = word !== '' && word !== asked;
   const showDots = useLoaderVisible(waiting);
 
-  // Asks once people stop typing, as a request to a server would.
   useEffect(() => {
     const answer = window.setTimeout(() => setAsked(word), answerTime);
     return () => window.clearTimeout(answer);

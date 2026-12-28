@@ -21,7 +21,6 @@ const questions = [
   },
 ];
 
-// Closed panels stay in the page, so find in page reaches their text and opens them.
 export const Accordion5 = () => (
   <Accordion className="w-full" hiddenUntilFound>
     {questions.map(({ answer, question }) => (

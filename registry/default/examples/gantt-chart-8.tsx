@@ -14,7 +14,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Minutes since 9:00.
 const breaks = [
   { service: 'Phones', from: 10, to: 25 },
   { service: 'Mail', from: 10, to: 45 },
@@ -46,7 +45,6 @@ const definition = defineChart({
         fontWeight: 500,
       })
     ),
-    // An empty row would look like a mistake, so it says that all was well.
     decorative(
       text(fine, {
         x: 'from',

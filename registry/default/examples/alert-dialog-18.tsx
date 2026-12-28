@@ -46,7 +46,6 @@ const useCountdown = (start: number, { running }: RunningProps) => {
   return left;
 };
 
-// A screen reader says the time twice and then the end, not every second.
 const spokenTime = (left: number) => {
   if (left === 0) return words.over.title;
   const mark = spokenMarks.find((seconds) => left <= seconds);
@@ -81,7 +80,6 @@ const Ring = ({ left }: { left: number }) => (
   </div>
 );
 
-// The popup leaves the page when it closes, so every opening starts with all its seconds.
 const LastMinute = ({ running }: RunningProps) => {
   const left = useCountdown(secondsAtStart, { running });
   const { title, about, stay, leave } = left > 0 ? words.counting : words.over;
@@ -97,7 +95,6 @@ const LastMinute = ({ running }: RunningProps) => {
         {spokenTime(left)}
       </p>
       <AlertDialogFooter>
-        {/* First in the code, so the focus starts here and an early Enter signs nobody out. */}
         <AlertDialogClose render={<Button className="order-1" />}>{stay}</AlertDialogClose>
         <AlertDialogClose render={<Button variant="outline" />}>{leave}</AlertDialogClose>
       </AlertDialogFooter>
@@ -113,7 +110,6 @@ export function AlertDialog18() {
       <AlertDialogTrigger render={<Button variant="outline" />}>
         Skip to the last minute…
       </AlertDialogTrigger>
-      {/* The count waits for the focus, so no second is gone before people can answer. */}
       <AlertDialogPopup className="sm:max-w-96" onFocus={() => setRunning(true)}>
         <LastMinute running={running} />
       </AlertDialogPopup>

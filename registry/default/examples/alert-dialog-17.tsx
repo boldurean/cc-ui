@@ -27,7 +27,6 @@ const effects = [
 
 const Line = () => <span className="flex-1 border-foreground/24 border-t border-dashed" />;
 
-// Says the same as the title, so screen readers skip it, and so does a very narrow phone.
 const CutLink = () => (
   <div
     aria-hidden="true"

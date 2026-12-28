@@ -15,7 +15,6 @@ const facts = [
   { name: 'weeks left', value: 3 },
 ];
 
-// On the smallest phones only the words stay, so the path keeps to one line.
 const stepClassName =
   'inline-flex items-center gap-1.5 [&_svg]:size-3.5 [&_svg]:shrink-0 @max-xs:[&_svg]:hidden';
 

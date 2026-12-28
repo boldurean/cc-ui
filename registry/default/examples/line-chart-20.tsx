@@ -12,7 +12,6 @@ const past = [38, 41, 45, 52, 56, 63].map((share, month) => ({
   high: share,
 }));
 const today = past.slice(-1);
-// The further away, the less sure it is, so the space between low and high grows.
 const next = [0, 1, 2, 3, 4, 5].map((step) => ({
   month: 5 + step,
   share: Math.round(63 + step * 4.6),

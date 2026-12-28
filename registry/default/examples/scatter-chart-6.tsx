@@ -4,7 +4,6 @@ import { densityContour } from '@tanstack/charts/spatial/density';
 import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@/registry/default/ui/charts';
 
-// The same cloud of points on every visit, without a list of three hundred numbers.
 const points = Array.from({ length: 300 }, (_, index) => {
   const far = Math.sqrt(-2 * Math.log(((index * 0.7549) % 1) * 0.98 + 0.01));
   const turn = ((index * 0.5698) % 1) * Math.PI * 2;

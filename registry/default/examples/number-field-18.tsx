@@ -28,7 +28,6 @@ const diskDays = Array.from({ length: mostDays }, (_, index) => index + 1);
 
 const inGigabytes = (days: number) => (days * dailySize).toLocaleString('en');
 
-// Today is 15 December 2026.
 const firstDayOf = (days: number) => {
   const day = new Date(Date.UTC(2026, 11, 15 - days));
   return {
@@ -37,7 +36,6 @@ const firstDayOf = (days: number) => {
   };
 };
 
-// The place is as wide as the longest number, so the words after it stay still while people drag.
 const Digits = ({ className, children }: { className: string; children: ReactNode }) => (
   <span className={cn('inline-block text-end tabular-nums', className)}>{children}</span>
 );

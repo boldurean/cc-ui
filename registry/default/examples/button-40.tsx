@@ -59,21 +59,18 @@ export function Button40() {
         });
       });
     } catch (err) {
-      // Close info toast before showing error
       if (infoToastIdRef.current) {
         toastManager.close(infoToastIdRef.current);
         infoToastIdRef.current = null;
       }
 
       if (err instanceof DOMException && err.name === 'AbortError') {
-        // Canceled
         toastManager.add({
           description: 'Report generation was canceled.',
           title: 'Canceled',
           type: 'error',
         });
       } else {
-        // Other errors
         toastManager.add({
           description: 'Please try again later.',
           title: 'Failed to generate report',

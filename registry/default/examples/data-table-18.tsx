@@ -38,7 +38,6 @@ const columns = column.columns([
   }),
 ]);
 
-// Tabs between the cells, so a spreadsheet puts each one into a column of its own.
 const asText = (rows: readonly Port[]) =>
   [
     ['Port', 'Room', 'Device', 'Mbit/s'],

@@ -51,7 +51,6 @@ const CopyNumber = () => {
 
 type ReadFieldProps = { label: string; className?: string; children: ReactNode };
 
-// There is nothing to type in here, so the label is a term and the value is its text.
 const ReadField = ({ label, className = '', children }: ReadFieldProps) => (
   <Field className={`min-w-0 gap-0.5 ${className}`}>
     <FieldLabel

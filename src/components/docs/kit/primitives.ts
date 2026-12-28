@@ -1,6 +1,3 @@
-// The Base UI parts each component file exports, and the shadcn names it answers to, read from the
-// component sources themselves, so the Primitives page never drifts from the code.
-
 export type Primitive = { name: string; part: string; path: string };
 export type Alias = { alias: string; name: string };
 export type PrimitiveRow = {
@@ -11,7 +8,6 @@ export type PrimitiveRow = {
 
 type Export = { local: string; exported: string };
 
-// `import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'` → DialogPrimitive: Dialog.
 const baseImports = (code: string) =>
   new Map(
     [...code.matchAll(/import \{ (\w+)(?: as (\w+))? \} from '@base-ui\/react\/([\w-]+)'/g)].map(
@@ -19,7 +15,6 @@ const baseImports = (code: string) =>
     )
   );
 
-// `export { DialogPrimitive, DialogPopup as DialogContent }` → each local name and its export.
 const exportsOf = (code: string): Export[] =>
   [...code.matchAll(/^export \{([^}]*)\}/gm)].flatMap(([, list = '']) =>
     list
@@ -44,7 +39,6 @@ export const primitivesOf = (code: string): Primitive[] => {
     });
 };
 
-// A second name for one of the file's own parts, kept so code written for shadcn/ui still works.
 export const aliasesOf = (code: string): Alias[] =>
   exportsOf(code)
     .filter((entry) => entry.local !== entry.exported && !isPrimitive(entry))

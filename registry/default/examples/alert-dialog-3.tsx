@@ -33,7 +33,6 @@ export const AlertDialog3 = () => {
         </MenuPopup>
       </Menu>
 
-      {/* The alert dialog sits outside the menu, so it stays open when the menu closes. */}
       <AlertDialog onOpenChange={setConfirmOpen} open={confirmOpen}>
         <AlertDialogPopup>
           <AlertDialogHeader>

@@ -36,7 +36,6 @@ const usualLines: Line[] = [
   { part: 'Patch cable, 3 m', from: 'Hartmann', pieces: 60, price: 4 },
 ];
 
-// The 40 older orders: the same eight lines, five times over, each with its own number.
 const olderOrders: Order[] = [0, 1, 2, 3, 4].flatMap((turn) =>
   usualLines.map((line, index) => ({
     ...line,
@@ -71,7 +70,6 @@ const Head = () => (
   </TableHeader>
 );
 
-// Stands at the end of the rows, where the next ones will be.
 const MoreOnTheirWay = () => (
   <TableRow>
     <TableCell className="h-21 bg-muted/48 text-center" colSpan={5}>
@@ -114,7 +112,6 @@ export function Loader17() {
             <section
               aria-label="List of orders"
               className="h-84 overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-              // People who use a keyboard scroll the list with the arrow keys.
               // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
             />

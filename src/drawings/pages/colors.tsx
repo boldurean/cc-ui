@@ -2,9 +2,6 @@ import type { ReactNode } from 'react';
 import { Drawing, Note, opacity, type Stop, Timeline, Words } from '@/drawings/kit';
 import { cn } from 'cn';
 
-// A part asks for a role, and the role picks a step of the palette. The theme changes the step and
-// never the part, so the dark drawing shows dark's own steps: the main button is gray 50 there.
-// Literal class names, so Tailwind writes every step into the stylesheet.
 const palette = [
   'fill-gray-50 fill-gray-100 fill-gray-200 fill-gray-300 fill-gray-400 fill-gray-500 fill-gray-600 fill-gray-700 fill-gray-800 fill-gray-900 fill-gray-950',
   'fill-cobalt-50 fill-cobalt-100 fill-cobalt-200 fill-cobalt-300 fill-cobalt-400 fill-cobalt-500 fill-cobalt-600 fill-cobalt-700 fill-cobalt-800 fill-cobalt-900 fill-cobalt-950',
@@ -20,7 +17,6 @@ const stepTop = (row: number) => (rows.at(row) ?? 0) + step.drop;
 
 type Target = { row: number; index: number; name: string };
 
-// From above, straight down into its step. A role that leaves its own row goes around by the gutter.
 const pathTo = (from: number, { row, index }: Target) => {
   const y = rows.at(from) ?? 0;
   const middle = stepLeft(index) + step.size / 2;
@@ -91,7 +87,6 @@ type Chain = {
   part: ReactNode;
   partEnd: number;
   line: string;
-  /** The role's own color, for the small drawing. */
   swatch: string;
   light: Target;
   dark: Target;
@@ -134,8 +129,6 @@ const chains: readonly Chain[] = [
   },
 ];
 
-// Everything shows first. Then each chain takes a turn: its line runs from the part to the role and
-// on to the step. The others rest at a strength people can still read, with their lines gray.
 const resting = 0.6;
 const lead = 1.6;
 const turn = 2.8;
@@ -295,7 +288,6 @@ export const Hero = () => (
   </Drawing>
 );
 
-// On a phone the palette would be too small to read, so each role ends in its own color.
 const smallChip = 170;
 const swatch = { x: 308, size: 28 };
 
@@ -323,7 +315,6 @@ export const Compact = () => (
                 className={cn(line, `colors-${key}-pick`)}
               />
             </g>
-            {/* The color itself never fades, or it would be another color. */}
             <rect
               x={swatch.x}
               y={y - swatch.size / 2}

@@ -13,7 +13,6 @@ import {
   useWritten,
 } from '@/registry/default/ui/text-editor';
 
-// What the browser kept since yesterday.
 const draft = {
   type: 'doc',
   content: [

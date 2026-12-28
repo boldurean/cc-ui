@@ -28,10 +28,8 @@ const moves = [
 ];
 const places = [...new Set(moves.flatMap(({ from, to }) => [from, to]))];
 const nodes = places.map((id) => ({ id }));
-// The rack with one feed only stands out. If that feed stops, the rack stops too.
 const colorOf = (id: string) => (id === 'RK-03' ? 'var(--chart-orange)' : 'var(--chart-petrol)');
 
-// In a narrow place there is room for the names only. The tooltip still says the numbers.
 const definition = defineChart(
   ({ width }) => ({
     marks: [

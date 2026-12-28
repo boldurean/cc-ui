@@ -63,7 +63,6 @@ type ActionsProps = {
   onTidy: () => void;
 };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const MapActions = (props: ActionsProps) => (
   <>
     <ContextMenuGroup>
@@ -89,7 +88,6 @@ const MapActions = (props: ActionsProps) => (
   </>
 );
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const MoreButton = (props: ActionsProps) => (
   <Menu>
     <MenuTrigger
@@ -134,7 +132,6 @@ const DeviceBox = ({ device, hasName, className }: BoxProps) => (
   </div>
 );
 
-// The words on a cable. The cable keeps its length when they come and go.
 const Cable = ({ device, shown }: { device: Device; shown: Shown }) => (
   <div className="relative flex h-14 items-center justify-center">
     <span
@@ -153,7 +150,6 @@ const Cable = ({ device, shown }: { device: Device; shown: Shown }) => (
 const Servers = ({ servers, shown }: { servers: Device[]; shown: Shown }) => (
   <div className="relative w-full" style={{ maxWidth: `${servers.length * 9}rem` }}>
     <span aria-hidden="true" className="absolute start-1/2 top-0 h-6 w-px bg-foreground/24" />
-    {/* The outer two cables and the line between them, from the middle of the first to the last. */}
     <span
       aria-hidden="true"
       className="absolute top-6 h-14 rounded-t-xl border-foreground/24 border-x border-t"
@@ -170,7 +166,6 @@ const Servers = ({ servers, shown }: { servers: Device[]; shown: Shown }) => (
   </div>
 );
 
-// People pick from what lies in storage, so there is nothing to type and nothing to lose.
 const AddForm = ({ onAdd }: { onAdd: (device: Device) => void }) => {
   const [picked, setPicked] = useState('Server A3');
 
@@ -217,7 +212,6 @@ const NetworkMap = ({ shown, spare, isLoose }: MapProps) => (
     <Cable device={firewall} shown={shown} />
     <DeviceBox className="w-32" device={coreSwitch} hasName={shown.names} />
     <Servers servers={spare && !isLoose ? [...firstServers, spare] : firstServers} shown={shown} />
-    {/* A new device lies here without a cable until people tidy up. */}
     <div className="mt-4 flex h-14 w-full max-w-104 items-center justify-end">
       {spare && isLoose && (
         <DeviceBox

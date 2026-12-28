@@ -56,7 +56,6 @@ export function Collapsible12() {
   const { text, note, action } = states[state];
 
   return (
-    // Without the role of an alert, else a screen reader reads the jobs out each time it opens.
     <Alert
       className="@container block max-w-md overflow-hidden bg-background p-0"
       role={undefined}

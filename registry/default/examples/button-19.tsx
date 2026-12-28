@@ -17,7 +17,7 @@ export function Button19() {
       aria-expanded={isExpanded}
       className="gap-1"
       onClick={toggleExpand}
-      variant="ghost" // Use this ID on the element that this button controls
+      variant="ghost"
     >
       {isExpanded ? 'Show less' : 'Show more'}
       {isExpanded ? (

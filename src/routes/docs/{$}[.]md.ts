@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router';
 import { absoluteUrl } from '@/lib/meta';
 import { docsLlms } from '@/lib/source';
 
-// The Markdown is a copy of the page for agents. The header tells a search which of the two to show.
 const asCopy = (response: Response, pathname: string) =>
   new Response(response.body, {
     status: response.status,

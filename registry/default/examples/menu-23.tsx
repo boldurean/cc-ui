@@ -15,7 +15,6 @@ import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registry/default/ui/menu';
 
-// A unit of the rack is 6 px tall in the drawing.
 const devices = [
   { name: 'Core switch', place: 'top-3 h-1.5' },
   { name: 'Rack server, 1U', place: 'top-9 h-1.5' },
@@ -60,7 +59,6 @@ const RackMenu = ({ nextHall, wiped, onMove, onWarn, onWipe }: RackMenuProps) =>
       <MenuItem onClick={() => navigator.clipboard.writeText('C4')}>Copy the rack ID</MenuItem>
       <MenuItem onClick={onMove}>Move to {nextHall}</MenuItem>
       <MenuSeparator />
-      {/* The pointer and the arrow keys both move the focus, so either one shows what is at risk. */}
       <MenuItem
         className="flex-col items-start gap-0 py-1.5"
         disabled={wiped}

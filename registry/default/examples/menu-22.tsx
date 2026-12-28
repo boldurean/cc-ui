@@ -14,7 +14,6 @@ import {
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registry/default/ui/menu';
 import { Meter } from '@/registry/default/ui/meter';
 
-// It is 10:40, so each row says when the sound comes back.
 const pauses = [
   { name: 'For 30 minutes', time: '11:10', until: '11:10' },
   { name: 'For 2 hours', time: '12:40', until: '12:40' },
@@ -22,7 +21,6 @@ const pauses = [
   { name: 'Until tomorrow', time: '8:00', until: 'tomorrow, 8:00' },
 ];
 
-// The scale runs from 15 to 31 °C, so one degree is a sixteenth of its width.
 const HeatScale = () => (
   <Meter
     aria-label="Temperature"

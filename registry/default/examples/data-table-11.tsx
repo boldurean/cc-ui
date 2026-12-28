@@ -26,7 +26,6 @@ const sumOf = (list: readonly { total: number }[]) =>
 
 const suppliers = [...new Set(orders.map(({ supplier }) => supplier))];
 
-// One row per supplier, with its orders below. The supplier row holds their sum.
 const spending: Spending[] = suppliers.map((name) => {
   const list = orders.filter(({ supplier }) => supplier === name);
   return { name, total: sumOf(list), orders: list };

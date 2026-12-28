@@ -22,7 +22,6 @@ export function Label8() {
       </CardHeader>
       <CardPanel className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          {/* The usual line of a label is tight. Two lines need a little more air. */}
           <Label className="text-pretty text-base/5 sm:text-sm/5" htmlFor={`${id}-place`}>
             Where should we leave the rack servers when Dock 2 is full?
           </Label>

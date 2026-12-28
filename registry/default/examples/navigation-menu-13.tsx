@@ -36,7 +36,6 @@ type ChoiceProps = {
   onGo: (option: string) => void;
 };
 
-// Each one is a link to the same page for another site, or in another language.
 const Choice = ({ name, options, current, onGo }: ChoiceProps) => (
   <div className="px-1">
     <p className="px-2 pt-1.5 pb-1 text-muted-foreground text-xs leading-4">{name}</p>

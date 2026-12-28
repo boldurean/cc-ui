@@ -9,7 +9,6 @@ const toastId = 'box-is-in';
 const serials = ['SN-7731-0050', 'SN-7731-0051', 'SN-7731-0052', 'SN-7731-0053'];
 const scannedBefore = 2;
 
-// The phone is an app of its own, so it has its own toasts.
 const phoneToasts = ToastPrimitive.createToastManager();
 
 const StatusBar = () => (
@@ -33,7 +32,6 @@ const StatusBar = () => (
   </div>
 );
 
-// A box on the floor, its label, and the corners of the scanner around it.
 const Camera = () => (
   <svg aria-hidden="true" className="block h-auto w-full" viewBox="0 0 246 330">
     <path className="fill-foreground/32" d="M0 0h246v330H0Z" />
@@ -116,7 +114,6 @@ export function Toast22() {
         <StatusBar />
         <Order />
         <div aria-hidden="true" className="mx-auto mt-6 mb-2 h-1 w-21 rounded-full bg-foreground" />
-        {/* The toasts stand below the status bar. With contain they keep to the phone and not to the window. */}
         <div
           className="absolute inset-x-0 top-7.5 contain-layout **:data-[slot=toast-viewport]:[--toast-inset:--spacing(3)]"
           ref={dock}

@@ -21,7 +21,6 @@ const hintFor = (missing: number, isDeclined: boolean) => {
   return 'Long enough to send';
 };
 
-// The hint and the error share one line, so nothing moves when the words turn red.
 const Hint = ({ text, isWrong }: { text: string; isWrong: boolean }) => (
   <div aria-live="polite">
     {isWrong ? <FieldError match>{text}</FieldError> : <FieldDescription>{text}</FieldDescription>}

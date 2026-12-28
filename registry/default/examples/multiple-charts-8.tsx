@@ -14,7 +14,6 @@ import {
   FrameTitle,
 } from '@/registry/default/ui/frame';
 
-// The load of yesterday, every two hours from midnight to midnight.
 const servers = [
   { name: 'Website', loads: [20, 18, 17, 22, 41, 52, 46, 38, 30, 24, 22, 21, 20] },
   { name: 'Database', loads: [28, 26, 27, 25, 30, 38, 61, 89, 64, 40, 31, 29, 27] },
@@ -58,7 +57,6 @@ const chartOf = ({ rows, color }: Server, hour: number) =>
   });
 
 export function MultipleCharts8() {
-  // The last hour stays when the pointer goes, so there is always a time to compare.
   const [hour, setHour] = useState(14);
   const charts = useMemo(
     () => servers.map((server) => ({ ...server, definition: chartOf(server, hour) })),

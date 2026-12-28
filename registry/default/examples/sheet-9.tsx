@@ -147,7 +147,6 @@ const NewsRow = ({ news: { title, note, time, from }, unread, onRead }: NewsRowP
 
 type NewsListProps = { unread: string[]; onRead: (id: string) => void };
 
-// The rows reach 12 px past the text, so their hover ground has room and the words still line up.
 const NewsList = ({ unread, onRead }: NewsListProps) => (
   <>
     {days.map(({ name, news }) => (
@@ -197,7 +196,6 @@ export function Sheet9() {
           <p aria-live="polite" className="text-muted-foreground text-sm">
             {count === 0 ? 'You have read it all' : `${count} you have not read`}
           </p>
-          {/* It keeps the focus when it turns off, so people don't lose their place. */}
           <Button
             disabled={count === 0}
             focusableWhenDisabled

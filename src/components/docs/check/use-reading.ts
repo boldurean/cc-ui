@@ -7,13 +7,11 @@ type Answer = { id: number; reading: Reading };
 export type Outcome = Reading | { kind: 'tooSlow' } | { kind: 'notLoaded' };
 
 const afterLastKey = 150;
-// The first answer also waits for the reader itself to load, on a slow line too.
 const patience = { first: 20_000, later: 4000 };
 
 const startWorker = () =>
   new Worker(new URL('./check.worker.ts', import.meta.url), { type: 'module' });
 
-/** What the rules say about this code. While people type, the last answer stays. */
 export const useReading = (code: string) => {
   const worker = useRef<Worker>(undefined);
   const lastId = useRef(0);

@@ -52,7 +52,6 @@ const groups: Group[] = [
 
 const lines = ['w-full', 'w-9/10', 'w-49/50', 'w-14/25'];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -153,7 +152,6 @@ export function Sidebar7() {
     if (query.trim() !== '' && first) pick(first.name);
   };
 
-  // Only while the focus is in this menu. Everywhere else the key belongs to the page around it.
   const jumpToSearch = (event: KeyboardEvent) => {
     if (!isSearchKey(event)) return;
     event.preventDefault();

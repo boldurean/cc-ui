@@ -1,6 +1,5 @@
 import { Loader } from '@/registry/default/ui/loader';
 
-// Don't: the strip stretched edge to edge and stuck to the top of the body.
 export const LoaderBodyDont = () => (
   <section
     aria-busy="true"

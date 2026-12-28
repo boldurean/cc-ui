@@ -61,7 +61,6 @@ export function OtpField17() {
   const approve = () => {
     setTried(true);
     if (code.length === codeLength) return setAnswer('approved');
-    // The field moves the focus on to the first empty box.
     return lastBox.current?.focus();
   };
 

@@ -4,21 +4,16 @@ import { Words } from '@/drawings/kit';
 import { cellsOf, loaderRhythms, seedFrom } from '@/registry/default/ui/loader';
 import { cn } from 'cn';
 
-// The components' own parts as they look in the product, drawn in real px. A drawing puts them in a
-// scaled group, so edges keep their hairline while everything else grows.
-
 type At = { x: number; y: number; className?: string };
 type Anchor = 'start' | 'middle' | 'end';
 type TextProps = At & { anchor?: Anchor; size?: number; children: ReactNode };
 
-/** Text in the product, at weight 500. `y` is the middle of the line. */
 export const Label = ({ size = 14, ...props }: TextProps) => <Words size={size} {...props} />;
 
 export const Text = ({ className, ...props }: TextProps) => (
   <Label {...props} className={cn('font-normal', className)} />
 );
 
-/** Second text: placeholders, descriptions, shortcuts. */
 export const Quiet = ({ className, ...props }: TextProps) => (
   <Label {...props} className={cn('fill-muted-foreground font-normal', className)} />
 );
@@ -51,14 +46,12 @@ export const Box = ({ x, y, w, h, r = 10, look, className }: BoxProps) => (
   />
 );
 
-/** A hairline between groups, rows or cells. */
 export const Rule = ({ d, className }: { d: string; className?: string }) => (
   <path d={d} vectorEffect="non-scaling-stroke" className={cn('stroke-border', className)} />
 );
 
 type IconProps = At & { of: LucideIcon; size?: number };
 
-/** An icon by its center. */
 export const Icon = ({ of: Glyph, x, y, size = 16, className }: IconProps) => (
   <Glyph
     x={x - size / 2}
@@ -89,8 +82,6 @@ type RingProps = At & { w: number; h: number; r?: number };
 
 type FramedProps = { x: number; y: number; w: number; h: number; sheet: number };
 
-/** A dialog or a card: a white sheet in a gray frame, 4 px wide, with room for the buttons below it.
- *  `sheet` is how tall the white part is. */
 export const Framed = ({ x, y, w, h, sheet }: FramedProps) => (
   <>
     <rect
@@ -105,7 +96,6 @@ export const Framed = ({ x, y, w, h, sheet }: FramedProps) => (
   </>
 );
 
-/** Focus on a field: its edge and the soft ring around it. */
 export const Ring = ({ x, y, w, h, r = 10, className }: RingProps) => (
   <g className={className}>
     <rect
@@ -129,14 +119,12 @@ export const Ring = ({ x, y, w, h, r = 10, className }: RingProps) => (
   </g>
 );
 
-/** Where the next letter goes. */
 export const Caret = ({ x, y, className }: At) => (
   <path d={`M${x} ${y - 8}v16`} className={cn('stroke-foreground', className)} />
 );
 
 const ticks = { on: 'M4.2 8.3l2.5 2.5 5.1-5.4', mixed: 'M4.5 8h7' };
 
-/** A 16 px checkbox by its top left corner. */
 export const Check = ({
   x,
   y,
@@ -157,7 +145,6 @@ export const Check = ({
   </g>
 );
 
-/** A 16 px radio by its center. */
 export const Radio = ({ x, y, on = false, className }: At & { on?: boolean }) => (
   <g className={className}>
     <circle
@@ -171,7 +158,6 @@ export const Radio = ({ x, y, on = false, className }: At & { on?: boolean }) =>
   </g>
 );
 
-/** The finger or pointer that does the thing. */
 export const Tap = ({ x, y, className }: At) => (
   <circle
     cx={x}
@@ -184,12 +170,10 @@ export const Tap = ({ x, y, className }: At) => (
 
 type RowsProps = { x: number; y: number; w: number; h?: number };
 
-/** The highlighted row of a list. */
 export const Lit = ({ x, y, w, h = 28, className }: RowsProps & { className?: string }) => (
   <Box x={x} y={y} w={w} h={h} r={8} look="accent" className={className} />
 );
 
-/** Text people are typing, with the caret at its end. */
 export const Typed = ({ children, ...props }: TextProps) => (
   <Text {...props}>
     {children}
@@ -199,7 +183,6 @@ export const Typed = ({ children, ...props }: TextProps) => (
 
 type FieldProps = At & { w: number; h?: number; label?: string; children?: ReactNode };
 
-/** A field by the top of its label: 16 px of label, 8 px of gap, then the frame. */
 export const Field = ({ x, y, w, h = 32, label, className, children }: FieldProps) => (
   <g className={className}>
     {label ? (
@@ -213,7 +196,6 @@ export const Field = ({ x, y, w, h = 32, label, className, children }: FieldProp
 );
 
 const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((name, index) => ({ name, index }));
-// December 2026 starts on a Tuesday. Six weeks, as the calendar always shows.
 const days = Array.from({ length: 42 }, (_, index) => ({
   index,
   day: index === 0 ? 30 : index <= 31 ? index : index - 31,
@@ -228,7 +210,6 @@ type MonthProps = {
   size?: number;
 };
 
-/** December 2026, Monday first. `y` is the top of the weekday row. */
 export const Month = ({ x, y, cell, weeks = 6, size = 13 }: MonthProps) => (
   <>
     {weekdays.map(({ name, index }) => (
@@ -259,10 +240,8 @@ export const Month = ({ x, y, cell, weeks = 6, size = 13 }: MonthProps) => (
 
 type WindowProps = { w: number; h: number; children: ReactNode };
 
-/** The app's window behind a dialog or a sheet. What slides out of it is cut at its edge. */
 export const Window = ({ w, h, children }: WindowProps) => (
   <>
-    {/* The inner svg cuts at the edges, the clip rounds the corners. */}
     <svg width={w} height={h} overflow="hidden">
       <g style={{ clipPath: 'inset(0 round 12px) view-box' }}>
         <rect width={w} height={h} className="fill-background" />
@@ -273,14 +252,12 @@ export const Window = ({ w, h, children }: WindowProps) => (
   </>
 );
 
-/** The page steps back while something is open over it. */
 export const Backdrop = ({ w, h, className }: { w: number; h: number; className?: string }) => (
   <rect width={w} height={h} className={cn('fill-black/16 dark:fill-black/48', className)} />
 );
 
 type FactProps = { x: number; end: number; y: number; name: string; children: string };
 
-/** A name on the left, its value on the right. */
 export const Fact = ({ x, end, y, name, children }: FactProps) => (
   <>
     <Quiet x={x} y={y} size={13}>
@@ -294,7 +271,6 @@ export const Fact = ({ x, end, y, name, children }: FactProps) => (
 
 type DotsProps = At & { columns?: number; seed?: string };
 
-/** The Paper Loader itself, by its top left corner: the same grid, dots and rhythm. */
 export const LoaderDots = ({ x, y, columns = 3, seed = 'wait', className }: DotsProps) => {
   const rhythm = columns > 3 ? loaderRhythms.strip : loaderRhythms.compact;
   return (
@@ -320,7 +296,6 @@ export const LoaderDots = ({ x, y, columns = 3, seed = 'wait', className }: Dots
 
 type ChevronProps = At & { open: string; closed: string };
 
-/** A chevron that turns over: the two class names show one side each. */
 export const Chevron = ({ x, y, open, closed }: ChevronProps) => (
   <>
     <path

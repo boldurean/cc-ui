@@ -45,7 +45,6 @@ const Parts = () => (
   </ul>
 );
 
-// A narrow card leaves the keys out. A phone has no use for them.
 const Keys = ({ keys, look }: { keys: string[]; look?: string }) => (
   <KbdGroup className="-me-1 @max-[22rem]:hidden">
     {keys.map((key) => (
@@ -58,7 +57,6 @@ const Keys = ({ keys, look }: { keys: string[]; look?: string }) => (
 
 type ActionsProps = { onReopen: () => void; onSave: () => void; onSend: () => void; sent: boolean };
 
-// Send stays in its place when it is off, so a second press can't take the order back.
 const Actions = ({ onReopen, onSave, onSend, sent }: ActionsProps) => (
   <>
     <Button

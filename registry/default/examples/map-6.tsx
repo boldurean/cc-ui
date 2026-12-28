@@ -17,7 +17,6 @@ import {
 import { Chart } from '@/registry/default/ui/charts';
 
 const freeDesks = [2, 5, 6, 9, 13, 14, 17, 20, 23];
-// Four rows of six. Two desks stand side by side, then comes a way to walk.
 const desks = Array.from({ length: 24 }, (_, index) => {
   const column = index % 6;
   const row = Math.floor(index / 6);
@@ -51,7 +50,6 @@ const chartOf = (picked: number) =>
         color: 'state',
         states: [{ when: { focus: 'primary' }, style: { stroke: 'var(--ring)', strokeWidth: 2 } }],
       }),
-      // The picked desk has a line around it.
       decorative(
         rect(
           desks.filter(({ desk }) => desk === picked),

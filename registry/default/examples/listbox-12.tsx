@@ -85,7 +85,6 @@ export function Listbox12() {
           ))}
         </ListboxList>
       </Listbox>
-      {/* As high as the longest text, so nothing below moves. */}
       <div aria-live="polite" className="mt-4 min-h-22 text-sm">
         {event !== undefined && <Detail event={event} />}
       </div>

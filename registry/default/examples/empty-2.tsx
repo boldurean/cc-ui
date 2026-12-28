@@ -150,7 +150,6 @@ export function Empty2() {
           {sites.length > 0 ? <SiteList sites={sites} /> : <NoSites />}
         </FramePanel>
       </Frame>
-      {/* The first button goes away with the empty state, so focus moves to the one that stays. */}
       <DialogPopup className="sm:max-w-96" finalFocus={addAnother} showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Add a site</DialogTitle>

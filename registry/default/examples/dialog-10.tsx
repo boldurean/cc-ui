@@ -48,9 +48,6 @@ const sections = [
   },
 ];
 
-// The page behind scrolls instead of the dialog, so a long dialog can run past the bottom of the
-// screen and people read it as one page. Focus goes to the popup itself on open, so it starts at
-// the top instead of scrolling down to the first button.
 export const Dialog10 = () => {
   const popupRef = useRef<HTMLDivElement | null>(null);
 

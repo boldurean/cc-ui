@@ -97,7 +97,6 @@ const Choice = ({ name, options, picked, onPick }: ChoiceProps) => (
 
 type ItemFieldsProps = { item: Item; asked: boolean; onChange: (item: Item) => void };
 
-// The line under the number is always there, so a message moves nothing.
 const ItemFields = ({ item, asked, onChange }: ItemFieldsProps) => {
   const missing = asked && item.count === null;
   const row = <span className="sr-only"> {item.id}</span>;
@@ -181,7 +180,6 @@ export function Accordion18() {
   const send = (event: FormEvent) => {
     event.preventDefault();
     if (missing === 0) return setStatus('sent');
-    // The section has to be on the page before its empty field can take the focus.
     flushSync(() => {
       setStatus('asked');
       setOpen(['Items']);

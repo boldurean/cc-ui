@@ -70,8 +70,6 @@ const ExportProgress = ({ percent, state }: { percent: number; state: State }) =
   </Progress>
 );
 
-// The export runs here and not in the popup, so it goes on while the dialog is closed. The last
-// number stays when it ends, or the bar would slide back while the dialog fades.
 const useExport = () => {
   const [percent, setPercent] = useState(0);
   const [active, setActive] = useState(false);
@@ -106,7 +104,6 @@ export function Dialog27() {
       >
         {active ? trigger(percent) : 'Export orders…'}
       </DialogTrigger>
-      {/* The focus starts on the popup, so a quick Enter can't stop the export. */}
       <DialogPopup className="sm:max-w-96" initialFocus={popupRef} ref={popupRef}>
         <DialogHeader className="pe-12">
           <DialogTitle>Export open orders</DialogTitle>

@@ -25,7 +25,6 @@ const monthsBetween = (from: Date, to: Date) =>
   (to.getMonth() - from.getMonth()) -
   (to.getDate() < from.getDate() ? 1 : 0);
 
-// 36 months read “3 years”, 40 read “3 years 4 months”.
 const spanOf = (months: number) => {
   const years = Math.floor(months / 12);
   const rest = months % 12;

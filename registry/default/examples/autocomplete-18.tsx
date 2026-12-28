@@ -12,7 +12,6 @@ import {
 } from '@/registry/default/ui/autocomplete';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 
-// A rack without a space is one that people typed here.
 type Rack = { code: string; space?: string };
 
 const firstRacks: Rack[] = [
@@ -25,7 +24,6 @@ const newNote = 'New code, it is added to the list';
 
 const byCode = (one: Rack, other: Rack) => one.code.localeCompare(other.code);
 
-// The start of a known code is not new yet. People may still be typing it.
 const noteFor = (text: string, racks: Rack[]) => {
   const rack = racks.find(({ code }) => code === text);
   if (rack !== undefined) return rack.space ?? newNote;
@@ -45,7 +43,6 @@ export function Autocomplete18() {
   const [open, setOpen] = useState(false);
   const note = noteFor(text, racks);
 
-  // A new code joins the list when people leave the field, so it is there the next time.
   const keepCode = () => {
     if (text === '' || racks.some(({ code }) => code === text)) return;
     setRacks([...racks, { code: text }].toSorted(byCode));
@@ -77,7 +74,6 @@ export function Autocomplete18() {
           <NewCode shown={note === newNote} />
         </AutocompletePopup>
       </Autocomplete>
-      {/* While the list is open, it says the same line itself. */}
       <FieldDescription aria-live={open ? 'off' : 'polite'}>{note}</FieldDescription>
     </Field>
   );

@@ -87,7 +87,6 @@ export function Spinner11() {
   const ready = checked === shown;
   const added = sent && ready;
 
-  // One file after the other, so there is never more than one spinner in the list.
   useEffect(() => {
     if (ready) return undefined;
     const answer = window.setTimeout(

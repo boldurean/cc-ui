@@ -11,7 +11,6 @@ const sites = [
   { id: 'cork', name: 'Cork', racks: [] },
 ];
 
-// Stands for your own request. It answers after a second.
 const loadRacks = (id: string) =>
   new Promise<string[]>((resolve) => {
     setTimeout(() => resolve(sites.find((site) => site.id === id)?.racks ?? []), 1000);

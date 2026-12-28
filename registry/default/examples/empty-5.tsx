@@ -116,7 +116,6 @@ export function Empty5() {
       <DropArea onDropFile={take}>
         <StockFile file={file} />
         <EmptyContent className="flex-row justify-center gap-2">
-          {/* A new key empties the input, so the same file can be picked again. */}
           <input
             accept=".csv,.xlsx"
             hidden

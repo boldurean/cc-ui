@@ -32,7 +32,6 @@ const devices = [
   { name: 'Tape drive, 2U', rack: 'D8', hall: 'Hall 2', supplier: 'Northlink' },
 ];
 
-// A kind with nothing picked lets every device through.
 const passes = (options: string[], picked: string[], value: string) =>
   picked.includes(value) || !options.some((option) => picked.includes(option));
 
@@ -102,7 +101,6 @@ export function ScrollArea17() {
       </CardHeader>
       <Filters onChange={setPicked} picked={picked} />
       <div className="h-66 border-t">
-        {/* The key starts a new list at its top. */}
         <ScrollArea className="rounded-b-(--card-corner)" key={picked.toSorted().join()} scrollFade>
           <ul aria-label="Devices">
             {found.map((device) => (

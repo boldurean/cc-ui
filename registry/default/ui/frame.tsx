@@ -35,7 +35,6 @@ export function FramePanel({
   );
 }
 
-// A div, not a header: inside a dialog a header reads as a page landmark.
 export function FrameHeader({
   className,
   ...props
@@ -49,7 +48,6 @@ export function FrameHeader({
   );
 }
 
-// Pass a heading to render, such as <h2 />, so screen readers can jump to the section.
 export function FrameTitle({
   className,
   render,

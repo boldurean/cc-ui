@@ -71,7 +71,6 @@ export function Dialog28() {
           'Read the rules'
         )}
       </DialogTrigger>
-      {/* Lower than most screens, so the text scrolls and both buttons stay in reach. */}
       <DialogPopup className="sm:max-h-[min(100%,28rem)] sm:max-w-96" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Rules for Hall 1</DialogTitle>

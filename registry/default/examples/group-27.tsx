@@ -47,13 +47,11 @@ const titles = [
   'New badge for the store room',
 ];
 
-// Ten tickets per round, and the numbers in between are solved by now.
 const steps = [0, 2, 3, 5, 6, 7, 9, 10, 12, 13];
 const total = 148;
 const pageSize = steps.length;
 const lastPage = Math.ceil(total / pageSize);
 
-// Stands in for your server, which sends only the tickets of one page.
 const ticketsOn = (page: number) => {
   const first = (page - 1) * pageSize;
 

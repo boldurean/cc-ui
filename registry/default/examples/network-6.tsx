@@ -7,7 +7,6 @@ import { Button } from '@/registry/default/ui/button';
 import { Chart } from '@/registry/default/ui/charts';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
-// Each service has a place, from the one people see to the one that keeps the data.
 const services = [
   { name: 'Website', seconds: 4.6, x: 0, y: 0 },
   { name: 'App', seconds: 4.8, x: 0, y: 1 },

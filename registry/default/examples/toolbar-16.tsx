@@ -28,7 +28,6 @@ type Part = {
   good: string;
 };
 
-// Each part starts in the minute in which the one before it ends.
 const parts: Part[] = [
   {
     name: 'Power',
@@ -69,7 +68,6 @@ const parts: Part[] = [
 
 const allMinutes = parts.reduce((sum, { minutes }) => sum + minutes, 0);
 
-// One minute of the test takes three seconds here.
 const minuteLength = 3000;
 
 type Mode = 'running' | 'paused' | 'stopped';
@@ -82,7 +80,6 @@ const passMinute = (test: Test): Test => ({
 
 const restart = (): Test => ({ passed: 0, mode: 'running' });
 
-// What the badge says, and what the first button does, in each state of the test.
 const states = {
   running: {
     name: 'Running',

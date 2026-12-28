@@ -49,7 +49,6 @@ const highest = 4;
 const averageOf = (bars: readonly BarData[]) =>
   bars.reduce((sum, { kilowatts }) => sum + kilowatts, 0) / bars.length;
 
-// The last bar is now, so it is the one in color.
 const Bar = ({ at, kilowatts }: BarData) => (
   <div className="group flex min-w-0 flex-1 flex-col-reverse items-center gap-1.5">
     <dt className="whitespace-nowrap text-muted-foreground text-xs leading-4 group-last:font-medium group-last:text-foreground @max-sm:text-[.6875rem]">
@@ -72,7 +71,6 @@ export function Label7() {
   const [period, setPeriod] = useState<Period>('week');
   const { bars } = periods[period];
 
-  // A group is not one control, so htmlFor can't reach it. The words move to the picked button.
   const focusPicked = () =>
     groupRef.current
       ?.querySelector<HTMLElement>('[role="radio"][data-checked]')

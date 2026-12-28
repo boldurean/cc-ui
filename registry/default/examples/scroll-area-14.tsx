@@ -39,7 +39,6 @@ const groups = letters.map((letter) => ({
 const euros = (amount: number) =>
   `€${amount.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-// The last letters are too short to reach the top, so the end of the list counts as the last one.
 const letterAt = (viewport: HTMLElement) => {
   const { scrollTop, scrollHeight, clientHeight } = viewport;
   if (scrollTop + clientHeight >= scrollHeight - 1) return letters.at(-1);
@@ -119,7 +118,6 @@ export function ScrollArea14() {
   const follow = ({ currentTarget }: UIEvent<HTMLElement>) =>
     setCurrent(letterAt(currentTarget) ?? current);
 
-  // Opens at P, without a ride through the list.
   useEffect(() => {
     showLetter(viewport.current, 'P', 'instant');
   }, []);
@@ -131,7 +129,6 @@ export function ScrollArea14() {
         <p className="text-muted-foreground text-sm">{parts.length} parts</p>
       </FrameHeader>
       <FramePanel className="flex h-72 p-0" onKeyDown={jumpByKey}>
-        {/* The letter on top stays sharp, only the lower edge fades. */}
         <ScrollArea
           className="min-w-0 flex-1 rounded-s-[calc(var(--radius-xl)-1px)]"
           scrollFade

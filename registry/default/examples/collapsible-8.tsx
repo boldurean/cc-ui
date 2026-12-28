@@ -57,7 +57,6 @@ type Part = (typeof parts)[number];
 
 const bandOf = (price: number) => bands.find(({ below }) => price < below)?.name ?? '';
 
-// What a part offers to each group of filters.
 const filters = {
   supplier: {
     name: 'Supplier',
@@ -90,7 +89,6 @@ const fits = (part: Part, picks: Picks) =>
       picks[id].length === 0 || filters[id].read(part).some((option) => picks[id].includes(option))
   );
 
-// How many parts an option would show, with the picks of the other groups kept.
 const countWith = (picks: Picks, id: FilterId, option: string) =>
   parts.filter((part) => fits(part, { ...picks, [id]: [option] })).length;
 
@@ -209,7 +207,6 @@ export function Collapsible8() {
               {found.length} of {parts.length} parts
             </p>
           </FrameHeader>
-          {/* The list takes the height of the filters, so both grow and shrink as one. */}
           <FramePanel className="min-h-75 flex-1 p-0">
             <div className="absolute inset-0">
               <PartList found={found} />

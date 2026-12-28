@@ -33,7 +33,6 @@ const answerTime = 1500;
 
 type Step = 'writing' | 'sending' | 'failed' | 'sent';
 
-// The first try fails here, to show that the words stay.
 const useSending = () => {
   const [step, setStep] = useState<Step>('writing');
   const [tries, setTries] = useState(0);

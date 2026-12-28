@@ -4,7 +4,6 @@ import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@/registry/default/ui/charts';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
-// The order and the colors are the same in both rings, or people could not compare them.
 const ways = [
   { way: 'Chat', before: 22, now: 48, color: 'var(--chart-teal)' },
   { way: 'Mail', before: 31, now: 29, color: 'var(--chart-petrol)' },

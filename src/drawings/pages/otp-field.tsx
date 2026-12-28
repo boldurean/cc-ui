@@ -1,7 +1,6 @@
 import { makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Label, Ring, Tap } from '@/drawings/ui';
 
-// One paste fills every box: each digit takes its own place, and the space is dropped.
 const loop = 6.4;
 const boxes = [0, 1, 2, 3, 4, 5].map((index) => ({
   index,

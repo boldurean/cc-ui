@@ -82,7 +82,6 @@ const isUsual = (shown: string[]) =>
   shown.length === usual.length && usual.every((id) => shown.includes(id));
 
 const rowLook = 'h-8.5 w-full gap-2.5 rounded-md px-2 font-normal hover:bg-accent';
-// The name of the device stays in view while the other columns scroll on a phone.
 const pinned = 'sticky start-0 z-1 bg-background';
 
 type ColumnsProps = { shown: string[]; onChange: (shown: string[]) => void };

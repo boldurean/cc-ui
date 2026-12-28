@@ -15,7 +15,6 @@ const halves = [
   { name: 'Afternoon', times: ['12:00', '13:00', '14:00', '15:00', '16:00'] },
 ];
 
-// Times that are gone, by day of the week. Monday is 1.
 const takenOn: Record<number, string[]> = {
   1: ['7:00', '10:00', '11:00'],
   2: ['8:00', '12:00', '13:00', '14:00', '15:00'],

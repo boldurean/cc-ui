@@ -140,7 +140,6 @@ export function InputGroup23() {
         <div className="p-3">
           <SearchField count={found.length} onSearch={setQuery} query={query} />
         </div>
-        {/* Three rows high at all times, so the frame keeps its size while the list changes. */}
         <ScrollArea className="h-42.75" scrollFade>
           <ul aria-label="Orders">
             {found.map((order) => (

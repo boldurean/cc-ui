@@ -12,7 +12,6 @@ const ireland =
 const britain =
   'M189.5 -18.1L183.2 13L205.3 18.1L230.6 7.8L249.5 5.2L233.7 28.5L243.2 49.2L255.9 49.2L248 64.8L249.5 85.5L211.6 95.8L199 90.7L205.3 114L214.8 116.6L214.8 137.3L195.8 152.8L180 163.2L186.4 178.7L211.6 178.7L243.2 189.1L259 178.7L249.5 199.4L211.6 199.4L202.2 209.8L186.4 240.9L164.3 256.4L180 264.2L211.6 243.5L230.6 251.2L236.9 230.5L268.5 233.1L303.2 225.3L350.6 222.8L388.5 202L366.4 183.9L398 132.1L385.4 108.8L353.8 111.4L353.8 95.8L338 69.9L341.1 49.2L325.3 28.5L303.2 13L293.8 -18.1Z';
 
-// The names stand over the map in percent, so they keep their size when the map shrinks.
 const places = [
   { name: 'Leeds', spot: 'top-[29.5%] left-[76.6%] font-medium text-muted-foreground' },
   { name: 'Bristol', spot: 'top-[85.5%] left-[68.6%] font-medium text-muted-foreground' },

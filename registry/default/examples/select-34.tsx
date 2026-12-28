@@ -10,7 +10,6 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-// Counted from today, Tuesday 15 December 2026.
 const terms = [
   { value: '14', label: '14 days', days: 14, day: '29 December', year: 2026 },
   { value: '30', label: '30 days', days: 30, day: '14 January', year: 2027 },
@@ -19,7 +18,6 @@ const terms = [
 
 const longest = Math.max(...terms.map(({ days }) => days));
 
-// The line runs from today to the last possible day. The ring stands on the picked one.
 const TermLine = ({ days = 0 }) => {
   const share = `${(days / longest) * 100}%`;
 

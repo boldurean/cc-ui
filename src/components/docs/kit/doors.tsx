@@ -3,13 +3,11 @@ import type { ReactNode } from 'react';
 import { ArrowRightIcon } from 'lucide-react';
 
 export type DoorProps = {
-  /** The page it opens, such as check. */
   to: string;
   title: string;
   children: ReactNode;
 };
 
-/** A place to go next: its name, and what people get there. */
 export const Door = ({ to, title, children }: DoorProps) => (
   <li>
     <Link

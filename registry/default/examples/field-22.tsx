@@ -88,7 +88,6 @@ export function Field22() {
     ({ id }) => !isChecking(id) && problemOf(id, names) === undefined
   ).length;
 
-  // Stands in for the server: it answers once the typing has stopped for a moment.
   useEffect(() => {
     const timer = window.setTimeout(() => setChecked(names), 1200);
     return () => window.clearTimeout(timer);

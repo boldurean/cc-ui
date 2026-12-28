@@ -21,7 +21,6 @@ const warehouses: Warehouse[] = [
   { id: 'wh-south', name: 'South warehouse' },
 ];
 
-// The value is the warehouse id, as your data stores it. The field still shows the name.
 const items = createComboboxItems(warehouses, {
   getLabel: (warehouse) => warehouse.name,
   getValue: (warehouse) => warehouse.id,

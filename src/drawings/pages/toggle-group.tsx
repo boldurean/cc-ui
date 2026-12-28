@@ -2,7 +2,6 @@ import { TextAlignCenterIcon, TextAlignEndIcon, TextAlignStartIcon } from 'lucid
 import { across, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Rule, Tap, Text } from '@/drawings/ui';
 
-// One press turns an option on and releases the other. The text under it follows.
 const loop = 9;
 const lines = ['Leave the laptop at gate B.', 'Ring before 9:00.', 'Ask for Tim at reception.'];
 const options = [

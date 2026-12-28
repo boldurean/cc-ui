@@ -74,7 +74,6 @@ const times = {
   next: () => <span className="sr-only">Not yet</span>,
 };
 
-// The line runs from one mark to the next, and it fills as soon as the step above it is done.
 const StepRow = ({ step, state }: { step: Step; state: State }) => {
   const { look, sign } = marks[state];
 
@@ -111,7 +110,6 @@ const nextWords = (done: number) => {
 export function Dialog26() {
   const nextRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  // The count lives outside the popup, so people can look something up and go on where they were.
   const [done, setDone] = useState(1);
   const finished = done === steps.length;
 

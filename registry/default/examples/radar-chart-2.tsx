@@ -4,7 +4,6 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@/registry/default/ui/charts';
 
-// The angle is the direction from the access point, the distance is in meters.
 const devices = [
   [12, 4],
   [31, 9],

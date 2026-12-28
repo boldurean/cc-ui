@@ -44,7 +44,6 @@ type Delivery = (typeof deliveries)[number];
 
 const byDay = (a: Delivery, b: Delivery) => a.day - b.day;
 
-// Order numbers only grow, so the highest one is the newest.
 const sortings = {
   newest: {
     label: 'Newest first',

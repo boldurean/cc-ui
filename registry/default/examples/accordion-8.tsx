@@ -9,7 +9,6 @@ import {
 } from '@/registry/default/ui/accordion';
 import { RadioGroupPrimitive, RadioPrimitive } from '@/registry/default/ui/radio-group';
 
-// The answer is what the closed row shows.
 const questions = [
   {
     id: 'place',

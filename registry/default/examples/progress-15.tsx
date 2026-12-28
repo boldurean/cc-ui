@@ -22,8 +22,6 @@ const printers = [
   { name: 'Office printer', place: 'Ground floor' },
 ];
 
-// A strip of light twice as wide as the bar slides through it. It stands still for people who ask
-// for less motion.
 const searchLight =
   'h-full bg-[linear-gradient(90deg,transparent_18%,var(--primary)_31%,var(--primary)_35%,transparent_35.5%)] bg-size-[200%_100%] bg-transparent animate-[skeleton_2.4s_linear_infinite] motion-reduce:animate-none';
 

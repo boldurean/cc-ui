@@ -1,6 +1,5 @@
 import { steps } from '@/components/docs/check/example';
 
-// For people who have no code at hand. A press puts one into the field, where it is theirs to change.
 const laptop = `<Card>
   <CardHeader>
     <CardTitle>Add a laptop</CardTitle>

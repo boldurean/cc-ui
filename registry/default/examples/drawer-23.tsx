@@ -22,7 +22,6 @@ import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group
 
 const suppliers = ['Hartmann', 'Northlink'];
 
-// `days` is how many days from today the truck comes.
 const orders = [
   { id: 'PO-48221', supplier: 'Hartmann', days: 2, total: 480, late: false },
   { id: 'PO-48220', supplier: 'Northlink', days: 3, total: 1140, late: false },
@@ -36,7 +35,6 @@ const orders = [
   { id: 'PO-48203', supplier: 'Northlink', days: 1, total: 410, late: false },
 ];
 
-// Today is a Tuesday, so five more days end the week.
 const arrivals = {
   today: { name: 'Today', within: 0 },
   week: { name: 'This week', within: 5 },

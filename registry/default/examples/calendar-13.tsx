@@ -8,7 +8,6 @@ import { Card, CardDescription, CardFooter, CardPanel } from '@/registry/default
 
 const perNight = 90;
 
-// Days when the room is taken.
 const taken = [
   { from: new Date(2027, 0, 12), to: new Date(2027, 0, 14) },
   { from: new Date(2027, 1, 18), to: new Date(2027, 1, 19) },
@@ -16,7 +15,6 @@ const taken = [
 
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
 
-// Rounded, because a day is an hour shorter or longer when the clocks change.
 const nightsIn = ({ from, to }: DateRange) =>
   from && to ? Math.round((to.getTime() - from.getTime()) / 86_400_000) : 0;
 

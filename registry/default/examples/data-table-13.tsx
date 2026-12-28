@@ -52,7 +52,6 @@ const columns = column.columns([
   }),
 ]);
 
-// One server after the other, so there is always one that answers.
 const oneOn = (servers: Server[]): Server[] => {
   const current = servers.find(({ step }) => step === 'updating');
   const next = servers.find(({ step }) => step === 'waiting');

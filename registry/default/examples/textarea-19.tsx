@@ -67,7 +67,6 @@ export function Textarea19() {
           <FieldLabel>What fixed it</FieldLabel>
           <FieldDescription>Closed, so read only</FieldDescription>
         </div>
-        {/* Read only, not disabled: the words keep their full ink and can still be picked. */}
         <Textarea readOnly value={note} />
       </Field>
       <Foot />

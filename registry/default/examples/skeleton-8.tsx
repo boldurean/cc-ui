@@ -88,7 +88,6 @@ export function Skeleton8() {
   return (
     <div className="@container flex w-full max-w-md flex-col items-center gap-4">
       <div className="grid w-full justify-items-center gap-4 @sm:grid-cols-2">
-        {/* Only a picture of the first state, so screen readers skip it. */}
         <div aria-hidden="true" className="w-full max-w-54 @max-sm:hidden">
           <PartSkeleton />
         </div>

@@ -1,16 +1,12 @@
 import { parse, type ParserOptions } from '@babel/parser';
 import plugin from '@/registry/default/lint/cc-ui.mjs';
 
-// Reads the code of a screen and asks our lint rules about it. The code is only text here: it is
-// taken apart, and no part of it ever runs.
-
 export type Finding = { rule: string; line: number; data: Record<string, string | number> };
 export type Reading =
   | { kind: 'read'; findings: readonly Finding[]; known: number }
   | { kind: 'unreadable'; line: number }
   | { kind: 'tooLong' };
 
-/** One screen is a few thousand characters. More than this is a whole app. */
 export const longest = 100_000;
 
 type Node = { type: string; parent?: Node; [key: string]: unknown };
@@ -32,7 +28,6 @@ const attempt = (code: string): Attempt => {
   }
 };
 
-// People paste a whole file, or a few elements next to each other, which need one around them.
 const treeOf = (code: string): Attempt => {
   const file = attempt(code);
   if ('tree' in file) return file;
@@ -43,7 +38,6 @@ const treeOf = (code: string): Attempt => {
 const isNode = (value: unknown): value is Node =>
   typeof value === 'object' && value !== null && 'type' in value && typeof value.type === 'string';
 
-// The rules look at what stands around an element, so every node learns its parent on the way.
 const nodesIn = (node: Node, parent?: Node): readonly Node[] => {
   const children = Object.values(node).flat().filter(isNode);
   Object.assign(node, { parent });
@@ -68,7 +62,6 @@ const importsIn = (nodes: readonly Node[]) =>
     .flatMap((node) => node.specifiers as { local: { name: string } }[])
     .map(({ local }) => local.name);
 
-// A part of a file comes without its imports. Names such as DialogContent then count as ours.
 const missingImport = (names: readonly string[]): Node => ({
   type: 'ImportDeclaration',
   source: { value: '@/components/ui/pasted' },
@@ -88,7 +81,6 @@ const fromUiIn = (nodes: readonly Node[]) =>
     )
   );
 
-/** What our rules find in a piece of code. `components` are the slugs of the parts we know. */
 export const readCode = (code: string, components: readonly string[]): Reading => {
   if (code.length > longest) return { kind: 'tooLong' };
   const result = treeOf(code);

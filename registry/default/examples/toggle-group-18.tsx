@@ -65,7 +65,6 @@ export function ToggleGroup18() {
           </Fragment>
         ))}
       </ToggleGroup>
-      {/* The rows share one height, so the frame stays the same with one site and with four. */}
       <FramePanel className="h-36 overflow-hidden p-0">
         {shown.length > 0 ? (
           <ul className="flex h-full flex-col">

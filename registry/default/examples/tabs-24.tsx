@@ -66,7 +66,6 @@ const orders: Order[] = [
   },
 ];
 
-// The neighbor takes over when the open tab closes: the next one, or the one before the last.
 const neighborOf = (ids: string[], id: string) => {
   const at = ids.indexOf(id);
   return ids.at(at + 1) ?? ids.at(at - 1) ?? id;
@@ -78,8 +77,6 @@ const closeKeys = ['Delete', 'Backspace'];
 
 type OrderTabProps = { added: boolean; id: string; onClose?: () => void; tabId: string };
 
-// The cross is for the pointer only, since a tab list may hold nothing but tabs. Keys use Delete,
-// and screen readers find a close button in the panel.
 const OrderTab = ({ added, id, onClose, tabId }: OrderTabProps) => (
   <div className="grid shrink-0 items-center">
     <TabsTab

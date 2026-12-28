@@ -1,7 +1,6 @@
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Quiet, Radio, Tap, Text } from '@/drawings/ui';
 
-// Exactly one dot: a pick moves it, and the option before lets go.
 const loop = 9;
 const turn = loop / 3;
 const options = [

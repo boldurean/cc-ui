@@ -27,7 +27,6 @@ const facts = ({ price, smallest, order, starts }: Offer) => [
   { name: 'You pay', value: `€${(price * order).toLocaleString('en')}` },
 ];
 
-// The label covers the whole panel, so a click anywhere in it picks the offer.
 const OfferPanel = ({ id, offer }: { id: string; offer: Offer }) => (
   <FramePanel className="p-4 transition-colors has-data-checked:border-primary">
     <Label className="flex justify-between after:absolute after:inset-0 after:cursor-pointer">

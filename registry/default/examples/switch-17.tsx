@@ -65,7 +65,6 @@ const Filter = ({ site, on, onChange }: FilterProps) => {
           {on ? `${site.racks} racks behind it` : `${site.racks} racks without a filter`}
         </FieldDescription>
       </div>
-      {/* Off waits for the answer, on happens at once. */}
       <Switch checked={on} onCheckedChange={(next) => (next ? onChange(true) : setAsking(true))} />
       <Question
         onOpenChange={setAsking}

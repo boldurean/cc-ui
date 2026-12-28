@@ -1,8 +1,5 @@
 'use client';
 
-// Tiptap holds the text and the caret, our own parts draw. The tools stand above the words in the gray
-// frame, as they do on a Data table (owner, 17 December 2026, round 1 · A).
-
 import { TaskItem, TaskList } from '@tiptap/extension-list';
 import { Placeholder, Selection } from '@tiptap/extensions';
 import {
@@ -72,19 +69,14 @@ const nothing: RichTextNode = { type: 'doc', content: [{ type: 'paragraph' }] };
 const wordsClassName = 'min-h-(--words-height,--spacing(28)) px-4 py-3.5 outline-none';
 
 export type TextEditorOptions = Omit<UseEditorOptions, 'content' | 'extensions'> & {
-  /** What people write here, such as Answer. Screen readers say it first. */
   label: string;
   placeholder?: string;
-  /** The text it starts with, as JSON. */
   content?: RichTextNode;
-  /** More of Tiptap, such as mentions. */
   extensions?: Extensions;
 };
 
 type LinkCheck = { defaultValidate: (url: string) => boolean };
 
-// A text from a server or the clipboard brings its own links, and the editor draws their address as it
-// came. So the check of Tiptap, which looks at just that, has to agree with ours.
 export const linkOptions = {
   defaultProtocol: 'https',
   isAllowedUri: (url: string, { defaultValidate }: LinkCheck) =>
@@ -118,19 +110,15 @@ const settingsOf = ({ label, placeholder, extensions }: TextEditorOptions): UseE
     Selection,
     ...(extensions ?? []),
   ],
-  // The server cannot draw an editor. Until the browser has one, TextEditorWords draws the text.
   immediatelyRender: false,
 });
 
 export type TextEditorState = {
-  /** The Tiptap editor. Null on the server and for a moment after it. */
   editor: Editor | null;
   content: RichTextNode;
   placeholder: string;
 };
 
-/** Holds a text while people write it. Label, placeholder, content and extensions count once, at the
- *  start. The other options are those of Tiptap. */
 export const useTextEditor = (options: TextEditorOptions): TextEditorState => {
   const { label: _label, placeholder = '', content, extensions: _extensions, ...rest } = options;
   const [settings] = useState(() => settingsOf(options));
@@ -138,8 +126,6 @@ export const useTextEditor = (options: TextEditorOptions): TextEditorState => {
   const editor = useEditor({ ...rest, ...settings, content: start });
   const { editable = true } = rest;
 
-  // Tiptap reads this option only once. The empty step after it tells the tools, and it is no change
-  // of the text.
   useEffect(() => {
     if (!editor || editor.isEditable === editable) return;
     editor.setEditable(editable, false);
@@ -151,8 +137,6 @@ export const useTextEditor = (options: TextEditorOptions): TextEditorState => {
 
 type Fact = string | number | boolean;
 
-/** One fact about the editor, always fresh. The hook of Tiptap for this keeps its first answer, from
- *  before there was an editor, until people type. */
 const useLive = <Value extends Fact>(
   editor: Editor | null,
   read: (editor: Editor | null) => Value
@@ -171,7 +155,6 @@ const useLive = <Value extends Fact>(
   );
 };
 
-/** How long the text is now, and whether there is any. For a limit, or a Send button. */
 export const useWritten = ({ editor, content }: TextEditorState) => {
   const words = useLive(editor, (current) =>
     current === null ? wordsOf(content) : current.getText({ blockSeparator: '\n' })
@@ -188,7 +171,6 @@ const useText = (): TextEditorState => {
 };
 
 export type TextEditorProps = React.ComponentProps<'div'> & {
-  /** What useTextEditor gives back. */
   state: TextEditorState;
 };
 
@@ -200,14 +182,11 @@ export function TextEditor({ state, className, ...props }: TextEditorProps): Rea
   );
 }
 
-/** The bar above the words. The arrow keys go through it, and Escape goes back to the words. */
 export function TextEditorTools({
   className,
   ...props
 }: React.ComponentProps<typeof Toolbar>): React.ReactElement {
   const { editor } = useText();
-  // Not from a menu or the field for a link: those close themselves. It comes first, before the
-  // tooltip of the tool and before a dialog around the editor, which would both take this Escape.
   const goBack = (event: React.KeyboardEvent) => {
     if (event.key !== 'Escape' || !event.currentTarget.contains(event.target as Node)) return;
     event.nativeEvent.stopImmediatePropagation();
@@ -240,11 +219,8 @@ type Tool = {
   name: string;
   Icon: LucideIcon;
   run: (chain: ChainedCommands) => ChainedCommands;
-  /** The letter people press with ⌘ or Ctrl. */
   letter?: string;
-  /** The node or the mark that the caret is in while the tool is pressed. */
   node?: string;
-  /** For a tool that does something once, and not always has something to do. */
   can?: (editor: Editor) => boolean;
 };
 
@@ -321,7 +297,6 @@ const toolOf = (name: TextEditorToolName): Tool => tools[name];
 
 const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent);
 
-// The popup is drawn only in the browser, once people point at the tool, so it may ask the device.
 const Hint = ({ name, letter }: Pick<Tool, 'name' | 'letter'>) => (
   <span className="flex items-center gap-2">
     {name}
@@ -348,8 +323,6 @@ const useTool = (name: TextEditorToolName) => {
   return { editor, tool, isOn, isOff };
 };
 
-// A press with the mouse keeps the caret in the words. A press with a key leaves the focus in the bar,
-// so people can go on to the next tool.
 const keepCaret = (event: React.MouseEvent) => event.preventDefault();
 
 type ToolButtonProps = Omit<React.ComponentProps<typeof ToolbarButton>, 'children'> & {
@@ -408,7 +381,6 @@ export function TextEditorTool({ tool: name, className }: TextEditorToolProps): 
   );
 }
 
-// Where the focus goes when a menu or the field for a link closes.
 const wordsOfEditor = (editor: Editor | null) => () => editor?.view.dom;
 
 const MoreItem = ({ tool: name }: { tool: TextEditorToolName }) => {
@@ -423,7 +395,6 @@ const MoreItem = ({ tool: name }: { tool: TextEditorToolName }) => {
 
 export type TextEditorMoreProps = { tools: readonly TextEditorToolName[]; className?: string };
 
-/** The tools that find no room. On a phone the bar keeps the ones people use most. */
 export function TextEditorMore({
   tools: names,
   className,
@@ -464,7 +435,6 @@ const kindAt = (editor: Editor | null): Kind =>
   kinds.find((kind) => 'level' in kind && editor?.isActive('heading', { level: kind.level }))
     ?.value ?? 'text';
 
-/** Turns a line into a heading, and back. */
 export function TextEditorKind({ className }: { className?: string }): React.ReactElement {
   const { editor } = useText();
   const current = useLive(editor, kindAt);
@@ -526,7 +496,6 @@ const LinkForm = ({ editor, onDone }: { editor: Editor; onDone: () => void }) =>
 
   const save = (event: FormEvent) => {
     event.preventDefault();
-    // The popup belongs to the form around the editor, and that one must not go out now.
     event.stopPropagation();
     const href = toHref(typed);
     if (href === null) return setIsWrong(true);
@@ -581,7 +550,6 @@ const placeOfCaret = (editor: Editor) => {
   return posToDOMRect(editor.view, from, to);
 };
 
-/** Puts a link on the picked words. Its field opens right below them. */
 export function TextEditorLink({ className }: { className?: string }): React.ReactElement {
   const { editor } = useText();
   const [isOpen, setIsOpen] = useState(false);
@@ -627,7 +595,6 @@ const Waiting = ({ content, placeholder }: Omit<TextEditorState, 'editor'>) =>
     <RichText className={wordsClassName} content={content} />
   );
 
-// Tab moves an item of a list, so there is a second way to the bar, the one other editors have too.
 const goToTools = (event: React.KeyboardEvent) => {
   if (event.key !== 'F10' || !event.altKey) return;
   event.preventDefault();
@@ -637,7 +604,6 @@ const goToTools = (event: React.KeyboardEvent) => {
     ?.focus();
 };
 
-/** The sheet people write on. `--words-height` sets its least height. */
 export function TextEditorWords({
   className,
   ...props
@@ -649,7 +615,6 @@ export function TextEditorWords({
       className={cn(
         'p-0 ring-ring/24 transition-shadow has-[.tiptap:focus-visible]:border-ring has-[.tiptap:focus-visible]:ring-[3px]',
         '[&_.is-editor-empty]:before:pointer-events-none [&_.is-editor-empty]:before:float-start [&_.is-editor-empty]:before:h-0 [&_.is-editor-empty]:before:text-muted-foreground/72 [&_.is-editor-empty]:before:content-[attr(data-placeholder)]',
-        // Words stay marked while the field for their link has the focus.
         '[&_.selection]:bg-ring/24',
         className
       )}
@@ -685,9 +650,7 @@ const limitWords = (left: number) => {
 };
 
 export type TextEditorLimitProps = Omit<React.ComponentProps<'p'>, 'children'> & {
-  /** How many characters fit. Nothing is cut off: people see how much is too much. */
   max: number;
-  /** Your own words, for another language. Below zero it is too long. */
   children?: (left: number) => ReactNode;
 };
 

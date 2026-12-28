@@ -41,7 +41,6 @@ const ordersOfRound = (round: number) =>
     };
   });
 
-// Stands in for your server, which needs a moment for each page.
 const orders = Array.from({ length: 11 }, (_, round) => ordersOfRound(round)).flat();
 const answerTime = 1400;
 
@@ -67,7 +66,6 @@ const Orders = ({ page }: { page: number }) => (
 
 type Slot = number | 'before' | 'after';
 
-// Always five places. The arrows lead to the neighbors that have no link of their own.
 const slotsFor = (page: number): Slot[] => {
   if (page <= 3) return [1, 2, 3, 'after', lastPage];
   if (page >= lastPage - 2) return [1, 'before', lastPage - 2, lastPage - 1, lastPage];
@@ -138,7 +136,6 @@ export function Pagination10() {
   const [loadedPage, setLoadedPage] = useState(3);
   const loading = page !== loadedPage;
 
-  // Turning on before the answer is here drops it, so only the last page people asked for shows.
   useEffect(() => {
     if (page === loadedPage) return undefined;
     const answer = window.setTimeout(() => setLoadedPage(page), answerTime);

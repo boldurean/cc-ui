@@ -29,7 +29,6 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', {
 const countOf = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`;
 
 const timeSince = (day: Date) => {
-  // The running month counts only when it is full.
   const running = day.getDate() > today.getDate() ? 1 : 0;
   const months = defaultDateLib.differenceInCalendarMonths(today, day) - running;
   const parts = [
@@ -45,7 +44,6 @@ const timeSince = (day: Date) => {
 const YearList = ({ year, onPick }: { year: number; onPick: (year: number) => void }) => {
   const viewport = useRef<HTMLDivElement>(null);
 
-  // On a phone the years stand in a row. The one on show stays in view there.
   useEffect(() => {
     const shown = viewport.current?.querySelectorAll('li').item(year - firstYear);
     viewport.current?.scrollTo({ left: (shown?.offsetLeft ?? 0) - 64 });

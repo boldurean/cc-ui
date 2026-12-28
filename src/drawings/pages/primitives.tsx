@@ -1,8 +1,6 @@
 import { across, hidden, makeDrawing, moves, Note, pressed, shown } from '@/drawings/kit';
 import { Tap, Text } from '@/drawings/ui';
 
-// The same part twice. A press changes the state of both, and only the styled one shows it: Base UI
-// sets the attribute, our classes answer it. The bare part is dashed, as it has no look of its own.
 const loop = 6.4;
 const size = { w: 30, h: 18, thumb: 8 };
 const columns = [

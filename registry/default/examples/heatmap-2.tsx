@@ -12,7 +12,6 @@ const shades = [6, 26, 48, 72, 100].map(
   (part) => `color-mix(in oklab, var(--chart-petrol) ${part}%, var(--background))`
 );
 
-// Half a year of days, from a Monday on. Weekends are quiet.
 const days = Array.from({ length: 26 * 7 }, (_, index) => {
   const date = new Date(Date.UTC(2026, 5, 29 + index));
   const wave = Math.abs(Math.sin(index * 1.7) * 9 + Math.sin(index / 11) * 6);

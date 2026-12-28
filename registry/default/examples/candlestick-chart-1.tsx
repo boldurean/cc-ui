@@ -27,7 +27,6 @@ const prices = [
   low: Number(low),
   close: Number(close),
 }));
-// A price that went up is a hollow box, so nobody has to tell green from orange.
 const rises = ({ open, close }: (typeof prices)[number]) => close >= open;
 const colorOf = (price: (typeof prices)[number]) =>
   rises(price) ? 'var(--chart-teal)' : 'var(--chart-orange)';
