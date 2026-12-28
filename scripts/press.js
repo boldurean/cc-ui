@@ -33,8 +33,10 @@ const pressThrough = async (browser, url, { name, path, steps }) => {
   page.setDefaultTimeout(patience);
   const crashes = [];
   page.on('pageerror', (error) => crashes.push(firstLine(error)));
+  const hands = handsOn(page);
   await page.goto(`${url}${path}`, { timeout: 60_000, waitUntil: 'networkidle' });
-  const { count, fault } = await inOrder(steps({ ...handsOn(page), page }));
+  await hands.comesAlive();
+  const { count, fault } = await inOrder(steps({ ...hands, page }));
   await context.close();
   return { count, faults: [fault, ...crashes].filter(Boolean).map((words) => `${name}: ${words}`) };
 };

@@ -5,7 +5,18 @@ const untilTrue = async (page, locator, check, value) => {
   await page.waitForFunction(check, { element, value });
 };
 
+const calmsDown = () =>
+  new Promise((done) => {
+    requestIdleCallback(() => done(), { timeout: 10_000 });
+  });
+
 export const handsOn = (page) => ({
+  comesAlive: () =>
+    page
+      .locator('html[data-alive]')
+      .waitFor({ state: 'attached', timeout: 60_000 })
+      .then(() => page.evaluate(calmsDown)),
+
   button: named(page, 'button'),
   checkbox: named(page, 'checkbox'),
   dialog: named(page, 'dialog'),

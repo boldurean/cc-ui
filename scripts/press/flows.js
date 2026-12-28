@@ -485,11 +485,14 @@ const title = (page, name) => page.getByRole('heading', { exact: true, level: 1,
 
 const thereAndBack =
   (spot) =>
-  ({ isInView, page, shows }) => ({
-    'people jump down the page': () =>
+  ({ comesAlive, isInView, page, shows }) => ({
+    'people who scroll before the page is alive stay where they are': () =>
       page
-        .evaluate((selector) => document.querySelector(selector).scrollIntoView(), spot)
-        .then(() => page.waitForTimeout(600)),
+        .reload({ waitUntil: 'commit' })
+        .then(() => page.locator(spot).evaluate((place) => place.scrollIntoView()))
+        .then(comesAlive)
+        .then(() => page.waitForTimeout(1000))
+        .then(() => isInView(spot)),
     'a link opens another page': () =>
       page
         .getByRole('link', { exact: true, name: 'Tabs' })
