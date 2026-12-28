@@ -2,7 +2,6 @@ import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Lit, Tap, Text } from '@/drawings/ui';
 
-// Pick one option from a short list: the list opens over the trigger and leaves the pick in it.
 const loop = 7;
 const options = ['Low', 'Normal', 'High', 'Urgent'];
 const top = 14;

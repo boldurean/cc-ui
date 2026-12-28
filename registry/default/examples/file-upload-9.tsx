@@ -26,7 +26,6 @@ import {
 
 const mostPhotos = 6;
 
-// Drawn here, so the scene needs no picture files. Your own photos show themselves.
 const Picture = ({ children }: { children: ReactNode }) => (
   <svg
     aria-hidden="true"

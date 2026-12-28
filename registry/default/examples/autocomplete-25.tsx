@@ -18,7 +18,6 @@ import { Form } from '@/registry/default/ui/form';
 const firstSearches = ['late orders Northlink', 'rack A8', 'laptops in Leeds', 'stock in Cork'];
 const most = 5;
 
-// What went away last, and the list as it was before that.
 type Gone = { note: string; before: string[] };
 
 const matching = (searches: string[], text: string) =>
@@ -29,7 +28,6 @@ const noteFor = (gone: Gone | undefined, count: number) => {
   return count === 0 ? 'Not searched before, press Enter to look' : 'Only you see these';
 };
 
-// Two cells in a row, so the arrow keys reach the words and the cross.
 const SearchRow = ({ search, onForget }: { search: string; onForget: () => void }) => (
   <AutocompleteRow className="flex rounded-sm has-data-highlighted:bg-accent">
     <AutocompleteItem className="min-w-0 flex-1 data-highlighted:bg-transparent" value={search}>
@@ -39,7 +37,6 @@ const SearchRow = ({ search, onForget }: { search: string; onForget: () => void 
       aria-label={`Forget ${search}`}
       className="m-0.5 min-h-0 w-8 justify-center px-0 data-highlighted:bg-foreground/8 sm:min-h-0 sm:w-7"
       onClick={(event) => {
-        // A press on the cross takes the row away. It does not search.
         event.preventBaseUIHandler();
         onForget();
       }}
@@ -107,7 +104,6 @@ export function Autocomplete25() {
   const changeSearches = (next: string[], nextGone?: Gone) => {
     setSearches(next);
     setGone(nextGone);
-    // The pressed button may be gone too, so the keyboard goes back to the field.
     field.current?.focus();
   };
   const search = () => {
@@ -143,11 +139,9 @@ export function Autocomplete25() {
             gone={gone}
             onChange={changeSearches}
             searches={searches}
-            // The words on show are not a filter, so the whole list comes back.
             text={text.trim() === shown ? '' : text}
           />
         </Autocomplete>
-        {/* The field brings a second, unseen input, so Enter needs a button to send the form. */}
         <button className="sr-only" tabIndex={-1} type="submit">
           Search
         </button>

@@ -1,11 +1,3 @@
-// A stamp for every component, for the pictures of shared links. Only shapes, 248 by 168, no words.
-// A shape names its part and not its color, because a stamp is drawn twice: gray in the wall, and on
-// Cobalt when the picture is about it.
-//
-//   soft    a quiet shape on the ground        plate   a white surface
-//   strong  the shape that matters on it       line    a quiet shape on a plate
-//   inside  a mark within a strong shape       key     the shape that matters on a plate
-
 const rect = (part, x, y, width, height, round = 5) =>
   `<rect data-part="${part}" x="${x}" y="${y}" width="${width}" height="${height}" rx="${round}"/>`;
 const dot = (part, x, y, radius) =>
@@ -36,7 +28,6 @@ const month = (x, y, size, gap, columns, lines, picked) =>
   );
 
 const shape = (part, d) => `<path data-part="${part}" d="${d}"/>`;
-// Ends straight, for what touches another shape.
 const band = (part, d, width) =>
   `<path data-stroke="${part}" d="${d}" fill="none" stroke-width="${width}"/>`;
 const floor = band('soft', 'M24 142H224', 4);

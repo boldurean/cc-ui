@@ -6,7 +6,6 @@ import { Badge } from '@/registry/default/ui/badge';
 import { Chart } from '@/registry/default/ui/charts';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
-// Hours count on after midnight, so 25 is 1:00 in the morning.
 const steps = [
   { server: 'SRV-02 Files', kind: 'Backup', from: 22, to: 24.5 },
   { server: 'SRV-02 Files', kind: 'Update', from: 24.5, to: 25.25 },

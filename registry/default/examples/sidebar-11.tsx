@@ -42,7 +42,6 @@ type PageRow = {
   facts: Record<string, string>;
 };
 
-// The last opened page stands first.
 const pages: PageRow[] = [
   {
     id: 'order',
@@ -112,7 +111,6 @@ const pages: PageRow[] = [
 
 const lines = ['w-5/6', 'w-5/8', 'w-full', 'w-5/7', 'w-1/2', 'w-9/10', 'w-2/3', 'w-4/5'];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -123,7 +121,6 @@ const ownState: SidebarContextProps = {
   toggleSidebar: () => undefined,
 };
 
-// The pin takes the place of the time. A touch screen has no hover: there the open page has the pin.
 const pinOnHover =
   'opacity-0 data-popup-open:opacity-100 group-hover/menu-item:opacity-100 group-has-[:focus-visible]/menu-item:opacity-100 pointer-coarse:hidden';
 const timeOffHover =
@@ -276,7 +273,6 @@ export function Sidebar11() {
   const toClear = recentPages.map(({ id }) => id).filter((id) => id !== currentId);
   const toRowId = (id: string) => `${idBase}-${id}`;
 
-  // The row moves to the other list and loses the focus, so it gets it back there.
   const pin = ({ id, name }: PageRow) => {
     const isPinned = pinned.includes(id);
     flushSync(() => {

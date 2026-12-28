@@ -1,8 +1,6 @@
 import { across, makeDrawing, opacity, type Stop } from '@/drawings/kit';
 import { Label, Lit, Quiet, Rule, Text, Window } from '@/drawings/ui';
 
-// Newest first: an entry comes in on top and the rest move down. These are real entries, in the
-// order the page lists them, and dated ones never go out of date.
 const loop = 9;
 const row = 40;
 const entries = [

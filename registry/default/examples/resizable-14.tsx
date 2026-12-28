@@ -25,7 +25,6 @@ const rows = ['A', 'B'];
 
 type RackProps = { name: string; used: number; isOpen: boolean; onOpen: () => void };
 
-// Seen from above. The gray grows with the servers in it.
 const OnPlan = ({ name, used, isOpen, onOpen }: RackProps) => (
   <button
     aria-label={`Rack ${name}, ${units - used} units free`}

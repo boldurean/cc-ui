@@ -1,19 +1,7 @@
-// Turns the theme stylesheet into the cssVars and css fields of a shadcn registry item. Then
-// `shadcn add` writes the theme into the app's own CSS file, over shadcn's default colors, and
-// nobody has to import a theme file by hand. cc.css stays the one source: the docs site loads it
-// as a file, the registry ships it as data.
-//
-// Two rules keep the written file clean (shadcn 4.24, checked in a fresh Vite app):
-// - Variables go to :root and .dark through the css field. shadcn then replaces its own values in
-//   place. Through cssVars.light it would also add a mapping line per variable to @theme inline,
-//   and a self-referencing one for values such as var(--foreground).
-// - Palette colors go to :root as well. For each @theme value that looks like a color, shadcn adds
-//   a doubled --color-color-* line. Components use the role utilities, never the palette ones.
 import postcss from 'postcss';
 
 const squash = (text) => text.replace(/\s+/g, ' ').trim();
 
-// shadcn's own test for a color value.
 const looksLikeColor = (value) => /^(#|rgb|hsl|oklch)/.test(value) || value.includes('--color-');
 
 const declarationsOf = (container) => container.nodes.filter((node) => node.type === 'decl');
@@ -25,7 +13,6 @@ const unprefixed = (declarations) =>
 const blockKey = (node) =>
   node.type === 'atrule' ? squash(`@${node.name} ${node.params}`) : squash(node.selector);
 
-// A block as shadcn's css field spells it: selectors and at-rules as keys, declarations as values.
 const toObject = (container) =>
   Object.fromEntries(
     container.nodes
@@ -50,8 +37,6 @@ const themePart = (node) => {
   };
 };
 
-// What each top-level block of cc.css becomes. Blocks not named here, such as the dark
-// @custom-variant, are left out: shadcn's own CSS file already declares them.
 const parts = {
   '@theme': themePart,
   ':root': (node) => ({ root: asObject(declarationsOf(node)) }),

@@ -14,7 +14,6 @@ const linesTransformer = (highlight: readonly number[]): Transformer => ({
       : node,
 });
 
-/** Colored code. The colors come from Shiki, which is big, so this file loads on its own. */
 export const Highlighted = ({ code, lang, highlight, lineNumbers }: LinesProps) => {
   use(highlighterReady);
 

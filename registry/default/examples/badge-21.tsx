@@ -9,7 +9,6 @@ import {
 
 const times = ['13:20', '13:40', '14:00', 'Now'];
 
-// One degree is 10.8 units high: 27 °C sits at 21.5 and 18 °C at 118.5.
 const temperaturePath =
   'M0 69C33 68.5 66 67.5 99 66.8S165 66 198 63.5S264 36.6 297 36.6S363 43 396 49.5S462 60 495 64.6S561 70 594 71.1';
 
@@ -32,7 +31,6 @@ const SilentBadge = () => (
   </Badge>
 );
 
-// The line stretches with the card. The dot is a plain element, so it stays round.
 const TemperatureChart = () => (
   <div aria-hidden="true" className="flex gap-2 text-muted-foreground text-xs">
     <div className="min-w-0 flex-1">

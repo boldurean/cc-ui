@@ -1,7 +1,6 @@
 import { hidden, makeDrawing, shown } from '@/drawings/kit';
 import { Label, Quiet } from '@/drawings/ui';
 
-// The photo once it loads, the initials whenever it can't.
 const loop = 6.8;
 const people = [
   { initials: 'VB', name: 'Vasilii', state: 'Photo loads' },

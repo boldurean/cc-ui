@@ -14,7 +14,6 @@ import {
 import { Chart } from '@/registry/default/ui/charts';
 
 const refill = 3;
-// Working days only, from Wednesday, December 9. On the day of the refill there are two numbers.
 const sheets = [
   { day: 0, left: 340 },
   { day: 1, left: 250 },

@@ -2,7 +2,6 @@ import { CalendarIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Month, Quiet, Tap, Text } from '@/drawings/ui';
 
-// One press picks, closes and writes the date in full.
 const loop = 6.8;
 const cell = { w: 30, h: 19 };
 const month = { x: 8, y: 64 };

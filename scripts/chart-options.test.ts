@@ -7,9 +7,6 @@ const charts = readdirSync(folder)
   .map((file) => ({ file, text: readFileSync(new URL(file, folder), 'utf8') }))
   .filter(({ text }) => text.includes("from '@tanstack/charts'"));
 
-// A chart that changes with its width is a function, and TanStack reads its tooltip only from the
-// second argument. Inside of the function a tooltip is ignored without an error. The function ends
-// at the first closing bracket that stands as far to the left as the line it starts on.
 const insideFunction = (text: string) =>
   [...text.matchAll(/^( *).*\(\{ width \}\) => \(?\{\n([\s\S]*?)\n\1\}/gm)].map(
     ([, , body = '']) => body

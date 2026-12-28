@@ -12,7 +12,6 @@ import {
   FrameTitle,
 } from '@/registry/default/ui/frame';
 
-// Largest amount first. The first three stay in view, the rest folds away.
 const lines = [
   { name: 'Rack server, 2U', pieces: 2, amount: 11600 },
   { name: 'Core switch, 48 ports', pieces: 1, amount: 2900 },

@@ -123,7 +123,6 @@ const Tool = ({ name, Icon, ...props }: ToolProps) => (
   </Tooltip>
 );
 
-// Bold, italic and underline act on the same words, and any of them can be on.
 const TextTools = ({ note, onChange }: ToolsProps) => (
   <ToggleGroup
     aria-label="Marked words"
@@ -144,7 +143,6 @@ const TextTools = ({ note, onChange }: ToolsProps) => (
   </ToggleGroup>
 );
 
-// A list has bullets or numbers, so a press on one releases the other.
 const ListTools = ({ note, onChange }: ToolsProps) => (
   <ToggleGroup
     aria-label="List"
@@ -181,7 +179,6 @@ const LinkTool = ({ note, onChange }: ToolsProps) => (
   />
 );
 
-// The tools that leave the bar on a narrow card wait here.
 const MoreMenu = ({ note, onChange }: ToolsProps) => (
   <Menu>
     <Tool

@@ -57,7 +57,6 @@ export function PieChart17() {
         <ul className="grid @lg:grid-cols-4 grid-cols-2 gap-x-4 gap-y-6">
           {parts.map(({ part, share, definition }) => (
             <li className="grid justify-items-center gap-3" key={part}>
-              {/* The empty lower part of the circle is cut off. */}
               <div className="relative h-19 w-28 overflow-hidden">
                 <Chart
                   ariaLabel={`${part}, ${share}% in use`}

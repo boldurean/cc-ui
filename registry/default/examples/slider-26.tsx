@@ -13,14 +13,12 @@ import { Slider } from '@/registry/default/ui/slider';
 const highest = 100;
 const barWidth = 5;
 
-// Each bar holds the parts of five euros: €0 to €5, €5 to €10 and so on.
 const bars = [4, 9, 14, 22, 30, 38, 44, 40, 32, 26, 20, 14, 11, 8, 6, 5, 3, 2, 1, 1].map(
   (parts, step) => ({ parts, start: step * barWidth })
 );
 const allParts = bars.reduce((sum, { parts }) => sum + parts, 0);
 const mostParts = Math.max(...bars.map(({ parts }) => parts));
 
-// How much of a bar lies in the price range, from 0 to 1.
 const shareInRange = (start: number, from: number, to: number) =>
   Math.max(0, Math.min(to, start + barWidth) - Math.max(from, start)) / barWidth;
 
@@ -71,7 +69,6 @@ export function Slider26() {
         </CardAction>
       </CardHeader>
       <CardPanel>
-        {/* The bars start and end where the middle of a thumb can go. */}
         <div aria-hidden="true" className="flex h-18 items-end gap-0.75 px-3 sm:px-2.5">
           {bars.map(({ start, parts }) => (
             <span

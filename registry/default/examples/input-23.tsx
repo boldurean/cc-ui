@@ -91,7 +91,6 @@ export function Input23() {
               autoComplete="off"
               className="tabular-nums"
               inputMode="numeric"
-              // A scanner types like a keyboard, so the next code replaces this one.
               onFocus={(event) => event.currentTarget.select()}
               onValueChange={(text) => setCode(digitsOf(text))}
               value={code}

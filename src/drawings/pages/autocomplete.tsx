@@ -1,7 +1,6 @@
 import { makeDrawing, shown } from '@/drawings/kit';
 import { Box, Field, Lit, Ring, Text, Typed } from '@/drawings/ui';
 
-// Every key narrows the list: what still matches closes up, and the list gets shorter.
 const loop = 8;
 const stages = [
   {

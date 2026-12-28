@@ -16,7 +16,6 @@ const parts = [
 
 const slots = Array.from({ length: 8 }, (_, slot) => slot + 1);
 
-// Eight boxes and the seven gaps between them fill the shelf at any width.
 const boxSize = 'relative h-5 w-[calc((100%-1.75rem)/8)] shrink-0 border';
 
 const Boxes = ({ count }: { count: number }) =>

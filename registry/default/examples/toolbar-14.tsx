@@ -20,7 +20,6 @@ import {
 
 type Change = { name: string; place: string; time: string };
 
-// The newest change comes first, so an undo works from the top down.
 const changes: Change[] = [
   { name: 'Rail kit added', place: 'Unit 12', time: '10:46' },
   { name: 'Firewall added', place: 'Unit 30', time: '10:42' },

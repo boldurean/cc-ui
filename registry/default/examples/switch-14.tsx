@@ -6,7 +6,6 @@ import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { Switch } from '@/registry/default/ui/switch';
 
-// Leeds uses 10 a day. 340 today, so 50 are left on 13 January and none on 18 January.
 const states = {
   on: {
     note: '200 more when fewer than 50 are left',
@@ -67,7 +66,6 @@ const StockLine = ({ on }: { on: boolean }) => (
   </svg>
 );
 
-// Places in percent from the left, the same as on the line above.
 const Days = ({ on }: { on: boolean }) => (
   <div aria-hidden="true" className="relative h-4 text-muted-foreground text-xs leading-4">
     <span className="absolute left-[5%]">1 Dec</span>

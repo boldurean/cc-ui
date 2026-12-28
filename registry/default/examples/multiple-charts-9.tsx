@@ -35,14 +35,12 @@ const spans = [
 ];
 const spanOf = ({ start, end }: Weeks) =>
   spans.find(({ length }) => length === end - start + 1)?.name ?? null;
-/** As many weeks as asked for, up to the same last week where there is room for them. */
 const withSpan = ({ end }: Weeks, length: number): Weeks => {
   const last = Math.max(end, length);
   return { start: last - length + 1, end: last };
 };
 
 type View = { range: Weeks; svgAnimation: false | { duration: number } };
-// While people drag the window the bars answer at once. Only a button sends them on a way of their own.
 const byHand = (range: Weeks): View => ({ range, svgAnimation: false });
 const byButton = (range: Weeks): View => ({ range, svgAnimation: { duration: 400 } });
 
@@ -62,7 +60,6 @@ const detailOf = (rows: typeof year, svgAnimation: View['svgAnimation']) =>
       scales: {
         x: {
           scale: () => scaleBand<number>().padding(0.25),
-          // Each word takes about 28 px. With less room only every other week has its number.
           axis: {
             ticks: {
               values: rows
@@ -154,7 +151,6 @@ export function MultipleCharts9() {
       </FrameHeader>
       <FramePanel className="grid gap-3 p-4">
         <Chart ariaLabel={words} definition={detail} height={180} />
-        {/* The two sides of the window are as tall as the strip, not taller. */}
         <Chart
           ariaLabel="Tickets in all 52 weeks. Move the window to pick some"
           className="rounded-lg bg-muted [&_.handle]:[height:100%] [&_.handle]:[y:0px]"

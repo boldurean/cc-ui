@@ -1,9 +1,5 @@
 'use client';
 
-// Data reads best on white: the card variant fills its cells with the background, not the
-// gray card surface (owner, 10 December 2026, R8 · B). Inside a Frame the first and the last cell
-// keep 16 px to the edge, so the words line up with the title of the frame.
-
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import type React from 'react';

@@ -8,7 +8,6 @@ import { Button } from '@/registry/default/ui/button';
 const pause = 20;
 const tryMs = 1600;
 
-// Where the middle of each site stands on the map, in percent.
 const sites = {
   Dublin: { x: 32, y: 30 },
   Leeds: { x: 79, y: 22 },
@@ -37,7 +36,6 @@ const countDown = (state: State): State =>
     ? { ...state, seconds: state.seconds - 1 }
     : { ...state, step: 'retrying', seconds: 0 };
 
-// What comes after each step, and when. A try on its own fails, a press brings the link back.
 const plans: Record<Step, { ms: number; next: (state: State) => State } | null> = {
   counting: { ms: 1000, next: countDown },
   retrying: { ms: tryMs, next: () => start },
@@ -59,7 +57,6 @@ const useSiteLink = () => {
   return { ...state, tryNow: () => setState((before) => ({ ...before, step: 'testing' })) };
 };
 
-// The seconds are for the eye only. Read out loud, they would interrupt people every second.
 const LinkNote = ({ step, seconds }: Omit<State, 'up'>) => {
   if (step === 'resting') return 'It was down for 3 minutes';
   if (step === 'testing') return 'Trying now';
@@ -97,7 +94,6 @@ const LinkAlert = ({ up, step, seconds, onTry }: LinkAlertProps) => {
         <LinkNote seconds={seconds} step={step} />
       </AlertDescription>
       <AlertAction>
-        {/* The button keeps its focus while a try runs, also when nobody pressed it. */}
         <Button focusableWhenDisabled loading={trying} onClick={onTry} size="xs" variant="ghost">
           {up ? 'Test again' : 'Try now'}
         </Button>
@@ -151,7 +147,6 @@ const SiteBox = ({ site, down }: { site: Site; down: boolean }) => (
   </span>
 );
 
-// The speeds cover the line behind them, so the ground is a solid gray.
 const SiteMap = ({ up }: { up: boolean }) => {
   const isDown = (site: Site) => site === 'Cork' && !up;
 

@@ -43,7 +43,6 @@ const isIn = (list: Page[], { label }: Page) => list.some((page) => page.label =
 const makeOlder = (page: Page): Page =>
   page.opened === 'Just now' ? { ...page, opened: 'A moment ago' } : page;
 
-// Only the last two stay on top, so the list keeps its length.
 const openPage = (opened: Page[], page: Page): Page[] =>
   [
     { ...page, opened: 'Just now' },
@@ -88,7 +87,6 @@ export function Command3() {
     setOpened(openPage(opened, page));
     setQuery('');
   };
-  // The button goes away with its group, so the focus moves to the field.
   const handleClear = () => {
     setOpened([]);
     field.current?.focus();

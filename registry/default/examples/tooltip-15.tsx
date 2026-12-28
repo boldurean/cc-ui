@@ -76,7 +76,6 @@ const DeviceRow = ({ device }: { device: (typeof devices)[number] }) => (
   </TableRow>
 );
 
-// A touch screen opens no tooltip, so there the long words stand below the table.
 const LongWords = () => (
   <FrameFooter className="hidden px-4 py-3 text-xs leading-4 pointer-coarse:block">
     <dl className="flex flex-col gap-1">

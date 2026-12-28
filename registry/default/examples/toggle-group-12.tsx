@@ -35,7 +35,6 @@ const listLooks: Record<string, string> = {
   numbers: 'list-decimal ps-8',
 };
 
-// The line through sits on its own element, so it can go together with an underline.
 const MarkedText = ({ picked, children }: { picked: readonly string[]; children: string }) => (
   <mark className={`bg-info/24 text-inherit ${picked.map((id) => looks[id] ?? '').join(' ')}`}>
     <span className={picked.includes('strike') ? 'line-through' : undefined}>{children}</span>

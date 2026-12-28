@@ -24,7 +24,6 @@ const definition = defineChart({
     polar({
       scales: { angle: null, radius: null },
       marks: [
-        // Sixteen parts of the same size, so every switch has a piece of its own.
         radialArc(pie(switches, { value: 'part' }), {
           innerRadius: ({ radius }) => radius * 0.76,
           cornerRadius: 3,

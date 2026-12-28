@@ -125,7 +125,6 @@ const ShopMenu = () => (
   </NavigationMenu>
 );
 
-// On a narrow card one button holds every link of the bar.
 const PhoneMenu = () => {
   const [open, setOpen] = useState(false);
 

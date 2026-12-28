@@ -2,7 +2,6 @@ import { SearchIcon } from 'lucide-react';
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Icon, LoaderDots, Rule, Text } from '@/drawings/ui';
 
-// The wait, shown where people acted: in the field they typed into, until the results are in.
 const loop = 7;
 const results = ['Rack server, 1U', 'Rack server, 2U'];
 

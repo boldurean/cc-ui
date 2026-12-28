@@ -36,7 +36,6 @@ type Server = (typeof servers)[number];
 
 const columns = ['first', 'second', 'third', 'fourth'];
 
-// Both fronts have the same width, so the second unit shows as twice the height.
 const ServerFront = ({ diskRows, front }: Pick<Server, 'diskRows' | 'front'>) => (
   <div
     aria-hidden="true"

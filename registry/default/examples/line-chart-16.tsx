@@ -23,7 +23,6 @@ const now = pointsOf(2026);
 const sumNow = now.at(-1)?.laptops ?? 0;
 const sumBefore = before.at(-1)?.laptops ?? 0;
 
-// The name of a year stands at the end of its line, so the chart needs no legend.
 const endOf = (points: typeof now, fill: string, fontWeight: number) => [
   decorative(dot(points.slice(-1), { x: 'month', y: 'laptops', r: 4, fill })),
   decorative(

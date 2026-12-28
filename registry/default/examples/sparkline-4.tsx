@@ -33,7 +33,6 @@ const chartOf = (values: number[], color: string) => {
   });
 };
 
-// Every line has its own scale, because only the shape counts here.
 const sites = [
   { name: 'Dublin', counts: [210, 218, 226, 231, 240, 238, 246, 252, 261, 268, 274, 284] },
   { name: 'Leeds', counts: [180, 176, 181, 174, 178, 171, 175, 168, 172, 166, 170, 165] },

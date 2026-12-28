@@ -63,7 +63,6 @@ const Place = ({ filled }: { filled: boolean }) => {
   );
 };
 
-// The front of the server. The facts below say the same in words.
 const ServerFront = () => (
   <div
     aria-hidden="true"

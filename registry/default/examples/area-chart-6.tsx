@@ -18,7 +18,6 @@ const used = [51, 53, 56, 58, 61, 63, 67, 69, 72, 75, 79, 82].map((share, week) 
   week: week - 11,
   share,
 }));
-// It grows by about 3.6% a week, so the line reaches the top in five weeks.
 const ahead = [82, 85.6, 89.2, 92.8, 96.4, 100].map((share, week) => ({ week, share }));
 
 const definition = defineChart({

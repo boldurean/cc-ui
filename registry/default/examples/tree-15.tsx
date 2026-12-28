@@ -20,7 +20,6 @@ const firstFolders: Folder[] = [
 
 type NameFieldProps = { name: string; onDone: (name: string) => void };
 
-// Enter and a press somewhere else keep the new name. Escape keeps the old one.
 const NameField = ({ name, onDone }: NameFieldProps) => {
   const [text, setText] = useState(name);
   const done = () => onDone(text.trim() === '' ? name : text.trim());

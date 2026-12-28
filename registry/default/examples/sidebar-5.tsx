@@ -39,7 +39,6 @@ const pages: PageRow[] = [
   { name: 'People', Icon: UsersIcon },
 ];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const toState = (open: boolean, setOpen: (open: boolean) => void): SidebarContextProps => ({
   state: open ? 'expanded' : 'collapsed',
   open,
@@ -50,7 +49,6 @@ const toState = (open: boolean, setOpen: (open: boolean) => void): SidebarContex
   toggleSidebar: () => setOpen(!open),
 });
 
-// Folded, the alert is a dot on the icon. Open, it is a badge at the end of the row.
 const Alert = ({ words }: { words: string }) => (
   <>
     <span className="pointer-events-none absolute top-1 left-5 hidden size-2 rounded-full border border-sidebar bg-destructive group-data-[collapsible=icon]:block">
@@ -113,7 +111,6 @@ const Racks = () => (
   </div>
 );
 
-// On a narrow place the open menu takes the whole width, and the page comes back when it folds.
 const Page = ({ title, menuOpen }: { title: string; menuOpen: boolean }) => (
   <div className={`min-w-0 flex-1 py-2 pe-2 ${menuOpen ? '@max-sm:hidden' : ''}`}>
     <div className="flex h-full flex-col gap-5 rounded-xl border bg-background p-5">

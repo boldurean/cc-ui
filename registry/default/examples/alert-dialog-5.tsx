@@ -30,7 +30,6 @@ export const AlertDialog5 = () => {
   const [triggerId, setTriggerId] = useState<string | null>(null);
   const draft = findDraft(triggerId);
 
-  // Keep the last trigger while the dialog closes, so its name stays during the fade.
   const handleOpenChange = (
     nextOpen: boolean,
     eventDetails: AlertDialogPrimitive.Root.ChangeEventDetails

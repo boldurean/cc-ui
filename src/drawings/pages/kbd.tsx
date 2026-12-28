@@ -1,7 +1,6 @@
 import { makeDrawing, Measure, shown } from '@/drawings/kit';
 import { Box, Quiet } from '@/drawings/ui';
 
-// One key, or a group of square keys: a single character is as wide as the key is tall.
 const loop = 6.4;
 const one = 26.57;
 const pair = [

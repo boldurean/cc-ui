@@ -24,7 +24,6 @@ const firstSites: Site[] = [
 
 type ActionsProps = { site: Site; onCopy: () => void; onPin: () => void };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const SiteActions = ({ site, onCopy, onPin }: ActionsProps) => {
   const Icon = site.isPinned ? PinOffIcon : PinIcon;
 
@@ -48,8 +47,6 @@ const SiteActions = ({ site, onCopy, onPin }: ActionsProps) => {
 
 type SiteRowProps = ActionsProps & { isCurrent: boolean; isMoved: boolean; onOpen: () => void };
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
-// A moved site is a new row in its list, so it takes the focus back.
 const MoreButton = ({ isMoved, ...props }: ActionsProps & { isMoved: boolean }) => (
   <Menu>
     <MenuTrigger
@@ -118,7 +115,6 @@ export function ContextMenu20() {
   return (
     <div className="flex w-full max-w-60 flex-col gap-3">
       <Card render={<nav aria-label="Sites" />}>
-        {/* Room for the line that stands in for an empty list. */}
         <CardPanel className="flex min-h-66 flex-col gap-3 p-2">
           {groups.map((group) => (
             <div key={group.name}>

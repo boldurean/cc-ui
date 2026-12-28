@@ -3,8 +3,6 @@ import { GlassMark } from '@/components/brand/glass-mark';
 import { absoluteUrl, shareMeta, siteData, siteDescription, siteName } from '@/lib/meta';
 import { buttonVariants } from '@/registry/default/ui/button';
 
-// One calm screen: the mark in glass, the name, one sentence and the way in. The mark grows with the
-// screen and the words stay right under it, so nothing drifts apart.
 const Home = () => (
   <main className="flex min-h-dvh flex-1 flex-col items-center justify-center gap-6 bg-background p-6 text-center">
     <GlassMark className="size-[min(44vw,max(6rem,28dvh),24rem)]" />

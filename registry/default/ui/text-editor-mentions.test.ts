@@ -22,7 +22,6 @@ const mentionsFor = (): Mentions<MentionItem> => {
   return seen.mentions as Mentions<MentionItem>;
 };
 
-// What the editor tells the list while somebody writes.
 const listOf = () => {
   const { extension, list } = mentionsFor();
   const heard = extension.options.suggestion.render?.();
@@ -46,7 +45,6 @@ describe('the list of people behind an @', () => {
     expect(list.get()).toMatchObject({ isOpen: true, from: 7, marked: 0 });
   });
 
-  // A popup that is taken out of the page while it is open flies in from the corner the next time.
   it('keeps its people and its place when it closes', () => {
     const { list, heard, written } = listOf();
     heard?.onStart?.(written(people, 7));

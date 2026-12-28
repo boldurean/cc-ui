@@ -52,7 +52,6 @@ type FeedFieldProps = {
   onPick: (outlet: string) => void;
 };
 
-// The message takes the place of the hint, so nothing moves when it comes.
 const FeedField = (props: FeedFieldProps) => {
   const { label, outlet, taken, hint, warn, invalid = false, triggerRef, onPick } = props;
 

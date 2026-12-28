@@ -38,7 +38,6 @@ const countIn = (scope: string, query: string) =>
     .filter((entry) => scope === 'all' || entry.scope === scope)
     .filter(({ text }) => text.toLowerCase().includes(query.trim().toLowerCase())).length;
 
-// The group draws the border, so the trigger only keeps the line between the two parts.
 const triggerClassName =
   'order-last min-h-0 w-fit min-w-0 shrink-0 self-stretch rounded-s-none border-0 border-s bg-transparent font-medium shadow-none before:hidden sm:min-h-0 dark:bg-transparent';
 

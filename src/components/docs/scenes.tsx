@@ -36,8 +36,6 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 import { cn } from 'cn';
 
-// Two columns where a scene still has room to breathe, one below that. A window of 1280 px with
-// a scroll bar just makes it, and a table of four columns still fits into its half.
 const gridClass = 'grid grid-cols-1 gap-x-6 gap-y-8 @min-[56.5rem]:grid-cols-2';
 
 const all = 'All';
@@ -45,7 +43,6 @@ const PickedTask = createContext(all);
 
 type TaskProps = { title: string; about: string; children: ReactNode };
 
-/** Scenes of one job, such as Decide or Compare. */
 export const Task = ({ title, about, children }: TaskProps) => {
   const picked = use(PickedTask);
   const headingId = useId();
@@ -69,7 +66,6 @@ export const Task = ({ title, about, children }: TaskProps) => {
 
 type TaskFilterProps = { tasks: readonly string[]; picked: string; onPick: (task: string) => void };
 
-// One is always on, so a press on the one that is on changes nothing.
 const TaskFilter = ({ tasks, picked, onPick }: TaskFilterProps) => (
   <ToggleGroup
     aria-label="Show scenes for"
@@ -89,14 +85,11 @@ const TaskFilter = ({ tasks, picked, onPick }: TaskFilterProps) => (
   </ToggleGroup>
 );
 
-// A task is known by its title. Comparing the component itself fails after a hot reload, when the
-// page still holds the one from before, and then the groups fall into the columns of the scenes.
 const titlesIn = (children: ReactNode) =>
   Children.toArray(children)
     .filter(isValidElement<Partial<TaskProps>>)
     .flatMap(({ props }) => props.title ?? []);
 
-/** Every scene of a component. With tasks around them, people can keep the ones for one job. */
 export const Scenes = ({ children }: { children: ReactNode }) => {
   const [picked, setPicked] = useState(all);
   const tasks = titlesIn(children);
@@ -164,23 +157,16 @@ const Stage = ({ name }: { name: string }) => {
   );
 };
 
-// The window is drawn at 90%, so a dialog keeps some of its page around it. A dialog and a sheet
-// change their layout below 640 px, so on a desktop their window is at least that wide, and what
-// does not fit is only empty ground at the side. A scene that takes a whole row has no ground to
-// lose, so next to an open menu on a small laptop it shrinks a little more.
 const wideWindow = '@max-[36.5rem]:sm:[--shrink:0.78]';
 const atLeastDesktop = 'sm:w-[max(calc(100%/var(--shrink)),calc(40rem+1px))]';
 const centered = `left-1/2 -translate-x-1/2 ${atLeastDesktop}`;
 const windows: Partial<Record<string, { height: string; frame: string }>> = {
   'alert-dialog': { height: 'h-100', frame: centered },
   sheet: { height: 'h-130', frame: `right-0 origin-right ${atLeastDesktop}` },
-  // A drawer is for phones and takes the width there is.
   drawer: { height: 'h-120', frame: 'left-1/2 -translate-x-1/2' },
 };
 const dialogWindow = { height: 'h-120', frame: centered };
 
-// Every window is a page that loads, so it loads when people are about to reach it. The browser's
-// own lazy loading starts thousands of pixels earlier, which is the whole page here.
 const useNear = (element: RefObject<HTMLElement | null>) => {
   const [near, setNear] = useState(false);
 
@@ -202,8 +188,6 @@ type WindowProps = {
   onPress: () => void;
 };
 
-// A dialog holds the focus and the scrolling of its page. In a window of its own it can do that
-// and the scenes around it stay free. Until people press it, the window is only a picture.
 const OpenedWindow = ({ name, title, wide, presses, onPress }: WindowProps) => {
   const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -225,8 +209,6 @@ const OpenedWindow = ({ name, title, wide, presses, onPress }: WindowProps) => {
       )}
       onPointerDown={onPress}
     >
-      {/* Our own page, same origin: it needs scripts and the cookie for the theme, and a sandbox
-          allowing both protects nothing. A new theme loads it again. */}
       {near ? (
         // oxlint-disable-next-line react/iframe-missing-sandbox
         <iframe
@@ -324,8 +306,6 @@ const LiveScene = ({ name, wide = false, opened = false, children }: SceneProps)
   );
 };
 
-/** One live scene with its name. The heading and the text come from the page, the text stands next
- *  to the code it is about. A wide scene takes the whole row, an opened one shows its dialog. */
 export const Scene = (props: SceneProps) => (
   <Sleeping className={cn('flex min-w-0 flex-col', props.wide && '@min-[56.5rem]:col-span-2')}>
     <LiveScene {...props} />

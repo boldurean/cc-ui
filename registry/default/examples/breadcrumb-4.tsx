@@ -29,7 +29,6 @@ const FoldedSteps = () => (
     <MenuPopup align="start">
       <MenuLinkItem href="#dublin">Dublin</MenuLinkItem>
       <MenuLinkItem href="#hall-2">Hall 2</MenuLinkItem>
-      {/* A phone has no room for this step, so it moves in here. */}
       <MenuLinkItem className="sm:hidden" href="#warehouse">
         Warehouse
       </MenuLinkItem>

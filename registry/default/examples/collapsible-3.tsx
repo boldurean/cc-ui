@@ -71,7 +71,6 @@ const fits = (device: Device, { supplier, from, to, support, soon }: More) =>
   (!support || device.support) &&
   (!soon || device.soon);
 
-// Both ends of the price are one filter.
 const countFilters = ({ supplier, from, to, support, soon }: More) =>
   [supplier !== 'all', from !== null || to !== null, support, soon].filter(Boolean).length;
 

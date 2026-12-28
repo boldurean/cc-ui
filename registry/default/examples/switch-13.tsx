@@ -71,7 +71,6 @@ const Fans = () => (
   </g>
 );
 
-// Drawn pulled out. Scaled down, it is as wide as the devices around it.
 const PickedServer = ({ out }: { out: boolean }) => (
   <g
     className={`origin-center transition-[scale] duration-200 [transform-box:fill-box] *:[vector-effect:non-scaling-stroke] motion-reduce:transition-none ${out ? 'stroke-primary' : 'scale-x-75 scale-y-81'}`}

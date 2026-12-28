@@ -23,7 +23,6 @@ const days = [
   { day: 'Thu', first: 91, high: 91.5, low: 84, last: 85 },
   { day: 'Fri', first: 85, high: 87, low: 81, last: 82 },
 ];
-// A price that went up is a hollow box, so nobody has to tell green from orange.
 const rises = ({ first, last }: (typeof days)[number]) => last >= first;
 const colorOf = (price: (typeof days)[number]) =>
   rises(price) ? 'var(--chart-teal)' : 'var(--chart-orange)';

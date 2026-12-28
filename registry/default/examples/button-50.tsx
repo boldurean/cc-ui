@@ -22,7 +22,6 @@ const OrderLines = () => (
   </dl>
 );
 
-// The little bar at the foot of a phone.
 const HomeBar = () => (
   <span aria-hidden="true" className="mx-auto mt-2 h-1 w-28 rounded-full bg-foreground/16" />
 );

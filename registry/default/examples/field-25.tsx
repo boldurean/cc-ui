@@ -28,7 +28,6 @@ const firstErrors = { packs: `Only ${inStock}.` };
 
 type PacksFieldProps = { packs: number | null; onChange: (packs: number | null) => void };
 
-// A typed number stays as it is, also above the limit, so people see what they asked for.
 const PacksField = ({ packs, onChange }: PacksFieldProps) => (
   <Field name="packs">
     <FieldLabel>Packs</FieldLabel>

@@ -41,7 +41,6 @@ type OrderRowProps = {
   onMove: (day: string) => void;
 };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const OrderActions = ({ order, onCancel, onCopy, onMove }: OrderRowProps) => (
   <>
     <ContextMenuLinkItem href={`#${order.id}`}>Open</ContextMenuLinkItem>
@@ -65,7 +64,6 @@ const OrderActions = ({ order, onCancel, onCopy, onMove }: OrderRowProps) => (
   </>
 );
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const MoreButton = (props: OrderRowProps) => (
   <Menu>
     <MenuTrigger

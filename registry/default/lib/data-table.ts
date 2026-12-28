@@ -1,6 +1,3 @@
-// The engine of Data table: which parts of TanStack Table it uses, and the plain rules for its words.
-// To group rows, pin or resize columns, add that feature to dataTableFeatures.
-
 import {
   columnFacetingFeature,
   columnFilteringFeature,
@@ -31,9 +28,7 @@ import {
 } from '@tanstack/react-table';
 
 export type DataColumnMeta = {
-  /** The name of the column, where its header is not plain text. */
   label?: string;
-  /** Classes for the header and for every cell, such as text-end for numbers. */
   className?: string;
 };
 
@@ -65,10 +60,8 @@ export const dataTableFeatures = tableFeatures({
 export type DataTableFeatures = typeof dataTableFeatures;
 export type DataTableInstance<Row extends RowData> = ReactTable<DataTableFeatures, Row>;
 
-/** Builds the columns of a table, with the types of one row. */
 export const columnsFor = <Row extends RowData>() => createColumnHelper<DataTableFeatures, Row>();
 
-// A filter keeps the rows whose value is one of those people ticked.
 const defaultColumn = { filterFn: 'arrHas' } as const;
 const everyRowOpens = () => true;
 const everyRow = Number.MAX_SAFE_INTEGER;
@@ -77,13 +70,9 @@ type DataTableOptions<Row extends RowData> = Omit<
   TableOptions<DataTableFeatures, Row>,
   'features'
 > & {
-  /** Rows per page. Without it all rows stand on one page. */
   pageSize?: number;
 };
 
-/** Keep data and columns outside the component or in state: new ones on every render start the table
- *  over every time. Every row can open, unless rows stand below others: then only those that have
- *  some. What people opened stays open when the data changes. */
 export const useDataTable = <Row extends RowData>({
   pageSize = everyRow,
   initialState,
@@ -103,7 +92,6 @@ export const useDataTable = <Row extends RowData>({
 
 type Range = { pageIndex: number; pageSize: number; found: number };
 
-/** The first and the last row on the page, as people count: from 1. */
 export const rangeOf = ({ pageIndex, pageSize, found }: Range) => ({
   from: found === 0 ? 0 : pageIndex * pageSize + 1,
   to: Math.min((pageIndex + 1) * pageSize, found),
@@ -113,18 +101,14 @@ export type CountWords = { from: number; to: number; found: number; total: numbe
 
 const write = (count: number) => count.toLocaleString('en');
 
-/** "1 to 8 of 214 parts" on a page, "5 of 25 tickets" when a filter hides some, "4 servers" when all
- *  rows are there. */
 export const countWords = ({ from, to, found, total, noun }: CountWords) => {
   if (to - from + 1 < found) return `${write(from)} to ${write(to)} of ${write(found)} ${noun}`;
   return found < total ? `${write(found)} of ${write(total)} ${noun}` : `${write(total)} ${noun}`;
 };
 
-/** What a filter says about itself: the names of up to two choices, then only how many. */
 export const filterWords = (picked: readonly string[], all: number) =>
   picked.length > 2 ? `${picked.length} of ${all}` : picked.join(', ');
 
-/** The choices of a filter: in the given order, or the values that stand in the column, from A to Z. */
 export const choicesOf = (
   counts: ReadonlyMap<unknown, number>,
   known?: readonly string[]

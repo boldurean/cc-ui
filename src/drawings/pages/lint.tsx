@@ -2,8 +2,6 @@ import { CircleAlertIcon, CircleCheckIcon } from 'lucide-react';
 import { makeDrawing, shown } from '@/drawings/kit';
 import { Box, Btn, Icon, Quiet, Text } from '@/drawings/ui';
 
-// The linter marks a button, says what is wrong with it and how to fix it. Once the label names the
-// result, the mark is gone, in the code and on the screen.
 const loop = 9;
 const size = 13;
 const codeAt = (letters: number) => 14 + letters * size * 0.6;
@@ -20,7 +18,6 @@ const CodeLine = ({ words, className }: { words: string; className: string }) =>
   </g>
 );
 
-// The wave under the code, one bow for each of its quarters of a letter pair.
 const wave = `M${codeAt(0)} 32q2-3 4 0${'t4 0'.repeat(14)}`;
 
 export const { Hero, Compact } = makeDrawing({

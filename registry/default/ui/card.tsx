@@ -5,12 +5,9 @@ import { useRender } from '@base-ui/react/use-render';
 import type React from 'react';
 import { cn } from 'cn';
 
-// The gray of the frame around the sheet. A CardFrame shares it, so a card inside melts into it.
 const frameColor =
   '[--card-frame:color-mix(in_srgb,var(--background),var(--foreground)_8%)] dark:[--card-frame:color-mix(in_srgb,var(--background),var(--foreground)_7%)]';
 
-// A white sheet in a gray frame. The frame is drawn over the content, so an image or a list that
-// runs to the edge of the card still ends in round corners.
 export function Card({
   className,
   render,

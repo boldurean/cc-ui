@@ -15,7 +15,6 @@ import { Field, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
-// The one in the middle comes last, so it stands in front.
 const figures = [
   { place: 'translate(30 31)', ground: 'fill-jade-500/12', person: 'fill-jade-500/25' },
   { place: 'translate(110 31)', ground: 'fill-iris-500/12', person: 'fill-iris-500/25' },

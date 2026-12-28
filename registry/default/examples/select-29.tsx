@@ -14,7 +14,6 @@ import {
 
 const sites = ['Bristol', 'Cork', 'Dublin', 'Leeds'];
 
-// The last row is not a site. It picks every site, or none when all are picked.
 const everySite = 'every-site';
 
 const nextSites = (picked: string[], next: string[]) => {

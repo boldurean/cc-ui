@@ -85,7 +85,6 @@ export function CheckboxGroup17() {
             </Label>
           ))}
         </CheckboxGroup>
-        {/* The line stays when the field goes, so the card keeps its height. */}
         <div className="mt-1 h-9 ps-7 sm:h-8 sm:ps-6.5">
           {picked.includes(other) && (
             <Input

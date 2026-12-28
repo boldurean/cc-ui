@@ -9,7 +9,6 @@ import { TogglePrimitive } from '@/registry/default/ui/toggle';
 import { ToggleGroupPrimitive } from '@/registry/default/ui/toggle-group';
 import { Toolbar, ToolbarButton } from '@/registry/default/ui/toolbar';
 
-// The power of the last 90 days in kW, one number a day. The last one is today.
 const powerPerDay = [
   36, 37, 29, 28, 35, 37, 36, 37, 36, 29, 28, 36, 37, 38, 37, 38, 30, 29, 36, 38, 39, 38, 37, 30,
   29, 37, 38, 39, 40, 38, 31, 30, 37, 39, 40, 39, 38, 31, 30, 38, 39, 41, 40, 39, 31, 30, 38, 40,
@@ -27,7 +26,6 @@ const days: Day[] = powerPerDay.map((power, index) => ({
   power,
 }));
 
-// Many bars need narrow gaps.
 const gaps = { '7': 'gap-2', '30': 'gap-1 @max-sm:gap-0.5', '90': 'gap-px' };
 
 type Period = keyof typeof gaps;
@@ -49,7 +47,6 @@ const longDateOf = (day: Day) => `${wordOf(day.date, { weekday: 'short' })} ${da
 
 type ToolsProps = { period: Period; onPeriod: (period: Period) => void };
 
-// One period is always on, so a second press on it changes nothing.
 const PeriodTools = ({ period, onPeriod }: ToolsProps) => (
   <SegmentedControl
     aria-label="Period"
@@ -88,7 +85,6 @@ const PickedDay = ({ day, place }: { day: Day; place: number }) => (
   </p>
 );
 
-// The top of the chart, a little above the highest day.
 const chartTop = 48;
 
 type BarsProps = { period: Period; shown: Day[]; picked: number };
@@ -116,7 +112,6 @@ const Bars = ({ period, shown, picked }: BarsProps) => (
 
 type ChartProps = BarsProps & { onPick: (index: number) => void };
 
-// The bars are one slider: point at a day, drag, or use the arrow keys.
 const Chart = ({ onPick, ...bars }: ChartProps) => {
   const { shown, picked } = bars;
   const day = shown.at(picked);

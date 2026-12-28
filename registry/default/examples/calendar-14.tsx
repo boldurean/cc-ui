@@ -14,7 +14,6 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lon
 const moveBy = (date: Date, days: number) =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
-// The week a day is in, from Monday to Sunday.
 const weekOf = (date: Date): Week => {
   const from = moveBy(date, -((date.getDay() + 6) % 7));
   return { from, to: moveBy(from, 6) };
@@ -25,7 +24,6 @@ const nameOf = ({ from, to }: Week) => {
   return `${start} – ${dayFormat.format(to)}`;
 };
 
-// The number of a week is a button. It picks the Monday, and the calendar takes the whole week.
 const WeekButton = ({ week, children, ...props }: WeekNumberProps) => {
   const { select, isSelected } = useDayPicker<{ mode: 'range'; required: true }>();
   const monday = week.days.at(0)?.date;

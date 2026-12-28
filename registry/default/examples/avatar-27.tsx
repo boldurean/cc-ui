@@ -45,7 +45,6 @@ const Signed = ({ time }: { time: string }) => (
   </p>
 );
 
-// The button stays in its place after the press, so the keyboard does not lose it.
 const RemindButton = ({ name }: { name: string }) => {
   const [reminded, setReminded] = useState(false);
 

@@ -29,7 +29,6 @@ const servers: Server[] = [
   { name: 'SR-512', site: 'Leeds', state: 'off' },
 ];
 
-// One rule in each line, such as site = Dublin. Half a rule does not count yet.
 const rulesIn = (text: string) =>
   text
     .toLowerCase()

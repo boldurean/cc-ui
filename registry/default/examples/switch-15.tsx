@@ -18,7 +18,6 @@ type Access = keyof typeof notes;
 const useAccess = () => {
   const [access, setAccess] = useState<Access>('off');
 
-  // Stands in for the answer that comes from Bristol.
   useEffect(() => {
     if (access !== 'asking') return undefined;
 
@@ -69,7 +68,6 @@ const RemoteAccess = ({ access, onFlip }: { access: Access; onFlip: (on: boolean
       checked={access !== 'off'}
       className="data-readonly:cursor-progress data-readonly:opacity-64"
       onCheckedChange={onFlip}
-      // Not disabled, so the keyboard focus stays here while Bristol answers.
       readOnly={access === 'asking'}
     />
   </Field>

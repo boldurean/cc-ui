@@ -56,11 +56,9 @@ const chartOf = ({ unit, domain, color, values }: View, cursor: Cursor) =>
     },
     margin: { top: 8, right: 18, bottom: 24, left: 38 },
     focus: 'nearest-x',
-    // Both charts write to the same cursor and read from it.
     cursor: { use: cursorHost, controller: cursor, mode: 'focus', match: 'x' },
   });
 
-/** The hour the pointer is on, in any chart that has this cursor. */
 const useHour = (cursor: Cursor) => {
   const state = useSyncExternalStore(cursor.subscribe, cursor.getState, cursor.getState);
   return state?.anchor === 'value' ? state.value.x : undefined;

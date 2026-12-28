@@ -18,7 +18,6 @@ import { SegmentedControl, SegmentedControlItem } from '@/registry/default/ui/se
 const today = new Date(2026, 11, 15);
 const january = new Date(2027, 0, 1);
 
-// Every Tuesday of 2027.
 const tuesdays = Array.from({ length: 52 }, (_, week) => new Date(2027, 0, 5 + week * 7));
 
 const rhythms = {
@@ -76,7 +75,6 @@ const RhythmPicker = ({ rhythm, onPick }: RhythmPickerProps) => (
   </SegmentedControl>
 );
 
-// The button stays when there is nothing to put back, so it keeps its place and the focus.
 const SkippedLine = ({ days, onBack }: { days: Date[]; onBack: () => void }) => (
   <div className="flex min-h-14 items-center justify-between gap-3 border-t pt-3 text-sm">
     <p aria-live="polite" className={days.length === 0 ? 'text-muted-foreground' : undefined}>
@@ -103,7 +101,6 @@ export function Calendar17() {
   const planned = tuesdays.filter(rhythms[rhythm].takes);
   const off = planned.filter((day) => has(skipped, day));
   const checks = [...without(planned, skipped), ...without(extra, planned)];
-  // A press skips a planned check, and adds one on any other day.
   const press = (day: Date) =>
     has(planned, day) ? setSkipped(turn(skipped, day)) : setExtra(turn(extra, day));
 

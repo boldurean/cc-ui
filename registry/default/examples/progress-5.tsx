@@ -17,7 +17,6 @@ import {
   ProgressTrack,
 } from '@/registry/default/ui/progress';
 
-// Sizes are in tenths of a megabyte, so the sums stay exact.
 const photos = [
   { name: 'server-box.jpg', size: 24, icon: BoxIcon },
   { name: 'bent-rail.jpg', size: 18, icon: ImageIcon },

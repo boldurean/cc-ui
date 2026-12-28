@@ -10,17 +10,13 @@ import { docs } from './docs';
 import { absoluteUrl } from './meta';
 import { docsRoute } from './shared';
 
-// Only the server reads this file. It knows every page and every icon by name, and a browser that
-// loaded it would get all of them.
 export const source = loader({
   source: docs.toFumadocsSource(),
   baseUrl: docsRoute,
   plugins: [lucideIconsPlugin()],
-  // Sort by page name, so Alert comes before Alert dialog. By file name the dash sorts first.
   pageTree: { sort: { by: 'name' } },
 });
 
-// A guide names the page with the scenes of its component, so an agent finds them too.
 const scenesLine = (slugs: readonly string[]) => {
   const scenes = source.getPage(['scenes', ...slugs]);
   return scenes ? `\nScenes: ${absoluteUrl(scenes.url)}.md` : '';

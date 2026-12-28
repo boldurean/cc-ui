@@ -2,7 +2,6 @@ import { MinusIcon, PlusIcon } from 'lucide-react';
 import { across, hidden, makeDrawing, moves, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Rule, Tap } from '@/drawings/ui';
 
-// One press, one step, and a stop at the limit: at 5 the plus turns off.
 const loop = 8;
 const steps = [1, 2, 3, 4, 5];
 const tick = (value: number) => 8 + (value - 1) * 30;

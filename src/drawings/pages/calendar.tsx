@@ -2,7 +2,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { makeDrawing, opacity, pressed } from '@/drawings/kit';
 import { Icon, Label, Month, Tap } from '@/drawings/ui';
 
-// A range grows as a light band under its days. The two filled ends keep their shape on top of it.
 const loop = 6.8;
 const cell = { w: 40, h: 22 };
 const grid = { x: 0, y: 30 };

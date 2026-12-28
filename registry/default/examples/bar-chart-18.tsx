@@ -19,7 +19,6 @@ import { Chart } from '@/registry/default/ui/charts';
 import { Label } from '@/registry/default/ui/label';
 import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
 
-// The votes of the others. Yours comes on top.
 const others = { 'Over the ear': 110, 'In the ear': 65, 'One ear only': 36 };
 const headsets = Object.keys(others);
 const all = Object.values(others).reduce((sum, votes) => sum + votes, 1);
@@ -30,7 +29,6 @@ const resultsOf = (picked: string) =>
     return { headset, votes, share: Math.round((votes / all) * 100), mine: headset === picked };
   });
 
-// A letter takes about 6 px, and the name keeps 10 px free on both sides.
 const roomFor = (name: string) => name.length * 6 + 20;
 
 const chartOf = (picked: string) => {
@@ -40,8 +38,6 @@ const chartOf = (picked: string) => {
     ({ width }) => {
       const isInside = ({ share, headset }: (typeof results)[number]) =>
         (share / 100) * width > roomFor(headset);
-      // White is only for a name that is all on the dark bar. When the bar is too short, its name
-      // stands next to it.
       const isWhite = (row: (typeof results)[number]) => row.mine && isInside(row);
       const isNextTo = (row: (typeof results)[number]) => row.mine && !isInside(row);
 

@@ -87,7 +87,6 @@ const SearchField = ({ query, onQuery }: Pick<FinderProps, 'query' | 'onQuery'>)
   );
 };
 
-// The list keeps its height, so the panel stays still while people type.
 const PageFinder = ({ query, onQuery, current, onGo }: FinderProps) => {
   const found = findPages(query);
 
@@ -140,7 +139,6 @@ type MenuChange = NonNullable<ComponentProps<typeof NavigationMenu>['onValueChan
 const MainMenu = ({ current, onGo }: LinksProps) => {
   const [query, setQuery] = useState('');
 
-  // While there is a word in the field, the panel stays when the pointer leaves it.
   const keepWhileTyping: MenuChange = (value, details) => {
     if (value === null && query !== '' && details.reason === 'trigger-hover') details.cancel();
   };
@@ -174,7 +172,6 @@ const MainMenu = ({ current, onGo }: LinksProps) => {
   );
 };
 
-// On a phone one button holds every link of the bar.
 const PhoneMenu = ({ current, onGo }: LinksProps) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');

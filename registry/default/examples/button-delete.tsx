@@ -10,8 +10,6 @@ import {
   AlertDialogTrigger,
 } from '@/registry/default/ui/alert-dialog';
 
-// Everyday delete is red text on a quiet button. The red fill appears once, inside the question
-// that asks before the delete happens.
 export const ButtonDelete = () => (
   <AlertDialog>
     <AlertDialogTrigger render={<Button variant="destructive-outline" />}>

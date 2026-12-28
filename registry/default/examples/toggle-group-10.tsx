@@ -3,7 +3,6 @@
 import { useId, useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 
-// In the order they come after today, Tuesday. Today's van has left, so Tuesday is last.
 const comingDays = [
   { id: 'wed', when: 'tomorrow' },
   { id: 'thu', when: 'on Thursday' },

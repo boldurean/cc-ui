@@ -52,7 +52,6 @@ const Format = () => (
 
 type ColumnsProps = { value: string[]; onValueChange: (value: string[]) => void };
 
-// The box on top turns all of them on or off, and shows a dash while only some are on.
 const Columns = ({ value, onValueChange }: ColumnsProps) => (
   <CheckboxGroup
     allValues={columns}

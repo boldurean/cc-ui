@@ -1,13 +1,8 @@
 import { renderChartImage } from '@tanstack/charts/export';
 
-// TanStack Charts saves a chart as it stands on the page: without its title, and dark on a dark page.
-// People put a picture into a mail or on a slide, so it needs both: the words and a light ground.
-
 type Words = {
   title: string;
-  /** What the numbers count, such as "December 2026, 730 in all". */
   description?: string;
-  /** Where they come from and when, such as "Help desk, December 23, 2026". */
   source?: string;
 };
 
@@ -15,7 +10,6 @@ const edge = 24;
 const gap = 16;
 const line = 20;
 
-/** Where everything stands in the picture, in px. Lines of words that are not there take no room. */
 export const placesOf = (
   chart: { width: number; height: number },
   { description, source }: Omit<Words, 'title'>
@@ -33,8 +27,6 @@ export const placesOf = (
   };
 };
 
-// The class .dark stands on a parent. It goes for the moment the colors are read and comes back
-// before the browser paints, so nobody sees a flash.
 const inLight = <Result>(target: Element, read: () => Result): Result => {
   const parents = [...target.ownerDocument.querySelectorAll('.dark')].filter((element) =>
     element.contains(target)
@@ -47,7 +39,6 @@ const inLight = <Result>(target: Element, read: () => Result): Result => {
   }
 };
 
-// Programs for print know no color-mix and no oklab. One painted dot gives the plain color.
 const plainColors = (document: Document) => {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d', { willReadFrequently: true });
@@ -61,7 +52,6 @@ const plainColors = (document: Document) => {
   };
 };
 
-// What our styles say about a part of the chart. A file has no stylesheet, so each part carries it.
 const looks = ['fill', 'fill-opacity', 'stroke', 'stroke-opacity', 'stroke-width'].concat([
   'font-family',
   'font-size',
@@ -82,8 +72,6 @@ const copyOf = (chart: SVGSVGElement, toPlain: (color: string) => string) => {
   return copy;
 };
 
-/** A light picture of a chart with its title. `target` is the chart, or any box around it. Give the
- *  result to `downloadChartImage` or `downloadChartSvg` of TanStack Charts, or to `copyPicture`. */
 export const chartPicture = (target: Element, { title, description, source }: Words) =>
   inLight(target, () => {
     const chart = target.querySelector<SVGSVGElement>('svg.ts-chart');
@@ -126,7 +114,5 @@ export const chartPicture = (target: Element, { title, description, source }: Wo
     return picture;
   });
 
-/** Puts the picture on the clipboard. Call it right in the press: Safari allows it only there, so the
- *  picture goes in as a promise. */
 export const copyPicture = (picture: Element) =>
   navigator.clipboard.write([new ClipboardItem({ 'image/png': renderChartImage(picture) })]);

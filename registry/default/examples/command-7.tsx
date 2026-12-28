@@ -190,7 +190,6 @@ const ActionStep = ({ goesTo, onMove }: ActionStepProps) => (
 );
 
 export function Command7() {
-  // The field takes the focus only after a step, so the page does not jump on load.
   const [step, setStep] = useState<{ name: StepName; focus: boolean }>({
     name: 'sites',
     focus: false,

@@ -7,8 +7,6 @@ import {
   CardTitle,
 } from '@/registry/default/ui/card';
 
-// A card is a gray surface, so its button is a white plate: outline. A secondary gray wash
-// would melt into the card.
 export const ButtonCard = () => (
   <Card className="w-full">
     <CardHeader>

@@ -72,7 +72,6 @@ const NamedFace = ({ initials, name, role, tone }: Person) => (
   </Tooltip>
 );
 
-// A touch screen opens no tooltip, so the count opens the names in a list.
 const Everyone = () => (
   <Popover>
     <Tooltip>

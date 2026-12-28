@@ -95,7 +95,6 @@ const Teams = ({ picked, onPick }: TeamsProps) => (
 const People = ({ picked }: { picked: string[] }) => {
   const people = teams.filter(({ name }) => picked.includes(name)).flatMap((team) => team.people);
 
-  // As high as all five people, so the card keeps its size.
   return (
     <div className="min-h-54 rounded-xl bg-muted p-3">
       <p aria-live="polite" className="text-muted-foreground text-xs leading-4 tabular-nums">

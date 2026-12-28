@@ -5,7 +5,6 @@ import { geoIdentity } from 'd3-geo';
 import { Chart } from '@/registry/default/ui/charts';
 
 const levels = ['Free', 'Half full', 'Full'];
-// Each room is a shape with corners in meters, the same GeoJSON a map of the world is made of.
 const rooms = [
   { room: 'Server room', use: 'Full', box: [0, 0, 9, 7] },
   { room: 'Help desk', use: 'Half full', box: [9.4, 0, 18, 7] },

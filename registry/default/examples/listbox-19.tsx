@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Listbox, ListboxItem, ListboxLabel, ListboxList } from '@/registry/default/ui/listbox';
 
-// The oldest one comes first.
 const tickets = [
   { id: 'T-2059', title: 'Mail does not load', site: 'Cork', time: '8:55' },
   { id: 'T-2063', title: 'No Wi-Fi in Hall 2', site: 'Dublin', time: '9:20' },

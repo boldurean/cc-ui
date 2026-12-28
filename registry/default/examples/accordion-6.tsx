@@ -33,7 +33,6 @@ const steps = [
   },
 ];
 
-// A closed section points to the side, an open one points down.
 const chevron =
   '*:data-[slot=accordion-indicator]:-rotate-90 data-panel-open:*:data-[slot=accordion-indicator]:rotate-0';
 

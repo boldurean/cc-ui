@@ -54,7 +54,6 @@ const firstAligned: Record<Column, Alignment> = {
   price: 'right',
 };
 
-// The line around the picked column is drawn over the cells, so no column changes its width.
 const pickedCell =
   'bg-primary/4 before:pointer-events-none before:absolute before:inset-x-0 before:-inset-y-px before:border-primary before:border-x-[1.5px]';
 const pickedHead =
@@ -73,7 +72,6 @@ const AlignTools = ({ column, aligned, onAlign }: AlignToolsProps) => (
     <ToggleGroup
       aria-label={`Align ${columns[column].name}`}
       className="rounded-xl border bg-background p-1 shadow-xs/5"
-      // A column is always aligned one way, so a second press on the same side changes nothing.
       onValueChange={([next], details) => (next ? onAlign(next as Alignment) : details.cancel())}
       size="sm"
       value={[aligned]}

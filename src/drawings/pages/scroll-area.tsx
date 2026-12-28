@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves, Note, opacity, shown } from '@/drawings/kit';
 import { Box, Text } from '@/drawings/ui';
 
-// An edge fades only while there is more that way.
 const loop = 8;
 const view = { w: 250, h: 148 };
 const row = 30;

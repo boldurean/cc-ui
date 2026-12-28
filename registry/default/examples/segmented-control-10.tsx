@@ -24,7 +24,6 @@ type Person = keyof typeof people;
 type Visit = { what: string; where: string; who: Person; start: number; end: number };
 type Day = { name: string; date: number; visits: readonly Visit[] };
 
-// Hours as numbers, so 9.5 is half past nine.
 const week: readonly Day[] = [
   {
     name: 'Mon',
@@ -63,10 +62,8 @@ const week: readonly Day[] = [
 const today = 15;
 const hours = [10, 12, 14, 16];
 
-// Monday to Friday of five weeks. Day 0 is 30 November and day 32 is 1 January.
 const monthDays = Array.from({ length: 25 }, (_, place) => Math.floor(place / 5) * 7 + (place % 5));
 const otherMonths: Partial<Record<number, string>> = { 0: '30 Nov', 32: '1 Jan' };
-// One entry per visit, so a day with three visits stands here three times.
 const visitDays = [1, 2, 2, 4, 7, 7, 9, 10, 10, 11, 14, 15, 16, 17, 17, 17, 18, 18, 21, 21, 22, 23];
 
 const clock = (hour: number) => `${Math.floor(hour)}:${String((hour % 1) * 60).padStart(2, '0')}`;
@@ -177,7 +174,6 @@ const MonthView = () => (
   </div>
 );
 
-// A day has room for the time next to the place. In a week the hours on the left say it.
 const views = {
   day: {
     name: 'Day',

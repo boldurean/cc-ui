@@ -33,7 +33,6 @@ const rhythms = [
 
 type Rhythm = typeof everyNight;
 
-// Now is Tuesday 15 December 2026, 14:20.
 const nowMinutes = 14 * 60 + 20;
 const dayAfter = (days: number) => new Date(Date.UTC(2026, 11, 15 + days));
 const write = (weekday: 'long' | 'short') =>
@@ -49,7 +48,6 @@ const minutesOf = (time: string) => {
 const timeText = (minutes: number) =>
   `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
 
-// 22 days always hold three runs, also when there is one a week.
 const nextRuns = (days: number[], start: number) =>
   Array.from({ length: 22 }, (_, ahead) => ({ ahead, wait: ahead * 1440 + start - nowMinutes }))
     .filter(({ ahead, wait }) => wait > 0 && days.includes(dayAfter(ahead).getUTCDay()))
@@ -57,7 +55,6 @@ const nextRuns = (days: number[], start: number) =>
 
 type Run = ReturnType<typeof nextRuns>[number];
 
-// Tonight starts at 18:00 and ends at 6:00 in the morning.
 const closeDays = [
   { until: 18 * 60 - nowMinutes, name: 'Today' },
   { until: 1440 + 6 * 60 - nowMinutes, name: 'Tonight' },

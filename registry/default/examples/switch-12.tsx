@@ -49,7 +49,6 @@ export function Switch12() {
             <Option
               disabled={!open}
               key={option.id}
-              // The choice is kept, so turning weekends back on brings it back.
               on={open && chosen.includes(option.id)}
               onChange={(on) =>
                 setChosen((ids) =>

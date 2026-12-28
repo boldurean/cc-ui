@@ -37,7 +37,6 @@ type AlertProps = {
   onChange: (on: boolean) => void;
 };
 
-// The label alone is enough for the choice. The tooltip only adds when the alert last came.
 const Alert = ({ alert: { last, name }, on, onChange }: AlertProps) => (
   <Field className="min-h-11 flex-row items-center gap-4 border-t py-2 first:border-t-0">
     <FieldLabel className="flex-1">{name}</FieldLabel>

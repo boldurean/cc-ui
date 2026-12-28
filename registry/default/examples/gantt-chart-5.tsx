@@ -13,7 +13,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Hours as numbers, so 10.5 is half past ten.
 const now = 13 + 20 / 60;
 const meetings = [
   { room: 'Room A', from: 9, to: 10.5 },

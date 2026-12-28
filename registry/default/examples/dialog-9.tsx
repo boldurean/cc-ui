@@ -26,7 +26,6 @@ export const Dialog9 = () => {
     <div className="flex flex-wrap justify-center gap-2">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>Report a problem…</DialogTrigger>
-        {/* The name is already filled in, so focus skips to the problem. On close it goes to the list. */}
         <DialogPopup
           className="sm:max-w-sm"
           finalFocus={reportsRef}

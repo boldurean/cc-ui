@@ -25,7 +25,6 @@ const firstSites = [
 
 type SiteProps = { name: string; speed: number; onChange: (speed: number) => void };
 
-// The name of the site people work on turns black.
 const Site = ({ name, speed, onChange }: SiteProps) => (
   <li className="group flex min-w-0 flex-col items-center gap-3">
     <p className="font-bold text-xl leading-7 tabular-nums">{speed}</p>
@@ -52,7 +51,6 @@ export function Slider35() {
   const shared = sites.reduce((sum, { speed }) => sum + speed, 0);
   const left = line - shared;
 
-  // A site can only take what is left, so the sum never goes over the line.
   const give = (name: string, wanted: number) =>
     setSites(
       sites.map((site) =>

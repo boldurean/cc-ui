@@ -11,7 +11,6 @@ import {
   PaginationLink,
 } from '@/registry/default/ui/pagination';
 
-// Every family comes in eight kinds, and each kind is a part with a number of its own.
 const families = [
   {
     name: 'SSD',
@@ -108,7 +107,6 @@ const partsOfKind = (kind: number) =>
     stock: (stock + 7 * kind) % (2 * stock + 1),
   }));
 
-// Stands in for your server, which sends only the parts of one page.
 const parts = Array.from({ length: 8 }, (_, kind) => partsOfKind(kind)).flat();
 
 const pageSize = 4;
@@ -128,7 +126,6 @@ const Parts = ({ page }: { page: number }) => (
   </ul>
 );
 
-// 44 px on every screen, a size that a thumb hits without aiming.
 const arrowClassName = cn(
   buttonVariants({ size: 'icon-xl', variant: 'outline' }),
   'aria-disabled:pointer-events-none aria-disabled:opacity-64 sm:size-11'

@@ -34,7 +34,6 @@ const SlotRow = ({ start, end, full }: Slot) => (
   </Label>
 );
 
-// In a narrow place the first name is enough, so the date stays on one line.
 const Engineer = () => (
   <p className="flex items-center gap-1.5 text-muted-foreground text-sm">
     <Avatar aria-hidden="true" className="[--avatar-size:--spacing(6)] @max-2xs:hidden">

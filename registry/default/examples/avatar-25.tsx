@@ -115,7 +115,6 @@ export function Avatar25() {
   const [sent, setSent] = useState<Note[]>([]);
   const viewport = useRef<HTMLDivElement>(null);
 
-  // A new note comes into view at the end of the list.
   useEffect(() => {
     if (sent.length === 0) return;
     viewport.current?.scrollTo({ top: viewport.current.scrollHeight });

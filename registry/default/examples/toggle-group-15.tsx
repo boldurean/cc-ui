@@ -9,7 +9,6 @@ import {
   ToggleGroupSeparator,
 } from '@/registry/default/ui/toggle-group';
 
-// Top and height are the place of the rails on the drawing.
 const kits = {
   '1U': { number: 'RK-300', stock: 0, price: '€12.50', top: 40.5, height: 19 },
   '2U': { number: 'RK-220', stock: 12, price: '€5.00', top: 30.5, height: 39 },
@@ -81,7 +80,6 @@ const SizePicker = ({ size, note, onPick }: SizePickerProps) => (
   <ToggleGroup
     aria-label="Size"
     className="w-full"
-    // A kit always has a size, so a second press on the same one changes nothing.
     onValueChange={([next], details) => (next ? onPick(next as Size) : details.cancel())}
     value={[size]}
     variant="outline"

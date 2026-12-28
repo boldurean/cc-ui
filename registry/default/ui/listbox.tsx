@@ -6,7 +6,6 @@ import type * as React from 'react';
 import { cn } from 'cn';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 
-/** A list that is always open, to pick one thing or several. */
 export function Listbox<Value, Multiple extends boolean | 'opt-in' | undefined = false>(
   props: ListboxPrimitive.Root.Props<Value, Multiple>
 ): React.ReactElement {
@@ -29,7 +28,6 @@ export function ListboxLabel({
   );
 }
 
-/** The box around the rows. It scrolls when `className` gives it a height, such as `max-h-64`. */
 export function ListboxList({
   className,
   ...props
@@ -42,7 +40,6 @@ export function ListboxList({
       )}
       data-slot="listbox-frame"
     >
-      {/* The rows are the stop for Tab, so the box that scrolls is not one more. */}
       <ScrollArea
         className="flex flex-col"
         scrollbarGutter
@@ -59,7 +56,6 @@ export function ListboxList({
   );
 }
 
-/** One thing to pick. Its text is read as one line, so no buttons, links or fields inside. */
 export function ListboxItem({
   className,
   children,

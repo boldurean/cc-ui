@@ -20,7 +20,6 @@ const definition = defineChart({
           innerRadius: ({ radius }) => radius * 0.64,
           color: 'kind',
           key: 'kind',
-          // The part gives the tooltip its title and its color.
           z: 'kind',
           stroke: 'var(--background)',
           strokeWidth: 2,
@@ -30,7 +29,6 @@ const definition = defineChart({
     }),
   ],
   scales: { x: null, y: null },
-  // The legend stands in the space below, so the ring keeps its middle at half of 248 px.
   margin: { top: 0, right: 0, bottom: 32, left: 0 },
   color: {
     legend: colorLegend({

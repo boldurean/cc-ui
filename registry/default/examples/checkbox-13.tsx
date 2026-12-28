@@ -79,7 +79,6 @@ type BarProps = {
   onHandOver: (person: string) => void;
 };
 
-// Off and not gone when nothing is picked, so the bar keeps its shape and the focus.
 const Actions = ({ empty, onClear, onWait, onHandOver }: BarProps) => (
   <>
     <Button disabled={empty} focusableWhenDisabled onClick={onClear} size="sm" variant="ghost">

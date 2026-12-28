@@ -64,7 +64,6 @@ export function FileUpload1() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const busy = entries.some(isOnItsWay);
 
-  // Stands in for your server. Put your own request here and write its progress into `sent`.
   useEffect(() => {
     if (!busy) return;
     const timer = setInterval(() => setEntries((all) => all.map(step)), 160);

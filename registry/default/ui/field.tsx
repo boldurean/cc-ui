@@ -49,12 +49,10 @@ export function FieldDescription({
   );
 }
 
-// What a form library or a schema gives for one problem: a message, or an object that holds it.
 export type FieldMessage = string | { message?: string } | null | undefined;
 
 const textOf = (error: FieldMessage) => (typeof error === 'string' ? error : error?.message) ?? '';
 
-// Each message once, in the order it came. One message stays plain text, several become a list.
 const FieldMessages = ({ messages }: { messages: string[] }) =>
   messages.length === 1 ? (
     messages.at(0)
@@ -84,15 +82,12 @@ export function FieldError({
       className={cn('text-destructive-foreground text-xs', className)}
       data-slot="field-error"
       match={outside ? true : undefined}
-      // Without children Base UI writes the message itself. An undefined one would replace it.
       {...(content === undefined ? {} : { children: content })}
       {...props}
     />
   );
 }
 
-// The star after a label. The control's own `required` is what screen readers say, so the star is
-// for the eye only.
 export const FieldRequired = ({ className, ...props }: React.ComponentProps<'span'>) => (
   <span
     aria-hidden="true"

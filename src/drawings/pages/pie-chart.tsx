@@ -3,7 +3,6 @@ import { arcBetween, type Point } from '@/drawings/shapes';
 import { Label, Quiet, Text } from '@/drawings/ui';
 import { cn } from 'cn';
 
-// First the whole, then one part after the other. The middle says the number of the one that is lit.
 const loop = 9;
 const center: Point = [72, 72];
 const all = 498;
@@ -48,7 +47,6 @@ export const { Hero, Compact } = makeDrawing({
     whole: shown(loop, 0, 2),
     ...Object.fromEntries(
       parts.flatMap(({ name, from, to }) => [
-        // The arcs step back further than the words, which people still read.
         [name, lit(name, 0.3)],
         [`${name}-row`, lit(name, 0.64)],
         [`${name}-count`, shown(loop, from, Math.min(to, 8.6))],

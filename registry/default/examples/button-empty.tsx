@@ -9,7 +9,6 @@ import {
   EmptyTitle,
 } from '@/registry/default/ui/empty';
 
-// An empty page has one thing to do. The button names it, and a link offers help beside it.
 export const ButtonEmpty = () => (
   <Empty>
     <EmptyHeader>

@@ -40,7 +40,6 @@ const chartOf = (values: number[], color: string) => {
   });
 };
 
-// The line of a server that needs help is orange.
 const servers = [
   { name: 'SRV-01', work: 'Mail', shares: [42, 44, 41, 47, 45, 49, 46, 52, 50, 48, 51, 49] },
   { name: 'SRV-02', work: 'Files', shares: [58, 61, 60, 66, 69, 72, 75, 79, 83, 86, 90, 94] },

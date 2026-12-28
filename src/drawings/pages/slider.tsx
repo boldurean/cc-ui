@@ -1,7 +1,6 @@
 import { across, hidden, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
 import { Label, Quiet, Tap } from '@/drawings/ui';
 
-// Drag the thumb, read the value: the fill and the number follow it.
 const loop = 6.4;
 const track = { w: 280, h: 12, y: 40 };
 const thumb = { w: 20, h: 14 };

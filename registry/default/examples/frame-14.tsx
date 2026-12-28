@@ -20,7 +20,6 @@ const weeks = [
 const thisWeek = 51;
 const most = Math.max(...weeks.map(({ stock }) => stock));
 
-// Rem of the tallest bar. The others follow from zero, so twice the stock is twice the height.
 const tallest = 10.25;
 
 const spoken = weeks.map(({ week, stock }) => `${stock} in week ${week}`).join(', ');

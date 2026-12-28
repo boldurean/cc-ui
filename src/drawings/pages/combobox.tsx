@@ -2,7 +2,6 @@ import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react';
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Field, Icon, Lit, Quiet, Ring, Text, Typed } from '@/drawings/ui';
 
-// Only real items hold the value: text that matches nothing is dropped when the list closes.
 const loop = 8;
 const sites = ['Derby', 'Hatton', 'Leeds'];
 

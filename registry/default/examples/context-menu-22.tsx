@@ -45,7 +45,6 @@ const slots = ['12:30', '15:30', '16:30', '17:30'];
 
 const shortTime = (time: string) => time.replace(/^0/, '');
 
-// This scene is a phone on any screen, so the items keep their size for fingers.
 const touchItem = 'sm:min-h-8 sm:text-base';
 
 type ActionsProps = {
@@ -55,7 +54,6 @@ type ActionsProps = {
   onTurn: () => void;
 };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const VisitActions = ({ visit, onCall, onMove, onTurn }: ActionsProps) => (
   <>
     <ContextMenuLinkItem className={touchItem} href={`#route-${visit.id}`}>
@@ -76,7 +74,6 @@ const VisitActions = ({ visit, onCall, onMove, onTurn }: ActionsProps) => (
   </>
 );
 
-// The same actions for people who don't know that they can press and hold.
 const MoreButton = (props: ActionsProps) => (
   <Menu>
     <MenuTrigger
@@ -129,7 +126,6 @@ const VisitRow = (props: ActionsProps) => {
 
 type MoveFormProps = { taken: string[]; onMove: (time: string) => void };
 
-// The free times stay as they were when the dialog opened, so the list is still while it closes.
 const MoveForm = ({ taken, onMove }: MoveFormProps) => {
   const [free] = useState(() => slots.filter((slot) => !taken.includes(slot)));
   const [time, setTime] = useState(free.at(0) ?? '');

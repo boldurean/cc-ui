@@ -18,7 +18,6 @@ const problemOf = (password: string) => {
 
 const followsRule = (password: string) => problemOf(password) === null;
 
-// The first level that fits counts, so the best one comes first.
 const levels = [
   {
     word: 'Strong',

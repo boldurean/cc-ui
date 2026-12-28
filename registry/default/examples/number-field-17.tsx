@@ -37,7 +37,6 @@ const picks: Pick[] = [
   { task: 9, name: 'Rail kit, 1U', code: 'RK-300', shelf: 'D2', needed: 6 },
 ];
 
-// Skip is there for an empty shelf, so a pick has at least one piece.
 const fewest = 1;
 
 const pickAfter = ({ task }: Pick) => picks.find((pick) => pick.task === task + 1) ?? firstPick;
@@ -61,7 +60,6 @@ const bigButton =
 
 type CountProps = { pick: Pick; count: number | null; onChange: (count: number | null) => void };
 
-// The group gives up its own edge, because each big button has one.
 const BigCount = ({ pick: { name, needed }, count, onChange }: CountProps) => (
   <NumberField
     locale="en"

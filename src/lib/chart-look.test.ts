@@ -8,8 +8,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Our look finds the parts of a chart by the names TanStack Charts gives them. These names are not
-// a promise of theirs. When a new version renames one, a test here fails before anybody sees it.
 const source = readFileSync('registry/default/ui/charts.tsx', 'utf8');
 const packageFile = (name: string) =>
   readFileSync(`node_modules/@tanstack/charts/dist/${name}.js`, 'utf8');

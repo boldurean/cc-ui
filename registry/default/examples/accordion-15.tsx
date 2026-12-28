@@ -67,7 +67,6 @@ const Fan = ({ still }: { still: boolean }) => {
   );
 };
 
-// The words below the drawing say the same, so it stays silent.
 const Fans = () => (
   <div className="flex justify-center rounded-lg bg-muted/72 px-4 py-8">
     <svg aria-hidden="true" className="h-auto w-full max-w-56" fill="none" viewBox="0 0 224 48">

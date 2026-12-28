@@ -18,7 +18,6 @@ const columns = column.columns([
   column.accessor('total', { header: 'Total' }),
 ]);
 
-// Draws the table once, and gives back the HTML and the table itself.
 const draw = (options: Options = {}) => {
   const found: { table?: DataTableInstance<Order> } = {};
   const Orders = () => {

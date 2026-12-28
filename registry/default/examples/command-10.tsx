@@ -229,7 +229,6 @@ export function Command10() {
     void navigator.clipboard.writeText(shown.serial);
     setCopied(shown.serial);
   };
-  // Letters that are selected in the field are copied as usual.
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { selectionStart, selectionEnd } = event.currentTarget;
     const isCopy = (event.metaKey || event.ctrlKey) && event.key === 'c';

@@ -47,7 +47,6 @@ const roles = [
 
 const looksLikeEmail = (text: string) => /^\S+@\S+\.\S+$/.test(text);
 
-// A whole email that is not in the list yet becomes a choice of its own, so Enter takes it.
 const choicesFor = (typed: string, emails: string[]) => {
   const known = [...new Set([...colleagues, ...emails])];
   return looksLikeEmail(typed) && !known.includes(typed) ? [...known, typed] : known;
@@ -60,7 +59,6 @@ type EmailsFieldProps = { emails: string[]; onChange: (emails: string[]) => void
 const EmailsField = ({ emails, onChange }: EmailsFieldProps) => {
   const [typed, setTyped] = useState('');
 
-  // Enter on half an email would send the form too early.
   const keepForm = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter' && typed !== '') event.preventDefault();
   };
@@ -169,7 +167,6 @@ export function Form6() {
   return (
     <Form className="flex w-full max-w-82 flex-col gap-5" onSubmit={send}>
       <p className="font-bold font-heading text-xl leading-6">Invite people</p>
-      {/* With a new key the field starts empty and does not complain about it. */}
       <EmailsField emails={emails} key={round} onChange={setEmails} />
       <SiteField onChange={setSite} site={site} />
       <RoleField />

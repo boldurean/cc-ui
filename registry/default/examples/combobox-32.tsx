@@ -73,7 +73,6 @@ const newest: Ticket[] = [
   },
 ];
 
-// The states a ticket goes through, and how many of the older tickets stand in each.
 const olderIn = {
   New: 4,
   Planned: 5,
@@ -109,7 +108,6 @@ const people = ['Michael Lever', 'Tim Collins', 'Anthony Quane', 'Anton Klymko']
 const withoutPerson = ['New', 'Late'];
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
 
-// The step of 97 mixes the states, so the list does not run through them one by one.
 const older = olderStates.map((_, position): Ticket => {
   const state = olderStates.at((position * 97) % olderStates.length) ?? 'Done';
   return {
@@ -131,7 +129,6 @@ const shownOf = (shown: number, found: number) => {
   return shown < found ? `The newest ${shown} of ${found}` : `${found} shown`;
 };
 
-// The chips stay on one line and scroll inside the field, so the table below never moves.
 const PickedStates = ({ picked }: { picked: string[] }) => {
   const line = useRef<HTMLDivElement>(null);
   const newest = picked.at(-1);
@@ -208,7 +205,6 @@ const TicketRow = ({ ticket: { id, title, state, who, when } }: { ticket: Ticket
   </TableRow>
 );
 
-// The title gets all the room that is left. The others take what their longest word needs.
 const Columns = () => (
   <colgroup>
     <col className="w-22 @max-lg:hidden" />

@@ -107,7 +107,6 @@ const FirstLines = ({ active }: { active: Look[] }) => {
 };
 
 export function Separator2() {
-  // Every change adds a step, so undo only has to drop the last one.
   const [steps, setSteps] = useState<Look[][]>([[], ['bold']]);
   const active = steps.at(-1) ?? [];
 

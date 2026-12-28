@@ -93,7 +93,6 @@ export function Slider27() {
       </CardHeader>
       <CardPanel className="flex gap-2">
         <BandLabels high={high} low={low} />
-        {/* Taller than the chart by one thumb, so the middle of a thumb meets its line. */}
         <Slider
           className="h-33 shrink-0 sm:h-32 **:data-[slot=slider-control]:min-h-0!"
           getAriaLabel={(index) => (index === 0 ? 'Lowest temperature' : 'Highest temperature')}

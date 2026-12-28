@@ -13,7 +13,6 @@ import {
 } from '@/registry/default/ui/autocomplete';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 
-// Limit results demo
 const limit = 7;
 type SimpleTag = { id: string; value: string };
 const manyTags: SimpleTag[] = [

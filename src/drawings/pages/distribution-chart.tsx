@@ -1,7 +1,6 @@
 import { makeDrawing, type Stop } from '@/drawings/kit';
 import { Quiet, Rule } from '@/drawings/ui';
 
-// Every ticket drops into the column of its time. The heap shows what is usual.
 const loop = 9;
 const floor = 128;
 const size = 18;
@@ -24,7 +23,6 @@ const tickets = columns.flatMap(({ minutes, count, x }) =>
   }))
 );
 
-// From the bottom up, and within a row from here and there.
 const order = tickets
   .map(({ name, place, x }) => ({ name, turn: place * 1000 + ((x * 7) % 41) }))
   .toSorted((a, b) => a.turn - b.turn)

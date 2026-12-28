@@ -20,7 +20,6 @@ const facts = [
   { name: 'Floor', value: '3' },
 ];
 
-// The picture takes the place of the icon, so the grid of the alert needs its first column back.
 const Note = () => (
   <Alert className="grid-cols-[auto_1fr] gap-x-3 px-4" role="note">
     <Avatar aria-hidden="true" className="row-span-2 [--avatar-size:--spacing(7)]">

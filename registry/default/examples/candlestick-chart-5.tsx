@@ -8,7 +8,6 @@ import { Chart } from '@/registry/default/ui/charts';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
 const floor = 720;
-// The first, the highest, the lowest and the last price of each day, and how many were sold.
 const days = [
   [1010, 1010, 1001, 1001, 32],
   [1001, 1004, 971, 980, 57],
@@ -44,7 +43,6 @@ const days = [
 }));
 const saved = (days.at(0)?.first ?? 0) - (days.at(-1)?.last ?? 0);
 
-// A price that went up is a hollow box, so nobody has to tell green from orange.
 const rises = ({ first, last }: (typeof days)[number]) => last >= first;
 const colorOf = (price: (typeof days)[number]) =>
   rises(price) ? 'var(--chart-teal)' : 'var(--chart-orange)';
@@ -52,7 +50,6 @@ const euros = (price: number) => `€${price.toLocaleString('en')}`;
 
 const definition = defineChart({
   marks: [
-    // The gray bars stand on the floor of the same chart. They show a shape, the tooltip the number.
     decorative(
       barY(days, {
         x: 'day',

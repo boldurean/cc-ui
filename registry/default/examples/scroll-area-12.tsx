@@ -39,7 +39,6 @@ const events = [
   { at: '8:00', title: 'Day plan started', note: 'Rules for work hours' },
 ];
 
-// These come in one by one while people look, the next one first.
 const coming = [
   { at: '11:31', title: 'Backup from Leeds passed', note: 'By rule 14' },
   { at: '11:33', title: 'Port 9 is up', note: 'Rack A8, 10 Gbit' },

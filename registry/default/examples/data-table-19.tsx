@@ -14,7 +14,6 @@ import {
 } from '@/registry/default/ui/data-table';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 
-// Last night's backup: one server after the other, seven minutes apart.
 const slow = ['SR-112', 'SR-118'];
 const failed = 'SR-121';
 

@@ -11,14 +11,11 @@ const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
 });
 
 const rows = primitiveRows(
-  // Every component file by name, such as dialog.tsx.
   Object.entries(uiSources).map(([path, code]) => ({ file: path.split('/').at(-1) ?? path, code }))
 );
 
 const nameClassName = 'font-mono text-[13px] text-foreground';
 
-// One row per component: the Base UI parts it exports, each linked to its Base UI page. Cells use
-// plain elements, so the Markdown version for agents can read them too.
 export const partRows: AttributeRow[] = rows
   .filter(({ primitives }) => primitives.length > 0)
   .map(({ item, primitives }) => ({
@@ -38,8 +35,6 @@ export const partRows: AttributeRow[] = rows
     )),
   }));
 
-// One row per shadcn name, by that name, since people look it up with it: the CC UI part it
-// stands for, and the file to import it from.
 export const aliasRows: AttributeRow[] = rows
   .flatMap(({ item, aliases }) => aliases.map((alias) => ({ ...alias, item })))
   .toSorted((a, b) => a.alias.localeCompare(b.alias))

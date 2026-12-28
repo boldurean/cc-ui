@@ -1,12 +1,7 @@
-// Runs inside the browser, on a page with examples. Puts the focus on every control in them, one after
-// the other, and finds the ones where people could not see it: no sign at all, a ring that a box
-// around the control cuts off, or one that lies under its neighbor.
-// The browser gets this one function as text, so everything it needs stands inside it.
 export const hiddenFocus = (selector = '[data-slot=preview]') => {
   const slack = 0.6;
   const focusable =
     'a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex], [contenteditable=true]';
-  // With tabindex -1 only a script gets there, unless the arrow keys lead to it.
   const byArrows = '[role=treeitem], [role=tab], [role=radio], [role=option], [role^=menuitem]';
   const signs = [
     'boxShadow',
@@ -33,7 +28,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
       .replace(/\s+/g, ' ')
       .slice(0, 32);
 
-  // Where a sign of focus may stand: the control, what is in it, and the few boxes right around it.
   const around = (control) => [
     ...above(control).slice(0, 5),
     ...[...control.querySelectorAll('*')].slice(0, 24),
@@ -48,7 +42,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
       parts.map((part) => ({ element, part, look: lookOf(element, part) }))
     );
 
-  // How far a ring reaches out of its box, in px. A soft shadow is no ring, and an inset one stays in.
   const reachOf = (element, part) => {
     const { boxShadow, outlineOffset, outlineStyle, outlineWidth } = styleOf(element, part);
     const outline =
@@ -64,7 +57,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
     return Math.max(0, outline, ...rings);
   };
 
-  // The boxes that cut off what sticks out of them, up to the page.
   const clippers = (element) => {
     const { position } = styleOf(element);
     if (position === 'fixed') return [];
@@ -76,7 +68,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
     });
   };
 
-  // Some boxes cut a few px outside their edge, so a ring at the edge stays whole.
   const spareOf = (box) => {
     const { clipPath, overflowClipMargin, overflowX } = styleOf(box);
     const [, inset = '0'] = clipPath.match(/^inset\((-?[\d.]+)px\)$/) ?? [];
@@ -96,7 +87,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
         right: outer.right - Number.parseFloat(borderRightWidth) + spare,
         top: outer.top + Number.parseFloat(borderTopWidth) - spare,
       };
-      // Scrolled out of view, all of it or a part: that is what a scrolling box is for.
       const isAway =
         ring.bottom <= edge.top ||
         ring.top >= edge.bottom ||
@@ -118,7 +108,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
     });
   };
 
-  // Which of two boxes is painted on top, by the first layer on the way down from their common box.
   const layerOf = (element, common) => {
     const path = above(element);
     const wayDown = path.slice(0, path.indexOf(common)).toReversed();
@@ -141,7 +130,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
   const isSolid = (element) =>
     !/rgba\(.*, 0(\.\d+)?\)|transparent|\/ 0/.test(styleOf(element).backgroundColor);
 
-  // On a touch screen a small button answers in a wider zone than it paints. Only the paint covers.
   const holds = (element, x, y) => {
     const { bottom, left, right, top } = element.getBoundingClientRect();
     return x >= left && x <= right && y >= top && y <= bottom;
@@ -149,7 +137,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
 
   const coveredBy = (element, reach) => {
     const { bottom, left, right, top } = element.getBoundingClientRect();
-    // Half a px inside the outer edge of the ring, so a neighbor that covers only a part counts too.
     const [x, y, out] = [(left + right) / 2, (top + bottom) / 2, Math.max(reach - 0.5, 0.5)];
     const spots = {
       bottom: [x, bottom + out],
@@ -179,7 +166,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
     const before = looks(near);
     control.focus({ focusVisible: true });
     const landed = control.ownerDocument.activeElement;
-    // A tree or a toolbar hands the focus on to one of its parts, which has its own turn.
     if (landed !== control) return [];
     const changed = looks(near).filter(({ look }, index) => {
       const old = before.at(index).look;
@@ -212,7 +198,6 @@ export const hiddenFocus = (selector = '[data-slot=preview]') => {
         control.closest('[inert]') === null &&
         (control.tabIndex >= 0 || control.matches(byArrows))
     );
-    // There and back, because on the way back a control can end up under a header that stays in place.
     const answersOf = (list) => list.flatMap((control) => answerFor(control, root));
     const there = answersOf(controls);
     const isNew = ({ fault, name }) =>

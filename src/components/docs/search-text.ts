@@ -12,13 +12,11 @@ export const plainText = (markdown: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-// The footer count. Empty before a search and when nothing matches, since the list says so itself.
 export const resultLabel = (count = 0) => {
   if (count === 0) return '';
   return count === 1 ? '1 result' : `${count} results`;
 };
 
-// One search hit, whatever Fumadocs grouped it in. Tables come back as rows, and each row is a hit.
 export type Hit = {
   id: string;
   url: string;

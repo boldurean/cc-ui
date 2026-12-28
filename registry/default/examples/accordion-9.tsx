@@ -82,7 +82,6 @@ const Face = ({ who }: { who: Initials }) => (
   </Avatar>
 );
 
-// The names are read out when the section opens, so the faces stay silent.
 const Faces = ({ members }: { members: Member[] }) => (
   <span
     aria-hidden="true"

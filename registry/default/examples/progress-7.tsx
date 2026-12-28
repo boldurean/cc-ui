@@ -7,7 +7,6 @@ import { Progress, ProgressIndicator, ProgressTrack } from '@/registry/default/u
 const total = 255;
 const left = 120;
 
-// Two of three stretches are done, and the road is the last one.
 const place = Math.round(((2 + (total - left) / total) / 3) * 100);
 
 const stops = [

@@ -115,7 +115,6 @@ export function InputGroup24() {
   const [step, setStep] = useState<Step>('looking');
   const [found, setFound] = useState(parts.slice(1, 3));
 
-  // The timer stands in for the server that knows the parts.
   useEffect(() => {
     if (step !== 'looking') return undefined;
     const timer = setTimeout(() => {
@@ -149,7 +148,6 @@ export function InputGroup24() {
         <ScanField code={code} onCode={type} onScan={scan} step={step} title={title} />
       </FramePanel>
       <FramePanel className="overflow-hidden p-0">
-        {/* Three rows high, so the frame keeps its size while parts come in. */}
         <ScrollArea className="h-39.5" scrollFade>
           <ul aria-busy={step === 'looking'} aria-label="Parts found">
             {step === 'looking' && <WaitingRow />}

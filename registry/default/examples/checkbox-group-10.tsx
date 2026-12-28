@@ -14,7 +14,6 @@ import {
 } from '@/registry/default/ui/frame';
 import { Label } from '@/registry/default/ui/label';
 
-// Hours are what each person works this week without this shift.
 const people = [
   {
     id: 'VB',

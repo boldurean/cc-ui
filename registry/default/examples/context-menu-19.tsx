@@ -58,7 +58,6 @@ type ActionsProps = {
   onMove: (step: Step) => void;
 };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const DeliveryActions = ({ delivery, onFlag, onMove }: ActionsProps) => (
   <>
     {steps
@@ -82,8 +81,6 @@ const DeliveryActions = ({ delivery, onFlag, onMove }: ActionsProps) => (
 
 type CardProps = ActionsProps & { isMoved: boolean };
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
-// A moved card is a new one in its column, so it takes the focus back.
 const MoreButton = ({ isMoved, ...props }: CardProps) => (
   <Menu>
     <MenuTrigger
@@ -152,7 +149,6 @@ const Column = ({ name, deliveries, movedId, onFlag, onMove }: ColumnProps) => (
       <FrameTitle>{name}</FrameTitle>
       <p className="text-muted-foreground text-sm tabular-nums">{deliveries.length}</p>
     </FrameHeader>
-    {/* Room for two cards, so a move from one column to the next changes no height. */}
     <ul aria-label={name} className="flex @lg:min-h-50 flex-col gap-1">
       {deliveries.map((delivery) => (
         <li key={delivery.id}>

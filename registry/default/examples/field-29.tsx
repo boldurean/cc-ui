@@ -57,7 +57,6 @@ const RoomField = ({ label, missing, value, state, onChange }: RoomFieldProps) =
         {marks[state]}
       </InputGroupAddon>
     </InputGroup>
-    {/* Sits in the gap under the field, so nothing moves when it comes. */}
     <FieldError className="absolute top-full mt-0.5">{missing}</FieldError>
   </Field>
 );

@@ -1,7 +1,6 @@
 import { makeDrawing, Measure, moves, pressed, shown } from '@/drawings/kit';
 import { Box, Label, Quiet, Tap } from '@/drawings/ui';
 
-// The thumb takes the place and the width of the chosen segment. The number under it follows.
 const loop = 9;
 const segments = [
   { key: 'day', label: 'Day', x: 2, w: 46, orders: '24', note: 'orders today' },

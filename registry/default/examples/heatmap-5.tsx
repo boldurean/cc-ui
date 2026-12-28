@@ -5,7 +5,6 @@ import { Badge } from '@/registry/default/ui/badge';
 import { Chart } from '@/registry/default/ui/charts';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 
-// Only the days on which something went wrong. All others were fine.
 const troubles = {
   Mail: { 6: 'Slow' },
   Files: { 13: 'Slow', 14: 'Down', 15: 'Slow' },

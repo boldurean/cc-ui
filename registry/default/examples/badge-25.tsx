@@ -14,7 +14,6 @@ import {
 } from '@/registry/default/ui/frame';
 import { Label } from '@/registry/default/ui/label';
 
-// The chart shows four months of 25% each. Today, 15 December, sits at 36.67%.
 const months = [
   { name: 'Nov', line: 'left-0', label: 'left-[2%]' },
   { name: 'Dec', line: 'left-1/4', label: 'left-[27%]' },
@@ -71,7 +70,6 @@ const devices = [
 
 type Device = (typeof devices)[number];
 
-// One label per number of devices that are picked, from none to all four.
 const actions = ['Renew', 'Renew 1 device', 'Renew both', 'Renew 3 devices', 'Renew all 4'];
 
 const chartSize = 'relative w-75 min-w-0 shrink @max-xl:hidden';

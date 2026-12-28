@@ -23,13 +23,11 @@ import {
   TableRow,
 } from '@/registry/default/ui/table';
 
-// A part without a code is one that people wrote in their own words. It has no price yet.
 type Part = { name: string; code?: string; stock?: number; price?: number };
 type Line = Part & { qty: number };
 
 const most = 5;
 
-// The parts that people order most often come first.
 const usualParts: Part[] = [
   { name: 'Patch cable, 3 m', code: 'PC-204', stock: 340, price: 4 },
   { name: 'Patch cable, 1 m', code: 'PC-201', stock: 60, price: 2 },
@@ -77,7 +75,6 @@ const partsFor = (text: string) =>
 const money = (amount: number, digits = 2) =>
   `€${amount.toLocaleString('en', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 
-// A part that is on the order already gets one more. Anything else becomes a new line.
 const withPart = (lines: Line[], name: string): Line[] => {
   if (lines.some((line) => line.name === name)) {
     return lines.map((line) => (line.name === name ? { ...line, qty: line.qty + 1 } : line));
@@ -132,7 +129,6 @@ const PartField = ({ onAdd }: { onAdd: (name: string) => void }) => {
       items={found.length > 0 ? found : [{ name: query }]}
       itemToStringValue={({ name }: Part) => name}
       limit={most}
-      // A picked part moves to the order, and the field is empty for the next one.
       onValueChange={(next, { reason }) => {
         const isPicked = reason === 'item-press';
         setText(isPicked ? '' : next);
@@ -216,7 +212,6 @@ const Sums = ({ lines, digits }: { lines: Line[]; digits: number }) => {
 export function Autocomplete28() {
   const [lines, setLines] = useState(firstLines);
   const isOpenPrice = lines.some(({ price }) => price === undefined);
-  // Cents show in every row or in none, so the numbers line up.
   const digits = lines.every(({ price = 0 }) => Number.isInteger(price)) ? 0 : 2;
 
   return (

@@ -1,8 +1,6 @@
 import type { TOCItemType } from 'fumadocs-core/toc';
 import { isValidElement, type ReactNode } from 'react';
 
-// A component page has two halves, like Apple's guidelines and reference in one page:
-// guidelines up to Installation, the developer part up to Resources, then the closing links.
 export type TocGroup = { label?: string; items: readonly TOCItemType[] };
 
 const startsAt = (toc: readonly TOCItemType[], hash: string) =>
@@ -22,10 +20,6 @@ export const groupToc = (toc: readonly TOCItemType[]): readonly TocGroup[] => {
   ].filter(({ items }) => items.length > 0);
 };
 
-// Under API reference every part repeats the component's name: AlertDialogTrigger,
-// AlertDialogPopup. The contents drop that prefix, as Base UI's do, so the parts read Trigger,
-// Popup, and a heading for three parts fits on a line. The first part, the root, keeps its name.
-// MDX hands headings over as elements, so the plain text is read out of them first.
 export const textOf = (node: ReactNode): string => {
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(textOf).join('');

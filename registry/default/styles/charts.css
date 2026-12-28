@@ -1,5 +1,3 @@
-/* The colors of charts. The CLI writes them into the app's CSS file with the charts, so changing
-   one there changes it in every chart. */
 :root {
   --chart-petrol: #104e64;
   --chart-orange: #f54900;

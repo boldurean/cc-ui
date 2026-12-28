@@ -43,7 +43,6 @@ const find = (query: string) =>
     `${label} ${note}`.toLowerCase().includes(query.toLowerCase())
   );
 
-// Four matches are as tall as the list people start with.
 const toGroups = (recent: Entry[], query: string): Group[] =>
   (query === ''
     ? [
@@ -85,7 +84,6 @@ export function Command11() {
     setRecent([entry, ...recent.filter((other) => other !== entry)].slice(0, 2));
     setOpened(entry.label);
   };
-  // The button goes away with its group, so the focus moves to the field.
   const clear = () => {
     setRecent([]);
     field.current?.focus();

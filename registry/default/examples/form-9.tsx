@@ -68,14 +68,12 @@ const isWeekend = (date: Date) => date.getDay() % 6 === 0;
 
 const pieceCount = (count: number) => `${count} ${count === 1 ? 'piece' : 'pieces'}`;
 
-// Taking the place from the other side swaps the two, so a move never ends where it starts.
 const withPlace = (move: Move, side: 'from' | 'to', place: Place): Move => {
   const other = side === 'from' ? 'to' : 'from';
   const kept = move[other] === place ? move[side] : move[other];
   return { ...move, [side]: place, [other]: kept };
 };
 
-// Nobody can move more than there is.
 const piecesOf = ({ part, from, pieces }: Move) =>
   pieces === null ? null : Math.min(pieces, parts[part].stock[from]);
 

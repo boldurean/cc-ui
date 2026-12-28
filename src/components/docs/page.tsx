@@ -40,7 +40,6 @@ const CopyPage = ({ markdownUrl }: { markdownUrl: string }) => {
   );
 };
 
-// Opens the bug form in the public feedback repo with this page already filled in.
 const reportUrl = (pageUrl: string) =>
   `${githubRepo}/issues/new?${new URLSearchParams({ template: 'bug.yml', page: absoluteUrl(pageUrl) })}`;
 
@@ -55,7 +54,6 @@ const ReportIssue = ({ pageUrl }: { pageUrl: string }) => (
       </a>
     )}
   >
-    {/* On a phone the words would leave no room for the page's name. */}
     <BugIcon className="sm:hidden" />
     <span className="max-sm:sr-only">Report an issue</span>
   </Button>
@@ -72,7 +70,6 @@ export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
         <BreadcrumbList className="flex-nowrap">
           {section ? (
             <>
-              {/* A phone has room for the page's name only. */}
               <BreadcrumbItem className="shrink-0 max-sm:hidden">{section}</BreadcrumbItem>
               <BreadcrumbSeparator className="max-sm:hidden" />
             </>
@@ -90,7 +87,6 @@ export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
   </div>
 );
 
-/** The one reading column: article (740) + gap (48) + contents (180), centered on wide screens. */
 export const pageColumn = 'mx-auto w-full max-w-242';
 
 const Art = ({ slug }: { slug: string }) => {
@@ -124,7 +120,6 @@ const HeroWords = ({ title, description }: Omit<HeroProps, 'slug'>) => (
   </>
 );
 
-/** The header of a page that is a tool: only the words, so the tool itself starts high up. */
 export const ToolHero = (words: Omit<HeroProps, 'slug'>) => (
   <header className="px-3 pt-6 lg:pt-10 lg:pr-8 lg:pl-10">
     <div className={cn(pageColumn, 'flex flex-col gap-3')}>
@@ -133,16 +128,12 @@ export const ToolHero = (words: Omit<HeroProps, 'slug'>) => (
   </header>
 );
 
-/** The header sits on the page itself: the name in ink, and the component drawn beside it in its
- *  own colors (owner, 15 December 2026, Paper boards "Docs header · A Color in the drawing"). */
 export const Hero = ({ slug, title, description }: HeroProps) => (
   <header className="px-3 pt-4 lg:flex lg:min-h-64 lg:items-center lg:pr-8 lg:pl-10">
     <div className={cn(pageColumn, 'flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12')}>
-      {/* In a narrow window the drawing gives way first, so a long title keeps its words whole. */}
       <div className="flex flex-1 flex-col gap-3 lg:min-w-80 [&>p]:max-w-md">
         <HeroWords title={title} description={description} />
       </div>
-      {/* The small drawing also stands in wherever the large one would shrink past reading. */}
       <div className="@container flex w-full max-w-[480px] lg:min-w-0 lg:justify-end">
         <Art slug={slug} />
       </div>
@@ -156,7 +147,6 @@ const View = ({ to, current, children }: ViewProps) => (
   <Link
     to="/docs/$"
     params={{ _splat: to }}
-    // The header stays the same on both, so the page must not jump to its top.
     resetScroll={false}
     activeOptions={{ exact: true }}
     aria-current={current ? 'page' : undefined}
@@ -168,7 +158,6 @@ const View = ({ to, current, children }: ViewProps) => (
 
 type ViewsProps = { component: string; title: string; scenes: number; inScenes: boolean };
 
-/** A component has two pages under one header: how to use it, and where it is at work. */
 export const Views = ({ component, title, scenes, inScenes }: ViewsProps) => (
   <div className="px-3 pt-6 lg:pr-8 lg:pl-10">
     <nav aria-label={title} className={cn(pageColumn, 'flex gap-6 border-b')}>
@@ -203,8 +192,6 @@ const TocGroupView = ({ label, items }: TocGroup) => (
 
 const stuckAt = 24;
 
-// At the top of a page the contents start under the title, not at the top of the window. The list
-// takes only the room that is left below that point, so its last link is never under the edge.
 const useStartOf = (nav: RefObject<HTMLElement | null>) => {
   useEffect(() => {
     const element = nav.current;
@@ -214,7 +201,6 @@ const useStartOf = (nav: RefObject<HTMLElement | null>) => {
       const top = Math.max(stuckAt, Math.round(element.getBoundingClientRect().top));
       element.style.setProperty('--contents-top', `${top}px`);
     };
-    // The page grows when its drawing or a part of it arrives late, and that moves the contents too.
     const page = new ResizeObserver(measure);
 
     page.observe(document.body);
@@ -226,8 +212,6 @@ const useStartOf = (nav: RefObject<HTMLElement | null>) => {
   }, [nav]);
 };
 
-// The list scrolls on its own and keeps the section people read in view. It hides its scrollbar, as
-// the sidebar does, and fades at the edges instead.
 export const Toc = ({ toc }: { toc: TOCItemType[] }) => {
   const list = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLElement>(null);

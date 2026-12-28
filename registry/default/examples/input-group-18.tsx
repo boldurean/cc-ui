@@ -21,7 +21,6 @@ export function InputGroup18() {
   const price = readPrice(text);
   const wrong = checked && price === null;
 
-  // A price turns red only after people leave the box, and back as soon as it is right.
   const type = (next: string) => {
     setText(next);
     setChecked(checked && readPrice(next) === null);

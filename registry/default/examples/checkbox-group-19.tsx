@@ -37,7 +37,6 @@ const late = [
   { id: 48212, name: 'Rack server, 2U', supplier: 'Hartmann', note: '1 day late', total: 5800 },
 ].map((order) => ({ ...order, state: 'Late' }));
 
-// The other orders are made from a few kinds, so every count has its orders.
 const others = [
   { state: 'Waits for you', count: 6, firstId: 48227, notes: ['Sent today', 'Sent 14 Dec'] },
   {
@@ -70,7 +69,6 @@ type Field = keyof Filters;
 
 const noFilters: Filters = { state: [], supplier: [] };
 
-// Nothing picked in a list means that the list does not matter.
 const find = (filters: Filters) =>
   orders.filter(
     ({ state, supplier }) =>
@@ -86,7 +84,6 @@ type FilterListProps = {
   onChange: (filters: Filters) => void;
 };
 
-// A count says how many orders a tick would show, so its own list is left out.
 const FilterList = ({ title, field, names, filters, onChange }: FilterListProps) => {
   const found = find({ ...filters, [field]: [] });
 
@@ -153,7 +150,6 @@ const Result = ({ filters, onClear }: ResultProps) => {
         </Button>
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
-        {/* Three rows high, so the sum stays in place. A new filter starts at the top again. */}
         <ScrollArea
           className="h-54"
           key={[...filters.state, ...filters.supplier].join(', ')}

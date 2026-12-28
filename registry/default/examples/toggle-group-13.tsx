@@ -31,7 +31,6 @@ type PinProps = {
   label?: string;
 };
 
-// Places on the drawing, in percent from the left and from the top.
 const pins: PinProps[] = [
   { layer: 'sites', name: 'Leeds', left: 70.5, top: 22, label: 'start-full ms-1.5' },
   { layer: 'sites', name: 'Bristol', left: 46, top: 70, label: 'start-full -top-1.5 ms-1.5' },

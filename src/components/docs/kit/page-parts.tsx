@@ -1,7 +1,5 @@
 import { late } from '@/lib/late';
 
-// Parts that only a few pages show, so the other pages do not carry them. A page names its parts in
-// partsOf, and then they are there before it shows.
 const loadScenes = () => import('@/components/docs/scenes');
 export const Scenes = late(async () => (await loadScenes()).Scenes);
 export const Task = late(async () => (await loadScenes()).Task);
@@ -56,7 +54,6 @@ const partsOf: Partial<Record<string, readonly Part[]>> = {
 };
 const sceneParts = [Scenes, Task, Scene];
 
-/** Gets the parts of a page ready, so none of them pops in later. */
 export const preloadParts = (page: string) =>
   Promise.all(
     [...(partsOf[page] ?? []), ...(page.startsWith('scenes/') ? sceneParts : [])].map(({ ready }) =>

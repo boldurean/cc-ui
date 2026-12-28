@@ -110,7 +110,6 @@ const PageTools = ({ value, onChange }: StepProps) => (
   </ToolbarGroup>
 );
 
-// The step before and after the zoom, or the zoom itself at both ends.
 const zoomOut = (value: number) => zoomSteps.findLast((step) => step < value) ?? value;
 const zoomIn = (value: number) => zoomSteps.find((step) => step > value) ?? value;
 
@@ -135,7 +134,6 @@ const ZoomTools = ({ value, onChange }: StepProps) => (
   </ToolbarGroup>
 );
 
-// The tools that leave the bar on a narrow card wait here.
 const MoreMenu = ({ value, onChange }: StepProps) => (
   <Menu>
     <Tool
@@ -237,7 +235,6 @@ export function Toolbar9() {
           <MoreMenu onChange={setZoom} value={zoom} />
         </Toolbar>
       </TooltipProvider>
-      {/* A new page starts at its top, so the scroll position goes with the old one. */}
       <ScrollArea className="flex-1" clampContentMinWidth={false} key={number}>
         <div className="py-4">{page && <Sheet page={page} zoom={zoom} />}</div>
       </ScrollArea>

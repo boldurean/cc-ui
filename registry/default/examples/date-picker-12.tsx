@@ -30,7 +30,6 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', {
 const addDays = (day: Date, days: number) =>
   new Date(day.getFullYear(), day.getMonth(), day.getDate() + days);
 
-// Rounded, because a day is an hour shorter or longer when the clocks change.
 const nightsIn = ({ from, to }: Stay) => Math.round((to.getTime() - from.getTime()) / 86_400_000);
 
 type StayFieldProps = {
@@ -82,7 +81,6 @@ const StayField = ({ id, label, day, firstDay, stay, onPick }: StayFieldProps) =
             disabled={{ before: firstDay }}
             mode="range"
             modifiers={{ start: stay.from }}
-            // The first day can't be the last one too. It is off there and still looks picked.
             modifiersClassNames={{
               start: '*:text-primary-foreground! *:no-underline! *:opacity-100!',
             }}
@@ -131,7 +129,6 @@ export function DatePicker12() {
   });
   const { from, to } = stay;
   const nights = nightsIn(stay);
-  // A start after the end moves the end along, and the stay keeps its nights.
   const arrive = (day: Date) => setStay({ from: day, to: day < to ? to : addDays(day, nights) });
 
   return (

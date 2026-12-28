@@ -27,8 +27,6 @@ const parts: Part[] = [
 
 type Match = { indices: number[]; position: number };
 
-// Every typed letter must appear in the text, in order, with anything in between.
-// So "dck" finds "USB-C dock" and "mntr" finds "Monitor".
 const matchLetters = (text: string, query: string): Match =>
   [...query.toLowerCase().replaceAll(' ', '')].reduce<Match>(
     (match, letter) => {
@@ -55,7 +53,6 @@ const toSegments = (text: string, indices: number[]) =>
       : [...segments, { matched, start: position, text: letter }];
   }, []);
 
-// Bolds the letters that matched, so people see why a result is in the list.
 const Highlight = ({ query, text }: { query: string; text: string }) =>
   toSegments(text, matchLetters(text, query).indices).map(({ matched, start, text: part }) =>
     matched ? (

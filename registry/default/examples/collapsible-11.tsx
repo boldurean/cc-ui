@@ -148,7 +148,6 @@ export function Collapsible11() {
           <Field className="relative" name="name">
             <FieldLabel>Name</FieldLabel>
             <Input defaultValue="B5" required />
-            {/* It stands in the gap below the field, so the form keeps its height. */}
             <FieldError className="absolute top-full mt-0.5">Give the rack a name</FieldError>
           </Field>
           <SizeField />

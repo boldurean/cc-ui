@@ -7,7 +7,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/registry/default/ui/empty';
 
-// The box is as tall as the chart would be, so nothing jumps when the first ticket comes.
 export function MultipleCharts3() {
   return (
     <Card className="w-full max-w-82">

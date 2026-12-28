@@ -63,7 +63,6 @@ const laterNotes: Note[] = [
   },
 ];
 
-// One bar for each line of the note. On a small phone the words need one line more.
 const extraLine = '@2xs:hidden';
 const bars = [
   {
@@ -157,7 +156,6 @@ const NoteForm = ({ onSend }: { onSend: (text: string) => void }) => {
 };
 
 export function Skeleton11() {
-  // The bars stay until the first press, so there is time to look at them.
   const [step, setStep] = useState<Step>('held');
   const [sent, setSent] = useState<Note[]>([]);
   const viewport = useRef<HTMLDivElement>(null);
@@ -169,7 +167,6 @@ export function Skeleton11() {
     return () => window.clearTimeout(answer);
   }, [step]);
 
-  // A new note comes into view at the end of the list.
   useEffect(() => {
     if (sent.length === 0) return;
     viewport.current?.scrollTo({ top: viewport.current.scrollHeight });

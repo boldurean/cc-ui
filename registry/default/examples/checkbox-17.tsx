@@ -81,7 +81,6 @@ export function Checkbox17() {
 
   const settle = (answer: Answer) => {
     setAnswers([...answers, ...Array.from({ length: many ? left : 1 }, () => answer)]);
-    // The other button goes after the last answer, so the focus moves to the one that stays.
     if (many || left === 1) main.current?.focus();
   };
 

@@ -22,7 +22,6 @@ const tim = {
   color: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
 };
 
-// The ticket came in at 14:10, and each level gives the desk its own time to answer.
 const levels = {
   low: { name: 'Low', tone: 'secondary', answer: 'Tomorrow, 14:10', told: null, look: '' },
   normal: { name: 'Normal', tone: 'info', answer: '18:10, in 4 hours', told: null, look: '' },
@@ -52,7 +51,6 @@ const Urgency = ({ level, onChange }: UrgencyProps) => (
   <ToggleGroup
     aria-label="Urgency"
     className="w-full"
-    // A ticket is never without a level, so a second press on the same one changes nothing.
     onValueChange={([next], details) => (next ? onChange(next as Level) : details.cancel())}
     value={[level]}
     variant="outline"

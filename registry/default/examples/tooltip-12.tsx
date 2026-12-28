@@ -21,7 +21,6 @@ const states = {
 type Device = { code: string; name: string; note: string; state: keyof typeof states };
 type Slot = { units: number[]; device?: Device };
 
-// From the top of the rack to the bottom, each with the units it takes.
 const slots: Slot[] = [
   {
     units: [8],
@@ -43,7 +42,6 @@ const slots: Slot[] = [
   },
 ];
 
-// A touch screen opens no tooltip, so the states that matter stand below the rack in words.
 const troubles = slots
   .flatMap(({ device }) => (device === undefined || device.state === 'fine' ? [] : [device]))
   .map(({ code, state }) => `${code} is ${states[state].word.toLowerCase()}`)

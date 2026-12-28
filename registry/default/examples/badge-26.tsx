@@ -28,7 +28,6 @@ const ports: Port[] = [
 
 const changeOf = (port: number) => ports.find((row) => row.port === port)?.change;
 
-// 48 ports in four blocks of twelve. The odd ones are on top, the even ones below.
 const blocks = [0, 12, 24, 36].map((start) => ({
   start,
   odd: [1, 3, 5, 7, 9, 11].map((step) => start + step),
@@ -110,7 +109,6 @@ export function Badge26() {
           {answer === null ? '3 changes' : answers[answer].result}
         </p>
         <div className="flex gap-2 @max-xs:*:flex-1">
-          {/* The button that was pressed stays and turns into Undo, so it keeps the focus. */}
           {shown.map((id) => (
             <Button
               key={id}

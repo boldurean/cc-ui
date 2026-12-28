@@ -122,13 +122,11 @@ export function Spinner9() {
     return () => window.clearTimeout(tick);
   }, [seconds]);
 
-  // An answer is only true for the values it was tested with.
   const change = (part: Partial<Connection>) => {
     setDraft({ ...draft, ...part });
     setSeconds(null);
   };
 
-  // With a field left empty there is nothing to test, so the form shows which one it is.
   const test = ({ currentTarget }: MouseEvent<HTMLButtonElement>) => {
     if (draft.address === '' || draft.port === '') {
       currentTarget.form?.requestSubmit();

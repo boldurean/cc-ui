@@ -1,6 +1,3 @@
-/* CC UI theme. Values come from the Paper file "CC UI", page "Tokens". */
-
-/* Dark mode follows a .dark class on a parent, as shadcn and Fumadocs set it. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -52,7 +49,6 @@
   --color-scarlet-900: #5c000a;
   --color-scarlet-950: #3a0104;
 
-  /* 300 exists for dark mode only: red text on dark surfaces, 6.5:1 on the card. */
   --color-danger-300: #f47b74;
   --color-danger-400: #e5493e;
   --color-danger-500: #dc3a2f;
@@ -119,7 +115,6 @@
   --color-gray-900: #2a2a2b;
   --color-gray-950: #151618;
 
-  /* One headline swatch per color, each equal to one step of its scale. */
   --color-cobalt: var(--color-cobalt-800);
   --color-azure: var(--color-azure-400);
   --color-navy: var(--color-navy-950);
@@ -180,20 +175,8 @@
 }
 
 :root {
-  /* Native scrollbars, form controls and autofill follow the theme. */
   color-scheme: light;
-  /* One base radius. The ladder below derives from it, as in shadcn: 6 8 10 14 18 22 26. */
   --radius: 10px;
-  /*
-   * Light theme (owner, 10 December 2026, Paper R11 · A):
-   * - Text is gray-900. Quieter text gray-700.
-   * - Cobalt is the one accent: the main button, and what is chosen, such as a ticked box
-   *   or the active tab (owner, 10 December 2026).
-   * - Every neutral is one of our grays, and transparent edges and fills mix gray-950.
-   * Status colors are Tailwind's, except destructive: our danger red, picked on
-   * 9 December 2026, keeps white labels above 4.5:1 (Tailwind's red-500 gives 3.8:1).
-   * Focus stays Azure (owner, 10 December 2026).
-   */
   --background: #ffffff;
   --foreground: var(--color-gray-900);
   --muted: color-mix(in srgb, var(--color-gray-950) 4%, transparent);
@@ -214,16 +197,12 @@
   --info: var(--color-blue-500);
   --info-foreground: var(--color-blue-700);
   --loader: var(--color-cobalt-600);
-  /* Cards are a gray surface, so white fields and outline buttons stand on them as plates
-     (owner, 10 December 2026, Paper Theme · R8 · B). Popovers stay white. */
   --card: color-mix(in srgb, var(--color-gray-950) 4%, var(--color-white));
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
   --accent: color-mix(in srgb, var(--color-gray-950) 4%, transparent);
   --accent-foreground: var(--foreground);
-  /* Sidebar: its ground is gray-950 at 4% on white (neutral, never cool), its edges and
-     fills gray-950. */
   --sidebar: color-mix(in srgb, var(--color-gray-950) 4%, var(--color-white));
   --sidebar-foreground: var(--muted-foreground);
   --sidebar-primary: var(--primary);
@@ -234,13 +213,6 @@
   --sidebar-ring: var(--ring);
 }
 
-/*
- * Dark mode, A · Graphite (owner, 10 December 2026, Paper board "Theme · R7 · Dark").
- * - Our grays: the ground is gray-950, ink gray-50.
- * - Navy is the label on the light main button.
- * Two choices for contrast: muted text is gray-500 (5.1:1 on the card) and the destructive fill
- * stays danger-500, since a lightened red gives a white label only 3.9:1.
- */
 .dark {
   color-scheme: dark;
   --background: var(--color-gray-950);
@@ -269,11 +241,9 @@
   --info: var(--color-blue-500);
   --info-foreground: var(--color-blue-400);
   --loader: var(--color-cobalt-400);
-  /* Sidebar one step below the page. */
   --sidebar: color-mix(in srgb, var(--color-gray-950) 80%, var(--color-black));
   --sidebar-foreground: color-mix(in srgb, var(--foreground) 64%, var(--sidebar));
   --sidebar-accent: color-mix(in srgb, var(--color-white) 4%, transparent);
-  /* Written again here, so a dark part of a light page gets light ink too. */
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -326,7 +296,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* The sidebar curve: fast out, long gentle stop. */
   --ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
   --animate-skeleton: skeleton 2s -1s infinite linear;
   --animate-caret-blink: caret-blink 1s ease-out infinite;
@@ -336,7 +305,6 @@
   --animate-toast-error-even: toast-error-even 0.28s cubic-bezier(0.5, 1, 0.89, 1);
 }
 
-/* Components draw a bare `border` and expect it in the border role. */
 @layer base {
   *,
   ::after,

@@ -5,7 +5,6 @@ import { scalePoint } from '@tanstack/charts/scales/point';
 import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Half of all tickets lie between low and high, nine of ten between fast and slow.
 const waiting = [
   { month: 'Jul', fast: 2, low: 6, middle: 11, high: 19, slow: 38 },
   { month: 'Aug', fast: 2, low: 7, middle: 13, high: 22, slow: 43 },

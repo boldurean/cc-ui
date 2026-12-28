@@ -1,6 +1,3 @@
-// Runs inside the browser, on a page with the scenes of a component, at the width the window has.
-// Finds words and controls that stick out of the card they belong to, or that are cut off.
-// The browser gets this one function as text, so everything it needs stands inside it.
 export const brokenScenes = () => {
   const slack = 2;
   const surfaces = ['card', 'card-frame', 'frame', 'frame-panel', 'alert', 'resizable-panel']
@@ -22,7 +19,6 @@ export const brokenScenes = () => {
     const { textOverflow, webkitLineClamp } = styleOf(element);
     return textOverflow === 'ellipsis' || webkitLineClamp !== 'none';
   };
-  // Words only for screen readers stand in a box of one pixel.
   const isSpeck = (element) => element.offsetWidth <= 1 && element.offsetHeight <= 1;
   const isSeen = (element, around) =>
     !element.closest(unseen) &&
@@ -44,7 +40,6 @@ export const brokenScenes = () => {
         name: node.textContent,
       };
     });
-  // The browser keeps a hidden input under a drawn switch or checkbox. It takes no place.
   const controlsIn = (root) =>
     [...root.querySelectorAll('button, input, textarea, [role=combobox]')]
       .filter((element) => styleOf(element).position !== 'absolute')
@@ -63,7 +58,6 @@ export const brokenScenes = () => {
   const faultOf = ({ element, box }, root, stage) => {
     const around = upTo(element, root);
     if (box.width < 3 || box.height < 4 || !isSeen(element, around)) return undefined;
-    // What scrolls or ends in an ellipsis is meant to be longer than its place.
     if (around.some(scrolls) || around.some(shortens)) return undefined;
     const clipper = around.find((one) => one !== element && clips(one));
     if (clipper && sticksOut(box, clipper.getBoundingClientRect())) return 'is cut off';
@@ -78,7 +72,6 @@ export const brokenScenes = () => {
       return fault ? [`"${part.name.trim().replace(/\s+/g, ' ').slice(0, 32)}" ${fault}`] : [];
     });
 
-  // A dialog, a sheet or a drawer stands open in a window of its own, drawn a little smaller.
   const faultsInWindow = (frame) => {
     const inside = frame.contentDocument;
     const popup = inside?.querySelector('[role=dialog], [role=alertdialog]');
@@ -103,7 +96,6 @@ export const brokenScenes = () => {
 
   const { scrollWidth, clientWidth } = document.documentElement;
   const scenes = [...document.querySelectorAll('article[id]')];
-  // A panel that still slides is not where it will be. A loader never ends, so it doesn't count.
   const pages = [document, ...scenes.flatMap((scene) => [...scene.querySelectorAll('iframe')])].map(
     (page) => page.contentDocument ?? page
   );

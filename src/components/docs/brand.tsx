@@ -10,7 +10,6 @@ import {
 import { dotTiming, loaderRhythms, seedFrom, useLoaderVisible } from '@/registry/default/ui/loader';
 import { cn } from 'cn';
 
-// True while a route loads, shown only after 300 ms and kept for at least 500 ms, as the loader is.
 export const useNavigationBusy = () =>
   useLoaderVisible(useRouterState({ select: (state) => state.isLoading }));
 
@@ -21,8 +20,6 @@ const dotStyle = (index: number) => {
   return { '--dot-cycle': `${cycle}ms`, '--dot-delay': `${delay}ms` } as CSSProperties;
 };
 
-// The mark in the page: white dots on the Cobalt tile of the glass mark, flat, as glass does not read
-// at this size. While a page loads, its dots shimmer with the compact loader's rhythm.
 export const BrandMark = ({ busy = false, className }: { busy?: boolean; className?: string }) => (
   <span
     aria-hidden="true"
@@ -52,13 +49,8 @@ export const BrandMark = ({ busy = false, className }: { busy?: boolean; classNa
 
 const frameMs = 140;
 
-// The still icon is a file, public/favicon.svg, so crawlers and bookmarks can fetch it. A test keeps
-// it equal to markSvg(restOpacity).
 export const restFavicon = '/favicon.svg';
 
-// While a page loads the tab icon shimmers, a new frame every 140 ms, then rests. Browsers do not
-// play an animated icon on their own, so the frames are swapped here. People who ask for less motion
-// keep it still.
 export const useFavicon = (busy: boolean) => {
   useEffect(() => {
     const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');

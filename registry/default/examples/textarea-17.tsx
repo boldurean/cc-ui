@@ -47,7 +47,6 @@ export function Textarea17() {
   const [isFinished, setIsFinished] = useState(false);
   const isSaving = text !== saved;
 
-  // Every letter starts the wait again, so a save goes out once people pause.
   useEffect(() => {
     if (!isSaving) return undefined;
     const save = window.setTimeout(() => setSaved(text), saveTime);
@@ -60,7 +59,6 @@ export function Textarea17() {
         <FrameTitle id="visit-notes">Visit to Cork</FrameTitle>
         <SaveState isSaving={isSaving} />
       </FrameHeader>
-      {/* The panel is the box of the textarea, so the focus ring goes around the panel. */}
       <FramePanel className="p-0 ring-ring/24 transition-shadow has-focus-visible:border-ring has-focus-visible:ring-[3px] has-[[readonly]]:not-has-focus-visible:border-transparent has-[[readonly]]:bg-transparent has-[[readonly]]:shadow-none has-[[readonly]]:before:hidden">
         <Textarea
           aria-labelledby="visit-notes"

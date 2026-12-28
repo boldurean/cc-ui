@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
 import { Box, Btn, Field, Quiet, Ring, Tap, Text, Typed } from '@/drawings/ui';
 
-// Checked on submit: every error shows at once, and focus goes to the first one.
 const loop = 7;
 const fields = [
   { key: 'name', x: 0, label: 'Name', error: 'Enter a name.' },

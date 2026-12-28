@@ -1,7 +1,6 @@
 import { hidden, makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Check, Tap, Text } from '@/drawings/ui';
 
-// Tick as many as apply: the second joins the first, and a second press clears the first.
 const loop = 6.4;
 const rows = [
   { key: 'ship', label: 'Print the packing list' },

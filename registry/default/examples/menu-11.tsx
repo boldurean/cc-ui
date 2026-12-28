@@ -30,7 +30,6 @@ export const Menu11 = () => {
   const [triggerId, setTriggerId] = useState<string | null>(null);
   const order = findOrder(triggerId);
 
-  // Keep the last trigger while the menu closes, so its label stays.
   const handleOpenChange = (
     nextOpen: boolean,
     eventDetails: MenuPrimitive.Root.ChangeEventDetails

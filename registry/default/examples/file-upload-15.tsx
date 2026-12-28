@@ -29,7 +29,6 @@ import { Input } from '@/registry/default/ui/input';
 const fullRacks = [168, 194, 220, 246];
 const freeRacks = [168, 194, 220];
 
-// A drawing, so the scene needs no picture file. Another plan shows itself.
 const PlanDrawing = () => (
   <svg aria-hidden="true" className="h-38 w-full fill-none" viewBox="0 0 320 152">
     <rect

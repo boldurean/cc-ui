@@ -27,7 +27,6 @@ const tones = {
 
 const toneOf = (days: number) => (days <= urgentDays ? tones.urgent : tones.fine);
 
-// The bar alone says too little, so a short stock also says what to do.
 const inWords = (text: string, days: number) => (days <= urgentDays ? `${text}, order now` : text);
 
 const PartCover = ({ name, days }: (typeof parts)[number]) => (

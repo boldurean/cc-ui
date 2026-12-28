@@ -83,7 +83,6 @@ describe('the example', () => {
       expect([...new Set(lines)]).toEqual(marked);
       expect(faults).toHaveLength(steps.length - index);
       expect(found(after)).toHaveLength(steps.length - index - 1);
-      // Where the title is missing the rule names the window, and the fix stands inside it.
       const named =
         rule === 'overlay-title' || rule === 'one-main-button' ? rule : `${line} ${rule}`;
       expect((faults as string[]).some((fault) => fault.endsWith(named))).toBe(true);

@@ -36,7 +36,6 @@ const orders: Order[] = [
 
 const lateOrders = orders.filter(({ late }) => late);
 
-// The numbers of the orders count up, so the highest number is the newest order.
 const sorts = {
   newest: { name: 'Newest', compare: (a: Order, b: Order) => b.id.localeCompare(a.id) },
   oldest: { name: 'Oldest', compare: (a: Order, b: Order) => a.id.localeCompare(b.id) },
@@ -115,7 +114,6 @@ export function Menu21() {
         <SortMenu lateOnly={lateOnly} onLateOnly={setLateOnly} onSort={setSort} sort={sort} />
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
-        {/* The height of all six rows, so the open menu stays where it is when few orders are left. */}
         <ul aria-label="Orders" className="min-h-81">
           {shown.map((order) => (
             <OrderRow key={order.id} {...order} />

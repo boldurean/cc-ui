@@ -49,10 +49,8 @@ const settings: { label: string; pages: PageRow[] }[] = [
 
 const lines = ['w-14/25', 'w-17/25', 'w-12/25'];
 
-// The main menu waits on the left, the settings wait on the right.
 const hiddenSide: Record<Level, string> = { main: '-translate-x-6', settings: 'translate-x-6' };
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -65,7 +63,6 @@ const ownState: SidebarContextProps = {
 
 type LevelPanelProps = { level: Level; shown: boolean; children: ReactNode };
 
-// Both menus share one grid cell. The one not shown is inert, so Tab never lands in it.
 const LevelPanel = ({ level, shown, children }: LevelPanelProps) => (
   <div
     className={`flex flex-col gap-3 transition-[translate,opacity] duration-180 ease-out [grid-area:1/1] motion-reduce:translate-x-0 ${shown ? '' : `opacity-0 ${hiddenSide[level]}`}`}
@@ -162,7 +159,6 @@ export function Sidebar8() {
   const toMain = useRef<HTMLButtonElement>(null);
   const pick = (name: string) => setPlaces({ ...places, [level]: name });
 
-  // The focus moves to the row that leads back, since the pressed one is gone.
   const show = (next: Level) => {
     flushSync(() => setLevel(next));
     const door = { main: toSettings, settings: toMain }[next];

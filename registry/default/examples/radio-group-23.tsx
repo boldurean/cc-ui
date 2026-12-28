@@ -13,7 +13,6 @@ import {
 import { Label } from '@/registry/default/ui/label';
 import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
 
-// From 22 December to 26 January there are six Tuesdays.
 const ranges = {
   one: { name: 'Only this one', note: 'Tuesday 22 December', action: 'Move this check' },
   january: {
@@ -61,7 +60,6 @@ export function RadioGroup23() {
         <Button onClick={() => setRange('january')} variant="outline">
           Cancel
         </Button>
-        {/* As wide as its longest name, so Cancel stays in its place. */}
         <Button className="min-w-37 sm:min-w-33">{ranges[range].action}</Button>
       </CardFooter>
     </Card>

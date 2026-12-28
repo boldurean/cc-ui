@@ -46,7 +46,6 @@ export function ScrollArea11() {
   const [picked, setPicked] = useState(parts.slice(0, 4).map(({ name }) => name));
   const done = piecesIn(parts.filter(({ name }) => picked.includes(name)));
 
-  // Opens half a row down, so both edges show that the list goes on.
   useEffect(() => {
     viewport.current?.scrollTo({ top: 26 });
   }, []);

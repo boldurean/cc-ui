@@ -46,7 +46,6 @@ type Errors = Partial<Record<keyof Order, string>>;
 
 const firstOrder: Order = { pieces: 12, day: tomorrow };
 
-// What the supplier would answer. An empty object means the order is fine.
 const answerTo = ({ pieces, day }: Order): Errors => ({
   ...((pieces ?? 0) % 10 === 0 ? {} : { pieces: 'Comes in boxes of 10' }),
   ...(day < firstFreeDay ? { day: `First free day is ${dayFormat.format(firstFreeDay)}` } : {}),
@@ -172,7 +171,6 @@ export function Form14() {
   const [errors, setErrors] = useState(() => answerTo(firstOrder));
   const [state, setState] = useState<'refused' | 'sending' | 'taken'>('refused');
 
-  // A field loses its mark as soon as it changes. The supplier looks at it again on the next send.
   const change = (part: Partial<Order>) => {
     setOrder({ ...order, ...part });
     setErrors(Object.fromEntries(Object.entries(errors).filter(([name]) => !(name in part))));

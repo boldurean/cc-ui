@@ -97,7 +97,6 @@ const StateSelect = ({ tag, state, onChange }: StateProps) => (
 
 type RowProps = { device: Device; state: string; onChange: (state: string) => void };
 
-// A wiped device is done, so its words step back.
 const DeviceRow = ({ device, state, onChange }: RowProps) => (
   <TableRow className={state === 'wiped' ? 'text-muted-foreground' : undefined}>
     <TableCell className="whitespace-normal">

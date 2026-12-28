@@ -89,7 +89,6 @@ const areas: Area[] = [
   },
 ];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -102,7 +101,6 @@ const ownState: SidebarContextProps = {
 
 const toWaiting = ({ toDo }: Area) => toDo.reduce((sum, { waiting = 0 }) => sum + waiting, 0);
 
-// The open area shows its counts in the list. A closed one shows their sum, or a dot in a narrow menu.
 const AreaTab = ({ area, isOpen }: { area: Area; isOpen: boolean }) => {
   const waiting = toWaiting(area);
 
@@ -185,7 +183,6 @@ const Person = () => (
   </div>
 );
 
-// Each area remembers the page people had open in it.
 const firstPlaces: Record<string, string> = {
   stock: 'Deliveries',
   service: 'Tickets',

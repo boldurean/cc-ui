@@ -44,7 +44,6 @@ const sheetAt = (place: number) => sheets.find((_, index) => index === place - 1
 
 type PaperProps = { sheet: Sheet; place: number };
 
-// The paper keeps its size on a short page, and the last page has no other one behind it.
 const Paper = ({ sheet, place }: PaperProps) => (
   <div className="relative mx-9 mt-5 mb-4 @max-2xs:mx-4">
     {place < sheets.length && (

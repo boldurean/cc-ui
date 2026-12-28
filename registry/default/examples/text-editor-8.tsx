@@ -16,7 +16,6 @@ import {
 const line = (text: string) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 const step = (text: string) => ({ type: 'listItem', content: [line(text)] });
 
-// Answers the service desk writes every week. They go in where the caret is, and stay open to change.
 const answers = [
   {
     name: 'Restart first',

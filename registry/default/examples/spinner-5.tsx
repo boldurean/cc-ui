@@ -66,7 +66,6 @@ export function Spinner5() {
   const [step, setStep] = useState<Step>('still');
   const moved = step === 'moved';
 
-  // Cancel changes the step, and that stops the timer too.
   useEffect(() => {
     if (step !== 'moving') return undefined;
     const answer = window.setTimeout(() => setStep('moved'), answerTime);

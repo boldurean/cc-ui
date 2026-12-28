@@ -17,7 +17,6 @@ import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { Input } from '@/registry/default/ui/input';
 
-// The handle links a trigger to a dialog that lives elsewhere in the tree.
 const inviteDialog = DialogCreateHandle();
 
 export const Dialog7 = () => (

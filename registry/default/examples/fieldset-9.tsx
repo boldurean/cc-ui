@@ -45,7 +45,6 @@ type WaysProps = {
   onChange: (contact: Contact) => void;
 };
 
-// One rule for two fields: both turn red, and both point to the one line under them.
 const PhoneOrEmail = ({ contact, problem, phoneRef, emailRef, onChange }: WaysProps) => {
   const ruleId = useId();
 
@@ -96,7 +95,6 @@ export function Fieldset9() {
   const [contact, setContact] = useState<Contact>({ phone: '', email: '' });
   const [problem, setProblem] = useState<Problem>();
 
-  // Typing takes the red away. The next press checks again.
   const change = (next: Contact) => {
     setContact(next);
     setProblem(undefined);

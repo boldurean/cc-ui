@@ -6,7 +6,6 @@ import { Chart } from '@/registry/default/ui/charts';
 const values = [38, 42, 40, 47, 45, 52, 49, 58, 55, 63, 61, 68];
 const load = values.map((share, week) => ({ week, share }));
 
-// No axes, no grid and no tooltip: a sparkline shows the shape, the text beside it says the number.
 const definition = defineChart({
   marks: [
     areaY(load, { x: 'week', y: 'share', fillOpacity: 0.12 }),

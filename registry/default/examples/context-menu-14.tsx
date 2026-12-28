@@ -21,7 +21,6 @@ type Port = { id: number; traffic?: string; speed: string; isOn: boolean };
 
 const speeds = ['1 Gbit', '10 Gbit'];
 
-// A port without traffic has no cable in it.
 const firstPorts: Port[] = [
   { id: 1, traffic: '84 Mbit in, 12 Mbit out', speed: '1 Gbit', isOn: true },
   { id: 2, traffic: '310 Mbit in, 45 Mbit out', speed: '1 Gbit', isOn: true },
@@ -61,7 +60,6 @@ const SpeedChoice = ({ port, onChange }: ActionsProps) => (
   </>
 );
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const PortActions = ({ port, onChange }: ActionsProps) => {
   const name = `Port ${port.id}`;
   const copy = () => {
@@ -97,7 +95,6 @@ const PortActions = ({ port, onChange }: ActionsProps) => {
 type PortPlaceProps = ActionsProps & { isPicked: boolean; onPick: () => void };
 
 const PortPlace = ({ port, isPicked, onChange, onPick }: PortPlaceProps) => (
-  // A right click picks the port too, so the menu and the line below speak of the same one.
   <ContextMenu onOpenChange={(open) => (open ? onPick() : undefined)}>
     <ContextMenuTrigger
       className="group flex select-none flex-col items-center gap-1.5 text-muted-foreground text-xs leading-4"
@@ -130,7 +127,6 @@ const PortPlace = ({ port, isPicked, onChange, onPick }: PortPlaceProps) => (
   </ContextMenu>
 );
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const PickedPort = (props: ActionsProps) => (
   <div className="flex items-center gap-1">
     <p>

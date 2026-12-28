@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { SegmentedControl, SegmentedControlItem } from '@/registry/default/ui/segmented-control';
 
-// One number per rack: how many of its 10 places are taken.
 const rowOf = (row: string, taken: readonly number[]) => ({
   row,
   racks: taken.map((places, position) => ({ name: `${row}${position + 1}`, taken: places })),

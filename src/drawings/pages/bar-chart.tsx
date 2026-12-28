@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves } from '@/drawings/kit';
 import { Label, Quiet } from '@/drawings/ui';
 
-// The longest goes first: the bars change places until they run down like stairs.
 const loop = 8;
 const row = 32;
 const reasons = [

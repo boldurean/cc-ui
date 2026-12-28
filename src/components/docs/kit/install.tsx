@@ -21,8 +21,6 @@ const adders: Record<Manager, string> = {
   yarn: 'yarn add',
 };
 
-// Items come from the registry on our site. The command names the full URL, so it works without
-// any setup and never asks shadcn's public index who @cc is.
 export const registryItem = (item: string) => `${site.url}/r/${item}.json`;
 
 export const addCommand = (manager: Manager, item: string) =>
@@ -31,7 +29,6 @@ export const addCommand = (manager: Manager, item: string) =>
 export const dependencyCommand = (manager: Manager, dependencies: readonly string[]) =>
   `${adders[manager]} ${dependencies.join(' ')}`;
 
-// Tab values come back from Base UI untyped. Only our own managers are let through.
 const toManager = (value: unknown): Manager =>
   managers.find((manager) => manager === value) ?? 'pnpm';
 

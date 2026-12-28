@@ -19,9 +19,6 @@ import {
 } from 'lucide-react';
 import { cn } from 'cn';
 
-// One small picture per component for the page that helps people choose. What opens over a page is
-// drawn in plain shapes, at the size of a stamp. Controls are our own components.
-
 const Bar = ({ className }: { className: string }) => (
   <span className={cn('absolute h-1.25 rounded-xs bg-foreground/12', className)} />
 );
@@ -351,7 +348,6 @@ export const choicePictures: Record<string, ReactNode> = {
       />
     </Drawing>
   ),
-  // Each part is a piece of a circle that is 100 units long, turned to where the last one ends.
   'pie-chart': (
     <Drawing>
       {parts.map(({ part, from, color }) => (

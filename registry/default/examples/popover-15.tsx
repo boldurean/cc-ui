@@ -130,7 +130,6 @@ const AssignPopover = ({ ticket, onPick }: { ticket: Ticket; onPick: PickProps['
         <PopoverTitle className="sr-only">Who takes {id}</PopoverTitle>
         <PersonList onPick={pick} person={person} />
         <div className="border-t p-1">
-          {/* The inset lines the circle up with the faces above it. */}
           <PopoverClose
             disabled={person === null}
             onClick={() => onPick(null)}

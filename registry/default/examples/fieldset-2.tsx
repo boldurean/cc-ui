@@ -14,7 +14,6 @@ import {
 
 const countries = ['Ireland', 'United Kingdom', 'Germany'];
 
-// The first three signs of an Irish postcode say which city it is.
 const cities: Record<string, string> = {
   D01: 'Dublin',
   D02: 'Dublin',

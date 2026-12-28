@@ -8,7 +8,6 @@ import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registr
 
 const part = { name: 'Patch cable, 3 m', number: 'PC-204' };
 
-// The white ground keeps a key visible on the gray of the highlighted item.
 const Keys = ({ keys }: { keys: string[] }) => (
   <KbdGroup className="ms-auto">
     {keys.map((key) => (

@@ -56,7 +56,6 @@ const lengthOf = ({ start, end }: Visit) => {
   return `${Math.floor(minutes / 60)} h${rest === 0 ? '' : ` ${rest} min`} on site`;
 };
 
-// One rule for two fields: both turn red, and both point to the one message under them.
 const TimeFields = () => {
   const messageId = useId();
   const [visit, setVisit] = useState<Visit>({ start: '08:00', end: '07:00' });

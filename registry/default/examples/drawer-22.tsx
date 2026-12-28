@@ -68,7 +68,6 @@ export function Drawer22() {
           <PickList onChange={setPicked} picked={picked} />
         </DrawerPanel>
         <DrawerFooter className="flex-row *:flex-1" variant="bare">
-          {/* One button for both, so it keeps the focus after the last part. */}
           <Button
             onClick={() => (next ? setPicked([...picked, next.name]) : setOpen(false))}
             size="lg"

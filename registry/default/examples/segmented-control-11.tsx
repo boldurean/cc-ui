@@ -7,7 +7,6 @@ import { SegmentedControl, SegmentedControlItem } from '@/registry/default/ui/se
 
 const weekdays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
-// Four weeks from 14 December. The count goes on after day 31, so 35 is 4 January.
 const days = Array.from({ length: 28 }, (_, place) => 14 + place);
 const today = 15;
 const dateOf = (day: number) => (day > 31 ? day - 31 : day);
@@ -65,7 +64,6 @@ const lookOf = (day: number, orders: readonly number[]) => {
   return day < today ? dayLooks.past : dayLooks.free;
 };
 
-// A picture of the next weeks. The facts below say the same in words.
 const Weeks = ({ orders }: { orders: readonly number[] }) => (
   <div
     aria-hidden="true"

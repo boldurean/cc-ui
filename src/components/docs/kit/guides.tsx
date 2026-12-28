@@ -2,8 +2,6 @@ import type { ReactNode } from 'react';
 import { Sleeping } from '@/components/docs/kit/sleeping';
 import { cn } from 'cn';
 
-// Apple's pattern: two equal pictures, don't first, and under each only a mark.
-// The guideline sentence above the pair says why, so a caption is optional.
 const CrossMark = () => (
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" className="shrink-0">
     <circle cx="10" cy="10" r="10" className="fill-gray-400" />
@@ -76,11 +74,9 @@ export const Dont = (props: VerdictProps) => <Verdict kind="dont" {...props} />;
 
 type PairProps = {
   children: ReactNode;
-  /** For parts that open, such as an accordion. They start at the top and grow from there. */
   grows?: boolean;
 };
 
-// The two pictures are equally high, and the lower one stands in the middle of its own.
 export const DoDont = ({ children, grows = false }: PairProps) => (
   <div data-grows={grows ? '' : undefined}>
     <Sleeping className="not-prose my-7 grid gap-5 sm:grid-cols-2">{children}</Sleeping>

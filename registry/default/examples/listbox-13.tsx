@@ -41,7 +41,6 @@ const bars = [
   { x: 81, width: 2 },
 ];
 
-// A narrow label shows only the first bars.
 const Barcode = () => (
   <svg
     className="max-h-5.5 min-h-0 w-full flex-1 fill-foreground"
@@ -54,7 +53,6 @@ const Barcode = () => (
   </svg>
 );
 
-// One pixel is one millimeter, so all sizes keep their true proportions.
 const LabelDrawing = ({ size }: { size: Size }) => {
   const { width, height, text } = size;
 

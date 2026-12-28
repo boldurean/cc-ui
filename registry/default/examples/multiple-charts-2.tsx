@@ -38,7 +38,6 @@ const chartOf = (values: number[], color: string) => {
   });
 };
 
-// Only the number that goes the wrong way is orange.
 const figures = [
   {
     name: 'New tickets',

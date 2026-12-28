@@ -14,7 +14,6 @@ const rackUnits = 42;
 
 const sumOf = (sizes: number[]) => sizes.reduce((sum, size) => sum + size, 0);
 
-// What stands in the rack, from the top down. The free units lie between the two stacks.
 const rack = (id: string, above: number[], below: number[]) => ({
   id,
   above,
@@ -49,7 +48,6 @@ const siteNames = Object.keys(sites);
 
 const roomIn = (free: number) => (free === 0 ? 'Full' : `${free} units free`);
 
-// Each device with the unit it starts on, counted from the top.
 const placed = (sizes: number[], first: number) =>
   sizes.map((size, step) => ({ size, start: first + sumOf(sizes.slice(0, step)) }));
 
@@ -129,7 +127,6 @@ export function Select31() {
   const racks = sites[site];
   const picked = racks.find(({ id }) => id === rackId);
 
-  // Another site has other racks, so the old pick goes.
   const pickSite = (next: Site) => {
     setSite(next);
     setRackId(null);

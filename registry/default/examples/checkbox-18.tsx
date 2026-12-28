@@ -106,7 +106,6 @@ export function Checkbox18() {
   const [asked, setAsked] = useState<number | null>(24);
   const left = firstDevices.length - removed.length;
 
-  // The row loses its buttons, so the focus goes to the list and not to the top of the page.
   const remove = (unit: number) => {
     setRemoved([...removed, unit]);
     setAsked(null);

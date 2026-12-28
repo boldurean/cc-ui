@@ -11,7 +11,6 @@ import {
 } from '@/registry/default/ui/frame';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 
-// `top` is the highest unit of a device, `size` is how many units it takes.
 const devices = [
   { top: 42, size: 1, name: 'Patch panel', id: 'PP-024' },
   { top: 41, size: 1, name: 'Patch panel', id: 'PP-024' },
@@ -40,13 +39,11 @@ type Device = typeof gpuServer;
 const units = Array.from({ length: 42 }, (_, step) => 42 - step);
 const used = devices.reduce((sum, { size }) => sum + size, 0);
 
-// Pixels: one unit in the rack, the same unit on the map, the space above the rack, the view.
 const unit = 20;
 const mapUnit = 5;
 const space = 8;
 const view = 264;
 
-// One pixel stays free, so two devices never touch.
 const placeOf = ({ top, size }: Device, height: number) => ({
   top: (units.length - top) * height,
   height: size * height - 1,
@@ -115,7 +112,6 @@ const RackMap = ({ scrolled, onJump }: RackMapProps) => {
   const jump = ({ clientY, currentTarget, detail }: MouseEvent<HTMLButtonElement>) => {
     const pressed =
       space + (clientY - currentTarget.getBoundingClientRect().top) * (unit / mapUnit);
-    // A press from the keyboard has no place on the map, so it goes to the marked one.
     onJump(detail === 0 ? middleOf(gpuServer) : pressed);
   };
 
@@ -159,7 +155,6 @@ export function ScrollArea19() {
 
   const show = (middle: number) => viewport.current?.scrollTo({ top: middle - view / 2 });
 
-  // Opens at the free place, without a ride through the rack.
   useEffect(() => {
     viewport.current?.scrollTo({ top: start, behavior: 'instant' });
   }, []);

@@ -17,7 +17,6 @@ type Part = { id: string; name: string };
 
 const kinds = ['Patch cable', 'Cage nut', 'Rail kit', 'Laptop', 'Fuse', 'Monitor', 'Server', 'Fan'];
 
-// Ten thousand parts. Only the rows in view are on the page at any time.
 const parts: Part[] = Array.from({ length: 10_000 }, (_, position) => ({
   id: `PT-${String(position + 1).padStart(5, '0')}`,
   name: `${kinds.at(position % kinds.length)} ${String(position + 1).padStart(5, '0')}`,
@@ -86,7 +85,6 @@ export const Combobox22 = () => {
   const [open, setOpen] = useState(false);
   const virtualizerRef = useRef<PartVirtualizer | null>(null);
 
-  // Keep the highlighted row in view when the keyboard wraps from the last row to the first.
   const followHighlight = (
     item: Part | undefined,
     { index, reason }: { index: number; reason: string }

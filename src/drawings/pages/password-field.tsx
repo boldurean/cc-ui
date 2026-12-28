@@ -2,7 +2,6 @@ import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { hidden, makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Field, Icon, Tap, Typed } from '@/drawings/ui';
 
-// A press on the eye turns the dots into words, and the next one turns them back.
 const loop = 6;
 const from = 1.6;
 const to = 4.4;

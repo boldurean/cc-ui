@@ -37,7 +37,6 @@ const sites = [
   },
 ];
 
-// The size of a circle is its area, so the radius grows with the square root.
 const radiusOf = ({ people }: { people: number }) => Math.sqrt(people) * 1.6;
 
 const chartOf = (year: number) => {
@@ -65,7 +64,6 @@ const chartOf = (year: number) => {
           y: 'tickets',
           text: 'site',
           key: 'site',
-          // Above the circle, because the name of a small one is wider than the circle.
           dy: (site) => -radiusOf(site) - 10,
           fontSize: 12,
           fontWeight: 500,
@@ -87,7 +85,6 @@ const chartOf = (year: number) => {
   });
 };
 
-/** The year on show. It goes on by itself while it plays, and stops at the last one. */
 const useYears = () => {
   const [year, setYear] = useState(last);
   const [started, setStarted] = useState(false);

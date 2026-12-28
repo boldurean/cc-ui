@@ -42,7 +42,6 @@ const chartOf = (picked: string) =>
           }),
         ],
       }),
-      // The picked part lies on top. It keeps one key, so it goes around to the next part.
       decorative(
         polar({
           scales: { angle: null, radius: null },

@@ -1,7 +1,6 @@
 import { makeDrawing, shown } from '@/drawings/kit';
 import { Box, Fact, Label, Quiet, Text } from '@/drawings/ui';
 
-// A glimpse of what is behind a link, without leaving the page.
 const loop = 6.4;
 
 export const { Hero, Compact } = makeDrawing({

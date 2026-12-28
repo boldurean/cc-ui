@@ -1,7 +1,6 @@
 import { makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Quiet, Ring, Tap, Text, Typed } from '@/drawings/ui';
 
-// The whole frame is one field: a press on the addon lands in the input, and all of it lights.
 const loop = 6.4;
 
 export const { Hero, Compact } = makeDrawing({

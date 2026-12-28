@@ -48,7 +48,6 @@ const rackIds = halls.flatMap(({ racks }) => racks.map(({ id }) => id));
 
 const minutesPerRack = 10;
 
-// In the order of the halls, not in the order people picked them.
 const namesOf = (picked: string[]) =>
   picked.length === 0 ? 'Pick racks' : rackIds.filter((id) => picked.includes(id)).join(', ');
 

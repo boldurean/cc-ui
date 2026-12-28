@@ -1,7 +1,6 @@
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Text } from '@/drawings/ui';
 
-// Text sets the size of what holds it: at 200% the words wrap and the row grows, nothing clips.
 const loop = 7;
 
 export const { Hero, Compact } = makeDrawing({

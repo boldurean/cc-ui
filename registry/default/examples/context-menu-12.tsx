@@ -35,7 +35,6 @@ const firstFiles: PaperFile[] = [
   { id: 'pallet', name: 'Pallet.jpg', photo: true },
 ];
 
-// One list for the menu and for the keyboard, so a key in the menu is a key that works.
 const actions = [
   { id: 'open', name: 'Open', keys: '⌘O' },
   { id: 'rename', name: 'Rename…', keys: 'F2' },
@@ -74,7 +73,6 @@ const PaperDrawing = ({ lines, detail }: Pick<PaperFile, 'detail' | 'lines'>) =>
 
 type ActProps = { onAct: (id: Action) => void };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const FileActions = ({ onAct }: ActProps) =>
   actions.map(({ id, name, keys }) => (
     <Fragment key={id}>
@@ -91,7 +89,6 @@ const FileActions = ({ onAct }: ActProps) =>
 
 type MoreButtonProps = ActProps & { name: string; finalFocus: () => HTMLElement | boolean };
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const MoreButton = ({ name, finalFocus, onAct }: MoreButtonProps) => (
   <Menu>
     <MenuTrigger
@@ -121,7 +118,6 @@ const NameInput = ({ name, onDone, onLeave }: NameInputProps) => {
     const next = { Enter: event.currentTarget.value, Escape: name }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    // The input has to be gone before the focus moves, or leaving it would save once more.
     flushSync(() => save(next));
     onLeave();
   };
@@ -157,7 +153,6 @@ const FileTile = ({ file, isRenaming, onAct, onRename }: FileTileProps) => {
     onAct(action.id);
   };
 
-  // After Rename the focus goes to the new input, not back to the file.
   const findInput = () => tile.current?.querySelector('input');
 
   return (
@@ -182,7 +177,6 @@ const FileTile = ({ file, isRenaming, onAct, onRename }: FileTileProps) => {
           <FileActions onAct={onAct} />
         </ContextMenuPopup>
       </ContextMenu>
-      {/* Outside the trigger area, so a right click in the field opens the menu of the browser. */}
       {isRenaming && (
         <div className="px-1 pb-2">
           <NameInput name={file.name} onDone={onRename} onLeave={() => button.current?.focus()} />

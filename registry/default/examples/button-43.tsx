@@ -65,7 +65,6 @@ export function Button43() {
   const open = shown.filter(({ id }) => states[id] !== 'deleted');
   const mark = (id: string, state: State) => setStates({ ...states, [id]: state });
 
-  // The bar goes away with its buttons, so the focus moves to the list.
   const hide = (id: string) => {
     mark(id, 'hidden');
     list.current?.focus();

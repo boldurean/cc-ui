@@ -89,7 +89,6 @@ const PowerNote = ({ rack, refused, takeBest, onTakeBest }: PowerNoteProps) => {
       {full ? <TriangleAlertIcon aria-hidden="true" /> : <ZapIcon aria-hidden="true" />}
       <AlertTitle id={id}>{title}</AlertTitle>
       <AlertDescription>{text}</AlertDescription>
-      {/* Hidden, not gone, so the note keeps its height on a phone. */}
       <AlertAction className={full ? undefined : 'invisible'}>
         <Button
           aria-describedby={id}

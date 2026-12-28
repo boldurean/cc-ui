@@ -68,7 +68,6 @@ const Person = ({ who, className }: { who: Visit['who']; className?: string }) =
   </Avatar>
 );
 
-// Each day opens the one popover. It takes the focus itself, as the arrow keys move it.
 const VisitDay = ({ day, modifiers, children, ...props }: DayButtonProps) => {
   const button = useRef<HTMLButtonElement>(null);
 
@@ -150,7 +149,6 @@ const MonthBar = ({ month, onMonthChange }: MonthBarProps) => {
   );
 };
 
-// The calendar without its own caption: one line between the days, and room in each of them.
 const roomy = {
   day: 'h-auto w-auto border-s border-t p-0 first:border-s-0',
   day_button:

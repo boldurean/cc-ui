@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
 
-// The parts every header drawing is built from. A drawing shows a component in its real theme colors
-// on the page's own ground. What explains it, the measures and notes, stays thin and gray. Colors
-// come from tokens only, so one drawing serves light and dark.
-
 type DrawingProps = { width: number; height: number; className?: string; children: ReactNode };
 
 export const Drawing = ({ width, height, className, children }: DrawingProps) => (
@@ -19,12 +15,10 @@ export const Drawing = ({ width, height, className, children }: DrawingProps) =>
   </svg>
 );
 
-/** The baseline that centers capitals of this size on a line. */
 export const baseline = (center: number, size: number) => center + size * 0.364;
 
 type WordsProps = {
   x: number;
-  /** The middle of the line, not its baseline. */
   y: number;
   size: number;
   anchor?: 'start' | 'middle' | 'end';
@@ -32,7 +26,6 @@ type WordsProps = {
   children: ReactNode;
 };
 
-/** Text people read in the product, drawn to scale with its part. */
 export const Words = ({ x, y, size, anchor = 'start', className, children }: WordsProps) => (
   <text
     x={x}
@@ -47,7 +40,6 @@ export const Words = ({ x, y, size, anchor = 'start', className, children }: Wor
 
 const noteSize = 12;
 
-/** A word about the drawing, not from the product. */
 export const Note = (props: Omit<WordsProps, 'size'>) => (
   <Words
     size={noteSize}
@@ -59,15 +51,11 @@ export const Note = (props: Omit<WordsProps, 'size'>) => (
 type MeasureProps = {
   from: number;
   to: number;
-  /** Where the line runs. */
   at: number;
-  /** Where its two witness lines start, next to the part. */
   foot: number;
-  /** Left empty when the number does not fit and stands beside the line. */
   label: string;
 };
 
-/** A width, with its number set into the line. */
 export const Measure = ({ from, to, at, foot, label }: MeasureProps) => {
   const middle = (from + to) / 2;
   const gap = label.length * 3.6 + 4;
@@ -92,10 +80,8 @@ export const Measure = ({ from, to, at, foot, label }: MeasureProps) => {
 
 type LeaderProps = { d: string };
 
-/** A thin line from a note to the thing it names. */
 export const Leader = ({ d }: LeaderProps) => <path d={d} className="stroke-draw-line" />;
 
-/** A moment in the loop: the second, and the CSS that holds then. */
 export type Stop = readonly [second: number, css: string];
 export type Tracks = Readonly<Record<string, readonly Stop[]>>;
 
@@ -104,8 +90,6 @@ export const opacity = (...stops: readonly (readonly [second: number, value: num
 
 const percent = (second: number, loop: number) => `${Number(((second / loop) * 100).toFixed(2))}%`;
 
-// Each track is one class, `name-track`. Its first stop is also the still, so the first frame is
-// complete, and with reduced motion it is the only one.
 export const timelineCss = (name: string, loop: number, tracks: Tracks) =>
   Object.entries(tracks)
     .map(([track, stops]) => {
@@ -128,17 +112,14 @@ export const Timeline = ({ name, loop, tracks }: TimelineProps) => (
 
 const fadeTime = 0.15;
 
-/** Seen from one second to another, gone for the rest of the loop. From 0 it is part of the still. */
 export const shown = (loop: number, from: number, to: number): Stop[] =>
   from <= 0
     ? opacity([0, 1], [to, 1], [to + fadeTime, 0], [loop - fadeTime, 0], [loop, 1])
     : opacity([0, 0], [from, 0], [from + fadeTime, 1], [to, 1], [to + fadeTime, 0], [loop, 0]);
 
-/** Seen all the time except between two seconds. */
 export const hidden = (loop: number, from: number, to: number): Stop[] =>
   opacity([0, 1], [from, 1], [from + fadeTime, 0], [to, 0], [to + fadeTime, 1], [loop, 1]);
 
-/** A press: it lands, holds for a moment and lifts. */
 export const pressed = (loop: number, ...seconds: readonly number[]): Stop[] =>
   opacity(
     [0, 0],
@@ -154,7 +135,6 @@ export const pressed = (loop: number, ...seconds: readonly number[]): Stop[] =>
     [loop, 0]
   );
 
-/** Moves between places: hold each until its second, then take `time` to reach the next. */
 export const moves = (
   loop: number,
   time: number,
@@ -179,22 +159,16 @@ type Spec = {
   name: string;
   loop: number;
   tracks: Tracks;
-  /** The size of the part in real px. At most 340 wide, so a phone shows it at its own size. */
   width: number;
   height: number;
-  /** How many times larger the hero draws it. */
   scale?: number;
-  /** Where the part starts in the hero. Centered when left out. */
   top?: number;
   part: ReactNode | ((id: string) => ReactNode);
-  /** Measures and notes, in the hero only. */
   notes?: (place: Place) => ReactNode;
 };
 
 const sheet = { width: 480, height: 224, phone: 336 };
 
-// One part, drawn in real px, makes both sizes: the hero enlarges it and adds the notes, the phone
-// shows it alone.
 export const makeDrawing = ({
   name,
   loop,
@@ -214,7 +188,6 @@ export const makeDrawing = ({
     y: (real) => start + real * scale,
     scale,
   };
-  // A part drawn larger than life stays large on the phone, the rest keeps close to its real size.
   const small = Math.min((sheet.phone - 2) / width, scale > 2 ? scale : 1.25);
 
   const Hero = () => (

@@ -130,7 +130,6 @@ export function Drawer28() {
               {unread ? `${today.length} new today` : 'Nothing new today'}
             </DrawerDescription>
           </div>
-          {/* It keeps the focus when it turns off, so people don't lose their place. */}
           <Button
             className="-my-1.5 -me-2.5"
             disabled={!unread}

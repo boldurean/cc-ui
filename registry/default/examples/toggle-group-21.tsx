@@ -37,7 +37,6 @@ export function ToggleGroup21() {
         <ToggleGroup
           aria-label="Supplier"
           className="@max-sm:w-full"
-          // A second press gives an empty list, and the parts of both suppliers show.
           onValueChange={setPicked}
           value={picked}
           variant="outline"
@@ -53,7 +52,6 @@ export function ToggleGroup21() {
         </ToggleGroup>
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
-        {/* The key takes the list back to its top when the filter changes. */}
         <ScrollArea className="h-36.5" key={supplier ?? 'all'} scrollFade>
           <ul>
             {shown.map((part) => (

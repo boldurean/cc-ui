@@ -8,7 +8,6 @@ import { Slider } from '@/registry/default/ui/slider';
 
 const meters = (loudness: number) => Math.round(loudness / 5);
 
-// A wave lights up as soon as the loudness passes the number in `above`.
 const waves = [
   { above: 0, path: 'M159.4 36.5a20 20 0 0 1 0 23' },
   { above: 20, path: 'M169.2 29.6a32 32 0 0 1 0 36.8' },

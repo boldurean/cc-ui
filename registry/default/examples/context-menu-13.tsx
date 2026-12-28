@@ -15,7 +15,6 @@ import {
 } from '@/registry/default/ui/context-menu';
 import { Menu, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
-// What is in the photo: the floor, the thing, its thin lines and the damage.
 type Photo = {
   id: string;
   name: string;
@@ -127,7 +126,6 @@ type Act = 'report' | 'send' | 'turn' | 'delete';
 
 type ActionsProps = { count: number; onAct: (act: Act) => void };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const PhotoActions = ({ count, onAct }: ActionsProps) => (
   <>
     <ContextMenuGroup>
@@ -143,7 +141,6 @@ const PhotoActions = ({ count, onAct }: ActionsProps) => (
   </>
 );
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const PickedMenu = (props: ActionsProps) => (
   <Menu>
     <MenuTrigger
@@ -166,7 +163,6 @@ type PhotoTileProps = ActionsProps & {
 };
 
 const PhotoTile = ({ photo, count, isPicked, onAct, onPick, onPickOnly }: PhotoTileProps) => (
-  // A right click on a photo outside the pick starts a new pick with that one photo.
   <ContextMenu onOpenChange={(open) => (open && !isPicked ? onPickOnly() : undefined)}>
     <ContextMenuTrigger render={<li className="relative select-none" />}>
       <button

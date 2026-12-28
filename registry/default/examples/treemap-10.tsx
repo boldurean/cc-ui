@@ -16,7 +16,6 @@ const groups = [
   { name: 'Accounts', color: 'var(--chart-amber)', label: 'var(--color-black)' },
   { name: 'Network', color: 'var(--chart-sky)', label: 'var(--color-black)' },
 ];
-// The part in front of the slash is the group, so its boxes stay together.
 const topics = [
   { path: 'Hardware/Laptop', tickets: 12 },
   { path: 'Hardware/Screen', tickets: 8 },

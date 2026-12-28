@@ -47,7 +47,6 @@ export function Listbox18() {
           ))}
         </ListboxList>
       </Listbox>
-      {/* The sum ends where the amounts in the rows end. */}
       <p
         aria-live="polite"
         className="mt-3 flex items-center justify-between gap-3 pe-5.25 tabular-nums"

@@ -6,27 +6,20 @@ import { createContext, useContext, useEffect, useId, useRef, useState } from 'r
 
 type Orientation = 'horizontal' | 'vertical';
 
-/** How large a panel is, in px, and whether it is folded. Without a size it shares the room. */
 export type PanelPlace = { size?: number; isCollapsed: boolean };
 
-/** How small and how large a panel may get, in px. `collapsed` is its size when it is folded. */
 export type PanelLimits = { min: number; max: number; collapsed?: number };
 
-// A key or a button sets the panel running to its new size. While people pull, it follows the hand at
-// once. When it folds under the hand, it runs after the hand for a moment.
 type Motion = 'rest' | 'run' | 'free' | 'snap';
 
 const clamp = (size: number, { min, max }: PanelLimits) =>
   Math.min(Math.max(size, min), Math.max(min, max));
 
-/** Where a panel lands when people pull it to a size. Half way below the smallest one it folds, and
- *  keeps in mind how large it was. */
 export const placeAt = (size: number, before: PanelPlace, limits: PanelLimits): PanelPlace =>
   limits.collapsed !== undefined && size < (limits.collapsed + limits.min) / 2
     ? { size: before.size, isCollapsed: true }
     : { size: clamp(size, limits), isCollapsed: false };
 
-// A folded panel opens with the first press, and a panel at its smallest size folds with the next.
 const placeAfterStep = (by: number, place: PanelPlace, limits: PanelLimits): PanelPlace => {
   const { size = limits.min, isCollapsed } = place;
   if (isCollapsed) return by > 0 ? { size: limits.min, isCollapsed: false } : place;
@@ -35,7 +28,6 @@ const placeAfterStep = (by: number, place: PanelPlace, limits: PanelLimits): Pan
   return { size: clamp(size + by, limits), isCollapsed: false };
 };
 
-/** Where a panel goes after a key. `by` is how far an arrow moves it. Other keys leave it alone. */
 export const placeAfterKey = (
   key: string,
   by: number,
@@ -53,21 +45,15 @@ export const placeAfterKey = (
 };
 
 type PanelOptions = {
-  /** Its size at the start, in px. Without it the panels share the room. */
   defaultSize?: number;
   minSize?: number;
   maxSize?: number;
-  /** Its size when it is folded. With it, people can fold the panel. 0 takes it away. */
   collapsedSize?: number;
   defaultCollapsed?: boolean;
-  /** Where people left the panel last time. It wins over the sizes above, and two presses on the
-   *  handle still go back to those. */
   savedPlace?: PanelPlace;
-  /** Called when people let go of the panel, with the place to save. */
   onSettled?: (place: PanelPlace) => void;
 };
 
-/** The size of one panel. Pass what it returns to the panel and to the handle beside it. */
 export const useResizablePanel = ({
   collapsedSize,
   defaultCollapsed = false,
@@ -95,7 +81,6 @@ export const useResizablePanel = ({
     id,
     limits: { collapsed: collapsedSize, max: maxSize, min: minSize },
     motion,
-    /** Goes along with the hand. */
     follow: (next: PanelPlace, last: PanelPlace) => {
       setPlace(next);
       setMotion((now) => {
@@ -103,12 +88,9 @@ export const useResizablePanel = ({
         return now === 'snap' ? 'snap' : 'free';
       });
     },
-    /** It got to its new size. */
     arrive: () => setMotion((now) => (now === 'snap' ? 'free' : now === 'run' ? 'rest' : now)),
     settle,
-    /** Folds the panel, or opens it at the size it had. */
     toggle: () => settle({ ...place, isCollapsed: !place.isCollapsed }),
-    /** Back to the size at the start. */
     reset: () => settle({ isCollapsed: false, size: defaultSize }),
   };
 };
@@ -120,8 +102,6 @@ const GroupContext = createContext<{ orientation: Orientation; isStacked: boolea
   orientation: 'horizontal',
 });
 
-// In a narrow place the panels stand one below the other. Nothing is folded there, because there is
-// nothing to win. The layout itself is CSS, this only tells the panels about it.
 const useIsStacked = (orientation: Orientation) => {
   const group = useRef<HTMLDivElement>(null);
   const [isStacked, setIsStacked] = useState(false);
@@ -146,14 +126,11 @@ const groups: Record<Orientation, string> = {
   vertical: 'flex-col',
 };
 
-/** Holds the panels and the handles between them, in one gray frame. Inside a panel of another group
- *  the frame goes away. */
 export function ResizablePanelGroup({
   className,
   orientation = 'horizontal',
   ...props
 }: React.ComponentProps<'div'> & {
-  /** Horizontal puts the panels side by side, vertical one below the other. */
   orientation?: Orientation;
 }): React.ReactElement {
   const { group, isStacked } = useIsStacked(orientation);
@@ -192,7 +169,6 @@ const restOfRoom: Record<Orientation, string> = {
   vertical: 'min-h-(--panel-min) flex-[1_1_0px]',
 };
 
-// Without a size of its own a panel takes the same share of the room as the one next to it.
 const styleOf = (panel: ResizablePanelState | undefined, minSize: number) => {
   if (panel === undefined) return { '--panel-min': `${minSize}px` };
   const size = panel.isCollapsed ? panel.limits.collapsed : panel.size;
@@ -208,8 +184,6 @@ const fullSize: Record<Orientation, string> = {
   vertical: 'min-h-[calc(var(--panel-open)-2px)]',
 };
 
-// A panel that goes away takes the focus with it when it was inside. It moves on to the handle, or to
-// the button that opens the panel again.
 const useFocusOnLeave = (isGone: boolean) => {
   const panel = useRef<HTMLDivElement>(null);
 
@@ -226,17 +200,13 @@ const useFocusOnLeave = (isGone: boolean) => {
   return panel;
 };
 
-/** A white sheet in the frame. With `panel` it has a size of its own, without it takes the room that
- *  is left. */
 export function ResizablePanel({
   className,
   minSize = 160,
   panel,
   ...props
 }: React.ComponentProps<'div'> & {
-  /** What `useResizablePanel` returns. */
   panel?: ResizablePanelState;
-  /** The least it needs, in px, when it takes the room that is left. */
   minSize?: number;
 }): React.ReactElement {
   const { isStacked, orientation } = useContext(GroupContext);
@@ -268,7 +238,6 @@ export function ResizablePanel({
       <div
         className={cn(
           'flex min-h-0 min-w-0 flex-1 flex-col',
-          // A panel that goes away or comes back is covered and uncovered. Its words stay in place.
           panel?.limits.collapsed === 0 && (isGone || isOnItsWay) && fullSize[orientation],
           className
         )}
@@ -294,15 +263,12 @@ const leastOf = (element: Element, orientation: Orientation) => {
   return Number.parseFloat(orientation === 'horizontal' ? minWidth : minHeight) || 0;
 };
 
-// How far the panels that take the rest of the room can still give way.
 const roomIn = (panel: Element, orientation: Orientation) =>
   [...(panel.parentElement?.children ?? [])]
     .filter((one) => one.matches('[data-slot=resizable-panel]:not([data-sized])'))
     .map((one) => sizeOf(one, orientation) - leastOf(one, orientation))
     .reduce((sum, room) => sum + Math.max(0, room), 0);
 
-/** What the page says about a panel right now: its real size, how large it can get here, and which
- *  way it grows when the handle moves to the right or down. */
 const look = (handle: Element, panel: ResizablePanelState, orientation: Orientation) => {
   const element = document.getElementById(panel.id);
   if (element === null) return undefined;
@@ -310,7 +276,6 @@ const look = (handle: Element, panel: ResizablePanelState, orientation: Orientat
   const isFirst = handle.compareDocumentPosition(element) === Node.DOCUMENT_POSITION_PRECEDING;
   const isMirrored = orientation === 'horizontal' && getComputedStyle(handle).direction === 'rtl';
   const max = Math.min(panel.limits.max, size + roomIn(element, orientation));
-  // While the panel still runs to its size, the next press counts from where it is going.
   const isRunning = element.getAnimations().length > 0;
   const own = panel.isCollapsed || isRunning ? panel.size : size;
 
@@ -325,7 +290,6 @@ const look = (handle: Element, panel: ResizablePanelState, orientation: Orientat
 type Sight = NonNullable<ReturnType<typeof look>>;
 type Pull = Sight & { from: number; last: PanelPlace };
 
-/** Follows the pointer from the moment people take hold until they let go. */
 const usePull = (panel: ResizablePanelState, orientation: Orientation) => {
   const pull = useRef<Pull | null>(null);
   const at = ({ clientX, clientY }: React.PointerEvent) =>
@@ -347,7 +311,6 @@ const usePull = (panel: ResizablePanelState, orientation: Orientation) => {
       pull.current = { ...pull.current, last: next };
       panel.follow(next, last);
     },
-    /** Lets go. With Escape the panel goes back to where it was. */
     letGo: (isCancelled = false) => {
       const { last, place } = pull.current ?? {};
       pull.current = null;
@@ -365,15 +328,12 @@ const handles: Record<Orientation, string> = {
     'flex h-2.5 w-auto cursor-row-resize before:h-1 before:w-7 after:inset-x-0 data-pulled:before:w-10 pointer-coarse:after:-inset-y-3',
 };
 
-/** The grip in the gap between two panels. People pull it, press the arrow keys, or press it twice to
- *  go back to the size at the start. */
 export function ResizableHandle({
   className,
   disabled = false,
   panel,
   ...props
 }: React.ComponentProps<'hr'> & {
-  /** The panel that it moves, the one right before or after it. */
   panel: ResizablePanelState;
   disabled?: boolean;
 }): React.ReactElement {
@@ -398,7 +358,6 @@ export function ResizableHandle({
   };
 
   return (
-    // A separator that moves is a control, which the rule does not know.
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <hr
       aria-controls={panel.id}
@@ -410,7 +369,6 @@ export function ResizableHandle({
       aria-valuenow={now === undefined ? undefined : Math.round(now)}
       aria-valuetext={now === undefined ? undefined : `${Math.round(now)} px`}
       className={cn(
-        // The grip is drawn before it. After it lies the place to take hold of, wider for a finger.
         'relative z-10 m-0 shrink-0 touch-none select-none items-center justify-center overflow-visible border-0 outline-none after:absolute',
         'before:rounded-full before:bg-foreground/20 before:transition-[width,height,background-color] before:duration-150 hover:before:bg-foreground/40 focus-visible:before:outline-2 focus-visible:before:outline-ring focus-visible:before:outline-offset-2 data-pulled:before:bg-foreground motion-reduce:before:transition-none',
         handles[orientation],

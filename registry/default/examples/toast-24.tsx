@@ -34,8 +34,6 @@ type Step = keyof typeof steps;
 
 const closeToast = () => toastManager.close(toastId);
 
-// The number has a place of its own, so the words around it stand still. A screen reader hears the
-// whole time once and not a new number every second.
 const countdown = (seconds: number) => (
   <>
     <span aria-hidden="true">
@@ -49,7 +47,6 @@ const countdown = (seconds: number) => (
   </>
 );
 
-// However the toast goes, by the button, a swipe or Escape, nothing is wiped.
 const showCountdown = (onCancel: () => void) =>
   toastManager.add({
     id: toastId,
@@ -57,7 +54,6 @@ const showCountdown = (onCancel: () => void) =>
     title: countdown(secondsToStop),
     description: 'After that their files are gone',
     timeout: 0,
-    // An update nods by default. A number that counts down stays still.
     data: { rootProps: { style: { animation: 'none' } } },
     actionProps: { children: 'Cancel', onClick: closeToast },
     onClose: onCancel,

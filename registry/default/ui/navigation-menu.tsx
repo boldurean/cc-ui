@@ -8,12 +8,9 @@ import { cn } from 'cn';
 const triggerClassName =
   'inline-flex h-9 shrink-0 cursor-default select-none items-center justify-center gap-1 rounded-lg px-3 font-medium text-base text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background data-popup-open:bg-accent sm:h-8 sm:text-sm';
 
-// The look of a trigger, for a plain link that sits in the bar next to the triggers.
 export const navigationMenuTriggerStyle = (className?: string): string =>
   cn(triggerClassName, className);
 
-// Base UI keeps the orientation to itself, so the root writes it out for the list and the icons
-// to style themselves by.
 export function NavigationMenu({
   className,
   orientation = 'horizontal',
@@ -63,8 +60,6 @@ export function NavigationMenuTrigger({
   );
 }
 
-// Points down in a bar and turns while its menu is open. In a vertical list it points to the side
-// the submenu opens on.
 export function NavigationMenuIcon({
   className,
   children,
@@ -84,7 +79,6 @@ export function NavigationMenuIcon({
   );
 }
 
-// Content slides in from the side of the trigger people moved to. Reduced motion keeps the fade.
 export function NavigationMenuContent({
   className,
   ...props
@@ -152,8 +146,6 @@ export function NavigationMenuPopup({
 }): React.ReactElement {
   return (
     <NavigationMenuPrimitive.Portal {...portalProps}>
-      {/* The positioner's ::before fills the gap to the trigger, so the pointer can cross it
-          without the menu closing. */}
       <NavigationMenuPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

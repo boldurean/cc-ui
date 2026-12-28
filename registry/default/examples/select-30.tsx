@@ -74,7 +74,6 @@ const periods = Object.entries(reports).map(([value, { label }]) => ({ value, la
 const sumOf = (counts: number[]) => counts.reduce((sum, count) => sum + count, 0);
 const steps = (length: number) => Array.from({ length }, (_, step) => step);
 
-// With few parcels each one is a block. With many, the late ones share a block and so do the others.
 const blocksOf = ({ onTime, late }: Bar, most: number) =>
   most > 4
     ? [

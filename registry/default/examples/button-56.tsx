@@ -48,7 +48,6 @@ type RackActionsProps = {
   onArchive: () => void;
 };
 
-// Open leads to another page, so it is a link with the look of the two buttons next to it.
 const RackActions = ({ id, isCopied, isBack, onCopy, onArchive }: RackActionsProps) => (
   <div className="flex shrink-0 gap-1 @max-xs:gap-0">
     <IconAction

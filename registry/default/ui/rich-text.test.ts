@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import type { RichTextNode } from '../lib/rich-text';
 import { RichText } from './rich-text';
 
-// Only what stands inside, without the box and its classes.
 const html = (...content: RichTextNode[]) =>
   renderToStaticMarkup(make(RichText, { content: { type: 'doc', content } })).replace(
     /^<div[^>]*>|<\/div>$/g,

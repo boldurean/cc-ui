@@ -22,7 +22,6 @@ type PadProps = { signature: Signature; onChange: Dispatch<SetStateAction<Signat
 
 const empty: Signature = { strokes: [], typed: false };
 
-// One press without a move leaves a single point, and that is no signature yet.
 const isSigned = ({ strokes, typed }: Signature) =>
   typed || strokes.some(({ points }) => points.length > 1);
 
@@ -45,7 +44,6 @@ const Pad = ({ signature, onChange }: PadProps) => {
     onChange({ strokes: [...strokes, stroke], typed: false });
   };
 
-  // Moves can come faster than the page draws, so each point goes on top of the latest state.
   const draw = (event: PointerEvent<SVGSVGElement>) => {
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
       return;

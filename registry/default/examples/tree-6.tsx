@@ -50,7 +50,6 @@ export function Tree6() {
             value={typed}
           />
         </InputGroup>
-        {/* While people search, every rack with a match stands open. */}
         <Tree
           aria-label="Servers"
           canPick={(value) => !everyRack.includes(value)}

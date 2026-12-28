@@ -18,17 +18,21 @@ type Rhythm = (typeof loaderRhythms)[keyof typeof loaderRhythms];
 
 export const loaderWidth = (columns: number) => columns * pitch - pitch / 2;
 
-const mix = (value: number) => {
+const uint32Range = 2 ** 32;
+const cellSpread = 0x9e3779b1;
+const textSeed = 0x9e3779b9;
+
+const scrambleBits = (value: number) => {
   const a = Math.imul(value ^ (value >>> 16), 0x7feb352d);
   const b = Math.imul(a ^ (a >>> 15), 0x846ca68b);
   return (b ^ (b >>> 16)) >>> 0;
 };
 
 const unit = (seed: number, cell: number, salt: number) =>
-  mix(mix(seed + Math.imul(cell + 1, 0x9e3779b1)) + salt) / 4294967296;
+  scrambleBits(scrambleBits(seed + Math.imul(cell + 1, cellSpread)) + salt) / uint32Range;
 
 export const seedFrom = (text: string) =>
-  [...text].reduce((seed, char) => mix(seed + (char.codePointAt(0) ?? 0)), 0x9e3779b9);
+  [...text].reduce((seed, char) => scrambleBits(seed + (char.codePointAt(0) ?? 0)), textSeed);
 
 export const dotTiming = (seed: number, cell: number, rhythm: Rhythm = loaderRhythms.strip) => {
   const cycle = Math.round(rhythm.shortest + unit(seed, cell, 1) * rhythm.spread);
@@ -102,8 +106,6 @@ export const Loader = ({
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        // size-auto keeps the drawn size: icon rules in buttons and fields size every svg that has
-        // no size- class, and would stretch the 6 px grid to 16 px.
         className={cn('size-auto shrink-0 overflow-visible', size === 'strip' && 'text-loader')}
       >
         {cellsOf(columns, seed, rhythm).map(({ index, x, y, cycle, delay }) => (

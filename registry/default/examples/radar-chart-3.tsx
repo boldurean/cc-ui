@@ -36,7 +36,6 @@ const chartOf = (picked: string) => {
   const points = [...pointsOf(ours, ours), ...pointsOf(next, picked)];
 
   return defineChart({
-    // Every model is the next laptop here, so one shape turns into the other.
     svgAnimation: { duration: 400, easing: 'ease-out' },
     marks: [
       polar({

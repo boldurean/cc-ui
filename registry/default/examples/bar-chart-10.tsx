@@ -5,7 +5,6 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Each step stands in the middle, so the funnel narrows from both sides.
 const steps = [
   { step: 'Opened', tickets: 480 },
   { step: 'Read by a person', tickets: 431 },

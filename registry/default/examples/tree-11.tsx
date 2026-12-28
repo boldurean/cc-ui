@@ -21,7 +21,6 @@ const sites = [
 const failed = 'Server 7';
 const wayToFailed = ['Leeds', 'Rack B5'];
 
-// The dot stands on every closed and open branch with the problem somewhere inside.
 const Problem = () => (
   <span className="ms-2 inline-block size-1.5 rounded-full bg-destructive align-middle">
     <span className="sr-only">, a problem inside</span>

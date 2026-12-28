@@ -151,7 +151,6 @@ const MainMenu = ({ current, onGo }: LinksProps) => (
   </NavigationMenu>
 );
 
-// Help stands alone at the end of the bar, so its panel lines up with the end of its heading.
 const HelpMenu = ({ current, onGo }: LinksProps) => (
   <NavigationMenu aria-label="Help" className="ms-auto max-sm:hidden">
     <NavigationMenuList>
@@ -171,7 +170,6 @@ const HelpMenu = ({ current, onGo }: LinksProps) => (
   </NavigationMenu>
 );
 
-// On a phone one button holds every link of the bar.
 const PhoneMenu = ({ current, onGo }: LinksProps) => {
   const [open, setOpen] = useState(false);
   const go = (title: string) => {

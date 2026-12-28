@@ -1,11 +1,6 @@
-// Plain rules for the files people pick: what fits, what kind it is and how to write its size.
-
 export type FileRules = {
-  /** The same words as the accept attribute: image/*, .pdf or application/pdf. */
   accept?: string;
-  /** The most bytes one file may have. */
   maxSize?: number;
-  /** How many files still fit. */
   maxFiles?: number;
 };
 
@@ -39,7 +34,6 @@ const reasonFor = (
   return file.size > maxSize ? 'size' : undefined;
 };
 
-/** Splits files into those that fit and those that do not, each with its reason. */
 export const sortFiles = (files: readonly File[], rules: FileRules = {}) => {
   const { maxFiles = Infinity } = rules;
   const read = files.map((file) => ({ file, reason: reasonFor(file, rules) }));
@@ -58,7 +52,6 @@ const units = [
   { name: 'KB', bytes: 1000, digits: 0 },
 ];
 
-/** 840 KB, 1.2 MB, 7.6 GB. Counts in thousands, as macOS and phones do. */
 export const fileSize = (bytes: number, locale = 'en') => {
   const unit = units.find((one) => bytes >= one.bytes);
   if (unit === undefined) return `${bytes} B`;
@@ -80,7 +73,6 @@ const endingOf = (name: string) => (name.includes('.') ? (name.split('.').at(-1)
 
 const kinds = Object.keys(endings) as (keyof typeof endings)[];
 
-/** What to write on the tile of a file, and the kind that gives it a color. */
 export const fileKind = (name: string): { kind: FileKind; label: string } => {
   const ending = endingOf(name).toLowerCase();
   return {
@@ -92,7 +84,6 @@ export const fileKind = (name: string): { kind: FileKind; label: string } => {
 export const hasFiles = (data: Pick<DataTransfer, 'types'> | null) =>
   data?.types.includes('Files') ?? false;
 
-// A browser hands out the entries of a folder in parts, and an empty part is the last one.
 const entriesIn = async (reader: FileSystemDirectoryReader): Promise<FileSystemEntry[]> => {
   const part = await new Promise<FileSystemEntry[]>((resolve, reject) => {
     reader.readEntries(resolve, reject);
@@ -111,10 +102,6 @@ const filesIn = async (entry: FileSystemEntry): Promise<File[]> => {
   return (await Promise.all(inside.map(filesIn))).flat();
 };
 
-/**
- * Reads what people drop. The list of a drop is empty one moment later, so the entries are taken
- * before anything waits.
- */
 export const readDrop = async ({ files, items }: DataTransfer, openFolders = false) => {
   const dropped = [...items]
     .filter(({ kind }) => kind === 'file')

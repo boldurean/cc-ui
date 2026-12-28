@@ -4,7 +4,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 import type React from 'react';
 
-// Facts about one thing. The list knows the layout, and each item follows it.
 const descriptionListVariants = cva(
   'group/description-list @container/description-list min-w-0 text-base sm:text-sm',
   {
@@ -39,7 +38,6 @@ export function DescriptionItem({
   total = false,
   ...props
 }: React.ComponentProps<'div'> & {
-  /** The sum at the end of a list. */
   total?: boolean;
 }): React.ReactElement {
   return (
@@ -48,7 +46,6 @@ export function DescriptionItem({
         'group/description-item flex min-w-0',
         'group-data-[layout=stacked]/description-list:flex-col group-data-[layout=stacked]/description-list:gap-0.5',
         'group-not-data-[layout=stacked]/description-list:items-start group-not-data-[layout=stacked]/description-list:gap-x-3 group-not-data-[layout=stacked]/description-list:py-2.5',
-        // Too narrow for two columns: the value goes under its label.
         '@max-[15rem]/description-list:group-data-[layout=aside]/description-list:flex-col',
         className
       )}
@@ -89,9 +86,7 @@ export function DescriptionValue({
   emptyText = 'None',
   ...props
 }: React.ComponentProps<'dd'> & {
-  /** Stands at the end of the row: a small button, such as Change or Copy. */
   action?: React.ReactNode;
-  /** What a screen reader says in place of the dash when there is no value. */
   emptyText?: string;
 }): React.ReactElement {
   const missing = isMissing(children);
@@ -121,7 +116,6 @@ export function DescriptionValue({
         )}
       </div>
       {action !== undefined && (
-        // The button is higher than a line of text, and the row keeps its height.
         <div className="-my-1.5 flex shrink-0 self-center" data-slot="description-action">
           {action}
         </div>

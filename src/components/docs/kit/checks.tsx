@@ -7,8 +7,6 @@ import { SelectButton } from '@/registry/default/ui/select';
 import { CheckIcon, MousePointer2Icon } from 'lucide-react';
 import { cn } from 'cn';
 
-// How we check our own examples, as small pictures, and what we have not checked yet.
-
 const Widths = () => (
   <div className="flex w-62 max-w-full flex-col gap-2.5">
     <Card>

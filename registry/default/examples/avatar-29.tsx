@@ -6,7 +6,6 @@ import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { Spinner } from '@/registry/default/ui/spinner';
 
-// A plain person shape stands in for a real photo. The gray is half clear, so it fits light and dark.
 const photo = `data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='gray'><path fill-opacity='.2' d='M0 0h64v64H0z'/><g fill-opacity='.56'><circle cx='32' cy='25' r='11'/><path d='M10 64c0-13 9-22 22-22s22 9 22 22z'/></g></svg>"
 )}`;
@@ -76,7 +75,6 @@ const Facts = () => (
 );
 
 export function Avatar29() {
-  // The photo waits for the first press, so there is time to look at the initials.
   const [step, setStep] = useState<Step>('held');
 
   useEffect(() => {

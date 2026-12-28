@@ -2,7 +2,6 @@ import { hidden, makeDrawing, shown } from '@/drawings/kit';
 import { lineThrough, onCircle, type Point } from '@/drawings/shapes';
 import { Label, Quiet } from '@/drawings/ui';
 
-// One laptop, then the other one over it. People see at once where each of them is better.
 const loop = 8;
 const center: Point = [92, 84];
 const radius = 62;

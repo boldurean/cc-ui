@@ -30,7 +30,6 @@ const steps: Step[] = [
   { id: 'pay', title: 'Pay Hartmann', wait: 'Opens when they are on the shelf', tasks: [] },
 ];
 
-// A step is locked as long as one step before it has a task left.
 const lockedSteps = (ticked: string[]) =>
   steps
     .filter((_, position) =>
@@ -121,7 +120,6 @@ export function Accordion10() {
           240 patch cables from Hartmann, 12 boxes
         </p>
       </div>
-      {/* Only what people closed is kept, so a step opens by itself once it is no longer locked. */}
       <Accordion
         className="flex flex-col gap-2"
         multiple

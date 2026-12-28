@@ -1,7 +1,6 @@
 import { makeDrawing, shown } from '@/drawings/kit';
 import { Label, Quiet } from '@/drawings/ui';
 
-// An order on its way. The ring moves on by one, and the line behind it fills.
 const loop = 8;
 const moved = 3;
 const end = 7.4;

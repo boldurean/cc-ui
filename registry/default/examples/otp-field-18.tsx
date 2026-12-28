@@ -18,7 +18,6 @@ import { Spinner } from '@/registry/default/ui/spinner';
 const places = [1, 2, 3, 4, 5, 6];
 const checkMs = 2000;
 
-// The first check runs until people press Cancel, so they get to see it. The next one ends.
 type Check = 'first' | 'typing' | 'running' | 'right';
 
 const stateLine = 'flex items-center gap-2 text-sm';

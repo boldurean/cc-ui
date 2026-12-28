@@ -24,7 +24,6 @@ const chartOf = (site: Site) => {
   const tickets = months.map((month, index) => ({ month, count: sites[site].at(index) ?? 0 }));
 
   return defineChart({
-    // Every site has the same months, so one line can turn into the next.
     svgAnimation: { duration: 400, easing: 'ease-out' },
     marks: [
       crosshair({ x: true, y: false }),

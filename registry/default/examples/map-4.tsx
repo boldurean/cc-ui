@@ -13,7 +13,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Each room is a box with its corners in meters. The name of the team room stands left of the way.
 const rooms = [
   { room: 'Oak', kind: 'Room', box: [0, 0, 11, 7], x: 5.5, y: 3.5 },
   { room: 'Birch', kind: 'Room', box: [11, 0, 20, 7], x: 15.5, y: 3.5 },

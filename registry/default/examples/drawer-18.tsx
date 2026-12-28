@@ -32,7 +32,6 @@ export const Drawer18 = () => {
   const [note, setNote] = useState('');
   const hasDraft = note.trim().length > 0;
 
-  // With a draft, a swipe, Escape or a tap outside asks first instead of closing.
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen || hasDraft);
     setConfirmOpen(!nextOpen && hasDraft);

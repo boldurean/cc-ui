@@ -66,7 +66,6 @@ type Move = {
   done: string;
 };
 
-// One list for the menu and for the keyboard, so a key in the menu is a key that works.
 const moves: Move[] = [
   {
     id: 'take',
@@ -114,7 +113,6 @@ type TicketProps = {
   onWatch: (isWatched: boolean) => void;
 };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const TicketActions = ({ ticket, onMove, onWatch }: TicketProps) => (
   <>
     {moves
@@ -132,7 +130,6 @@ const TicketActions = ({ ticket, onMove, onWatch }: TicketProps) => (
   </>
 );
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const MoreButton = (props: TicketProps) => (
   <Menu>
     <MenuTrigger

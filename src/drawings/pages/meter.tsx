@@ -1,7 +1,6 @@
 import { makeDrawing, Measure, moves, Note, shown } from '@/drawings/kit';
 import { Label, Quiet } from '@/drawings/ui';
 
-// The fill is the value's place in its range: from 500 to 1000, 700 sits at 40% and 900 at 80%.
 const loop = 7;
 const width = 300;
 

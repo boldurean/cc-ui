@@ -18,8 +18,6 @@ type Slot = number | 'before' | 'after';
 const pagesFrom = (first: number, count: number) =>
   Array.from({ length: count }, (_, step) => first + step);
 
-// The current page keeps `reach` neighbors on each side. The number of places never changes, so
-// the buttons stay where they are while people page.
 const slotsFor = (page: number, reach: number): Slot[] => {
   const atEnd = 3 + 2 * reach;
   if (page <= 3 + reach) return [...pagesFrom(1, atEnd), 'after', lastPage];
@@ -27,7 +25,6 @@ const slotsFor = (page: number, reach: number): Slot[] => {
   return [1, 'before', ...pagesFrom(page - reach, 2 * reach + 1), 'after', lastPage];
 };
 
-// A phone has room for five places. There Previous and Next lead to the neighbors.
 const widths = [
   { reach: 1, className: 'max-sm:hidden' },
   { reach: 0, className: 'sm:hidden' },

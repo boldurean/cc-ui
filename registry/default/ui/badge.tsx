@@ -30,8 +30,6 @@ export const badgeVariants = cva(
         secondary: 'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
         success: 'bg-success/8 text-success-foreground dark:bg-success/16',
         warning: 'bg-warning/8 text-warning-foreground dark:bg-warning/16',
-        // Colors that only tell kinds apart, such as where stock came from. They carry no meaning of
-        // good or bad, so states keep the tones above.
         cobalt:
           'bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300 [button&,a&]:hover:bg-cobalt-500/20 dark:[button&,a&]:hover:bg-cobalt-400/24',
         azure:

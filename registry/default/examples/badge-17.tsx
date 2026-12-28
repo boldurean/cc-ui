@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 
-// Today is 15 December. A delivery that is late says by how many days.
 const deliveries = [
   { what: '2 monitors', from: 'Hartmann', day: '27 November', site: 'Dublin', daysLate: 18 },
   { what: '40 power cable sets', from: 'Hartmann', day: '9 December', site: 'Dublin', daysLate: 6 },

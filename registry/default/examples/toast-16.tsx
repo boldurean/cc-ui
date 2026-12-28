@@ -15,7 +15,6 @@ const total = 24;
 const perStep = 4;
 const toastId = 'printing-labels';
 
-// Each bar code is one thick line with gaps.
 const boxes = [
   { name: 'Box 1041', content: '40 patch cables', gaps: '2 1 1 2 3 1 1 1 2 2' },
   { name: 'Box 1042', content: '24 fiber cables', gaps: '1 1 3 1 2 2 1 1 1 2' },
@@ -25,7 +24,6 @@ const boxes = [
 const showEnd = (words: { type: string; title: string; description: string }) =>
   toastManager.add({ ...words, id: toastId, actionProps: undefined, data: undefined });
 
-// An update nods by default. A count that goes on step by step stays still.
 const printingToast = (count: number, onStop: () => void) => ({
   type: 'loading',
   title: 'Printing labels',

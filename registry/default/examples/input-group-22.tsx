@@ -6,7 +6,6 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default
 
 const minutesInDay = 24 * 60;
 
-// Times are kept as minutes after midnight. Text that is no time gives null.
 const readTime = (text: string) => {
   const [, hours, minutes] = text.trim().match(/^([01]?\d|2[0-3]):?([0-5]\d)$/) ?? [];
   return hours === undefined ? null : Number(hours) * 60 + Number(minutes);
@@ -15,14 +14,12 @@ const readTime = (text: string) => {
 const writeTime = (time: number) =>
   `${Math.floor(time / 60)}:${String(time % 60).padStart(2, '0')}`;
 
-// A shift that ends before it starts runs past midnight.
 const writeLength = (start: number, end: number) => {
   const length = (end - start + minutesInDay) % minutesInDay;
   const minutes = length % 60;
   return `${Math.floor(length / 60)} h${minutes > 0 ? ` ${minutes} min` : ''}`;
 };
 
-// Each part is as wide as its text, and the one being typed gets a gray ground.
 const partClassName =
   '*:field-sizing-content *:h-6! *:w-auto! *:min-w-8 *:rounded-sm *:px-1! *:leading-6! *:transition-none! *:focus:bg-input';
 

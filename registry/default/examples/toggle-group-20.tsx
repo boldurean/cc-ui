@@ -11,7 +11,6 @@ import {
 const timeOf = (minutes: number) =>
   `${Math.floor(minutes / 60) % 24}:${String(minutes % 60).padStart(2, '0')}`;
 
-// Each bar is the average power of 5 minutes, of an hour or of a day, in kW.
 const lastHour = [4.7, 4.6, 4.5, 4.4, 4.3, 4.3, 4.2, 4.2, 4.1, 4.1, 4, 4.2].map((power, place) => ({
   time: timeOf(13 * 60 + 50 + place * 5),
   power,
@@ -22,7 +21,6 @@ const lastDay = [
   5.2, 5.1, 5, 4.2,
 ].map((power, place) => ({ time: timeOf((15 + place) * 60), power }));
 
-// From Monday 16 November to today.
 const lastMonth = [
   3.9, 4, 4.1, 4, 3.9, 3, 2.9, 4, 4.2, 4.1, 4.1, 3.9, 3.1, 3, 4.2, 4.3, 4.3, 4.2, 4.1, 3.2, 3.1,
   4.4, 4.3, 4.4, 4.5, 4.3, 3.4, 3.3, 4.4, 4.2,
@@ -86,7 +84,6 @@ export function ToggleGroup20() {
     <Card className="@container w-full max-w-md">
       <CardPanel className="flex flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-          {/* The width is fixed, so a longer name never pushes the group to another line. */}
           <div aria-live="polite" className="w-52">
             <p className="flex items-baseline gap-2 text-muted-foreground text-sm">
               <CardTitle className="text-foreground text-sm" render={<span />}>
@@ -103,7 +100,6 @@ export function ToggleGroup20() {
           </div>
           <ToggleGroup
             aria-label="Look back"
-            // A second press gives an empty list, and the graph goes back to the whole month.
             onValueChange={(next) => setPicked(next as Span[])}
             value={picked}
             variant="outline"

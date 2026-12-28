@@ -23,7 +23,6 @@ import {
 const freePlaces = ['Hall 1, C3', 'Hall 1, C5', 'Hall 2, A2', 'Hall 2, A6'];
 const answerTime = 4000;
 
-// As tall as the four places that come, so the open list keeps its size.
 const PlacesOnTheirWay = () => (
   <Loader
     className="h-32 w-full flex-row gap-2 sm:h-28 [&_svg]:text-loader"

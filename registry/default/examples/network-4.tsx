@@ -26,7 +26,6 @@ const devices = [
 ];
 const { nodes, links } = treeLayout(devices, { path: 'path', delimiter: '/', orientation: 'left' });
 
-// All that hangs on the broken switch is offline too.
 const broken = 'SW-02';
 const stateOf = (id: string) => (id.split('/').includes(broken) ? 'Offline' : 'Online');
 

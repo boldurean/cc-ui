@@ -95,7 +95,6 @@ const Results = ({ word, waiting }: ResultsProps) => {
       >
         {waiting ? 'Looking in Dublin and Leeds' : sayFound(found.length)}
       </p>
-      {/* Always as tall as five rows, so a short answer moves nothing. */}
       <ul aria-busy={waiting} aria-label="Parts" className="min-h-75">
         {waiting && rows.map(({ id, name }) => <ResultSkeleton key={id} name={name} />)}
         {!waiting &&
@@ -109,11 +108,9 @@ const Results = ({ word, waiting }: ResultsProps) => {
 export function Skeleton10() {
   const [word, setWord] = useState(firstWord);
   const [answered, setAnswered] = useState(firstWord);
-  // The bars stay until the first press, so there is time to look at them.
   const [step, setStep] = useState<Step>('held');
   const field = useRef<HTMLInputElement>(null);
 
-  // Every new letter starts the wait again.
   useEffect(() => {
     if (step !== 'asking') return undefined;
     const answer = window.setTimeout(() => {

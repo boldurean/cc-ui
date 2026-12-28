@@ -22,7 +22,6 @@ const railKit = { name: 'Rail kit, 2U', count: 4, price: 5 };
 const powerCable = { name: 'Power cable set', price: 12.5 };
 const fixedLines = [patchCable, railKit];
 
-// Nobody can order more than there is in stock.
 const limits = { min: 1, max: 40 };
 
 const euros = (amount: number) =>

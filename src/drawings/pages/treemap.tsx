@@ -1,7 +1,6 @@
 import { makeDrawing, shown } from '@/drawings/kit';
 import { Label, Quiet } from '@/drawings/ui';
 
-// The bigger the box, the more room it takes. One after the other says how much.
 const loop = 9;
 const folders = [
   { name: 'backups', words: 'Backups', size: '32 TB', x: 0, y: 0, w: 128, h: 118, from: 0 },

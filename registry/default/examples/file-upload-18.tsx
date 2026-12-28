@@ -28,7 +28,6 @@ import {
   FileUploadTrigger,
 } from '@/registry/default/ui/file-upload';
 
-// Files that came together stay one line, however many they are.
 type Batch = { id: string; name: string; count: number; size: number };
 
 const firstBatches: Batch[] = [

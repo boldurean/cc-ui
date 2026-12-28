@@ -2,7 +2,6 @@ import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from 'lucide-react';
 import { makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Tap } from '@/drawings/ui';
 
-// Seven slots that never move: the numbers change in them, and the current page keeps the middle.
 const loop = 7.5;
 const turn = loop / 3;
 const pages = [4, 5, 6];

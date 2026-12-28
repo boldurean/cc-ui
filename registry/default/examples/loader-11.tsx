@@ -6,7 +6,6 @@ import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FrameTitle } from '@/registry/default/ui/frame';
 import { Loader } from '@/registry/default/ui/loader';
 
-// Where the six servers of a rack stand in the drawing, from the top.
 const places = [10.5, 35, 59.5, 84, 108.5, 133];
 const bays = [34.5, 44.5, 54.5, 64.5, 74.5, 84.5];
 const ordinals = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
@@ -90,7 +89,6 @@ const Arrow = () => (
 
 type WayProps = { copied: number; copying: boolean; onAgain: () => void };
 
-// The line stops on both sides of the strip, 12 px away from it.
 const Way = ({ copied, copying, onAgain }: WayProps) => (
   <div className="flex min-w-0 flex-1 flex-col items-center gap-4 @max-xl:order-last @max-xl:basis-full @xl:pt-17">
     <div className="flex w-full items-center justify-center gap-3">
@@ -123,7 +121,6 @@ const Way = ({ copied, copying, onAgain }: WayProps) => (
 
 export function Loader11() {
   const [copied, setCopied] = useState(2);
-  // Minutes since midnight, so 800 is 13:20.
   const [start, setStart] = useState(800);
   const copying = copied < places.length;
   const end = start + places.length * minutesPerServer;

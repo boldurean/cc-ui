@@ -20,7 +20,6 @@ const Stop = ({ name, Icon }: (typeof stops)['from']) => (
   </span>
 );
 
-// The words above say the same, so the drawing is only for the eye.
 const Route = () => (
   <div
     aria-hidden="true"
@@ -48,13 +47,11 @@ export function Checkbox15() {
   const [forGood, setForGood] = useState(true);
   const [closed, setClosed] = useState(false);
 
-  // The pressed button goes away, so the focus stays in this place.
   const close = (isClosed: boolean) => {
     setClosed(isClosed);
     place.current?.focus();
   };
 
-  // Both states lie in one cell of the grid, so the place keeps its height.
   return (
     <div
       className="grid w-full max-w-72 outline-none *:col-start-1 *:row-start-1"

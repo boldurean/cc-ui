@@ -19,7 +19,6 @@ const facts = [
   { name: 'By', value: 'Vasilii Boldurean' },
 ];
 
-// The start says what it is and the end says which one, so only the middle goes.
 const cutMiddle = (name: string, start = 7, end = 10) =>
   name.length <= start + end ? name : `${name.slice(0, start)}…${name.slice(-end)}`;
 

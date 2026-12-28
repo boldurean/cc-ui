@@ -24,7 +24,6 @@ const parts = [
 export function ScrollArea3() {
   return (
     <ScrollArea className="h-80 max-w-80 rounded-lg border" overscrollContain>
-      {/* The table brings its own scroll box, here the scroll area does that work. */}
       <Table aria-label="Stock" className="w-max" render={<div className="contents" />}>
         <TableHeader>
           <TableRow>

@@ -85,7 +85,6 @@ const linkTo = (name: string, onGo: () => void) => ({
   },
 });
 
-// Blue only for what waits for people. The other counts stay gray.
 const Count = ({ list, count }: { list: ListName; count: number }) => (
   <Badge
     className={list === 'Open' ? undefined : 'bg-foreground/8'}
@@ -225,10 +224,8 @@ export function Breadcrumb14() {
 
   const ticketsIn = (list: ListName | null) => tickets.filter((ticket) => ticket.list === list);
   const ticket = tickets.find(({ id }) => id === place.id);
-  // A solved ticket changes its list, and the trail goes with it.
   const list = ticket?.list ?? place.list;
 
-  // The pressed step or row is gone on the next page, so the focus moves to the trail.
   const goTo = (next: Place) => {
     setPlace(next);
     trail.current?.focus({ preventScroll: true });

@@ -35,7 +35,6 @@ const people = [
   },
 ];
 
-// In minutes: the work takes three hours, and the network goes off one hour in.
 const work = { length: 180, offAfter: 60, offFor: 20 };
 
 const toPercent = (minutes: number) => `${(minutes / work.length) * 100}%`;

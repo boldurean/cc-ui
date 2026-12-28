@@ -47,9 +47,6 @@ import {
   TriangleAlertIcon,
 } from 'lucide-react';
 
-// One picture for each job on the introduction, made of our own parts. What opens over a page stands
-// still here, so people see it without a press.
-
 const Question = () => (
   <Card className="w-full max-w-92 shadow-lg/8">
     <CardHeader>
@@ -206,7 +203,6 @@ const Details = () => (
   <div className="relative size-full max-w-104 overflow-hidden rounded-lg border bg-background">
     <div className="flex flex-col gap-5 p-5">
       {lines.map((width, index) => (
-        // Plain strokes for the page behind, all the same and never in another order.
         <span className={`h-2 rounded-xs bg-foreground/8 ${width}`} key={`${index + 1} ${width}`} />
       ))}
     </div>
@@ -280,7 +276,6 @@ const Name = () => (
   </div>
 );
 
-/** By the name of the component, as in its address. */
 export const jobPictures: Partial<Record<string, ReactNode>> = {
   alert: <Warning />,
   'alert-dialog': <Question />,

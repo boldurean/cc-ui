@@ -41,7 +41,6 @@ const goods = [
   { name: 'laptops, 14 inch', supplier: 'Northlink', price: 1140, pieces: [10, 4, 15] },
 ];
 
-// Two orders came in on every working day, the newest two on Wednesday 9 December.
 const dateOf = (row: number) => {
   const workdays = Math.floor(row / 2);
   const weekends = Math.ceil((workdays - 2) / 5);
@@ -62,7 +61,6 @@ const ordersOfRound = (round: number) =>
     };
   });
 
-// Stands in for your server, which sends only the orders of one page.
 const orders = Array.from({ length: 11 }, (_, round) => ordersOfRound(round)).flat();
 
 type Order = (typeof orders)[number];
@@ -103,7 +101,6 @@ type Slot = number | 'before' | 'after';
 const pagesFrom = (first: number, count: number) =>
   Array.from({ length: count }, (_, step) => first + step);
 
-// The current page keeps `reach` neighbors on each side, and the number of places never changes.
 const slotsFor = (page: number, reach: number): Slot[] => {
   const atEnd = 3 + 2 * reach;
   if (page <= 3 + reach) return [...pagesFrom(1, atEnd), 'after', lastPage];
@@ -111,7 +108,6 @@ const slotsFor = (page: number, reach: number): Slot[] => {
   return [1, 'before', ...pagesFrom(page - reach, 2 * reach + 1), 'after', lastPage];
 };
 
-// A narrow frame has room for five places. There Previous and Next lead to the neighbors.
 const widths = [
   { reach: 1, className: '@max-md:hidden' },
   { reach: 0, className: '@md:hidden' },

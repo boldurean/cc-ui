@@ -39,7 +39,6 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lon
 
 const isWeekend = (date: Date) => date.getDay() % 6 === 0;
 
-// Tim drives from Monday to Wednesday, Fergal on the two days after.
 const driverOn = (day: Date) => (day.getDay() < 4 ? 'Tim' : 'Fergal');
 
 type DayFieldProps = { day: Date; onChange: (day: Date) => void };

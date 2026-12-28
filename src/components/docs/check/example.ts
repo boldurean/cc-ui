@@ -1,5 +1,3 @@
-// The example on the page. It mends itself, one fault after the other, and types every change.
-
 const broken = `<Dialog>
   <DialogTrigger
     render={<Button size="icon" />}
@@ -16,7 +14,6 @@ const broken = `<Dialog>
   </DialogPopup>
 </Dialog>`;
 
-/** `line` is where the fix is typed, `faults` the lines our rules mark before it. */
 type Change = { rule: string; line: number; faults: readonly number[]; from: string; to: string };
 
 const changes: readonly Change[] = [
@@ -66,7 +63,6 @@ const changes: readonly Change[] = [
 
 export type Step = Omit<Change, 'from' | 'to'> & { before: string; after: string };
 
-/** The fixes in their order, each with the whole code before and after it. */
 export const steps: readonly Step[] = changes.reduce<readonly Step[]>((done, change) => {
   const before = done.at(-1)?.after ?? broken;
   const { from, to, ...step } = change;
@@ -81,8 +77,6 @@ const sharedStart = (a: string, b: string) => {
 };
 const reversed = (text: string) => [...text].toReversed().join('');
 
-/** The code while somebody types the change: first the old words go, then the new ones come.
- *  `typed` is where the new words stand so far. */
 export const typedBetween = (before: string, after: string, progress: number) => {
   const start = sharedStart(before, after);
   const end = sharedStart(reversed(before.slice(start)), reversed(after.slice(start)));
@@ -102,9 +96,6 @@ export const typedBetween = (before: string, after: string, progress: number) =>
   };
 };
 
-// --- The clock of the example -------------------------------------------------------------------
-
-/** Time to look at the fault, to type the fix, and to read the rule, in milliseconds. */
 const pace = { look: 1600, type: 1000, read: 3600 };
 const typingTick = 40;
 
@@ -112,13 +103,11 @@ export type Clock = { step: number; ms: number };
 export const start: Clock = { step: 0, ms: 0 };
 export const finish: Clock = { step: steps.length, ms: 0 };
 
-/** Right after a fix is typed: what a press on a step shows. */
 export const typedAt = (step: number): Clock => ({ step, ms: pace.look + pace.type });
 
 export const isFinished = ({ step }: Clock) => step >= steps.length;
 export const progressOf = ({ ms }: Clock) => (ms - pace.look) / pace.type;
 
-/** How long nothing changes from here, so the page does not work for nothing. */
 export const pauseAfter = ({ ms }: Clock) => {
   if (ms < pace.look) return pace.look - ms;
   if (ms < pace.look + pace.type) return typingTick;

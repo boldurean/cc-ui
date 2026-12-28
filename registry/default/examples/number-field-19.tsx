@@ -23,7 +23,6 @@ const typed = 4921;
 
 const inKwh = (reading: number) => `${reading.toLocaleString('en')} kWh`;
 
-// A meter only counts up, so a lower number is a slip of the finger.
 const problemOf = (reading: number | null) => {
   if (reading === null) return 'Type the number on the meter';
   if (reading < november.reading) return 'Less than in November. Is a digit missing?';
@@ -55,7 +54,6 @@ export function NumberField19() {
   const [problem, setProblem] = useState(problemOf(typed));
   const [saved, setSaved] = useState(false);
 
-  // Typing takes the red away. Leaving the field or pressing Save checks again.
   const change = (next: number | null) => {
     setReading(next);
     setProblem(undefined);

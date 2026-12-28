@@ -2,7 +2,6 @@ import { CheckIcon, ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
 import { makeDrawing, pressed, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Lit, Quiet, Rule, Tap, Text } from '@/drawings/ui';
 
-// A short list of actions behind a button: a pick runs it, and the menu is out of the way again.
 const loop = 6.8;
 const x = 140;
 const y = 36;

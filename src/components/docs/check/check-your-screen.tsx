@@ -12,8 +12,6 @@ import { Kbd, KbdGroup } from '@/registry/default/ui/kbd';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import { cn } from 'cn';
 
-// --- What the rules say ---------------------------------------------------------------------------
-
 const Note = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className="flex flex-col gap-1 px-3 pt-3">
     <p className="text-base font-semibold text-foreground">{title}</p>
@@ -128,8 +126,6 @@ const Verdict = ({ outcome, ...remarks }: RemarksProps & { outcome?: Outcome }) 
   return note ? <Note title={note.title}>{note.text}</Note> : null;
 };
 
-// --- The field ------------------------------------------------------------------------------------
-
 const Samples = ({ onPick }: { onPick: (sample: Sample) => void }) => (
   <div className="flex flex-col gap-1 py-3">
     <p className="px-3.75 text-base font-semibold text-foreground">No code at hand?</p>
@@ -178,7 +174,6 @@ const Bar = ({ isEmpty, onClear }: { isEmpty: boolean; onClear: () => void }) =>
 const takesText = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.matches('input, textarea') || target.isContentEditable);
 
-// A paste anywhere on the page counts, unless people paste into a field, such as the search.
 const usePaste = (onPaste: (text: string) => void) =>
   useEffect(() => {
     const handlePaste = (event: ClipboardEvent) => {
@@ -191,18 +186,15 @@ const usePaste = (onPaste: (text: string) => void) =>
     return () => document.removeEventListener('paste', handlePaste);
   }, [onPaste]);
 
-// Not on a touch screen, where the keyboard would come up and cover half of the page.
 const putCaretIn = (field: HTMLTextAreaElement | null) => {
   if (window.matchMedia('(pointer: fine)').matches) field?.focus({ preventScroll: true });
 };
 
-// The caret waits in the field from the start, as in a search page.
 const useCaretAtStart = (field: RefObject<HTMLTextAreaElement | null>) =>
   useEffect(() => {
     if (window.location.hash === '') putCaretIn(field.current);
   }, [field]);
 
-/** The field people paste a screen into, with what our rules say about it. */
 export const CheckYourScreen = () => {
   const [code, setCode] = useState('');
   const [pickedKey, setPickedKey] = useState<string>();

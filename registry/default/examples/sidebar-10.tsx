@@ -41,7 +41,6 @@ const pages = [
 
 const blocks = ['first', 'second', 'third'];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -52,7 +51,6 @@ const ownState: SidebarContextProps = {
   toggleSidebar: () => undefined,
 };
 
-// The clock and the battery of the phone lie above the page and the menu.
 const StatusBar = () => (
   <div
     aria-hidden="true"
@@ -142,7 +140,6 @@ export function Sidebar10() {
   const closer = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
-  // The pressed button leaves with its side, so the focus moves to its partner.
   const show = (next: boolean) => {
     flushSync(() => setOpen(next));
     const partner = next ? closer : opener;

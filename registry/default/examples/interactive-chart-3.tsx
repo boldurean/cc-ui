@@ -22,7 +22,6 @@ const orders = kinds.flatMap(({ kind, counts }) =>
 
 const chartOf = (shown: readonly string[], onChange: (next: readonly string[]) => void) =>
   defineChart({
-    // A line fades in and out. The others stay where they are.
     svgAnimation: { duration: 200, easing: 'ease-out' },
     marks: [lineY(orders, { x: 'month', y: 'count', color: 'kind' })],
     scales: {

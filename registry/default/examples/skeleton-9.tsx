@@ -17,7 +17,6 @@ import { Skeleton } from '@/registry/default/ui/skeleton';
 
 const server = { name: 'Rack server, 2U', front: 'drives', height: 'h-12.5' } as const;
 
-// A patch panel and the fans have nothing to look up, so nobody can pick them.
 const passive = [
   { id: 'patch', front: 'ports', height: 'h-6' },
   { id: 'fans', front: 'fans', height: 'h-25.5' },
@@ -260,7 +259,6 @@ const DeviceCard = ({ device, step, restarting, onRestart, onClose }: DeviceCard
   </Card>
 );
 
-// As tall as the card, so nothing moves when people close it.
 const NoDevice = () => (
   <p className="grid min-h-99 place-items-center rounded-2xl border border-dashed text-muted-foreground text-sm">
     Pick a device in the rack
@@ -268,7 +266,6 @@ const NoDevice = () => (
 );
 
 const useFacts = () => {
-  // The bars stay until the first press, so there is time to look at them.
   const [step, setStep] = useState<Step>('held');
 
   useEffect(() => {

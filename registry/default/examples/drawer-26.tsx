@@ -175,7 +175,6 @@ const TicketDetails = ({
   <DrawerPanel className="flex flex-col gap-4 text-sm">
     <div className="flex flex-col gap-1">
       <p className="font-semibold text-base leading-6">{title}</p>
-      {/* Room for every text, so the arrows stay under the thumb. */}
       <p className="min-h-10 text-muted-foreground max-[22.5rem]:min-h-15">{text}</p>
     </div>
     <dl>
@@ -202,7 +201,6 @@ export function Drawer26() {
 
   const closeTicket = () => {
     setOpen(open.toSpliced(place, 1));
-    // After the last one in the list comes the one before it.
     setPlace(Math.max(0, Math.min(place, open.length - 2)));
   };
 
@@ -222,7 +220,6 @@ export function Drawer26() {
           place={place}
         />
         {ticket && <TicketDetails ticket={ticket} />}
-        {/* On a very small phone the two buttons stand on top of each other. */}
         <DrawerFooter className="flex-row flex-wrap-reverse *:flex-1" variant="bare">
           <DrawerClose render={<Button size="lg" variant="outline" />}>
             Back to the list

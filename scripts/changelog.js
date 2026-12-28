@@ -1,6 +1,3 @@
-// Builds the Changelog page from the Change log table at the end of every docs page, so each
-// change is written once, on its page. Pure text in, text out: build-changelog.js reads and writes.
-
 const unquote = (text) => text.slice(1, -1).replace(/\\(.)/g, '$1');
 const quoted = String.raw`'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"`;
 const rowPattern = new RegExp(
@@ -8,7 +5,6 @@ const rowPattern = new RegExp(
   'g'
 );
 
-// The dated rows of a page's change log, the section that starts at "## Change log".
 export const changeRows = (mdx) => {
   const start = mdx.indexOf('\n## Change log');
   if (start < 0) return [];
@@ -23,9 +19,6 @@ export const changeRows = (mdx) => {
 const time = (date) => new Date(`${date} 00:00 UTC`).getTime();
 const isoDate = (date) => new Date(time(date)).toISOString().slice(0, 10);
 
-// Names a change for good, such as badge-2026-12-15, so a reader's browser can tell it was read.
-// The wording is not part of it: a fixed typo is not news. A second change of the same day gets -2,
-// counted from the oldest, so a new row on top never renames the ones below.
 const withIds = ({ title, slug, rows }) =>
   rows.map((row, index) => {
     const count = rows.slice(index).filter(({ date }) => date === row.date).length;
@@ -35,22 +28,16 @@ const withIds = ({ title, slug, rows }) =>
 
 const idsOf = (changes) => changes.map(({ id }) => id);
 
-// Every change, and the ones worth a notice in the sidebar: their rows say notify: true.
 export const changeIds = (pages) => {
   const changes = pages.flatMap(withIds);
   return { all: idsOf(changes), notify: idsOf(changes.filter(({ notify }) => notify)) };
 };
 
-// A change is a plain string on its page, but in this page's MDX braces and angle brackets would
-// start code, as in nativeButton={false}. Escaped, they stay text.
 export const mdxText = (text) => text.replace(/[{}<]/g, (mark) => `\\${mark}`);
 
-// The mark sits inside the bold name, so the line starts as text. A tag at the start of a line would
-// be a block of its own in MDX.
 const changeLine = ({ id, title, slug, change, pr }) =>
   `- **<NewMark id="${id}" />[${title}](/docs/${slug})**: ${mdxText(change)}${pr ? ` <PullLink pr="${pr}" />` : ''}`;
 
-// Newest date first. Under a date, one line per page, in the order of the page titles.
 export const changelogPage = (pages) => {
   const entries = pages.flatMap(withIds);
   const dates = [...new Set(entries.map(({ date }) => date))].toSorted((a, b) => time(b) - time(a));

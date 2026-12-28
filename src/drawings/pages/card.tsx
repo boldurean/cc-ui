@@ -1,7 +1,6 @@
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Btn, Field, Framed, Label, Quiet, Ring, Typed } from '@/drawings/ui';
 
-// Everything inside belongs to one thing: what it is, what it needs and the action that ends it.
 const loop = 7;
 
 export const { Hero, Compact } = makeDrawing({

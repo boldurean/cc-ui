@@ -72,7 +72,6 @@ const OrderRow = ({ order: { id, what, to, arrives, total } }: { order: Order })
   </TableRow>
 );
 
-// The list keeps the height of four rows and scrolls, so the frame stays still when the filter goes.
 const OrderTable = ({ shown }: { shown: Order[] }) => (
   <Table aria-label="Open orders" render={<div className="h-67.5 overflow-y-auto" />}>
     <TableHeader className="sticky top-0 z-1 bg-background shadow-[0_1px_var(--border)] [&_tr]:border-b-0">

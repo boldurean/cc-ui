@@ -18,7 +18,6 @@ const rows = ['A', 'B', 'C', 'D'];
 const places = Array.from({ length: 8 }, (_, place) => place + 1);
 const firstRacks = rows.flatMap((row) => places.map((place) => `${row}${place}`));
 
-// One letter for the row and a number for the place in it.
 const rackName = /^[A-Z]\d{1,2}$/;
 
 const byName = (one: string, other: string) => one.localeCompare(other, 'en', { numeric: true });

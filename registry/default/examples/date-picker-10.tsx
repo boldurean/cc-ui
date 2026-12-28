@@ -41,7 +41,6 @@ const BackField = ({ loan: { id, back }, onChange }: BackFieldProps) => {
     onChange(next);
     setOpen(false);
   };
-  // The cross goes away with the date, so the keyboard moves on to the field next to it.
   const clear = () => {
     onChange(undefined);
     triggerRef.current?.focus();

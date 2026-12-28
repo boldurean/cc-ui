@@ -16,7 +16,6 @@ const SiteRows = () => (
   </ul>
 );
 
-// Do: the same card steps down to 16 columns, at the end of the header, 16 px from the edge.
 export const LoaderHeaderDo = () => (
   <section className="flex w-64 max-w-full flex-col overflow-clip rounded-xl border bg-background bg-clip-padding text-start shadow-xs/5">
     <header className="flex h-11 items-center justify-between border-b px-4">

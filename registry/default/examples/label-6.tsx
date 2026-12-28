@@ -44,7 +44,6 @@ type PersonId = keyof typeof people;
 
 const options = Object.entries(people).map(([value, { name }]) => ({ label: name, value }));
 
-// Stock knows the number of its own laptops. Any other one has to be read off the sticker.
 const devices = {
   small: { name: 'Laptop, 14 inch', serial: 'SN-0481-7712' },
   large: { name: 'Laptop, 16 inch', serial: 'SN-0481-7930' },

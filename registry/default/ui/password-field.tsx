@@ -17,11 +17,9 @@ export type PasswordFieldProps = Omit<
   > & {
     className?: string;
     size?: InputProps['size'];
-    /** The name of the button with the eye. It stays the same when the password shows. */
     toggleLabel?: string;
   };
 
-/** A field for a password, with a button that shows what people typed. */
 export function PasswordField({
   className,
   defaultRevealed,

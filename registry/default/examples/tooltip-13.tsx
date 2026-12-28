@@ -40,7 +40,6 @@ const free = racks.reduce((sum, rack) => sum + rack.free, 0);
 type Rack = (typeof racks)[number];
 type Part = { name: string; units: number };
 
-// One tooltip for all bars: it slides from part to part instead of closing.
 const partTooltip = TooltipCreateHandle<Part>();
 
 const Bar = ({ rack }: { rack: Rack }) => (

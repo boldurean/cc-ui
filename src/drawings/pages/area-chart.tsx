@@ -2,7 +2,6 @@ import { hidden, makeDrawing, type Stop, shown } from '@/drawings/kit';
 import { areaUnder, lineThrough, type Point } from '@/drawings/shapes';
 import { Label, Quiet, Rule } from '@/drawings/ui';
 
-// Twelve weeks of backups. The disk fills up from left to right, and the number goes with it.
 const loop = 9;
 const floor = 136;
 const shares = [51, 53, 55, 60, 62, 65, 67, 71, 73, 76, 80, 82];

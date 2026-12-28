@@ -25,7 +25,6 @@ const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lon
 const twoDigits = (value: number) => String(value).padStart(2, '0');
 const timeOf = (date: Date) => `${twoDigits(date.getHours())}:${twoDigits(date.getMinutes())}`;
 
-// Understands 22:00, 2200 and 22. Anything else gives nothing back.
 const readTime = (text: string) => {
   const [, hours, minutes = '0'] = /^(\d{1,2})[:.]?(\d{2})?$/.exec(text.trim()) ?? [];
   if (hours === undefined || Number(hours) > 23 || Number(minutes) > 59) return undefined;
@@ -35,7 +34,6 @@ const readTime = (text: string) => {
 const withTime = (day: Date, hours: number, minutes: number, later = 0) =>
   new Date(day.getFullYear(), day.getMonth(), day.getDate() + later, hours, minutes);
 
-// The end always comes after the start. When its time is too early, it moves to the next day.
 const endAfter = (from: Date, to: Date) => {
   const [hours, minutes] = [to.getHours(), to.getMinutes()];
   if (to > from) return to;
@@ -107,7 +105,6 @@ const DayField = ({ date, firstDay, onChange }: MomentProps & { firstDay: Date }
 
 const TimeField = ({ date, onChange }: MomentProps) => {
   const [draft, setDraft] = useState<string | null>(null);
-  // Words that are no time are dropped, and the last good time comes back.
   const finish = () => {
     const read = readTime(draft ?? '');
     setDraft(null);

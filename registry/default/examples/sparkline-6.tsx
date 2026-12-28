@@ -13,7 +13,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Chart } from '@/registry/default/ui/charts';
 
-// The size of every backup, in GB. The first one is from December 8.
 const nights = [41, 42, 42, 43, 9, 44, 44, 45, 45, 46, 46, 47, 47, 48].map((size, index) => ({
   size,
   night: `December ${index + 8}`,

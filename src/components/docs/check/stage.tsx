@@ -28,7 +28,6 @@ const Picture = ({ kind, children }: { kind: keyof typeof signs; children: React
   );
 };
 
-/** The guideline behind a fault, with a wrong and a right picture. */
 export const Guideline = ({ rule, why, guide, dont, good }: Advice) => (
   <section className="grid gap-x-12 gap-y-6 @3xl:grid-cols-2 @3xl:px-4">
     <div className="flex flex-col items-start gap-2 @max-3xl:px-1">
@@ -51,7 +50,6 @@ export const Guideline = ({ rule, why, guide, dont, good }: Advice) => (
 
 type StageProps = { bar: ReactNode; code: ReactNode; side: ReactNode; under: ReactNode };
 
-/** Code on the left, what it is about on the right, and the guideline below both. */
 export const Stage = ({ bar, code, side, under }: StageProps) => (
   <div className="@container not-prose flex flex-col gap-8">
     <div className="rounded-3xl bg-muted p-1">

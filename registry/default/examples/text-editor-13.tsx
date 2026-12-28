@@ -55,7 +55,6 @@ type WritingProps = {
   onCancel: () => void;
 };
 
-// The editor starts only when somebody writes, so a page full of notes stays light.
 const Writing = ({ note, onSave, onCancel }: WritingProps) => {
   const text = useTextEditor({ label: 'Before a visit', content: note, autofocus: 'end' });
   const save = () => onSave(text.editor?.getJSON() ?? note);

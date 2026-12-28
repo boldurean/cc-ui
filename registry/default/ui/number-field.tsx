@@ -36,7 +36,6 @@ export function NumberField({
   );
 }
 
-// Read only is the same flat plate as in Input, and the two buttons go away, since they do nothing.
 export function NumberFieldGroup({
   className,
   ...props

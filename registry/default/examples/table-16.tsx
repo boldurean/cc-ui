@@ -40,7 +40,6 @@ export function Table16() {
             <section
               aria-label="Order lines"
               className="max-h-66 overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-              // People who use a keyboard scroll the list with the arrow keys.
               // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
             />

@@ -24,7 +24,6 @@ import {
   TooltipTrigger,
 } from '@/registry/default/ui/tooltip';
 
-// The text, and where the picked words start and end in it.
 type Note = { text: string; start: number; end: number };
 
 const firstText = `**Before 7:00**
@@ -35,7 +34,6 @@ const firstText = `**Before 7:00**
 const bullet = '- ';
 const address = 'https://';
 
-// Picking the signs together with the words counts as picking the words.
 const withoutSigns = ({ text, start, end }: Note, sign: string): Note => {
   const words = text.slice(start, end);
   const signed = words.length >= sign.length * 2 && words.startsWith(sign) && words.endsWith(sign);
@@ -66,7 +64,6 @@ const toggleWrap = (note: Note, sign: string): Note => {
       };
 };
 
-// A list works on whole lines, so the pick grows to the start and the end of its lines.
 const pickedLines = ({ text, start, end }: Note) => {
   const from = text.slice(0, start).lastIndexOf('\n') + 1;
   const to = end + (text.slice(end).split('\n').at(0) ?? '').length;
@@ -87,7 +84,6 @@ const toggleList = (note: Note): Note => {
   };
 };
 
-// The new link leaves its address picked, ready to type over.
 const addLink = ({ text, start, end }: Note): Note => {
   const opening = `[${text.slice(start, end)}](`;
   const from = start + opening.length;
@@ -195,7 +191,6 @@ const NoteEditor = () => {
       start: currentTarget.selectionStart,
       end: currentTarget.selectionEnd,
     });
-  // The new text has to be on the page before its words can be picked again.
   const apply = (change: (note: Note) => Note) => {
     const next = change(note);
     flushSync(() => setNote(next));

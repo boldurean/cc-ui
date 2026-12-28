@@ -40,7 +40,6 @@ const parts = [
 ];
 const groups = ['Servers', 'Networks', 'Racks', 'Laptops'];
 
-// Most parts are cheap and one costs €38,000. So each stop takes the same room on the track.
 const stops = [0, 10, 100, 1000, 2500, 6000, 40_000];
 const lastStop = stops.length - 1;
 const highest = 40_000;
@@ -224,7 +223,6 @@ export function Slider31() {
             </Button>
           </div>
         </FramePanel>
-        {/* As tall as the filter next to it. A longer list scrolls inside. */}
         <FramePanel className="min-h-92 min-w-0 flex-1 p-0 @max-xl:h-64 @max-xl:min-h-0 @max-xl:flex-none">
           <div className="absolute inset-0">
             <PartRows shown={shown} />

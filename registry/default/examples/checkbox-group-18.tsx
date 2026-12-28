@@ -15,7 +15,6 @@ const tasks = [
 
 type Task = (typeof tasks)[number];
 
-// Minutes since midnight.
 const start = 14 * 60;
 const handover = 15 * 60;
 

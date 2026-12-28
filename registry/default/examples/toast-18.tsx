@@ -21,7 +21,6 @@ const draft =
 
 const closeToast = () => toastManager.close(toastId);
 
-// However the toast goes, by the button, a swipe or Escape, somebody is there.
 const showWarning = (minutes: number, onStay: () => void) =>
   toastManager.add({
     id: toastId,
@@ -51,7 +50,6 @@ const showSignedOut = (onSignIn: () => void) =>
     onClose: undefined,
   });
 
-// The minutes that are left. Without a number somebody is there, and at zero the time is up.
 const useSignOut = () => {
   const [minutes, setMinutes] = useState<number | null>(null);
 

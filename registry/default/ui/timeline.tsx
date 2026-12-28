@@ -9,7 +9,6 @@ type TimelineState = 'done' | 'current' | 'next' | 'failed';
 const TimelineContext = createContext<number | undefined>(undefined);
 const TimelineItemContext = createContext<TimelineState>('done');
 
-// Left to right only where there is room for it. In a narrow place it runs from top to bottom.
 export function Timeline({
   className,
   orientation = 'vertical',
@@ -17,7 +16,6 @@ export function Timeline({
   ...props
 }: React.ComponentProps<'ol'> & {
   orientation?: 'vertical' | 'horizontal';
-  /** The step that is on now. The ones before it are done, the ones after it come next. */
   value?: number;
 }): React.ReactElement {
   return (
@@ -49,7 +47,6 @@ export function TimelineItem({
   step,
   ...props
 }: React.ComponentProps<'li'> & {
-  /** Without it the state comes from `step` and the `value` of the timeline. */
   state?: TimelineState;
   step?: number;
 }): React.ReactElement {
@@ -63,7 +60,6 @@ export function TimelineItem({
         className={cn(
           'group/timeline-item flex min-w-0 gap-3',
           '@md/timeline:group-data-[orientation=horizontal]/timeline:flex-1 @md/timeline:group-data-[orientation=horizontal]/timeline:flex-col @md/timeline:group-data-[orientation=horizontal]/timeline:gap-2',
-          // A time before the marker stands in a lane of its own.
           '*:data-[slot=timeline-time]:w-12 *:data-[slot=timeline-time]:text-end',
           className
         )}
@@ -96,14 +92,12 @@ const plates: Record<TimelineState, string> = {
   next: 'border border-foreground/24 border-dashed text-muted-foreground',
 };
 
-/** The sign of an event, and the line that leads to the next one. */
 export function TimelineMarker({
   children,
   className,
   stateText,
   ...props
 }: React.ComponentProps<'div'> & {
-  /** What a screen reader says before the event. Write it in your language. */
   stateText?: string;
 }): React.ReactElement {
   const state = useContext(TimelineItemContext);
@@ -172,7 +166,6 @@ export function TimelineContent({
   );
 }
 
-/** The title and the time on one line. Where they do not fit, the time goes under the title. */
 export function TimelineHeader({
   className,
   ...props
@@ -205,7 +198,6 @@ export function TimelineTitle({
   );
 }
 
-/** Pass `dateTime` when the moment is known exactly. */
 export function TimelineTime({
   className,
   dateTime,

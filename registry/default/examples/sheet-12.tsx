@@ -85,7 +85,6 @@ const dayAndMonth = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC',
 });
 
-// Counted from today, Tuesday 15 December 2026.
 const whenUnder = ({ part, place, limit }: Rule) => {
   const { now, weekly } = stock[part][place];
   const days = Math.round(((now - limit) / weekly) * 7);
@@ -291,7 +290,6 @@ const RuleEditor = ({ rule, onChange, onCancel, onSave }: EditorProps) => (
 
 export function Sheet12() {
   const [rule, setRule] = useState(firstRule);
-  // The draft lives outside the popup, so only Cancel forgets it.
   const [draft, setDraft] = useState(rule);
 
   return (

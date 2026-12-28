@@ -31,7 +31,6 @@ const months = Array.from({ length: 12 }, (_, month) =>
   monthFormat.format(new Date(2026, month, 1)).toLowerCase()
 );
 
-// Reads “20 jan” and “20 January 2027”. Without a year it is the next such day.
 const read = (text: string) => {
   const [, day = '', name = '', year] =
     /^(\d{1,2})\s*([a-z]{3,})\s*(\d{4})?$/.exec(text.trim().toLowerCase()) ?? [];
@@ -43,7 +42,6 @@ const read = (text: string) => {
     .at(0);
 };
 
-// Rounded, because a day is an hour shorter or longer when the clocks change.
 const distanceTo = (day: Date) => {
   const days = Math.round((day.getTime() - today.getTime()) / 86_400_000);
   if (days === 0) return 'today';
@@ -91,7 +89,6 @@ type EndCalendarProps = {
   onPick: (day: Date) => void;
 };
 
-// The day taken is filled. A typed one has a line around it until Enter takes it.
 const EndCalendar = ({ day, typed, month, onMonthChange, onPick }: EndCalendarProps) => (
   <Calendar
     className="w-full [--cell-size:--spacing(8.5)]"
@@ -169,7 +166,6 @@ const EndField = () => {
               align="start"
               anchor={groupRef}
               className="w-(--anchor-width) min-w-64 max-w-78"
-              // While people type, the cursor stays in the field.
               initialFocus={openBy === 'typing' ? false : undefined}
             >
               <TypedDay hint={openBy === 'typing'} typed={typed} />

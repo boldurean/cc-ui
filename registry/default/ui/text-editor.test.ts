@@ -33,7 +33,6 @@ const content = {
   content: [{ type: 'paragraph', content: [{ type: 'text', text: 'It is the switch' }] }],
 };
 
-// The server has no editor yet. People see the text at once, and nothing jumps when it comes.
 describe('the text editor on the server', () => {
   it('draws the text it starts with', () => {
     expect(draw({ content })).toContain('<p>It is the switch</p>');
@@ -55,7 +54,6 @@ describe('the text editor on the server', () => {
   });
 });
 
-// What the editor writes into the page for a link that comes with a stored or a pasted text.
 describe('a link in the editor', () => {
   const schema = getSchema([StarterKit.configure({ link: linkOptions })]);
   const hrefOf = (href: string) => {

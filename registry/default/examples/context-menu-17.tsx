@@ -19,7 +19,6 @@ const serial = 'SN-7731-0048';
 
 type ActionsProps = { onCopy: () => void; onFind: () => void };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const SerialActions = ({ onCopy, onFind }: ActionsProps) => (
   <>
     <ContextMenuItem onClick={onCopy}>
@@ -31,7 +30,6 @@ const SerialActions = ({ onCopy, onFind }: ActionsProps) => (
   </>
 );
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const MoreButton = (props: ActionsProps) => (
   <Menu>
     <MenuTrigger

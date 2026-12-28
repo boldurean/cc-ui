@@ -6,7 +6,6 @@ import { Button } from '@/registry/default/ui/button';
 
 type State = 'rest' | 'saving' | 'saved';
 
-// Stands in for your server: the work takes a moment, and the good news stays a little longer.
 const after: Partial<Record<State, { next: State; wait: number }>> = {
   saved: { next: 'rest', wait: 2000 },
   saving: { next: 'saved', wait: 1400 },

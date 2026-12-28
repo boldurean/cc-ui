@@ -1,12 +1,10 @@
 import { makeDrawing, Note, pressed, shown, type Stop } from '@/drawings/kit';
 import { Check, Tap, Text } from '@/drawings/ui';
 
-// The parent adds up its children: a dash for some, a tick for all, empty for none.
 const loop = 8.4;
 const turn = loop / 3;
 const places = ['Birmingham', 'Leeds', 'Manchester'];
 
-// The first place is on in the mix and in all, the rest only in all.
 const firstOn: Stop[] = [
   [0, 'opacity:1'],
   [turn * 2, 'opacity:1'],

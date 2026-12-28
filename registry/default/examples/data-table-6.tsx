@@ -25,7 +25,6 @@ const orders = [
 
 type Order = (typeof orders)[number];
 
-// A view is a name for filters that people would set again every morning.
 const views = [
   { value: 'all', label: 'All', filters: [] },
   { value: 'mine', label: 'Mine', filters: [{ id: 'who', value: [me] }] },

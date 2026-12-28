@@ -29,7 +29,6 @@ const work = [
   done,
   start: dayOf(from),
   end: dayOf(to),
-  // The part of the bar that is filled.
   reached: new Date(dayOf(from).getTime() + ((to - from) * done * 864e5) / 100),
 }));
 

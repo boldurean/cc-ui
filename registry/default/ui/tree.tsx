@@ -9,23 +9,19 @@ import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import { Loader } from '@/registry/default/ui/loader';
 
-/** Ticked, not ticked, or some of what is inside. */
 export type TreeChecked = boolean | 'mixed';
 
-/** The tick of a branch, from the ends inside it and the ones that are ticked. */
 export const checkedOf = (ends: readonly string[], checked: readonly string[]): TreeChecked => {
   const count = ends.filter((end) => checked.includes(end)).length;
   if (count === 0) return false;
   return count === ends.length ? true : 'mixed';
 };
 
-/** A press on a tick: all the ends inside, or none of them when all were ticked. */
 export const toggleChecked = (ends: readonly string[], checked: readonly string[]): string[] => {
   const others = checked.filter((one) => !ends.includes(one));
   return checkedOf(ends, checked) === true ? others : [...others, ...ends];
 };
 
-/** What a key has to know about a row in view. */
 export type TreeRow = { level: number; isBranch: boolean; isOpen: boolean; text: string };
 export type TreeStep = { to: number } | 'toggle' | undefined;
 
@@ -42,7 +38,6 @@ const intoOrOpen = (rows: readonly TreeRow[], at: number): TreeStep => {
   return (rows.at(at + 1)?.level ?? 0) > row.level ? { to: at + 1 } : undefined;
 };
 
-/** Where an arrow key, Home or End leads from a row: to another one, or it opens or closes this one. */
 export const stepFrom = (rows: readonly TreeRow[], at: number, key: string): TreeStep => {
   const row = rows.at(at);
   const steps: Record<string, TreeStep> = {
@@ -56,9 +51,7 @@ export const stepFrom = (rows: readonly TreeRow[], at: number, key: string): Tre
   return steps[key];
 };
 
-/** The next row that starts with the typed letters, from the top again after the last one. */
 export const findFrom = (rows: readonly TreeRow[], at: number, typed: string): number => {
-  // One letter goes on to the next match. With more of them the row people are at may still fit.
   const first = typed.length > 1 ? at : at + 1;
   const order = [...rows.keys()].map((index) => (first + index) % rows.length);
   const fits = (index: number) => rows.at(index)?.text.toLowerCase().startsWith(typed) ?? false;
@@ -82,7 +75,6 @@ const TreeContext = createContext<TreeValue>({
 });
 const LevelContext = createContext(0);
 
-// Kept outside when the prop is there, and in here when it is not.
 const useOwn = <T,>(outside: T | undefined, first: T, onChange?: (next: T) => void) => {
   const [inside, setInside] = useState(first);
   const change = (next: T) => {
@@ -95,7 +87,6 @@ const useOwn = <T,>(outside: T | undefined, first: T, onChange?: (next: T) => vo
 const itemSelector = '[role=treeitem]';
 const controlSelector = 'a, button, input, select, textarea';
 
-// The rows people can see, from top to bottom. A branch on its way shut doesn't count any more.
 const rowsIn = (tree: Element) =>
   [...tree.querySelectorAll<HTMLElement>(itemSelector)].filter(
     (item) => item.closest('[data-slot=tree-group][data-closed]') === null
@@ -110,14 +101,16 @@ const factsOf = (item: HTMLElement): TreeRow => ({
 
 const mirrored: Record<string, string> = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' };
 
-// Letters typed in a row belong together. After half a second a new word starts.
+const sameWordWithinMs = 500;
+
 const useTyped = () => {
   const typed = useRef({ letters: '', at: 0 });
   return {
-    isTyping: () => Date.now() - typed.current.at < 500 && typed.current.letters !== '',
+    isTyping: () =>
+      Date.now() - typed.current.at < sameWordWithinMs && typed.current.letters !== '',
     add: (letter: string) => {
       const now = Date.now();
-      const before = now - typed.current.at < 500 ? typed.current.letters : '';
+      const before = now - typed.current.at < sameWordWithinMs ? typed.current.letters : '';
       typed.current = { at: now, letters: before + letter.toLowerCase() };
       return typed.current.letters;
     },
@@ -148,11 +141,8 @@ const useKeys = (toggle: (value: string) => void) => {
   };
 };
 
-// These belong to the tree even when there is nowhere to go, so the page never scrolls away under it.
 const stepKeys = { ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, End: 1, Home: 1 };
 
-// The tree is one stop for Tab. From outside, the focus goes to the row people were at last, to the
-// one that is picked, or to the first.
 const useOneStop = () => {
   const last = useRef<HTMLElement | null>(null);
   const [isInside, setIsInside] = useState(false);
@@ -179,13 +169,10 @@ export type TreeProps = Omit<
   React.ComponentProps<'ul'>,
   'defaultValue' | 'onBlur' | 'onFocus' | 'onKeyDown' | 'onToggle'
 > & {
-  /** The row that is picked. */
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  /** Which rows can be picked. A press on any other branch only opens or closes it. */
   canPick?: (value: string) => boolean;
-  /** The branches that are open. */
   open?: readonly string[];
   defaultOpen?: readonly string[];
   onOpenChange?: (open: string[]) => void;
@@ -193,7 +180,6 @@ export type TreeProps = Omit<
 
 const nothingOpen: readonly string[] = [];
 
-/** Things that lie in other things. Give it an `aria-label` with the name of what it holds. */
 export function Tree({
   canPick = () => true,
   className,
@@ -249,7 +235,6 @@ const Turn = () => (
   </span>
 );
 
-// The row itself is pressed. The box only shows the tick, so nobody hears two controls.
 const Tick = ({ checked }: { checked: TreeChecked }) => (
   <span aria-hidden="true" className="flex shrink-0" inert>
     <Checkbox checked={checked === true} indeterminate={checked === 'mixed'} tabIndex={-1} />
@@ -257,18 +242,13 @@ const Tick = ({ checked }: { checked: TreeChecked }) => (
 );
 
 export type TreeItemProps = Omit<React.ComponentProps<'li'>, 'value' | 'onClick'> & {
-  /** Its name in `value` and `open`. No other row may have the same. */
   value: string;
   label: React.ReactNode;
   icon?: React.ReactNode;
-  /** Stands at the end of the row: a number, a badge, or a `TreeAction`. */
   end?: React.ReactNode;
-  /** With it the row has a box to tick, and a press ticks it. `checkedOf` gives the one of a branch. */
   checked?: TreeChecked;
   onCheckedChange?: (checked: boolean) => void;
-  /** Can be opened, but not picked or ticked. */
   disabled?: boolean;
-  /** What is inside: more items, or a `TreeNote`. With it the row is a branch. */
   children?: React.ReactNode;
 };
 
@@ -295,7 +275,6 @@ export function TreeItem({
   const press = () => {
     if (checked !== undefined) return disabled || onCheckedChange?.(checked !== true);
     if (canPick && !isPicked) tree.pick(value);
-    // A press on the picked branch closes it again. The first one only makes sure that it is open.
     const turns = isBranch && (isPicked || !canPick || !isOpen);
     if (turns) tree.toggle(value);
     return undefined;
@@ -353,7 +332,6 @@ export function TreeItem({
           </span>
         )}
         <span
-          // A long name ends in dots. A field in its place keeps its whole ring, and takes the row.
           className="min-w-0 truncate has-[input]:flex-1 has-[input]:overflow-visible"
           data-slot="tree-label"
           id={labelId}
@@ -374,7 +352,6 @@ export function TreeItem({
           className="h-(--collapsible-panel-height) flow-root min-w-0 [clip-path:inset(--spacing(-1))] transition-[height,clip-path] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 data-ending-style:overflow-hidden data-ending-style:[clip-path:inset(0)] data-starting-style:[clip-path:inset(0)] motion-reduce:transition-none"
           data-slot="tree-group"
           render={<ul />}
-          // A list inside a tree is a group, and no tag of HTML says so.
           // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
           role="group"
         >
@@ -385,14 +362,12 @@ export function TreeItem({
   );
 }
 
-/** A quiet line in place of rows: nothing inside, or they are on their way. */
 export function TreeNote({
   children,
   className,
   loading = false,
   ...props
 }: React.ComponentProps<'li'> & {
-  /** Puts the dots of our Loader in front of the words. */
   loading?: boolean;
 }): React.ReactElement {
   const level = useContext(LevelContext);
@@ -429,8 +404,6 @@ export function TreeNote({
   );
 }
 
-/** A small button at the end of a row. It shows when people point at the row or come to it with the
- *  keys, and always on a touch screen. Name it with `aria-label`. */
 export function TreeAction({
   className,
   ...props

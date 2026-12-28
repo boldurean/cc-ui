@@ -10,7 +10,6 @@ const firstHalf = [1, 2, 3];
 const secondHalf = [4, 5, 6];
 const codeLength = firstHalf.length + secondHalf.length;
 
-// The copy keeps the space, and the field drops it.
 const sentCode = '482 913';
 const rightCode = sentCode.replace(' ', '');
 

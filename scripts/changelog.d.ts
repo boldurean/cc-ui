@@ -1,4 +1,3 @@
-// Types for changelog.js, which the registry build runs as plain Node.
 export type ChangeRow = { date: string; change: string; pr?: number; notify?: true };
 export type ChangelogSource = { title: string; slug: string; rows: readonly ChangeRow[] };
 

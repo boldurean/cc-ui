@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { Badge } from '@/registry/default/ui/badge';
 import { Frame, FramePanel } from '@/registry/default/ui/frame';
 
-// Only a page that waits for the person here shows a count.
 const pages = [
   {
     name: 'Home',

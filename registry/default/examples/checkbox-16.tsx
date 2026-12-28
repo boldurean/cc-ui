@@ -47,7 +47,6 @@ const Face = ({ initials, tone }: typeof you) => (
   </Avatar>
 );
 
-// The count next to the faces says the same in words.
 const Faces = ({ withYou }: { withYou: boolean }) => (
   <div aria-hidden="true" className="flex gap-1 @max-2xs:hidden">
     {others.map((person) => (

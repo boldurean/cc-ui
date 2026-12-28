@@ -101,7 +101,6 @@ export function Progress9() {
       </FrameHeader>
       <FramePanel className="flex flex-col gap-3.5 p-4">
         <Roll />
-        {/* A new run gets a new bar, so the full one never slides back. */}
         <Progress key={run} locale="en" max={total} value={printed}>
           <div className="flex items-baseline justify-between gap-2">
             <ProgressLabel className="tabular-nums">

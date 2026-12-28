@@ -144,7 +144,6 @@ export function Toolbar7() {
   const change = (next: Partial<Job>) =>
     setJobs(jobs.map((job) => (picked.includes(job.id) ? { ...job, ...next } : job)));
 
-  // The toolbar goes away with the last pick, so the focus moves back to the list.
   const clear = () => {
     setPicked([]);
     list.current?.focus();

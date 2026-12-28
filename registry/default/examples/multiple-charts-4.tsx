@@ -17,7 +17,6 @@ import {
 } from '@/registry/default/ui/card';
 import { Chart } from '@/registry/default/ui/charts';
 
-// Closed tickets since 8:00, hour by hour.
 const rowsOf = (day: string, counts: number[]) =>
   counts.map((closed, index) => ({ day, closed, hour: 8 + index }));
 const yesterday = rowsOf('Yesterday', [0, 6, 14, 21, 27, 30, 37, 45, 52, 58]);

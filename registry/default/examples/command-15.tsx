@@ -33,7 +33,6 @@ const parts: Part[] = [
   { name: 'Fiber cable, 3 m', family: 'fiber cables', price: 9, stock: '96 in stock' },
 ];
 
-// Stands in the list as its last row and opens the rest of the matches.
 const more: Part = { name: 'Show all', family: '', price: 0, stock: '' };
 const moreGroup: Group = { name: 'More', items: [more] };
 const allGroups: Group[] = [{ name: 'Parts', items: parts }, moreGroup];
@@ -44,7 +43,6 @@ const toPrice = (amount: number) =>
 const toTotal = (amount: number) =>
   Number.isInteger(amount) ? `€${amount.toLocaleString('en')}` : toPrice(amount);
 
-// “12 rail kits” is the number 12 and the words “rail kit”. Without a number it is one.
 const read = (text: string) => {
   const [, digits = '', words = ''] = /^(\d{0,4})\s*(?:[x×]\s+)?(.*)$/.exec(text.trim()) ?? [];
   return { count: Math.max(1, Number(digits)), words: words.toLowerCase().replace(/s$/, '') };

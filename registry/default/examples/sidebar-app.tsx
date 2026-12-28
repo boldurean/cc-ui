@@ -49,7 +49,6 @@ type PageLinksProps = { pages: Page[]; current: string; onPick: (title: string) 
 
 const PageLinks = ({ pages, current, onPick }: PageLinksProps) => {
   const { setOpenMobile } = useSidebar();
-  // On a phone the sidebar is a sheet, so it closes after the pick.
   const pick = (title: string) => {
     onPick(title);
     setOpenMobile(false);

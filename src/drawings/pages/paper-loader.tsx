@@ -1,7 +1,6 @@
 import { makeDrawing, Measure, Note } from '@/drawings/kit';
 import { LoaderDots } from '@/drawings/ui';
 
-// The loader's dot grid: two rows on a 6 px pitch. A lit cell holds a 3 px dot, the rest is empty.
 const columns = 24;
 const width = columns * 6 - 3;
 const scale = 3.2;

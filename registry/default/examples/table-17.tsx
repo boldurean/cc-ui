@@ -50,8 +50,6 @@ const people = [
   },
 ];
 
-// With a mouse or a keyboard the button lies over the state and shows on hover and on focus. A
-// touch screen has no hover, so there the button always shows.
 const StateCell = ({ name, state, dot }: (typeof people)[number]) => (
   <TableCell className="relative w-32">
     <div className="flex items-center justify-between gap-4">

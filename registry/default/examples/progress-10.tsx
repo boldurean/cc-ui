@@ -24,7 +24,6 @@ const noteFor = (sent: number, running: boolean) => {
   return running ? 'Each customer gets one email' : `Stopped after ${sent} of ${total} emails`;
 };
 
-// It takes the place of the send button and has its size, so nothing moves.
 const SendingBar = ({ sent }: { sent: number }) => (
   <Progress
     aria-label="Sending the November invoices"

@@ -85,7 +85,6 @@ const PersonField = ({ person, onChange }: PersonFieldProps) => {
   );
 };
 
-// The count stands next to the label, not inside it, so the name of the field stays the same.
 const Count = ({ used }: { used: number }) => (
   <FieldDescription
     aria-live="polite"
@@ -130,7 +129,6 @@ export function Label3() {
         <NoteField note={note} onChange={setNote} />
       </CardPanel>
       <CardFooter>
-        {/* Two tight lines are no taller than the button, so a long name moves nothing. */}
         <CardDescription aria-live="polite" className="leading-4">
           {owner === null ? 'Still with you' : `Now with ${people[owner].name}`}
         </CardDescription>

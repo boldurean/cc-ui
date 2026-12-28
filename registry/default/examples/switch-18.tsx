@@ -50,7 +50,6 @@ const Truck = ({ here }: { here: boolean }) => (
   </g>
 );
 
-// One hour is 28 wide. The truck comes at 18:40.
 const OpenHours = ({ late }: { late: boolean }) => (
   <g className="fill-none stroke-[6]" strokeLinecap="round">
     <path className="stroke-foreground/16" d="M27 146h280" />

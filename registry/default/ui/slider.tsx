@@ -4,12 +4,6 @@ import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import * as React from 'react';
 import { cn } from 'cn';
 
-// The Paper inspector slider (owner, 10 December 2026, Paper Slider R1 · B): a 12 px pill track,
-// a white 20 × 14 pill thumb flush with both ends, 24 × 18 below 640 px, and a gray fill up to
-// the value. Gray, not Cobalt, so the one blue thing on a screen stays the main action.
-// An invisible 24 × 24 area centered on the thumb makes it easy to grab and meets the 24 px
-// target size (WCAG 2.5.8) while the thumb itself stays Paper-small. Under a coarse pointer the
-// area grows to 44 × 44, the size a finger needs.
 export function Slider({
   className,
   getAriaLabel,

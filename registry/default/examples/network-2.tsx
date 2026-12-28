@@ -24,8 +24,6 @@ const cables = [
   { from: 'Switch for Printers', to: 'Switch for Servers' },
 ];
 
-// The layout runs while the chart is drawn, not while the file loads. It touches a timer for a moment,
-// and a server such as Cloudflare Workers allows none before the first request.
 const chartOf = () => {
   const graph = forceLayout([...hubs, ...devices], cables, {
     nodeKey: 'id',

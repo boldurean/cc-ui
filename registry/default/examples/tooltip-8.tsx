@@ -83,7 +83,6 @@ export function Tooltip8() {
   const zoomBy = (step: number) =>
     setZoom((current) => Math.min(limits.max, Math.max(limits.min, current + step)));
 
-  // With Ctrl or Command these keys belong to the browser.
   const zoomByKey = ({ ctrlKey, key, metaKey }: KeyboardEvent) =>
     zoomBy(ctrlKey || metaKey ? 0 : (keySteps[key] ?? 0));
 

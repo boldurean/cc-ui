@@ -13,7 +13,6 @@ import {
 const limit = 27;
 const isHot = (degrees: number) => degrees > limit;
 
-// All eight have one scale, so a flat line means the same in every one of them.
 const chartOf = (degrees: number[]) => {
   const points = degrees.map((heat, hour) => ({ heat, hour }));
   const color = isHot(degrees.at(-1) ?? 0) ? 'var(--chart-orange)' : 'var(--chart-petrol)';

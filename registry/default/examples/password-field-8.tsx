@@ -30,7 +30,6 @@ const DeviceHeader = ({ opened }: { opened: boolean }) => (
   </CardHeader>
 );
 
-// The line keeps its height, so the card stays as tall when the hint goes away.
 const HintLine = ({ capsLock }: { capsLock: boolean }) => (
   <div aria-live="polite" className="min-h-4">
     <FieldError>Type the password</FieldError>
@@ -44,7 +43,6 @@ const HintLine = ({ capsLock }: { capsLock: boolean }) => (
 );
 
 export function PasswordField8() {
-  // On at first, so the hint is in view. The first key says how it really is.
   const [capsLock, setCapsLock] = useState(true);
   const [opened, setOpened] = useState(false);
 

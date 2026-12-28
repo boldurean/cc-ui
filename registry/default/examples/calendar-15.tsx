@@ -26,7 +26,6 @@ const daysLeft = defaultDateLib.differenceInCalendarDays(endsOn, today);
 
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
 
-// The two days of the contract itself. They stay where they are.
 const fixedDays = [
   { id: 'renew', day: renewBy, name: 'Last day to renew', swatch: 'border border-primary' },
   { id: 'ends', day: endsOn, name: 'Contract ends', swatch: 'bg-primary' },
@@ -75,7 +74,6 @@ const Legend = ({ remindOn, isOn, onSwitch }: LegendProps) => (
 export function Calendar15() {
   const [remindOn, setRemindOn] = useState(new Date(2027, 2, 1));
   const [isOn, setIsOn] = useState(true);
-  // Another day moves the reminder. The same day again turns it off.
   const pick = (next: Date | undefined) => {
     setRemindOn(next ?? remindOn);
     setIsOn(next !== undefined);

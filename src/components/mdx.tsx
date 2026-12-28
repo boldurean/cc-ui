@@ -57,8 +57,6 @@ const Snippet = ({ name, title, highlight }: SnippetProps) => (
   />
 );
 
-// A heading links to itself, so people can copy a link to the part they are reading.
-// The # shows on hover and keyboard focus.
 type AnchoredProps = ComponentProps<'h2'> & { as: 'h2' | 'h3' };
 
 const Anchored = ({ as: Tag, id, className, children, ...props }: AnchoredProps) => (
@@ -91,7 +89,6 @@ const H3 = ({ className, ...props }: ComponentProps<'h3'>) => (
   />
 );
 
-// Links into the docs stay in the app. Everything else is a plain link.
 const A = ({ href = '', className, children, ...props }: ComponentProps<'a'>) => {
   const [path, hash] = href.split('#');
   if (!path?.startsWith('/docs'))
@@ -114,9 +111,6 @@ const A = ({ href = '', className, children, ...props }: ComponentProps<'a'>) =>
   );
 };
 
-// A code block in the text gets the frame of the examples: its label and a copy button above,
-// the code in a white panel below. The label is the fence's title, such as ```bash title="Terminal".
-// Fumadocs also passes a language icon as an SVG string, which must not reach the DOM.
 type PreProps = ComponentProps<'pre'> & { icon?: string };
 
 const Pre = ({ title, icon: _icon, className, children, ...props }: PreProps) => (
@@ -137,8 +131,6 @@ const Pre = ({ title, icon: _icon, className, children, ...props }: PreProps) =>
   </Frame>
 );
 
-// A markdown table gets the same parts as PropsTable and FactsTable, so its rows, edges and
-// headings match every other table in the docs.
 const MdxTable = (props: ComponentProps<'table'>) => (
   <Frame className="not-prose my-4">
     <Table variant="card" {...props} />
@@ -207,7 +199,6 @@ export const getMDXComponents = (components?: MDXComponents) =>
     LastVisit,
     NewMark,
     PullLink,
-    // The Toast page mounts both providers for its live examples.
     ToastProvider,
     AnchoredToastProvider,
     ...components,

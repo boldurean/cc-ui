@@ -87,7 +87,6 @@ export function Toggle18() {
           People only
         </Toggle>
       </FrameHeader>
-      {/* The height stays, so the toggle keeps its place while notes come and go. */}
       <FramePanel className="h-92 overflow-hidden p-0">
         <ScrollArea scrollFade>
           <ul className="p-5">

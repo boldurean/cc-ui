@@ -47,7 +47,6 @@ export function Autocomplete12() {
 
   const { contains } = useAutocompleteFilter({ sensitivity: 'base' });
 
-  // The typing event sets the loading state, so the effect below only runs the search.
   const changeSearch = (value: string) => {
     setSearchValue(value);
     setError(null);

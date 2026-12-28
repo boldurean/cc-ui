@@ -40,7 +40,6 @@ const firstEntries: Entry[] = [
 
 const isSent = ({ sent, size }: Entry) => sent >= size;
 
-// One file at a time: the first one that is not in yet.
 const sendMore = (entries: Entry[]) => {
   const next = entries.find((entry) => !isSent(entry));
   return entries.map((entry) =>
@@ -92,7 +91,6 @@ export function FileUpload6() {
   const current = entries.find((entry) => !isSent(entry));
   const busy = current !== undefined;
 
-  // Stands in for your server.
   useEffect(() => {
     if (!busy) return undefined;
     const timer = setInterval(() => setEntries(sendMore), 400);

@@ -27,14 +27,10 @@ export function Tabs({ className, ...props }: TabsPrimitive.Root.Props): React.R
   );
 }
 
-// A press on a tab that is half out of view moves the whole of it in.
 const showWholeTab = ({ target }: React.MouseEvent<HTMLElement>) =>
   target instanceof Element &&
   target.closest('[role=tab]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
-// A row of tabs wider than its place scrolls sideways and fades at the edge that has more. It never
-// moves up and down. The padding keeps focus rings, the thumb's shadow and the underline inside the
-// scrolling box, and the margin takes that padding back.
 const TabsScroller = ({ children }: { children: React.ReactNode }) => (
   <ScrollAreaPrimitive.Root
     className="-m-1 min-w-0 in-data-[orientation=vertical]:shrink-0"
@@ -119,8 +115,6 @@ export function TabsTab({
 export function TabsPanel({ className, ...props }: TabsPrimitive.Panel.Props): React.ReactElement {
   return (
     <TabsPrimitive.Panel
-      // The old panel goes at once. It would stand under the new one for a frame otherwise, and the
-      // page below would jump.
       className={cn('flex-1 outline-none data-ending-style:hidden', className)}
       data-slot="tabs-content"
       {...props}

@@ -14,7 +14,6 @@ const load = [
   { server: 'SRV-06', shares: [12, 14, 28, 47, 63, 58, 49, 44] },
 ];
 
-// Every chart has the same two axes, or people could not compare them.
 const chartOf = (shares: number[]) => {
   const hours = shares.map((share, index) => ({ share, hour: 8 + index }));
   return defineChart({

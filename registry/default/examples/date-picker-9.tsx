@@ -25,7 +25,6 @@ import {
 
 const times = ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00'];
 
-// Times that are gone on a day of the week, Sunday first.
 const busyOn = [[], ['9:00', '13:00'], ['10:00'], ['9:00', '14:00'], ['11:00'], ['12:00'], []];
 
 const today = new Date(2026, 11, 15);
@@ -129,9 +128,7 @@ export function DatePicker9() {
   const [day, setDay] = useState(new Date(2026, 11, 17));
   const [time, setTime] = useState('10:00');
   const busy = busyOn.at(day.getDay()) ?? [];
-  // A time that is gone on the new day leaves the field empty. The old day brings it back.
   const start = times.includes(time) && !busy.includes(time) ? time : null;
-  // Without a time nothing is booked. The focus goes to the field that is still empty.
   const book = () => start === null && timeRef.current?.focus({ focusVisible: true });
 
   return (

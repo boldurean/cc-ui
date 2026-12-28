@@ -113,9 +113,7 @@ const HandoverFields = ({ handover, onChange }: PartProps) => (
 
 export function Dialog25() {
   const [open, setOpen] = useState(false);
-  // The draft lives outside the popup, so a press beside the dialog loses nothing.
   const [handover, setHandover] = useState(firstHandover);
-  // Cancel drops the draft. It goes when the dialog opens again, so nothing changes as it fades.
   const [dropped, setDropped] = useState(false);
 
   const handleOpenChange = (next: boolean) => {

@@ -56,7 +56,6 @@ const PartRow = ({ part }: { part: Part }) => (
   </CommandItem>
 );
 
-// Stands where the parts of the supplier come, under the same label.
 const NoOffers = ({ waiting }: { waiting: boolean }) => (
   <div className="flex min-h-0 flex-1 flex-col pt-1.5">
     <p className="flex h-7 shrink-0 items-center px-3 font-medium text-muted-foreground text-xs">
@@ -103,14 +102,12 @@ export function Command12() {
   const groups = toGroups(text.trim(), waiting);
   const hasOffers = groups.some(({ name }) => name === supplier);
 
-  // Stands in for a slow supplier. Every new letter asks again.
   useEffect(() => {
     if (!waiting) return undefined;
     const answer = window.setTimeout(() => setAnswered(text), answerTime);
     return () => window.clearTimeout(answer);
   }, [text, waiting]);
 
-  // The button goes away while the supplier looks, so the focus moves to the field.
   const askAgain = () => {
     setAnswered(null);
     field.current?.focus();

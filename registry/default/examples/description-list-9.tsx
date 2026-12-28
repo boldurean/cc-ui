@@ -20,7 +20,6 @@ import {
 
 type Fact = { label: string; value?: string; known: string };
 
-// `known` stands in for what your form would ask for.
 const firstFacts: Fact[] = [
   { known: '', label: 'Email', value: 'anton.klymko@example.com' },
   { known: '+353 1 555 0142', label: 'Phone' },

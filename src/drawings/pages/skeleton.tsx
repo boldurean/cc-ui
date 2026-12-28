@@ -1,7 +1,6 @@
 import { hidden, makeDrawing, moves, shown } from '@/drawings/kit';
 import { Btn, Label, Quiet } from '@/drawings/ui';
 
-// The same edges before and after: each block has the box of what replaces it.
 const loop = 7;
 const rows = [
   { name: 'Fergal Coffey', role: 'Buyer, Dublin', initials: 'FC', title: 68, line: 78 },

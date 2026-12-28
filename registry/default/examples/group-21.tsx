@@ -52,7 +52,6 @@ const UnitSwitch = ({ unit, onPick }: { unit: Unit; onPick: (unit: Unit) => void
 );
 
 export function Group21() {
-  // The weight stays as people typed it, so switching back and forth never changes it.
   const [weight, setWeight] = useState<Weight>({ amount: 18.5, unit: 'kg' });
   const [unit, setUnit] = useState<Unit>('kg');
 

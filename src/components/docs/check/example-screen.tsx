@@ -14,7 +14,6 @@ const arrives = 'transition-opacity duration-300 starting:opacity-0 motion-reduc
 
 type PartProps = { now: boolean; children: ReactNode; className?: string };
 
-// What the fix is about stands in full color, the rest steps back.
 const Part = ({ now, children, className }: PartProps) => (
   <div
     className={cn('transition-opacity duration-300', now ? 'opacity-100' : 'opacity-45', className)}
@@ -24,13 +23,10 @@ const Part = ({ now, children, className }: PartProps) => (
 );
 
 type ScreenProps = {
-  /** How many fixes are in. */
   fixed: number;
-  /** The fix on show, or undefined once everything is fixed. */
   step?: number;
 };
 
-/** The screen that the code on the left draws: an order, and the window that asks about it. */
 export const ExampleScreen = ({ fixed, step }: ScreenProps) => {
   const isDone = step === undefined;
   const hasName = fixed > 0;

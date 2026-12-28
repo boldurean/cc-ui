@@ -24,7 +24,6 @@ const parts = [
   color: row.used > 90 ? 'var(--chart-orange)' : 'var(--chart-petrol)',
 }));
 
-// The first ring is the outer one, so the rings and the list have the same order.
 const scales = {
   angle: { scale: scaleLinear().domain([0, 100]) },
   radius: {

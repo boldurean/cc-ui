@@ -1,7 +1,6 @@
 import { across, makeDrawing, moves, opacity, pressed } from '@/drawings/kit';
 import { Backdrop, Btn, Fact, Label, Rule, Tap, Text, Window } from '@/drawings/ui';
 
-// A full-height panel over the side of the page, with the details of the row people picked.
 const loop = 7;
 const rows = ['PO-48213', 'PO-48212', 'PO-48209'];
 const side = 150;

@@ -10,7 +10,6 @@ import {
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
 
-// A dialog asks one question. Its footer answers it: a way out, then the action named in a verb.
 export const ButtonDialog = () => (
   <Dialog>
     <DialogTrigger render={<Button variant="outline" />}>Move pieces…</DialogTrigger>

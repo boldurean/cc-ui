@@ -56,8 +56,6 @@ export function DrawerIndentBackground({
   );
 }
 
-// While a drawer is open, the page behind steps back: it shrinks to 98%, moves 8 px down and
-// rounds its top corners. A swipe on the drawer brings it back in step with the finger.
 export function DrawerIndent({
   className,
   ...props
@@ -199,7 +197,6 @@ export function DrawerPopup({
 }): React.ReactElement {
   const { position: contextPosition, modal } = useContext(DrawerContext);
   const position = positionProp ?? contextPosition;
-  // A non-modal drawer leaves the page usable: no backdrop, and presses pass through the viewport.
   const isModal = modal !== false;
 
   const popup = (
@@ -243,8 +240,6 @@ export function DrawerPopup({
             variant === 'inset' &&
               'before:hidden sm:rounded-2xl sm:border sm:after:bg-transparent sm:before:rounded-[calc(var(--radius-2xl)-1px)] sm:**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]',
             variant === 'straight' && '[--stack-step:0]',
-            // Bare keeps the slide, the swipe and the stacking, and drops the surface, so the
-            // content can draw cards of its own, such as an action sheet.
             variant === 'bare' &&
               'border-0 bg-transparent shadow-none before:hidden after:hidden data-nested-drawer-open:bg-transparent dark:data-nested-drawer-open:bg-transparent',
             (position === 'bottom' || position === 'top') &&
@@ -393,7 +388,6 @@ export function DrawerPanel({
   });
 
   if (scrollable) {
-    // The popup reserves keyboard space; extra viewport padding would overflow the panel.
     return (
       <ScrollArea
         className="touch-auto *:data-[slot=scroll-area-viewport]:pb-0!"

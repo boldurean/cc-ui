@@ -164,7 +164,6 @@ export function Menu25() {
         </div>
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
-        {/* The height of four rows, so the total stays where it is in a shorter version. */}
         <ul aria-label="Parts in the offer" className="min-h-58">
           {offer.lines.map((line) => (
             <LineRow key={line.part} {...line} />

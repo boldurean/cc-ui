@@ -92,8 +92,6 @@ const pages: PageRow[] = [
   },
 ];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
-// The menu counts as folded, so every icon brings up its name.
 const ownState: SidebarContextProps = {
   state: 'collapsed',
   open: false,
@@ -198,7 +196,6 @@ const List = ({ page: { name, kind, entries }, openIds, newIds, onOpen }: ListPr
 
 export function Sidebar15() {
   const [pageId, setPageId] = useState('tickets');
-  // Each list remembers its open row.
   const [openRows, setOpenRows] = useState<Record<string, string>>({ tickets: 'laptop' });
   const [newIds, setNewIds] = useState(['disk', 'network']);
   const page = pages.find(({ id }) => id === pageId);

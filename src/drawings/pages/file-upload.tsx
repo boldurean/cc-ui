@@ -1,8 +1,6 @@
 import { across, makeDrawing, moves, opacity, shown } from '@/drawings/kit';
 import { Box, Btn, Label, Quiet } from '@/drawings/ui';
 
-// A file is carried to the area and let go. The sheets open like a fan, gather into one pile, and the
-// file is on its way.
 const loop = 8;
 const near = 1.5;
 const letGo = 2.6;

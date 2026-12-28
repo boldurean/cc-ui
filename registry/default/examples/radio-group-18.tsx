@@ -64,7 +64,6 @@ const WayOption = ({ id }: { id: Way }) => (
 
 type TicketFieldProps = { value: string; onChange: (value: string) => void };
 
-// The line under the input shows the title of the ticket or the problem, so it is always there.
 const TicketField = ({ value, onChange }: TicketFieldProps) => {
   const ticket = findTicket(value);
 
@@ -121,7 +120,6 @@ export function RadioGroup18() {
           <WayOption id="same" />
         </RadioGroup>
         <Collapsible open={way === 'same'}>
-          {/* The panel cuts what sticks out, so the room for the focus ring lies inside it. */}
           <CollapsiblePanel className="-mx-1">
             <TicketField onChange={setOther} value={other} />
           </CollapsiblePanel>
@@ -131,7 +129,6 @@ export function RadioGroup18() {
         <Button onClick={reset} variant="outline">
           Cancel
         </Button>
-        {/* Both names of the button fit, so Cancel stays in its place. */}
         <Button className="min-w-30 sm:min-w-26" type="submit">
           {ways[way].action}
         </Button>

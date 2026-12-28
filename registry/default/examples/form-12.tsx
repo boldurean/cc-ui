@@ -111,7 +111,6 @@ const LineText = ({ line, value, autoFocus, onEdit }: LineTextProps) => (
 export function Form12() {
   const [site, setSite] = useState(dublin);
   const [open, setOpen] = useState<Line['id'] | null>('phone');
-  // The line people touched last takes the focus. It is empty at first, so the page keeps its own.
   const [last, setLast] = useState<Line['id'] | null>(null);
   const [changed, setChanged] = useState('2 December');
 

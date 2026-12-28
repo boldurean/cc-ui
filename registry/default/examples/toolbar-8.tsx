@@ -46,13 +46,11 @@ const shapeNames = ['photo', 'wide', 'square', 'tall'] as const;
 type Edit = { turn: number; mirrored: boolean; shape: keyof typeof shapes };
 const firstEdit: Edit = { turn: 0, mirrored: false, shape: 'photo' };
 
-// The part of the photo that stays, always from its middle.
 const cutOf = ({ shape }: Edit) => {
   const { width, height } = shapes[shape];
   return { x: (photo.width - width) / 2, y: (photo.height - height) / 2, width, height };
 };
 
-// A photo on its side gets smaller, so all of it still fits.
 const transformOf = ({ turn, mirrored }: Edit) =>
   `scaleX(${mirrored ? -1 : 1}) rotate(${turn}deg) scale(${turn % 180 === 0 ? 1 : photo.height / photo.width})`;
 
@@ -187,7 +185,6 @@ const ShapeMenu = ({ edit, onChange }: ToolsProps) => (
 type Turn = { name: string; Icon: LucideIcon; onClick: () => void };
 
 const toTurns = ({ edit, onChange }: ToolsProps): Turn[] => {
-  // In the mirror a turn goes the other way round.
   const turn = (degrees: number) =>
     onChange({ turn: edit.turn + (edit.mirrored ? -degrees : degrees) });
   return [
@@ -201,7 +198,6 @@ const toTurns = ({ edit, onChange }: ToolsProps): Turn[] => {
   ];
 };
 
-// On a narrow card the turns wait here, so every tool stays within reach.
 const MoreMenu = ({ turns }: { turns: Turn[] }) => (
   <Menu>
     <Tool

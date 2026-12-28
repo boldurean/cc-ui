@@ -30,7 +30,6 @@ const showDelivery = ({ city, time, boxes }: Delivery) =>
     description: `Planned for ${time}`,
   });
 
-// One truck arrives after the other, the earliest first.
 const useArrivals = () => {
   const [onTheWay, setOnTheWay] = useState<Delivery[]>([]);
 

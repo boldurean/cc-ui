@@ -21,7 +21,6 @@ export function Input20() {
   const [note, setNote] = useState('Use the back door, the front is closed');
   const [stored, setStored] = useState(note);
 
-  // Saves once the typing has stopped for a moment.
   useEffect(() => {
     if (note === stored) return undefined;
     const timer = window.setTimeout(() => setStored(note), 900);

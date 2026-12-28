@@ -20,7 +20,6 @@ const dayAndMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'l
 const textOf = (day: Date) => `${weekday.format(day)}, ${dayAndMonth.format(day)}`;
 const isWeekend = (day: Date) => day.getDay() % 6 === 0;
 
-// Reads “18 dec” as well as “Fri, 18 December”. A month before December is in the next year.
 const dayFrom = (text: string) => {
   const found = /(\d{1,2}) ([a-z]{3})/i.exec(text);
   const date = Number(found?.at(1));

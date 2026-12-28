@@ -1,7 +1,3 @@
-// The Markdown form of every docs tag, for agents: /docs/*.md and llms-full.txt. The page keeps
-// its React components. These run only when Fumadocs renders a page to Markdown: asMarkdown()
-// opts each one in, and what it returns replaces the tag. Live UI inside a tag, such as the
-// buttons in a Do, has no Markdown form, so it comes out as JSX source.
 import { asMarkdown, md } from 'fumadocs-core/server';
 import type { ReactNode } from 'react';
 import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
@@ -39,7 +35,6 @@ const Example = async ({ name }: { name: string }) => {
   return sourceBlock(await loadExampleSource(name), `${name}.tsx`);
 };
 
-// Scenes come out as a page with a heading per task, and the code of each scene under its text.
 const Scenes = ({ children }: { children: ReactNode }) => {
   asMarkdown();
   return md`${children}`;
@@ -116,7 +111,6 @@ const AttributesTable = ({ rows, columns = ['Attribute', 'When it is there'] }: 
 
 const pullLink = (pr: number | string) => `[#${pr}](${pullUrl(pr)})`;
 
-// Facts are words, so the first column stays plain.
 type FactsProps = { rows: readonly FactRow[]; columns?: readonly [string, string] };
 
 const FactsTable = ({ rows, columns = ['', ''] }: FactsProps) => {
@@ -151,7 +145,6 @@ const Anatomy = ({ root }: { root: AnatomyPart }) => {
   return blocks(fence(lines.join('\n'), 'text'));
 };
 
-// A part opens a group of sections, such as the one for developers.
 const Part = async ({ title, children }: { title: string; children?: ReactNode }) => {
   asMarkdown();
   return blocks('---', `**${title}.** ${await inline(children)}`);
@@ -190,7 +183,6 @@ const DoDont = ({ children }: { children: ReactNode }) => {
   return md`${children}`;
 };
 
-// The card comes out as its code on both sides, with the notes that stand next to it.
 const GuidelineSwitch = () => {
   asMarkdown();
   return blocks(
@@ -240,7 +232,6 @@ const Steps = ({ children }: { children: ReactNode }) => {
   return md`${children}`;
 };
 
-// Every step is "1.": Markdown numbers the list itself.
 const Step = async ({ title, children }: { title: ReactNode; children?: ReactNode }) => {
   asMarkdown();
   const body = (await inline(children))
@@ -253,7 +244,6 @@ const Step = async ({ title, children }: { title: ReactNode; children?: ReactNod
 const ramps = rampsOf(themeCss);
 const themes = themesOf(themeCss);
 
-// One row per color, one column per step.
 const Palette = ({ names }: { names: readonly string[] }) => {
   asMarkdown();
   const picked = pickRamps(ramps, names);
@@ -281,7 +271,6 @@ const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
   );
 };
 
-// The page is a tool for people. An agent runs the same rules in the project itself.
 const CheckYourScreen = () => {
   asMarkdown();
   return blocks(
@@ -289,8 +278,6 @@ const CheckYourScreen = () => {
   );
 };
 
-// Mounted on a page only for people: live examples, or what is new to this reader. Nothing for an
-// agent to read.
 const LiveOnly = () => {
   asMarkdown();
   return '';

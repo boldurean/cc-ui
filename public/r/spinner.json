@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "registry/default/ui/spinner.tsx",
-      "content": "import type React from 'react';\nimport { Loader } from '@/registry/default/ui/loader';\n\ntype SpinnerProps = Omit<React.ComponentProps<typeof Loader>, 'size' | 'label'> & {\n  'aria-label'?: string;\n};\n\n// One loading indicator for the whole library (owner, 10 December 2026): Spinner draws the\n// compact Paper Loader. It takes the text color of its place, and its aria-label becomes the\n// loader's spoken label.\nexport function Spinner({\n  'aria-label': label = 'Loading',\n  ...props\n}: SpinnerProps): React.ReactElement {\n  return <Loader size=\"compact\" label={label} {...props} />;\n}\n",
+      "content": "import type React from 'react';\nimport { Loader } from '@/registry/default/ui/loader';\n\ntype SpinnerProps = Omit<React.ComponentProps<typeof Loader>, 'size' | 'label'> & {\n  'aria-label'?: string;\n};\n\nexport function Spinner({\n  'aria-label': label = 'Loading',\n  ...props\n}: SpinnerProps): React.ReactElement {\n  return <Loader size=\"compact\" label={label} {...props} />;\n}\n",
       "type": "registry:ui"
     }
   ],

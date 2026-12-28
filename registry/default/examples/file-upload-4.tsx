@@ -24,7 +24,6 @@ type Note = Pick<File, 'name' | 'size'>;
 
 const firstNote: Note = { name: 'Delivery note PO-48213.pdf', size: 840_000 };
 
-// The button that had the focus is gone after each change, so the next one takes it over.
 const NoteFile = ({ note, onRemove }: { note: Note; onRemove: () => void }) => (
   <FileUploadList className="rounded-xl border border-input px-3">
     <FileUploadItem>

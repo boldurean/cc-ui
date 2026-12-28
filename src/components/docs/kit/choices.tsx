@@ -4,12 +4,10 @@ import { choicePictures } from '@/components/docs/kit/choice-pictures';
 import { linkClassName } from '@/components/docs/kit/sections';
 import { cn } from 'cn';
 
-/** A component's page is named after it: Alert dialog lives at alert-dialog. */
 export const slugOf = (component: string) => component.toLowerCase().replaceAll(' ', '-');
 
 export type ChoiceProps = { component: string; job: string; children: ReactNode };
 
-// One answer: the job, why, and the component that does it. The picture only repeats the words.
 export const Choice = ({ component, job, children }: ChoiceProps) => {
   const slug = slugOf(component);
 
@@ -38,7 +36,6 @@ export const Choice = ({ component, job, children }: ChoiceProps) => {
 };
 
 export const Choices = ({ children }: { children: ReactNode }) => (
-  // The article styles its own lists, so this one stands in a box.
   <div className="not-prose my-4">
     <ul className="[&_p]:m-0">{children}</ul>
   </div>

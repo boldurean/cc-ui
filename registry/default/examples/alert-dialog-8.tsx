@@ -17,7 +17,6 @@ import { Input } from '@/registry/default/ui/input';
 
 const site = 'Dublin';
 
-// The popup leaves the page when it closes, so the typed name is empty again next time.
 const DeleteSite = () => {
   const [typed, setTyped] = useState('');
 

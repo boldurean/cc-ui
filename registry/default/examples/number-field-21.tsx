@@ -108,7 +108,6 @@ export function NumberField21() {
       </FrameHeader>
       <FramePanel className="p-0">
         <Slots {...pool} />
-        {/* At least one disk holds data, so each limit follows the other field. */}
         <AmountRow
           label="Disks"
           max={slots.length}

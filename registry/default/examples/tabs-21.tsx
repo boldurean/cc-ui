@@ -128,7 +128,6 @@ const sections = [
   { Fields: SignInFields, label: 'Sign-in' },
 ];
 
-// The line of the open tab stands on the border between the list and the fields.
 const listClassName =
   'sm:w-full sm:gap-y-0.5 sm:*:data-[slot=tab-indicator]:right-0 sm:*:data-[slot=tab-indicator]:left-auto sm:*:data-[slot=tab-indicator]:translate-x-px!';
 

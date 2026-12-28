@@ -1,9 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import changes from '@/lib/changes.json';
 
-// What this reader has seen of the Changelog. It stays in their browser, so nothing is sent to us.
-// `seen` decides the count in the sidebar, which opening the page clears. `before` is what they had seen when this visit started,
-// so the page can still show what is new after `seen` has caught up.
 export type LastRead = {
   seen: readonly string[];
   before: readonly string[];
@@ -16,7 +13,6 @@ const sameVisitMs = 60 * 60 * 1000;
 export const missingFrom = (known: readonly string[], ids: readonly string[]) =>
   ids.filter((id) => !known.includes(id));
 
-/** Someone here for the first time has missed nothing: news starts with the next release. */
 export const firstVisit = (ids: readonly string[], now: number): LastRead => ({
   seen: ids,
   before: ids,
@@ -24,8 +20,6 @@ export const firstVisit = (ids: readonly string[], now: number): LastRead => ({
   beforeAt: now,
 });
 
-/** Opening the Changelog. Coming back within the hour is the same visit, so the marks stay, unless
- *  something came out since. */
 export const visit = (last: LastRead, ids: readonly string[], now: number): LastRead => {
   const unread = missingFrom(last.seen, ids);
   if (unread.length === 0 && now - last.at < sameVisitMs) return { ...last, at: now };
@@ -43,7 +37,6 @@ const parsed = (text: string): unknown => {
   }
 };
 
-// The barrier: anything can sit in browser storage, so only our own shape gets through.
 export const toLastRead = (text: string | null): LastRead | null => {
   const value = parsed(text ?? 'null') as Partial<LastRead> | null;
   const { seen, before, at, beforeAt } = value ?? {};
@@ -54,7 +47,6 @@ export const toLastRead = (text: string | null): LastRead | null => {
 
 const key = 'cc-ui-changelog';
 
-// A browser may forbid storage. Then nothing is ever marked as new, and nothing breaks.
 const readText = () => {
   try {
     return localStorage.getItem(key);
@@ -69,7 +61,6 @@ const save = (last: LastRead) => {
   } catch {
     return;
   }
-  // The browser tells the other tabs. This tab hears it from us.
   window.dispatchEvent(new StorageEvent('storage', { key }));
 };
 
@@ -78,7 +69,6 @@ const subscribe = (listener: () => void) => {
   return () => window.removeEventListener('storage', listener);
 };
 
-/** Null on the server and until the browser has been asked. */
 export const useLastRead = () => toLastRead(useSyncExternalStore(subscribe, readText, () => null));
 
 export const startReading = () => {
@@ -90,7 +80,6 @@ export const readChangelog = () => {
   save(visit(toLastRead(readText()) ?? firstVisit(changes.all, now), changes.all, now));
 };
 
-/** Only what is worth a notice. A small fix waits on the page until the reader comes by. */
 export const unreadCount = (last: LastRead | null) =>
   last ? missingFrom(last.seen, changes.notify).length : 0;
 

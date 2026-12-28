@@ -33,7 +33,6 @@ const StepperItemContext = createContext<ItemValue>({
   titleId: '',
 });
 
-/** Where people are, and how far they got. Those are two things as soon as they go back. */
 export const useSteps = (first = 1) => {
   const [{ reached, step }, setPlace] = useState({ reached: first, step: first });
 
@@ -47,13 +46,9 @@ export const useSteps = (first = 1) => {
 };
 
 export type StepperProps = React.ComponentProps<'ol'> & {
-  /** The step people are at, counted from 1. */
   value: number;
-  /** The furthest step they got to. The ones before it stay done when people go back. */
   reached?: number;
-  /** Called when people press a step. Without it the steps are only there to be read. */
   onValueChange?: (step: number) => void;
-  /** Which steps people may press. On its own: the ones they got to, and the ones that went wrong. */
   canOpen?: CanOpen;
   orientation?: Orientation;
 };
@@ -110,7 +105,6 @@ const lines: Record<Orientation, string> = {
 
 const empty: Record<Orientation, string> = { horizontal: 'scale-x-0', vertical: 'scale-y-0' };
 
-/** One step, and the line that leads to the next one. */
 export function StepperItem({
   children,
   className,
@@ -118,9 +112,7 @@ export function StepperItem({
   step,
   ...props
 }: React.ComponentProps<'li'> & {
-  /** Its number, counted from 1. */
   step: number;
-  /** Without it the state comes from `step` and the `value` of the stepper. */
   state?: StepperState;
 }): React.ReactElement {
   const { orientation, reached, value } = useContext(StepperContext);
@@ -163,8 +155,6 @@ const triggers: Record<Orientation, string> = {
   vertical: 'flex-1 items-start gap-3',
 };
 
-/** The marker and the words. A button when people may go to this step, plain words when they only
- *  read it. */
 export function StepperTrigger({
   className,
   ...props
@@ -213,7 +203,6 @@ const plates: Record<StepperState, string> = {
 
 type SignProps = { isShown: boolean; children: React.ReactNode };
 
-// All three signs stand in the marker, so one can turn into the other.
 const Sign = ({ isShown, children }: SignProps) => (
   <span
     className={cn(
@@ -225,19 +214,15 @@ const Sign = ({ isShown, children }: SignProps) => (
   </span>
 );
 
-// {isOpen && <Icon />} gives false, which is nothing to show either.
 const isNothing = (children: React.ReactNode) =>
   children === undefined || children === null || children === false || children === '';
 
-/** The sign of a step: a number, on a white plate for the current one, a tick when it is done and a
- *  cross when something is wrong. */
 export function StepperMarker({
   children,
   className,
   stateText,
   ...props
 }: React.ComponentProps<'span'> & {
-  /** What a screen reader says before the title. Write it in your language. */
   stateText?: string;
 }): React.ReactElement {
   const { state, step } = useContext(StepperItemContext);
@@ -273,7 +258,6 @@ export function StepperMarker({
   );
 }
 
-/** The title and the note, one above the other. */
 export function StepperContent({
   className,
   ...props
@@ -283,7 +267,6 @@ export function StepperContent({
     <span
       className={cn(
         'flex min-w-0 flex-col',
-        // As tall as the sign beside it, so a note adds its whole height from the first pixel on.
         orientation === 'vertical' && 'flex-1 py-0.5',
         className
       )}
@@ -293,8 +276,6 @@ export function StepperContent({
   );
 }
 
-// From left to right and in a narrow place, only the step people are at keeps its words. The others
-// stay there for screen readers.
 const useFit = () => {
   const { orientation } = useContext(StepperContext);
   const { isCurrent } = useContext(StepperItemContext);
@@ -320,8 +301,6 @@ export function StepperTitle({
   );
 }
 
-// Everything in a step that opens or closes does it in one rhythm. So one part takes exactly the
-// height that another one gives up, and the whole goes straight to its new height.
 const foldClassName = (isOpen: boolean) =>
   cn(
     'grid grid-cols-[minmax(0,1fr)] duration-200 motion-reduce:transition-none',
@@ -330,8 +309,6 @@ const foldClassName = (isOpen: boolean) =>
       : 'invisible grid-rows-[0fr] transition-[grid-template-rows,visibility]'
   );
 
-/** A quiet line under the title: what was picked, or what is missing. With nothing in it, it folds
- *  away. */
 export function StepperNote({
   children,
   className,
@@ -339,7 +316,6 @@ export function StepperNote({
 }: React.ComponentProps<'span'>): React.ReactElement {
   const { orientation } = useContext(StepperContext);
   const isOpen = !isNothing(children);
-  // The words stay until the line has closed.
   const [words, setWords] = useState(children);
   if (isOpen && words !== children) setWords(children);
 
@@ -366,8 +342,6 @@ export function StepperNote({
   );
 }
 
-// The button that was pressed goes away together with its step. The focus moves on to the step that
-// opens, so people with a keyboard or a screen reader do not land at the top of the page.
 const useFocusOnOpen = (isOpen: boolean) => {
   const panel = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(isOpen);
@@ -384,8 +358,6 @@ const useFocusOnOpen = (isOpen: boolean) => {
   return panel;
 };
 
-/** What people do in this step, right below its title. It is open while they are at it. What they
- *  typed stays when it closes. */
 export function StepperPanel({
   children,
   className,
@@ -411,7 +383,6 @@ export function StepperPanel({
       tabIndex={-1}
     >
       <div className="min-h-0 overflow-hidden">
-        {/* The air at the sides is for the ring of a field, which the closing panel would cut off. */}
         <div className={cn('px-1 pt-3 pb-1', className)} {...props}>
           {children}
         </div>
@@ -420,7 +391,6 @@ export function StepperPanel({
   );
 }
 
-/** Where people are, in words: Step 3 of 4. Screen readers hear it when the step changes. */
 export function StepperStatus({
   className,
   ...props

@@ -24,7 +24,6 @@ const icon = (path: string, className: string) => (
   </svg>
 );
 
-// Forward is what people want, so the next page is one wide, short bar.
 const UpNext = ({ item, section }: { item: Item; section?: ReactNode }) => (
   <Link
     to="/docs/$"
@@ -47,7 +46,6 @@ const UpNext = ({ item, section }: { item: Item; section?: ReactNode }) => (
   </Link>
 );
 
-// The page before stays a quiet line under the bar.
 const Back = ({ item }: { item: Item }) => (
   <Link
     to="/docs/$"
@@ -65,8 +63,6 @@ const Back = ({ item }: { item: Item }) => (
   </Link>
 );
 
-// Owner's pick, 10 December 2026 (Paper "Page end · R2" D): the next page as a bar, the previous
-// as a line under it, in sidebar order. When the next page starts a new group, the bar names it.
 export const PageEnd = ({ tree, url }: { tree: Root; url: string }) => {
   const { previous, next } = findNeighbour(tree, url);
   if (!previous && !next) return null;

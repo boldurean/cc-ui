@@ -13,8 +13,6 @@ export type InputProps = Omit<
   nativeInput?: boolean;
 };
 
-// Read only is a flat plate: a quiet ground, no edge and no shadow, and the words keep their full ink.
-// So it never looks like a field that is switched off, which stays white and fades.
 export function Input({
   className,
   size = 'default',

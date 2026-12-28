@@ -1,8 +1,5 @@
 'use client';
 
-// The list of people that opens after an @ in a text editor. The focus stays in the words, so people
-// go on typing while the list gets shorter.
-
 import { Mention } from '@tiptap/extension-mention';
 import { type Editor, posToDOMRect } from '@tiptap/react';
 import type { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion';
@@ -50,8 +47,6 @@ const most = 6;
 const mentionsOf = <Item extends MentionItem>(people: readonly Item[]) => {
   const list = store<List<Item> | null>(null);
 
-  // The last list stays when it closes. The popup has to hear that it closed: taken out of the page
-  // instead, it would fly in from the corner the next time.
   const close = () => {
     const current = list.get();
     if (current?.isOpen) list.set({ ...current, isOpen: false });
@@ -71,7 +66,6 @@ const mentionsOf = <Item extends MentionItem>(people: readonly Item[]) => {
     const current = list.get();
     if (current) list.set({ ...current, marked });
   };
-  // Says true for the keys that belong to the list, so the words do not get them.
   const handleKey = ({ event }: SuggestionKeyDownProps) => {
     const current = list.get();
     if (!current?.isOpen) return false;
@@ -107,14 +101,11 @@ const mentionsOf = <Item extends MentionItem>(people: readonly Item[]) => {
 
 export type Mentions<Item extends MentionItem> = ReturnType<typeof mentionsOf<Item>>;
 
-/** The people somebody can name with an @. Give `extension` to useTextEditor, and the whole to
- *  TextEditorMentions. The list counts once, at the start. */
 export const useMentions = <Item extends MentionItem>(people: readonly Item[]): Mentions<Item> => {
   const [mentions] = useState(() => mentionsOf(people));
   return mentions;
 };
 
-// The words keep the focus, so they tell screen readers which person is marked.
 const useSaid = (editor: Editor | undefined, listId: string, activeId: string | undefined) =>
   useEffect(() => {
     if (!editor) return undefined;
@@ -124,7 +115,6 @@ const useSaid = (editor: Editor | undefined, listId: string, activeId: string | 
     return () => Object.keys(said).forEach((name) => words.removeAttribute(name));
   }, [editor, listId, activeId]);
 
-// The text may be shorter by now than it was when the list opened.
 const placeOf = ({ editor, from }: Pick<List<MentionItem>, 'editor' | 'from'>) => {
   const place = Math.min(from, editor.state.doc.content.size);
   return posToDOMRect(editor.view, place, place);
@@ -132,9 +122,7 @@ const placeOf = ({ editor, from }: Pick<List<MentionItem>, 'editor' | 'from'>) =
 
 export type TextEditorMentionsProps<Item extends MentionItem> = {
   mentions: Mentions<Item>;
-  /** What the list holds, for screen readers. */
   label?: string;
-  /** Draws one person. Without it only the name stands there. */
   children?: (person: Item) => ReactNode;
 };
 
@@ -163,7 +151,6 @@ export function TextEditorMentions<Item extends MentionItem>({
         >
           <div aria-label={label} id={id} role="listbox">
             {last.items.map((person, place) => (
-              // The keys are handled in the words, which keep the focus.
               // oxlint-disable-next-line jsx-a11y/click-events-have-key-events
               <div
                 aria-selected={place === last.marked}

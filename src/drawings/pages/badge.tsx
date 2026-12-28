@@ -2,11 +2,8 @@ import type { ReactNode } from 'react';
 import { Drawing, Leader, Note, opacity, Timeline, Words } from '@/drawings/kit';
 import { cn } from 'cn';
 
-// A badge names the state of the thing beside it. One invoice becomes late, and only its badge
-// changes: the tone, the icon and the label. Sizes are the real ones in px.
 const real = { height: 18, radius: 6, edge: 4, icon: 12, gap: 4, type: 12, rowType: 14 };
 
-// Lucide's check, clock and circle-alert, on their 24 grid.
 const icons = {
   check: 'M20 6 9 17l-5-5',
   clock: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6v6l4 2',
@@ -15,7 +12,6 @@ const icons = {
 
 type Look = {
   label: string;
-  /** How wide the label is. */
   text: number;
   icon?: string;
   ground: string;

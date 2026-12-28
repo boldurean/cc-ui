@@ -24,7 +24,6 @@ const months = Array.from({ length: 12 }, (_, month) =>
   monthFormat.format(new Date(2026, month, 1))
 );
 
-// Reads “31 November 2026”. The month may be short, such as “Nov”.
 const read = (text: string): Answer => {
   const [, day, name = '', year] = /^(\d{1,2})\s+([a-z]{3,})\s+(\d{4})$/i.exec(text.trim()) ?? [];
   const month = months.findIndex((full) => full.toLowerCase().startsWith(name.toLowerCase()));
@@ -85,7 +84,6 @@ export function DatePicker3() {
   const fieldRef = useRef<HTMLDivElement>(null);
   const [text, setText] = useState('31 November 2026');
   const [checked, setChecked] = useState(text);
-  // While people type, the old answer is gone. It comes back when they leave the field.
   const isOpen = text !== checked || text.trim() === '';
   const answer: Answer = isOpen ? { near: [] } : read(text);
   const write = (day: Date) => {

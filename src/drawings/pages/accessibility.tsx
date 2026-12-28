@@ -2,7 +2,6 @@ import { Trash2Icon } from 'lucide-react';
 import { makeDrawing, Note, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Text } from '@/drawings/ui';
 
-// The name people hear is the words they see: an icon alone says only "button".
 const loop = 8;
 
 export const { Hero, Compact } = makeDrawing({

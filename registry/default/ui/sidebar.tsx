@@ -1,9 +1,5 @@
 'use client';
 
-// The sidebar moves on ease-out-circ (300 ms) for width and margin, with an animated trigger
-// icon and a hidden scrollbar with a fade. The shortcut folds it at once. hsl() around the border tokens is
-// dropped, since our tokens are full colors.
-
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
@@ -31,12 +27,9 @@ const SIDEBAR_WIDTH_MOBILE: string = '18rem';
 const SIDEBAR_WIDTH_ICON: string = '3rem';
 const SIDEBAR_KEYBOARD_SHORTCUT: string = 'b';
 
-// What sits at the end of a row has no place in a folded menu. It leaves at once when the menu folds
-// and comes back when the menu is almost open, so it never lies on top of the icons.
 const atRowEndClassNames =
   'transition-[opacity,visibility] delay-120 duration-150 group-data-instant/sidebar-wrapper:transition-none group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:delay-0 group-data-[collapsible=icon]:duration-0 motion-reduce:transition-none';
 
-// The same for a button at the end of a row. It only waits, because its fade belongs to the hover.
 const actionAtRowEndClassNames =
   'transition-[transform,visibility] [transition-delay:0s,120ms] group-data-instant/sidebar-wrapper:transition-none group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:[transition-delay:0s] group-data-[collapsible=icon]:[transition-duration:150ms,0s] motion-reduce:transition-none';
 
@@ -100,11 +93,8 @@ export function SidebarProvider({
   const isMobile = useMediaQuery('max-md');
   const [openMobile, setOpenMobile] = React.useState(false);
 
-  // This is the internal state of the sidebar.
-  // We use openProp and setOpenProp for control from outside the component.
   const [_open, _setOpen] = React.useState(defaultOpen);
   const open = openProp ?? _open;
-  // The shortcut is the fast path, so it moves nothing. The trigger and the rail let the sidebar slide.
   const [isInstant, setIsInstant] = React.useState(false);
   const setOpen = React.useCallback(
     async (value: boolean | ((value: boolean) => boolean)) => {
@@ -115,7 +105,6 @@ export function SidebarProvider({
         _setOpen(openState);
       }
 
-      // This sets the cookie to keep the sidebar state.
       await cookieStore.set({
         expires: Date.now() + SIDEBAR_COOKIE_MAX_AGE * 1000,
         name: SIDEBAR_COOKIE_NAME,
@@ -126,13 +115,11 @@ export function SidebarProvider({
     [setOpenProp, open]
   );
 
-  // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {
     setIsInstant(false);
     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
   }, [isMobile, setOpen]);
 
-  // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
@@ -146,8 +133,6 @@ export function SidebarProvider({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [toggleSidebar]);
 
-  // We add a state so that we can do data-state="expanded" or "collapsed".
-  // This makes it easier to style the sidebar with Tailwind classes.
   const state = open ? 'expanded' : 'collapsed';
 
   const contextValue = React.useMemo<SidebarContextProps>(
@@ -201,7 +186,6 @@ export function Sidebar({
 }): React.ReactElement {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
-  // Every branch renders a nav, so people can jump to it as a landmark. Name it with aria-label.
   if (collapsible === 'none') {
     return (
       <nav
@@ -256,7 +240,6 @@ export function Sidebar({
       data-state={state}
       data-variant={variant}
     >
-      {/* This is what handles the sidebar gap on desktop */}
       <div
         className={cn(
           'relative h-svh w-(--sidebar-width) bg-transparent transition-[width] duration-300 ease-[var(--ease-out-circ)] will-change-[width] group-data-instant/sidebar-wrapper:transition-none motion-reduce:transition-none',
@@ -274,7 +257,6 @@ export function Sidebar({
           side === 'left'
             ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
             : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
-          // Adjust the padding for floating and inset variants.
           variant === 'floating' || variant === 'inset'
             ? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]'
             : 'group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l',
@@ -295,8 +277,6 @@ export function Sidebar({
   );
 }
 
-// The inner panel of the icon slides with the open state, on the same
-// ease-out-circ curve as the sidebar. Plain CSS, so no animation library is needed.
 function SidebarTriggerIcon({ open }: { open: boolean }): React.ReactElement {
   return (
     <svg
@@ -516,7 +496,6 @@ export function SidebarGroupAction({
   const defaultProps = {
     className: cn(
       "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-lg p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
-      // Increases the hit area of the button on mobile.
       'after:absolute after:-inset-2 md:after:hidden',
       actionAtRowEndClassNames,
       className
@@ -638,7 +617,6 @@ export function SidebarMenuAction({
   const defaultProps = {
     className: cn(
       "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-lg p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
-      // Increases the hit area of the button on mobile.
       'after:absolute after:-inset-2 md:after:hidden',
       'peer-data-[size=sm]/menu-button:top-1',
       'peer-data-[size=default]/menu-button:top-1.5',
@@ -688,7 +666,6 @@ export function SidebarMenuSkeleton({
 }: React.ComponentProps<'div'> & {
   showIcon?: boolean;
 }): React.ReactElement {
-  // Random width between 50 to 90%.
   const width = React.useMemo(() => {
     return `${Math.floor(Math.random() * 40) + 50}%`;
   }, []);

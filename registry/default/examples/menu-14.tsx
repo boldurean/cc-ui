@@ -23,7 +23,6 @@ import {
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 
-// The open orders of each site.
 const sites = { Dublin: 18, Cork: 12, Leeds: 7, Bristol: 4 };
 
 const pages = [
@@ -35,7 +34,6 @@ const pages = [
 type Site = keyof typeof sites;
 type Page = (typeof pages)[number]['id'];
 
-// The label of a button fills the row, so a number can sit at its end.
 const rowClassName = 'w-full *:data-[slot=button-label]:w-full';
 
 const SiteSwitcher = ({ site, onPick }: { site: Site; onPick: (site: Site) => void }) => (

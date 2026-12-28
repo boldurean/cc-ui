@@ -11,7 +11,6 @@ import {
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 
-// How many bars of the icon are full. Urgent has a mark of its own.
 const levels = {
   urgent: { name: 'Urgent', full: 0 },
   high: { name: 'High', full: 3 },

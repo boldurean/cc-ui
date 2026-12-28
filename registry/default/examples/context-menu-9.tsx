@@ -14,7 +14,6 @@ import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registr
 
 type ItemProps = { children: ReactNode; variant?: 'default' | 'destructive' };
 
-// One list of actions, drawn with the items of whichever menu shows it.
 const FileActions = ({
   Item,
   Separator,
@@ -46,7 +45,6 @@ export const ContextMenu9 = () => (
       </ContextMenuPopup>
     </ContextMenu>
 
-    {/* The same actions for people without a right click: touch, keyboard, or a trackpad. */}
     <Menu>
       <MenuTrigger
         className="absolute end-3 top-1/2 -translate-y-1/2"

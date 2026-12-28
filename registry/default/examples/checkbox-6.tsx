@@ -52,7 +52,6 @@ const BigOrder = ({ onChange }: { onChange: () => void }) => {
         <Checkbox checked={ask} className="mt-0.5" onCheckedChange={change} />
       </Label>
       <Collapsible open={ask}>
-        {/* The amount stays in the page, so it is still there after the box is ticked again. */}
         <CollapsiblePanel keepMounted>
           <div className="mx-4 flex items-center justify-between gap-3 border-t pt-3 pb-3.5">
             <Label className="font-normal text-muted-foreground" htmlFor="big-order">

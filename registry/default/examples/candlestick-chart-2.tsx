@@ -28,7 +28,6 @@ const weeks = [
   { week: 'Dec 7', first: 192, high: 207, low: 188, last: 194 },
   { week: 'Dec 14', first: 194, high: 217, low: 193, last: 215 },
 ];
-// A price that went up is a hollow box, so nobody has to tell green from orange.
 const rises = ({ first, last }: (typeof weeks)[number]) => last >= first;
 const colorOf = (price: (typeof weeks)[number]) =>
   rises(price) ? 'var(--chart-teal)' : 'var(--chart-orange)';

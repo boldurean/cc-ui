@@ -1,4 +1,3 @@
-// Joins registry/items/*.json into registry.json, so parallel branches never edit one shared file.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { themeFields } from './registry-theme.js';
 import { installItem } from './skill-index.js';
@@ -14,10 +13,6 @@ const typeOrder = {
 
 const site = JSON.parse(await readFile(new URL('../registry/site.json', import.meta.url), 'utf8'));
 
-// Items name each other as @cc/<item> in their sources. The built registry writes full URLs to
-// our own site instead, so the CLI never resolves @cc through shadcn's public index, where anyone
-// could claim the name (dependency confusion).
-// REGISTRY_URL points the built items at another host, such as the dev server for a local trial.
 const siteUrl = process.env.REGISTRY_URL ?? site.url;
 
 const toUrl = (dependency) =>
@@ -28,8 +23,6 @@ const withUrls = (item) =>
     ? { ...item, registryDependencies: item.registryDependencies.map(toUrl) }
     : item;
 
-// Packages get the exact version we tested with, read from our own package.json, so an app never
-// ends up with one that a component was not made for.
 const { dependencies: tested } = JSON.parse(
   await readFile(new URL('../package.json', import.meta.url), 'utf8')
 );
@@ -43,8 +36,6 @@ const withVersion = (name) => {
 const withVersions = (item) =>
   item.dependencies ? { ...item, dependencies: item.dependencies.map(withVersion) } : item;
 
-// The style item carries the theme as data, read from the one stylesheet the docs site loads too.
-// The charts bring their own colors the same way, so an app without charts never gets them.
 const readStyles = async (file) =>
   themeFields(
     await readFile(new URL(`../registry/default/styles/${file}`, import.meta.url), 'utf8')
@@ -52,8 +43,6 @@ const readStyles = async (file) =>
 const themes = { style: await readStyles('cc.css'), charts: await readStyles('charts.css') };
 const withTheme = (item) => ({ ...item, ...themes[item.name] });
 
-// Each item names its docs page in Markdown. The CLI prints it after it installs the item, so the
-// person or the agent who ran the command knows where the guidelines, props and examples are.
 const docsDir = new URL('../content/docs/', import.meta.url);
 const installPages = (
   await Promise.all(
@@ -65,7 +54,6 @@ const installPages = (
       ])
   )
 ).filter(([item]) => item);
-// Every kind of chart installs the same item. The page with the name of the item comes last, so it wins.
 const pageOfItem = Object.fromEntries([
   ...installPages,
   ...installPages.filter(([item, page]) => item === page),
@@ -85,8 +73,6 @@ const readItem = async (file) =>
 const byTypeThenName = (a, b) =>
   (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9) || a.name.localeCompare(b.name);
 
-// One item that installs every component in one command, built from the list so it never goes stale.
-// Charts stay out of it. They bring TanStack Charts, so they have a command of their own.
 const everyComponent = (items) => ({
   name: 'ui',
   type: 'registry:ui',

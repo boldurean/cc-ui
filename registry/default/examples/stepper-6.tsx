@@ -38,7 +38,6 @@ const money = (amount: number) => `€${amount.toLocaleString('en-US')}`;
 
 type HeadProps = {
   title: string;
-  /** What was picked, once the step is done. */
   picked?: string | false;
   onChange?: () => void;
 };

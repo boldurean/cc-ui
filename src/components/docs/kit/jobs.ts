@@ -1,12 +1,7 @@
-// What people come to do on a screen, and the part that does it. The introduction shows them, and its
-// Markdown lists them. The words say the same as the guides and Which component.
-
 export type Job = {
   job: string;
   component: string;
-  /** Why this one. */
   reasons: readonly string[];
-  /** The one people mix it up with, and why that one is wrong here. */
   not: string;
 };
 

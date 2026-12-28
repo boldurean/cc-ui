@@ -15,23 +15,19 @@ import {
 } from '@/registry/default/ui/autocomplete';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 
-// Grouped items demo
 type Tag = { id: string; label: string; group: 'Status' | 'Priority' | 'Team' };
 type TagGroup = { value: string; items: Tag[] };
 
 const tagsData: Tag[] = [
-  // Status
   { group: 'Status', id: 's-open', label: 'Open' },
   { group: 'Status', id: 's-in-progress', label: 'In progress' },
   { group: 'Status', id: 's-blocked', label: 'Blocked' },
   { group: 'Status', id: 's-resolved', label: 'Resolved' },
   { group: 'Status', id: 's-closed', label: 'Closed' },
-  // Priority
   { group: 'Priority', id: 'p-low', label: 'Low' },
   { group: 'Priority', id: 'p-medium', label: 'Medium' },
   { group: 'Priority', id: 'p-high', label: 'High' },
   { group: 'Priority', id: 'p-urgent', label: 'Urgent' },
-  // Team
   { group: 'Team', id: 't-a11y', label: 'Accessibility' },
   { group: 'Team', id: 't-analytics', label: 'Analytics' },
   { group: 'Team', id: 't-architecture', label: 'Architecture' },

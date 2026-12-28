@@ -117,7 +117,6 @@ const filters = [
 
 const leftText = (left: number) => (left === 0 ? 'None left' : `${left} left`);
 
-// A filter with nothing picked in it lets everything through.
 const matches = (item: Item, words: string, picked: string[]) =>
   `${item.name} ${item.code}`.toLowerCase().includes(words.trim().toLowerCase()) &&
   filters.every(({ options }) => {
@@ -230,7 +229,6 @@ const ViewTools = ({ view, onPick }: ViewProps) => (
   </ToggleGroup>
 );
 
-// On a narrow card the filters and the views wait here, so the field keeps its room.
 const MoreMenu = ({ picked, onChange, view, onPick }: FilterProps & ViewProps) => (
   <Menu>
     <Tooltip>

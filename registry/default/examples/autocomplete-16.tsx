@@ -17,7 +17,6 @@ type Order = { id: string; label: string };
 
 const sites = ['Leeds', 'Bristol', 'Glasgow', 'Dublin', 'Belfast', 'Norwich'];
 
-// Ten thousand orders. Only the rows in view are on the page at any time.
 const orders: Order[] = Array.from({ length: 10_000 }, (_, position) => ({
   id: String(10_001 + position),
   label: `Order ${10_001 + position} · ${sites.at(position % sites.length)}`,
@@ -82,7 +81,6 @@ export const Autocomplete16 = () => {
   const id = useId();
   const virtualizerRef = useRef<OrderVirtualizer | null>(null);
 
-  // Keep the highlighted row in view when the keyboard wraps from the last row to the first.
   const followHighlight = (
     item: Order | undefined,
     { index, reason }: { index: number; reason: string }

@@ -80,7 +80,6 @@ const linkTo = (path: Path, onGo: GoProps['onGo']) => ({
   },
 });
 
-// The icon is 16 px, the box around it 28 px, so a thumb and the focus ring have room.
 const homeClassName = '-ms-1.5 grid size-7 place-items-center rounded-md [&_svg]:size-4';
 
 const HomeStep = ({ isHere, onGo }: GoProps & { isHere: boolean }) =>
@@ -190,7 +189,6 @@ export function Breadcrumb12() {
   const title = useRef<HTMLParagraphElement>(null);
   const { name, inside = [] } = placeAt(path);
 
-  // The pressed step or row is gone on the next page, so the focus moves to the title.
   const goTo = (next: Path) => {
     setPath(next);
     title.current?.focus({ preventScroll: true });

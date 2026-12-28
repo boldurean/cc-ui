@@ -59,7 +59,6 @@ const AnsweredToday = () => (
 
 export function Empty12() {
   return (
-    // The height is kept, so the bell stays in its place when the panel closes.
     <Collapsible className="flex min-h-88 w-full max-w-82 flex-col gap-1.5" defaultOpen>
       <CollapsibleTrigger
         className="group self-end"

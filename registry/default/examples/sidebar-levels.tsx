@@ -39,8 +39,6 @@ const main = [
 
 const manual = ['First order', 'Sites and bays', 'Book a transfer', 'Count stock'];
 
-// One level leaves 24 px to its side while the other arrives, 180 ms ease-out.
-// Both stay in one grid cell, and the one not shown is inert, so Tab never lands in it.
 const slide = {
   main: { shown: 'translate-x-0 opacity-100', hidden: '-translate-x-6 opacity-0' },
   manual: { shown: 'translate-x-0 opacity-100', hidden: 'translate-x-6 opacity-0' },
@@ -135,7 +133,6 @@ type LevelsProps = {
 
 const Levels = ({ level, places, onLevel, onPick }: LevelsProps) => {
   const { setOpenMobile } = useSidebar();
-  // On a phone the sidebar is a sheet, so it closes after the pick.
   const pick = (title: string) => {
     onPick(title);
     setOpenMobile(false);

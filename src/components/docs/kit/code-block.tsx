@@ -17,7 +17,6 @@ const numbered =
 
 type PreProps = Pick<ComponentProps<'pre'>, 'children' | 'tabIndex'> & { lineNumbers: boolean };
 
-/** The box around the lines of a code block. */
 export const Lines = ({ children, tabIndex, lineNumbers }: PreProps) => (
   <pre
     tabIndex={tabIndex}
@@ -58,8 +57,6 @@ const Highlighted = late(
   async () => (await import('@/components/docs/kit/highlighted')).Highlighted
 );
 
-// The server sends the code in its colors, and colored code has nothing to press. So on the first
-// page of a visit it stays as it arrived. Other code, or another page, is colored in the browser.
 const ColoredLines = (props: LinesProps) => (
   <Sleeping key={props.code} until={asItArrived}>
     <Suspense fallback={<PlainLines code={props.code} lineNumbers={props.lineNumbers} />}>
@@ -81,7 +78,6 @@ const Fold = ({ lines, onExpand }: { lines: number; onExpand: () => void }) => (
   </div>
 );
 
-// Highlighted lines with no frame, for parts that draw their own: Anatomy.
 export const CodeLines = ({ code, lang = 'tsx' }: { code: string; lang?: string }) => (
   <ColoredLines code={code} lang={lang} highlight={[]} lineNumbers={false} />
 );
@@ -94,8 +90,6 @@ type CodePanelProps = {
   lineNumbers?: boolean;
 };
 
-// The white panel of code inside a Frame, as our examples draw their preview. Long lines scroll
-// sideways in our ScrollArea, long files fold after twelve lines.
 export const CodePanel = ({
   code,
   lang = 'tsx',
@@ -124,7 +118,6 @@ export const CodePanel = ({
 
 export type CodeBlockProps = CodePanelProps & { title?: ReactNode; className?: string };
 
-// A titled code block: the title and copy button sit on the Frame, the code in its panel.
 export const CodeBlock = ({ title, className, ...panel }: CodeBlockProps) => (
   <Frame data-slot="code-block" className={cn('not-prose', className)}>
     <div className="flex h-9 items-center justify-between gap-3 pr-0.5 pl-2.5">

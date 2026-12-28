@@ -12,12 +12,10 @@ const second = 1000;
 const seen = 40;
 const renderer = motion({ initial: false });
 
-// Stands in for the values your server sends.
 const loadAt = (time: number) =>
   Math.round(52 + Math.sin(time / 6) * 18 + Math.sin(time * 1.7) * 6 + Math.sin(time / 2.3) * 8);
 
 const chartOf = (now: number) => {
-  // Two values more than people see, so the line never ends inside of the chart while it rolls.
   const values = Array.from({ length: seen + 3 }, (_, index) => {
     const time = now - seen - 2 + index;
     return { time, load: loadAt(time) };
@@ -52,7 +50,6 @@ const chartOf = (now: number) => {
   });
 };
 
-/** Counts the seconds while it runs. */
 const useSeconds = (running: boolean) => {
   const [now, setNow] = useState(100);
 

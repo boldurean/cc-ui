@@ -50,7 +50,6 @@ export function Group18() {
   const [from, setFrom] = useState<Price>(20);
   const [to, setTo] = useState<Price>(150);
 
-  // An empty field means no limit on that side.
   const low = from ?? 0;
   const high = to ?? Infinity;
   const wrong = low > high;

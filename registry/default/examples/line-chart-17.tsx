@@ -9,7 +9,6 @@ const update = 12 * 60;
 const clock = (minutes: number) =>
   `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
 
-// Seconds, one number for every five minutes.
 const seconds = [
   1.9, 1.8, 1.9, 2.0, 1.8, 1.9, 2.1, 2.0, 1.8, 2.1, 2.0, 2.1, 1.9, 2.0, 1.9, 2.0, 1.8, 1.9, 2.0,
   1.9, 1.8, 1.9, 1.8, 1.9, 1.4, 1.2, 1.0, 0.8, 0.8, 0.7, 0.8, 0.8, 0.9, 0.8, 0.8, 0.8, 0.9, 0.8,

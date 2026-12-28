@@ -32,7 +32,6 @@ const leeds: Site = {
   steps: { loading: { state: 'ready', after: 4000 } },
 };
 
-// Cork goes quiet the first time and answers when people try again.
 const cork: Site = {
   name: 'Cork',
   shelves: [
@@ -133,7 +132,6 @@ export function Loader12() {
           Refresh
         </Button>
       </FrameHeader>
-      {/* A new key starts both sites from the beginning. */}
       <div className="grid grid-cols-2 gap-1 @max-xl:grid-cols-1" key={round}>
         <SitePanel first="loading" site={leeds} />
         <SitePanel first={round === 0 ? 'failed' : 'loading'} site={cork} />

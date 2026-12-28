@@ -66,7 +66,6 @@ type ActionsProps = {
   onPlan: () => void;
 };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const DayActions = ({ plan, onAsk, onBlock, onPlan }: ActionsProps) => (
   <>
     <ContextMenuGroup>
@@ -83,13 +82,11 @@ const DayActions = ({ plan, onAsk, onBlock, onPlan }: ActionsProps) => (
   </>
 );
 
-// The calendar draws its own days, so their menu reaches them through a context.
 const DayMenu = createContext<{
   propsOf: (date: Date) => ActionsProps;
   onOpen: (date: Date) => void;
 } | null>(null);
 
-// A past day has nothing to plan, so it keeps the menu of the browser.
 const DayCell = ({ day, modifiers, children, ...props }: DayProps) => {
   const menu = useContext(DayMenu);
   if (menu === null || modifiers.disabled) return <td {...props}>{children}</td>;
@@ -138,7 +135,6 @@ const Days = ({ day, visits, blocked, onPick }: DaysProps) => (
   />
 );
 
-// The names stay as they were when the dialog opened, so the list is still while it closes.
 const PlanForm = ({ free, onPlan }: { free: string[]; onPlan: (who: string) => void }) => {
   const [names] = useState(free);
   const [who, setWho] = useState(names.at(0) ?? '');
@@ -172,7 +168,6 @@ const PlanForm = ({ free, onPlan }: { free: string[]; onPlan: (who: string) => v
   );
 };
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const PickedDay = (props: ActionsProps) => (
   <CardFooter className="min-h-14 justify-between gap-4 ps-5 pe-2">
     <div>

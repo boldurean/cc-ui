@@ -13,7 +13,6 @@ import {
 } from '@/registry/default/ui/alert-dialog';
 import { Button } from '@/registry/default/ui/button';
 
-// The handle links a trigger to an alert dialog that lives elsewhere in the tree.
 const signOutDialog = AlertDialogCreateHandle();
 
 export const AlertDialog4 = () => (

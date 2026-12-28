@@ -22,7 +22,6 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-// The value of a site is how the names of its servers start.
 const sites = [
   { label: 'Dublin', value: 'srv-dub-' },
   { label: 'Cork', value: 'srv-crk-' },
@@ -79,7 +78,6 @@ const SiteField = ({ value, onChange }: { value: string; onChange: (next: string
 
 type RestProps = { text: string; rest: string; onFill: () => void };
 
-// The gray end of the name. The typed part is there too, unseen, so the rest starts right after it.
 const Rest = ({ text, rest, onFill }: RestProps) => (
   <>
     <span
@@ -124,12 +122,10 @@ const NameField = ({ text, free, names, note, onChange }: NameFieldProps) => {
     <Field validate={(value) => problemWith(String(value), names, free)}>
       <FieldLabel>Host name</FieldLabel>
       <div className="group/name relative w-full">
-        {/* One answer needs no list. It stands in the field itself, so the list stays closed. */}
         <Autocomplete mode="inline" onValueChange={onChange} open={false} value={text}>
           <AutocompleteInput
             className="*:data-[slot=autocomplete-input]:pe-16"
             onKeyDown={(event) => {
-              // Without a list, Escape would empty the field.
               event.preventBaseUIHandler();
               fillOnTab(event);
             }}
@@ -154,7 +150,6 @@ export function Autocomplete21() {
   const [added, setAdded] = useState('');
   const taken = numbersOf(names, start);
 
-  // A name of its own stays, only the start of the old site makes way.
   const changeSite = (next: string) => {
     setStart(next);
     if (text.startsWith(start)) setText(next);

@@ -83,7 +83,6 @@ const marks = {
   next: null,
 };
 
-// The working day from 8:00 to 18:00. The open day says the same in words.
 const Hours = ({ visits, isToday }: { visits: Visit[]; isToday: boolean }) => (
   <span aria-hidden="true" className="relative h-2 min-w-0 flex-1 rounded-full bg-foreground/6">
     {visits.map(({ start, hours }) => (
@@ -123,7 +122,6 @@ const VisitRow = ({ visit: { start, what, place, state } }: { visit: Visit }) =>
   </li>
 );
 
-// A free day has nothing to open, so it is a plain row without a chevron.
 const DayItem = ({ day }: { day: Day }) => {
   if (day.visits.length === 0)
     return (

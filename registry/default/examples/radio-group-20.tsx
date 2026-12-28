@@ -56,7 +56,6 @@ const levels = {
 
 type Level = keyof typeof levels;
 
-// A tile with the words at the bottom. In a narrow place it is a row: dot, words, radio.
 const LevelTile = ({ id }: { id: Level }) => {
   const { name, note, dot } = levels[id];
 
@@ -77,7 +76,6 @@ const WhoHears = ({ level }: { level: Level }) => {
 
   return (
     <div aria-live="polite" className="flex min-h-14 items-center gap-3 rounded-lg bg-muted px-3">
-      {/* As wide as two people, so the words keep their place. */}
       <div aria-hidden="true" className="w-13 shrink-0 @max-xs:hidden">
         <AvatarGroup className="[--avatar-size:--spacing(7)]" topmost="last">
           {people.map(({ initials, color }) => (
@@ -121,7 +119,6 @@ export function RadioGroup20() {
         <Button onClick={() => setLevel('outage')} variant="outline">
           Cancel
         </Button>
-        {/* As wide as its longest name, so Cancel stays in its place. */}
         <Button className="min-w-39 sm:min-w-34">{levels[level].action}</Button>
       </CardFooter>
     </Card>

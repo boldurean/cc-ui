@@ -9,7 +9,6 @@ import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/u
 
 const petrol = (share: number) =>
   `color-mix(in oklab, var(--chart-petrol) ${share}%, var(--background))`;
-// The coolest first. The ink is the one that reads best on the color.
 const levels = [
   { upTo: 21, level: 'Cool', color: petrol(14), ink: 'var(--foreground)' },
   { upTo: 23, level: 'Fine', color: petrol(32), ink: 'var(--foreground)' },
@@ -19,7 +18,6 @@ const levels = [
 ];
 const levelOf = (degrees: number) => levels.find(({ upTo }) => degrees <= upTo);
 
-// Two rows of ten racks, with the cold aisle between them.
 const heat = [
   [21, 21, 22, 22, 23, 23, 22, 22, 21, 21],
   [22, 23, 23, 24, 25, 27, 31, 28, 25, 23],

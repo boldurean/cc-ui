@@ -24,7 +24,6 @@ const reasons = {
 
 type Reason = keyof typeof reasons;
 
-// The popup leaves the page when it closes, so every write-off starts without a reason.
 const WriteOff = () => {
   const [reason, setReason] = useState<Reason | null>(null);
 

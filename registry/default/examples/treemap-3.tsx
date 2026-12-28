@@ -4,7 +4,6 @@ import { mosaicY } from '@tanstack/charts/transform/mosaic';
 import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@/registry/default/ui/charts';
 
-// A wide column is a site with many laptops. The height shows how old they are.
 const laptops = {
   Dublin: [148, 96, 41],
   Leeds: [82, 74, 63],

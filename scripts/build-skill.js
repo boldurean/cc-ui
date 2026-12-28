@@ -1,5 +1,3 @@
-// Writes the reference indexes of the cc-ui agent skill in skills/cc-ui/references from the docs
-// and the registry. The registry build runs it, so CI fails when the committed indexes are stale.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import {
   componentsIndex,
@@ -14,8 +12,6 @@ const read = (path) => readFile(new URL(path, root), 'utf8');
 const site = JSON.parse(await read('registry/site.json'));
 const meta = JSON.parse(await read('content/docs/meta.json'));
 
-// meta.json lists the setup pages, then the Foundations, then "..." for every component page. The
-// charts are listed by name, to keep them in one group. They are components all the same.
 const separators = meta.pages.filter((page) => page.startsWith('---'));
 const between = (start, end) =>
   meta.pages.slice(meta.pages.indexOf(start) + 1, end ? meta.pages.indexOf(end) : undefined);
@@ -29,7 +25,6 @@ const slugs = (await readdir(new URL('content/docs/', root)))
 
 const page = async (slug) => ({ slug, mdx: await read(`content/docs/${slug}.mdx`) });
 
-// The component file an item installs, as an import path and the names it exports.
 const component = async (item) => {
   if (!item) return { module: undefined, names: [] };
   const { files = [] } = JSON.parse(await read(`registry/items/${item}.json`));

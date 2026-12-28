@@ -1,6 +1,5 @@
 import { Skeleton } from '@/registry/default/ui/skeleton';
 
-// Each row fades a little more, so the list reads as one that goes on.
 const rows = [
   { id: 'first', name: 'w-21', role: 'w-37', site: 'w-12', fade: '' },
   { id: 'second', name: 'w-27', role: 'w-41', site: 'w-9', fade: 'opacity-85' },

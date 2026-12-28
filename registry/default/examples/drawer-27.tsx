@@ -17,7 +17,6 @@ import {
 import { Label } from '@/registry/default/ui/label';
 import { Radio, RadioGroup } from '@/registry/default/ui/radio-group';
 
-// How many tickets are open at each site.
 const sites = { Dublin: 4, Leeds: 3, Bristol: 0, Cork: 2 };
 
 type Site = keyof typeof sites;
@@ -58,7 +57,6 @@ export function Drawer27() {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      {/* Each time it opens, the list starts at the site people work at. */}
       <Drawer onOpenChange={(open) => setPicked(open ? site : picked)}>
         <DrawerTrigger render={<Button variant="outline" />}>
           <MapPinIcon aria-hidden="true" />

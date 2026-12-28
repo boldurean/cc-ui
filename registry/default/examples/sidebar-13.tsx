@@ -53,7 +53,6 @@ const backup = [
 
 const lines = ['w-3/5', 'w-18/25', 'w-1/2', 'w-2/3'];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -166,7 +165,6 @@ export function Sidebar13() {
   const [hidden, setHidden] = useState(false);
   const currentRow = useRef<HTMLButtonElement>(null);
 
-  // The pressed button leaves with the alert, so the focus moves to the open page in the menu.
   const hide = () => {
     flushSync(() => setHidden(true));
     currentRow.current?.focus();

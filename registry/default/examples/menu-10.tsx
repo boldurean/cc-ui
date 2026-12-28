@@ -11,7 +11,6 @@ import {
   MenuTrigger,
 } from '@/registry/default/ui/menu';
 
-// The handle links a trigger to a menu that lives elsewhere in the tree.
 const orderMenu = MenuCreateHandle();
 
 export const Menu10 = () => (

@@ -51,7 +51,6 @@ const euros = (amount: number) => `€${amount.toLocaleString('en')}`;
 const count = (amount: number, one: string, many: string) =>
   `${amount.toLocaleString('en')} ${amount === 1 ? one : many}`;
 
-// Only a line with a part and a number of pieces counts.
 const totalsOf = (lines: Line[]) => {
   const full = lines.filter((line) => costOf(line) > 0);
   return {
@@ -176,7 +175,6 @@ const Totals = ({ lines }: { lines: Line[] }) => {
 export function Fieldset5() {
   const addRef = useRef<HTMLButtonElement>(null);
   const [lines, setLines] = useState(firstLines);
-  // A line that was just added takes the focus. Nothing does when the page opens.
   const [added, setAdded] = useState<number | null>(null);
 
   const add = () => {

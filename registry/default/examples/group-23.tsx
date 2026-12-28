@@ -71,7 +71,6 @@ const OrderActions = ({ count, onNote, onCopy, onDelete }: ActionsProps) => {
         Print labels
       </Button>
       <GroupSeparator className="@max-sm:hidden" />
-      {/* A narrow frame hides the print button, so the menu takes it in. */}
       <Menu onOpenChange={() => setFolded(printButton.current?.offsetParent === null)}>
         <MenuTrigger render={<Button aria-label="More actions" size="icon-sm" variant="outline" />}>
           <EllipsisIcon aria-hidden="true" />
@@ -173,7 +172,6 @@ export function Group23() {
     setPicked([]);
   };
 
-  // Undo goes away with the press, so the focus moves to the box above the rows.
   const undo = () => {
     setOrders(note.before ?? orders);
     setNote(firstNote);

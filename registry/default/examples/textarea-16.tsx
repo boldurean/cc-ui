@@ -23,7 +23,6 @@ const firstList = [
   'SN-7311-2055',
 ].join('\n');
 
-// The first line that repeats a line above it.
 const findTwin = (serials: string[]) =>
   serials
     .map((serial, index) => ({ serial, line: index + 1, first: serials.indexOf(serial) + 1 }))
@@ -35,7 +34,6 @@ const readList = (text: string) => {
   return { serials, count: new Set(filled).size, twin: findTwin(serials) };
 };
 
-// While a number is missing, a new empty line waits at the end for it.
 const withoutLine = (serials: string[], line: number | undefined) => {
   const kept = serials.filter((serial, index) => serial !== '' && index + 1 !== line);
   return (kept.length < ordered ? [...kept, ''] : kept).join('\n');
@@ -48,7 +46,6 @@ const problemIn = ({ count, twin }: ReturnType<typeof readList>) => {
   return undefined;
 };
 
-// The numbers lie over the free room at the start of the textarea, one for each line of text.
 const LineNumbers = ({ lines, wrong }: { lines: number; wrong: number | undefined }) => (
   <div
     aria-hidden="true"
@@ -89,7 +86,6 @@ const Serials = ({ text, lines, wrong, onChange, ref }: SerialsProps) => (
 
 type CheckProps = { problem: string | undefined; twin: number | undefined; onRemove: () => void };
 
-// The room for the message and the button stays, so the footer never moves.
 const Check = ({ problem, twin, onRemove }: CheckProps) => (
   <div className="flex min-h-15 flex-col items-start gap-3 sm:min-h-14">
     <div aria-live="polite">
@@ -116,7 +112,6 @@ export function Textarea16() {
   const list = readList(text);
   const { serials, count, twin } = list;
   const problem = problemIn(list);
-  // A repeated number shows at once. A missing one shows after the press, so nobody is rushed.
   const shown = twin !== undefined || isPressed ? problem : undefined;
   const isReceived = received === text;
 

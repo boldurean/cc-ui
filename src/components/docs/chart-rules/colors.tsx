@@ -1,6 +1,5 @@
 const colors = ['petrol', 'orange', 'amber', 'teal', 'sky', 'gray', 'soft'];
 
-/** The colors of charts, as the page's theme shows them. */
 export const ChartColors = () => (
   <ol className="not-prose my-6 grid grid-cols-4 gap-x-1 gap-y-3 sm:grid-cols-7">
     {colors.map((name) => (

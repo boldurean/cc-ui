@@ -5,7 +5,6 @@ import {
   CollapsibleTrigger,
 } from '@/registry/default/ui/collapsible';
 
-// The closed panel stays in the page, so find in page reaches its text and opens it.
 export const Collapsible2 = () => (
   <Collapsible>
     <CollapsibleTrigger className="inline-flex items-center gap-2 font-medium text-sm data-panel-open:[&_svg]:rotate-180">

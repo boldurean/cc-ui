@@ -29,7 +29,6 @@ const groups: Group[] = [
 
 type SettingRowProps = { name: string; isOn: boolean; onChange: () => void };
 
-// The row is the control. Its switch only shows the state, so it takes no press and no focus.
 const SettingRow = ({ name, isOn, onChange }: SettingRowProps) => (
   <CommandItem
     className="@max-sm:h-auto @max-sm:min-h-11 @max-sm:py-2 @max-sm:leading-5"

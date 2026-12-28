@@ -2,8 +2,6 @@ import { CheckIcon } from 'lucide-react';
 import { hidden, makeDrawing, shown } from '@/drawings/kit';
 import { Box, Icon, Label, Quiet, Ring } from '@/drawings/ui';
 
-// What a component is made of, added one at a time: behavior, look, guidelines. With all three a
-// bare OK has become a button that says what it does.
 const loop = 10.4;
 const bare = 3.2;
 const steps = [

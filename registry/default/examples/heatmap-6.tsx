@@ -15,7 +15,6 @@ import {
 import { Chart } from '@/registry/default/ui/charts';
 
 const racks = ['01', '02', '03', '04', '05', '06'];
-// The first row is the top of the racks.
 const heat = [
   [24, 25, 27, 33, 26, 24],
   [23, 24, 26, 32, 25, 23],

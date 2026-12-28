@@ -17,7 +17,6 @@ const firstCount = [
   { name: 'B9', part: 'Fiber cable, 1 m', boxes: 13 },
 ];
 
-// Three boards with five boxes each. The lowest board fills up first, from the left.
 const boards = [
   { name: 'top', places: [10, 11, 12, 13, 14] },
   { name: 'middle', places: [5, 6, 7, 8, 9] },
@@ -89,7 +88,6 @@ export function Slider39() {
       <ShelfDrawing boxes={boxes} />
       <div aria-live="polite" className="py-9 text-center">
         <p className="font-bold text-2xl leading-8 tabular-nums tracking-tight">
-          {/* Room for two digits, so the words stay in place while people drag. */}
           <span className="inline-block min-w-[2ch] text-right">{boxes}</span> of {room} boxes
         </p>
         <p className="text-base text-muted-foreground leading-6">{part}</p>

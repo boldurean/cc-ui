@@ -16,7 +16,6 @@ const SiteRows = () => (
   </ul>
 );
 
-// Don't: the full strip squeezed between the title and the edge of the card.
 export const LoaderHeaderDont = () => (
   <section className="flex w-64 max-w-full flex-col overflow-clip rounded-xl border bg-background bg-clip-padding text-start shadow-xs/5">
     <header className="flex h-11 items-center justify-between gap-0.5 border-b ps-4 pe-1">

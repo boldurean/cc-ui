@@ -57,7 +57,6 @@ const Reader = ({ onRead }: ReaderProps) => {
   };
 
   return (
-    // The panel scrolls inside the popup, and a scroll is only heard on its way down.
     <div className="contents" onScrollCapture={follow}>
       <DialogHeader>
         <DialogTitle>Support contract</DialogTitle>
@@ -116,7 +115,6 @@ export function ScrollArea13() {
           <DialogTrigger render={<Button className="min-w-24" variant="outline" />}>
             {read ? 'Read again' : 'Read'}
           </DialogTrigger>
-          {/* A low popup keeps the text longer than its place on every screen. */}
           <DialogPopup
             className="max-h-[min(90dvh,--spacing(90))] sm:max-w-96"
             showCloseButton={false}

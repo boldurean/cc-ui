@@ -141,7 +141,6 @@ const Head = () => (
   </div>
 );
 
-// The upright line of the plus folds away while the section is open, so a minus is left.
 const Sign = () => (
   <PlusIcon
     aria-hidden="true"

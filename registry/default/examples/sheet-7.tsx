@@ -34,7 +34,6 @@ const today = december(15);
 
 type Order = { site: string; state: string; supplier: string; total: number; day: Date };
 
-// Orders per site, in the order of the sites. A day after 31 falls into January.
 const batches = [
   {
     state: 'On its way',
@@ -71,7 +70,6 @@ type FieldsProps = { filters: Filters; onChange: (changes: Partial<Filters>) => 
 
 const noFilters: Filters = { site: [], state: [], supplier: [], total: [0, highest], day: {} };
 
-// Nothing picked in a section means that the section does not matter.
 const isPicked = (picked: string[], value: string) => picked.length === 0 || picked.includes(value);
 
 const tests: Record<keyof Filters, (filters: Filters, order: Order) => boolean> = {
@@ -107,7 +105,6 @@ const legendLook = 'font-semibold text-sm leading-4';
 
 type CheckListProps = FieldsProps & { title: string; field: 'site' | 'supplier'; names: string[] };
 
-// A row says how many orders it would add, so its own section is left out of the count.
 const CheckList = ({ title, field, names, filters, onChange }: CheckListProps) => {
   const others = find(filters, field);
 

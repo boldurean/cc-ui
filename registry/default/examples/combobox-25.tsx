@@ -122,7 +122,6 @@ const Chip = ({ name }: { name: string }) => {
   );
 };
 
-// Three lines from the start, so a new chip moves nothing. With more, the box scrolls to it.
 const Chips = ({ names }: { names: string[] }) => {
   const box = useRef<HTMLDivElement>(null);
   const newest = names.at(-1);

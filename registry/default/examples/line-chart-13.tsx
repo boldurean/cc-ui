@@ -15,7 +15,6 @@ import {
 import { Chart } from '@/registry/default/ui/charts';
 
 const goal = 10;
-// Working days only, from Monday, December 7.
 const dateOf = (index: number) => `Dec ${7 + index + Math.floor(index / 5) * 2}`;
 const answers = [18, 16, 17, 14, 15, 9, 8, 9, 7, 8, 7, 7].map((minutes, index) => ({
   index,

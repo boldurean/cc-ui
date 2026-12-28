@@ -47,7 +47,6 @@ const entries: Entry[] = [
   { name: 'People', Icon: UsersIcon },
 ];
 
-// Pages that need a look get a dot, and these words say what the dot means.
 const warnings: Record<string, string> = { 'Running low': '3 parts to order' };
 
 const pairs = [
@@ -56,7 +55,6 @@ const pairs = [
   ['w-14/25', 'w-1/3'],
 ];
 
-// A state of its own in place of SidebarProvider: no cookie and no ⌘B inside a page that has both.
 const ownState: SidebarContextProps = {
   state: 'expanded',
   open: true,
@@ -116,7 +114,6 @@ const Group = ({ entry, open, onOpenChange, current, onPick }: GroupProps) => {
           className="ms-auto transition-transform duration-200 in-data-panel-open:rotate-90 motion-reduce:transition-none"
         />
       </CollapsibleTrigger>
-      {/* 4 px of room at the sides, so the panel does not cut the edge of the current page. */}
       <CollapsiblePanel className="-mx-1 px-1 motion-reduce:transition-none">
         <SubPages current={current} onPick={onPick} pages={pages} />
       </CollapsiblePanel>

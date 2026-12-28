@@ -2,7 +2,6 @@ import { across, makeDrawing, moves, type Stop, shown } from '@/drawings/kit';
 import { lineThrough } from '@/drawings/shapes';
 import { Box, Label, Quiet, Rule } from '@/drawings/ui';
 
-// The pointer goes along the line. The closest month answers with its number.
 const loop = 8;
 const floor = 140;
 const months = [

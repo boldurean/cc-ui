@@ -3,12 +3,10 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { Chart } from '@/registry/default/ui/charts';
 import { still } from './still';
 
-/** A number between 0 and 1 that looks random and is the same on the server and in the browser. */
 const chance = (seed: number) => {
   const wave = Math.sin(seed * 12.9898) * 43758.5453;
   return wave - Math.floor(wave);
 };
-// Most tickets are short and quick, so the dots crowd in one corner.
 const tickets = Array.from({ length: 220 }, (_, index) => {
   const size = chance(index + 1) ** 2.4;
   return {

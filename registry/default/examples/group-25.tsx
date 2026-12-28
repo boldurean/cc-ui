@@ -14,7 +14,6 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-// What each person has open besides this ticket.
 const people = {
   AQ: {
     first: 'Anthony',

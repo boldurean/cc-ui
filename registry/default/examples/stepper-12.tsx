@@ -24,7 +24,6 @@ import {
   useSteps,
 } from '@/registry/default/ui/stepper';
 
-// What the switch in rack B2 really has.
 const right = '10.20.0.41';
 const answerTime = 1200;
 

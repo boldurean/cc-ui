@@ -26,7 +26,6 @@ const chartOf = (span: Span) => {
     .toSorted((a, b) => b.tickets - a.tickets);
 
   return defineChart({
-    // The reason is the key of a bar, so it goes to its new place instead of turning into another one.
     svgAnimation: { duration: 400, easing: 'ease-out' },
     marks: [
       barX(longestFirst, {

@@ -18,7 +18,6 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
-// Open tickets of each person without the one on this card.
 const people = {
   VB: {
     name: 'Vasilii Boldurean',

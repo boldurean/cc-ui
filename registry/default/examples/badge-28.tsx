@@ -25,7 +25,6 @@ type PlanId = keyof typeof plans;
 
 const current: PlanId = 'office';
 
-// Only two plans have something to say, so the third one has no badge.
 const hints = {
   office: { label: 'Your plan now', tone: 'secondary' },
   daily: { label: 'Best for Dublin', tone: 'info' },

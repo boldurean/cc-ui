@@ -64,7 +64,6 @@ const facts = [
   { name: 'Warranty', read: ({ warranty }: Offer) => warranty },
 ];
 
-// The name is the radio. Its after layer covers the whole column, so a press anywhere picks it.
 const OfferName = ({ id, supplier }: Offer) => (
   <RadioPrimitive.Root
     className={`cursor-pointer rounded-sm outline-none after:absolute after:inset-y-0 after:w-(--offer) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-checked:text-primary ${id === northlink.id ? 'after:end-(--offer)' : 'after:end-0'}`}

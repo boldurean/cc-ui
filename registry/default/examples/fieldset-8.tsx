@@ -54,7 +54,6 @@ const AddressFields = ({ address, onChange }: AddressFieldsProps) => (
 
 type DeliverToProps = AddressFieldsProps & { same: boolean; onSame: (same: boolean) => void };
 
-// The checkbox stays outside the inner fieldset, so it can wake the fields up again.
 const DeliverTo = ({ same, onSame, ...fields }: DeliverToProps) => (
   <Fieldset className="flex min-w-0 flex-col gap-4 border-s ps-6 @max-lg:border-s-0 @max-lg:border-t @max-lg:ps-0 @max-lg:pt-5">
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -75,7 +74,6 @@ export function Fieldset8() {
   const [delivery, setDelivery] = useState<Address | null>(null);
   const [same, setSame] = useState(true);
 
-  // The second address starts as a copy of the first. After that it keeps what people typed.
   const changeSame = (next: boolean) => {
     setSame(next);
     setDelivery(delivery ?? billing);

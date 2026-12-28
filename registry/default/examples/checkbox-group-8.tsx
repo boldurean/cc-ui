@@ -43,7 +43,6 @@ const firstTicks: Ticks = {
   note: { person: vasilii, at: '9:34' },
 };
 
-// Vasilii is signed in, so a new tick carries that name.
 const newTick: Tick = { person: vasilii, at: 'just now' };
 
 type RowProps = { job: (typeof jobs)[number]; next: boolean; tick: Tick | undefined };

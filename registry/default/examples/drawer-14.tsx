@@ -16,8 +16,6 @@ import {
   DrawerTrigger,
 } from '@/registry/default/ui/drawer';
 
-// In an app, DrawerProvider and DrawerIndent wrap the whole page. Here they wrap a small frame,
-// and the drawer opens inside it.
 export const Drawer14 = () => {
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
 

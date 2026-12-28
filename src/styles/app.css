@@ -16,20 +16,13 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-/* The docs canvas behind the sidebar and the page, one step below the page surface. */
 :root {
-  /* The ground behind the page is the sidebar's, as the inset sidebar draws it. */
   --canvas: var(--sidebar);
-  /* The sheet under a page's drawing, and the small mark: the colors of the glass mark's tile. */
   --blueprint-top: #4c76f4;
   --blueprint-bottom: var(--color-cobalt-800);
-  /* The lines that explain a drawing: measures and leaders, then witness lines and guides. */
   --draw-line: color-mix(in srgb, var(--foreground) 40%, transparent);
   --draw-faint: color-mix(in srgb, var(--foreground) 18%, transparent);
-  /* Links, the page you are on and the part you are reading. */
   --docs-ink: var(--color-cobalt-800);
-  /* Code in text and types in API tables sit on a soft Navy tint (owner, 10 December
-     2026, Paper board "Inline code and types" C), so they read at a glance without gray on gray. */
   --code-chip: var(--color-navy-50);
   --code-chip-foreground: var(--color-navy-900);
 }
@@ -42,7 +35,6 @@ html > body[data-scroll-locked] {
   --code-chip-foreground: var(--color-navy-200);
 }
 
-/* A dot of the glass mark comes and goes as the loader's dots do, and softly on both sides. */
 @keyframes glass-dot {
   0%,
   34% {
@@ -71,13 +63,10 @@ html > body[data-scroll-locked] {
   --color-code-chip-foreground: var(--code-chip-foreground);
 }
 
-/* Code blocks carry both Shiki themes. Shiki writes the light color inline, so dark mode
-   has to win over the inline style to read the dark one. */
 .dark pre[data-code] code span {
   color: var(--shiki-dark) !important;
 }
 
-/* Plain markdown code fences are highlighted at build time with both themes as variables. */
 pre code span {
   color: var(--shiki-light);
 }

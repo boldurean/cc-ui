@@ -60,7 +60,6 @@ const sites: Site[] = [
   },
 ];
 
-// Four rows fill the panel. With all tickets open the list scrolls, so the frame keeps its size.
 const firstRows = 4;
 
 const TicketRow = ({ title, when, who }: Ticket) => (

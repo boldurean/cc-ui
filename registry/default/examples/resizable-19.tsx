@@ -54,7 +54,6 @@ const Notes = ({ place, onSettled }: NotesProps) => {
 };
 
 export function Resizable19() {
-  // In an app this place goes to the server or into a cookie, with the other settings of a person.
   const [place, setPlace] = useState<PanelPlace>();
   const [isOpen, setIsOpen] = useState(true);
 

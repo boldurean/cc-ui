@@ -16,7 +16,6 @@ import {
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Input } from '@/registry/default/ui/input';
 
-// A model without a code is one that people typed.
 type Model = { name: string; code?: string };
 type Models = { value: 'typed' | 'list'; items: Model[] };
 
@@ -28,7 +27,6 @@ const models: Model[] = [
 
 const modelNamed = (text: string) => models.find(({ name }) => name === text);
 
-// The first word says what people look for. The rest may well be new.
 const likeTyped = (text: string) => {
   const [firstWord = ''] = text.toLowerCase().split(/[\s,]+/);
   return models.filter(({ name }) => name.toLowerCase().includes(firstWord));
@@ -43,7 +41,6 @@ const groupsFor = (text: string): Models[] => {
   return groups.filter(({ items }) => items.length > 0);
 };
 
-// The start of a known name is not new yet. People may still be typing it.
 const stateOf = (text: string) => {
   if (text === '') return '';
   if (modelNamed(text) !== undefined) return 'In the list';

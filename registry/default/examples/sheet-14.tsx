@@ -235,7 +235,6 @@ const PartEditor = ({ part, onChange, onCancel, onSave }: EditorProps) => {
 export function Sheet14() {
   const [open, setOpen] = useState(false);
   const [part, setPart] = useState(fiberCable);
-  // The draft lives outside the popup, so only Cancel forgets it.
   const [draft, setDraft] = useState(part);
   const save = () => {
     setPart(draft);

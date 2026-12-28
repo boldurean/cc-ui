@@ -8,15 +8,12 @@ import { cn } from 'cn';
 const buttonClassNames =
   "relative flex size-(--cell-size) text-base sm:text-sm items-center justify-center rounded-lg text-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background not-in-data-selected:hover:bg-accent disabled:pointer-events-none disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
-// The band of a range lies under its days, so the two ends keep their full shape on top of it. It is
-// round where it starts and stops: at the ends of a week and next to a hidden day.
 const bandClassNames =
   'bg-primary/8 bg-clip-content first-of-type:rounded-s-lg last-of-type:rounded-e-lg has-[+[data-hidden]]:rounded-e-lg [[data-hidden]+&]:rounded-s-lg';
 
 type CalendarClassNames = NonNullable<React.ComponentProps<typeof DayPicker>['classNames']>;
 type CalendarFormatters = NonNullable<React.ComponentProps<typeof DayPicker>['formatters']>;
 
-// A key set to `undefined` counts as not provided, so it never clears a default.
 function withoutUndefined<T extends object>(value: T | undefined): Partial<T> {
   return Object.fromEntries(
     Object.entries(value ?? {}).filter(([, entry]) => entry !== undefined)
@@ -63,18 +60,14 @@ export function Calendar({
     week_number_header: 'size-(--cell-size) p-0 text-xs font-medium text-muted-foreground',
     weekday: 'size-(--cell-size) p-0 text-xs font-medium text-muted-foreground',
   };
-  const mergedClassNames: CalendarClassNames = Object.keys(defaultClassNames).reduce(
-    (acc, key) => {
-      const userClass = classNames?.[key as keyof typeof classNames];
-      const baseClass = defaultClassNames[key as keyof typeof defaultClassNames];
+  const mergedClassNames: CalendarClassNames = Object.keys(defaultClassNames).reduce((acc, key) => {
+    const userClass = classNames?.[key as keyof typeof classNames];
+    const baseClass = defaultClassNames[key as keyof typeof defaultClassNames];
 
-      acc[key as keyof typeof defaultClassNames] = userClass ? cn(baseClass, userClass) : baseClass;
+    acc[key as keyof typeof defaultClassNames] = userClass ? cn(baseClass, userClass) : baseClass;
 
-      return acc;
-    },
-    // Parts without a default class keep the consumer's classes as passed.
-    withoutUndefined<CalendarClassNames>(classNames)
-  );
+    return acc;
+  }, withoutUndefined<CalendarClassNames>(classNames));
 
   const defaultComponents = {
     Chevron: ({

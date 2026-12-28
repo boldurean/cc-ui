@@ -13,7 +13,6 @@ const hours = {
   Printers: [6, 11, 15, 19, 27, 34, 38, 43, 49, 52, 57, 61, 66, 74],
 };
 
-// Each ticket is a small hill. Where many hills stand together, the shape is wide.
 const steps = Array.from({ length: 51 }, (_, index) => index * 2);
 const hill = (distance: number) => Math.exp(-(distance ** 2) / 72);
 const shapes = normalize(
@@ -26,7 +25,6 @@ const shapes = normalize(
   ),
   { value: 'tickets', by: 'topic', basis: 'max', as: 'width' }
 );
-// Half of the tickets are closed before this point, half after it.
 const middles = groupBy(
   Object.entries(hours).flatMap(([topic, values]) => values.map((spent) => ({ topic, spent }))),
   { by: 'topic', outputs: { middle: { value: 'spent', reduce: median } } }

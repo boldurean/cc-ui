@@ -16,7 +16,6 @@ const shelves = [
 
 const counted = shelves.filter(({ state }) => state === 'Counted').length;
 
-// A saved name looks like a plain heading until people point at it or type.
 const plain =
   'border-transparent bg-transparent shadow-none before:hidden hover:border-input has-focus-visible:bg-background dark:bg-transparent dark:has-focus-visible:bg-input/32';
 

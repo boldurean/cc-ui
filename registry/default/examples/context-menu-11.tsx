@@ -20,7 +20,6 @@ type Rack = { id: string; free: number; used: boolean };
 const unitsPerRack = 42;
 const unitsPerServer = 2;
 
-// Free units of every rack, from the back of the room to the door.
 const rows = [
   { name: 'A', free: [4, 12, 0, 8, 22, 6, 2, 16] },
   { name: 'B', free: [10, 6, 18, 0, 14, 4, 8, 20] },
@@ -34,7 +33,6 @@ const firstRacks: Rack[] = rows.flatMap(({ name, free }) =>
 
 const stateOf = ({ free, used }: Rack) => (used ? `${free} units free` : 'Out of use');
 
-// The walls and the door. The racks are buttons on top of it.
 const Room = () => (
   <svg
     aria-hidden="true"
@@ -53,7 +51,6 @@ const Room = () => (
 
 type ActionsProps = { rack: Rack; onChange: (rack: Rack) => void; onLook: () => void };
 
-// One list for both menus: the items of a context menu are the items of a menu.
 const RackActions = ({ rack, onChange, onLook }: ActionsProps) => (
   <>
     <ContextMenuGroup>
@@ -100,7 +97,6 @@ const RackPlace = ({ isPicked, ...props }: ActionsProps & { isPicked: boolean })
   </ContextMenu>
 );
 
-// The same actions for people without a right click: touch, keyboard, or a trackpad.
 const PickedRack = ({ note, ...props }: ActionsProps & { note: string }) => (
   <div className="flex h-4 items-center justify-center gap-1 text-muted-foreground text-xs">
     <p aria-live="polite">

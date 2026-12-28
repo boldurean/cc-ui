@@ -21,11 +21,9 @@ const costs = [
 ];
 const places = [...new Set(costs.flatMap(({ from, to }) => [from, to]))];
 const nodes = places.map((id) => ({ id }));
-// Only the part that grew stands out.
 const colorOf = (id: string) => (id === 'Licenses' ? 'var(--chart-orange)' : 'var(--chart-petrol)');
 const euros = (value: number) => `€${value}k`;
 
-// In a narrow place there is room for the names only. The tooltip still says the numbers.
 const definition = defineChart(
   ({ width }) => ({
     marks: [

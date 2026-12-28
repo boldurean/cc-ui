@@ -35,7 +35,6 @@ const serverLoader = createServerFn({
     const page = source.getPage(slugs);
     if (!page) throw notFound();
 
-    // The scenes of a component stand under the header of its guide.
     const inScenes = slugs.at(0) === 'scenes';
     const guide = inScenes ? source.getPage(slugs.slice(1)) : page;
 
@@ -44,7 +43,6 @@ const serverLoader = createServerFn({
       url: page.url,
       title: page.data.title,
       description: page.data.description ?? siteDescription,
-      // The introduction lives at /docs itself, so its address has no name of its own.
       slug: page.url === docsRoute ? 'index' : (slugs.at(-1) ?? 'index'),
       inScenes,
       guide: {
@@ -74,7 +72,6 @@ type ContentProps = {
   end?: ReactNode;
 };
 
-// A page that is a tool takes the whole column, and keeps its text at a width people can read.
 const toolPages = new Set(['check']);
 const toolClass = 'max-w-none [&>:is(p,ul,h2)]:max-w-185';
 
@@ -86,7 +83,6 @@ const Guide = ({ path, slug, end }: Pick<ContentProps, 'path' | 'slug' | 'end'>)
 
   return (
     <div className={cn(pageColumn, 'flex gap-12')}>
-      {/* A name such as segmentedControlIndicatorSurfaceClassName is longer than a phone is wide. */}
       <article
         className={cn(
           'max-w-185 min-w-0 flex-1 wrap-break-word text-base leading-relaxed text-muted-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-code-chip [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-px [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[13px] [&_:not(pre)>code]:text-code-chip-foreground [&>p]:my-3.5 [&>ul]:my-3.5 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:marker:text-muted-foreground/64 [&_strong]:font-semibold [&_strong]:text-foreground [&>:first-child]:mt-0',
@@ -160,12 +156,10 @@ const Page = () => {
   );
 };
 
-// Pages that moved keep their old address working (American spelling, 10 December 2026).
 const movedPages: Record<string, string> = { colours: 'colors' };
 
 type PageData = Awaited<ReturnType<typeof serverLoader>>;
 
-// Only components have scenes. The other pages keep their own title and description.
 const searchMeta = ({ slug, title, description, url, inScenes, guide }: PageData) => {
   const examples = sceneCount(slug);
   const component = {
@@ -200,8 +194,6 @@ export const Route = createFileRoute('/docs/$')({
     const target = movedPages[params._splat ?? ''];
     if (target) throw redirect({ to: '/docs/$', params: { _splat: target }, statusCode: 301 });
     const page = params._splat ?? '';
-    // Everything starts at once. The address already names the page, so its files don't wait for
-    // the answer of the server.
     const [data] = await Promise.all([
       serverLoader({ data: page.split('/') }),
       preloadPage(page),

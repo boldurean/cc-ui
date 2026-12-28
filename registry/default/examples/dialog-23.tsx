@@ -80,7 +80,6 @@ const Where = ({ ticket: { site, place }, onChange }: PartProps) => (
   </div>
 );
 
-// On a phone the answers stand under each other, with the note at the end of the row.
 const Urgency = ({ ticket: { urgency }, onChange }: PartProps) => (
   <Fieldset className="flex min-w-0 flex-col gap-2">
     <FieldsetLegend className="font-medium text-base/4.5 sm:text-sm/4">How urgent</FieldsetLegend>
@@ -135,9 +134,7 @@ const TicketFields = ({ ticket, onChange }: PartProps) => (
 
 export function Dialog23() {
   const [open, setOpen] = useState(false);
-  // The draft lives outside the popup, so a press beside the dialog loses nothing.
   const [ticket, setTicket] = useState(startedTicket);
-  // A ticket that was created or canceled makes room for a new one the next time it opens.
   const [finished, setFinished] = useState(false);
 
   const handleOpenChange = (next: boolean) => {

@@ -44,7 +44,6 @@ type Person = (typeof people)[number];
 type Ways = { mail: boolean; call: boolean };
 type Choice = Record<string, Ways>;
 
-// What was saved the last time.
 const saved: Choice = {
   tim: { mail: true, call: true },
   anton: { mail: true, call: false },
@@ -133,7 +132,6 @@ export function Fieldset10() {
           </Table>
         </FramePanel>
         <FrameFooter className="flex items-center justify-between gap-4 ps-4 pe-1 pt-2 pb-1 @max-2xs:flex-col @max-2xs:items-stretch @max-2xs:gap-2 @max-2xs:ps-1">
-          {/* Two lines are kept free on a phone, so the button stays where it is. */}
           <p
             aria-live="polite"
             className="flex items-center text-muted-foreground text-sm @max-md:min-h-10 @max-2xs:px-3"

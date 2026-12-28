@@ -1,6 +1,3 @@
-// Writes content/docs/changelog.mdx from the Change log at the end of every docs page, and the names
-// of all changes, which the sidebar compares with what a reader has seen. The registry build runs it,
-// so CI fails when the committed files are stale. The numbers on the introduction are counted here too.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { changeIds, changeRows, changelogPage } from './changelog.js';
 import { countsOf, withCounts } from './counts.js';

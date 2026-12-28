@@ -1,7 +1,6 @@
 import { Card, CardDescription, CardHeader, CardPanel } from '@/registry/default/ui/card';
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@/registry/default/ui/tooltip';
 
-// The working days of December so far.
 const days = [
   { day: 1, backups: 1184 },
   { day: 2, backups: 1239 },

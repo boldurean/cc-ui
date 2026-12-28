@@ -1,7 +1,6 @@
 import { hidden, makeDrawing, Note, pressed, shown } from '@/drawings/kit';
 import { Box, Chevron, Label, Rule, Tap, Text } from '@/drawings/ui';
 
-// Extra content behind a button, until people ask for it. Closed, it is not on the page at all.
 const loop = 7;
 const keys = ['K7QD-21MX', 'P4ZR-88TA', 'W9LN-03HC'];
 

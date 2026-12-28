@@ -19,7 +19,6 @@ const definition = defineChart({
           innerRadius: 0,
           color: 'kind',
           key: 'kind',
-          // The part gives the tooltip its title and its color.
           z: 'kind',
           stroke: 'var(--background)',
           strokeWidth: 2,

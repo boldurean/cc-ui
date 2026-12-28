@@ -49,7 +49,6 @@ const personIds = Object.keys(people) as PersonId[];
 
 const apps = ['Email and calendar', 'Tickets', 'Remote access'];
 
-// The name is empty until somebody types one. Until then the laptop is named after the person.
 type Laptop = {
   serial: string;
   person: PersonId;
@@ -156,7 +155,6 @@ const steps = [
   { title: 'Which apps does it need?', next: 'Then the laptop is ready', Fields: AppsStep },
 ] as const;
 
-// The bars are for the eye. The line under the title says the same in words.
 const Bars = ({ step }: { step: number }) => (
   <div aria-hidden="true" className="flex gap-1">
     {steps.map(({ title }, place) => (
@@ -206,7 +204,6 @@ export function Form11() {
           {ready ? `${laptopName(laptop)} is ready` : `Step ${step} of ${steps.length} · ${next}`}
         </p>
       </div>
-      {/* As tall as the longest step, so the buttons stay where they are. */}
       <div className="flex min-h-48 flex-col gap-5">
         <Fields laptop={laptop} onChange={setLaptop} />
       </div>

@@ -22,7 +22,6 @@ const shortcuts = [
   { name: 'This year', from: firstDay, to: today },
 ];
 
-// Orders and spend on a day of the week, Sunday first.
 const ordersOn = [0, 5, 4, 4, 3, 3, 0];
 const sites = [
   { name: 'Dublin', spentOn: [0, 2700, 2700, 2200, 1700, 1500, 0] },
@@ -43,7 +42,6 @@ const nameOf = ({ from, to }: Period) => {
   return `${from.getMonth() === to.getMonth() ? from.getDate() : dayFormat.format(from)} – ${end}`;
 };
 
-// Rounded, because a day is an hour shorter or longer when the clocks change.
 const daysIn = ({ from, to }: Period) =>
   Array.from(
     { length: Math.round((to.getTime() - from.getTime()) / 86_400_000) + 1 },
@@ -56,7 +54,6 @@ const sumOver = (days: Date[], perWeekday: number[]) =>
 const spentIn = (days: Date[]) =>
   sites.reduce((sum, { spentOn }) => sum + sumOver(days, spentOn), 0);
 
-// One bar for each working day. A long stretch puts a few days into each bar.
 const barsIn = (days: Date[]) => {
   const open = days.filter((day) => day.getDay() % 6 !== 0);
   const size = Math.ceil(open.length / mostBars);
@@ -89,7 +86,6 @@ const Shortcuts = ({ period, onPick }: ShortcutsProps) => (
 
 const PeriodPicker = ({ period, onPick }: ShortcutsProps) => {
   const [open, setOpen] = useState(false);
-  // The first day waits here for the last one. Closing without a last day keeps the old period.
   const [start, setStart] = useState<Date>();
   const toggle = (next: boolean) => {
     setOpen(next);

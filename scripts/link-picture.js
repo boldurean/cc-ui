@@ -1,8 +1,3 @@
-// Draws the pictures for shared links as SVG. Pure text in, text out: link-pictures.js turns them
-// into PNGs.
-//
-// Teams, WhatsApp and others cut the middle out, down to a square, so everything that counts stands
-// there. What is left and right of it may go.
 import { stamps } from './link-stamps.js';
 
 const cobalt = '#0D21A0';
@@ -34,7 +29,6 @@ const grounds = {
 const picture = { width: 1200, height: 630 };
 const middle = picture.width / 2;
 
-/** The part every app shows. */
 export const square = { from: 285, to: 915 };
 
 const tile = { width: 248, height: 168, round: 26 };
@@ -49,8 +43,6 @@ const painted = (shapes, parts) =>
 const tileAt = (slug, { x, y }, { tile: ground, parts }) =>
   `<g transform="translate(${x} ${y}) scale(${wall.scale})" clip-path="url(#tile)"><rect width="${tile.width}" height="${tile.height}" fill="${ground}"/>${painted(stamps[slug], parts)}</g>`;
 
-// The component stands in the center of a wall of others. Every second column sits half a tile lower,
-// and the wall runs out of the picture on all sides.
 const wall = { scale: 1.3, gap: 24 };
 const cell = {
   width: tile.width * wall.scale + wall.gap,
@@ -76,8 +68,6 @@ const spots = around
   .flatMap((column) => around.map((row) => spotAt(column, row)))
   .filter((spot) => isSeen(spot) && !(spot.x === center.x && spot.y === center.y));
 
-// They come from all over the list, the same ones each time. A step that divides the length of the list
-// would walk in a circle and show the same few twice.
 const neighborOf = (slug, index) => {
   const others = Object.keys(stamps).filter((other) => other !== slug);
   const step = others.length % 7 === 0 ? 5 : 7;
@@ -94,7 +84,6 @@ const svg = (defs, shapes) =>
 ${shapes}
 </svg>`;
 
-/** A component: its own stamp in Cobalt, one among many. The name stands next to the picture anyway. */
 export const pictureSvg = (slug) =>
   svg(
     `<clipPath id="tile"><rect width="${tile.width}" height="${tile.height}" rx="${tile.round}"/></clipPath>
@@ -104,7 +93,6 @@ ${spots.map((spot, index) => tileAt(neighborOf(slug, index), spot, grounds.gray)
 ${tileAt(slug, center, grounds.cobalt)}`
   );
 
-// The mark of the site: six dots in two rows, two of them resting.
 const dot = { radius: 56, apart: 100, top: 130 };
 const dots = [
   [0, 0, 'lit'],
@@ -122,7 +110,6 @@ const dotAt = ([column, row, look]) =>
   `<circle cx="${middle + (column - 1) * dot.apart}" cy="${dot.top + row * dot.apart}" r="${dot.radius}" ${dotLooks[look]}/>`;
 const drawnLast = ([, , look]) => (look === 'lit' ? 1 : 0);
 
-/** Every other page: the mark, the name and what the site is. */
 export const sitePictureSvg = ({ name, lines }) =>
   svg(
     `<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4C76F4"/><stop offset="1" stop-color="${cobalt}"/></linearGradient>

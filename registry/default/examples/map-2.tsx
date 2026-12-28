@@ -15,7 +15,6 @@ import {
   FrameTitle,
 } from '@/registry/default/ui/frame';
 
-// Each room is a box with its corners in meters.
 const rooms = [
   { room: 'Oak', until: '15:00', state: 'Free', box: [0, 0, 8, 7] },
   { room: 'Birch', until: '14:30', state: 'Taken', box: [8, 0, 17, 7] },

@@ -36,7 +36,6 @@ type Filter = keyof typeof filters;
 const allFilters: Filter[] = ['dublin', 'hartmann', 'low'];
 const total = 1284;
 
-// Stands in for the count your server sends with the first items.
 const counts: Record<string, number> = {
   'dublin hartmann low': 0,
   'dublin hartmann': 14,

@@ -22,8 +22,6 @@ const steps = [
 const countWords = (count: number) =>
   `${count === 0 ? 'No' : count} ${count === 1 ? 'step' : 'steps'} after the scan`;
 
-// The whole row is the label. The box takes its name from the first line only, the second line is
-// read after it.
 const StepRow = ({ id, name, note }: (typeof steps)[number]) => {
   const rowId = useId();
   return (

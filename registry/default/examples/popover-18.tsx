@@ -58,7 +58,6 @@ type PersonId = keyof typeof people;
 type Request = { id: string; what: string; price: number; from: PersonId };
 type Day = 'from' | 'back';
 type Plan = { approver: PersonId; from: Date; back: Date };
-// The popover shows the form or one calendar, so no second popover lies on top of it.
 type View = { step: 'form' | Day; last: 'form' | Day };
 
 const approvers = Object.keys(people) as PersonId[];
@@ -88,7 +87,6 @@ const withDay = (plan: Plan, step: Day, day: Date): Plan => {
   return next.back > next.from ? next : { ...next, back: dayAfter(next.from) };
 };
 
-// Nobody approves their own request, so that one stays.
 const goesTo = ({ approver }: Plan, { from }: Request) => from !== approver;
 
 const noteOf = (plan: Plan) =>
@@ -141,7 +139,6 @@ const DayButton = ({ label, day, isLast, onPress }: DayButtonProps) => {
       </Label>
       <button
         aria-labelledby={`${id}-label ${id}`}
-        // Back from the calendar, the focus returns to the day people came from.
         autoFocus={isLast}
         className={cn(selectTriggerVariants(), 'min-w-0')}
         id={id}
@@ -234,7 +231,6 @@ type AwayProps = { plan: Plan | null; onChange: (plan: Plan) => void };
 const AwayPopover = ({ plan, onChange }: AwayProps) => {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(formView);
-  // Lives outside the popup, so only Cancel forgets the choices, never a stray press.
   const [draft, setDraft] = useState(firstPlan);
   const go = (step: View['step']) => setView({ step, last: view.step });
   const change = (next: boolean) => {
@@ -249,7 +245,6 @@ const AwayPopover = ({ plan, onChange }: AwayProps) => {
 
   return (
     <Popover onOpenChange={change} open={open}>
-      {/* A new payload makes the open popover measure itself again, so it fits the calendar. */}
       <PopoverTrigger payload={view.step} render={<Button size="sm" variant="outline" />}>
         {plan === null ? (
           'I am away'

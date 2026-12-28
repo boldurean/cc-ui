@@ -18,8 +18,6 @@ const SearchContext = createContext<SearchState>({ open: false, setOpen: () => u
 
 export const useSearch = () => use(SearchContext);
 
-// Most people never open the search, so it loads when they reach for it: the pointer on the field,
-// or ⌘ and Ctrl going down before the K.
 const DocsSearchDialog = late(
   async () => (await import('@/components/docs/search')).DocsSearchDialog
 );
@@ -29,7 +27,6 @@ export const prepareSearch = () => void DocsSearchDialog.ready();
 const isSearchKey = (event: KeyboardEvent) =>
   event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey);
 
-// ⌘K or Ctrl K opens search from anywhere on the site.
 const useSearchHotkey = (setOpen: (open: boolean) => void) =>
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -44,7 +41,6 @@ const useSearchHotkey = (setOpen: (open: boolean) => void) =>
 
 export const SearchProvider = ({ children }: { children: ReactNode }) => {
   const [open, setOpen] = useState(false);
-  // Stays once it is there, so it can close with its own motion.
   const [wanted, setWanted] = useState(false);
   if (open && !wanted) setWanted(true);
   useSearchHotkey(setOpen);
@@ -69,8 +65,6 @@ const paint = (theme: Theme) => {
   root.classList.toggle('light', theme === 'light');
 };
 
-// Paints the page at once, then saves the choice and reloads the root data, so the server
-// renders the same class from now on.
 export const useThemeChoice = () => {
   const router = useRouter();
 
@@ -81,8 +75,6 @@ export const useThemeChoice = () => {
   };
 };
 
-// On System the server cannot know the device, so the page asks it after every render that
-// rewrites the html class, and again whenever the device switches, at sunset for example.
 export const useFollowSystemTheme = (theme: Theme) => {
   useLayoutEffect(() => {
     if (theme !== 'system') return undefined;

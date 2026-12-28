@@ -25,7 +25,6 @@ const facts = [
 
 const positionOf = (kits: number) => ({ left: `${(kits / highest) * 100}%` });
 
-// The marks stand where the middle of the thumb can go, so it is right above the stock at 12.
 const Scale = ({ isBelow }: { isBelow: boolean }) => (
   <div className="relative mx-3 mt-2 h-6.5 text-xs leading-4 sm:mx-2.5">
     {[0, highest].map((kits) => (
