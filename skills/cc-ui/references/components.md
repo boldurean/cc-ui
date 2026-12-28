@@ -282,6 +282,14 @@ A heatmap shows a table of numbers as colors, so the high ones stand out.
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/charts.json`
 - Import: `import { Chart, RendererChart } from '@/components/ui/charts'`
 
+## Image viewer
+
+An image viewer shows a picture large over the page, with a way to the next one and a closer look.
+
+- Docs: https://cc-ui.dev/docs/image-viewer.md
+- Install: `npx shadcn@latest add https://cc-ui.dev/r/image-viewer.json`
+- Import: `import { imageViewerWords, useImageViewer, ImageViewer, ImageViewerTrigger, ImageViewerPopup, ImageViewerHeader, ImageViewerNote, ImageViewerStage, ImageViewerPicture, ImageViewerMap, ImageViewerMessage, ImageViewerFooter, ImageViewerArrows, ImageViewerPlace, ImageViewerZoom, ImageViewerDownload } from '@/components/ui/image-viewer'`
+
 ## Input
 
 An input takes one line of text that people type.
