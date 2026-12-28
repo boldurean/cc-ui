@@ -479,6 +479,25 @@
       ]
     },
     {
+      "name": "use-copy",
+      "type": "registry:hook",
+      "title": "useCopy",
+      "description": "Copies words or a picture, says for a moment whether it worked, and brings the icon that shows it.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-copy.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/default/ui/copy-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["cn@0.5.2", "lucide-react@1.94.0"],
+      "registryDependencies": ["https://cc-ui.dev/r/style.json"],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-copy.md"
+    },
+    {
       "name": "use-media-query",
       "type": "registry:hook",
       "title": "useMediaQuery",
@@ -488,7 +507,21 @@
           "path": "registry/default/hooks/use-media-query.ts",
           "type": "registry:hook"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-media-query.md"
+    },
+    {
+      "name": "use-selection",
+      "type": "registry:hook",
+      "title": "useSelection",
+      "description": "Keeps what people picked from a list: one, all, or everything between two presses.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-selection.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-selection.md"
     },
     {
       "name": "accordion",

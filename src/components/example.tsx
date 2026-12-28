@@ -3,7 +3,12 @@ import { type ComponentType, createElement, use } from 'react';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
-import { framedExamples, previewClass } from '@/components/docs/kit/preview-widths';
+import {
+  framedExamples,
+  previewClass,
+  resizedExamples,
+} from '@/components/docs/kit/preview-widths';
+import { ResizedWindow } from '@/components/docs/kit/resized-window';
 import { Sleeping } from '@/components/docs/kit/sleeping';
 import {
   loadExampleComponent,
@@ -24,6 +29,7 @@ type PreviewProps = {
 const Preview = ({ name, component, scene, className }: PreviewProps) => {
   const height = framedExamples[name];
   const isHydrated = useHydrated();
+  if (resizedExamples.has(name)) return <ResizedWindow name={name} />;
   if (height !== undefined)
     return (
       <FramePanel className="overflow-hidden p-0">

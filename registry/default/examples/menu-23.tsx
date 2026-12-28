@@ -2,6 +2,7 @@
 
 import { EllipsisIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import {
   AlertDialog,
   AlertDialogClose,
@@ -47,6 +48,17 @@ type RackMenuProps = {
   onWipe: () => void;
 };
 
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy the rack ID' };
+
+const CopyItem = () => {
+  const { copy, state } = useCopy();
+  return (
+    <MenuItem closeOnClick={false} onClick={() => copy('C4')}>
+      <span aria-live="polite">{words[state]}</span>
+    </MenuItem>
+  );
+};
+
 const RackMenu = ({ nextHall, wiped, onMove, onWarn, onWipe }: RackMenuProps) => (
   <Menu onOpenChange={() => onWarn(false)}>
     <MenuTrigger
@@ -56,7 +68,7 @@ const RackMenu = ({ nextHall, wiped, onMove, onWarn, onWipe }: RackMenuProps) =>
     </MenuTrigger>
     <MenuPopup align="end" className="w-44">
       <MenuItem>Open the rack plan</MenuItem>
-      <MenuItem onClick={() => navigator.clipboard.writeText('C4')}>Copy the rack ID</MenuItem>
+      <CopyItem />
       <MenuItem onClick={onMove}>Move to {nextHall}</MenuItem>
       <MenuSeparator />
       <MenuItem

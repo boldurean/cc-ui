@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { type SelectionCheckbox, useSelection } from '@/registry/default/hooks/use-selection';
 import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import {
@@ -58,12 +58,14 @@ const parts = [
 ];
 
 type Part = (typeof parts)[number];
-type RowProps = { part: Part; picked: boolean; onPick: (picked: boolean) => void };
+type RowProps = { part: Part; checkbox: SelectionCheckbox };
 
-const PartRow = ({ part, picked, onPick }: RowProps) => (
-  <TableRow data-state={picked ? 'selected' : undefined}>
+const ids = parts.map(({ id }) => id);
+
+const PartRow = ({ part, checkbox }: RowProps) => (
+  <TableRow data-state={checkbox.checked ? 'selected' : undefined}>
     <TableCell>
-      <Checkbox aria-label={`Order ${part.name}`} checked={picked} onCheckedChange={onPick} />
+      <Checkbox aria-label={`Order ${part.name}`} {...checkbox} />
     </TableCell>
     <TableCell>
       <p className="font-medium leading-5">{part.name}</p>
@@ -91,8 +93,10 @@ const PartRow = ({ part, picked, onPick }: RowProps) => (
 );
 
 export function Table8() {
-  const [picked, setPicked] = useState(['RK-300', 'RK-220']);
-  const order = parts.filter(({ id }) => picked.includes(id));
+  const { allCheckbox, checkbox, isPicked } = useSelection(ids, {
+    defaultValue: ['RK-300', 'RK-220'],
+  });
+  const order = parts.filter(({ id }) => isPicked(id));
   const pieces = order.reduce((sum, { missing }) => sum + missing, 0);
   const cost = order.reduce((sum, { missing, price }) => sum + missing * price, 0);
 
@@ -107,12 +111,7 @@ export function Table8() {
           <TableHeader>
             <TableRow>
               <TableHead>
-                <Checkbox
-                  aria-label="Order all parts"
-                  checked={order.length === parts.length}
-                  indeterminate={order.length > 0 && order.length < parts.length}
-                  onCheckedChange={(all) => setPicked(all ? parts.map(({ id }) => id) : [])}
-                />
+                <Checkbox aria-label="Order all parts" {...allCheckbox} />
               </TableHead>
               <TableHead>Part</TableHead>
               <TableHead className="text-right">In stock</TableHead>
@@ -122,14 +121,7 @@ export function Table8() {
           </TableHeader>
           <TableBody>
             {parts.map((part) => (
-              <PartRow
-                key={part.id}
-                onPick={(add) =>
-                  setPicked(add ? [...picked, part.id] : picked.filter((id) => id !== part.id))
-                }
-                part={part}
-                picked={picked.includes(part.id)}
-              />
+              <PartRow checkbox={checkbox(part.id)} key={part.id} part={part} />
             ))}
           </TableBody>
         </Table>

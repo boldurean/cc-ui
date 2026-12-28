@@ -3,6 +3,7 @@
 import { EllipsisIcon } from 'lucide-react';
 import { Fragment, type KeyboardEvent, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardAction, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import {
@@ -187,9 +188,8 @@ const FileTile = ({ file, isRenaming, onAct, onRename }: FileTileProps) => {
   );
 };
 
-const notes: Record<Exclude<Action, 'rename'>, (name: string) => string> = {
+const notes: Record<Exclude<Action, 'rename' | 'copy'>, (name: string) => string> = {
   open: (name) => `${name} is open`,
-  copy: (name) => `Link to ${name} is copied`,
   download: (name) => `${name} is in your downloads`,
   delete: (name) => `${name} is deleted`,
 };
@@ -199,11 +199,16 @@ export function ContextMenu12() {
   const [renamed, setRenamed] = useState<string | null>(null);
   const [note, setNote] = useState('Right-click a file or press ⋯');
 
-  const act = ({ id, name }: PaperFile, action: Action) => {
+  const copy = async ({ id, name }: PaperFile) => {
+    const worked = await writeToClipboard(`https://example.com/files/${id}`);
+    setNote(`Link to ${name} is ${worked ? 'copied' : 'not copied'}`);
+  };
+  const act = (file: PaperFile, action: Action) => {
+    const { id, name } = file;
     setRenamed(action === 'rename' ? id : null);
     if (action === 'rename') return;
+    if (action === 'copy') return void copy(file);
     setNote(notes[action](name));
-    if (action === 'copy') navigator.clipboard.writeText(`https://example.com/files/${id}`);
     if (action === 'delete') setFiles(files.filter((file) => file.id !== id));
   };
   const rename = (id: string, name: string) => {

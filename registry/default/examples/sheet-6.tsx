@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon, TruckIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -92,15 +92,13 @@ const Receiver = () => (
   </div>
 );
 
+const copyWords = { copied: 'Link copied', failed: 'Link not copied', idle: 'Copy link' };
+
 export function Sheet6() {
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    void navigator.clipboard.writeText('https://example.com/parcels/PO-48213');
-    setCopied(true);
-  };
+  const { copy, state } = useCopy();
 
   return (
-    <Sheet onOpenChange={() => setCopied(false)}>
+    <Sheet>
       <SheetTrigger render={<Button icon={<TruckIcon aria-hidden="true" />} variant="outline" />}>
         Where is PO-48213?
       </SheetTrigger>
@@ -116,8 +114,8 @@ export function Sheet6() {
         </SheetPanel>
         <Receiver />
         <SheetFooter className="sm:*:flex-1">
-          <Button onClick={copy} variant="outline">
-            <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
+          <Button onClick={() => copy('https://example.com/parcels/PO-48213')} variant="outline">
+            <span aria-live="polite">{copyWords[state]}</span>
           </Button>
           <Button variant="outline">Call Tim</Button>
         </SheetFooter>

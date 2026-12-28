@@ -1,8 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import {
   ImageViewer,
   ImageViewerFooter,
@@ -27,18 +27,11 @@ const screenshots = [
 
 const words = { copied: 'Copied', failed: 'Your browser cannot copy pictures', idle: '' };
 
-const copyPicture = async () => {
-  const picture = fetch(screen).then((answer) => answer.blob());
-  await navigator.clipboard.write([new ClipboardItem({ 'image/png': picture })]);
-};
+const pictureOfScreen = async () => (await fetch(screen)).blob();
 
 export function ImageViewer16() {
-  const [state, setState] = useState<keyof typeof words>('idle');
-  const copy = () =>
-    copyPicture().then(
-      () => setState('copied'),
-      () => setState('failed')
-    );
+  const { copy, state } = useCopy();
+  const handleCopy = () => copy(new ClipboardItem({ 'image/png': pictureOfScreen() }));
 
   return (
     <ImageViewer images={screenshots}>
@@ -55,17 +48,7 @@ export function ImageViewer16() {
         <ImageViewerFooter>
           <ImageViewerPlace>{words[state]}</ImageViewerPlace>
           <ImageViewerZoom />
-          <Button
-            icon={
-              state === 'copied' ? (
-                <CheckIcon aria-hidden="true" />
-              ) : (
-                <CopyIcon aria-hidden="true" />
-              )
-            }
-            onClick={copy}
-            variant="outline"
-          >
+          <Button icon={<CopyStateIcon state={state} />} onClick={handleCopy} variant="outline">
             Copy picture
           </Button>
         </ImageViewerFooter>

@@ -2,6 +2,7 @@
 
 import { EllipsisIcon } from 'lucide-react';
 import { useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Kbd, KbdGroup } from '@/registry/default/ui/kbd';
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registry/default/ui/menu';
@@ -19,9 +20,9 @@ const Keys = ({ keys }: { keys: string[] }) => (
 );
 
 const PartMenu = ({ onAnswer }: { onAnswer: (answer: string) => void }) => {
-  const copy = () => {
-    navigator.clipboard.writeText(part.number);
-    onAnswer('number copied');
+  const copy = async () => {
+    const worked = await writeToClipboard(part.number);
+    onAnswer(worked ? 'number copied' : 'number not copied');
   };
 
   return (

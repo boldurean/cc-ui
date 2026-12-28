@@ -1,7 +1,6 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -10,29 +9,21 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@/registry/default/ui/tooltip';
 
 const orderNumber = 'PO-48213';
-const copiedMs = 2000;
 
 const facts = [
   { name: 'Parts', value: '12 docks' },
   { name: 'Total', value: '€1,140' },
 ];
 
+const tips = { copied: 'Copied', failed: 'Not copied', idle: 'Copy order number' };
+const said = { copied: 'Order number copied', failed: 'Order number not copied', idle: '' };
+
 const CopyNumber = () => {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return undefined;
-    const timer = window.setTimeout(() => setCopied(false), copiedMs);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(orderNumber);
-    setCopied(true);
-  };
+  const { copy, state } = useCopy();
 
   return (
     <>
@@ -40,18 +31,19 @@ const CopyNumber = () => {
         <TooltipTrigger
           closeOnClick={false}
           render={
-            <Button aria-label="Copy order number" onClick={copy} size="icon-sm" variant="ghost" />
+            <Button
+              aria-label="Copy order number"
+              onClick={() => copy(orderNumber)}
+              size="icon-sm"
+              variant="ghost"
+            />
           }
         >
-          {copied ? (
-            <CheckIcon aria-hidden="true" className="text-success-foreground" />
-          ) : (
-            <CopyIcon aria-hidden="true" />
-          )}
+          <CopyStateIcon state={state} />
         </TooltipTrigger>
-        <TooltipPopup>{copied ? 'Copied' : 'Copy order number'}</TooltipPopup>
+        <TooltipPopup>{tips[state]}</TooltipPopup>
       </Tooltip>
-      <output className="sr-only">{copied ? 'Order number copied' : ''}</output>
+      <output className="sr-only">{said[state]}</output>
     </>
   );
 };

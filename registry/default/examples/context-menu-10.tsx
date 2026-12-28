@@ -2,6 +2,7 @@
 
 import { EllipsisIcon } from 'lucide-react';
 import { useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   ContextMenu,
@@ -114,9 +115,9 @@ export function ContextMenu10() {
   const [note, setNote] = useState('Right-click an order or press ⋯');
   const total = orders.reduce((sum, { price }) => sum + price, 0);
 
-  const copy = (id: string) => {
-    navigator.clipboard.writeText(id);
-    setNote(`${id} is copied`);
+  const copy = async (id: string) => {
+    const worked = await writeToClipboard(id);
+    setNote(worked ? `${id} is copied` : `${id} is not copied`);
   };
   const move = (id: string, day: string) => {
     setOrders(orders.map((order) => (order.id === id ? { ...order, day } : order)));

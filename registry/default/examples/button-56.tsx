@@ -1,8 +1,10 @@
 'use client';
 
-import { ArchiveIcon, ArrowUpRightIcon, CheckIcon, CopyIcon } from 'lucide-react';
-import { type ReactElement, type ReactNode, useEffect, useState } from 'react';
+import { ArchiveIcon, ArrowUpRightIcon } from 'lucide-react';
+import { type ReactElement, type ReactNode, useState } from 'react';
+import { type CopyState, useCopy } from '@/registry/default/hooks/use-copy';
 import { Button, buttonVariants } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { Meter, MeterIndicator, MeterTrack } from '@/registry/default/ui/meter';
 import {
@@ -12,7 +14,6 @@ import {
   TooltipTrigger,
 } from '@/registry/default/ui/tooltip';
 
-const copiedMs = 2000;
 const units = 42;
 
 const racks = [
@@ -40,15 +41,18 @@ const IconAction = ({ name, button, closeOnClick = true, children }: IconActionP
   </Tooltip>
 );
 
+const copyWords = { copied: 'Copied', failed: 'Not copied', idle: 'Copy the name' };
+const said = { copied: 'The name is copied', failed: 'The name is not copied', idle: '' };
+
 type RackActionsProps = {
   id: string;
-  isCopied: boolean;
+  copyState: CopyState;
   isBack: boolean;
   onCopy: () => void;
   onArchive: () => void;
 };
 
-const RackActions = ({ id, isCopied, isBack, onCopy, onArchive }: RackActionsProps) => (
+const RackActions = ({ id, copyState, isBack, onCopy, onArchive }: RackActionsProps) => (
   <div className="flex shrink-0 gap-1 @max-xs:gap-0">
     <IconAction
       button={
@@ -72,13 +76,9 @@ const RackActions = ({ id, isCopied, isBack, onCopy, onArchive }: RackActionsPro
         />
       }
       closeOnClick={false}
-      name={isCopied ? 'Copied' : 'Copy the name'}
+      name={copyWords[copyState]}
     >
-      {isCopied ? (
-        <CheckIcon aria-hidden="true" className="text-success-foreground" />
-      ) : (
-        <CopyIcon aria-hidden="true" />
-      )}
+      <CopyStateIcon state={copyState} />
     </IconAction>
     <IconAction
       button={
@@ -147,26 +147,9 @@ const RackRow = ({ rack, isArchived, onUndo, children }: RackRowProps) => (
   </li>
 );
 
-const useCopied = () => {
-  const [copied, setCopied] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (copied === null) return undefined;
-    const timer = window.setTimeout(() => setCopied(null), copiedMs);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async (id: string) => {
-    await navigator.clipboard.writeText(`Rack ${id}`);
-    setCopied(id);
-  };
-
-  return { copied, copy };
-};
-
 export function Button56() {
   const [states, setStates] = useState<Partial<Record<string, State>>>({});
-  const { copied, copy } = useCopied();
+  const { copy, state, stateOf } = useCopy();
   const mark = (id: string, state: State) => setStates({ ...states, [id]: state });
 
   return (
@@ -188,8 +171,8 @@ export function Button56() {
                 <RackActions
                   id={rack.id}
                   isBack={states[rack.id] === 'back'}
-                  isCopied={copied === rack.id}
-                  onCopy={() => copy(rack.id)}
+                  copyState={stateOf(`Rack ${rack.id}`)}
+                  onCopy={() => copy(`Rack ${rack.id}`)}
                   onArchive={() => mark(rack.id, 'archived')}
                 />
               </RackRow>
@@ -197,7 +180,7 @@ export function Button56() {
           </ul>
         </TooltipProvider>
       </FramePanel>
-      <output className="sr-only">{copied === null ? '' : `Rack ${copied} copied`}</output>
+      <output className="sr-only">{said[state]}</output>
     </Frame>
   );
 }

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-copy",
+  "title": "useCopy",
+  "description": "Copies words or a picture, says for a moment whether it worked, and brings the icon that shows it.",
+  "dependencies": [
+    "cn@0.5.2",
+    "lucide-react@1.94.0"
+  ],
+  "registryDependencies": [
+    "https://cc-ui.dev/r/style.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/hooks/use-copy.ts",
+      "content": "'use client';\n\nimport { useCallback, useEffect, useState } from 'react';\n\nexport type Copyable = string | ClipboardItem;\n\nexport const writeToClipboard = async (content: Copyable) => {\n  try {\n    await (typeof content === 'string'\n      ? navigator.clipboard.writeText(content)\n      : navigator.clipboard.write([content]));\n    return true;\n  } catch {\n    return false;\n  }\n};\n\nexport type CopyState = 'idle' | 'copied' | 'failed';\n\ntype Answer = { content: Copyable | null; state: CopyState };\n\nconst noAnswer: Answer = { content: null, state: 'idle' };\n\nexport type UseCopyOptions = { resetAfter?: number };\n\nexport const useCopy = ({ resetAfter = 2000 }: UseCopyOptions = {}) => {\n  const [answer, setAnswer] = useState(noAnswer);\n\n  useEffect(() => {\n    if (answer === noAnswer) return undefined;\n    const timer = setTimeout(() => setAnswer(noAnswer), resetAfter);\n    return () => clearTimeout(timer);\n  }, [answer, resetAfter]);\n\n  const copy = useCallback(async (content: Copyable) => {\n    const worked = await writeToClipboard(content);\n    setAnswer({ content, state: worked ? 'copied' : 'failed' });\n    return worked;\n  }, []);\n\n  const stateOf = (content: Copyable): CopyState =>\n    content === answer.content ? answer.state : 'idle';\n\n  return { copy, state: answer.state, stateOf };\n};\n",
+      "type": "registry:hook"
+    },
+    {
+      "path": "registry/default/ui/copy-state-icon.tsx",
+      "content": "import { CopyIcon, XIcon } from 'lucide-react';\nimport type { ComponentProps } from 'react';\nimport type { CopyState } from '@/registry/default/hooks/use-copy';\nimport { cn } from 'cn';\n\nconst swap =\n  'col-start-1 row-start-1 transition-[opacity,scale,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';\nconst away = 'scale-50 opacity-0 blur-[3px]';\n\nconst drawing =\n  'transition-[stroke-dashoffset] duration-200 ease-out [stroke-dasharray:1] motion-reduce:transition-none';\n\nconst Tick = ({ isShown }: { isShown: boolean }) => (\n  <svg\n    aria-hidden=\"true\"\n    className={cn(swap, !isShown && away)}\n    fill=\"none\"\n    height=\"24\"\n    stroke=\"currentColor\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    strokeWidth=\"2\"\n    viewBox=\"0 0 24 24\"\n    width=\"24\"\n  >\n    <path\n      className={cn(drawing, isShown ? 'delay-75 [stroke-dashoffset:0]' : '[stroke-dashoffset:1]')}\n      d=\"m4 12 5 5L20 6\"\n      pathLength=\"1\"\n    />\n  </svg>\n);\n\nexport function CopyStateIcon({\n  state,\n  className,\n  ...props\n}: ComponentProps<'span'> & { state: CopyState }): React.ReactElement {\n  return (\n    <span\n      aria-hidden=\"true\"\n      className={cn('inline-grid shrink-0 place-items-center', className)}\n      data-slot=\"copy-state-icon\"\n      data-state={state}\n      {...props}\n    >\n      <CopyIcon className={cn(swap, state !== 'idle' && away)} />\n      <Tick isShown={state === 'copied'} />\n      <XIcon className={cn(swap, 'text-destructive-foreground', state !== 'failed' && away)} />\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-copy.md",
+  "type": "registry:hook"
+}

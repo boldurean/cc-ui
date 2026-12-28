@@ -2,6 +2,7 @@
 
 import { EllipsisIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
@@ -32,6 +33,17 @@ const firstOrders: Order[] = [
   { id: 'PO-48205', supplier: 'Northlink', state: 'received', total: '€100' },
 ];
 
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy the number' };
+
+const CopyItem = ({ number }: { number: string }) => {
+  const { copy, state } = useCopy();
+  return (
+    <MenuItem closeOnClick={false} onClick={() => copy(number)}>
+      <span aria-live="polite">{words[state]}</span>
+    </MenuItem>
+  );
+};
+
 const OrderMenu = ({ order, onMove }: { order: Order; onMove: (state: State) => void }) => (
   <Menu>
     <MenuTrigger
@@ -44,7 +56,7 @@ const OrderMenu = ({ order, onMove }: { order: Order; onMove: (state: State) => 
         Approve
       </MenuItem>
       <MenuItem>Order the same again</MenuItem>
-      <MenuItem onClick={() => navigator.clipboard.writeText(order.id)}>Copy the number</MenuItem>
+      <CopyItem number={order.id} />
       <MenuSeparator />
       <MenuItem
         disabled={order.state === 'received' || order.state === 'canceled'}

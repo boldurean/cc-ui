@@ -2,55 +2,47 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 
-const BREAKPOINTS = {
-  '2xl': 1536,
-  '3xl': 1600,
-  '4xl': 2000,
-  lg: 1024,
-  md: 800,
-  sm: 640,
-  xl: 1280,
+export const breakpoints = {
+  '2xl': 96,
+  '3xl': 100,
+  '4xl': 125,
+  lg: 64,
+  md: 48,
+  sm: 40,
+  xl: 80,
 } as const;
 
-type Breakpoint = keyof typeof BREAKPOINTS;
+type Breakpoint = keyof typeof breakpoints;
 
 type BreakpointQuery = Breakpoint | `max-${Breakpoint}` | `${Breakpoint}:max-${Breakpoint}`;
 
-function resolveMin(value: Breakpoint | number): string {
-  const px = typeof value === 'number' ? value : BREAKPOINTS[value];
-  return `(min-width: ${px}px)`;
-}
+const widthOf = (value: Breakpoint | number) =>
+  typeof value === 'number' ? `${value}px` : `${breakpoints[value]}rem`;
 
-function resolveMax(value: Breakpoint | number): string {
-  const px = typeof value === 'number' ? value : BREAKPOINTS[value];
-  return `(max-width: ${px - 1}px)`;
-}
+const from = (value: Breakpoint | number) => `(width >= ${widthOf(value)})`;
+const below = (value: Breakpoint | number) => `(width < ${widthOf(value)})`;
 
-function parseQuery(query: BreakpointQuery | MediaQueryInput | (string & {})): string {
-  if (typeof query !== 'string') {
-    const parts: string[] = [];
-    if (query.min != null) parts.push(resolveMin(query.min));
-    if (query.max != null) parts.push(resolveMax(query.max));
-    if (query.pointer === 'coarse') parts.push('(pointer: coarse)');
-    if (query.pointer === 'fine') parts.push('(pointer: fine)');
-    if (parts.length === 0) return '(min-width: 0px)';
-    return parts.join(' and ');
-  }
+const isBreakpoint = (word: string): word is Breakpoint => word in breakpoints;
 
+const partOf = (word: string) => {
+  const name = word.replace(/^max-/, '');
+  if (!isBreakpoint(name)) return [];
+  return [word === name ? from(name) : below(name)];
+};
+
+const partsOf = ({ min, max, pointer }: MediaQueryInput) => [
+  ...(min === undefined ? [] : [from(min)]),
+  ...(max === undefined ? [] : [below(max)]),
+  ...(pointer === undefined ? [] : [`(pointer: ${pointer})`]),
+];
+
+const everyScreen = '(width >= 0px)';
+
+export const parseQuery = (query: BreakpointQuery | MediaQueryInput | (string & {})) => {
+  if (typeof query !== 'string') return partsOf(query).join(' and ') || everyScreen;
   if (query.startsWith('(')) return query;
-
-  const parts: string[] = [];
-  for (const segment of query.split(':')) {
-    if (segment.startsWith('max-')) {
-      const bp = segment.slice(4);
-      if (bp in BREAKPOINTS) parts.push(resolveMax(bp as Breakpoint));
-    } else if (segment in BREAKPOINTS) {
-      parts.push(resolveMin(segment as Breakpoint));
-    }
-  }
-
-  return parts.length > 0 ? parts.join(' and ') : query;
-}
+  return query.split(':').flatMap(partOf).join(' and ') || query;
+};
 
 function getServerSnapshot(): boolean {
   return false;

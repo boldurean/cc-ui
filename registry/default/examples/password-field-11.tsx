@@ -1,7 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon, RefreshCwIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { RefreshCwIcon } from 'lucide-react';
+import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -11,6 +12,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { Form } from '@/registry/default/ui/form';
 import { PasswordField } from '@/registry/default/ui/password-field';
@@ -36,30 +38,21 @@ const nextAfter = (password: string) =>
 
 const notes = { made: 'Made just now', typed: 'Not saved yet', saved: 'Saved' };
 
+const copyWords = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
+
 const CopyButton = ({ password }: { password: string }) => {
-  const [copied, setCopied] = useState('');
-  const isCopied = copied !== '' && copied === password;
-
-  useEffect(() => {
-    if (copied === '') return undefined;
-    const timer = window.setTimeout(() => setCopied(''), 2000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(password);
-    setCopied(password);
-  };
+  const { copy, stateOf } = useCopy();
+  const state = stateOf(password);
 
   return (
     <Button
       className="flex-1"
-      icon={isCopied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-      onClick={copy}
+      icon={<CopyStateIcon state={state} />}
+      onClick={() => copy(password)}
       type="button"
       variant="outline"
     >
-      <span aria-live="polite">{isCopied ? 'Copied' : 'Copy'}</span>
+      <span aria-live="polite">{copyWords[state]}</span>
     </Button>
   );
 };

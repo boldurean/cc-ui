@@ -1,7 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon, LockIcon } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { LockIcon } from 'lucide-react';
+import { type ReactNode } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -13,6 +14,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 
 const orderNumber = 'PO-48213';
@@ -25,26 +27,22 @@ const facts = [
   { label: 'Total', value: '€1,140' },
 ];
 
-const CopyNumber = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(orderNumber);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+const said = { copied: 'Copied', failed: 'Not copied', idle: '' };
 
+const CopyNumber = () => {
+  const { copy, state } = useCopy();
   return (
     <>
       <Button
         aria-label="Copy the order number"
         className="-my-1 text-muted-foreground"
-        onClick={copy}
+        onClick={() => copy(orderNumber)}
         size="icon-xs"
         variant="ghost"
       >
-        {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+        <CopyStateIcon state={state} />
       </Button>
-      <output className="sr-only">{copied ? 'Copied' : ''}</output>
+      <output className="sr-only">{said[state]}</output>
     </>
   );
 };

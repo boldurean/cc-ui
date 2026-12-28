@@ -1,0 +1,18 @@
+{
+  "name": "use-copy",
+  "type": "registry:hook",
+  "title": "useCopy",
+  "description": "Copies words or a picture, says for a moment whether it worked, and brings the icon that shows it.",
+  "files": [
+    {
+      "path": "registry/default/hooks/use-copy.ts",
+      "type": "registry:hook"
+    },
+    {
+      "path": "registry/default/ui/copy-state-icon.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["cn", "lucide-react"],
+  "registryDependencies": ["@cc/style"]
+}

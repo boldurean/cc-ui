@@ -157,7 +157,7 @@ const Stage = ({ name }: { name: string }) => {
   );
 };
 
-const wideWindow = '@max-[36.5rem]:sm:[--shrink:0.78]';
+const wideWindow = '@max-[36.5rem]:sm:[--shrink:0.78] @max-[30rem]:sm:[--shrink:0.7]';
 const atLeastDesktop = 'sm:w-[max(calc(100%/var(--shrink)),calc(40rem+1px))]';
 const centered = `left-1/2 -translate-x-1/2 ${atLeastDesktop}`;
 const windows: Partial<Record<string, { height: string; frame: string }>> = {

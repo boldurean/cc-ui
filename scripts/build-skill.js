@@ -4,6 +4,7 @@ import {
   exportsOf,
   foundationsIndex,
   frontmatter,
+  hooksIndex,
   installItem,
 } from './skill-index.js';
 
@@ -12,11 +13,14 @@ const read = (path) => readFile(new URL(path, root), 'utf8');
 const site = JSON.parse(await read('registry/site.json'));
 const meta = JSON.parse(await read('content/docs/meta.json'));
 
-const separators = meta.pages.filter((page) => page.startsWith('---'));
-const between = (start, end) =>
-  meta.pages.slice(meta.pages.indexOf(start) + 1, end ? meta.pages.indexOf(end) : undefined);
-const foundationSlugs = between(separators.at(0), separators.at(1));
-const charts = new Set(between(separators.at(2)));
+const groupOf = (name) => {
+  const after = meta.pages.slice(meta.pages.indexOf(`---${name}---`) + 1);
+  const end = after.findIndex((page) => page.startsWith('---'));
+  return end < 0 ? after : after.slice(0, end);
+};
+const foundationSlugs = groupOf('Foundations');
+const hookSlugs = groupOf('Hooks');
+const charts = new Set(groupOf('Charts'));
 const listed = new Set(meta.pages.filter((page) => !charts.has(page)));
 
 const slugs = (await readdir(new URL('content/docs/', root)))
@@ -50,9 +54,9 @@ const componentPages = await Promise.all(
 );
 const byTitle = (a, b) => a.title.localeCompare(b.title);
 
-const foundationPages = await Promise.all(
-  foundationSlugs.map(async (slug) => ({ ...frontmatter((await page(slug)).mdx), slug }))
-);
+const wordsOf = async (slug) => ({ ...frontmatter((await page(slug)).mdx), slug });
+const foundationPages = await Promise.all(foundationSlugs.map(wordsOf));
+const hookPages = await Promise.all(hookSlugs.map(wordsOf));
 
 const out = new URL('skills/cc-ui/references/', root);
 await mkdir(out, { recursive: true });
@@ -61,6 +65,7 @@ await writeFile(
   componentsIndex(componentPages.toSorted(byTitle), site.url)
 );
 await writeFile(new URL('foundations.md', out), foundationsIndex(foundationPages, site.url));
+await writeFile(new URL('hooks.md', out), hooksIndex(hookPages, site.url));
 process.stdout.write(
-  `skills/cc-ui: ${componentPages.length} components, ${foundationPages.length} foundations\n`
+  `skills/cc-ui: ${componentPages.length} components, ${foundationPages.length} foundations, ${hookPages.length} pages about hooks\n`
 );

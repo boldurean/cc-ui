@@ -1,0 +1,120 @@
+---
+title: useCopy
+description: Copies words or a picture, and says for a moment whether it worked.
+---
+
+<Example name="use-copy-1" />
+
+People copy numbers, links and codes all day, to put them into a mail or another app. They need to know that it worked, because nothing on the page changes. And sometimes it does not work: on a page without https there is no clipboard, and a browser may refuse.
+
+## Best practices
+
+**Show it where people pressed.** A tick in place of the icon is enough. It goes away after two seconds, and the button is ready again. Another press starts the two seconds anew.
+
+**Keep the label.** When Copy turns into Copied, the button changes its width and the things beside it jump. Swap the icon, or give the button room for both words.
+
+**Say when it failed, and what to do.** Your browser did not allow it. Select the number and copy it. Never show a tick for something that did not happen.
+
+**Tell people who can't see the tick.** Put the word Copied into an `<output>`, so screen readers say it.
+
+**One hook is enough for a list.** Ask `stateOf` about each row, and the tick shows only where people pressed.
+
+<Example name="use-copy-2" />
+
+<Part title="For developers">How to install the hook, and what it gives back.</Part>
+
+## Installation
+
+<Install item="use-copy" dependencies={['cn', 'lucide-react']} />
+
+## Usage
+
+<Snippet name="use-copy-usage" title="copy-link.tsx" highlight={[5, 8, 11]} />
+
+A picture goes in as a `ClipboardItem`. Give it the promise, not the finished file, or Safari refuses.
+
+<Snippet name="use-copy-picture" title="copy-picture.tsx" highlight={[8]} />
+
+## API reference
+
+### useCopy
+
+<PropsTable
+  rows={[
+    {
+      name: 'resetAfter',
+      type: 'number',
+      default: '2000',
+      description: 'Milliseconds until the answer goes away.',
+    },
+  ]}
+/>
+
+**What it gives back**
+
+<PropsTable
+  rows={[
+    {
+      name: 'copy',
+      type: '(content: string | ClipboardItem) => Promise<boolean>',
+      description: 'Copies, and answers whether it worked. Call it in the press itself.',
+    },
+    {
+      name: 'state',
+      type: "'idle' | 'copied' | 'failed'",
+      description: 'Failed means that the browser did not allow it, or that there is no clipboard.',
+    },
+    {
+      name: 'stateOf',
+      type: "(content: string | ClipboardItem) => 'idle' | 'copied' | 'failed'",
+      description: 'The same for one row of a list. Idle for all but the one that was pressed.',
+    },
+  ]}
+/>
+
+### CopyStateIcon
+
+It comes with the hook. The icon to copy gives way to a tick that draws itself, or to a cross when it did not work. With reduced motion they swap at once.
+
+<PropsTable
+  rows={[
+    {
+      name: 'state',
+      type: "'idle' | 'copied' | 'failed'",
+      description: 'What useCopy gives back: state for one button, stateOf for a row of a list.',
+    },
+  ]}
+/>
+
+### writeToClipboard
+
+The same without the memory, for a menu or a shortcut that shows a [toast](/docs/toast) instead. It takes the content and answers whether it worked.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Input group', href: '/docs/input-group' },
+        { label: 'Toast', href: '/docs/toast' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '28 December 2026',
+      description: 'New. Copies words or a picture, and says whether it worked.',
+      pr: 96,
+      notify: true,
+    },
+  ]}
+/>

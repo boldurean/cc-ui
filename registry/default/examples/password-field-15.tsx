@@ -1,7 +1,8 @@
 'use client';
 
-import { CheckIcon, CopyIcon, PrinterIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { PrinterIcon } from 'lucide-react';
+import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -11,6 +12,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 import { Input } from '@/registry/default/ui/input';
 import { PasswordField } from '@/registry/default/ui/password-field';
@@ -19,30 +21,25 @@ const network = 'dublin-guests';
 const password = 'coffee lamp 28';
 
 const CopyButton = ({ name, value }: { name: string; value: string }) => {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return undefined;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(value);
-    setCopied(true);
+  const { copy, state } = useCopy();
+  const said = {
+    copied: `The ${name} is copied`,
+    failed: `The ${name} is not copied`,
+    idle: '',
   };
 
   return (
     <>
-      <Button aria-label={`Copy the ${name}`} onClick={copy} size="icon" variant="outline">
-        {copied ? (
-          <CheckIcon aria-hidden="true" className="text-success-foreground" />
-        ) : (
-          <CopyIcon aria-hidden="true" />
-        )}
+      <Button
+        aria-label={`Copy the ${name}`}
+        onClick={() => copy(value)}
+        size="icon"
+        variant="outline"
+      >
+        <CopyStateIcon state={state} />
       </Button>
       <span aria-live="polite" className="sr-only">
-        {copied ? `The ${name} is copied` : ''}
+        {said[state]}
       </span>
     </>
   );

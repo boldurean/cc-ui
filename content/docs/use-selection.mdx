@@ -1,0 +1,124 @@
+---
+title: useSelection
+description: Keeps what people picked from a list, be it one row, all of them, or everything between two presses.
+---
+
+<Example name="use-selection-1" />
+
+People pick rows to do one thing to all of them: close five tickets, print three labels. The hook keeps the list of picked rows and gives you the props for each checkbox.
+
+Try it: press a checkbox, hold Shift and press another one. Everything between them follows.
+
+## Best practices
+
+**Show how many are picked, and what can be done.** Both stand together, where the list ends. With nothing picked, the count says so.
+
+**Always offer a way back.** One press on Clear, or on the checkbox above the list.
+
+**Name the button by what it does to all of them.** Close tickets, not Apply.
+
+**Give it the rows people see.** When a filter hides a picked row, `picked` leaves it out, so nobody closes a ticket they can't see. It is picked again when the filter goes.
+
+**For a large table, take the [data table](/docs/data-table).** It has its own way to pick rows, across pages too.
+
+<Part title="For developers">How to install the hook, and what it gives back.</Part>
+
+## Installation
+
+<Install item="use-selection" />
+
+## Usage
+
+Give it the ids of the rows, and spread what it gives back onto the [checkboxes](/docs/checkbox).
+
+<Snippet name="use-selection-usage" title="tickets.tsx" highlight={[7, 11, 13]} />
+
+It also works without checkboxes, for stars, pins and switches: `toggle(id)` puts a row in or takes it out, and `isPicked(id)` tells which it is.
+
+## API reference
+
+### useSelection
+
+The first argument is the list of ids, words or numbers. The second one is optional.
+
+<PropsTable
+  rows={[
+    { name: 'defaultValue', type: 'Id[]', default: '[]', description: 'What is picked at first.' },
+    {
+      name: 'value',
+      type: 'Id[]',
+      description: 'What is picked, when your app keeps it. Use it with onValueChange.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(picked: Id[]) => void',
+      description: 'Called after each change, with hidden rows that are still picked.',
+    },
+  ]}
+/>
+
+**What it gives back**
+
+<PropsTable
+  rows={[
+    { name: 'picked', type: 'Id[]', description: 'The picked rows, in the order of the list.' },
+    {
+      name: 'checkbox',
+      type: '(id: Id) => props',
+      description: 'The props for the checkbox of a row. It knows about Shift.',
+    },
+    {
+      name: 'allCheckbox',
+      type: 'props',
+      description: 'The props for the checkbox above the list: empty, half or full.',
+    },
+    { name: 'isPicked', type: '(id: Id) => boolean', description: 'Whether a row is picked.' },
+    { name: 'isAll', type: 'boolean', description: 'Whether every row is picked.' },
+    {
+      name: 'toggle',
+      type: '(id: Id, isOn?: boolean) => void',
+      description: 'Puts a row in or takes it out. With true or false it only does one of the two.',
+    },
+    {
+      name: 'toggleUpTo',
+      type: '(id: Id, isOn?: boolean) => void',
+      description: 'The same for every row from the last pressed one to this one.',
+    },
+    {
+      name: 'toggleAll',
+      type: '(isOn?: boolean) => void',
+      description: 'The same for the whole list.',
+    },
+    { name: 'clear', type: '() => void', description: 'Picks nothing.' },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Checkbox', href: '/docs/checkbox' },
+        { label: 'Table', href: '/docs/table' },
+        { label: 'Data table', href: '/docs/data-table' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'New. Keeps what people picked from a list, with Shift for everything between two presses.',
+      pr: 96,
+      notify: true,
+    },
+  ]}
+/>

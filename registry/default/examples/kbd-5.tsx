@@ -10,6 +10,7 @@ import {
   UserPlusIcon,
 } from 'lucide-react';
 import { type FocusEvent, type KeyboardEvent, useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -64,13 +65,15 @@ const hints = {
 
 type Shown = keyof typeof hints;
 
+const notCopied = { answer: 'title not copied', letter: 'none' };
+
 const nextDone = (done: string | null, letter: string) => {
   if (done !== remove.letter) return letter;
   return letter === remove.letter ? null : done;
 };
 
 const Sender = ({ done }: { done: string | null }) => {
-  const answer = actions.find(({ letter }) => letter === done)?.answer;
+  const answer = [...actions, notCopied].find(({ letter }) => letter === done)?.answer;
 
   return (
     <div className="flex items-center gap-2.5">
@@ -138,8 +141,9 @@ export function Kbd5() {
   const [done, setDone] = useState<string | null>(null);
   const deleted = done === remove.letter;
 
-  const run = (letter: string) => {
-    if (letter === 'C' && !deleted) void navigator.clipboard.writeText(title);
+  const run = async (letter: string) => {
+    const worked = letter !== 'C' || deleted || (await writeToClipboard(title));
+    if (!worked) return setDone(notCopied.letter);
     setDone(nextDone(done, letter));
   };
   const handleKeyDown = (event: KeyboardEvent) => {

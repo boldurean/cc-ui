@@ -1,6 +1,7 @@
 import type * as PageTree from 'fumadocs-core/page-tree';
+import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
-import { groupsOf, sectionOf } from '@/components/docs/tree';
+import { groupsOf, nameUnder, sectionOf } from '@/components/docs/tree';
 
 const page = (name: string, url: string): PageTree.Item => ({ type: 'page', name, url });
 
@@ -38,6 +39,20 @@ describe('sectionOf', () => {
   });
 });
 
+describe('nameUnder', () => {
+  it('never says the same word twice, in the menu or in the path above the title', () => {
+    expect(nameUnder('Hooks', 'Hooks')).toBe('Overview');
+    expect(nameUnder('Hooks', 'useCopy')).toBe('useCopy');
+    expect(nameUnder(undefined, 'Introduction')).toBe('Introduction');
+  });
+
+  it('knows the word when it comes as an element, the way the menu gets it', () => {
+    const html = { __html: 'Hooks' };
+    const fromServer = createElement('span', { dangerouslySetInnerHTML: html });
+    expect(nameUnder(fromServer, 'Hooks')).toBe('Overview');
+  });
+});
+
 describe('groupsOf', () => {
   it('puts pages above the first separator in a group with no label', () => {
     const first = groupsOf(tree).at(0);
@@ -57,7 +72,7 @@ describe('groupsOf', () => {
       groupsOf(tree)
         .at(2)
         ?.pages.map((item) => item.name)
-    ).toEqual(['Forms', 'Field']);
+    ).toEqual(['Overview', 'Field']);
   });
 
   it('drops a separator with no pages under it', () => {

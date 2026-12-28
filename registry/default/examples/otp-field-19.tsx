@@ -1,8 +1,10 @@
 'use client';
 
-import { CheckIcon, CopyIcon, MailIcon } from 'lucide-react';
+import { MailIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/registry/default/ui/otp-field';
 
@@ -13,13 +15,11 @@ const codeLength = firstHalf.length + secondHalf.length;
 const sentCode = '482 913';
 const rightCode = sentCode.replace(' ', '');
 
-const NewEmail = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(sentCode);
-    setCopied(true);
-  };
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
+const said = { copied: 'Code copied', failed: 'Code not copied', idle: '' };
 
+const NewEmail = () => {
+  const { copy, state } = useCopy();
   return (
     <div className="flex items-center gap-3 rounded-xl border bg-popover p-3 shadow-black/5 shadow-lg">
       <MailIcon
@@ -34,14 +34,14 @@ const NewEmail = () => {
       </div>
       <Button
         className="min-w-24 sm:min-w-22"
-        icon={copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-        onClick={copy}
+        icon={<CopyStateIcon state={state} />}
+        onClick={() => copy(sentCode)}
         size="sm"
         variant="outline"
       >
-        {copied ? 'Copied' : 'Copy'}
+        {words[state]}
       </Button>
-      <output className="sr-only">{copied ? 'Code copied' : ''}</output>
+      <output className="sr-only">{said[state]}</output>
     </div>
   );
 };

@@ -52,14 +52,28 @@ export const componentsIndex = (entries, siteUrl) =>
     ...entries.map((entry) => `${componentEntry({ ...entry, siteUrl })}\n`),
   ].join('\n');
 
+const listOf = (pages, siteUrl) =>
+  pages.map(
+    ({ title, description, slug }) => `- [${title}](${siteUrl}/docs/${slug}.md): ${description}`
+  );
+
 export const foundationsIndex = (pages, siteUrl) =>
   [
     '# CC UI foundations',
     '',
     'The guidelines every component follows, generated from the docs: do not edit by hand.',
     '',
-    ...pages.map(
-      ({ title, description, slug }) => `- [${title}](${siteUrl}/docs/${slug}.md): ${description}`
-    ),
+    ...listOf(pages, siteUrl),
+    '',
+  ].join('\n');
+
+export const hooksIndex = (pages, siteUrl) =>
+  [
+    '# CC UI hooks',
+    '',
+    'Hooks for everyday work, generated from the docs: do not edit by hand. Use one of these before',
+    'writing the same thing again. The first page lists the hooks that come with a component too.',
+    '',
+    ...listOf(pages, siteUrl),
     '',
   ].join('\n');

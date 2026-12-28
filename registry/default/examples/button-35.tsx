@@ -1,26 +1,22 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
+
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy to clipboard' };
 
 export function Button35() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText('Text copied!');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const { copy, state } = useCopy();
 
   return (
     <Button
-      aria-label={copied ? 'Copied' : 'Copy to clipboard'}
-      onClick={handleCopy}
+      aria-label={words[state]}
+      onClick={() => copy('Text copied!')}
       size="icon"
       variant="outline"
     >
-      {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+      <CopyStateIcon state={state} />
     </Button>
   );
 }

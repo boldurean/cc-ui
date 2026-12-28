@@ -1,13 +1,15 @@
 'use client';
 
-import { CheckIcon, ChevronRightIcon, CopyIcon, TriangleAlertIcon } from 'lucide-react';
+import { ChevronRightIcon, TriangleAlertIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/registry/default/ui/collapsible';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Spinner } from '@/registry/default/ui/spinner';
 
 const events = [
@@ -36,22 +38,18 @@ type State = keyof typeof states;
 
 const report = events.map(({ time, what }) => `${time} ${what}`).join('\n');
 
-const CopyButton = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    navigator.clipboard.writeText(report);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+const copyWords = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
 
+const CopyButton = () => {
+  const { copy, state } = useCopy();
   return (
     <Button
-      icon={copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-      onClick={copy}
+      icon={<CopyStateIcon state={state} />}
+      onClick={() => copy(report)}
       size="sm"
       variant="ghost"
     >
-      <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+      <span aria-live="polite">{copyWords[state]}</span>
     </Button>
   );
 };

@@ -1,7 +1,7 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -10,6 +10,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@/registry/default/ui/card';
+import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default/ui/input-group';
 import { anchoredToastManager } from '@/registry/default/ui/toast';
@@ -55,36 +56,30 @@ const ServerDrawing = () => (
 
 const CopyButton = () => {
   const button = useRef<HTMLButtonElement>(null);
-  const [copied, setCopied] = useState(false);
+  const { copy, state } = useCopy();
 
   useEffect(() => () => anchoredToastManager.close(toastId), []);
 
-  const copy = () => {
-    navigator.clipboard.writeText(serial);
-    setCopied(true);
+  const handleClick = async () => {
+    const worked = await copy(serial);
     anchoredToastManager.add({
       id: toastId,
-      title: 'Copied',
+      title: worked ? 'Copied' : 'Not copied',
       timeout: 2000,
       data: { tooltipStyle: true },
       positionerProps: { anchor: button.current },
-      onClose: () => setCopied(false),
     });
   };
 
   return (
     <Button
       aria-label="Copy serial number"
-      onClick={copy}
+      onClick={handleClick}
       ref={button}
       size="icon-xs"
       variant="ghost"
     >
-      {copied ? (
-        <CheckIcon aria-hidden="true" className="text-success-foreground" />
-      ) : (
-        <CopyIcon aria-hidden="true" />
-      )}
+      <CopyStateIcon state={state} />
     </Button>
   );
 };

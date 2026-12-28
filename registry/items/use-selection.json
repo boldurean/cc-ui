@@ -1,0 +1,12 @@
+{
+  "name": "use-selection",
+  "type": "registry:hook",
+  "title": "useSelection",
+  "description": "Keeps what people picked from a list: one, all, or everything between two presses.",
+  "files": [
+    {
+      "path": "registry/default/hooks/use-selection.ts",
+      "type": "registry:hook"
+    }
+  ]
+}

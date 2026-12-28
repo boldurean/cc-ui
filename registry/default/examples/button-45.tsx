@@ -2,6 +2,7 @@
 
 import { EllipsisIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardPanel } from '@/registry/default/ui/card';
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
@@ -10,6 +11,17 @@ const rack = { name: 'Rack B4', units: 42, unitsPerServer: 2, kilowattsPerServer
 const mostServers = rack.units / rack.unitsPerServer;
 
 type ServersProps = { servers: number; onChange: (servers: number) => void };
+
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy the name' };
+
+const CopyItem = () => {
+  const { copy, state } = useCopy();
+  return (
+    <MenuItem closeOnClick={false} onClick={() => copy(rack.name)}>
+      <span aria-live="polite">{words[state]}</span>
+    </MenuItem>
+  );
+};
 
 const MoreMenu = ({ servers, onChange }: ServersProps) => (
   <Menu>
@@ -20,7 +32,7 @@ const MoreMenu = ({ servers, onChange }: ServersProps) => (
     </MenuTrigger>
     <MenuPopup align="end">
       <MenuItem>Print the plan</MenuItem>
-      <MenuItem onClick={() => navigator.clipboard.writeText(rack.name)}>Copy the name</MenuItem>
+      <CopyItem />
       <MenuItem disabled={servers === 0} onClick={() => onChange(servers - 1)}>
         Take the last server out
       </MenuItem>
