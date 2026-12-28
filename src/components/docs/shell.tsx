@@ -1,8 +1,9 @@
-import { getRouteApi, useLocation } from '@tanstack/react-router';
+import { getRouteApi, ScriptOnce, useLocation } from '@tanstack/react-router';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import type { ReactNode } from 'react';
 import { Brand } from '@/components/docs/brand';
 import { DocsNav, NavFooter, SearchTrigger } from '@/components/docs/nav';
+import { currentPageScript } from '@/lib/current-page';
 import {
   Sidebar,
   SidebarContent,
@@ -38,6 +39,7 @@ export const DocsShell = ({ tree, children }: ShellProps) => {
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
+      <ScriptOnce>{currentPageScript}</ScriptOnce>
       <SidebarInset className="min-w-0 p-2 md:peer-data-[variant=inset]:rounded-3xl">
         {children}
       </SidebarInset>

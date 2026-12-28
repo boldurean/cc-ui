@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { createFromSource } from 'fumadocs-core/search/server';
+import { alsoCalled } from '@/lib/other-names';
 import { bestFirst, readableContents } from '@/lib/search';
 import { changelogUrl } from '@/lib/shared';
 import { source } from '@/lib/source';
@@ -17,7 +18,7 @@ const server = createFromSource(source, {
       structuredData:
         url === changelogUrl
           ? { headings: [], contents: [] }
-          : { headings, contents: readableContents(contents) },
+          : { headings, contents: [...alsoCalled(url), ...readableContents(contents)] },
     };
   },
 });

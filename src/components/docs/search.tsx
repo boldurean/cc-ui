@@ -16,6 +16,7 @@ import {
   CommandPanel,
 } from '@/registry/default/ui/command';
 import { Kbd, KbdGroup } from '@/registry/default/ui/kbd';
+import { Loader, useLoaderVisible } from '@/registry/default/ui/loader';
 
 const PageIcon = () => (
   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none">
@@ -59,6 +60,8 @@ const Row = ({ hit, query, onOpen }: { hit: Hit; query: string; onOpen: (hit: Hi
   );
 };
 
+const Waiting = () => <Loader aria-hidden="true" className="w-4" size="compact" />;
+
 const Hints = () => (
   <div className="flex items-center gap-4 pointer-coarse:hidden">
     <span className="flex items-center gap-2">
@@ -82,11 +85,10 @@ const Hints = () => (
 type DocsSearchDialogProps = { open: boolean; onOpenChange: (open: boolean) => void };
 
 export const DocsSearchDialog = ({ open, onOpenChange }: DocsSearchDialogProps) => {
-  const { search, onSearchChange, data } = useFetchSearch();
+  const { search, onSearchChange, data, isLoading } = useFetchSearch();
+  const isSlow = useLoaderVisible(isLoading);
   const navigate = useNavigate();
   const hits = data ? hitsOf(data.items) : [];
-  const asked = search.length > 0;
-  const found = asked && hits.length > 0;
 
   const openHit = (hit: Hit) => {
     onOpenChange(false);
@@ -103,16 +105,19 @@ export const DocsSearchDialog = ({ open, onOpenChange }: DocsSearchDialogProps) 
           onValueChange={onSearchChange}
           itemToStringValue={(value) => hits.find((hit) => hit === value)?.text ?? ''}
         >
-          <CommandInput placeholder="Search components, tokens…" />
-          {asked ? (
+          <CommandInput
+            placeholder="Search components, tokens…"
+            {...(isSlow ? { startAddon: <Waiting /> } : {})}
+          />
+          {data ? (
             <CommandPanel>
-              <CommandEmpty>{data ? 'No results' : null}</CommandEmpty>
+              <CommandEmpty>No results</CommandEmpty>
               <CommandList>
                 {(hit: Hit) => <Row key={hit.id} hit={hit} query={search} onOpen={openHit} />}
               </CommandList>
             </CommandPanel>
           ) : null}
-          {found ? (
+          {hits.length > 0 ? (
             <CommandFooter>
               <output className="tabular-nums">{resultLabel(hits.length)}</output>
               <Hints />
