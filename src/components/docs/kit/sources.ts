@@ -1,5 +1,6 @@
 import { counts, homes, loaders, needs } from 'virtual:page-examples';
 import { once } from '@/lib/once';
+import site from '@/registry/site.json';
 
 const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
   query: '?raw',
@@ -14,7 +15,8 @@ const snippetSources = import.meta.glob<string>('/src/snippets/*.tsx', {
 export const toInstallCode = (code: string) =>
   code
     .replaceAll('@/registry/default/ui/', '@/components/ui/')
-    .replaceAll('@/registry/default/lib/', '@/lib/');
+    .replaceAll('@/registry/default/lib/', '@/lib/')
+    .replaceAll("'/pictures/", `'${site.url}/pictures/`);
 
 export const loadUiSource = once(
   async (item) => (await uiSources[`/registry/default/ui/${item}.tsx`]?.()) ?? ''

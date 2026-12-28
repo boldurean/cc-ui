@@ -977,6 +977,30 @@
       "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/group.md"
     },
     {
+      "name": "image-viewer",
+      "type": "registry:ui",
+      "title": "Image viewer",
+      "description": "An image viewer shows a picture large over the page, with a way to the next one and a closer look.",
+      "dependencies": ["@base-ui/react@1.10.0", "cn@0.5.2", "lucide-react@1.94.0"],
+      "registryDependencies": [
+        "https://cc-ui.dev/r/style.json",
+        "https://cc-ui.dev/r/button.json",
+        "https://cc-ui.dev/r/dialog.json",
+        "https://cc-ui.dev/r/loader.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/image-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/lib/image-view.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/image-viewer.md"
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -1751,6 +1775,7 @@
         "https://cc-ui.dev/r/form.json",
         "https://cc-ui.dev/r/frame.json",
         "https://cc-ui.dev/r/group.json",
+        "https://cc-ui.dev/r/image-viewer.json",
         "https://cc-ui.dev/r/input-group.json",
         "https://cc-ui.dev/r/input.json",
         "https://cc-ui.dev/r/kbd.json",

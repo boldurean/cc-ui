@@ -16,7 +16,7 @@ const ExampleBody = () => {
 const press = () =>
   document
     .querySelector<HTMLElement>(
-      ['dialog', 'alert-dialog', 'sheet', 'drawer']
+      ['dialog', 'alert-dialog', 'sheet', 'drawer', 'image-viewer']
         .map((part) => `[data-slot=${part}-trigger]`)
         .join()
     )

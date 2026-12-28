@@ -1,0 +1,296 @@
+---
+title: Image viewer
+description: An image viewer shows a picture large over the page, with a way to the next one and a closer look.
+---
+
+<Example name="image-viewer-1" />
+
+People meet it where a small picture is not enough: the photo of a broken disk, a label, a screenshot in a ticket. A press on the small one opens it large. An image viewer is made of four parts.
+
+- **Small picture.** The thing people press. A photo, a row in a list or a button.
+- **Header.** The name of the picture, and a short note such as who took it.
+- **Stage.** The picture, as large as the window allows. People zoom in and move it around.
+- **Footer.** The arrows, the count, the zoom, and one thing to do.
+
+It is our [dialog](/docs/dialog) with a picture in it, so it opens and closes the same way.
+
+## Best practices
+
+**Use it for pictures people have to look at closely.** Photos, screenshots, plans. A picture that only decorates the page needs no viewer.
+
+**Leave other files to the browser.** A PDF opens in a new tab, where people can search, print and keep it. An archive downloads. Say at the end of the row which of the two happens, as in the scene [Only pictures open here](/docs/scenes/image-viewer).
+
+**Put pictures that belong together into one viewer.** All photos of a ticket, all photos of a delivery. People turn to the next one without going back to the page.
+
+**Give people one thing to do.** Download is there from the start. Where the picture asks a question, put the answer in its place: Report damage, Approve, Use as cover.
+
+<Example name="image-viewer-3" />
+
+**Load a small file for the small picture.** The large one comes only when people open it, and the viewer gets its neighbors ready.
+
+## Content
+
+**Name the picture by what it shows.** Disk 7, amber light says more than IMG 2041. The name is the title of the window and the name of the saved file.
+
+**Keep the note to one fact.** The size, the time or the person. More belongs under the picture, as in Words under the photo.
+
+**Describe the picture for people who can't see it.** Give each one an `alt`: Twelve disks in a server, disk 7 has an amber light. Without it, screen readers read the name.
+
+## Behavior
+
+**The window keeps its size.** Wide or tall, every picture lies on the same stage. So the arrows never move away from the pointer.
+
+**Every way to turn works.** The arrows, the arrow keys, and on a phone a swipe. At the first and the last picture the arrow is off, and nothing starts over.
+
+**Zoom goes where people point.** A double press or a pinch grows the picture around that spot. People then drag it, and it never leaves the stage. The next picture starts whole again.
+
+**A single picture has no arrows and no count.**
+
+<Example name="image-viewer-2" />
+
+**It says when a picture does not come.** The message offers another try. For photos that most browsers can't show, such as HEIC from a phone, it says so and offers the download.
+
+### Keyboard
+
+<FactsTable
+  columns={['Key', 'What it does']}
+  rows={[
+    { name: 'Left or Right', description: 'Turns to the picture before or after.' },
+    { name: '+ or −', description: 'Zooms in or out, one step at a time.' },
+    { name: '0', description: 'Shows the whole picture again.' },
+    { name: 'Arrow keys, zoomed in', description: 'Move the picture.' },
+    { name: 'Escape', description: 'Closes the viewer.' },
+  ]}
+/>
+
+### Specifications
+
+<FactsTable
+  columns={['Part', 'Value']}
+  rows={[
+    {
+      name: 'Window',
+      description:
+        '28 px of space above and below, up to 896 px tall, and 1.4 times as wide. Below 640 px it takes the full width and leaves 48 px on top.',
+    },
+    { name: 'Header', description: '52 px, on a phone 56 px. The name is 16 px semibold.' },
+    { name: 'Footer', description: 'The gray frame of the dialog, 8 px around the buttons.' },
+    {
+      name: 'Zoom',
+      description:
+        '100, 150, 200, 250, 300, 400 and 600%. A double press goes to 250% and back. The buttons are gone below 640 px, where people pinch.',
+    },
+    {
+      name: 'Swipe',
+      description: '72 px to one side, or a quick one of 24 px.',
+    },
+    {
+      name: 'Motion',
+      description:
+        'The buttons and a double press zoom in 200 ms. Keys, a wheel and fingers move the picture at once. With reduced motion nothing glides.',
+    },
+  ]}
+/>
+
+<Part title="For developers">
+  How to install the image viewer, put your own buttons into it, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="image-viewer" dependencies={['@base-ui/react', 'cn', 'lucide-react']} />
+
+## Usage
+
+Give it the list of pictures, and each trigger the `src` it opens. The `src` is also the name of a picture in the list, so it has to be there only once.
+
+<Snippet name="image-viewer-usage" title="ticket-photos.tsx" highlight={[13, 15, 19]} />
+
+With nothing inside, the popup brings its own header, stage and footer. Put the parts in yourself to change them. `useImageViewer` tells your own parts which picture is open.
+
+<Snippet name="image-viewer-own-button" title="damage-popup.tsx" highlight={[13, 26, 29]} />
+
+## Anatomy
+
+<Anatomy
+  root={{
+    tag: 'div',
+    slot: 'dialog-popup',
+    children: [
+      {
+        tag: 'div',
+        slot: 'image-viewer-header',
+        children: [
+          { tag: 'h2', slot: 'dialog-title' },
+          { tag: 'p', slot: 'image-viewer-note' },
+        ],
+      },
+      {
+        tag: 'div',
+        slot: 'image-viewer-stage',
+        children: [
+          { tag: 'div', slot: 'image-viewer-picture' },
+          { tag: 'div', slot: 'image-viewer-map' },
+          { tag: 'div', slot: 'image-viewer-message' },
+        ],
+      },
+      {
+        tag: 'div',
+        slot: 'dialog-footer',
+        children: [
+          { tag: 'div', slot: 'image-viewer-arrows' },
+          { tag: 'p', slot: 'image-viewer-place' },
+          { tag: 'div', slot: 'image-viewer-zoom' },
+          { tag: 'a', slot: 'button' },
+        ],
+      },
+    ],
+  }}
+/>
+
+## API reference
+
+### ImageViewer
+
+It takes the props of [Dialog](/docs/dialog) too, such as `open` and `onOpenChange`.
+
+<PropsTable
+  rows={[
+    {
+      name: 'images',
+      type: 'ImageViewerImage[]',
+      description: 'The pictures in their order. Each has src, name, and if you like alt and note.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      description: 'The src of the picture that is open. Use it with onValueChange.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string',
+      description:
+        'The first picture, when the viewer keeps its own. Without it, the first in the list.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(src: string) => void',
+      description: 'Called when people open a picture or turn to another one.',
+    },
+    {
+      name: 'words',
+      type: 'Partial<ImageViewerWords>',
+      description: 'All words of the viewer, in your language: next, previous, download and so on.',
+    },
+  ]}
+/>
+
+### ImageViewerTrigger
+
+It takes every prop of `DialogTrigger`, `render` among them.
+
+<PropsTable
+  rows={[
+    {
+      name: 'value',
+      type: 'string',
+      description: 'The src it opens. Without it, the viewer opens the last one.',
+    },
+  ]}
+/>
+
+### ImageViewerPopup
+
+The window. It takes the props of `DialogPopup`. Its children take the place of the header, the stage and the footer.
+
+### ImageViewerHeader
+
+The name and the note. Its children take their place.
+
+### ImageViewerStage
+
+The ground the picture lies on, with the wheel, the fingers and the double press. Its children take the place of `ImageViewerPicture`.
+
+**Data attributes**
+
+<AttributesTable
+  rows={[
+    { name: 'data-status', description: 'loading, ready or failed.' },
+    { name: 'data-zoomed', description: 'While the picture is larger than the stage shows.' },
+  ]}
+/>
+
+### ImageViewerPicture
+
+The picture. Its children lie on top and move along, such as a ring or a mark. Place them in percent.
+
+### ImageViewerMap
+
+A small map in the corner of the stage. It shows once people zoom.
+
+### ImageViewerMessage
+
+A few words in place of the picture.
+
+<PropsTable
+  rows={[
+    { name: 'title', type: 'ReactNode', description: 'What is going on.' },
+    { name: 'description', type: 'ReactNode', description: 'What people can do about it.' },
+    { name: 'icon', type: 'ReactNode', description: 'An icon above the words.' },
+  ]}
+/>
+
+### ImageViewerFooter
+
+The bar with the buttons. It takes the props of `DialogFooter`. Its children take the place of the four parts below.
+
+- `ImageViewerArrows`: both arrows. Nothing when there is only one picture.
+- `ImageViewerPlace`: 2 of 4. Its children take the place of the count, and screen readers hear them when they change.
+- `ImageViewerZoom`: minus, the percentage and plus.
+- `ImageViewerDownload`: a link that saves the file. It takes the props of [Button](/docs/button).
+
+### useImageViewer
+
+For your own parts inside `ImageViewer`.
+
+<PropsTable
+  rows={[
+    { name: 'image', type: 'ImageViewerImage', description: 'The picture that is open.' },
+    { name: 'number', type: 'number', description: 'Its place in the row, from 1.' },
+    { name: 'count', type: 'number', description: 'How many there are.' },
+    { name: 'next', type: 'ImageViewerImage', description: 'The one after it, if there is one.' },
+    { name: 'previous', type: 'ImageViewerImage', description: 'The one before it.' },
+    { name: 'setValue', type: '(src: string) => void', description: 'Opens another picture.' },
+    { name: 'turn', type: "(way: 'next' | 'previous') => void", description: 'Goes one further.' },
+  ]}
+/>
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Dialog', href: '/docs/dialog' },
+        { label: 'File upload', href: '/docs/file-upload' },
+        { label: 'Preview card', href: '/docs/preview-card' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'New. Opens a picture large over the page, with arrows, zoom and a download, and with 18 scenes from real work.',
+      pr: 95,
+      notify: true,
+    },
+  ]}
+/>

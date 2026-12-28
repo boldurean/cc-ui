@@ -287,6 +287,13 @@ export const stamps = {
     bar('line', 166, 79, 34) +
     rect('line', 95, 60, 2, 48, 0) +
     rect('line', 153, 60, 2, 48, 0),
+  'image-viewer':
+    rect('plate', 32, 28, 184, 124, 16) +
+    rect('soft', 40, 48, 168, 70, 8) +
+    shape('line', 'M40 110L92 70L128 100L150 84L208 118H48A8 8 0 0 1 40 110Z') +
+    dot('key', 170, 68, 9) +
+    chevron('line', 56, 136) +
+    rect('strong', 158, 128, 46, 14, 5),
   input: field(62) + bar('line', 42, 79, 84) + stroke('key', 'M138 74v20', 4),
   'input-group':
     field(62) + dot('key', 46, 84, 8) + bar('line', 64, 79, 70) + rect('line', 182, 72, 32, 24, 7),
