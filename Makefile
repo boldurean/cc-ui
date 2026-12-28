@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup install start build preview deploy check fix test typecheck lint format registry clean
+.PHONY: help setup install start https build preview deploy check fix test typecheck lint format registry clean
 
 help: ## Show these targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-10s %s\n", $$1, $$2}'
@@ -11,6 +11,10 @@ install: ## Install dependencies only (pnpm, honours the 3-day release age)
 
 start: ## Run the docs site at http://localhost:3000
 	pnpm dev
+
+https: ## Run the docs site at https://cc-ui.localhost:3000 from now on, for Safari (needs mkcert)
+	mkdir -p .certificates
+	mkcert -cert-file .certificates/cert.pem -key-file .certificates/key.pem cc-ui.localhost localhost 127.0.0.1 ::1
 
 build: ## Build the registry into public/r, then the docs site
 	pnpm registry:build
