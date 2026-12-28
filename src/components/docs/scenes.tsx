@@ -1,19 +1,18 @@
 import { getRouteApi } from '@tanstack/react-router';
 import {
   Children,
-  createContext,
   createElement,
   isValidElement,
   type ReactNode,
   type RefObject,
   use,
   useEffect,
-  useId,
   useRef,
   useState,
 } from 'react';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
+import { all, Group, type GroupProps, Groups } from '@/components/docs/kit/groups';
 import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
 import { Sleeping, whenNear } from '@/components/docs/kit/sleeping';
 import {
@@ -33,61 +32,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
-import { ToggleGroup, ToggleGroupItem } from '@/registry/default/ui/toggle-group';
 import { cn } from 'cn';
 
 const gridClass = 'grid grid-cols-1 gap-x-6 gap-y-8 @min-[56.5rem]:grid-cols-2';
 
-const all = 'All';
-const PickedTask = createContext(all);
-
-type TaskProps = { title: string; about: string; children: ReactNode };
-
-export const Task = ({ title, about, children }: TaskProps) => {
-  const picked = use(PickedTask);
-  const headingId = useId();
-
-  return (
-    <section
-      aria-labelledby={headingId}
-      hidden={picked !== all && picked !== title}
-      className="flex flex-col gap-4 [&[hidden]]:hidden"
-    >
-      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-        <h2 id={headingId} className="text-[22px] leading-7 font-semibold text-foreground">
-          {title}
-        </h2>
-        <p className="text-sm text-muted-foreground">{about}</p>
-      </div>
-      <div className={gridClass}>{children}</div>
-    </section>
-  );
-};
-
-type TaskFilterProps = { tasks: readonly string[]; picked: string; onPick: (task: string) => void };
-
-const TaskFilter = ({ tasks, picked, onPick }: TaskFilterProps) => (
-  <ToggleGroup
-    aria-label="Show scenes for"
-    className="flex-wrap gap-2"
-    value={[picked]}
-    onValueChange={(value) => onPick(value.at(0) ?? picked)}
-  >
-    {[all, ...tasks].map((task) => (
-      <ToggleGroupItem
-        key={task}
-        value={task}
-        className="border-input px-3 data-pressed:border-primary data-pressed:bg-primary/4 data-pressed:text-docs-ink dark:data-pressed:border-docs-ink dark:data-pressed:bg-docs-ink/8"
-      >
-        {task}
-      </ToggleGroupItem>
-    ))}
-  </ToggleGroup>
+export const Task = ({ children, ...words }: GroupProps) => (
+  <Group {...words}>
+    <div className={gridClass}>{children}</div>
+  </Group>
 );
 
 const titlesIn = (children: ReactNode) =>
   Children.toArray(children)
-    .filter(isValidElement<Partial<TaskProps>>)
+    .filter(isValidElement<Partial<GroupProps>>)
     .flatMap(({ props }) => props.title ?? []);
 
 export const Scenes = ({ children }: { children: ReactNode }) => {
@@ -103,12 +60,9 @@ export const Scenes = ({ children }: { children: ReactNode }) => {
     );
 
   return (
-    <PickedTask value={picked}>
-      <div className="@container flex flex-col gap-10">
-        <TaskFilter tasks={tasks} picked={picked} onPick={setPicked} />
-        {children}
-      </div>
-    </PickedTask>
+    <Groups label="Show scenes for" onPick={setPicked} picked={picked} titles={tasks}>
+      {children}
+    </Groups>
   );
 };
 

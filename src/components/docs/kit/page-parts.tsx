@@ -30,6 +30,10 @@ export const StartFromJob = late(
   async () => (await import('@/components/docs/kit/start-from-job')).StartFromJob
 );
 
+export const AllComponents = late(
+  async () => (await import('@/components/docs/kit/all-components')).AllComponents
+);
+
 export const CheckYourScreen = late(
   async () => (await import('@/components/docs/check/check-your-screen')).CheckYourScreen
 );
@@ -49,6 +53,7 @@ const partsOf: Partial<Record<string, readonly Part[]>> = {
   check: [CheckYourScreen, WatchExample],
   colors: [Palette, Roles],
   primitives: [PrimitivesTable, AliasesTable],
+  components: [AllComponents, ...toastParts],
   toast: toastParts,
   'scenes/toast': toastParts,
 };

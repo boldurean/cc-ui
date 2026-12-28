@@ -406,6 +406,60 @@ const site = {
       'the menu is there': () => shows(menu),
     };
   },
+  '/docs/components': ({ button, dialog, goes, keys, page, shows }) => {
+    const piece = (slug) => page.locator(`article[id="${slug}"]`);
+    return {
+      'a button of a group leaves only that group': () =>
+        button('Open over the page')
+          .click()
+          .then(() => goes(piece('menu')))
+          .then(() => shows(piece('dialog'))),
+      'a dialog opens over the page': () =>
+        button('Pick a delivery slot…')
+          .click()
+          .then(() => shows(dialog('Pick a delivery slot'))),
+      'Escape closes it': () => keys('Escape').then(() => goes(dialog('Pick a delivery slot'))),
+      'All brings the others back': () =>
+        button('All')
+          .click()
+          .then(() => shows(piece('menu'))),
+      'a piece far down wakes up': () =>
+        piece('accordion')
+          .getByRole('button', { name: 'Who to call first' })
+          .click()
+          .then(() => shows(piece('accordion').getByRole('region'))),
+      'a name leads to the guide': () =>
+        piece('tabs')
+          .scrollIntoViewIfNeeded()
+          .then(() => page.waitForTimeout(400))
+          .then(() => piece('tabs').getByRole('link', { name: 'Tabs' }).click())
+          .then(() => page.waitForURL('**/docs/tabs')),
+      'the way back leads to the same place': () =>
+        page.goBack().then(() =>
+          page.waitForFunction(() => {
+            const top = document.getElementById('tabs')?.getBoundingClientRect().top;
+            return top > 0 && top < innerHeight;
+          })
+        ),
+    };
+  },
+  '/docs/scenes/menu': ({ button, goes, page, shows }) => {
+    const groups = page.locator('section:has(h2)');
+    return {
+      'a button of a group leaves only its scenes': () =>
+        page
+          .getByRole('group', { name: 'Show scenes for' })
+          .getByRole('button')
+          .nth(1)
+          .click()
+          .then(() => goes(groups.nth(1)))
+          .then(() => shows(groups.first())),
+      'All brings the others back': () =>
+        button('All')
+          .click()
+          .then(() => shows(groups.nth(1))),
+    };
+  },
   '/docs/tooltip': ({ page }) => ({
     'the menu shows the page people are on': () =>
       page.waitForFunction(() => {

@@ -51,7 +51,13 @@ const prepare = async (home: string) => {
   await Promise.all(names.flatMap((name) => [loadExampleComponent(name), loadExampleSource(name)]));
 };
 
-export const preloadExamples = (page: string) => Promise.all((needs[page] ?? []).map(prepare));
+const enoughForOneScreen = 12;
+
+const neededFirst = (homesOfPage: readonly string[]) =>
+  typeof document === 'undefined' ? homesOfPage : homesOfPage.slice(0, enoughForOneScreen);
+
+export const preloadExamples = (page: string) =>
+  Promise.all(neededFirst(needs[page] ?? []).map(prepare));
 
 export const sceneCount = (component: string) => counts[`scenes/${component}`] ?? 0;
 

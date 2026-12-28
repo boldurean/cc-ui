@@ -72,7 +72,7 @@ type ContentProps = {
   end?: ReactNode;
 };
 
-const toolPages = new Set(['check']);
+const toolPages = new Set(['check', 'components']);
 const toolClass = 'max-w-none [&>:is(p,ul,h2)]:max-w-185';
 
 const Guide = ({ path, slug, end }: Pick<ContentProps, 'path' | 'slug' | 'end'>) => {

@@ -41,6 +41,7 @@ const RackLabel = ({ text }: { text: string }) => (
 
 export function Input15() {
   const [text, setText] = useState('Hall 1, network, storage');
+  const [printed, setPrinted] = useState<string>();
 
   return (
     <Card className="w-full max-w-82">
@@ -60,8 +61,12 @@ export function Input15() {
         <RackLabel text={text} />
       </CardPanel>
       <CardFooter>
-        <CardDescription>1 label</CardDescription>
-        <Button variant="outline">Print</Button>
+        <CardDescription aria-live="polite">
+          {printed === text ? '1 label is printing' : '1 label'}
+        </CardDescription>
+        <Button onClick={() => setPrinted(text)} variant="outline">
+          Print
+        </Button>
       </CardFooter>
     </Card>
   );

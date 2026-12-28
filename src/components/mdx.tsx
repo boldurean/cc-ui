@@ -12,6 +12,7 @@ import { Do, DoDont, Dont } from '@/components/docs/kit/guides';
 import { Install } from '@/components/docs/kit/install';
 import {
   AliasesTable,
+  AllComponents,
   AnchoredToastProvider,
   Checks,
   CheckYourScreen,
@@ -188,6 +189,7 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Palette,
     Roles,
     StartFromJob,
+    AllComponents,
     Door,
     Doors,
     GuidelineSwitch,
