@@ -1,0 +1,50 @@
+const named = (page, role) => (name) => page.getByRole(role, { name, exact: true });
+
+const untilTrue = async (page, locator, check, value) => {
+  const element = await locator.elementHandle();
+  await page.waitForFunction(check, { element, value });
+};
+
+export const handsOn = (page) => ({
+  button: named(page, 'button'),
+  checkbox: named(page, 'checkbox'),
+  dialog: named(page, 'dialog'),
+  field: named(page, 'textbox'),
+  item: named(page, 'menuitem'),
+  option: named(page, 'option'),
+  row: named(page, 'treeitem'),
+  words: (text) => page.getByText(text, { exact: true }).first(),
+
+  keys: (...keys) =>
+    keys.reduce((done, key) => done.then(() => page.keyboard.press(key)), Promise.resolve()),
+  type: (text) => page.keyboard.type(text),
+
+  shows: (locator) => locator.waitFor(),
+  goes: (locator) => locator.waitFor({ state: 'hidden' }),
+  count: (locator, value) =>
+    page.waitForFunction(
+      ({ selector, value: wanted }) => document.querySelectorAll(selector).length === wanted,
+      { selector: locator, value }
+    ),
+
+  hasFocus: (locator) =>
+    untilTrue(page, locator, ({ element }) => element === document.activeElement),
+  holdsFocus: (locator) =>
+    untilTrue(page, locator, ({ element }) => element.contains(document.activeElement)),
+  hasValue: (locator, value) =>
+    untilTrue(page, locator, ({ element, value: wanted }) => element.value === wanted, value),
+  hasWords: (locator, value) =>
+    untilTrue(
+      page,
+      locator,
+      ({ element, value: wanted }) => element.textContent.includes(wanted),
+      value
+    ),
+  is: (locator, value) =>
+    untilTrue(
+      page,
+      locator,
+      ({ element, value: [name, wanted] }) => element.getAttribute(name) === wanted,
+      value
+    ),
+});

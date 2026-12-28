@@ -1,18 +1,14 @@
-import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
 import { brokenScenes } from './scene-widths/broken-scenes.js';
 import { hiddenFocus } from './scene-widths/hidden-focus.js';
+import { checkSite, chrome, inTurn, sideBySide } from './site.js';
 
 const widths = [320, 360, 390, 430, 600, 768, 834, 1024, 1152, 1280, 1440, 1728, 1920, 2560];
 const focusWidths = [1440, 390];
 const height = 14_000;
 const pagesAtOnce = 4;
-const port = 4176;
-
-const { CHROME_PATH: executablePath } = process.env;
-const chrome = executablePath ? { executablePath } : { channel: 'chrome' };
 
 const root = new URL('../', import.meta.url);
 const everyComponent = readdirSync(new URL('content/docs/scenes/', root)).map((file) =>
@@ -20,28 +16,6 @@ const everyComponent = readdirSync(new URL('content/docs/scenes/', root)).map((f
 );
 const asked = process.argv.slice(2);
 const components = asked.length > 0 ? asked : everyComponent;
-
-const serve = () => {
-  const server = spawn(
-    'node_modules/.bin/vite',
-    ['preview', '--port', String(port), '--strictPort'],
-    { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] }
-  );
-  return { url: `http://localhost:${port}`, stop: () => server.kill() };
-};
-
-const isUp = (url) =>
-  fetch(`${url}/docs`).then(
-    ({ ok }) => ok,
-    () => false
-  );
-
-const untilUp = async (url, tries = 120) => {
-  if (await isUp(url)) return;
-  if (tries === 0) throw new Error(`${url} does not answer`);
-  await wait(500);
-  await untilUp(url, tries - 1);
-};
 
 const settled = async (page, count, before = '', tries = 40) => {
   await wait(150);
@@ -60,9 +34,6 @@ const faultsAt = async (page, count) => {
   const second = await settled(page, count);
   return second.faults;
 };
-
-const inTurn = (items, work) =>
-  items.reduce(async (done, item) => [...(await done), await work(item)], Promise.resolve([]));
 
 const focusFaultsIn = async (frame) => {
   const isPage = frame.parentFrame() === null;
@@ -125,16 +96,6 @@ const checkComponent = async (browser, url, component) => {
   return { controls: focus.controls, count, faults: [...answers.flat(), ...focus.faults] };
 };
 
-const checkAll = async (browser, url) => {
-  const shares = Array.from({ length: pagesAtOnce }, (_, share) =>
-    components.filter((_component, index) => index % pagesAtOnce === share)
-  );
-  const answers = await Promise.all(
-    shares.map((share) => inTurn(share, (component) => checkComponent(browser, url, component)))
-  );
-  return answers.flat();
-};
-
 const everyPage = readdirSync(new URL('content/docs/', root))
   .filter((file) => file.endsWith('.mdx'))
   .map((file) => `/docs/${file.replace(/\.mdx$/, '').replace(/^index$/, '')}`)
@@ -150,30 +111,18 @@ const report = (faults) =>
     .map(([what, found]) => `  ${what}, at ${found.map(({ width }) => width).join(', ')} px`)
     .join('\n');
 
-const server = process.env.SITE ? { url: process.env.SITE, stop: () => undefined } : serve();
-const run = async () => {
-  await untilUp(server.url);
-  const broken = await brokenPages(server.url);
+const run = async (url) => {
+  const broken = await brokenPages(url);
   if (broken.length > 0) throw new Error(`these pages break:\n  ${broken.join('\n  ')}`);
   const browser = await chromium.launch(chrome);
-  const answers = await checkAll(browser, server.url).finally(() => browser.close());
+  const check = (component) => checkComponent(browser, url, component);
+  const answers = await sideBySide(components, pagesAtOnce, check).finally(() => browser.close());
   const count = answers.reduce((sum, answer) => sum + answer.count, 0);
   const controls = answers.reduce((sum, answer) => sum + answer.controls, 0);
   const faults = answers.flatMap((answer) => answer.faults);
   if (count === 0) throw new Error('found no scenes to check');
   if (faults.length > 0) throw new Error(`these scenes break:\n${report(faults)}`);
-  process.stdout.write(
-    `${everyPage.length} pages answer, ${count} scenes hold at ${widths.length} widths, ${controls} controls show their focus\n`
-  );
+  return `${everyPage.length} pages answer, ${count} scenes hold at ${widths.length} widths, ${controls} controls show their focus`;
 };
 
-await run()
-  .catch((error) => {
-    process.stderr.write(`Scene widths: ${error.message}\n`);
-    if (process.env.GITHUB_ACTIONS)
-      process.stdout.write(
-        `::error title=Scene widths::${error.message.slice(0, 3000).replaceAll('%', '%25').replaceAll('\n', '%0A')}\n`
-      );
-    process.exitCode = 1;
-  })
-  .finally(server.stop);
+await checkSite({ name: 'Scene widths', port: 4176, run });
