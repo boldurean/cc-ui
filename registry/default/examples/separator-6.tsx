@@ -2,6 +2,7 @@
 
 import { ArrowRightIcon, CopyIcon, EllipsisIcon, ServerIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 import { Separator } from '@/registry/default/ui/separator';
@@ -11,6 +12,7 @@ const rack = { number: 'D1', place: 'Leeds, Hall 1' };
 const notes = {
   here: rack.place,
   copied: 'Number copied',
+  failed: 'Number not copied',
   deleted: 'Deleted',
   back: rack.place,
 };
@@ -52,9 +54,9 @@ const RackMenu = ({ isBack, onCopy, onDelete }: RackMenuProps) => (
 export function Separator6() {
   const [state, setState] = useState<State>('here');
 
-  const copy = () => {
-    navigator.clipboard.writeText(rack.number);
-    setState('copied');
+  const copy = async () => {
+    const worked = await writeToClipboard(rack.number);
+    setState(worked ? 'copied' : 'failed');
   };
 
   return (

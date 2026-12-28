@@ -13,6 +13,7 @@ import {
   XIcon,
 } from 'lucide-react';
 import { type KeyboardEvent, useState } from 'react';
+import { type CopyState, useCopy } from '@/registry/default/hooks/use-copy';
 import {
   Command,
   CommandCollection,
@@ -61,22 +62,24 @@ const bringBack: Group = {
 const dangerTone =
   'text-destructive-foreground data-highlighted:text-destructive-foreground [&>svg]:text-destructive-foreground data-highlighted:[&>svg]:text-destructive-foreground';
 
-const ActionEnd = ({ action, copied }: { action: Action; copied: boolean }) => {
+type ActionEndProps = { action: Action; copyState: CopyState };
+
+const ActionEnd = ({ action, copyState }: ActionEndProps) => {
   if (action.id === 'move') return <ChevronRightIcon aria-hidden="true" />;
-  if (action.id === 'copy' && copied) {
+  if (action.id === 'copy' && copyState !== 'idle') {
     return (
       <span className="flex items-center gap-1.5 text-muted-foreground text-xs">
-        <CheckIcon aria-hidden="true" className="size-3.5" />
-        Copied
+        {copyState === 'copied' && <CheckIcon aria-hidden="true" className="size-3.5" />}
+        {copyState === 'copied' ? 'Copied' : 'Not copied'}
       </span>
     );
   }
   return <CommandShortcut>{action.keys}</CommandShortcut>;
 };
 
-type ActionRowProps = { action: Action; copied: boolean; onRun: (id: string) => void };
+type ActionRowProps = ActionEndProps & { onRun: (id: string) => void };
 
-const ActionRow = ({ action, copied, onRun }: ActionRowProps) => (
+const ActionRow = ({ action, copyState, onRun }: ActionRowProps) => (
   <CommandItem
     className={action.icon === XIcon ? dangerTone : undefined}
     onClick={() => onRun(action.id)}
@@ -84,7 +87,7 @@ const ActionRow = ({ action, copied, onRun }: ActionRowProps) => (
   >
     <action.icon aria-hidden="true" />
     <span className="min-w-0 flex-1 truncate">{action.label}</span>
-    <ActionEnd action={action} copied={copied} />
+    <ActionEnd action={action} copyState={copyState} />
   </CommandItem>
 );
 
@@ -97,13 +100,10 @@ const OrderChip = ({ canceled }: { canceled: boolean }) => (
 );
 
 export function Command6() {
-  const [copied, setCopied] = useState(false);
+  const { copy, state } = useCopy();
   const [canceled, setCanceled] = useState(false);
   const handlers: Record<string, () => void> = {
-    copy: () => {
-      void navigator.clipboard.writeText(order);
-      setCopied(true);
-    },
+    copy: () => void copy(order),
     cancel: () => setCanceled(!canceled),
   };
   const run = (id: string) => handlers[id]?.();
@@ -133,7 +133,7 @@ export function Command6() {
                 <CommandSeparator className="group-first/actions:hidden" />
                 <CommandCollection>
                   {(action: Action) => (
-                    <ActionRow action={action} copied={copied} key={action.id} onRun={run} />
+                    <ActionRow action={action} copyState={state} key={action.id} onRun={run} />
                   )}
                 </CommandCollection>
               </CommandGroup>

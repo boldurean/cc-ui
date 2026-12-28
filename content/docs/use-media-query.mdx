@@ -1,0 +1,94 @@
+---
+title: useMediaQuery
+description: Knows how wide the screen is and how people point, for the rare case that CSS can't handle.
+---
+
+<Example name="use-media-query-1" />
+
+Most changes for a small screen need no hook. A class such as `max-md:hidden` does it, and it is right from the first paint. The hook is for the times when a phone needs another component, not another style.
+
+<Example name="drawer-12" />
+
+On a laptop this opens a dialog, on a phone a drawer.
+
+## Best practices
+
+**Try CSS first.** The server does not know the screen, so the hook answers no until the page is awake. With a class nothing jumps.
+
+**Ask for the finger, not for the size.** A tablet is wide and still has no mouse. `{ pointer: 'coarse' }` finds it.
+
+**Look at the space, not at the screen, inside a card.** A card in a narrow column is small on a large screen too. `@container` and `@md:` in Tailwind follow the card.
+
+**Never take something away on a phone.** Show it in another way. People on a phone have the same work to do.
+
+<Part title="For developers">How to install the hook, and what it takes.</Part>
+
+## Installation
+
+<Install item="use-media-query" />
+
+## Usage
+
+<Snippet name="use-media-query-usage" title="window.tsx" highlight={[6]} />
+
+## API reference
+
+### useMediaQuery
+
+It takes one of these, and answers with true or false.
+
+<PropsTable
+  rows={[
+    {
+      name: "'md'",
+      type: 'string',
+      description: 'From this width on. The names and widths are the ones of Tailwind.',
+    },
+    { name: "'max-md'", type: 'string', description: 'Below this width.' },
+    { name: "'sm:max-lg'", type: 'string', description: 'Between two widths.' },
+    {
+      name: '{ min, max, pointer }',
+      type: 'object',
+      description:
+        "Names or numbers in px. The pointer is 'coarse' for a finger, 'fine' for a mouse.",
+    },
+    {
+      name: "'(prefers-contrast: more)'",
+      type: 'string',
+      description: 'Any media query, in brackets.',
+    },
+  ]}
+/>
+
+### useIsMobile
+
+The short way to write `useMediaQuery('max-md')`.
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Layout', href: '/docs/layout' },
+        { label: 'Drawer', href: '/docs/drawer' },
+        { label: 'Sidebar', href: '/docs/sidebar' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'Has a page now. The widths are the ones of Tailwind: md starts at 768 px, not at 800. The sidebar follows it, so between the two it is the one of a laptop.',
+      notify: true,
+    },
+  ]}
+/>

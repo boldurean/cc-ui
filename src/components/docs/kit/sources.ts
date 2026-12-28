@@ -2,10 +2,10 @@ import { counts, homes, loaders, needs } from 'virtual:page-examples';
 import { once } from '@/lib/once';
 import site from '@/registry/site.json';
 
-const uiSources = import.meta.glob<string>('/registry/default/ui/*.tsx', {
-  query: '?raw',
-  import: 'default',
-});
+const itemSources = import.meta.glob<string>(
+  ['/registry/default/ui/*.tsx', '/registry/default/{hooks,lib}/*.ts', '!**/*.test.ts'],
+  { query: '?raw', import: 'default' }
+);
 const snippetSources = import.meta.glob<string>('/src/snippets/*.tsx', {
   eager: true,
   query: '?raw',
@@ -16,11 +16,19 @@ export const toInstallCode = (code: string) =>
   code
     .replaceAll('@/registry/default/ui/', '@/components/ui/')
     .replaceAll('@/registry/default/lib/', '@/lib/')
+    .replaceAll('@/registry/default/hooks/', '@/hooks/')
     .replaceAll("'/pictures/", `'${site.url}/pictures/`);
 
-export const loadUiSource = once(
-  async (item) => (await uiSources[`/registry/default/ui/${item}.tsx`]?.()) ?? ''
-);
+const root = '/registry/default/';
+const placesOf = (item: string) => [`ui/${item}.tsx`, `hooks/${item}.ts`, `lib/${item}.ts`];
+
+export const loadItemSource = once(async (item) => {
+  const place = placesOf(item).find((path) => `${root}${path}` in itemSources) ?? '';
+  return {
+    code: toInstallCode((await itemSources[`${root}${place}`]?.()) ?? ''),
+    title: place.replace(/^ui\//, 'components/ui/'),
+  };
+});
 
 export const snippetSource = (name: string) => snippetSources[`/src/snippets/${name}.tsx`];
 

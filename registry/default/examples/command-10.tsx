@@ -2,6 +2,7 @@
 
 import { CornerDownLeftIcon, ServerIcon } from 'lucide-react';
 import { type KeyboardEvent, useState } from 'react';
+import { type CopyState, useCopy } from '@/registry/default/hooks/use-copy';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -167,9 +168,11 @@ const Preview = ({ device }: { device: Device | undefined }) => (
   </div>
 );
 
-type HintsProps = { found: number; copied: boolean; onCopy: () => void };
+const copyWords = { copied: 'Copied', failed: 'Not copied', idle: 'Copy the serial' };
 
-const Hints = ({ found, copied, onCopy }: HintsProps) => (
+type HintsProps = { found: number; copyState: CopyState; onCopy: () => void };
+
+const Hints = ({ found, copyState, onCopy }: HintsProps) => (
   <CommandFooter className="-mx-2 mt-1 -mb-2 rounded-b-[calc(var(--radius-3xl)-1px)] ps-5 pe-5 @max-sm:pe-3">
     <output className="tabular-nums">
       {found} {found === 1 ? 'device' : 'devices'} found
@@ -185,7 +188,7 @@ const Hints = ({ found, copied, onCopy }: HintsProps) => (
       >
         <Kbd className="@max-sm:hidden">⌘C</Kbd>
         <span aria-live="polite" className="min-w-[6.5em] text-start">
-          {copied ? 'Copied' : 'Copy the serial'}
+          {copyWords[copyState]}
         </span>
       </Button>
       <p className="flex items-center gap-1.5 @max-sm:hidden">
@@ -220,21 +223,17 @@ const DeviceList = ({ query, onPick }: Omit<DeviceRowProps, 'device'>) => (
 export function Command10() {
   const [text, setText] = useState('7731');
   const [shown, setShown] = useState(devices.at(0));
-  const [copied, setCopied] = useState<string | null>(null);
+  const { copied, copy, state } = useCopy();
   const query = text.trim();
   const found = findDevices(query);
 
-  const copy = () => {
-    if (shown === undefined) return;
-    void navigator.clipboard.writeText(shown.serial);
-    setCopied(shown.serial);
-  };
+  const copySerial = () => shown && void copy(shown.serial);
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { selectionStart, selectionEnd } = event.currentTarget;
     const isCopy = (event.metaKey || event.ctrlKey) && event.key === 'c';
     if (!isCopy || selectionStart !== selectionEnd) return;
     event.preventDefault();
-    copy();
+    copySerial();
   };
 
   return (
@@ -258,9 +257,9 @@ export function Command10() {
         </div>
       </Command>
       <Hints
-        copied={shown !== undefined && copied === shown.serial}
+        copyState={state === 'copied' && copied !== shown?.serial ? 'idle' : state}
         found={found.length}
-        onCopy={copy}
+        onCopy={copySerial}
       />
     </div>
   );

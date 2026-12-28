@@ -2,6 +2,7 @@
 
 import { EllipsisIcon } from 'lucide-react';
 import { type KeyboardEvent, useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   ContextMenu,
@@ -147,9 +148,8 @@ const PickedCell = ({ part, onAct }: ActionsProps) => (
   </FrameFooter>
 );
 
-const notes: Record<Act, (part: Part) => string> = {
+const notes: Record<Exclude<Act, 'copy'>, (part: Part) => string> = {
   add: ({ name }) => `${step} added to ${name}`,
-  copy: ({ onHand }) => `${onHand} is copied`,
   history: ({ name, last }) => `${name}: ${last}`,
   zero: ({ name, onHand }) => `${name} went from ${onHand} to 0`,
 };
@@ -165,11 +165,15 @@ export function ContextMenu15() {
   const [note, setNote] = useState('Right-click a number, or pick one and press ⋯');
   const picked = parts.find(({ id }) => id === pickedId);
 
+  const copy = async (words: string) => {
+    const worked = await writeToClipboard(words);
+    setNote(worked ? `${words} is copied` : `${words} is not copied`);
+  };
   const act = (part: Part, what: Act) => {
+    if (what === 'copy') return void copy(String(part.onHand));
     const next = changes[what]?.(part) ?? part;
     setParts(parts.map((other) => (other.id === part.id ? next : other)));
     setNote(notes[what](part));
-    if (what === 'copy') navigator.clipboard.writeText(String(part.onHand));
   };
 
   return (

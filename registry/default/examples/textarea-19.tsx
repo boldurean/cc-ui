@@ -1,35 +1,29 @@
 'use client';
 
 import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 import { Textarea } from '@/registry/default/ui/textarea';
 
-const copiedTime = 2000;
-
 const note = `The disk in slot 3 had too many read errors. Swapped it for a new SSD, 960 GB, and started the rebuild at 08:20.
 
 The rebuild was done at 10:45. No alert since then. The old disk is in the box for wiping, shelf B2.`;
 
-const CopyNote = () => {
-  const [isCopied, setIsCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(note);
-    setIsCopied(true);
-    window.setTimeout(() => setIsCopied(false), copiedTime);
-  };
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
 
+const CopyNote = () => {
+  const { copy, state } = useCopy();
   return (
     <Button
       className="min-w-26 sm:min-w-23"
-      icon={isCopied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-      onClick={copy}
+      icon={state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+      onClick={() => copy(note)}
       variant="outline"
     >
-      <span aria-live="polite">{isCopied ? 'Copied' : 'Copy'}</span>
+      <span aria-live="polite">{words[state]}</span>
     </Button>
   );
 };

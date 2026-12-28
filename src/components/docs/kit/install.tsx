@@ -2,7 +2,7 @@ import { Suspense, use, useState } from 'react';
 import site from '@/registry/site.json';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { Step, Steps } from '@/components/docs/kit/steps';
-import { loadUiSource, toInstallCode } from '@/components/docs/kit/sources';
+import { loadItemSource } from '@/components/docs/kit/sources';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/default/ui/tabs';
 
 const managers = ['pnpm', 'npm', 'bun', 'yarn'] as const;
@@ -46,9 +46,10 @@ const ManagerTabs = ({ value, onChange }: ManagerTabsProps) => (
   </Tabs>
 );
 
-const SourceBlock = ({ item }: { item: string }) => (
-  <CodeBlock title={`components/ui/${item}.tsx`} code={toInstallCode(use(loadUiSource(item)))} />
-);
+const SourceBlock = ({ item }: { item: string }) => {
+  const { code, title } = use(loadItemSource(item));
+  return <CodeBlock title={title} code={code} />;
+};
 
 type InstallProps = { item: string; dependencies?: readonly string[] };
 

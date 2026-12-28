@@ -1,7 +1,8 @@
 'use client';
 
 import { ArchiveIcon, ArrowUpRightIcon, CheckIcon, CopyIcon } from 'lucide-react';
-import { type ReactElement, type ReactNode, useEffect, useState } from 'react';
+import { type ReactElement, type ReactNode, useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button, buttonVariants } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { Meter, MeterIndicator, MeterTrack } from '@/registry/default/ui/meter';
@@ -12,7 +13,6 @@ import {
   TooltipTrigger,
 } from '@/registry/default/ui/tooltip';
 
-const copiedMs = 2000;
 const units = 42;
 
 const racks = [
@@ -147,26 +147,10 @@ const RackRow = ({ rack, isArchived, onUndo, children }: RackRowProps) => (
   </li>
 );
 
-const useCopied = () => {
-  const [copied, setCopied] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (copied === null) return undefined;
-    const timer = window.setTimeout(() => setCopied(null), copiedMs);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async (id: string) => {
-    await navigator.clipboard.writeText(`Rack ${id}`);
-    setCopied(id);
-  };
-
-  return { copied, copy };
-};
-
 export function Button56() {
   const [states, setStates] = useState<Partial<Record<string, State>>>({});
-  const { copied, copy } = useCopied();
+  const { copied, copy, state } = useCopy();
+  const said = { copied: `${copied} copied`, failed: 'Not copied', idle: '' };
   const mark = (id: string, state: State) => setStates({ ...states, [id]: state });
 
   return (
@@ -188,8 +172,8 @@ export function Button56() {
                 <RackActions
                   id={rack.id}
                   isBack={states[rack.id] === 'back'}
-                  isCopied={copied === rack.id}
-                  onCopy={() => copy(rack.id)}
+                  isCopied={copied === `Rack ${rack.id}`}
+                  onCopy={() => copy(`Rack ${rack.id}`)}
                   onArchive={() => mark(rack.id, 'archived')}
                 />
               </RackRow>
@@ -197,7 +181,7 @@ export function Button56() {
           </ul>
         </TooltipProvider>
       </FramePanel>
-      <output className="sr-only">{copied === null ? '' : `Rack ${copied} copied`}</output>
+      <output className="sr-only">{said[state]}</output>
     </Frame>
   );
 }

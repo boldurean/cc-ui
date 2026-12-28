@@ -479,6 +479,19 @@
       ]
     },
     {
+      "name": "use-copy",
+      "type": "registry:hook",
+      "title": "useCopy",
+      "description": "Copies words or a picture, and says for a moment whether it worked.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-copy.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-copy.md"
+    },
+    {
       "name": "use-media-query",
       "type": "registry:hook",
       "title": "useMediaQuery",
@@ -488,7 +501,21 @@
           "path": "registry/default/hooks/use-media-query.ts",
           "type": "registry:hook"
         }
-      ]
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-media-query.md"
+    },
+    {
+      "name": "use-selection",
+      "type": "registry:hook",
+      "title": "useSelection",
+      "description": "Keeps what people picked from a list: one, all, or everything between two presses.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-selection.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-selection.md"
     },
     {
       "name": "accordion",

@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronDownIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
@@ -25,13 +25,10 @@ const OrderFacts = () => (
   </dl>
 );
 
-export function Menu13() {
-  const [copied, setCopied] = useState(false);
+const words = { copied: 'Copied', failed: 'Not copied', idle: '' };
 
-  const copy = () => {
-    navigator.clipboard.writeText(order);
-    setCopied(true);
-  };
+export function Menu13() {
+  const { copy, state } = useCopy();
 
   return (
     <div className="w-full max-w-82 overflow-hidden rounded-2xl border bg-background shadow-xs/5">
@@ -39,17 +36,17 @@ export function Menu13() {
         <p className="flex items-baseline gap-2">
           <span className="font-semibold text-base">{order}</span>
           <span aria-live="polite" className="text-muted-foreground text-sm">
-            {copied && 'Copied'}
+            {words[state]}
           </span>
         </p>
-        <Menu onOpenChange={(open) => setCopied((before) => before && !open)}>
+        <Menu>
           <MenuTrigger render={<Button variant="outline" />}>
             Actions
             <ChevronDownIcon aria-hidden="true" />
           </MenuTrigger>
           <MenuPopup align="end" className="w-38">
             <MenuItem>Edit</MenuItem>
-            <MenuItem onClick={copy}>Copy</MenuItem>
+            <MenuItem onClick={() => copy(order)}>Copy</MenuItem>
             <MenuItem>Print</MenuItem>
             <MenuItem>Share</MenuItem>
           </MenuPopup>

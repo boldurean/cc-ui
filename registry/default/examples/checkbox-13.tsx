@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { type SelectionCheckbox, useSelection } from '@/registry/default/hooks/use-selection';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
@@ -104,12 +105,12 @@ const Actions = ({ empty, onClear, onWait, onHandOver }: BarProps) => (
   </>
 );
 
-type RowProps = { ticket: Ticket; picked: boolean; onPick: (picked: boolean) => void };
+type RowProps = { ticket: Ticket; checkbox: SelectionCheckbox };
 
-const TicketRow = ({ ticket, picked, onPick }: RowProps) => (
-  <TableRow data-state={picked ? 'selected' : undefined}>
+const TicketRow = ({ ticket, checkbox }: RowProps) => (
+  <TableRow data-state={checkbox.checked ? 'selected' : undefined}>
     <TableCell>
-      <Checkbox aria-label={`Pick ${ticket.id}`} checked={picked} onCheckedChange={onPick} />
+      <Checkbox aria-label={`Pick ${ticket.id}`} {...checkbox} />
     </TableCell>
     <TableCell className="whitespace-normal py-2">
       <p className="font-medium leading-5">{ticket.name}</p>
@@ -127,21 +128,15 @@ const TicketRow = ({ ticket, picked, onPick }: RowProps) => (
 
 type TicketTableProps = {
   tickets: Ticket[];
-  picked: string[];
-  onPick: (picked: string[]) => void;
+  selection: ReturnType<typeof useSelection<string>>;
 };
 
-const TicketTable = ({ tickets, picked, onPick }: TicketTableProps) => (
+const TicketTable = ({ tickets, selection }: TicketTableProps) => (
   <Table aria-label="Open tickets">
     <TableHeader>
       <TableRow>
         <TableHead>
-          <Checkbox
-            aria-label="Pick all tickets"
-            checked={picked.length === ids.length}
-            indeterminate={picked.length > 0 && picked.length < ids.length}
-            onCheckedChange={(all) => onPick(all ? ids : [])}
-          />
+          <Checkbox aria-label="Pick all tickets" {...selection.allCheckbox} />
         </TableHead>
         <TableHead>Ticket</TableHead>
         <TableHead className="@max-lg:hidden">Place</TableHead>
@@ -151,14 +146,7 @@ const TicketTable = ({ tickets, picked, onPick }: TicketTableProps) => (
     </TableHeader>
     <TableBody>
       {tickets.map((ticket) => (
-        <TicketRow
-          key={ticket.id}
-          onPick={(add) =>
-            onPick(add ? [...picked, ticket.id] : picked.filter((id) => id !== ticket.id))
-          }
-          picked={picked.includes(ticket.id)}
-          ticket={ticket}
-        />
+        <TicketRow checkbox={selection.checkbox(ticket.id)} key={ticket.id} ticket={ticket} />
       ))}
     </TableBody>
   </Table>
@@ -166,18 +154,16 @@ const TicketTable = ({ tickets, picked, onPick }: TicketTableProps) => (
 
 export function Checkbox13() {
   const [tickets, setTickets] = useState(firstTickets);
-  const [picked, setPicked] = useState(['INC-2234', 'INC-2236']);
   const [news, setNews] = useState(allTickets);
+  const selection = useSelection(ids, {
+    defaultValue: ['INC-2234', 'INC-2236'],
+    onValueChange: () => setNews(allTickets),
+  });
+  const { clear, isPicked, picked } = selection;
 
-  const pick = (next: string[]) => {
-    setPicked(next);
-    setNews(allTickets);
-  };
   const change = (part: Partial<Ticket>, done: string) => {
-    setTickets(
-      tickets.map((ticket) => (picked.includes(ticket.id) ? { ...ticket, ...part } : ticket))
-    );
-    setPicked([]);
+    setTickets(tickets.map((ticket) => (isPicked(ticket.id) ? { ...ticket, ...part } : ticket)));
+    clear();
     setNews(`${picked.length} ${done}`);
   };
 
@@ -189,13 +175,13 @@ export function Checkbox13() {
         </FrameTitle>
         <Actions
           empty={picked.length === 0}
-          onClear={() => pick([])}
+          onClear={clear}
           onHandOver={(holder) => change({ holder }, `handed to ${holder.split(' ').at(0)}`)}
           onWait={() => change({ state: 'waiting' }, 'set to waiting')}
         />
       </FrameHeader>
       <FramePanel className="overflow-hidden p-0">
-        <TicketTable onPick={pick} picked={picked} tickets={tickets} />
+        <TicketTable selection={selection} tickets={tickets} />
       </FramePanel>
     </Frame>
   );

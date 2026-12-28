@@ -2,6 +2,7 @@
 
 import { EllipsisIcon, EthernetPortIcon } from 'lucide-react';
 import { useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   ContextMenu,
@@ -62,9 +63,9 @@ const SpeedChoice = ({ port, onChange }: ActionsProps) => (
 
 const PortActions = ({ port, onChange }: ActionsProps) => {
   const name = `Port ${port.id}`;
-  const copy = () => {
-    navigator.clipboard.writeText(`02:00:48:00:00:0${port.id}`);
-    onChange(port, `The MAC address of port ${port.id} is copied`);
+  const copy = async () => {
+    const worked = await writeToClipboard(`02:00:48:00:00:0${port.id}`);
+    onChange(port, `The MAC address of port ${port.id} is ${worked ? 'copied' : 'not copied'}`);
   };
 
   return (

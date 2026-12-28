@@ -3,6 +3,7 @@
 import { CalendarIcon, LinkIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
 import { useId, useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Calendar } from '@/registry/default/ui/calendar';
 import { Card, CardAction, CardFooter, CardHeader, CardTitle } from '@/registry/default/ui/card';
@@ -135,17 +136,13 @@ const PaperFields = () => (
   </>
 );
 
-const CopyButton = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    navigator.clipboard.writeText(link);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+const copyWords = { copied: 'Link copied', failed: 'Link not copied', idle: 'Copy link' };
 
+const CopyButton = () => {
+  const { copy, state } = useCopy();
   return (
-    <Button onClick={copy}>
-      <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
+    <Button onClick={() => copy(link)}>
+      <span aria-live="polite">{copyWords[state]}</span>
     </Button>
   );
 };

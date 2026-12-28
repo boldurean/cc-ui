@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -15,14 +15,11 @@ import { Input } from '@/registry/default/ui/input';
 
 const link = 'https://example.com/orders/48213';
 
-export function Group20() {
-  const [copied, setCopied] = useState(false);
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
+const said = { copied: 'Link copied', failed: 'Link not copied', idle: '' };
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(link);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+export function Group20() {
+  const { copy, state } = useCopy();
 
   return (
     <Card className="w-full max-w-md">
@@ -40,12 +37,16 @@ export function Group20() {
             value={link}
           />
           <GroupSeparator />
-          <Button className="min-w-26 sm:min-w-24" onClick={copy} variant="outline">
-            {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-            {copied ? 'Copied' : 'Copy'}
+          <Button className="min-w-26 sm:min-w-24" onClick={() => copy(link)} variant="outline">
+            {state === 'copied' ? (
+              <CheckIcon aria-hidden="true" />
+            ) : (
+              <CopyIcon aria-hidden="true" />
+            )}
+            {words[state]}
           </Button>
         </Group>
-        <output className="sr-only">{copied ? 'Link copied' : ''}</output>
+        <output className="sr-only">{said[state]}</output>
       </CardPanel>
     </Card>
   );

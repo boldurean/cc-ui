@@ -1,0 +1,52 @@
+---
+title: Hooks
+description: Small helpers without a look of their own, for work that nearly every app does.
+---
+
+A component is something people see. A hook is what happens behind it: it copies a number, keeps what people picked, knows how wide the screen is. Each one is a single file that the command copies into your `hooks` folder, so the code is yours.
+
+## For every day
+
+- **[useCopy](/docs/use-copy)** copies words or a picture, and says whether it worked.
+- **[useSelection](/docs/use-selection)** keeps what people picked from a list: one, all, or everything between two presses.
+- **[useMediaQuery](/docs/use-media-query)** knows how wide the screen is, for the rare case that CSS can't handle.
+
+## For motion
+
+- **[useRowMotion](/docs/motion#lists-that-change)** lets the rows of a list close a gap calmly.
+- **[useStepMotion](/docs/motion#steps)** slides from one step of a form to the next.
+
+## With a component
+
+These come along with their component. There is nothing extra to install.
+
+- **[useComboboxFilter](/docs/combobox#usecomboboxfilter)** filters a list the way a combobox does.
+- **[useDataTable](/docs/data-table#usedatatable)** sorts, filters and pages the rows of a data table.
+- **[useFileUpload](/docs/file-upload#usefileupload)** opens the file picker from a button of your own.
+- **[useImageViewer](/docs/image-viewer#useimageviewer)** tells which picture is open, and turns to another.
+- **[useLoaderVisible](/docs/paper-loader)** waits a moment before a loader shows, so fast answers never flash.
+- **[useResizablePanel](/docs/resizable#useresizablepanel)** holds the size of a panel.
+- **[useSidebar](/docs/sidebar#usesidebar)** opens and folds the sidebar.
+- **[useSteps](/docs/stepper#usesteps)** knows the step people are at, and how far they got.
+- **[useTextEditor](/docs/text-editor#usetexteditor)** holds the text of an editor.
+
+## What we leave to others
+
+**Data from a server.** Take [TanStack Query](https://tanstack.com/query). It loads, keeps, repeats and forgets, and does it better than a small hook could.
+
+**State that many pages share.** Take a small store, such as [Zustand](https://zustand.docs.pmnd.rs). It can also keep things in the browser.
+
+**A search that waits while people type.** React has `useDeferredValue` for it.
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '28 December 2026',
+      description: 'New section. Three hooks for everyday work, and a list of all the others.',
+      notify: true,
+    },
+  ]}
+/>

@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { columnsFor, useDataTable } from '@/registry/default/lib/data-table';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -46,14 +46,13 @@ const asText = (rows: readonly Port[]) =>
     .map((cells) => cells.join('\t'))
     .join('\n');
 
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy rows' };
+
 export function DataTable18() {
-  const [copied, setCopied] = useState('');
+  const { copied, copy, state } = useCopy();
   const table = useDataTable({ data: ports, columns, getRowId: ({ port }) => String(port) });
   const text = asText(table.getSortedRowModel().rows.map(({ original }) => original));
-  const copy = () => {
-    void navigator.clipboard.writeText(text);
-    setCopied(text);
-  };
+  const shown = state === 'copied' && copied !== text ? 'idle' : state;
 
   return (
     <DataTable className="max-w-lg" table={table}>
@@ -63,12 +62,12 @@ export function DataTable18() {
         <DataTableFilter column="device" />
         <Button
           icon={
-            copied === text ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />
+            shown === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />
           }
-          onClick={copy}
+          onClick={() => copy(text)}
           variant="outline"
         >
-          <span aria-live="polite">{copied === text ? 'Copied' : 'Copy rows'}</span>
+          <span aria-live="polite">{words[shown]}</span>
         </Button>
       </DataTableTools>
       <DataTableRows aria-label="Ports of the office switch" />

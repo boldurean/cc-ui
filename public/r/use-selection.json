@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-selection",
+  "title": "useSelection",
+  "description": "Keeps what people picked from a list: one, all, or everything between two presses.",
+  "files": [
+    {
+      "path": "registry/default/hooks/use-selection.ts",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\ntype Id = string | number;\n\nexport const withOne = <T extends Id>(picked: readonly T[], id: T, isOn: boolean) =>\n  isOn ? [...new Set([...picked, id])] : picked.filter((other) => other !== id);\n\nexport const upTo = <T extends Id>(ids: readonly T[], from: T | null, to: T) => {\n  const start = from === null ? -1 : ids.indexOf(from);\n  const end = ids.indexOf(to);\n  if (start < 0 || end < 0) return [to];\n  return ids.slice(Math.min(start, end), Math.max(start, end) + 1);\n};\n\nexport const withMany = <T extends Id>(picked: readonly T[], some: readonly T[], isOn: boolean) =>\n  isOn ? [...new Set([...picked, ...some])] : picked.filter((id) => !some.includes(id));\n\ntype CheckDetails = { event?: Event };\n\nconst hasShift = ({ event }: CheckDetails) =>\n  event !== undefined && 'shiftKey' in event && event.shiftKey === true;\n\nexport type SelectionCheckbox = {\n  checked: boolean;\n  onCheckedChange: (isOn: boolean, details?: CheckDetails) => void;\n};\n\nexport type UseSelectionOptions<T extends Id> = {\n  value?: readonly T[];\n  defaultValue?: readonly T[];\n  onValueChange?: (picked: T[]) => void;\n};\n\nexport const useSelection = <T extends Id>(\n  ids: readonly T[],\n  { value, defaultValue = [], onValueChange }: UseSelectionOptions<T> = {}\n) => {\n  const [own, setOwn] = useState<readonly T[]>(defaultValue);\n  const [last, setLast] = useState<T | null>(null);\n  const all = value ?? own;\n  const picked = ids.filter((id) => all.includes(id));\n  const isAll = ids.length > 0 && picked.length === ids.length;\n  const isPicked = (id: T) => all.includes(id);\n\n  const change = (next: T[]) => {\n    setOwn(next);\n    onValueChange?.(next);\n  };\n  const toggle = (id: T, isOn = !isPicked(id)) => {\n    setLast(id);\n    change(withOne(all, id, isOn));\n  };\n  const toggleUpTo = (id: T, isOn = !isPicked(id)) => {\n    setLast(id);\n    change(withMany(all, upTo(ids, last, id), isOn));\n  };\n  const toggleAll = (isOn = !isAll) => change(withMany(all, ids, isOn));\n\n  return {\n    allCheckbox: {\n      checked: isAll,\n      indeterminate: picked.length > 0 && !isAll,\n      onCheckedChange: (isOn: boolean) => toggleAll(isOn),\n    },\n    checkbox: (id: T): SelectionCheckbox => ({\n      checked: isPicked(id),\n      onCheckedChange: (isOn, details = {}) =>\n        hasShift(details) ? toggleUpTo(id, isOn) : toggle(id, isOn),\n    }),\n    clear: () => change([]),\n    isAll,\n    isPicked,\n    picked,\n    toggle,\n    toggleAll,\n    toggleUpTo,\n  };\n};\n",
+      "type": "registry:hook"
+    }
+  ],
+  "docs": "Guidelines, every prop and examples: https://cc-ui.dev/docs/use-selection.md",
+  "type": "registry:hook"
+}

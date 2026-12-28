@@ -1,0 +1,12 @@
+{
+  "name": "use-copy",
+  "type": "registry:hook",
+  "title": "useCopy",
+  "description": "Copies words or a picture, and says for a moment whether it worked.",
+  "files": [
+    {
+      "path": "registry/default/hooks/use-copy.ts",
+      "type": "registry:hook"
+    }
+  ]
+}

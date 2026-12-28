@@ -2,6 +2,8 @@
 
 import { CopyIcon, DownloadIcon, EllipsisIcon, PrinterIcon, Trash2Icon } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { type SelectionCheckbox, useSelection } from '@/registry/default/hooks/use-selection';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
@@ -101,12 +103,12 @@ const OrderActions = ({ count, onNote, onCopy, onDelete }: ActionsProps) => {
   );
 };
 
-type RowProps = { order: Order; picked: boolean; onPick: (picked: boolean) => void };
+type RowProps = { order: Order; checkbox: SelectionCheckbox };
 
-const OrderRow = ({ order: { id, what, day, total }, picked, onPick }: RowProps) => (
-  <TableRow className="h-12 @max-md:h-14" data-state={picked ? 'selected' : undefined}>
+const OrderRow = ({ order: { id, what, day, total }, checkbox }: RowProps) => (
+  <TableRow className="h-12 @max-md:h-14" data-state={checkbox.checked ? 'selected' : undefined}>
     <TableCell>
-      <Checkbox aria-label={`Select ${id}`} checked={picked} onCheckedChange={onPick} />
+      <Checkbox aria-label={`Select ${id}`} {...checkbox} />
     </TableCell>
     <TableCell className="@max-md:w-full">
       <p className="font-medium leading-5">{id}</p>
@@ -156,20 +158,23 @@ const OrdersTitle = ({ note, onUndo }: { note: Note; onUndo: () => void }) => (
 
 export function Group23() {
   const [orders, setOrders] = useState(firstOrders);
-  const [picked, setPicked] = useState(['PO-48213', 'PO-48217', 'PO-48218']);
+  const { allCheckbox, checkbox, clear, isPicked, picked } = useSelection(
+    orders.map(({ id }) => id),
+    { defaultValue: ['PO-48213', 'PO-48217', 'PO-48218'] }
+  );
   const [note, setNote] = useState(firstNote);
   const selectAll = useRef<HTMLButtonElement>(null);
   const count = picked.length;
 
-  const copy = () => {
-    navigator.clipboard.writeText(picked.join(', '));
-    setNote({ text: `${countOf(count, 'number')} copied` });
+  const copy = async () => {
+    const worked = await writeToClipboard(picked.join(', '));
+    setNote({ text: `${countOf(count, 'number')} ${worked ? 'copied' : 'not copied'}` });
   };
 
   const remove = () => {
     setNote({ text: `${count} deleted`, before: orders });
-    setOrders(orders.filter(({ id }) => !picked.includes(id)));
-    setPicked([]);
+    setOrders(orders.filter(({ id }) => !isPicked(id)));
+    clear();
   };
 
   const undo = () => {
@@ -183,13 +188,7 @@ export function Group23() {
       <OrdersTitle note={note} onUndo={undo} />
       <FramePanel className="min-h-72.5 overflow-hidden p-0 @max-md:min-h-82.5">
         <div className="flex h-12 items-center gap-2.5 border-b px-4">
-          <Checkbox
-            aria-label="Select all orders"
-            checked={count > 0 && count === orders.length}
-            indeterminate={count > 0 && count < orders.length}
-            onCheckedChange={(all) => setPicked(all ? orders.map(({ id }) => id) : [])}
-            ref={selectAll}
-          />
+          <Checkbox aria-label="Select all orders" ref={selectAll} {...allCheckbox} />
           <OrderActions
             count={count}
             onCopy={copy}
@@ -201,14 +200,7 @@ export function Group23() {
           <OrdersHead />
           <TableBody>
             {orders.map((order) => (
-              <OrderRow
-                key={order.id}
-                onPick={(add) =>
-                  setPicked(add ? [...picked, order.id] : picked.filter((id) => id !== order.id))
-                }
-                order={order}
-                picked={picked.includes(order.id)}
-              />
+              <OrderRow checkbox={checkbox(order.id)} key={order.id} order={order} />
             ))}
           </TableBody>
         </Table>

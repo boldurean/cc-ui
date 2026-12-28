@@ -2,6 +2,7 @@
 
 import { LinkIcon } from 'lucide-react';
 import { useId, useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -70,14 +71,10 @@ const ShareField = () => {
   );
 };
 
-export function InputGroup21() {
-  const [copied, setCopied] = useState(false);
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy link' };
 
-  const copyLink = () => {
-    navigator.clipboard.writeText(link);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+export function InputGroup21() {
+  const { copy, state } = useCopy();
 
   return (
     <Card className="@container w-full max-w-82">
@@ -89,8 +86,8 @@ export function InputGroup21() {
       </CardPanel>
       <CardFooter>
         <CardDescription>Works until 22 December</CardDescription>
-        <Button aria-live="polite" className="min-w-23" onClick={copyLink}>
-          {copied ? 'Copied' : 'Copy link'}
+        <Button aria-live="polite" className="min-w-23" onClick={() => copy(link)}>
+          {words[state]}
         </Button>
       </CardFooter>
     </Card>

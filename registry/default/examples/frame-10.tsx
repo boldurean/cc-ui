@@ -2,6 +2,7 @@
 
 import { EllipsisIcon, PrinterIcon } from 'lucide-react';
 import { useState } from 'react';
+import { type SelectionCheckbox, useSelection } from '@/registry/default/hooks/use-selection';
 import { Button } from '@/registry/default/ui/button';
 import { Checkbox } from '@/registry/default/ui/checkbox';
 import {
@@ -22,7 +23,7 @@ const firstBoxes = [
 ];
 
 type Box = (typeof firstBoxes)[number];
-type BoxRowProps = { box: Box; picked: boolean; onPick: (picked: boolean) => void };
+type BoxRowProps = { box: Box; checkbox: SelectionCheckbox };
 
 const Count = ({ picked, all }: { picked: number; all: number }) => {
   const word = all === 1 ? 'box' : 'boxes';
@@ -36,10 +37,10 @@ const Count = ({ picked, all }: { picked: number; all: number }) => {
   );
 };
 
-const BoxRow = ({ box: { id, inside, weight }, picked, onPick }: BoxRowProps) => (
+const BoxRow = ({ box: { id, inside, weight }, checkbox }: BoxRowProps) => (
   <li className="border-t first:border-t-0">
     <label className="flex cursor-pointer items-center gap-3 px-4 py-1.75 has-data-checked:bg-primary/6">
-      <Checkbox checked={picked} onCheckedChange={onPick} />
+      <Checkbox {...checkbox} />
       <span className="min-w-0 flex-1">
         <span className="block font-medium text-sm leading-5">Box {id}</span>
         <span className="block text-muted-foreground text-xs leading-4">{inside}</span>
@@ -86,6 +87,10 @@ const Actions = ({ disabled, onInvert, onRemove }: ActionsProps) => (
 export function Frame10() {
   const [boxes, setBoxes] = useState(firstBoxes);
   const [picked, setPicked] = useState(['1042', '1043']);
+  const { allCheckbox, checkbox } = useSelection(
+    boxes.map(({ id }) => id),
+    { onValueChange: setPicked, value: picked }
+  );
   const others = boxes.filter(({ id }) => !picked.includes(id));
   const remove = () => {
     setBoxes(others);
@@ -95,13 +100,7 @@ export function Frame10() {
   return (
     <Frame className="@container w-full max-w-md">
       <FrameHeader className="h-12 flex-row items-center gap-3 ps-4 pe-2 py-0 @max-sm:gap-2">
-        <Checkbox
-          aria-label="Pick all boxes"
-          checked={boxes.length > 0 && others.length === 0}
-          disabled={boxes.length === 0}
-          indeterminate={picked.length > 0 && others.length > 0}
-          onCheckedChange={(all) => setPicked(all ? boxes.map(({ id }) => id) : [])}
-        />
+        <Checkbox aria-label="Pick all boxes" disabled={boxes.length === 0} {...allCheckbox} />
         <FrameTitle aria-live="polite" className="flex-1 tabular-nums">
           <Count all={boxes.length} picked={picked.length} />
         </FrameTitle>
@@ -114,14 +113,7 @@ export function Frame10() {
       <FramePanel className="overflow-hidden p-0">
         <ul>
           {boxes.map((box) => (
-            <BoxRow
-              box={box}
-              key={box.id}
-              onPick={(add) =>
-                setPicked(add ? [...picked, box.id] : picked.filter((id) => id !== box.id))
-              }
-              picked={picked.includes(box.id)}
-            />
+            <BoxRow box={box} checkbox={checkbox(box.id)} key={box.id} />
           ))}
         </ul>
         {boxes.length === 0 && (

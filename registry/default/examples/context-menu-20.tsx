@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon, CopyIcon, EllipsisIcon, PinIcon, PinOffIcon } from 'lucide-react';
 import { useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardPanel } from '@/registry/default/ui/card';
 import {
@@ -107,9 +108,9 @@ export function ContextMenu20() {
     setMovedId(id);
     setNote(isPinned ? `${name} is no longer pinned` : `${name} is pinned to the top`);
   };
-  const copy = ({ id, name }: Site) => {
-    navigator.clipboard.writeText(`https://example.com/sites/${id}`);
-    setNote(`The address of ${name} is copied`);
+  const copy = async ({ id, name }: Site) => {
+    const worked = await writeToClipboard(`https://example.com/sites/${id}`);
+    setNote(`The address of ${name} is ${worked ? 'copied' : 'not copied'}`);
   };
 
   return (

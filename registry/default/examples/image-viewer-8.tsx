@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   ImageViewer,
@@ -25,14 +25,10 @@ const photos = [
   },
 ];
 
-export function ImageViewer8() {
-  const [isCopied, setIsCopied] = useState(false);
-  const copy = () => {
-    void navigator.clipboard.writeText(serial).catch(() => undefined);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
-  };
+const words = { copied: 'Copied', failed: 'Not copied. Type it from the photo', idle: '' };
 
+export function ImageViewer8() {
+  const { copy, state } = useCopy();
   return (
     <ImageViewer images={photos}>
       <ImageViewerTrigger render={<Button variant="outline" />}>Show the label</ImageViewerTrigger>
@@ -40,11 +36,17 @@ export function ImageViewer8() {
         <ImageViewerHeader />
         <ImageViewerStage />
         <ImageViewerFooter>
-          <ImageViewerPlace>{isCopied ? 'Copied' : ''}</ImageViewerPlace>
+          <ImageViewerPlace>{words[state]}</ImageViewerPlace>
           <ImageViewerZoom />
           <Button
-            icon={isCopied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-            onClick={copy}
+            icon={
+              state === 'copied' ? (
+                <CheckIcon aria-hidden="true" />
+              ) : (
+                <CopyIcon aria-hidden="true" />
+              )
+            }
+            onClick={() => copy(serial)}
             variant="outline"
           >
             Copy {serial}

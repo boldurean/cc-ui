@@ -2,6 +2,7 @@
 
 import { EllipsisIcon } from 'lucide-react';
 import { type KeyboardEvent, useState } from 'react';
+import { writeToClipboard } from '@/registry/default/hooks/use-copy';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -81,9 +82,9 @@ const Serial = (props: ActionsProps) => {
 export function ContextMenu17() {
   const [note, setNote] = useState('Right-click the serial number or press ⋯');
 
-  const copy = () => {
-    navigator.clipboard.writeText(serial);
-    setNote(`${serial} is copied`);
+  const copy = async () => {
+    const worked = await writeToClipboard(serial);
+    setNote(worked ? `${serial} is copied` : `${serial} is not copied`);
   };
   const find = () => setNote('2 tickets: “Disk is slow” and “Swap a disk”');
 

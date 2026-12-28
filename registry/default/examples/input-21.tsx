@@ -1,7 +1,7 @@
 'use client';
 
 import { LinkIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -16,22 +16,13 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default
 
 const link = 'example.com/track/PO-48213';
 
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy link' };
+
 const CopyButton = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(`https://${link}`);
-    setCopied(true);
-  };
-
-  useEffect(() => {
-    if (!copied) return undefined;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
+  const { copy, state } = useCopy();
   return (
-    <Button className="min-w-24" onClick={copy}>
-      <span aria-live="polite">{copied ? 'Copied' : 'Copy link'}</span>
+    <Button className="min-w-24" onClick={() => copy(`https://${link}`)}>
+      <span aria-live="polite">{words[state]}</span>
     </Button>
   );
 };

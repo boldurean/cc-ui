@@ -2,6 +2,7 @@
 
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import {
   Card,
@@ -17,24 +18,20 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/registry/default
 const userName = 'floor3-desk12';
 const firstWords = ['copper', 'window', 'seven'].join(' ');
 
-const CopyButton = ({ name, text }: { name: string; text: string }) => {
-  const [copied, setCopied] = useState(false);
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
 
-  const copy = () => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+const CopyButton = ({ name, text }: { name: string; text: string }) => {
+  const { copy, state } = useCopy();
 
   return (
-    <Button aria-live="polite" onClick={copy} size="xs" variant="ghost">
-      {copied ? (
+    <Button aria-live="polite" onClick={() => copy(text)} size="xs" variant="ghost">
+      {state === 'copied' ? (
         <CheckIcon aria-hidden="true" className="text-success-foreground" />
       ) : (
         <CopyIcon aria-hidden="true" />
       )}
       <span>
-        {copied ? 'Copied' : 'Copy'}
+        {words[state]}
         <span className="sr-only"> {name}</span>
       </span>
     </Button>

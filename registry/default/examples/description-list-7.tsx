@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon, CopyIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Button } from '@/registry/default/ui/button';
 import { Card, CardHeader, CardPanel, CardTitle } from '@/registry/default/ui/card';
 import {
@@ -19,28 +19,22 @@ const facts = [
 ];
 
 const CopyButton = ({ label, value }: { label: string; value: string }) => {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return undefined;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(value);
-    setCopied(true);
+  const { copy, state } = useCopy();
+  const words = {
+    copied: `${label} copied`,
+    failed: `${label} not copied`,
+    idle: `Copy ${label.toLowerCase()}`,
   };
 
   return (
     <Button
-      aria-label={copied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
+      aria-label={words[state]}
       className="-me-1.5"
-      onClick={copy}
+      onClick={() => copy(value)}
       size="icon-sm"
       variant="ghost"
     >
-      {copied ? <CheckIcon className="text-success-foreground" /> : <CopyIcon />}
+      {state === 'copied' ? <CheckIcon className="text-success-foreground" /> : <CopyIcon />}
     </Button>
   );
 };

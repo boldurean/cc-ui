@@ -2,6 +2,7 @@
 
 import { Building2Icon, CheckIcon, CopyIcon, LockIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useCopy } from '@/registry/default/hooks/use-copy';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -39,14 +40,11 @@ const orders: Order[] = [
   { id: 'PO-48203', supplier: 'Northlink', state: 'waiting' },
 ];
 
-const CopyLink = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(`https://${link}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
+const said = { copied: 'Link copied', failed: 'Link not copied', idle: '' };
 
+const CopyLink = () => {
+  const { copy, state } = useCopy();
   return (
     <div className="flex gap-2">
       <Input
@@ -56,11 +54,15 @@ const CopyLink = () => {
         readOnly
         value={link}
       />
-      <Button className="min-w-26 sm:min-w-24" onClick={copy} variant="outline">
-        {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-        {copied ? 'Copied' : 'Copy'}
+      <Button
+        className="min-w-26 sm:min-w-24"
+        onClick={() => copy(`https://${link}`)}
+        variant="outline"
+      >
+        {state === 'copied' ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+        {words[state]}
       </Button>
-      <output className="sr-only">{copied ? 'Link copied' : ''}</output>
+      <output className="sr-only">{said[state]}</output>
     </div>
   );
 };
