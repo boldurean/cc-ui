@@ -53,11 +53,7 @@ const AssignMenu = ({ person, onAssign }: AssignProps) => {
     <Menu>
       <MenuTrigger
         render={
-          <Button
-            aria-label={`Assigned to: ${name}`}
-            className="w-40 *:data-[slot=button-label]:w-full sm:w-38"
-            variant="outline"
-          />
+          <Button aria-label={`Assigned to: ${name}`} className="w-40 sm:w-38" variant="outline" />
         }
       >
         <span className="flex-1 text-left">{name}</span>

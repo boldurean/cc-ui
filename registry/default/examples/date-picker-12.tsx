@@ -57,12 +57,7 @@ const StayField = ({ id, label, day, firstDay, stay, onPick }: StayFieldProps) =
         <PopoverTrigger
           aria-labelledby={`${id}-label ${id}`}
           id={id}
-          render={
-            <Button
-              className="w-full justify-start font-normal *:data-[slot=button-label]:min-w-0"
-              variant="outline"
-            />
-          }
+          render={<Button className="w-full justify-start font-normal" variant="outline" />}
         >
           <CalendarIcon aria-hidden="true" />
           <span className="truncate">

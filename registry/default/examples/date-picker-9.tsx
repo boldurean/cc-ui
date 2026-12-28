@@ -53,12 +53,7 @@ const DayField = ({ day, onChange }: DayFieldProps) => {
         <PopoverTrigger
           aria-labelledby="call-day-label call-day"
           id="call-day"
-          render={
-            <Button
-              className="w-full justify-start font-normal *:data-[slot=button-label]:min-w-0"
-              variant="outline"
-            />
-          }
+          render={<Button className="w-full justify-start font-normal" variant="outline" />}
         >
           <CalendarIcon aria-hidden="true" />
           <span className="truncate">

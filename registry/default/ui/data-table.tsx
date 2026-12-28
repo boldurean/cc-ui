@@ -179,7 +179,7 @@ export function DataTableFilter({
           render={
             <Button
               className={cn(
-                'min-w-0 shrink *:data-[slot=button-label]:truncate',
+                'min-w-0 shrink justify-start *:data-[slot=button-label]:truncate',
                 isOn && 'pe-9 sm:pe-8'
               )}
               icon={isOn ? undefined : <PlusIcon aria-hidden="true" />}

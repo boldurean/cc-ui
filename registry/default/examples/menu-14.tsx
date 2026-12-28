@@ -34,7 +34,7 @@ const pages = [
 type Site = keyof typeof sites;
 type Page = (typeof pages)[number]['id'];
 
-const rowClassName = 'w-full *:data-[slot=button-label]:w-full';
+const rowClassName = 'w-full justify-start';
 
 const SiteSwitcher = ({ site, onPick }: { site: Site; onPick: (site: Site) => void }) => (
   <Menu>

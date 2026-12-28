@@ -66,12 +66,7 @@ const DayField = ({ date, firstDay, onChange }: MomentProps & { firstDay: Date }
         <PopoverTrigger
           aria-labelledby={`${id}-label ${id}`}
           id={id}
-          render={
-            <Button
-              className="w-full font-normal *:data-[slot=button-label]:min-w-0 *:data-[slot=button-label]:flex-1 *:data-[slot=button-label]:justify-between"
-              variant="outline"
-            />
-          }
+          render={<Button className="w-full justify-between font-normal" variant="outline" />}
         >
           <span className="truncate">
             <span className="@max-2xs:hidden">{weekdayFormat.format(date)} </span>

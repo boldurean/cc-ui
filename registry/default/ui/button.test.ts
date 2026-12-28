@@ -32,6 +32,26 @@ describe('button while loading', () => {
   });
 });
 
+describe('content of a button', () => {
+  it('follows the layout of the button, so justify-between and flex-col work', () => {
+    const classes = buttonVariants();
+    const inherited = ['align-items', 'flex-direction', 'justify-content'];
+    const missing = inherited.filter(
+      (name) => !classes.includes(`*:data-[slot=button-label]:[${name}:inherit]`)
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it('fills the button only without an icon, so an icon stays next to its words', () => {
+    const labelOf = (props: object) =>
+      /<span[^>]*data-slot="button-label"/.exec(
+        renderToStaticMarkup(createElement(Button, props, 'Save'))
+      )?.[0];
+    expect(labelOf({})).toContain('grow');
+    expect(labelOf({ icon: '+' })).not.toContain('grow');
+  });
+});
+
 describe('button that is off but keeps its focus', () => {
   const markup = () =>
     renderToStaticMarkup(

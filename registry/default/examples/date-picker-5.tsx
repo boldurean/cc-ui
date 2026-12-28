@@ -51,12 +51,7 @@ export function DatePicker5() {
           <PopoverTrigger
             aria-labelledby="deliver-on-label deliver-on"
             id="deliver-on"
-            render={
-              <Button
-                className="w-full justify-start font-normal *:data-[slot=button-label]:min-w-0"
-                variant="outline"
-              />
-            }
+            render={<Button className="w-full justify-start font-normal" variant="outline" />}
           >
             <CalendarIcon aria-hidden="true" />
             <span className="truncate">{nameOf(day)}</span>
