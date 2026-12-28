@@ -34,9 +34,12 @@ export const useCopy = ({ resetAfter = 2000 }: UseCopyOptions = {}) => {
 
   const copy = useCallback(async (content: Copyable) => {
     const worked = await writeToClipboard(content);
-    setAnswer(worked ? { content, state: 'copied' } : { content: null, state: 'failed' });
+    setAnswer({ content, state: worked ? 'copied' : 'failed' });
     return worked;
   }, []);
 
-  return { copied: answer.content, copy, state: answer.state };
+  const stateOf = (content: Copyable): CopyState =>
+    content === answer.content ? answer.state : 'idle';
+
+  return { copy, state: answer.state, stateOf };
 };

@@ -12,8 +12,8 @@ const servers = [
 ];
 
 export function UseCopy2() {
-  const { copied, copy } = useCopy();
-  const done = servers.find(({ serial }) => serial === copied);
+  const { copy, state, stateOf } = useCopy();
+  const pressed = servers.find(({ serial }) => stateOf(serial) !== 'idle');
 
   return (
     <Frame className="w-full max-w-82">
@@ -37,13 +37,15 @@ export function UseCopy2() {
                 size="icon"
                 variant="ghost"
               >
-                <CopyStateIcon state={serial === copied ? 'copied' : 'idle'} />
+                <CopyStateIcon state={stateOf(serial)} />
               </Button>
             </li>
           ))}
         </ul>
       </FramePanel>
-      <output className="sr-only">{done && `${done.serial} is copied`}</output>
+      <output className="sr-only">
+        {pressed && `${pressed.serial} is ${state === 'copied' ? 'copied' : 'not copied'}`}
+      </output>
     </Frame>
   );
 }

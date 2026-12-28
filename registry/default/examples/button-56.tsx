@@ -2,7 +2,7 @@
 
 import { ArchiveIcon, ArrowUpRightIcon } from 'lucide-react';
 import { type ReactElement, type ReactNode, useState } from 'react';
-import { useCopy } from '@/registry/default/hooks/use-copy';
+import { type CopyState, useCopy } from '@/registry/default/hooks/use-copy';
 import { Button, buttonVariants } from '@/registry/default/ui/button';
 import { CopyStateIcon } from '@/registry/default/ui/copy-state-icon';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
@@ -41,15 +41,18 @@ const IconAction = ({ name, button, closeOnClick = true, children }: IconActionP
   </Tooltip>
 );
 
+const copyWords = { copied: 'Copied', failed: 'Not copied', idle: 'Copy the name' };
+const said = { copied: 'The name is copied', failed: 'The name is not copied', idle: '' };
+
 type RackActionsProps = {
   id: string;
-  isCopied: boolean;
+  copyState: CopyState;
   isBack: boolean;
   onCopy: () => void;
   onArchive: () => void;
 };
 
-const RackActions = ({ id, isCopied, isBack, onCopy, onArchive }: RackActionsProps) => (
+const RackActions = ({ id, copyState, isBack, onCopy, onArchive }: RackActionsProps) => (
   <div className="flex shrink-0 gap-1 @max-xs:gap-0">
     <IconAction
       button={
@@ -73,9 +76,9 @@ const RackActions = ({ id, isCopied, isBack, onCopy, onArchive }: RackActionsPro
         />
       }
       closeOnClick={false}
-      name={isCopied ? 'Copied' : 'Copy the name'}
+      name={copyWords[copyState]}
     >
-      <CopyStateIcon state={isCopied ? 'copied' : 'idle'} />
+      <CopyStateIcon state={copyState} />
     </IconAction>
     <IconAction
       button={
@@ -146,8 +149,7 @@ const RackRow = ({ rack, isArchived, onUndo, children }: RackRowProps) => (
 
 export function Button56() {
   const [states, setStates] = useState<Partial<Record<string, State>>>({});
-  const { copied, copy, state } = useCopy();
-  const said = { copied: `${copied} copied`, failed: 'Not copied', idle: '' };
+  const { copy, state, stateOf } = useCopy();
   const mark = (id: string, state: State) => setStates({ ...states, [id]: state });
 
   return (
@@ -169,7 +171,7 @@ export function Button56() {
                 <RackActions
                   id={rack.id}
                   isBack={states[rack.id] === 'back'}
-                  isCopied={copied === `Rack ${rack.id}`}
+                  copyState={stateOf(`Rack ${rack.id}`)}
                   onCopy={() => copy(`Rack ${rack.id}`)}
                   onArchive={() => mark(rack.id, 'archived')}
                 />

@@ -41,18 +41,18 @@ const notes = { made: 'Made just now', typed: 'Not saved yet', saved: 'Saved' };
 const copyWords = { copied: 'Copied', failed: 'Not copied', idle: 'Copy' };
 
 const CopyButton = ({ password }: { password: string }) => {
-  const { copied, copy, state } = useCopy();
-  const shown = state === 'copied' && copied !== password ? 'idle' : state;
+  const { copy, stateOf } = useCopy();
+  const state = stateOf(password);
 
   return (
     <Button
       className="flex-1"
-      icon={<CopyStateIcon state={shown} />}
+      icon={<CopyStateIcon state={state} />}
       onClick={() => copy(password)}
       type="button"
       variant="outline"
     >
-      <span aria-live="polite">{copyWords[shown]}</span>
+      <span aria-live="polite">{copyWords[state]}</span>
     </Button>
   );
 };

@@ -49,10 +49,10 @@ const asText = (rows: readonly Port[]) =>
 const words = { copied: 'Copied', failed: 'Not copied', idle: 'Copy rows' };
 
 export function DataTable18() {
-  const { copied, copy, state } = useCopy();
+  const { copy, stateOf } = useCopy();
   const table = useDataTable({ data: ports, columns, getRowId: ({ port }) => String(port) });
   const text = asText(table.getSortedRowModel().rows.map(({ original }) => original));
-  const shown = state === 'copied' && copied !== text ? 'idle' : state;
+  const state = stateOf(text);
 
   return (
     <DataTable className="max-w-lg" table={table}>
@@ -60,8 +60,8 @@ export function DataTable18() {
         <DataTableTitle>Office switch</DataTableTitle>
         <DataTableFilter column="room" />
         <DataTableFilter column="device" />
-        <Button icon={<CopyStateIcon state={shown} />} onClick={() => copy(text)} variant="outline">
-          <span aria-live="polite">{words[shown]}</span>
+        <Button icon={<CopyStateIcon state={state} />} onClick={() => copy(text)} variant="outline">
+          <span aria-live="polite">{words[state]}</span>
         </Button>
       </DataTableTools>
       <DataTableRows aria-label="Ports of the office switch" />

@@ -205,6 +205,8 @@ const previewClasses: Partial<Record<string, string>> = {
   'tree-4': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-xs',
 };
 
+export const resizedExamples = new Set(['use-media-query-1']);
+
 export const framedExamples: Partial<Record<string, number>> = {
   'sidebar-app': 560,
   'sidebar-icons': 560,

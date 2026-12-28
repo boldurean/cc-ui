@@ -223,7 +223,7 @@ const DeviceList = ({ query, onPick }: Omit<DeviceRowProps, 'device'>) => (
 export function Command10() {
   const [text, setText] = useState('7731');
   const [shown, setShown] = useState(devices.at(0));
-  const { copied, copy, state } = useCopy();
+  const { copy, stateOf } = useCopy();
   const query = text.trim();
   const found = findDevices(query);
 
@@ -256,11 +256,7 @@ export function Command10() {
           <Preview device={shown} />
         </div>
       </Command>
-      <Hints
-        copyState={state === 'copied' && copied !== shown?.serial ? 'idle' : state}
-        found={found.length}
-        onCopy={copySerial}
-      />
+      <Hints copyState={stateOf(shown?.serial ?? '')} found={found.length} onCopy={copySerial} />
     </div>
   );
 }

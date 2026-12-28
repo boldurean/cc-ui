@@ -17,7 +17,7 @@ People copy numbers, links and codes all day, to put them into a mail or another
 
 **Tell people who can't see the tick.** Put the word Copied into an `<output>`, so screen readers say it.
 
-**One hook is enough for a list.** `copied` is what was copied, so each row can see if it was its own.
+**One hook is enough for a list.** Ask `stateOf` about each row, and the tick shows only where people pressed.
 
 <Example name="use-copy-2" />
 
@@ -60,14 +60,14 @@ A picture goes in as a `ClipboardItem`. Give it the promise, not the finished fi
       description: 'Copies, and answers whether it worked. Call it in the press itself.',
     },
     {
-      name: 'copied',
-      type: 'string | ClipboardItem | null',
-      description: 'What was just copied, for two seconds. Otherwise null.',
-    },
-    {
       name: 'state',
       type: "'idle' | 'copied' | 'failed'",
       description: 'Failed means that the browser did not allow it, or that there is no clipboard.',
+    },
+    {
+      name: 'stateOf',
+      type: "(content: string | ClipboardItem) => 'idle' | 'copied' | 'failed'",
+      description: 'The same for one row of a list. Idle for all but the one that was pressed.',
     },
   ]}
 />
@@ -81,7 +81,7 @@ It comes with the hook. The icon to copy gives way to a tick that draws itself, 
     {
       name: 'state',
       type: "'idle' | 'copied' | 'failed'",
-      description: 'What useCopy gives back. In a list, copied only for the row that was pressed.',
+      description: 'What useCopy gives back: state for one button, stateOf for a row of a list.',
     },
   ]}
 />
