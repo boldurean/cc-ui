@@ -1,0 +1,424 @@
+const pdf = { name: 'plan.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') };
+const zip = { name: 'logs.zip', mimeType: 'application/zip', buffer: Buffer.from('zip') };
+
+const windows = {
+  'dialog-1': ({ button, dialog, goes, hasFocus, holdsFocus, keys, shows }) => {
+    const trigger = button('Open dialog…');
+    const popup = dialog('Edit profile');
+    return {
+      'a press opens it': () => trigger.click().then(() => shows(popup)),
+      'the focus is inside': () => holdsFocus(popup),
+      'Tab stays inside': () => keys(...Array(9).fill('Tab')).then(() => holdsFocus(popup)),
+      'Escape closes it': () => keys('Escape').then(() => goes(popup)),
+      'the focus is back on the button': () => hasFocus(trigger),
+    };
+  },
+  'alert-dialog-1': ({ button, goes, page, shows }) => {
+    const popup = page.getByRole('alertdialog');
+    return {
+      'a press opens it': () =>
+        button('Delete account…')
+          .click()
+          .then(() => shows(popup)),
+      'a press outside leaves it open': () =>
+        page.mouse
+          .click(5, 5)
+          .then(() => page.waitForTimeout(400))
+          .then(() => shows(popup)),
+      'Cancel closes it': () =>
+        button('Cancel')
+          .click()
+          .then(() => goes(popup)),
+    };
+  },
+  'sheet-1': ({ button, dialog, goes, shows }) => ({
+    'a press opens it': () =>
+      button('Open order')
+        .click()
+        .then(() => shows(dialog('Order PO-48221'))),
+    'the button in it closes it': () =>
+      button('Close')
+        .last()
+        .click()
+        .then(() => goes(dialog('Order PO-48221'))),
+  }),
+  'drawer-1': ({ button, dialog, goes, keys, shows }) => ({
+    'a press opens it': () =>
+      button('Open drawer')
+        .click()
+        .then(() => shows(dialog('Notifications'))),
+    'Escape closes it': () => keys('Escape').then(() => goes(dialog('Notifications'))),
+  }),
+  'popover-1': ({ button, field, goes, shows, type }) => ({
+    'a press opens it': () =>
+      button('Open popover…')
+        .click()
+        .then(() => shows(field('Your feedback'))),
+    'sending closes it': () =>
+      field('Your feedback')
+        .click()
+        .then(() => type('Show the stock'))
+        .then(() => button('Send feedback').click())
+        .then(() => goes(field('Your feedback'))),
+  }),
+  'tooltip-1': ({ button, goes, keys, page, shows }) => {
+    const popup = page.locator('[data-slot=tooltip-popup]');
+    return {
+      'the keyboard brings the words': () =>
+        keys('Tab')
+          .then(() => shows(popup))
+          .then(() => shows(button('Print label'))),
+      'Escape takes them away': () => keys('Escape').then(() => goes(popup)),
+    };
+  },
+  'image-viewer-1': ({ dialog, goes, keys, page, shows, words }) => ({
+    'a press opens that picture': () =>
+      page
+        .locator('[data-slot=image-viewer-trigger]')
+        .nth(1)
+        .click()
+        .then(() => shows(words('Disk 7, amber light.jpg'))),
+    'the arrow key turns to the next one': () =>
+      keys('ArrowRight').then(() => shows(words('Serial number.jpg'))),
+    'Escape closes it': () => keys('Escape').then(() => goes(dialog('Serial number.jpg'))),
+  }),
+};
+
+const lists = {
+  'menu-1': ({ button, goes, hasFocus, item, keys, page, shows }) => ({
+    'the keyboard opens it': () =>
+      button('Music')
+        .focus()
+        .then(() => keys('Enter'))
+        .then(() => shows(item(/Play/))),
+    'the arrow keys move': () => keys('End', 'Home').then(() => hasFocus(item(/Play/))),
+    'an arrow opens a menu in the menu': () =>
+      item('Sort by')
+        .focus()
+        .then(() => keys('ArrowRight'))
+        .then(() => shows(page.getByRole('menuitemradio', { name: 'Album' }))),
+    'Escape closes everything': () => keys('Escape', 'Escape').then(() => goes(item(/Play/))),
+  }),
+  'context-menu-1': ({ goes, item, page, shows }) => ({
+    'the right button opens it': () =>
+      page
+        .locator('[data-slot=context-menu-trigger]')
+        .click({ button: 'right' })
+        .then(() => shows(item('Duplicate'))),
+    'a choice closes it': () =>
+      item('Duplicate')
+        .click()
+        .then(() => goes(item('Duplicate'))),
+  }),
+  'select-1': ({ hasWords, keys, option, page, shows, type }) => {
+    const trigger = page.getByRole('combobox');
+    return {
+      'the keyboard opens it': () =>
+        trigger
+          .focus()
+          .then(() => keys('Enter'))
+          .then(() => shows(option('Vite'))),
+      'a letter finds the item, and Enter picks it': () =>
+        page
+          .waitForTimeout(300)
+          .then(() => type('v'))
+          .then(() => keys('Enter'))
+          .then(() => hasWords(trigger, 'Vite')),
+    };
+  },
+  'combobox-1': ({ count, hasValue, keys, page, shows, type, words }) => {
+    const input = page.getByRole('combobox');
+    return {
+      'typing makes the list shorter': () =>
+        input
+          .click()
+          .then(() => type('gra'))
+          .then(() => count('[role=option]', 1)),
+      'the arrow and Enter pick the item': () =>
+        keys('ArrowDown', 'Enter').then(() => hasValue(input, 'Grape')),
+      'it says when nothing fits': () =>
+        input.fill('zzz').then(() => shows(words('No fruits match.'))),
+    };
+  },
+  'autocomplete-1': ({ count, hasValue, keys, page, type }) => {
+    const input = page.getByRole('combobox');
+    return {
+      'typing brings what fits': () =>
+        input
+          .click()
+          .then(() => type('pea'))
+          .then(() => count('[role=option]', 2)),
+      'the arrow and Enter take one': () =>
+        keys('ArrowDown', 'ArrowDown', 'Enter').then(() => hasValue(input, 'Pear')),
+      'any other text stays': () => input.fill('Lychee').then(() => hasValue(input, 'Lychee')),
+    };
+  },
+  'tree-1': ({ hasFocus, is, keys, row, shows, type }) => ({
+    'an arrow opens a branch': () =>
+      row('Leeds')
+        .focus()
+        .then(() => keys('ArrowRight'))
+        .then(() => is(row('Leeds'), ['aria-expanded', 'true']))
+        .then(() => shows(row('Leeds'))),
+    'a letter jumps to a name': () => type('c').then(() => hasFocus(row('Cork'))),
+    'the other arrow closes it': () =>
+      row('Leeds')
+        .focus()
+        .then(() => keys('ArrowLeft'))
+        .then(() => is(row('Leeds'), ['aria-expanded', 'false'])),
+  }),
+  'data-table-1': ({ button, count, page, shows }) => {
+    const rows = '[data-slot=table-body] tr';
+    return {
+      'the search finds rows': () =>
+        page
+          .getByPlaceholder('Search parts')
+          .fill('cable')
+          .then(() => count(rows, 3)),
+      'all rows come back': () =>
+        page
+          .getByPlaceholder('Search parts')
+          .fill('')
+          .then(() => count(rows, 6)),
+      'a press on a name sorts': () =>
+        button('In stock')
+          .click()
+          .then(() => shows(page.locator('th[aria-sort=ascending], th[aria-sort=descending]'))),
+      'the next page shows the rest': () =>
+        button('Next page')
+          .click()
+          .then(() => count(rows, 5)),
+    };
+  },
+};
+
+const choices = {
+  'switch-1': ({ is, keys, page, words }) => {
+    const toggle = page.getByRole('switch');
+    return {
+      'the space key turns it on': () =>
+        toggle
+          .focus()
+          .then(() => keys('Space'))
+          .then(() => is(toggle, ['aria-checked', 'true'])),
+      'a press on its words turns it off': () =>
+        words('Marketing emails')
+          .click()
+          .then(() => is(toggle, ['aria-checked', 'false'])),
+    };
+  },
+  'radio-group-1': ({ is, keys, page }) => {
+    const radio = (name) => page.getByRole('radio', { name });
+    return {
+      'the arrow key picks the next one': () =>
+        radio('Next.js')
+          .focus()
+          .then(() => keys('ArrowDown'))
+          .then(() => is(radio('Vite'), ['aria-checked', 'true'])),
+      'only one is on': () => is(radio('Next.js'), ['aria-checked', 'false']),
+    };
+  },
+  'tabs-1': ({ is, keys, page }) => {
+    const tab = (name) => page.getByRole('tab', { name });
+    return {
+      'the arrow key and Enter open the next one': () =>
+        tab('Tab 1')
+          .focus()
+          .then(() => keys('ArrowRight', 'Enter'))
+          .then(() => is(tab('Tab 2'), ['aria-selected', 'true'])),
+      'a press opens another': () =>
+        tab('Tab 3')
+          .click()
+          .then(() => is(tab('Tab 3'), ['aria-selected', 'true'])),
+    };
+  },
+  'accordion-1': ({ button, goes, shows, words }) => {
+    const answer = words('Of course! Base UI is free and open source.');
+    const question = button('Can I use it for my project?');
+    return {
+      'one answer is open from the start': () => shows(answer),
+      'a press closes it': () => question.click().then(() => goes(answer)),
+      'a second press opens it': () => question.click().then(() => shows(answer)),
+    };
+  },
+  'use-selection-1': ({ button, page, shows, words }) => {
+    const boxes = page.getByRole('checkbox');
+    return {
+      'Shift picks everything between two presses': () =>
+        boxes
+          .nth(3)
+          .click()
+          .then(() => boxes.nth(5).click({ modifiers: ['Shift'] }))
+          .then(() => shows(words('4 picked'))),
+      'the box at the top picks all': () =>
+        boxes
+          .first()
+          .click()
+          .then(() => shows(words('5 picked'))),
+      'Clear empties the list': () =>
+        button('Clear')
+          .click()
+          .then(() => shows(words('Nothing picked'))),
+    };
+  },
+  'stepper-1': ({ button, is, page }) => {
+    const step = (at) => page.locator('[data-slot=stepper-trigger]').nth(at);
+    return {
+      'the button leads to the next step': () =>
+        button('Continue')
+          .click()
+          .then(() => is(step(3), ['aria-current', 'step'])),
+      'a press on a step leads back': () =>
+        step(0)
+          .click()
+          .then(() => is(step(0), ['aria-current', 'step'])),
+    };
+  },
+};
+
+const fields = {
+  'number-field-1': ({ button, hasValue, keys, page }) => {
+    const input = page.getByRole('textbox');
+    return {
+      'the arrow key adds one': () =>
+        input
+          .focus()
+          .then(() => keys('ArrowUp'))
+          .then(() => hasValue(input, '2')),
+      'the button adds one': () =>
+        button('Increase quantity')
+          .click()
+          .then(() => hasValue(input, '3')),
+      'it never goes under the least': () =>
+        input
+          .focus()
+          .then(() => keys(...Array(5).fill('ArrowDown')))
+          .then(() => hasValue(input, '0')),
+    };
+  },
+  'otp-field-1': ({ hasValue, page, type }) => {
+    const boxes = page.getByRole('textbox');
+    return {
+      'the code runs from box to box': () =>
+        boxes
+          .first()
+          .click()
+          .then(() => type('481526'))
+          .then(() => hasValue(boxes.nth(5), '6')),
+    };
+  },
+  'time-field-1': ({ hasValue, keys, page }) => {
+    const input = page.getByRole('combobox');
+    return {
+      'it understands 930': () =>
+        input
+          .fill('930')
+          .then(() => keys('Tab'))
+          .then(() => hasValue(input, '09:30')),
+      'it understands 2 pm': () =>
+        input
+          .fill('2 pm')
+          .then(() => keys('Tab'))
+          .then(() => hasValue(input, '14:00')),
+    };
+  },
+  'date-picker-1': ({ button, goes, hasWords, page, shows }) => {
+    const trigger = page.locator('#delivery-day');
+    const month = page.getByRole('grid');
+    return {
+      'a press opens the month': () => trigger.click().then(() => shows(month)),
+      'a press on a day takes it': () =>
+        button(/December 24th/)
+          .click()
+          .then(() => hasWords(trigger, '24 December 2026')),
+      'the month is gone': () => goes(month),
+    };
+  },
+  'slider-1': ({ hasValue, keys, page }) => {
+    const slider = page.getByRole('slider');
+    return {
+      'the arrow key moves it': () =>
+        slider
+          .focus()
+          .then(() => keys('ArrowRight'))
+          .then(() => hasValue(slider, '51')),
+    };
+  },
+  'file-upload-1': ({ button, goes, page, shows, words }) => {
+    const input = page.locator('input[type=file]').first();
+    return {
+      'it takes a file': () => input.setInputFiles([pdf]).then(() => shows(words('plan.pdf'))),
+      'it says why it refuses another': () =>
+        input.setInputFiles([zip]).then(() => shows(words('This is not a PDF or a photo'))),
+      'a file goes when people remove it': () =>
+        button('Remove plan.pdf')
+          .click()
+          .then(() => goes(words('plan.pdf'))),
+    };
+  },
+  'text-editor-1': ({ button, hasWords, is, keys, page, type }) => {
+    const text = page.getByRole('textbox', { name: 'Answer' });
+    return {
+      'it takes what people type': () =>
+        text
+          .click()
+          .then(() => keys('ControlOrMeta+End'))
+          .then(() => type(' Call me.'))
+          .then(() => hasWords(text, 'Call me.')),
+      'a tool stays pressed': () =>
+        button('Bold')
+          .click()
+          .then(() => is(button('Bold'), ['aria-pressed', 'true'])),
+    };
+  },
+  'resizable-1': ({ keys, page }) => {
+    const handle = page.getByRole('separator', { name: 'Width of the ticket list' });
+    const width = () => handle.getAttribute('aria-valuenow').then(Number);
+    return {
+      'the arrow key makes the list wider': async () => {
+        const before = await width();
+        await handle.focus();
+        await keys('ArrowRight', 'ArrowRight');
+        const after = await width();
+        if (after <= before) throw new Error(`it stays at ${after}`);
+      },
+    };
+  },
+  'use-copy-1': ({ button, shows, words }) => ({
+    'it says that it copied': () =>
+      button('Copy PO-48213')
+        .click()
+        .then(() => shows(words('Copied'))),
+  }),
+};
+
+const site = {
+  '/docs': ({ goes, keys, page, shows, type }) => {
+    const search = page.getByRole('dialog');
+    const menu = page.locator('[data-slot=sidebar] [data-slot=sidebar-menu]').first();
+    return {
+      'the search opens with a shortcut': () =>
+        keys('ControlOrMeta+k').then(() => shows(search.getByRole('combobox'))),
+      'it knows the names other libraries use': () =>
+        type('snackbar').then(() => shows(search.getByRole('option').getByText('Toast'))),
+      'Enter opens the page': () => keys('Enter').then(() => page.waitForURL('**/docs/toast')),
+      'the search is gone': () => goes(search),
+      'the menu is there': () => shows(menu),
+    };
+  },
+  '/docs/tooltip': ({ page }) => ({
+    'the menu shows the page people are on': () =>
+      page.waitForFunction(() => {
+        const link = document.querySelector('[data-slot=sidebar] [aria-current=page]');
+        const { bottom, top } = link.getBoundingClientRect();
+        return top > 0 && bottom < innerHeight;
+      }),
+  }),
+};
+
+const examples = { ...windows, ...lists, ...choices, ...fields };
+
+export const flows = [
+  ...Object.entries(examples).map(([name, steps]) => ({ name, path: `/examples/${name}`, steps })),
+  ...Object.entries(site).map(([path, steps]) => ({ name: path, path, steps })),
+];

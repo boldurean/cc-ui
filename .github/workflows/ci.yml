@@ -57,3 +57,5 @@ jobs:
       # Every scene, from 320 to 2560 px, in the Chrome the runner already has.
       - name: No scene sticks out of its card, no focus ring is cut off
         run: pnpm scene-widths
+      - name: Buttons, keys and fields do what people expect
+        run: pnpm press
