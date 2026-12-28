@@ -5,7 +5,7 @@
   "description": "A sidebar holds the main navigation of an app. It collapses to icons or slides away, and turns into a sheet on phones.",
   "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
   "registryDependencies": [
-    "@cc/style",
+    "@cc/tokens",
     "@cc/button",
     "@cc/input",
     "@cc/scroll-area",

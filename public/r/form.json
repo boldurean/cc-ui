@@ -7,7 +7,7 @@
     "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "https://cc-ui.dev/r/style.json"
+    "https://cc-ui.dev/r/tokens.json"
   ],
   "files": [
     {

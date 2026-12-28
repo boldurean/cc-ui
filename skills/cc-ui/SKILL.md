@@ -22,10 +22,10 @@ Never invent a prop, a part or a variant. If the docs page does not show it, it 
 
 ## Set up a project
 
-A new Vite app on Base UI with every component, in one command:
+A new Vite app on Base UI with the theme and every component, in one command:
 
 ```bash
-npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/ui.json
+npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json
 ```
 
 In an app that already has React 19, Tailwind CSS 4 and the `@/` alias:
@@ -35,13 +35,16 @@ npx shadcn@latest init
 npx shadcn@latest add https://cc-ui.dev/r/ui.json
 ```
 
-Or one component at a time, such as `npx shadcn@latest add https://cc-ui.dev/r/button.json`. The CLI writes the theme into the app's CSS file and adds the helpers each component needs. Then:
+Or one component at a time, such as `npx shadcn@latest add https://cc-ui.dev/r/button.json`. The CLI adds the helpers and the colors the component needs and the app lacks, and leaves the colors the app has. Then:
 
+- For the look of CC UI, add the theme once with `npx shadcn@latest add https://cc-ui.dev/r/style.json`. It writes over the colors in the CSS file, so ask first in an app that has its own.
 - Add Inter Tight and JetBrains Mono once with `npx shadcn@latest add https://cc-ui.dev/r/fonts.json`, unless the app keeps its own fonts. The CLI loads them with `next/font` in Next.js and as Fontsource imports in the CSS file elsewhere.
 - Wrap the app in an element with `isolation: isolate`, and set `position: relative` on `body`, so popups stay on top and backdrops cover the screen on iOS.
 - Put the `dark` class on `html` for dark mode, before the page paints.
 
 Details: https://cc-ui.dev/docs/installation.md
+
+To update a component, add it again. `--dry-run` names the files that would change and `--diff <file>` shows the lines. Files the app changed itself keep their changes: take the new lines over by hand, never with `--overwrite`.
 
 ## Write the code
 

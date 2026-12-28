@@ -4,7 +4,7 @@
   "title": "Rich text",
   "description": "Draws a stored text with lists, links and bold words, without an editor.",
   "dependencies": ["cn"],
-  "registryDependencies": ["@cc/style", "@cc/rich-text-lib"],
+  "registryDependencies": ["@cc/tokens", "@cc/rich-text-lib"],
   "files": [
     {
       "path": "registry/default/ui/rich-text.tsx",

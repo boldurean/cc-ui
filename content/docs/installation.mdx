@@ -7,13 +7,13 @@ The shadcn CLI copies CC UI components into your app. From then on the code is y
 
 ## Start a new app
 
-One command creates a Vite app with React 19, Tailwind CSS 4 and Base UI, and adds every CC UI component and the fonts:
+One command creates a Vite app with React 19, Tailwind CSS 4 and Base UI, and adds the theme, every CC UI component and the fonts:
 
 ```bash title="Terminal"
-npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/ui.json https://cc-ui.dev/r/fonts.json
+npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json https://cc-ui.dev/r/fonts.json
 ```
 
-Then finish the setup below, from [Set up the layout for popups](#set-up-the-layout-for-popups).
+Then give CC UI [its short name](#give-cc-ui-its-short-name), and finish the setup from [Set up the layout for popups](#set-up-the-layout-for-popups) on.
 
 ## Add to an app you have
 
@@ -29,13 +29,27 @@ Set up the CLI once. This writes `components.json`, which tells the CLI where co
 npx shadcn@latest init
 ```
 
-Give CC UI its short name, once per project. This adds `@cc` to `components.json`:
+## Give CC UI its short name
+
+Once per project. This adds `@cc` to `components.json`, and the commands below use it:
 
 ```bash title="Terminal"
 npx shadcn@latest registry add '@cc=https://cc-ui.dev/r/{name}.json'
 ```
 
-Then add every component at once:
+## Add the theme
+
+The components take the colors, the corners and the font of your app. To give your app the look of this site, add the theme, once:
+
+```bash title="Terminal"
+npx shadcn@latest add @cc/style
+```
+
+It writes over the colors in your CSS file. From then on they are yours: adding or updating a component never changes them. [Theming](/docs/theming) says what you can change.
+
+## Add the components
+
+Add every component at once:
 
 ```bash title="Terminal"
 npx shadcn@latest add @cc/ui
@@ -48,8 +62,6 @@ npx shadcn@latest add @cc/button
 ```
 
 Every component page has its own command too. It uses the full address, so it also works without the short name.
-
-Either way, the CLI writes the CC UI theme into your CSS file, over shadcn's default colors, and brings the helpers the components use. Components you add later reuse them.
 
 ## Add the charts
 
@@ -107,13 +119,39 @@ import { Button } from '@/components/ui/button';
 export const Example = () => <Button>Save changes</Button>;
 ```
 
-It should be filled Cobalt with white text, set in Inter Tight. If it has no color, your CSS file has no CC UI colors under `:root`: run the add command again. If the text is in the system font, the fonts are not there yet: [add the fonts](#add-the-fonts).
+With the theme it is filled Cobalt, with white text in Inter Tight. Without the theme it has the main color of your app. If the text is in the system font, the fonts are not there yet: [add the fonts](#add-the-fonts).
+
+## Get a newer version
+
+The [changelog](/docs/changelog) says what changed. To update a component, add it again. First look at what would change in your app:
+
+```bash title="Terminal"
+npx shadcn@latest add @cc/toast --dry-run
+npx shadcn@latest add @cc/toast --diff toast.tsx
+```
+
+The first command names the files, the second shows the lines of one of them. A component brings the parts it is made of, so Toast also names Button. Then take the new version:
+
+```bash title="Terminal"
+npx shadcn@latest add @cc/toast
+```
+
+The CLI asks before it writes over a file. Say no to a file you changed, and take the new lines over from the diff yourself, or let your agent do it. `--overwrite` takes every file without asking.
+
+To see everything that is behind, run `npx shadcn@latest add @cc/ui --dry-run`. It marks every file that differs from the newest version.
 
 ## Change log
 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '28 December 2026',
+      description:
+        'The theme has a command of its own, @cc/style. Adding or updating a component no longer writes over the colors of your app. New: how to get a newer version.',
+      pr: 97,
+      notify: true,
+    },
     {
       name: '23 December 2026',
       description:

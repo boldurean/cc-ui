@@ -4,7 +4,7 @@
   "title": "Image viewer",
   "description": "An image viewer shows a picture large over the page, with a way to the next one and a closer look.",
   "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-  "registryDependencies": ["@cc/style", "@cc/button", "@cc/dialog", "@cc/loader"],
+  "registryDependencies": ["@cc/tokens", "@cc/button", "@cc/dialog", "@cc/loader"],
   "files": [
     {
       "path": "registry/default/ui/image-viewer.tsx",

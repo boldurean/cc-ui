@@ -42,8 +42,7 @@ import {
 
 type ButtonProps = React.ComponentProps<typeof Button>;
 
-// oxlint-disable-next-line typescript/no-explicit-any
-type AnyTable = DataTableInstance<any>;
+type AnyTable = DataTableInstance<RowData>;
 
 const DataTableContext = createContext<AnyTable | null>(null);
 

@@ -1,5 +1,5 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { themeFields } from './registry-theme.js';
+import { chartFields, styleFields, tokenFields } from './registry-theme.js';
 import { installItem } from './skill-index.js';
 
 const itemsDir = new URL('../registry/items/', import.meta.url);
@@ -36,11 +36,14 @@ const withVersion = (name) => {
 const withVersions = (item) =>
   item.dependencies ? { ...item, dependencies: item.dependencies.map(withVersion) } : item;
 
-const readStyles = async (file) =>
-  themeFields(
-    await readFile(new URL(`../registry/default/styles/${file}`, import.meta.url), 'utf8')
-  );
-const themes = { style: await readStyles('cc.css'), charts: await readStyles('charts.css') };
+const readStyles = (file) =>
+  readFile(new URL(`../registry/default/styles/${file}`, import.meta.url), 'utf8');
+const theme = await readStyles('cc.css');
+const themes = {
+  tokens: tokenFields(theme),
+  style: styleFields(theme),
+  charts: chartFields(await readStyles('charts.css')),
+};
 const withTheme = (item) => ({ ...item, ...themes[item.name] });
 
 const docsDir = new URL('../content/docs/', import.meta.url);
@@ -78,8 +81,8 @@ const everyComponent = (items) => ({
   type: 'registry:ui',
   title: 'All components',
   description:
-    'Every CC UI component, with the theme and the helpers they use. Charts have their own command.',
-  docs: `Add the fonts and finish the setup: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
+    'Every CC UI component, with the helpers they use. The theme and the charts have commands of their own.',
+  docs: `Add the theme and the fonts, and finish the setup: ${siteUrl}/docs/installation.md. For coding agents: ${siteUrl}/docs/agents.md`,
   registryDependencies: items
     .filter(({ type, name }) => type === 'registry:ui' && name !== 'charts')
     .map((item) => toUrl(`@cc/${item.name}`)),

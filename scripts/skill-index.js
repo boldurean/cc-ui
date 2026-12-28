@@ -48,6 +48,7 @@ export const componentsIndex = (entries, siteUrl) =>
     'Every component, generated from the docs and the registry: do not edit by hand. Read the',
     'Docs link for the guidelines, every prop, the parts and runnable examples before writing code.',
     `All components at once: \`npx shadcn@latest add ${siteUrl}/r/ui.json\`.`,
+    `Our colors, corners and fonts, once: \`npx shadcn@latest add ${siteUrl}/r/style.json\`.`,
     '',
     ...entries.map((entry) => `${componentEntry({ ...entry, siteUrl })}\n`),
   ].join('\n');

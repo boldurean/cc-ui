@@ -4,7 +4,7 @@
   "title": "Combobox",
   "description": "A combobox lets people find and pick items from a long list by typing a few letters.",
   "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-  "registryDependencies": ["@cc/style", "@cc/input", "@cc/scroll-area"],
+  "registryDependencies": ["@cc/tokens", "@cc/input", "@cc/scroll-area"],
   "files": [
     {
       "path": "registry/default/ui/combobox.tsx",

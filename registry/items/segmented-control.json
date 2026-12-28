@@ -4,7 +4,7 @@
   "title": "Segmented Control",
   "description": "A segmented control shows a few related choices side by side, with a white thumb on the one that is on.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/segmented-control.tsx",

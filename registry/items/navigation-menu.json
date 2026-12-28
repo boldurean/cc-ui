@@ -4,7 +4,7 @@
   "title": "Navigation menu",
   "description": "A navigation menu groups the links of a site under a few headings, with one panel that moves between them.",
   "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/navigation-menu.tsx",

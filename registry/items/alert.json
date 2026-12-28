@@ -4,7 +4,7 @@
   "title": "Alert",
   "description": "An alert tells people about something that matters on the page they are on.",
   "dependencies": ["class-variance-authority", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/alert.tsx",

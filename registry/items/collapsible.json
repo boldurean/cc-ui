@@ -4,7 +4,7 @@
   "title": "Collapsible",
   "description": "A collapsible hides extra content behind a button until people ask for it.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/collapsible.tsx",

@@ -2,6 +2,7 @@
   "name": "style",
   "type": "registry:style",
   "title": "CC UI theme",
-  "description": "Palette, roles, fonts, radius and motion. The CLI writes them into your CSS file, over the default colors.",
-  "extends": "none"
+  "description": "The colors, corners and fonts of CC UI. The CLI writes them over the ones in your CSS file, so add it once.",
+  "extends": "none",
+  "registryDependencies": ["@cc/tokens"]
 }

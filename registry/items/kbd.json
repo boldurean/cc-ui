@@ -4,7 +4,7 @@
   "title": "Kbd",
   "description": "Shows people which key to press, alone or as a shortcut.",
   "dependencies": ["cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/kbd.tsx",

@@ -4,7 +4,7 @@
   "title": "Context Menu",
   "description": "A context menu opens at the pointer on a right click or a long press, with actions for the thing under it.",
   "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/context-menu.tsx",

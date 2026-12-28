@@ -120,11 +120,10 @@ export type TextEditorState = {
 };
 
 export const useTextEditor = (options: TextEditorOptions): TextEditorState => {
-  const { label: _label, placeholder = '', content, extensions: _extensions, ...rest } = options;
+  const { content, editable = true, placeholder = '' } = options;
   const [settings] = useState(() => settingsOf(options));
   const [start] = useState(content ?? nothing);
-  const editor = useEditor({ ...rest, ...settings, content: start });
-  const { editable = true } = rest;
+  const editor = useEditor({ ...options, ...settings, content: start });
 
   useEffect(() => {
     if (!editor || editor.isEditable === editable) return;

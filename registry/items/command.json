@@ -4,7 +4,7 @@
   "title": "Command",
   "description": "A command palette lets people type to find a page or an action and run it from the keyboard.",
   "dependencies": ["@base-ui/react", "cn", "lucide-react"],
-  "registryDependencies": ["@cc/style", "@cc/autocomplete"],
+  "registryDependencies": ["@cc/tokens", "@cc/autocomplete"],
   "files": [
     {
       "path": "registry/default/ui/command.tsx",

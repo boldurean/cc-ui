@@ -19,6 +19,8 @@ Every CC UI part takes its colors from a small set of roles, such as `--backgrou
 
 **Keep one accent.** `--primary` fills the main button and marks what is chosen. A second accent, for links or highlights, makes people ask which color means what.
 
+**Change the colors in your own CSS file.** The [theme](/docs/installation#add-the-theme) writes them there once. After that they belong to your app. A component you add or update brings only what the file lacks, and never changes a color you set.
+
 **Follow the system by default.** Start in light or dark as the person's system is set, and set the class before the page paints, so it never flashes white. Offer a switch with System as its default if you offer one at all.
 
 **Leave the radius at 10 px.** From 10 px up the ladder steps by 4 px, so a padding of 4 px moves one step and nested corners line up. Another base scales every step and breaks those pairs.
@@ -64,5 +66,13 @@ Every CC UI part takes its colors from a small set of roles, such as `--backgrou
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+  rows={[
+    {
+      name: '28 December 2026',
+      description: 'Your own colors stay when you add or update a component.',
+      pr: 97,
+      notify: true,
+    },
+    { name: '10 December 2026', description: 'First version.' },
+  ]}
 />

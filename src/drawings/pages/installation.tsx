@@ -59,7 +59,7 @@ export const { Hero, Compact } = makeDrawing({
           app.css
         </Text>
         <Quiet x={220} y={80} size={12}>
-          Gets the theme once
+          Keeps your colors
         </Quiet>
       </g>
     </>

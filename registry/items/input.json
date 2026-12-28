@@ -4,7 +4,7 @@
   "title": "Input",
   "description": "Takes one line of text, in three sizes, and joins a Field by itself.",
   "dependencies": ["@base-ui/react", "cn"],
-  "registryDependencies": ["@cc/style"],
+  "registryDependencies": ["@cc/tokens"],
   "files": [
     {
       "path": "registry/default/ui/input.tsx",

@@ -10,7 +10,7 @@
     "@tiptap/suggestion",
     "cn"
   ],
-  "registryDependencies": ["@cc/style", "@cc/popover", "@cc/text-editor"],
+  "registryDependencies": ["@cc/tokens", "@cc/popover", "@cc/text-editor"],
   "files": [
     {
       "path": "registry/default/ui/text-editor-mentions.tsx",
