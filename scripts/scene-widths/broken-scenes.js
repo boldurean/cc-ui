@@ -66,11 +66,33 @@ export const brokenScenes = () => {
     return sticksOut(box, edge) ? 'sticks out of its card' : undefined;
   };
 
-  const faultsIn = (root, stage) =>
-    [...wordsIn(root), ...controlsIn(root)].flatMap((part) => {
+  const reachesPast = (box, edge) =>
+    Math.max(
+      edge.left - box.left,
+      box.right - edge.right,
+      edge.top - box.top,
+      box.bottom - edge.bottom
+    ) > 0.5;
+  const cutAvatarsIn = (root) =>
+    [...root.querySelectorAll('[data-slot=avatar]')]
+      .filter((avatar) => {
+        const around = upTo(avatar.parentElement, root);
+        const box = avatar.getBoundingClientRect();
+        return (
+          box.width > 0 &&
+          !around.some(scrolls) &&
+          around.some((one) => clips(one) && reachesPast(box, one.getBoundingClientRect()))
+        );
+      })
+      .map((avatar) => `the avatar "${avatar.textContent.trim()}" is cut off`);
+
+  const faultsIn = (root, stage) => [
+    ...[...wordsIn(root), ...controlsIn(root)].flatMap((part) => {
       const fault = faultOf(part, root, stage);
       return fault ? [`"${part.name.trim().replace(/\s+/g, ' ').slice(0, 32)}" ${fault}`] : [];
-    });
+    }),
+    ...cutAvatarsIn(root),
+  ];
 
   const faultsInWindow = (frame) => {
     const inside = frame.contentDocument;

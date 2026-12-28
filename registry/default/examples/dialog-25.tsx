@@ -76,7 +76,7 @@ const Owner = ({ handover: { owner }, onChange }: PartProps) => (
   <Field>
     <FieldLabel>New owner</FieldLabel>
     <Select onValueChange={(next) => onChange({ owner: next ?? owner })} value={owner}>
-      <SelectTrigger className="ps-1.5">
+      <SelectTrigger>
         <SelectValue>{(id: PersonId) => <Person id={id} />}</SelectValue>
       </SelectTrigger>
       <SelectPopup>
