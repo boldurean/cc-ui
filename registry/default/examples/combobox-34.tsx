@@ -161,6 +161,7 @@ const UntilField = ({ day, onChange }: UntilFieldProps) => {
         </PopoverTrigger>
         <PopoverPopup align="start" className="w-(--anchor-width) min-w-64">
           <Calendar
+            autoFocus
             className="w-full [--cell-size:--spacing(8.5)]"
             classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}
             defaultMonth={day}

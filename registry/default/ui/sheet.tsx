@@ -9,6 +9,8 @@ import { cn } from 'cn';
 import { Button } from '@/registry/default/ui/button';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
 
+export const SheetCreateHandle: typeof SheetPrimitive.createHandle = SheetPrimitive.createHandle;
+
 export const Sheet: typeof SheetPrimitive.Root = SheetPrimitive.Root;
 
 export const SheetPortal: typeof SheetPrimitive.Portal = SheetPrimitive.Portal;

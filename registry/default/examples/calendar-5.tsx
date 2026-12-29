@@ -31,7 +31,7 @@ function CalendarDropdown(props: DropdownProps) {
 
   return (
     <Select items={items} onValueChange={handleValueChange} value={value?.toString()}>
-      <SelectTrigger aria-label={ariaLabel} className="min-w-none">
+      <SelectTrigger aria-label={ariaLabel} className="min-w-0">
         <SelectValue />
       </SelectTrigger>
       <SelectPopup>

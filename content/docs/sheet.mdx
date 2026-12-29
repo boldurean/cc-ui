@@ -61,6 +61,13 @@ A close button sits in the top-right corner by default. The page behind dims, an
   `SheetClose` in the footer. Touch screen readers need a button inside the popup to leave it.
 </Callout>
 
+**Start at the top when people only read.** In a sheet with details the first button is often the one in the footer, such as Remove. Put the focus on the sheet itself, so a quick Enter removes nothing.
+
+<Callout tone="developer">
+  Give `SheetPopup` one ref, as `ref` and as `initialFocus`. When people remove the thing a sheet
+  shows, its trigger goes too. Then give `finalFocus` a function that returns the next one.
+</Callout>
+
 **Scroll the content, not the sheet.** The panel scrolls while the header and the footer stay in place, and a soft fade at the edge shows there is more.
 
 ### Specifications
@@ -179,6 +186,10 @@ The root renders nothing. The trigger is a `<button>` in place, and the popup go
 
 The root. It renders nothing and holds the open state. It is the Base UI `Dialog.Root`, so it takes the same props as [Dialog](/docs/dialog): `open`, `defaultOpen`, `onOpenChange`, `onOpenChangeComplete`, `modal`, `disablePointerDismissal`, `actionsRef`, `handle`, `triggerId` and `defaultTriggerId`.
 
+### SheetCreateHandle
+
+`Dialog.createHandle` from Base UI. Call it once to get a handle, then pass the handle to the sheet and to triggers anywhere in the tree, such as one in each [row of a table](/docs/data-table#open-a-row).
+
 ### SheetTrigger
 
 The button that opens the sheet. Renders the Base UI `Dialog.Trigger` on a `<button>`. It takes `render`, `nativeButton`, `handle` and `payload`, as `DialogTrigger` does.
@@ -227,7 +238,8 @@ The sheet itself. Renders the portal, the backdrop, the viewport, the Base UI `D
     {
       name: 'finalFocus',
       type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
-      description: 'Where focus goes on close. By default, the trigger.',
+      description:
+        'Where focus goes on close. By default the trigger, or what had the focus before. A function returns the element, true for the default, or false to leave the focus alone.',
     },
     {
       name: 'className',
@@ -366,6 +378,13 @@ The parts `SheetPopup` renders for you. Use them only to build a popup of your o
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '29 December 2026',
+      description:
+        'New: SheetCreateHandle, for one sheet that many rows open. And where the focus starts in a sheet that people only read.',
+      pr: 102,
+      notify: true,
+    },
     {
       name: '15 December 2026',
       description: 'Twelve scenes from real work, built only from our own components.',

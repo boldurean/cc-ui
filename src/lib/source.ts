@@ -17,9 +17,14 @@ export const source = loader({
   pageTree: { sort: { by: 'name' } },
 });
 
-const scenesLine = (slugs: readonly string[]) => {
+const sceneDepth = 3;
+const scenesLine = async (slugs: readonly string[]) => {
   const scenes = source.getPage(['scenes', ...slugs]);
-  return scenes ? `\nScenes: ${absoluteUrl(scenes.url)}.md` : '';
+  if (!scenes) return '';
+  const { toc } = await scenes.data.load();
+  const titles = toc.filter(({ depth }) => depth === sceneDepth).map(({ title }) => title);
+  const names = await Promise.all(titles.map((title) => renderToMarkdown(title)));
+  return `\nScenes: ${absoluteUrl(scenes.url)}.md (${names.map((name) => name.trim()).join(', ')})`;
 };
 
 const agentMarkdown = (text: string) => withoutHeadingIds(absoluteLinks(text, site.url));
@@ -33,11 +38,12 @@ const markdownOf = async ({ data }: Page) => {
 };
 
 export const docsLlms = llms(source, {
+  renderUrl: ({ url }) => absoluteUrl(url),
   renderPage: async (page) => `# ${page.data.title}
 
 ${page.data.description ?? ''}
 
-Page: ${absoluteUrl(page.url)}${scenesLine(page.slugs)}
+Page: ${absoluteUrl(page.url)}${await scenesLine(page.slugs)}
 
 ${agentMarkdown(await markdownOf(page))}`,
 });

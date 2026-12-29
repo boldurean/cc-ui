@@ -44,7 +44,7 @@ export function Group14() {
       <Group aria-label="Payment">
         <Group aria-label="Amount input">
           <Select defaultValue={currencies[0]} itemToStringValue={(currency) => currency.value}>
-            <SelectTrigger aria-label="Currency" className="w-fit min-w-none">
+            <SelectTrigger aria-label="Currency" className="w-fit min-w-0">
               <SelectValue>{(currency: Currency) => currency.value}</SelectValue>
             </SelectTrigger>
             <SelectPopup className="min-w-48">

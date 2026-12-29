@@ -118,6 +118,7 @@ const OpeningDayField = () => {
         </PopoverTrigger>
         <PopoverPopup align="start">
           <Calendar
+            autoFocus
             defaultMonth={day}
             disabled={{ before: today }}
             mode="single"

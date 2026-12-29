@@ -384,7 +384,8 @@ The dialog itself. Renders the portal, the backdrop, the viewport, the Base UI `
     {
       name: 'finalFocus',
       type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
-      description: 'Where focus goes on close. By default, the trigger.',
+      description:
+        'Where focus goes on close. By default the trigger, or what had the focus before. A function returns the element, true for the default, or false to leave the focus alone.',
     },
     {
       name: 'className',

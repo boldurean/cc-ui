@@ -61,6 +61,7 @@ const CalendarPopover = ({ anchor, date, near, onPick }: PickerProps) => {
       </PopoverTrigger>
       <PopoverPopup align="start" anchor={anchor} className="w-(--anchor-width) min-w-64">
         <Calendar
+          autoFocus
           className="w-full [--cell-size:--spacing(8.5)]"
           classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}
           defaultMonth={date ?? near.at(-1) ?? today}

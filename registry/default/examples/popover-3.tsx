@@ -64,7 +64,7 @@ export function Popover3() {
       </PopoverTrigger>
       <Popover handle={popoverHandle}>
         {({ payload: Payload }) => (
-          <PopoverPopup className="min-w-none">{Payload !== undefined && <Payload />}</PopoverPopup>
+          <PopoverPopup className="min-w-0">{Payload !== undefined && <Payload />}</PopoverPopup>
         )}
       </Popover>
     </div>

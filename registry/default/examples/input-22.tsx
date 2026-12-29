@@ -65,6 +65,7 @@ const DateField = () => {
             </PopoverTrigger>
             <PopoverPopup align="end">
               <Calendar
+                autoFocus
                 defaultMonth={day}
                 disabled={[{ before: tomorrow }, isWeekend]}
                 mode="single"

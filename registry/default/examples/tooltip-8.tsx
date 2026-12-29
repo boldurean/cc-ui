@@ -1,6 +1,6 @@
 'use client';
 
-import { DownloadIcon, PrinterIcon, ZoomInIcon, ZoomOutIcon } from 'lucide-react';
+import { RotateCcwIcon, ZoomInIcon, ZoomOutIcon } from 'lucide-react';
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { FramePanel } from '@/registry/default/ui/frame';
@@ -13,7 +13,7 @@ import {
   TooltipTrigger,
 } from '@/registry/default/ui/tooltip';
 
-const limits = { step: 20, min: 40, max: 140 };
+const limits = { step: 20, min: 40, max: 140, start: 80 };
 const keySteps: Record<string, number | undefined> = {
   '+': limits.step,
   '=': limits.step,
@@ -79,7 +79,7 @@ const KeyHint = ({ children }: { children: ReactNode }) => (
 );
 
 export function Tooltip8() {
-  const [zoom, setZoom] = useState(80);
+  const [zoom, setZoom] = useState(limits.start);
   const zoomBy = (step: number) =>
     setZoom((current) => Math.min(limits.max, Math.max(limits.min, current + step)));
 
@@ -115,11 +115,12 @@ export function Tooltip8() {
             <ZoomInIcon aria-hidden="true" />
           </Tool>
           <ToolbarSeparator className="mx-1" />
-          <Tool label="Print">
-            <PrinterIcon aria-hidden="true" />
-          </Tool>
-          <Tool label="Download">
-            <DownloadIcon aria-hidden="true" />
+          <Tool
+            disabled={zoom === limits.start}
+            label="Reset zoom"
+            onClick={() => setZoom(limits.start)}
+          >
+            <RotateCcwIcon aria-hidden="true" />
           </Tool>
         </Toolbar>
       </TooltipProvider>

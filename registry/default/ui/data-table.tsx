@@ -72,6 +72,13 @@ export type DataTableToolsProps = React.ComponentProps<'div'> & {
   picked?: ReactNode;
 };
 
+const handsFocusTo = (selector: string) => (part: HTMLElement | null) => () => {
+  if (!part?.contains(document.activeElement)) return;
+  part.closest('[data-slot=frame]')?.querySelector<HTMLElement>(selector)?.focus();
+};
+const toFirstBox = handsFocusTo('[data-slot=frame-panel] [role=checkbox]:not([data-disabled])');
+const toFirstFilter = handsFocusTo('[data-slot=data-table-filter] button');
+
 export function DataTableTools({
   picked,
   className,
@@ -88,7 +95,13 @@ export function DataTableTools({
       data-slot="data-table-tools"
       {...props}
     >
-      {hasPicked ? picked : children}
+      {hasPicked ? (
+        <div className="contents" ref={toFirstBox}>
+          {picked}
+        </div>
+      ) : (
+        children
+      )}
     </FrameHeader>
   );
 }
@@ -236,7 +249,13 @@ export function DataTableReset({
   };
 
   return (
-    <Button data-slot="data-table-reset" onClick={reset} variant="ghost" {...props}>
+    <Button
+      data-slot="data-table-reset"
+      onClick={reset}
+      ref={toFirstFilter}
+      variant="ghost"
+      {...props}
+    >
       {children}
     </Button>
   );
@@ -305,11 +324,7 @@ export function DataTableUnpick({ children = 'Clear', ...props }: ButtonProps): 
   return (
     <Button
       data-slot="data-table-unpick"
-      onClick={({ currentTarget }) => {
-        const frame = currentTarget.closest('[data-slot=frame]');
-        frame?.querySelector<HTMLElement>('th [role=checkbox]')?.focus();
-        table.resetRowSelection(true);
-      }}
+      onClick={() => table.resetRowSelection(true)}
       variant="ghost"
       {...props}
     >

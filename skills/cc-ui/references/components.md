@@ -529,7 +529,7 @@ A sheet slides a full-height panel over the side of the page, for details or a t
 
 - Docs: https://cc-ui.dev/docs/sheet.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/sheet.json`
-- Import: `import { Sheet, SheetPortal, SheetTrigger, SheetClose, SheetBackdrop, SheetViewport, SheetPopup, SheetHeader, SheetFooter, SheetTitle, SheetDescription, SheetPanel, SheetPrimitive, SheetOverlay, SheetContent } from '@/components/ui/sheet'`
+- Import: `import { SheetCreateHandle, Sheet, SheetPortal, SheetTrigger, SheetClose, SheetBackdrop, SheetViewport, SheetPopup, SheetHeader, SheetFooter, SheetTitle, SheetDescription, SheetPanel, SheetPrimitive, SheetOverlay, SheetContent } from '@/components/ui/sheet'`
 
 ## Sidebar
 

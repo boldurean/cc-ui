@@ -203,6 +203,7 @@ const DayButton = ({ name, value, disabled, onChange }: DayButtonProps) => {
       </PopoverTrigger>
       <PopoverPopup align="start">
         <Calendar
+          autoFocus
           defaultMonth={value ?? today}
           disabled={disabled}
           mode="single"

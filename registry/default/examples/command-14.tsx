@@ -187,6 +187,7 @@ const DayCalendar = ({ anchor, day, open, onOpenChange, onPick }: DayCalendarPro
     <Popover onOpenChange={onOpenChange} open={open}>
       <PopoverPopup align="end" anchor={anchor} aria-label="Pick another day">
         <Calendar
+          autoFocus
           defaultMonth={day.date}
           disabled={closed}
           mode="single"

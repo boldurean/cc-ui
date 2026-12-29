@@ -15,7 +15,8 @@ CC UI is a set of React components built on Base UI and Tailwind CSS 4, shared a
 - `references/foundations.md`: the guideline pages every component follows.
 - `references/hooks.md`: hooks for everyday work, such as copying, picking from a list and knowing the width of the screen.
 - `https://cc-ui.dev/docs/<name>.md`: the full page of a component in Markdown, with its guidelines, every prop, its parts and runnable examples. Read it before writing code with a component you have not used yet.
-- `https://cc-ui.dev/llms.txt` lists every page, `https://cc-ui.dev/llms-full.txt` holds all of them.
+- `https://cc-ui.dev/docs/scenes/<name>.md`: the component in pieces of real screens, such as rows people pick or a server that says no. Look there when the component page has no example close to your task. The top of the component page names its scenes.
+- `https://cc-ui.dev/llms.txt` lists the pages, `https://cc-ui.dev/llms-full.txt` holds all of them.
 - With the shadcn MCP server connected and `@cc` registered (`npx shadcn@latest registry add '@cc=https://cc-ui.dev/r/{name}.json'`), search, view and add CC UI components through it. Setup: https://cc-ui.dev/docs/agents.md
 
 Never invent a prop, a part or a variant. If the docs page does not show it, it does not exist.
@@ -49,7 +50,7 @@ To update a component, add it again. `--dry-run` names the files that would chan
 ## Write the code
 
 1. Find the component in `references/components.md`. Prefer a CC UI component, or several composed, over custom markup. When two could do the job, https://cc-ui.dev/docs/which-component.md says which one fits.
-2. Read its docs page for the props and an example close to the task.
+2. Read its docs page for the props and an example close to the task. The pages are long, so read one up to `## Examples`, then list its `###` headings and open only the example you need.
 3. Import from `@/components/ui/<name>`, using the names the index lists.
 4. Check the result against the rules and the checklist below.
 
@@ -65,7 +66,7 @@ To update a component, add it again. `--dry-run` names the files that would chan
 
 ### Forms
 
-- A few fields with simple rules need only `Form`. With rows, fields that depend on each other or changes to save, take TanStack Form and follow https://cc-ui.dev/docs/forms.md.
+- A few fields with simple rules need only `Form`. With rows, fields that depend on each other, a date picker, a file, an answer of the server or changes to save, take TanStack Form and follow https://cc-ui.dev/docs/forms.md.
 - Join the library to our fields in one small `FormField`, with the label, the hint and the errors around a control. The control takes `value={field.state.value}` and `onValueChange={field.handleChange}`. Leave out `handleBlur`, it takes the answer of the server away.
 - Keep all rules in one Zod schema, each with its own message, and check with `revalidateLogic()`: when people send, then while they fix it. Never copy values into `useState`.
 - Frame it with a plain `<form noValidate>`. After `await form.handleSubmit()` call `focusFirstError(form)` from `@/components/ui/form`. The button takes `type="submit"`, `loading` and `focusableWhenDisabled`.
@@ -114,7 +115,7 @@ To update a component, add it again. `--dry-run` names the files that would chan
 
 ### Accessibility
 
-- Name every icon-only control with `aria-label`, and give it a tooltip with the same words.
+- Name every icon-only control with `aria-label`. Give it a tooltip with the same words too, unless everyone knows the icon, such as a cross that closes.
 - Put a visible label on every field. Keep the name people hear the same as the words they see.
 - Keep the order on screen and in the code the same. Let Enter send a form. Move focus only when people do. Give every page its own title.
 

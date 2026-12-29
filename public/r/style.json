@@ -100,6 +100,14 @@
       "--sidebar-primary-foreground": "var(--primary-foreground)",
       "--sidebar-ring": "var(--ring)",
       "--sidebar-border": "color-mix(in srgb, var(--color-white) 5%, transparent)"
+    },
+    "@layer base": {
+      "body": {
+        "background-color": "var(--color-background)",
+        "color": "var(--color-foreground)",
+        "-webkit-font-smoothing": "antialiased",
+        "-moz-osx-font-smoothing": "grayscale"
+      }
     }
   },
   "type": "registry:style"

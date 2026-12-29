@@ -41,6 +41,9 @@ const sample = `
   ::after {
     border-color: var(--color-border);
   }
+  body {
+    background-color: var(--color-background);
+  }
 }
 
 @keyframes skeleton {
@@ -96,6 +99,13 @@ describe('the look people ask for by name', () => {
       '--loader': 'var(--color-cobalt-800)',
     });
     expect(css['.dark']?.['--primary']).toBe('var(--color-gray-50)');
+  });
+
+  it('paints the page itself, and no component does', () => {
+    expect(css['@layer base']).toEqual({
+      body: { 'background-color': 'var(--color-background)' },
+    });
+    expect(tokenFields(sample).css['@layer base']).not.toHaveProperty('body');
   });
 
   it('brings our grays and fonts', () => {

@@ -57,6 +57,7 @@ const DuePicker = ({ order: { id, due }, onMove }: OrderProps) => {
       </PopoverTrigger>
       <PopoverPopup align="start" className="w-64">
         <Calendar
+          autoFocus
           className="w-full [--cell-size:--spacing(8)]"
           classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}
           defaultMonth={due}

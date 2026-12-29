@@ -192,6 +192,32 @@ const lists = {
           .then(() => count(rows, 5)),
     };
   },
+  'data-table-2': ({ button, goes, hasFocus, keys, page, shows }) => {
+    const boxForAll = page.getByRole('checkbox', { name: 'All rows on this page' });
+    return {
+      'an action on picked rows leaves the focus on the box for all rows': () =>
+        button('Move to Cork')
+          .focus()
+          .then(() => keys('Enter'))
+          .then(() => goes(button('Move to Cork')))
+          .then(() => hasFocus(boxForAll)),
+      'Space on it picks them all': () => keys('Space').then(() => shows(button('Clear'))),
+      'Clear leaves the focus there too': () =>
+        button('Clear')
+          .focus()
+          .then(() => keys('Enter'))
+          .then(() => goes(button('Clear')))
+          .then(() => hasFocus(boxForAll)),
+    };
+  },
+  'data-table-5': ({ button, goes, hasFocus, keys, page }) => ({
+    'Clear filters leaves the focus on the first filter': () =>
+      button('Clear filters')
+        .focus()
+        .then(() => keys('Enter'))
+        .then(() => goes(button('Clear filters')))
+        .then(() => hasFocus(page.locator('[data-slot=data-table-filter] button').first())),
+  }),
 };
 
 const choices = {
@@ -324,7 +350,7 @@ const fields = {
           .then(() => hasValue(input, '14:00')),
     };
   },
-  'date-picker-1': ({ button, goes, hasWords, page, shows }) => {
+  'date-picker-1': ({ button, goes, hasFocus, hasWords, keys, page, shows }) => {
     const trigger = page.locator('#delivery-day');
     const month = page.getByRole('grid');
     return {
@@ -334,6 +360,13 @@ const fields = {
           .click()
           .then(() => hasWords(trigger, '24 December 2026')),
       'the month is gone': () => goes(month),
+      'opened with a key, the focus is on the chosen day': () =>
+        trigger
+          .focus()
+          .then(() => keys('Enter'))
+          .then(() => hasFocus(button(/December 24th/))),
+      'the arrows and Enter pick the day before': () =>
+        keys('ArrowLeft', 'Enter').then(() => hasWords(trigger, '23 December 2026')),
     };
   },
   'slider-1': ({ hasValue, keys, page }) => {
@@ -507,10 +540,14 @@ const thereAndBack =
   });
 
 const site = {
-  '/docs': ({ goes, keys, page, shows, type }) => {
+  '/docs': ({ goes, hasFocus, holdsFocus, keys, page, shows, type }) => {
+    const pastTheMenu = page.getByRole('link', { name: 'Skip to the page' });
     const search = page.getByRole('dialog');
     const menu = page.locator('[data-slot=sidebar] [data-slot=sidebar-menu]').first();
     return {
+      'the first Tab offers a way past the menu': () =>
+        keys('Tab').then(() => hasFocus(pastTheMenu)),
+      'Enter takes it': () => keys('Enter', 'Tab').then(() => holdsFocus(page.locator('main'))),
       'the search opens with a shortcut': () =>
         keys('ControlOrMeta+k').then(() => shows(search.getByRole('combobox'))),
       'it knows the names other libraries use': () =>

@@ -81,7 +81,7 @@ npx shadcn@latest add @cc/motion
 
 ## Add the fonts
 
-CC UI sets text in Inter Tight and code in JetBrains Mono. Add both once, after you give CC UI [its short name](#add-to-an-app-you-have):
+CC UI sets text in Inter Tight and code in JetBrains Mono. Add both once, after you give CC UI [its short name](#give-cc-ui-its-short-name):
 
 ```bash title="Terminal"
 npx shadcn@latest add @cc/fonts
@@ -99,7 +99,17 @@ Menus, dialogs, popovers and toasts render at the end of `body`, outside your ap
 - **Popups stay on top.** Wrap your app in an element with `isolation: isolate`. A `z-index` inside your app can then never cover a popup.
 - **Backdrops cover the whole screen on iPhone.** From iOS 26, Safari shows the page under its toolbars. Set `position: relative` on `body`, so a dialog backdrop still covers the screen after people scroll.
 
-```tsx title="layout.tsx"
+In a Vite app both go into `index.html`:
+
+```html title="index.html"
+<body class="relative">
+  <div id="root" class="isolate"></div>
+</body>
+```
+
+In Next.js they go into the layout:
+
+```tsx title="app/layout.tsx"
 <body className="relative">
   <div className="isolate">{children}</div>
 </body>
@@ -107,7 +117,7 @@ Menus, dialogs, popovers and toasts render at the end of `body`, outside your ap
 
 ## Turn on dark mode
 
-The dark theme applies under a `dark` class, usually on `html`. Add the class when the system is set to dark, or when people pick dark in your app. [Theming](/docs/theming) says how to set it before the page paints.
+The dark theme applies under a `dark` class, usually on `html`. Add the class when the system is set to dark, or when people pick dark in your app. [Theming](/docs/theming#set-dark-before-the-page-paints) has the lines that set it before the page paints.
 
 ## Check it works
 
@@ -145,6 +155,13 @@ To see everything that is behind, run `npx shadcn@latest add @cc/ui --dry-run`. 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '29 December 2026',
+      description:
+        'The theme paints the page itself now. Before, a dark page kept the gray of the browser. If your app has the theme already, add @cc/style again, or put the classes bg-background, text-foreground and antialiased on body.',
+      pr: 102,
+      notify: true,
+    },
     {
       name: '28 December 2026',
       description:

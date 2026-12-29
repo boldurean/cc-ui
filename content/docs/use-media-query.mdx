@@ -31,7 +31,9 @@ On a laptop this opens a dialog, on a phone a drawer.
 
 ## Usage
 
-<Snippet name="use-media-query-usage" title="window.tsx" highlight={[6]} />
+One window for the whole app: a [dialog](/docs/dialog) in the middle of a wide screen, a [drawer](/docs/drawer) from the bottom of a phone. The parts of one do not work inside the other, so each brings its own.
+
+<Snippet name="use-media-query-usage" title="window.tsx" highlight={[26, 28]} />
 
 ## API reference
 
@@ -86,6 +88,13 @@ The short way to write `useMediaQuery('max-md')`.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '29 December 2026',
+      description:
+        'The window in the example works on every screen now. The old one broke on a laptop, or stayed a dialog on a phone.',
+      pr: 102,
+      notify: true,
+    },
     {
       name: '28 December 2026',
       description:

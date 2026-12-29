@@ -141,7 +141,7 @@ People open a data table to find a few rows among many, and then do something wi
 
 **Picked rows stay picked.** They survive sorting, search and a change of page. Shift and a click pick everything in between.
 
-**The tools make way.** While rows are picked, the count and the actions stand in place of the search. Clear brings it back, and the focus goes to the box that picks all rows.
+**The tools make way.** While rows are picked, the count and the actions stand in place of the search. When none is picked any more, the search comes back, and the focus goes to the box that picks all rows.
 
 **The next page keeps the height.** While it loads, gray lines stand in place of the rows, and the buttons stay under the pointer.
 
@@ -320,7 +320,15 @@ The bar above the rows.
 
 ### DataTableSearch
 
-A field that looks through every column.
+A field that looks through every column with text or numbers. It reads the value of a column, not the words in its cell. A column of `Date` values is left out, so give it the written date and sort by the real one:
+
+```tsx title="columns.tsx"
+column.accessor(({ warranty }) => inMonths.format(warranty), {
+  id: 'warranty',
+  header: 'Warranty ends',
+  sortFn: (a, b) => Number(a.original.warranty) - Number(b.original.warranty),
+});
+```
 
 <PropsTable
   rows={[
@@ -377,7 +385,8 @@ The table itself.
     {
       name: 'rowProps',
       type: '(record: Row) => TrProps',
-      description: 'More for the row itself, such as a class.',
+      description:
+        'More for the row itself, such as a class. A row takes no keyboard, so what opens it is a button in a cell.',
     },
     {
       name: 'render',
@@ -390,7 +399,24 @@ The table itself.
 
 ### DataTableCards
 
-The same rows as a list, for a narrow place. Its child is a function that draws one row.
+The same rows as a list, for a narrow place. A list has no column names, so there is nothing to sort by and no box that picks. Where people need them, put a [select](/docs/select) for the order into the tools, which calls `table.setSorting`, and a [checkbox](/docs/checkbox) into each row.
+
+<PropsTable
+  rows={[
+    { name: 'aria-label', type: 'string', description: 'Needed. What the list holds.' },
+    {
+      name: 'children',
+      type: '(record: Row) => ReactNode',
+      description:
+        'Needed. Draws one row. Name the type of your row, as in ({ code }: Laptop) => code.',
+    },
+    {
+      name: 'empty',
+      type: 'ReactNode',
+      description: 'Stands there when no row fits. Without it the list is a blank panel.',
+    },
+  ]}
+/>
 
 ### DataTableLoading
 
@@ -410,7 +436,8 @@ How many rows there are.
     {
       name: 'children',
       type: '(count: CountWords) => ReactNode',
-      description: 'Your own words, for another language.',
+      description:
+        'Your own words, for another language. It gets from and to for the rows on this page, found for what the filters left, total for all rows, and noun.',
     },
   ]}
 />
@@ -421,7 +448,9 @@ The page people are on, with a button for each direction.
 
 ### DataTablePicked, DataTableUnpick, DataTableReset
 
-How many rows are picked, a button that unpicks them, and a button that takes every filter away.
+- **`DataTablePicked`** says how many rows are picked. Its child is a function that takes the count, such as `{(count) => <>{count} picked</>}`.
+- **`DataTableUnpick`** unpicks them all. Your own action does the same with `table.resetRowSelection(true)`. Either way the bar goes, and the focus moves to the box that picks all rows.
+- **`DataTableReset`** empties the search and takes every filter away. It is there only while one of them is on, and gives its focus to the first filter.
 
 ### pickColumn and openColumn
 
@@ -440,6 +469,10 @@ Classes for `DataTableRows`. The first column stays while the others scroll side
 ### Open a row
 
 <Example name="data-table-3" />
+
+Details that need more room stand beside the list, in a [sheet](/docs/sheet). Make one handle, and give each row a trigger with its record. One sheet serves all rows, and the focus goes back to the row people came from.
+
+<Snippet name="data-table-sheet" title="laptops.tsx" highlight={[16, 24, 25, 43, 44]} />
 
 ### Pages from a server
 
@@ -469,6 +502,13 @@ Classes for `DataTableRows`. The first column stays while the others scroll side
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '29 December 2026',
+      description:
+        'An action on picked rows no longer loses the focus, and neither does Clear filters. New: details in a sheet beside the list, and what the search reads.',
+      pr: 102,
+      notify: true,
+    },
     {
       name: '21 December 2026',
       description:
