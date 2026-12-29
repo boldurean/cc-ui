@@ -1,5 +1,6 @@
 {
   "title": "CC UI",
+  "description": "React components to copy into an app, each with the guidelines for using it well. Most components also have a page of scenes, pieces of real screens that are ready to copy, such as https://cc-ui.dev/docs/scenes/data-table.md. The top of a component page links to its scenes and names them.",
   "pages": [
     "index",
     "installation",
