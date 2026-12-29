@@ -8,9 +8,10 @@ const boxOf = (): Box => ({
   scrollTop: 0,
   getBoundingClientRect: () => ({ bottom: 800, top: 100 }),
 });
-const linkAt = (top: number, box: Box | null) =>
+const linkAt = (top: number, box: Box | null, href = '/docs/tooltip') =>
   ({
     closest: () => box,
+    getAttribute: () => href,
     getBoundingClientRect: () => ({ bottom: top + 32, top }),
   }) as unknown as Element;
 
@@ -28,6 +29,17 @@ describe('showInMenu', () => {
     const box = boxOf();
     showInMenu(linkAt(top, box));
     expect(box.scrollTop).toBe(0);
+  });
+
+  it('shows a page once, so people who scroll the menu keep their place', () => {
+    const box = boxOf();
+    showInMenu(linkAt(1600, box));
+    Object.assign(box, { scrollTop: 300 });
+    showInMenu(linkAt(1600, box));
+    expect(box.scrollTop).toBe(300);
+
+    showInMenu(linkAt(1600, box, '/docs/tree'));
+    expect(box.scrollTop).toBe(1450);
   });
 
   it('does nothing without a menu, such as on a phone', () => {

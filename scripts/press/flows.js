@@ -1,3 +1,5 @@
+import { setTimeout as wait } from 'node:timers/promises';
+
 const pdf = { name: 'plan.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') };
 const zip = { name: 'logs.zip', mimeType: 'application/zip', buffer: Buffer.from('zip') };
 
@@ -481,6 +483,8 @@ const forms = {
   }),
 };
 
+const slowly = (route) => wait(800).then(() => route.continue());
+
 const title = (page, name) => page.getByRole('heading', { exact: true, level: 1, name });
 
 const thereAndBack =
@@ -537,7 +541,7 @@ const site = {
         piece('accordion')
           .getByRole('button', { name: 'Who to call first' })
           .click()
-          .then(() => shows(piece('accordion').getByRole('region'))),
+          .then(() => shows(piece('accordion').getByRole('region', { name: 'Who to call first' }))),
       'a name leads to the guide': () =>
         piece('tabs')
           .scrollIntoViewIfNeeded()
@@ -545,6 +549,26 @@ const site = {
           .then(() => piece('tabs').getByRole('link', { name: 'Tabs' }).click())
           .then(() => shows(title(page, 'Tabs'))),
       'the way back leads to the same place': () => page.goBack().then(() => isInView('#tabs')),
+    };
+  },
+  '/docs/forms': ({ button, comesAlive, goes, isOff, keys, page, shows, words }) => {
+    const send = button('Send report');
+    return {
+      'a button is off until the page is alive': () =>
+        page
+          .route(/\/assets\/.*\.js$/, slowly)
+          .then(() => page.reload({ waitUntil: 'commit' }))
+          .then(() => isOff(send)),
+      'the loader says why': () => shows(words('Adding interactions to the components')),
+      'Enter on it does not send the form and load the page again': () =>
+        send
+          .focus()
+          .then(() => keys('Enter'))
+          .then(comesAlive)
+          .then(() => page.waitForFunction(() => location.search === '')),
+      'it works once the page is alive': () =>
+        send.click().then(() => shows(page.locator('[data-slot=field-error]').first())),
+      'the loader leaves': () => goes(words('Interactions added')),
     };
   },
   '/docs/select': thereAndBack('#installation'),

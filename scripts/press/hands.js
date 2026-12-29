@@ -43,6 +43,8 @@ export const handsOn = (page) => ({
       { selector: locator, value }
     ),
 
+  isOff: (locator) =>
+    untilTrue(page, locator, ({ element }) => getComputedStyle(element).pointerEvents === 'none'),
   hasFocus: (locator) =>
     untilTrue(page, locator, ({ element }) => element === document.activeElement),
   holdsFocus: (locator) =>

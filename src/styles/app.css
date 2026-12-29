@@ -16,6 +16,24 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
+:is(html:not([data-alive]), [data-box]:not([data-awake]))
+  :is(
+    button,
+    input,
+    select,
+    textarea,
+    [role='checkbox'],
+    [role='listbox'],
+    [role='radio'],
+    [role='slider'],
+    [role='switch'],
+    [role='tab'],
+    [role='tree']
+  ):not(a[href]) {
+  opacity: 0.64;
+  pointer-events: none;
+}
+
 :root {
   --canvas: var(--sidebar);
   --blueprint-top: #4c76f4;
@@ -51,7 +69,15 @@ html > body[data-scroll-locked] {
   }
 }
 
+@keyframes page-start-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @theme inline {
+  --animate-page-start-in: arrive 0.2s ease-out 0.2s both;
+  --animate-page-start-out: page-start-out 0.2s ease-in 1.5s both;
   --animate-glass-dot: glass-dot var(--dot-cycle, 2.5s) linear var(--dot-delay, 0s) infinite;
   --color-canvas: var(--canvas);
   --color-blueprint-top: var(--blueprint-top);
