@@ -42,19 +42,19 @@ const NoteFile = ({ note, onRemove }: { note: Note; onRemove: () => void }) => (
   </FileUploadList>
 );
 
-const NoteArea = () => (
+const NoteArea = ({ isBack }: { isBack: boolean }) => (
   <FileUploadArea variant="compact">
     <FileUploadPapers />
     <FileUploadHeader>
       <FileUploadTitle over="Let go to add">Drop the note here</FileUploadTitle>
       <FileUploadDescription>PDF or photo, up to 10 MB</FileUploadDescription>
     </FileUploadHeader>
-    <FileUploadTrigger autoFocus>Choose file</FileUploadTrigger>
+    <FileUploadTrigger autoFocus={isBack}>Choose file</FileUploadTrigger>
   </FileUploadArea>
 );
 
 export function FileUpload4() {
-  const [note, setNote] = useState<Note | undefined>(firstNote);
+  const [note, setNote] = useState<Note | null | undefined>(firstNote);
 
   return (
     <Field className="w-full max-w-md">
@@ -64,7 +64,11 @@ export function FileUpload4() {
         maxSize={10_000_000}
         onFilesAdd={([file]) => setNote(file ?? note)}
       >
-        {note ? <NoteFile note={note} onRemove={() => setNote(undefined)} /> : <NoteArea />}
+        {note ? (
+          <NoteFile note={note} onRemove={() => setNote(null)} />
+        ) : (
+          <NoteArea isBack={note === null} />
+        )}
       </FileUpload>
       <FieldDescription>The signed page is enough</FieldDescription>
     </Field>

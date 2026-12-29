@@ -20,7 +20,7 @@ export function Toast4() {
             },
           },
           description: 'It left the list of open orders.',
-          timeout: 1000000,
+          timeout: 0,
           title: 'PO-48213 archived',
           type: 'success',
         });

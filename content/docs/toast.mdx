@@ -68,8 +68,7 @@ A toast should feel like a nod: brief, out of the way, and gone without a press.
 **Give a toast with an action time to be used.** Someone on a keyboard or a screen reader needs F6 and Tab to reach Undo, and 5 seconds go fast. Keep a toast with an action on screen until people press it or dismiss the toast.
 
 <Callout tone="developer">
-  Pass a long `timeout` to `toastManager.add` for a toast with an action, as in the With action
-  example.
+  Pass `timeout: 0` to `toastManager.add` for a toast with an action, as in the With action example.
 </Callout>
 
 **Stack, and open on hover.** New toasts slide in front. Up to three show, each one behind 12 px higher and 10% smaller. Point at the stack, or move focus to it, and the toasts spread out so each one can be read.
@@ -362,7 +361,7 @@ The Base UI `Toast` namespace, for parts this file does not wrap.
 
 ### With action
 
-The toast stays until people press Undo or dismiss it with a swipe or Escape, because `timeout` is very long.
+The toast stays until people press Undo or dismiss it with a swipe or Escape, because `timeout` is 0.
 
 <Example name="toast-4" />
 
