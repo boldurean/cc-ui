@@ -91,6 +91,13 @@ const Person = ({ person, initials }: Laptop) => (
 
 const column = columnsFor<Laptop>();
 
+const dayColumn = (id: 'bought' | 'warranty', header: string) =>
+  column.accessor((laptop) => inMonths.format(laptop[id]), {
+    id,
+    header,
+    sortFn: (a, b) => Number(a.original[id]) - Number(b.original[id]),
+  });
+
 const columns = column.columns([
   column.accessor('code', {
     header: 'Laptop',
@@ -100,14 +107,8 @@ const columns = column.columns([
   column.accessor('person', { header: 'Person', cell: ({ row }) => <Person {...row.original} /> }),
   column.accessor('site', { header: 'Site' }),
   column.accessor('serial', { header: 'Serial number', enableSorting: false }),
-  column.accessor('bought', {
-    header: 'Bought',
-    cell: ({ getValue }) => inMonths.format(getValue()),
-  }),
-  column.accessor('warranty', {
-    header: 'Warranty ends',
-    cell: ({ getValue }) => inMonths.format(getValue()),
-  }),
+  dayColumn('bought', 'Bought'),
+  dayColumn('warranty', 'Warranty ends'),
 ]);
 
 export function DataTable17() {
