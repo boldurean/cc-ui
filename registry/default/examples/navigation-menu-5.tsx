@@ -1,6 +1,6 @@
 'use client';
 
-import { MenuIcon, SearchIcon } from 'lucide-react';
+import { MenuIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Button } from '@/registry/default/ui/button';
@@ -175,10 +175,7 @@ export function NavigationMenu5() {
       <div className="flex items-center gap-x-3 border-b px-5 py-3 @max-xl:gap-x-2 @max-xl:px-3">
         <p className="me-auto font-bold text-base @xl:me-2 @max-xl:ps-2">Equipment</p>
         <MainMenu />
-        <Button aria-label="Search" className="@xl:ms-auto" size="icon" variant="ghost">
-          <SearchIcon aria-hidden="true" />
-        </Button>
-        <Avatar className="[--avatar-size:--spacing(7)]">
+        <Avatar className="[--avatar-size:--spacing(7)] @xl:ms-auto">
           <AvatarFallback className="bg-cobalt-500/12 text-[.625rem] text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300">
             <span aria-hidden="true">VB</span>
             <span className="sr-only">Vasilii Boldurean</span>
