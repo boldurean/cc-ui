@@ -12,7 +12,7 @@ import {
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { all, Group, type GroupProps, Groups } from '@/components/docs/kit/groups';
-import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
+import { holdStill } from '@/components/docs/kit/hold-still';
 import { Sleeping, whenNear } from '@/components/docs/kit/sleeping';
 import { isExampleReady, toInstallCode, useExample } from '@/components/docs/kit/sources';
 import { textOf } from '@/components/docs/toc-groups';
@@ -29,7 +29,7 @@ import {
 } from '@/registry/default/ui/dialog';
 import { cn } from 'cn';
 
-const gridClass = 'grid grid-cols-1 gap-x-6 gap-y-8 @min-[56.5rem]:grid-cols-2';
+const gridClass = 'grid grid-cols-1 gap-x-6 gap-y-10 @min-[56.5rem]:grid-cols-2';
 
 export const Task = ({ children, ...words }: GroupProps) => (
   <Group {...words}>
@@ -84,19 +84,13 @@ const SceneCode = ({ name, title, about, code }: CodeProps) => (
   </Dialog>
 );
 
-const stageClass = 'min-w-0 flex-1 rounded-2xl border bg-background text-foreground';
-
 const Stage = ({ name }: { name: string }) => {
   const scene = useExample(name);
   if (!scene) return <p className="text-sm text-destructive-foreground">Unknown scene: {name}</p>;
 
   return (
     <div
-      className={cn(
-        stageClass,
-        'flex min-h-60 items-center justify-center p-4 max-sm:p-3',
-        sceneClass
-      )}
+      className="flex min-w-0 text-foreground *:data-[slot=preview]:flex *:data-[slot=preview]:w-full *:data-[slot=preview]:min-w-0"
       onKeyDownCapture={holdStill}
       onPointerDownCapture={holdStill}
     >
@@ -152,8 +146,7 @@ const OpenedWindow = ({ name, title, wide, presses, onPress }: WindowProps) => {
     <div
       ref={stage}
       className={cn(
-        stageClass,
-        'relative flex-none cursor-pointer overflow-hidden bg-canvas',
+        'relative cursor-pointer overflow-hidden rounded-2xl bg-canvas text-foreground',
         height
       )}
       onPointerDown={onPress}
@@ -188,10 +181,10 @@ const Card = ({ id, title, actions, stage }: CardProps) => (
   <article
     id={id}
     aria-labelledby={`${id}-name`}
-    className="flex min-w-0 flex-1 scroll-mt-6 flex-col gap-1.5"
+    className="flex min-w-0 scroll-mt-6 flex-col gap-1.5"
   >
     {stage}
-    <div className="flex items-center justify-between gap-4 ps-1">
+    <div className="flex items-center gap-1">
       <h3 id={`${id}-name`} className="min-w-0 text-sm font-medium text-foreground">
         {title}
       </h3>
