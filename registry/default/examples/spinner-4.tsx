@@ -34,7 +34,7 @@ const steps = {
 type Step = keyof typeof steps;
 
 const Veil = () => (
-  <div className="absolute inset-0 z-1 grid place-items-center rounded-(--card-corner) bg-background/72 transition-opacity duration-200 motion-reduce:transition-none starting:opacity-0">
+  <div className="absolute inset-0 z-1 grid place-items-center rounded-(--card-corner) bg-background/72 animate-arrive">
     <div className="flex flex-col items-center gap-0.5 rounded-xl border bg-popover px-4 py-5 text-sm shadow-lg/5">
       <Loader
         className="text-foreground **:data-[slot=loader-label]:font-semibold"

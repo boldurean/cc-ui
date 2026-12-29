@@ -8,6 +8,7 @@ import {
   useLocation,
 } from '@tanstack/react-router';
 import { SearchProvider, useFollowSystemTheme } from '@/components/docs/providers';
+import { holdPressScript } from '@/lib/asleep';
 import { missingFileScript } from '@/lib/new-build';
 import { getPreferences, systemThemeScript, themeClass } from '@/lib/preferences';
 import textFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
@@ -29,6 +30,7 @@ const RootComponent = () => {
     <html lang="en" className={cn(ground, themeClass(theme))} suppressHydrationWarning>
       <head>
         <ScriptOnce>{missingFileScript}</ScriptOnce>
+        <ScriptOnce>{holdPressScript}</ScriptOnce>
         {theme === 'system' ? <ScriptOnce>{systemThemeScript}</ScriptOnce> : null}
         <HeadContent />
       </head>

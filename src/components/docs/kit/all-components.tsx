@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { createElement, useState } from 'react';
 import { slugOf } from '@/components/docs/kit/choices';
 import { all, Group, Groups } from '@/components/docs/kit/groups';
-import { holdStill, sceneClass } from '@/components/docs/kit/hold-still';
+import { holdStill } from '@/components/docs/kit/hold-still';
 import { lastLook } from '@/components/docs/kit/last-visit';
 import { type Piece, pieceGroups, type Row } from '@/components/docs/kit/pieces';
 import { Sleeping } from '@/components/docs/kit/sleeping';
@@ -16,10 +16,7 @@ const Stage = ({ name }: { name: string }) => {
 
   return (
     <div
-      className={cn(
-        'flex min-h-24 items-center justify-center rounded-2xl border bg-background p-3 text-foreground',
-        sceneClass
-      )}
+      className="flex text-foreground *:data-[slot=preview]:flex *:data-[slot=preview]:w-full *:data-[slot=preview]:min-w-0"
       onKeyDownCapture={holdStill}
       onPointerDownCapture={holdStill}
     >
@@ -39,12 +36,12 @@ const PieceCard = ({ component, example, tip, atOnce }: PieceProps) => {
     <article
       id={slug}
       aria-labelledby={`${slug}-name`}
-      className="flex min-w-0 scroll-mt-6 flex-col gap-2"
+      className="flex min-w-0 scroll-mt-6 flex-col gap-3"
     >
       <Sleeping name={box} isReady={isShown && isExampleReady(example)}>
         <Stage name={example} />
       </Sleeping>
-      <div className="flex flex-wrap items-baseline gap-x-2 ps-1 text-sm leading-5">
+      <div className="flex flex-wrap items-baseline gap-x-2 text-sm leading-5">
         <h3 id={`${slug}-name`} className="font-semibold text-foreground">
           <Link
             className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
@@ -69,11 +66,11 @@ const hasNoNeighbor = (row: Row, index: number) =>
   row.some(({ wide }) => wide) || index === row.length - 1;
 
 const PieceRow = ({ row, atOnce }: { row: Row; atOnce: boolean }) => (
-  <div className={cn('grid grid-cols-1 gap-x-4 gap-y-6', twoColumns, threeColumns)}>
+  <div className={cn('grid grid-cols-1 gap-x-4 gap-y-10', twoColumns, threeColumns)}>
     {row.map(({ wide, pieces }, index) => (
       <div
         className={cn(
-          'flex min-w-0 flex-col gap-x-4 gap-y-6',
+          'flex min-w-0 flex-col gap-x-4 gap-y-10',
           wide && wholeRow,
           !wide && hasNoNeighbor(row, index) && inPairs
         )}
@@ -105,9 +102,11 @@ export const AllComponents = () => {
     >
       {pieceGroups.map(({ title, about, rows }, index) => (
         <Group about={about} key={title} title={title}>
-          {rows.map((row) => (
-            <PieceRow atOnce={index === 0} key={row.at(0)?.pieces.at(0)?.component} row={row} />
-          ))}
+          <div className="flex flex-col gap-10">
+            {rows.map((row) => (
+              <PieceRow atOnce={index === 0} key={row.at(0)?.pieces.at(0)?.component} row={row} />
+            ))}
+          </div>
         </Group>
       ))}
     </Groups>

@@ -98,7 +98,7 @@ export const Button = ({
         size="compact"
         aria-hidden="true"
         data-slot="button-loading-indicator"
-        className="pointer-events-none absolute transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] starting:opacity-0 motion-safe:starting:-translate-y-2"
+        className="pointer-events-none absolute animate-arrive motion-safe:[--arrive-from:translateY(-0.5rem)]"
       />
     ) : null}
   </EngineButton>

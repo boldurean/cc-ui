@@ -4,7 +4,7 @@ type Look = { height: number; inView: boolean };
 
 const looks = new Map<string, Look>();
 
-export const lastLook = (box = '') => looks.get(box);
+export const lastLook = (box: string) => looks.get(box);
 
 const lookOf = (box: HTMLElement): Look => {
   const { bottom, height, top } = box.getBoundingClientRect();
@@ -13,7 +13,7 @@ const lookOf = (box: HTMLElement): Look => {
 
 const looksOn = (page: HTMLElement) =>
   [...page.querySelectorAll<HTMLElement>('[data-box]')].flatMap((box) =>
-    box.offsetHeight > 0 ? [[box.dataset.box ?? '', lookOf(box)] as const] : []
+    box.dataset.box && box.offsetHeight > 0 ? [[box.dataset.box, lookOf(box)] as const] : []
   );
 
 export const useRememberLooks = (page: RefObject<HTMLElement | null>) =>

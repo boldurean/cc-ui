@@ -10,7 +10,7 @@ import { Input } from '@/registry/default/ui/input';
 import { cn } from 'cn';
 
 const ring = 'ring-2 ring-primary ring-offset-2 ring-offset-background dark:ring-docs-ink';
-const arrives = 'transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none';
+const arrives = 'animate-arrive';
 
 type PartProps = { now: boolean; children: ReactNode; className?: string };
 

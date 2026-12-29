@@ -446,7 +446,7 @@ export function DataTableRows<Row extends RowData>({
               </TableRow>
               {details && row.getIsExpanded() && (
                 <WholeRow className="bg-muted/48">
-                  <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none starting:grid-rows-[0fr]">
+                  <div className="grid animate-unfold grid-rows-[1fr] motion-reduce:animate-none">
                     <div className="min-h-0 overflow-hidden">{details(row.original as Row)}</div>
                   </div>
                 </WholeRow>

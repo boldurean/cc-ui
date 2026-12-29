@@ -1,15 +1,6 @@
 import { useHydrated } from '@tanstack/react-router';
-import {
-  type MouseEvent,
-  type ReactNode,
-  startTransition,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import { nodeAt, pathTo } from '@/components/docs/kit/kept-press';
+import { type ReactNode, startTransition, useEffect, useRef, useState } from 'react';
 import { lastLook } from '@/components/docs/kit/last-visit';
-import { cn } from 'cn';
 
 export const whenNear = (element: Element, act: () => void, rootMargin = '500px') => {
   const observer = new IntersectionObserver(
@@ -28,25 +19,6 @@ export const asItArrived = () => undefined;
 
 const htmlFromServer = { __html: '' };
 
-const controls = 'button, input, textarea, [role][tabindex]';
-
-const useKeptPress = (isAwake: boolean) => {
-  const awake = useRef<HTMLDivElement>(null);
-  const [path, setPath] = useState<readonly number[]>();
-
-  useEffect(() => {
-    if (!isAwake || !path || !awake.current) return;
-    const pressed = nodeAt<Element>(awake.current, path)?.closest<HTMLElement>(controls);
-    pressed?.focus();
-    pressed?.click();
-  }, [isAwake, path]);
-
-  const keep = ({ currentTarget, target }: MouseEvent<HTMLElement>) =>
-    setPath(pathTo<Element>(currentTarget, target as Element));
-
-  return { awake, keep };
-};
-
 const usualHeight = 280;
 
 type SleepingProps = {
@@ -58,7 +30,7 @@ type SleepingProps = {
 };
 
 export const Sleeping = ({
-  name,
+  name = '',
   className,
   isReady = true,
   until = whenNear,
@@ -71,25 +43,22 @@ export const Sleeping = ({
     isHydrated ? (lastLook(name)?.height ?? usualHeight) : undefined
   );
 
-  const { awake, keep } = useKeptPress(isAwake);
-
   useEffect(() => {
     if (isAwake || !box.current) return undefined;
     return until(box.current, () => startTransition(() => setAwake(true)));
   }, [isAwake, until]);
 
   return isAwake ? (
-    <div key="awake" ref={awake} className={className} data-box={name}>
+    <div key="awake" className={className} data-awake={isHydrated ? '' : undefined} data-box={name}>
       {children}
     </div>
   ) : (
     <div
       key="asleep"
       ref={box}
-      className={cn(className, emptyHeight !== undefined && 'rounded-2xl border')}
+      className={className}
       data-box={name}
       style={{ minHeight: emptyHeight }}
-      onClickCapture={keep}
       suppressHydrationWarning
       dangerouslySetInnerHTML={htmlFromServer}
     />

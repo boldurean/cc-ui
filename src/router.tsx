@@ -2,8 +2,8 @@ import { createRouter as createTanStackRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 import { preloadFirstPage } from '@/components/docs/page-files';
 import { NotFound, PageError } from '@/components/page-notices';
-import { hasMoved, keepFirstPlace } from '@/lib/first-place';
 import { followNewBuild, keepServerPage } from '@/lib/new-build';
+import { followPageStart, hasMoved } from '@/lib/page-start';
 
 export function getRouter() {
   const router = createTanStackRouter({
@@ -15,6 +15,6 @@ export function getRouter() {
     hydrate: () => preloadFirstPage().catch(keepServerPage),
   });
   followNewBuild(router);
-  keepFirstPlace(router);
+  followPageStart(router);
   return router;
 }

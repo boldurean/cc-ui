@@ -3,6 +3,7 @@ import type * as PageTree from 'fumadocs-core/page-tree';
 import type { ReactNode } from 'react';
 import { Brand } from '@/components/docs/brand';
 import { DocsNav, NavFooter, SearchTrigger } from '@/components/docs/nav';
+import { PageStart } from '@/components/docs/page-start';
 import { currentPageScript } from '@/lib/current-page';
 import {
   Sidebar,
@@ -41,6 +42,7 @@ export const DocsShell = ({ tree, children }: ShellProps) => {
       </Sidebar>
       <ScriptOnce>{currentPageScript}</ScriptOnce>
       <SidebarInset className="min-w-0 p-2 md:peer-data-[variant=inset]:rounded-3xl">
+        <PageStart />
         {children}
       </SidebarInset>
     </SidebarProvider>
