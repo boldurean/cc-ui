@@ -13,6 +13,7 @@ import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { all, Group, type GroupProps, Groups } from '@/components/docs/kit/groups';
 import { holdStill } from '@/components/docs/kit/hold-still';
+import { Pulled } from '@/components/docs/kit/pulled';
 import { Sleeping, whenNear } from '@/components/docs/kit/sleeping';
 import { isExampleReady, toInstallCode, useExample } from '@/components/docs/kit/sources';
 import { textOf } from '@/components/docs/toc-groups';
@@ -229,12 +230,25 @@ const OpenedScene = ({
 };
 
 type HeadingProps = { id?: string; children?: ReactNode };
-type SceneProps = { name: string; wide?: boolean; opened?: boolean; children: ReactNode };
+type SceneProps = {
+  name: string;
+  wide?: boolean;
+  opened?: boolean;
+  pulled?: boolean;
+  children: ReactNode;
+};
 
-const LiveScene = ({ name, wide = false, opened = false, children }: SceneProps) => {
+const LiveScene = ({
+  name,
+  wide = false,
+  opened = false,
+  pulled = false,
+  children,
+}: SceneProps) => {
   const code = useExample(name)?.code ?? '';
   const [heading, ...about] = Children.toArray(children).filter(isValidElement<HeadingProps>);
   const { id, children: title } = heading?.props ?? {};
+  const stage = <Stage name={name} />;
   const card = {
     id,
     title,
@@ -244,7 +258,7 @@ const LiveScene = ({ name, wide = false, opened = false, children }: SceneProps)
   return opened ? (
     <OpenedScene {...card} name={name} wide={wide} />
   ) : (
-    <Card {...card} stage={<Stage name={name} />} />
+    <Card {...card} stage={pulled ? <Pulled>{stage}</Pulled> : stage} />
   );
 };
 
