@@ -83,6 +83,10 @@ export const rolesShadcnLacks = [
 ];
 const isOurs = (name) => rolesShadcnLacks.includes(name);
 
+const baseLayer = '@layer base';
+const isPage = (selector) => selector === 'body';
+const baseWith = (fits, css) => ({ [baseLayer]: only(fits, css[baseLayer]) });
+
 export const tokenFields = (cssText) => {
   const { values, names, light, dark, css } = read(cssText);
   const hues = only((name) => !isGray(name), paletteOf(values));
@@ -92,17 +96,17 @@ export const tokenFields = (cssText) => {
       light: withoutDashes(only(isOurs, light)),
       dark: withoutDashes(only(isOurs, dark)),
     },
-    css,
+    css: { ...css, ...baseWith((selector) => !isPage(selector), css) },
   };
 };
 
 export const styleFields = (cssText) => {
-  const { values, light, dark } = read(cssText);
+  const { values, light, dark, css } = read(cssText);
   const grays = only(isGray, paletteOf(values));
   const others = only((name) => !isColor(name), values);
   return {
     cssVars: { theme: withoutDashes({ ...others, ...grays }) },
-    css: { ':root': light, '.dark': dark },
+    css: { ':root': light, '.dark': dark, ...baseWith(isPage, css) },
   };
 };
 

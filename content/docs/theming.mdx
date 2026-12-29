@@ -43,10 +43,21 @@ Every CC UI part takes its colors from a small set of roles, such as `--backgrou
   ]}
 />
 
-<Callout tone="developer">
-  Dark mode follows the `dark` class on `html`, the way shadcn and the docs site set it. Read the
-  person's setting with `prefers-color-scheme`, and write the class before the first paint.
-</Callout>
+## Set dark before the page paints
+
+Dark mode follows the `dark` class on `html`. When React sets the class, the page has been painted once already, and people in dark mode see a white flash. A few lines in the `head` come first:
+
+```html title="index.html"
+<script>
+  const saved = localStorage.getItem('theme');
+  const isSystemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = saved === 'dark' || (saved !== 'light' && isSystemDark);
+  document.documentElement.classList.toggle('dark', isDark);
+</script>
+```
+
+- **In the Vite app from our first command**, `src/components/theme-provider.tsx` does the rest. It keeps the choice under the same name, `theme`, follows the system, and `useTheme` gives you `theme` and `setTheme` for a switch.
+- **In Next.js**, take [next-themes](https://github.com/pacocoursey/next-themes) with `attribute="class"`. It brings such lines of its own.
 
 ## Resources
 
@@ -67,6 +78,11 @@ Every CC UI part takes its colors from a small set of roles, such as `--backgrou
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '29 December 2026',
+      description: 'New: the lines that set dark before the page paints.',
+      pr: 102,
+    },
     {
       name: '28 December 2026',
       description: 'Your own colors stay when you add or update a component.',
