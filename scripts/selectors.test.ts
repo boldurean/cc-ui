@@ -38,4 +38,9 @@ describe.each(files)('%s', (file) => {
   it('has no :has() rule that ends in every element', () => {
     expect(wordsIn(readFileSync(new URL(file, folder), 'utf8')).filter(isWide)).toEqual([]);
   });
+
+  it('uses no starting:, because Safari then runs every switch twice', () => {
+    const words = wordsIn(readFileSync(new URL(file, folder), 'utf8'));
+    expect(words.filter((word) => /(?:^|:)starting:/.test(word))).toEqual([]);
+  });
 });

@@ -243,7 +243,7 @@ export function FileUploadOverlay({
 }
 
 const sheet =
-  '[transform-box:fill-box] [transform-origin:center] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none';
+  '[transform-box:fill-box] [transform-origin:center] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:animate-none motion-reduce:transition-none';
 
 const pile = { back: 'translate(0px, 2px) rotate(0deg)', front: 'translate(0px, 2px) scale(0.92)' };
 
@@ -282,7 +282,7 @@ export function FileUploadPapers({
       <g
         className={cn(
           sheet,
-          'transform-[translate(-17px,1px)_rotate(-10deg)] group-hover/file-upload-area:transform-[translate(-20px,1px)_rotate(-13deg)] group-data-over/file-upload-area:transform-[translate(-25px,2px)_rotate(-18deg)] starting:transform-[translate(0px,2px)_rotate(0deg)] starting:opacity-0'
+          'transform-[translate(-17px,1px)_rotate(-10deg)] group-hover/file-upload-area:transform-[translate(-20px,1px)_rotate(-13deg)] group-data-over/file-upload-area:transform-[translate(-25px,2px)_rotate(-18deg)] animate-arrive [--arrive-from:translate(0px,2px)_rotate(0deg)]'
         )}
         ref={left}
       >
@@ -304,7 +304,7 @@ export function FileUploadPapers({
       <g
         className={cn(
           sheet,
-          'transform-[translate(17px,1px)_rotate(10deg)] group-hover/file-upload-area:transform-[translate(20px,1px)_rotate(13deg)] group-data-over/file-upload-area:transform-[translate(25px,2px)_rotate(18deg)] starting:transform-[translate(0px,2px)_rotate(0deg)] starting:opacity-0'
+          'transform-[translate(17px,1px)_rotate(10deg)] group-hover/file-upload-area:transform-[translate(20px,1px)_rotate(13deg)] group-data-over/file-upload-area:transform-[translate(25px,2px)_rotate(18deg)] animate-arrive [--arrive-from:translate(0px,2px)_rotate(0deg)]'
         )}
         ref={right}
       >
