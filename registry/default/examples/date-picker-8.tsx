@@ -102,6 +102,7 @@ const DayField = ({ day, firstDay, onChange, triggerRef }: DayFieldProps) => {
         </PopoverTrigger>
         <PopoverPopup align="start" className="w-(--anchor-width) min-w-64 max-w-82">
           <Calendar
+            autoFocus
             className="w-full [--cell-size:--spacing(8.5)]"
             classNames={{
               day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',

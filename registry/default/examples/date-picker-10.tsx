@@ -69,6 +69,7 @@ const BackField = ({ loan: { id, back }, onChange }: BackFieldProps) => {
         </PopoverTrigger>
         <PopoverPopup align="end" className="w-72">
           <Calendar
+            autoFocus
             className="w-full [--cell-size:--spacing(8.5)]"
             classNames={{
               day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',

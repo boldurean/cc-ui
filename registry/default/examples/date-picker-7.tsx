@@ -67,6 +67,7 @@ export function DatePicker7() {
           </PopoverTrigger>
           <PopoverPopup align="start" className="w-(--anchor-width) min-w-64">
             <Calendar
+              autoFocus
               captionLayout="dropdown"
               className="w-full [--cell-size:--spacing(8.5)]"
               classNames={{

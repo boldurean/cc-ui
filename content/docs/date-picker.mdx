@@ -37,7 +37,7 @@ The trigger is a button that reads like a field. Its words do the work of both.
   December 2026.
 </Callout>
 
-**Write the chosen date in full.** 14 December 2026. Pass the locale to date-fns, so the date reads the way people write it.
+**Write the chosen date in full.** 14 December 2026. Pass the locale to `Intl.DateTimeFormat`, so the date reads the way people write it.
 
 <Callout tone="developer">
   Pass a locale to `Calendar` as well, from `@daypicker/react/locale`. The trigger and the grid then
@@ -67,34 +67,39 @@ A date picker should feel like a field that unfolds. It opens where people press
 
 **Close the way every popover closes.** Escape, a press outside, or the pick of a single date. Focus goes back to the trigger, so keyboard users carry on from the field.
 
-**Work the calendar from the keyboard.** Focus moves into the calendar as the popover opens. The arrow keys move between days and Enter picks one, as on Calendar.
+**Work the calendar from the keyboard.** Focus moves to the chosen day as the popover opens, or to today. The arrow keys move between days and Enter picks one, as on Calendar. With presets the focus starts on the first of them.
+
+<Callout tone="developer">
+  Give `Calendar` `autoFocus`. Without it the focus lands on the button for the month before, and
+  the arrow keys do nothing until people press Tab.
+</Callout>
 
 <Part title="For developers">How to put a date picker together, and which props make it work.</Part>
 
 ## Installation
 
-Date picker has no registry item of its own. Install Calendar, Popover, Button and Label, and date-fns to write the date.
+Date picker has no registry item of its own. Install Calendar, Popover, Button and Label.
 
 ```bash title="Terminal"
-pnpm dlx shadcn@latest add https://cc-ui.dev/r/calendar.json https://cc-ui.dev/r/popover.json https://cc-ui.dev/r/button.json https://cc-ui.dev/r/label.json
-pnpm add date-fns
+npx shadcn@latest add https://cc-ui.dev/r/calendar.json https://cc-ui.dev/r/popover.json https://cc-ui.dev/r/button.json https://cc-ui.dev/r/label.json
 ```
 
 ## Usage
 
-Keep the date in state. The trigger shows it, the calendar sets it, and a pick closes the popover.
+Keep the date in state. The trigger shows it, the calendar sets it, and a pick closes the popover. In a form that checks its fields, take the [date field from the Forms guide](/docs/forms#a-date). It shows a message too.
 
 ```tsx title="date-picker.tsx"
 'use client';
 
 import { enGB } from '@daypicker/react/locale';
-import { format } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverPopup, PopoverTrigger } from '@/components/ui/popover';
+
+const inWords = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' });
 
 export const DeliveryDate = () => {
   const [open, setOpen] = useState(false);
@@ -116,10 +121,11 @@ export const DeliveryDate = () => {
           render={<Button className="w-full justify-start" variant="outline" />}
         >
           <CalendarIcon aria-hidden="true" />
-          {date ? format(date, 'PPP', { locale: enGB }) : 'Pick a date'}
+          {date ? inWords.format(date) : 'Pick a date'}
         </PopoverTrigger>
         <PopoverPopup align="start">
           <Calendar
+            autoFocus
             defaultMonth={date}
             disabled={{ before: new Date() }}
             locale={enGB}
@@ -262,6 +268,13 @@ Date picker has no props of its own. These are the props on each part that make 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '29 December 2026',
+      description:
+        'The arrow keys work as soon as the calendar opens. If you copied an example, add autoFocus to its Calendar. Writing the date needs no date-fns any more.',
+      pr: 102,
+      notify: true,
+    },
     {
       name: '16 December 2026',
       description: 'Eleven new scenes. They are sorted by task now.',

@@ -64,6 +64,7 @@ const DayPanel = ({ day, onPick }: DayProps) => {
     <>
       <DrawerPanel className="flex flex-col gap-4">
         <Calendar
+          autoFocus
           className="w-full sm:[--cell-size:--spacing(10)]"
           classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}
           disabled={[{ before: today }, ...closed]}

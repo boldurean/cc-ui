@@ -82,6 +82,7 @@ const TypedDay = ({ typed, hint }: { typed: Date | undefined; hint: boolean }) =
 );
 
 type EndCalendarProps = {
+  autoFocus: boolean;
   day: Date;
   typed: Date | undefined;
   month: Date;
@@ -89,8 +90,9 @@ type EndCalendarProps = {
   onPick: (day: Date) => void;
 };
 
-const EndCalendar = ({ day, typed, month, onMonthChange, onPick }: EndCalendarProps) => (
+const EndCalendar = ({ autoFocus, day, typed, month, onMonthChange, onPick }: EndCalendarProps) => (
   <Calendar
+    autoFocus={autoFocus}
     className="w-full [--cell-size:--spacing(8.5)]"
     classNames={{
       day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
@@ -170,6 +172,7 @@ const EndField = () => {
             >
               <TypedDay hint={openBy === 'typing'} typed={typed} />
               <EndCalendar
+                autoFocus={openBy === 'button'}
                 day={day}
                 month={month}
                 onMonthChange={setMonth}

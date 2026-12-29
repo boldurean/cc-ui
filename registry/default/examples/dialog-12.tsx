@@ -78,6 +78,7 @@ export const Dialog12 = () => {
         </DialogHeader>
         <DialogPanel className="flex flex-col gap-5 max-sm:items-stretch sm:flex-row">
           <Calendar
+            autoFocus
             className="max-sm:mx-auto"
             defaultMonth={day}
             disabled={[{ before: nextWorkday(today) }, isWeekend]}

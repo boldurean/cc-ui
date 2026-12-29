@@ -72,6 +72,7 @@ const MovePanel = ({ day, onMove }: MoveProps) => {
     <div className="-m-2">
       <Change day={day} next={next} />
       <Calendar
+        autoFocus
         className="w-full p-2 [--cell-size:--spacing(8.5)]"
         classNames={{
           day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',

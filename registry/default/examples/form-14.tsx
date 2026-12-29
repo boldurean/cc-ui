@@ -150,6 +150,7 @@ const DayField = ({ day, error, onChange }: DayFieldProps) => {
         </PopoverTrigger>
         <PopoverPopup align="start">
           <Calendar
+            autoFocus
             defaultMonth={day}
             disabled={[{ before: tomorrow }, isWeekend]}
             mode="single"

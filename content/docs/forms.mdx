@@ -20,7 +20,7 @@ Take the smallest one that does the job.
 
 - **[Form](/docs/form) alone.** A few fields with simple rules, such as a sign-in or a search. The browser checks them, and there is nothing to install.
 - **[Form with a schema](/docs/form#using-with-zod).** The same rules run in the browser and on the server.
-- **A form library.** Fields depend on each other, people add rows, changes can get lost, or the app has many forms. This guide takes [TanStack Form](https://tanstack.com/form).
+- **A form library.** Fields depend on each other, people add rows, changes can get lost, the server has a say, or the app has many forms. A date picker or a file needs one too: `Form` reads only fields with a `name`. This guide takes [TanStack Form](https://tanstack.com/form).
 
 ## Best practices
 
@@ -89,12 +89,23 @@ Nearly all of them take a `value` and give the new one to `onValueChange`. These
 | Textarea         | `value`                       | `onChange`, in `target.value`   |
 | Checkbox, Switch | `checked`                     | `onCheckedChange`               |
 | Calendar         | `selected`                    | `onSelect`                      |
+| Date picker      | `selected`, on its calendar   | `onSelect`, on its calendar     |
 | File upload      | you list the files yourself   | `onFilesAdd`, only the new ones |
 | Text editor      | `content`, only the first one | `onUpdate`, from `getJSON()`    |
 
 An empty number field gives `null`, and so does a select or a combobox with nothing picked. Start them with `null`.
 
+A time field says by itself what is wrong with a time, and gives `null` for it, the same as for an empty one. So word your own rule for both: Write a time, such as 09:30.
+
 <Snippet name="forms-controls" title="every-control.tsx" />
+
+One file in a form shows its name in place of the area. [This scene](/docs/scenes/file-upload#one-file-in-a-form) has the code.
+
+### A date
+
+A [date picker](/docs/date-picker) is a button that opens a calendar. The `Field` does not know that button, so give it the label, the message and the wrong state yourself. Then a screen reader says Delivery day, 14 December 2026, and `focusFirstError` finds it.
+
+<Snippet name="forms-date" title="date-field.tsx" highlight={[24, 29, 30, 31, 42]} />
 
 ### Rules
 
@@ -121,6 +132,8 @@ validators: {
 While the server thinks, `isSubmitting` is true. Give it to `loading` on the button, together with `focusableWhenDisabled`, and the focus stays where it is.
 
 The message stays until people change that field. `onSubmit` runs only when nothing is wrong, so it is the place to say thank you and to `reset()` the form.
+
+`onSubmit` does not get what the server sent back, such as the number of a new ticket. Keep it where it arrives, in `onSubmitAsync`, or in `onSuccess` when a mutation of TanStack Query does the sending.
 
 ## Rows that people add
 
@@ -195,6 +208,11 @@ Start with the two or three you need most. One file per control is plenty, becau
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '29 December 2026',
+      description: 'New: a date in a form, with its message.',
+      pr: 102,
+    },
     {
       name: '28 December 2026',
       description: 'New. From one field to rows that people add, with four forms to try.',

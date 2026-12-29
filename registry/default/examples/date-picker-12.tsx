@@ -66,6 +66,7 @@ const StayField = ({ id, label, day, firstDay, stay, onPick }: StayFieldProps) =
         </PopoverTrigger>
         <PopoverPopup align="start" className="w-(--anchor-width) min-w-64">
           <Calendar
+            autoFocus
             className="w-full [--cell-size:--spacing(8.5)]"
             classNames={{
               day: 'h-[calc(var(--cell-size)+--spacing(1))] py-0.5',
