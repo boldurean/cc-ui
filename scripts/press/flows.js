@@ -218,6 +218,50 @@ const lists = {
         .then(() => goes(button('Clear filters')))
         .then(() => hasFocus(page.locator('[data-slot=data-table-filter] button').first())),
   }),
+  'data-table-21': ({ button, dialog, goes, hasFocus, hasWords, keys, page, shows }) => ({
+    'a press on a row opens its details': () =>
+      page
+        .getByRole('cell', { name: 'Leeds' })
+        .click()
+        .then(() => hasWords(dialog('LT-166'), 'The battery runs out fast')),
+    'Escape closes them': () => keys('Escape').then(() => goes(dialog('LT-166'))),
+    'Enter on a laptop opens it too': () =>
+      button('LT-152')
+        .focus()
+        .then(() => keys('Enter'))
+        .then(() => shows(dialog('LT-152'))),
+    'the way back leads to the same laptop': () =>
+      keys('Escape')
+        .then(() => goes(dialog('LT-152')))
+        .then(() => hasFocus(button('LT-152'))),
+    'on a phone they come from below': () =>
+      page
+        .setViewportSize({ height: 800, width: 390 })
+        .then(() => button('LT-161').click())
+        .then(() => shows(page.locator('[data-slot=drawer-popup]'))),
+  }),
+  'data-table-22': ({ button, checkbox, hasFocus, is, option, page, shows, words }) => {
+    const first = page.locator('[data-slot=frame-panel] li').first();
+    return {
+      'a narrow place shows a list, and the same two are picked': () =>
+        page
+          .setViewportSize({ height: 800, width: 390 })
+          .then(() => shows(first))
+          .then(() => is(checkbox('LT-152'), ['aria-checked', 'true'])),
+      'extending two leaves the focus on a box people see': () =>
+        button('Extend the warranty')
+          .focus()
+          .then(() => page.keyboard.press('Enter'))
+          .then(() => shows(words('2 extended by a year')))
+          .then(() => hasFocus(checkbox('LT-161'))),
+      'the field above sorts the list': () =>
+        page
+          .getByRole('combobox', { name: 'Sort by' })
+          .click()
+          .then(() => option('Person, A to Z').click())
+          .then(() => shows(first.getByText('LT-180'))),
+    };
+  },
 };
 
 const choices = {

@@ -399,7 +399,7 @@ The table itself.
 
 ### DataTableCards
 
-The same rows as a list, for a narrow place. A list has no column names, so there is nothing to sort by and no box that picks. Where people need them, put a [select](/docs/select) for the order into the tools, which calls `table.setSorting`, and a [checkbox](/docs/checkbox) into each row.
+The same rows as a list, for a narrow place. A list has no column names, so there is nothing to sort by and no box that picks. Where people need them, put a [select](/docs/select) for the order into the tools, which calls `table.setSorting`, and a [checkbox](/docs/checkbox) into each row. [This scene](/docs/scenes/data-table#from-table-to-list) does both.
 
 <PropsTable
   rows={[
@@ -470,7 +470,7 @@ Classes for `DataTableRows`. The first column stays while the others scroll side
 
 <Example name="data-table-3" />
 
-Details that need more room stand beside the list, in a [sheet](/docs/sheet). Make one handle, and give each row a trigger with its record. One sheet serves all rows, and the focus goes back to the row people came from.
+Details that need more room stand beside the list, in a [sheet](/docs/sheet). Make one handle, and give each row a trigger with its record. One sheet serves all rows, and the focus goes back to the row people came from. [This scene](/docs/scenes/data-table#look-into-one-laptop) opens with a press anywhere on the row, and from below on a phone.
 
 <Snippet name="data-table-sheet" title="laptops.tsx" highlight={[16, 24, 25, 43, 44]} />
 
@@ -502,6 +502,12 @@ Details that need more room stand beside the list, in a [sheet](/docs/sheet). Ma
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '30 December 2026',
+      description:
+        'Two new scenes: look into one laptop, and a table that becomes a list. A picked row in DataTableCards has the tint it has in the table, and after an action the focus goes to the first box people see.',
+      pr: 103,
+    },
     {
       name: '29 December 2026',
       description:
