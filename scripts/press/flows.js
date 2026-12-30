@@ -3,6 +3,8 @@ import { setTimeout as wait } from 'node:timers/promises';
 const pdf = { name: 'plan.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') };
 const zip = { name: 'logs.zip', mimeType: 'application/zip', buffer: Buffer.from('zip') };
 
+const title = (page, name) => page.getByRole('heading', { exact: true, level: 1, name });
+
 const windows = {
   'dialog-1': ({ button, dialog, goes, hasFocus, holdsFocus, keys, shows }) => {
     const trigger = button('Open dialog…');
@@ -265,6 +267,17 @@ const lists = {
 };
 
 const choices = {
+  'sidebar-icons': ({ button, item, keys, page, shows }) => ({
+    'a site opens from the list': () =>
+      button('Cork')
+        .click()
+        .then(() => shows(title(page, 'Cork'))),
+    'folded to icons, the sites open in a menu': () =>
+      keys('ControlOrMeta+b')
+        .then(() => button('Sites').click())
+        .then(() => item('Leeds').click())
+        .then(() => shows(title(page, 'Leeds'))),
+  }),
   'switch-1': ({ is, keys, page, words }) => {
     const toggle = page.getByRole('switch');
     return {
@@ -558,11 +571,51 @@ const forms = {
         .fill('gwy')
         .then(() => shows(words('GWY is free'))),
   }),
+  'forms-5': ({ button, field, goes, hasFocus, keys, option, page, shows, words }) => {
+    const missing = words('Write a name, such as Galway');
+    const closing = page.getByRole('combobox', { name: 'Closes at' });
+    const goOnFrom = (step) =>
+      page.getByRole('region', { name: step }).getByRole('button', { name: 'Continue' });
+    const closeAt = (time) => closing.fill(time).then(() => keys('Tab'));
+    const send = () => button('Set up the site').click();
+    return {
+      'Continue says what is missing, and the focus goes there': () =>
+        goOnFrom('Site')
+          .click()
+          .then(() => shows(missing))
+          .then(() => hasFocus(field('Name'))),
+      'the message goes as soon as people write': () =>
+        page.keyboard.type('Cork').then(() => goes(missing)),
+      'a double press on Continue opens the next step and not the one after it': () =>
+        page
+          .getByRole('combobox', { name: 'Run by' })
+          .click()
+          .then(() => option('Tim Collins').click())
+          .then(() => goOnFrom('Site').dblclick())
+          .then(() => page.waitForTimeout(400))
+          .then(() => shows(words('Step 2 of 3'))),
+      'a rule about two fields speaks at the second one': () =>
+        closeAt('07:00')
+          .then(() => goOnFrom('Hours').click())
+          .then(() => shows(words('Pick a time after it opens'))),
+      'the no of the server leads back to its field': () =>
+        closeAt('17:00')
+          .then(() => goOnFrom('Hours').click())
+          .then(send)
+          .then(() => shows(words('Cork exists already. Take another name')))
+          .then(() => hasFocus(field('Name'))),
+      'people fix it, pass every step again and send': () =>
+        field('Name')
+          .fill('Galway')
+          .then(() => goOnFrom('Site').click())
+          .then(() => goOnFrom('Hours').click())
+          .then(send)
+          .then(() => shows(words('Galway is set up'))),
+    };
+  },
 };
 
 const slowly = (route) => wait(800).then(() => route.continue());
-
-const title = (page, name) => page.getByRole('heading', { exact: true, level: 1, name });
 
 const pull = async (page, grip, by) => {
   await grip.hover();

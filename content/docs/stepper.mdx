@@ -30,7 +30,7 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 **Let people go back.** Every step they got to can be pressed, and every answer is still there. Nobody types twice.
 
-**Check each step before the next one.** A wrong address is mended at once while the label is still at hand. At the end it costs the whole way back.
+**Check each step before the next one.** A wrong address is mended at once while the label is still at hand. At the end it costs the whole way back. Let the names of the steps lead back only, or people walk past the check. [A form in steps](/docs/forms#a-form-in-steps) has the code, with the rules and the answer of the server.
 
 **Keep the button in its place.** Above a form, give every step the same height, so Continue stays under the finger.
 
@@ -120,7 +120,7 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 ## Variants
 
-- **Horizontal.** From left to right, above a form. The one to start with.
+- **Horizontal.** From left to right, above a form. The one to start with. The forms swap in one place, and [Motion](/docs/motion#a-form-in-steps) lets them slide the way people go.
 - **Vertical.** From top to bottom, with a note under each name. At the side of a form, or on its own.
 - **In place.** Vertical, with a panel in each step. The form opens right under its name, and what was picked stays in view.
 
@@ -263,7 +263,7 @@ The root, on an `<ol>`. Give it an `aria-label` with the name of the task.
       name: 'canOpen',
       type: '(step: number, state: StepperState) => boolean',
       description:
-        'Which steps may be pressed. On its own: the ones people got to, and the ones that went wrong.',
+        'Which steps may be pressed. On its own: the ones people got to, and the ones that went wrong. For steps with rules let it lead back only, with (one) => one < step.',
     },
     {
       name: 'orientation',
@@ -364,7 +364,8 @@ Where people are, in words, on a `<p>`. Screen readers hear it when it changes.
       links: [
         { label: 'Timeline', href: '/docs/timeline' },
         { label: 'Tabs', href: '/docs/tabs' },
-        { label: 'Form', href: '/docs/form' },
+        { label: 'Forms', href: '/docs/forms' },
+        { label: 'Motion', href: '/docs/motion' },
       ],
     },
   ]}
@@ -375,6 +376,8 @@ Where people are, in words, on a `<p>`. Screen readers hear it when it changes.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+{ name: '30 December 2026', description: 'New: how to hold people at a step that is wrong, with the rules of a form library.', pr: 106, },
+
     {
       name: '28 December 2026',
       description:
@@ -389,5 +392,6 @@ Where people are, in words, on a `<p>`. Screen readers hear it when it changes.
       pr: 83,
       notify: true,
     },
-  ]}
+
+]}
 />
