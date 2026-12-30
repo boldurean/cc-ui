@@ -563,6 +563,8 @@ const useFingers = ({ view: shownView, changeView, pull, stageRef }: ShownContex
   };
 };
 
+const thereUntilThePictureIsHome = 'transition-opacity duration-300 data-ending-style:opacity-99';
+
 const aroundThePicture =
   'transition-opacity delay-100 duration-200 in-data-ending-style:opacity-0 in-data-pulled:opacity-0 in-data-starting-style:opacity-0 in-data-ending-style:delay-0 in-data-ending-style:duration-100 in-data-pulled:delay-0';
 
@@ -606,7 +608,8 @@ export function ImageViewerPopup({
       <DialogPrimitive.Popup
         aria-label={image?.name}
         className={cn(
-          'dark fixed inset-0 z-50 flex cursor-zoom-out touch-none flex-col overflow-hidden text-foreground scheme-dark [&_:is(h2,p,li)]:cursor-auto outline-none transition-[visibility] duration-300 data-ending-style:pointer-events-none data-ending-style:invisible',
+          'dark fixed inset-0 z-50 flex cursor-zoom-out touch-none flex-col overflow-hidden text-foreground scheme-dark [&_:is(h2,p,li)]:cursor-auto outline-none data-ending-style:pointer-events-none',
+          thereUntilThePictureIsHome,
           className
         )}
         data-image-viewer=""
