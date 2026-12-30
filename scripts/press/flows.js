@@ -686,8 +686,16 @@ const site = {
         pull(page, grip, -260).then(() => shows(scene.getByText('Until March 2027'))),
     };
   },
-  '/docs/scenes/menu': ({ button, goes, page, shows }) => {
+  '/docs/scenes/menu': ({ button, goes, is, isInView, page, shows }) => {
     const groups = page.locator('section:has(h2)');
+    const contents = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
+    const spotOf = (link) => link.getAttribute('href');
+    const leadsToItsScene = (link) =>
+      link
+        .click()
+        .then(() => spotOf(link))
+        .then(isInView)
+        .then(() => is(link, ['data-active', 'true']));
     return {
       'a button of a group leaves only its scenes': () =>
         page
@@ -701,6 +709,13 @@ const site = {
         button('All')
           .click()
           .then(() => shows(groups.nth(1))),
+      'a wide window has a list of the scenes, and a name leads there': () =>
+        page
+          .setViewportSize({ height: 1000, width: 1920 })
+          .then(() => leadsToItsScene(contents.nth(6))),
+      'the last name is marked at the end of the page too': () => leadsToItsScene(contents.last()),
+      'on a laptop the list is gone': () =>
+        page.setViewportSize({ height: 800, width: 1440 }).then(() => goes(contents.first())),
     };
   },
   '/docs/tooltip': ({ page }) => ({

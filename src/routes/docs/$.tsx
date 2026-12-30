@@ -11,6 +11,7 @@ import { cn } from 'cn';
 import { PageEnd } from '@/components/docs/page-end';
 import { preloadPage } from '@/components/docs/page-files';
 import { DocsShell } from '@/components/docs/shell';
+import { groupToc, shortenApiParts } from '@/components/docs/toc-groups';
 import { sectionOf } from '@/components/docs/tree';
 import { docs } from '@/lib/docs';
 import { docsRoute } from '@/lib/shared';
@@ -95,7 +96,9 @@ const Guide = ({ path, slug, end }: Pick<ContentProps, 'path' | 'slug' | 'end'>)
         <MDX components={useMDXComponents()} />
         {end}
       </article>
-      {isTool ? null : <Toc toc={toc} />}
+      {isTool ? null : (
+        <Toc className="hidden w-45 xl:block" groups={groupToc(shortenApiParts(toc))} toc={toc} />
+      )}
     </div>
   );
 };
@@ -106,9 +109,11 @@ const ScenesPage = ({ path, end }: Pick<ContentProps, 'path' | 'end'>) => {
   const MDX = pageAt(path).body;
 
   return (
-    <div ref={column} className={pageColumn}>
-      <MDX components={useMDXComponents()} />
-      {end}
+    <div className="@container/page">
+      <div ref={column} className={pageColumn}>
+        <MDX components={useMDXComponents()} />
+        {end}
+      </div>
     </div>
   );
 };

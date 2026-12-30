@@ -1,7 +1,7 @@
 import type { TOCItemType } from 'fumadocs-core/toc';
 import { describe, expect, it } from 'vitest';
 import { createElement, Fragment } from 'react';
-import { groupToc, shortenApiParts, textOf } from '@/components/docs/toc-groups';
+import { groupToc, sceneGroups, shortenApiParts, textOf } from '@/components/docs/toc-groups';
 
 const item = (title: string): TOCItemType => ({
   title,
@@ -84,5 +84,46 @@ describe('shortenApiParts', () => {
   it('leaves a page without API reference alone', () => {
     const page = [at('Overview', '#overview', 2)];
     expect(shortenApiParts(page)).toBe(page);
+  });
+});
+
+describe('sceneGroups', () => {
+  const scene = (id: string, title: string) =>
+    createElement(
+      'article',
+      { key: id },
+      '\n',
+      createElement('h3', { id }, title),
+      createElement('p', {}, 'What it shows')
+    );
+
+  it('puts the scenes below their task', () => {
+    const children = [
+      '\n',
+      createElement('section', { key: 'find', title: 'Find' }, [
+        scene('open-tickets', 'Open tickets'),
+        scene('nothing-fits', 'Nothing fits'),
+      ]),
+      createElement('section', { key: 'act', title: 'Act' }, scene('approve', 'Approve several')),
+    ];
+
+    expect(sceneGroups(children)).toEqual([
+      {
+        label: 'Find',
+        items: [
+          { depth: 2, title: 'Open tickets', url: '#open-tickets' },
+          { depth: 2, title: 'Nothing fits', url: '#nothing-fits' },
+        ],
+      },
+      { label: 'Act', items: [{ depth: 2, title: 'Approve several', url: '#approve' }] },
+    ]);
+  });
+
+  it('keeps one group for a page without tasks', () => {
+    const [only, ...others] = sceneGroups([scene('racks', 'The racks'), scene('desks', 'Desks')]);
+
+    expect(only?.label).toBe('On this page');
+    expect(only?.items.map(({ url }) => url)).toEqual(['#racks', '#desks']);
+    expect(others).toEqual([]);
   });
 });

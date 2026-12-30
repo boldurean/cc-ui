@@ -1,14 +1,16 @@
 import type { TOCItemType } from 'fumadocs-core/toc';
-import { isValidElement, type ReactNode } from 'react';
+import { Children, isValidElement, type ReactNode } from 'react';
 
 export type TocGroup = { label?: string; items: readonly TOCItemType[] };
+
+const wholePage = 'On this page';
 
 const startsAt = (toc: readonly TOCItemType[], hash: string) =>
   toc.findIndex((item) => item.url === hash);
 
 export const groupToc = (toc: readonly TOCItemType[]): readonly TocGroup[] => {
   const developers = startsAt(toc, '#installation');
-  if (developers < 0) return [{ label: 'On this page', items: toc }];
+  if (developers < 0) return [{ label: wholePage, items: toc }];
 
   const closing = startsAt(toc, '#resources');
   const end = closing < 0 ? toc.length : closing;
@@ -48,4 +50,25 @@ export const shortenApiParts = (toc: readonly TOCItemType[]): readonly TOCItemTy
   return toc.map((item, index) =>
     index > start + 1 && index < end ? { ...item, title: withoutPrefix(item.title, prefix) } : item
   );
+};
+
+type Part = { id?: string; title?: string; children?: ReactNode };
+
+const partsIn = (children: ReactNode) =>
+  Children.toArray(children)
+    .filter(isValidElement<Part>)
+    .map(({ props }) => props);
+
+export const headingOf = (scene: ReactNode): Part => partsIn(scene).at(0) ?? {};
+
+const scenesIn = (children: ReactNode): TOCItemType[] =>
+  partsIn(children)
+    .map(({ children: scene }) => headingOf(scene))
+    .map(({ children: title, id }) => ({ depth: 2, title, url: `#${id}` }));
+
+export const sceneGroups = (children: ReactNode): readonly TocGroup[] => {
+  const tasks = partsIn(children).filter(({ title }) => title !== undefined);
+  return tasks.length === 0
+    ? [{ label: wholePage, items: scenesIn(children) }]
+    : tasks.map((task) => ({ label: task.title, items: scenesIn(task.children) }));
 };
