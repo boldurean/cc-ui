@@ -22,25 +22,30 @@ type PreviewProps = {
   className?: string;
 };
 
+const wideEnoughForALaptop =
+  '@max-[48rem]:[--shrink:0.86] @max-[42rem]:[--shrink:0.74] @max-[36rem]:[--shrink:1]';
+
 const Preview = ({ name, component, scene, className }: PreviewProps) => {
   const height = framedExamples[name];
   const isHydrated = useHydrated();
   if (resizedExamples.has(name)) return <ResizedWindow name={name} />;
   if (height !== undefined)
     return (
-      <FramePanel className="overflow-hidden p-0">
-        {isHydrated ? (
-          // oxlint-disable-next-line react/iframe-missing-sandbox
-          <iframe
-            title={`${name} example`}
-            src={`/examples/${name}`}
-            loading="lazy"
-            className="block w-full"
-            style={{ height }}
-          />
-        ) : (
-          <div style={{ height }} />
-        )}
+      <FramePanel className="@container overflow-hidden p-0">
+        <div style={{ height }}>
+          {isHydrated && (
+            // oxlint-disable-next-line react/iframe-missing-sandbox
+            <iframe
+              title={`${name} example`}
+              src={`/examples/${name}`}
+              loading="lazy"
+              className={cn(
+                'block h-[calc(100%/var(--shrink))] w-[calc(100%/var(--shrink))] origin-top-left scale-(--shrink) [--shrink:1]',
+                wideEnoughForALaptop
+              )}
+            />
+          )}
+        </div>
       </FramePanel>
     );
 

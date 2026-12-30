@@ -89,7 +89,7 @@ const areas: Area[] = [
   },
 ];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -194,7 +194,7 @@ export function Sidebar14() {
   const [places, setPlaces] = useState(firstPlaces);
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="@container w-full max-w-82">
         <div className="flex h-116 overflow-hidden rounded-2xl border bg-sidebar">
           <Sidebar aria-label="Main" className="w-full" collapsible="none">

@@ -49,7 +49,7 @@ const firstMine: PageRow[] = [
 const rowStep = 34;
 const keySteps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -218,7 +218,7 @@ export function Sidebar9() {
     isMine ? undefined : setMine([...mine, { name: current.name, Icon: current.Icon }]);
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="@container w-full max-w-md">
         <div className="flex h-107.5 overflow-hidden rounded-2xl border bg-sidebar">
           <Sidebar aria-label="Main" className="w-52 shrink-0 @max-sm:w-full" collapsible="none">

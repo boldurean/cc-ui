@@ -52,7 +52,7 @@ const groups: Group[] = [
 
 const lines = ['w-full', 'w-9/10', 'w-49/50', 'w-14/25'];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -160,7 +160,7 @@ export function Sidebar7() {
   };
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="@container w-full max-w-md">
         <div className="flex h-107.5 overflow-hidden rounded-2xl border bg-sidebar">
           <Sidebar

@@ -41,7 +41,7 @@ const pages = [
 
 const blocks = ['first', 'second', 'third'];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -151,7 +151,7 @@ export function Sidebar10() {
   };
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="relative isolate h-140 w-full max-w-82 overflow-hidden rounded-3xl border bg-background">
         <StatusBar />
         <PhonePage

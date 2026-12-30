@@ -42,7 +42,7 @@ const answerTime = 4000;
 const clock = (minutes: number) =>
   `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -151,7 +151,7 @@ export function Spinner6() {
   }, [next]);
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="@container w-full max-w-2xl">
         <div className="flex overflow-hidden rounded-2xl border @max-lg:flex-col">
           <Sidebar
