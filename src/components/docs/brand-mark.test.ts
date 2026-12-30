@@ -19,20 +19,22 @@ describe('brand mark', () => {
     expect(rows.toSorted()).toEqual(['0 2', '1 1', '1 2', '2 1', '2 2', '3 1']);
   });
 
-  it('shows one main button, for light and dark tab bars alike', () => {
-    const svg = markSvg(lights);
-    expect(svg.match(/fill="url\(#main\)"/g)).toHaveLength(1);
-    expect(svg.match(/fill="url\(#light\)"/g)).toHaveLength(5);
-    expect(svg).not.toContain('@media');
+  it('shows one main button, by day and at night', () => {
+    const icons = [markSvg('light'), markSvg('dark')];
+    expect(new Set(icons).size).toBe(2);
+    expect(icons.map((svg) => svg.match(/fill="url\(#main\)"/g)?.length)).toEqual([1, 1]);
+    expect(icons.map((svg) => svg.match(/fill="url\(#light\)"/g)?.length)).toEqual([5, 5]);
   });
 
   it('moves the icon in the tab between two pictures', () => {
-    expect(new Set(loadingIcons).size).toBe(2);
-    expect(loadingIcons.every((icon) => icon.startsWith('data:image/svg+xml,'))).toBe(true);
+    const pictures = loadingIcons.flatMap(({ light, dark }) => [light, dark]);
+    expect(new Set(pictures).size).toBe(4);
+    expect(pictures.every((icon) => icon.startsWith('data:image/svg+xml,'))).toBe(true);
   });
 
-  it('matches the still icon file the site serves', () => {
-    expect(readFileSync(`public${iconAt('favicon.svg')}`, 'utf8')).toBe(markSvg(lights));
+  it('matches the still icon files the site serves', () => {
+    expect(readFileSync(`public${iconAt('favicon.svg')}`, 'utf8')).toBe(markSvg('light'));
+    expect(readFileSync(`public${iconAt('favicon-dark.svg')}`, 'utf8')).toBe(markSvg('dark'));
   });
 
   it('names the icons of today in the manifest', () => {

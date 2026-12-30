@@ -2,7 +2,7 @@ import { Link, useRouterState } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { Logo } from '@/components/brand/logo';
 import { loadingIcons } from '@/components/docs/brand-mark';
-import { iconAt } from '@/lib/meta';
+import { showTabIcon } from '@/lib/tab-icon';
 import { useLoaderVisible } from '@/registry/default/ui/loader';
 
 export const useNavigationBusy = () =>
@@ -10,22 +10,18 @@ export const useNavigationBusy = () =>
 
 const beatMs = 450;
 
-export const restFavicon = iconAt('favicon.svg');
-
 export const useFavicon = (busy: boolean) => {
   useEffect(() => {
-    const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!link || !busy || still) return undefined;
+    if (!busy || still) return undefined;
 
     const id = window.setInterval(() => {
-      link.href =
-        loadingIcons.at(Math.floor(Date.now() / beatMs) % loadingIcons.length) ?? restFavicon;
+      showTabIcon(loadingIcons.at(Math.floor(Date.now() / beatMs) % loadingIcons.length));
     }, beatMs);
 
     return () => {
       window.clearInterval(id);
-      link.href = restFavicon;
+      showTabIcon();
     };
   }, [busy]);
 };

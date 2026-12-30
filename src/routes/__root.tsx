@@ -15,7 +15,8 @@ import textFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-w
 import appCss from '@/styles/app.css?url';
 import { cn } from 'cn';
 import { iconAt, shareMeta, siteDescription, siteMeta, siteName } from '@/lib/meta';
-import { restFavicon, useFavicon, useNavigationBusy } from '@/components/docs/brand';
+import { tabIconScript } from '@/lib/tab-icon';
+import { useFavicon, useNavigationBusy } from '@/components/docs/brand';
 
 const rootApi = getRouteApi('__root__');
 
@@ -32,6 +33,7 @@ const RootComponent = () => {
         <ScriptOnce>{missingFileScript}</ScriptOnce>
         <ScriptOnce>{holdPressScript}</ScriptOnce>
         {theme === 'system' ? <ScriptOnce>{systemThemeScript}</ScriptOnce> : null}
+        <ScriptOnce>{tabIconScript}</ScriptOnce>
         <HeadContent />
       </head>
       <body className={cn('relative flex min-h-screen flex-col font-sans antialiased', ground)}>
@@ -60,7 +62,6 @@ export const Route = createRootRoute({
       { rel: 'preload', as: 'font', type: 'font/woff2', href: textFont, crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: iconAt('favicon.ico'), sizes: '32x32' },
-      { rel: 'icon', type: 'image/svg+xml', href: restFavicon },
       { rel: 'apple-touch-icon', href: iconAt('apple-touch-icon.png') },
       { rel: 'manifest', href: '/site.webmanifest' },
     ],
