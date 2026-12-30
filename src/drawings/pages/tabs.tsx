@@ -1,185 +1,125 @@
-import { Drawing, Measure, opacity, type Stop, Timeline, Words } from '@/drawings/kit';
+import { around, beat, type Box, box, circle, mix, path, type Spot } from '@/drawings/geometry';
+import { Clip, Ink, Joint, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const real = { height: 30, gap: 2, pad: 10, line: 2, panelGap: 8, type: 14 };
+const names = ['Stock', 'People', 'Papers'];
+const tooth = 10;
+const [tab, panel] = [5 * tooth, 15 * tooth];
+const [few, many] = [10, 30];
+const radiusOf = (teeth: number) => (teeth * tooth) / (2 * Math.PI);
+const hub: Spot = { x: 240, y: 92 };
+const [upper, lower] = [hub.y - radiusOf(few), hub.y + radiusOf(many)];
+const row: Box = { x: hub.x - panel / 2, y: 8, w: panel, h: 27, r: 9 };
+const opening: Box = { x: hub.x - panel / 2, y: 154, w: panel, h: 84, r: 10 };
+const foot = 246;
 
-const content = [
-  {
-    key: 'details',
-    label: 'Details',
-    text: 41.83,
-    rows: [
-      ['Supplier', 'Hartmann'],
-      ['Site', 'Leeds · Hall 1'],
-      ['Due', '18 December'],
-    ],
-  },
-  {
-    key: 'parts',
-    label: 'Parts',
-    text: 32.32,
-    rows: [
-      ['Laptop', '40'],
-      ['Monitor', '12'],
-      ['Dock', '8'],
-    ],
-  },
-  {
-    key: 'history',
-    label: 'History',
-    text: 44.33,
-    rows: [
-      ['2 December', 'Ordered'],
-      ['5 December', 'Approved'],
-      ['9 December', 'Shipped'],
-    ],
-  },
-] as const;
+const slant = Math.PI / 9;
+const [tip, root] = [3, 3.7];
+const involute = (angle: number) => Math.tan(angle) - angle;
 
-const tabs = content.map(({ text, ...tab }, index) => ({
-  ...tab,
-  width: text + real.pad * 2,
-  x: content
-    .slice(0, index)
-    .reduce((left, before) => left + before.text + real.pad * 2 + real.gap, 0),
-}));
-
-const hold = 2.4;
-const move = 0.6;
-const slot = hold + move;
-const loop = slot * tabs.length;
-
-const fade = 0.15;
-const during = (at: number, lead: number, tail: number): Stop[] => {
-  const on = slot * at + lead;
-  const off = slot * at + hold + tail;
-  return at === 0
-    ? opacity(
-        [0, 1],
-        [off, 1],
-        [off + fade, 0],
-        [loop + lead, 0],
-        [loop + lead + fade, 1],
-        [loop, 1]
-      )
-    : opacity([0, 0], [on, 0], [on + fade, 1], [off, 1], [off + fade, 0], [loop, 0]);
+const gear = (teeth: number) => {
+  const radius = radiusOf(teeth);
+  const base = radius * Math.cos(slant);
+  const flank = [radius - root, base, radius, radius + tip / 2, radius + tip].map((far) => ({
+    far,
+    half: Math.PI / (2 * teeth) + involute(slant) - involute(Math.acos(Math.min(1, base / far))),
+  }));
+  const headings = Array.from({ length: teeth }, (_, index) => (index * 2 * Math.PI) / teeth);
+  const spots = headings.flatMap((heading) => [
+    ...flank.map(({ far, half }) => around(hub, far, heading - half)),
+    ...flank.toReversed().map(({ far, half }) => around(hub, far, heading + half)),
+  ]);
+  return `${path(spots)}z`;
 };
 
-const underline = (scale: number): Stop[] => {
-  const place = (index: number) => {
-    const tab = tabs.at(index % tabs.length);
-    return `transform:translateX(${((tab?.x ?? 0) * scale).toFixed(2)}px) scaleX(${((tab?.width ?? 0) * scale).toFixed(2)})`;
-  };
-  return [
-    ...tabs.flatMap((_, index): Stop[] => [
-      [slot * index, place(index)],
-      [slot * index + hold, place(index)],
-    ]),
-    [loop, place(0)],
-  ];
-};
-
-const shared = Object.fromEntries(
-  tabs.flatMap(({ key }, index) => [
-    [key, during(index, -move + 0.05, 0.05)],
-    [`${key}-width`, during(index, -fade, -fade)],
-  ])
-);
-
-type PartProps = {
-  name: string;
-  width: number;
-  top: number;
-  scale: number;
-  valueX: number;
-  pitch: number;
-};
-
-const TabsPart = ({ name, width, top, scale, valueX, pitch }: PartProps) => {
-  const size = real.type * scale;
-  const tabMiddle = top + (real.height * scale) / 2;
-  const edge = top + (real.height + 4) * scale;
-  const panel = edge + real.panelGap * scale;
-
-  return (
-    <>
-      <path d={`M0 ${edge}H${width}`} className="stroke-border" />
-      {tabs.map(({ key, label, x, width: tabWidth }) => {
-        const middle = (x + tabWidth / 2) * scale;
-        return (
-          <g key={key}>
-            <Words
-              x={middle}
-              y={tabMiddle}
-              size={size}
-              anchor="middle"
-              className="fill-muted-foreground"
-            >
-              {label}
-            </Words>
-            <g className={`tabs-${key}`}>
-              <Words x={middle} y={tabMiddle} size={size} anchor="middle">
-                {label}
-              </Words>
-            </g>
-          </g>
-        );
-      })}
-      <rect
-        x="0"
-        y={edge - (real.line * scale) / 2}
-        width="1"
-        height={real.line * scale}
-        className={`fill-primary ${name}-underline`}
-      />
-      {tabs.map(({ key, rows }) => (
-        <g key={key} className={`tabs-${key}`}>
-          {rows.map(([term, value], row) => (
-            <g key={term}>
-              <Words
-                x={real.pad * scale}
-                y={panel + pitch * (row + 0.5)}
-                size={size}
-                className="fill-muted-foreground font-normal"
-              >
-                {term}
-              </Words>
-              <Words x={valueX} y={panel + pitch * (row + 0.5)} size={size} className="font-normal">
-                {value}
-              </Words>
-            </g>
-          ))}
-        </g>
-      ))}
-    </>
+const rack = (left: number, length: number, y: number, up: number) => {
+  const [wide, narrow] = [tooth / 4 + root * Math.tan(slant), tooth / 4 - tip * Math.tan(slant)];
+  return Array.from({ length: length / tooth }, (_, index) => left + (index + 0.5) * tooth).flatMap(
+    (x) => [
+      { x: x - wide, y: y + up * root },
+      { x: x - narrow, y: y - up * tip },
+      { x: x + narrow, y: y - up * tip },
+      { x: x + wide, y: y + up * root },
+    ]
   );
 };
 
-const hero = { name: 'tabs', width: 480, top: 38, scale: 1.3, valueX: 160, pitch: 36 };
+const markerAt = (x: number) => {
+  const [left, right, top] = [x - panel / 2, x + panel / 2, upper - root - 7];
+  const teeth = path(rack(left, panel, upper, -1).toReversed()).replace('M', 'L');
+  return `M${x - 19} 38h38a2 2 0 0 1 0 4h-13V${top}H${right - 2}a2 2 0 0 1 2 2V${upper - root}${teeth}H${left}V${top + 2}a2 2 0 0 1 2 -2H${x - 6}V42h-13a2 2 0 0 1 0 -4z`;
+};
 
-export const Hero = () => (
-  <Drawing width={480} height={224}>
-    <Timeline name="tabs" loop={loop} tracks={{ ...shared, underline: underline(hero.scale) }} />
-    <TabsPart {...hero} />
-    {tabs.map(({ key, x, width }) => (
-      <g key={key} className={`tabs-${key}-width`}>
-        <Measure
-          from={x * hero.scale}
-          to={(x + width) * hero.scale}
-          at={14}
-          foot={hero.top + 2}
-          label={String(Math.round(width))}
-        />
+const [small, large] = [gear(few), gear(many)];
+const holes = [hub.x - 31.5, hub.x + 31.5].map((x) => circle(x, hub.y, 6.5)).join('');
+const edge = path(rack(0, 3 * panel, lower, 1));
+const strip = `M0 ${lower + root}V${foot}H${3 * panel}V${lower + root}M${panel} ${foot}V${lower + root}M${2 * panel} ${foot}V${lower + root}`;
+
+const stock = [54, 38, 62, 46].map((length, index) => {
+  const y = 172 + index * 16;
+  return `M18 ${y}h${length}M112 ${y}h20`;
+});
+const people = [178, 214].flatMap((y) =>
+  [28, 88].map((x) => `${circle(panel + x, y, 9)}M${panel + x + 16} ${y - 4}h20m-20 8h12`)
+);
+const papers = [18, 60, 102].map(
+  (x) => `M${2 * panel + x} 174h20l10 10v36h-30zm20 0v10h10m-23 12h16m-16 10h10`
+);
+const content = [...stock, ...people, ...papers].join('');
+
+const placeAt = (time: number) => beat(time, 1, 1) + beat(time, 3, 1) - 2 * beat(time, 5, 1.5);
+
+const Panels = ({ id, left }: { id: string; left: number }) => (
+  <>
+    <Clip id={`${id}-in`} d={box(opening)} />
+    <Clip id={`${id}-out`} d={`M16 120h448v128h-448z${box(opening)}`} />
+    <Tint d={box(opening)} />
+    <g clipPath={`url(#${id}-out)`}>
+      <g transform={`translate(${left} 0)`}>
+        <Ink d={strip + content} opacity={0.22} />
+        <Ink d={edge} />
       </g>
-    ))}
-  </Drawing>
+    </g>
+    <g clipPath={`url(#${id}-in)`}>
+      <g transform={`translate(${left} 0)`}>
+        <Ink d={strip + content} opacity={0.6} />
+      </g>
+    </g>
+    <Ink d={box(opening)} />
+  </>
 );
 
-const small = { name: 'tabs-small', width: 336, top: 0, scale: 1.15, valueX: 132, pitch: 28 };
+export const { Hero, Compact } = makePlan({
+  loop: 6.6,
+  still: 2.5,
+  compact: { x: 84, y: 3, width: 312, height: 248 },
+  draw: (time, id) => {
+    const place = placeAt(time);
 
-export const Compact = () => (
-  <Drawing width={336} height={136}>
-    <Timeline name="tabs" loop={loop} tracks={shared} />
-    <Timeline name="tabs-small" loop={loop} tracks={{ underline: underline(small.scale) }} />
-    <TabsPart {...small} />
-  </Drawing>
-);
+    return (
+      <>
+        <Ink as="detail" d={box(row)} />
+        {names.map((name, index) => (
+          <Label
+            key={name}
+            opacity={mix(1, 0.65, Math.min(1, Math.abs(place - index)))}
+            x={row.x + (index + 0.5) * tab}
+            y={row.y + row.h / 2}
+          >
+            {name}
+          </Label>
+        ))}
+        <Panels id={id} left={hub.x - (place + 0.5) * panel} />
+        <g transform={`rotate(${(place - 1) * 180} ${hub.x} ${hub.y})`}>
+          <Solid d={large} />
+          <Ink as="detail" d={holes} />
+          <Solid d={small} />
+          <Joint {...hub} />
+        </g>
+        <Solid d={markerAt(hub.x + (place - 1) * tab)} />
+        <Label note anchor="start" x={318} y={106}>
+          One wheel moves both
+        </Label>
+      </>
+    );
+  },
+});
