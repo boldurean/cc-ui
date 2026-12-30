@@ -28,7 +28,8 @@ html > body[data-scroll-locked] {
     [role='slider'],
     [role='switch'],
     [role='tab'],
-    [role='tree']
+    [role='tree'],
+    [data-slot='resizable-handle']
   ):not(a[href]) {
   opacity: 0.64;
   pointer-events: none;
