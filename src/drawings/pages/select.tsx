@@ -59,7 +59,7 @@ export const { Hero, Compact } = makePlan({
         ))}
         <Ink
           as="axis"
-          d={`M70 ${trigger.y}H${list.x - 6}M${list.x + list.w + 6} ${trigger.y}H410M70 ${trigger.y + row}H${list.x - 6}M${list.x + list.w + 6} ${trigger.y + row}H410`}
+          d={`M70 ${trigger.y}H${list.x - 6}M${list.x + list.w + 6} ${trigger.y}h12M70 ${trigger.y + row}H${list.x - 6}M${list.x + list.w + 6} ${trigger.y + row}h12`}
         />
         <Tint d={box(trigger)} opacity={2} />
         <Ink d={box(trigger)} />
@@ -69,10 +69,10 @@ export const { Hero, Compact } = makePlan({
           opacity={0.6}
         />
         <Pointer press={press} {...pointer} />
-        <Label anchor="start" quiet x={list.x + list.w + 14} y={middle - 8}>
+        <Label anchor="start" quiet x={list.x + list.w + 26} y={middle - 8}>
           The picked one
         </Label>
-        <Label anchor="start" quiet x={list.x + list.w + 14} y={middle + 8}>
+        <Label anchor="start" quiet x={list.x + list.w + 26} y={middle + 8}>
           lies on the button
         </Label>
       </>

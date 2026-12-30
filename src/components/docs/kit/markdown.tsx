@@ -315,6 +315,25 @@ const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
   );
 };
 
+type ColorJobsProps = { title: string; note: string; children: ReactNode };
+
+const ColorJobs = ({ title, note, children }: ColorJobsProps) => {
+  asMarkdown();
+  return md`\n**${title}.** ${note}.\n${children}\n`;
+};
+
+const ColorJob = async ({ name, children }: { name: string; children: ReactNode }) => {
+  asMarkdown();
+  return `\n- **${name}.** ${await inline(children)}`;
+};
+
+type TextStyleProps = { name: string; look: string; children: ReactNode };
+
+const TextStyle = async ({ name, look, children }: TextStyleProps) => {
+  asMarkdown();
+  return `\n- **${name}** ${code(look)}. ${await inline(children)}`;
+};
+
 type StateProps = { name: string; note: string };
 
 const State = ({ name, note }: StateProps) => {
@@ -357,6 +376,10 @@ export const markdownComponents = {
   Do,
   Dont,
   DoDont,
+  ColorJobs,
+  ColorJob,
+  TextStyles: Choices,
+  TextStyle,
   States: Choices,
   State,
   Steps,

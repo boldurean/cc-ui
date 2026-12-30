@@ -19,6 +19,8 @@ import {
   CheckYourScreen,
   Choice,
   Choices,
+  ColorJob,
+  ColorJobs,
   GuidelineSwitch,
   Palette,
   PatternList,
@@ -37,6 +39,7 @@ import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
 import { State, States } from '@/components/docs/kit/states';
 import { Step, Steps } from '@/components/docs/kit/steps';
 import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/tables';
+import { TextStyle, TextStyles } from '@/components/docs/kit/text-styles';
 import { Demo, Example } from '@/components/example';
 import { cn } from 'cn';
 import { Button } from '@/registry/default/ui/button';
@@ -203,6 +206,10 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Step,
     Palette,
     Roles,
+    ColorJobs,
+    ColorJob,
+    TextStyles,
+    TextStyle,
     StartFromJob,
     AllComponents,
     Door,

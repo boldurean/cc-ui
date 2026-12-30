@@ -1,41 +1,52 @@
 ---
 title: Typography
-description: The two typefaces of CC UI, the sizes controls use, and how numbers line up.
+description: Two typefaces, ten styles, and where each one goes.
 ---
 
-CC UI sets text in two typefaces and lets the browser do the rest. Sizes are in `rem`, so every part grows with the text size people choose.
+Two typefaces and ten styles. Inter Tight for everything people read, JetBrains Mono for codes. Each style has one place, so a new screen looks like the last one.
 
-- **Inter Tight.** All interface and reading text.
-- **JetBrains Mono.** Codes people read character by character, such as serial and part numbers, and code.
+## Ten styles, and where each one goes
+
+<TextStyles>
+  <TextStyle name="Page title" look="text-2xl font-semibold" sample="Racks in Dublin">
+    Once on a page, at the top.
+  </TextStyle>
+  <TextStyle name="Dialog title" look="text-xl font-bold" sample="Delete the Dublin site?">
+    Dialog, alert dialog, sheet, drawer and an empty place.
+  </TextStyle>
+  <TextStyle name="Popover title" look="text-lg font-semibold" sample="Pick a rack">
+    A small task at one control.
+  </TextStyle>
+  <TextStyle name="Card title" look="text-base font-semibold" sample="Open tickets">
+    The subject of a card.
+  </TextStyle>
+  <TextStyle name="Section title" look="text-sm font-semibold" sample="Network">
+    A frame, or a group of rows.
+  </TextStyle>
+  <TextStyle name="Text" look="text-sm" sample="Four racks are full, two have room.">
+    What people read. Quiet text is the same in gray.
+  </TextStyle>
+  <TextStyle name="Label" look="text-base font-medium sm:text-sm" sample="Serial number">
+    Fields, buttons, tabs and menu items.
+  </TextStyle>
+  <TextStyle name="Hint" look="text-xs" sample="On the back of the device">
+    Help and errors at a field, tooltips, headings in a menu.
+  </TextStyle>
+  <TextStyle name="Big number" look="text-3xl font-bold tabular-nums" sample="1,284">
+    One in a card, from 24 to 36 px, as big as its room allows.
+  </TextStyle>
+  <TextStyle name="Code" look="font-mono text-sm" sample="SN-7731-0049">
+    Serial numbers and code.
+  </TextStyle>
+</TextStyles>
 
 ## Best practices
-
-**Use Inter Tight for everything people read.** Labels, values, titles and body text. One family keeps the page quiet and lets weight and size carry the order.
 
 **Use mono only for codes.** A serial number or a part number in JetBrains Mono shows every character, so people can tell 0 from O and 1 from l. Never use mono to make numbers line up: tabular figures do that.
 
 **Line up numbers that change or compare.** Amounts in a table, counters, timers and live values use tabular figures, so every digit takes the same width and nothing shifts as a value ticks. Prose keeps the normal figures. The table, the meter and the progress value set them for you.
 
 **Let text grow.** People set a larger text size, or zoom to 200%, and every part must still fit: rows grow, labels wrap, nothing clips. Never give a box that holds text a fixed height.
-
-## Sizes
-
-<FactsTable
-  columns={['Part', 'Value']}
-  rows={[
-    {
-      name: 'Control text',
-      description:
-        'Buttons, fields, selects and menu items: 14 px from 640 px, 16 px below, so iOS never zooms into a field.',
-    },
-    { name: 'Small text', description: 'Tooltips: 12 px.' },
-    { name: 'Weights', description: '400 and heavier. Thin text breaks up on screens.' },
-    {
-      name: 'Rendering',
-      description: 'Antialiased on the page, with optical sizes left on auto.',
-    },
-  ]}
-/>
 
 ## Resources
 
@@ -56,5 +67,12 @@ CC UI sets text in two typefaces and lets the browser do the rest. Sizes are in 
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+  rows={[
+    {
+      name: '30 December 2026',
+      description: 'Ten text styles, each with its place and its classes.',
+      pr: 108,
+    },
+    { name: '10 December 2026', description: 'First version.' },
+  ]}
 />
