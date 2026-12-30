@@ -16,7 +16,8 @@ import { holdStill } from '@/components/docs/kit/hold-still';
 import { Pulled } from '@/components/docs/kit/pulled';
 import { Sleeping, whenNear } from '@/components/docs/kit/sleeping';
 import { isExampleReady, toInstallCode, useExample } from '@/components/docs/kit/sources';
-import { textOf } from '@/components/docs/toc-groups';
+import { Toc } from '@/components/docs/page';
+import { headingOf, sceneGroups, textOf } from '@/components/docs/toc-groups';
 import { enterScene } from '@/lib/shared';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -43,22 +44,29 @@ const titlesIn = (children: ReactNode) =>
     .filter(isValidElement<Partial<GroupProps>>)
     .flatMap(({ props }) => props.title ?? []);
 
+const besideTheScenes =
+  'absolute inset-y-0 start-full hidden w-55 ps-10 @min-[85rem]/page:block @min-[90rem]/page:w-65';
+
 export const Scenes = ({ children }: { children: ReactNode }) => {
   const [picked, setPicked] = useState(all);
   const tasks = titlesIn(children);
-
-  if (tasks.length === 0)
-    return (
-      <div className="@container">
-        <h2 className="sr-only">Scenes</h2>
-        <div className={gridClass}>{children}</div>
-      </div>
-    );
+  const groups = sceneGroups(children);
+  const shown = groups.filter(({ label }) => picked === all || picked === label);
 
   return (
-    <Groups label="Show scenes for" onPick={setPicked} picked={picked} titles={tasks}>
-      {children}
-    </Groups>
+    <div className="relative">
+      {tasks.length === 0 ? (
+        <div className="@container">
+          <h2 className="sr-only">Scenes</h2>
+          <div className={gridClass}>{children}</div>
+        </div>
+      ) : (
+        <Groups label="Show scenes for" onPick={setPicked} picked={picked} titles={tasks}>
+          {children}
+        </Groups>
+      )}
+      <Toc className={besideTheScenes} groups={shown} toc={groups.flatMap(({ items }) => items)} />
+    </div>
   );
 };
 
@@ -179,11 +187,7 @@ type CardProps = {
 };
 
 const Card = ({ id, title, actions, stage }: CardProps) => (
-  <article
-    id={id}
-    aria-labelledby={`${id}-name`}
-    className="flex min-w-0 scroll-mt-6 flex-col gap-1.5"
-  >
+  <>
     {stage}
     <div className="flex items-center gap-1">
       <h3 id={`${id}-name`} className="min-w-0 text-sm font-medium text-foreground">
@@ -191,7 +195,7 @@ const Card = ({ id, title, actions, stage }: CardProps) => (
       </h3>
       <div className="flex shrink-0">{actions}</div>
     </div>
-  </article>
+  </>
 );
 
 const OpenedScene = ({
@@ -229,7 +233,6 @@ const OpenedScene = ({
   );
 };
 
-type HeadingProps = { id?: string; children?: ReactNode };
 type SceneProps = {
   name: string;
   wide?: boolean;
@@ -246,8 +249,8 @@ const LiveScene = ({
   children,
 }: SceneProps) => {
   const code = useExample(name)?.code ?? '';
-  const [heading, ...about] = Children.toArray(children).filter(isValidElement<HeadingProps>);
-  const { id, children: title } = heading?.props ?? {};
+  const { id, children: title } = headingOf(children);
+  const about = Children.toArray(children).filter(isValidElement).slice(1);
   const stage = <Stage name={name} />;
   const card = {
     id,
@@ -262,12 +265,22 @@ const LiveScene = ({
   );
 };
 
-export const Scene = (props: SceneProps) => (
-  <Sleeping
-    name={`scene/${props.name}`}
-    className={cn('flex min-w-0 flex-col', props.wide && '@min-[56.5rem]:col-span-2')}
-    isReady={isExampleReady(props.name)}
-  >
-    <LiveScene {...props} />
-  </Sleeping>
-);
+export const Scene = (props: SceneProps) => {
+  const { id } = headingOf(props.children);
+
+  return (
+    <article
+      id={id}
+      aria-labelledby={`${id}-name`}
+      className={cn('min-w-0 scroll-mt-6', props.wide && '@min-[56.5rem]:col-span-2')}
+    >
+      <Sleeping
+        name={`scene/${props.name}`}
+        className="flex min-w-0 flex-col gap-1.5"
+        isReady={isExampleReady(props.name)}
+      >
+        <LiveScene {...props} />
+      </Sleeping>
+    </article>
+  );
+};

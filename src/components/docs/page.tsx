@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { BugIcon } from 'lucide-react';
 import { type ReactNode, type RefObject, use, useEffect, useRef, useState } from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
-import { groupToc, shortenApiParts, type TocGroup } from '@/components/docs/toc-groups';
+import type { TocGroup } from '@/components/docs/toc-groups';
 import { nameUnder } from '@/components/docs/tree';
 import { cn } from 'cn';
 import { absoluteUrl } from '@/lib/meta';
@@ -213,7 +213,9 @@ const useStartOf = (nav: RefObject<HTMLElement | null>) => {
   }, [nav]);
 };
 
-export const Toc = ({ toc }: { toc: TOCItemType[] }) => {
+type TocProps = { className: string; groups: readonly TocGroup[]; toc: TOCItemType[] };
+
+export const Toc = ({ className, groups, toc }: TocProps) => {
   const list = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLElement>(null);
   useStartOf(nav);
@@ -221,24 +223,22 @@ export const Toc = ({ toc }: { toc: TOCItemType[] }) => {
   return (
     <AnchorProvider toc={toc} single>
       <ScrollProvider containerRef={list}>
-        <nav
-          ref={nav}
-          aria-label="On this page"
-          className="sticky top-6 hidden w-45 shrink-0 self-start xl:block"
-        >
-          <ScrollArea
-            ref={list}
-            className="flex h-auto max-h-[calc(100dvh-var(--contents-top,14rem)-24px)] flex-col **:data-[slot=scroll-area-scrollbar]:hidden"
-            overscrollContain
-            scrollFade
-          >
-            <div className="flex flex-col gap-5">
-              {groupToc(shortenApiParts(toc)).map((group) => (
-                <TocGroupView key={group.items.at(0)?.url} {...group} />
-              ))}
-            </div>
-          </ScrollArea>
-        </nav>
+        <div className={cn('shrink-0', className)}>
+          <nav ref={nav} aria-label="On this page" className="sticky top-6">
+            <ScrollArea
+              ref={list}
+              className="flex h-auto max-h-[calc(100dvh-var(--contents-top,14rem)-24px)] flex-col **:data-[slot=scroll-area-scrollbar]:hidden"
+              overscrollContain
+              scrollFade
+            >
+              <div className="flex flex-col gap-5">
+                {groups.map((group) => (
+                  <TocGroupView key={group.items.at(0)?.url} {...group} />
+                ))}
+              </div>
+            </ScrollArea>
+          </nav>
+        </div>
       </ScrollProvider>
     </AnchorProvider>
   );
