@@ -5,63 +5,29 @@ description: A command palette lets people type to find a page or an action and 
 
 <Example name="command-1" />
 
-People meet the command palette when they press a shortcut or a button and want to get somewhere fast, without the mouse. Every palette is made of four parts.
-
-- **Input.** A search field with a magnifier. The list filters as people type.
-- **List.** The matches, one item per page or action, in optional groups with a label.
-- **Panel.** Holds the list, and the empty message when nothing matches.
-- **Footer.** An optional strip with key hints, such as Navigate, Open and Close.
-
-Most palettes live in a dialog. The same parts also work on the page, without one.
+People meet the command palette when they press a shortcut or a button and want to get somewhere fast, without the mouse. Most palettes live in a dialog. The same parts also work [on the page](#standalone-command-without-dialog).
 
 ## Best practices
 
 **Use a palette for people who know what they want.** It is the fastest way to a page or an action when people can name it. It doesn't replace the navigation, because people who don't know the names yet need something to browse.
 
-**Open it with a shortcut and a button.** A shortcut such as ⌘K is quick for people who use the palette every day. A visible button with the shortcut on it lets everyone else find the palette and learn the keys.
+**Open it with ⌘K and with a button.** Most palettes open with ⌘K, or Ctrl K on Windows, so people try it first. A visible button with the shortcut on it lets everyone else find the palette and learn the keys. Leave ⌘F and ⌘L to the browser.
 
-**Use ⌘K, the shortcut people know.** Most palettes open with ⌘K, or Ctrl K on Windows, so people try it first. Leave ⌘F and ⌘L to the browser, and give each shortcut one job. The examples here use ⌘J, because ⌘K already opens the search of these docs.
+**Show recent items before people type.** An empty palette is a blank page. The last few pages and actions let people go back with one key. Let them clear the list, because anyone who sees the screen sees it too.
 
 **Group the results when they mix kinds.** Pages, recent items and actions read as one list until a label splits them. With Suggestions and Commands on top, people scan only the group they need.
 
-**Show recent items before people type.** An empty palette is a blank page. The last few pages and actions people used let them go back with one key. Let them clear the list, because anyone who sees the screen sees it too.
+**Say in the placeholder what to search.** A form field has a label above it, a palette has not. Search for apps and commands… tells people what the list holds.
 
-**Close the palette when an item runs.** People picked what they wanted. Leaving the palette open hides the result of their choice.
-
-## Content
-
-**Write a placeholder that says what to search.** A form field has a label above it, a palette has not. So the placeholder tells people what the list holds before they type, such as Search for apps and commands…
-
-<Callout tone="developer">
-  A placeholder is a hint, and it goes away as people type. Pass `aria-label` to `CommandInput` too,
-  such as Search pages and actions, so a screen reader always has a name for the field.
-</Callout>
-
-## Variants
-
-- **Dialog.** The usual palette. It opens over the page with a dimmed, blurred backdrop. You close it in the item's `onClick` when an item runs.
-- **On the page.** `Command` without a dialog. For a search that is part of the page, such as a start screen. Pass `autoFocus={false}` to `CommandInput`, so the page does not jump to it on load.
-- **Grouped.** Pass groups to `items`, each with its own `items`, and render a `CommandGroup` per group.
+**Close it when an item runs.** People picked what they wanted. An open palette hides the result of their choice.
 
 ## Behavior
 
-**Type at once.** The input takes focus when the palette opens, so the first key people press already filters.
+**The first key already filters.** The input takes focus when the palette opens.
 
-**Keep one item highlighted.** The first match is always highlighted, so Enter runs it without an arrow key. The highlight stays where it is when the pointer leaves the list, so people never lose their place.
+**One item is always highlighted.** It is the first match, so Enter runs it without an arrow key. The highlight stays when the pointer leaves the list, and it is a calm wash, because it only says what Enter runs.
 
-**Highlight calmly.** The highlighted item takes a Cobalt wash at 8% and its icon turns Cobalt, while the text stays dark. The highlight only says what Enter runs. A solid fill would read as a choice already made, and filled Cobalt belongs to the main button.
-
-<Callout tone="developer">
-  The list filters without a word to screen readers, and only `CommandEmpty` is read out. Add an
-  `AutocompleteStatus` inside `Command` that says how many items match, such as 12 results.
-</Callout>
-
-**Scroll inside, never the page.** The palette is at most 480 px tall. Longer lists scroll inside the panel and fade at the edge, so people see there is more.
-
-<Callout tone="developer">
-  The shortcut is yours to add. The main example listens for ⌘J or Ctrl J on the document and
-  toggles the controlled `open` state, as the With keyboard shortcut example shows.
-</Callout>
+**The list scrolls, never the page.** Longer lists fade at the edge, so people see there is more.
 
 ### Specifications
 
@@ -126,6 +92,14 @@ The palette builds on [Autocomplete](/docs/autocomplete), so the CLI adds the au
 Import the parts. Pass your items to `Command`, and render each one in the function you pass to `CommandList`.
 
 <Snippet name="command-usage" title="go-to.tsx" highlight={[26, 31]} />
+
+### What to look out for
+
+- **Name the field.** A placeholder goes away as people type. Pass `aria-label` to `CommandInput` too, such as Search pages and actions.
+- **Say how many match.** The list filters without a word to screen readers, and only `CommandEmpty` is read out. Add an `AutocompleteStatus` inside `Command`, such as 12 results.
+- **Close it yourself.** Set `open` to false in the `onClick` of an item.
+- **The shortcut is yours to add.** Listen for it on the document, [as here](#with-keyboard-shortcut). The examples use ⌘J, because ⌘K opens the search of these docs.
+- **Keep the page still.** On the page, pass `autoFocus={false}` to `CommandInput`, so the page does not jump to it on load.
 
 ## Anatomy
 
@@ -470,6 +444,11 @@ The main example opens with ⌘J or Ctrl J. Listen on the document and toggle th
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 110,
+    },
     {
       name: '23 December 2026',
       description: 'The palette opens and closes at once, so people can type right away.',

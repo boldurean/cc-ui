@@ -7,19 +7,13 @@ import { Badge } from '../../registry/default/ui/badge';
 
 <Example name="badge-1" />
 
-People meet badges next to a title, in a table cell, on a tab or in a list row. A badge tells them the state of the thing beside it, so they can scan a page without opening each item. Every badge is made of up to three parts.
-
-- **Tone.** The variant. It says what kind of news this is, from neutral to urgent.
-- **Label.** One or two words, or a number.
-- **Icon.** An optional icon before the label.
-
-Every tone comes in three sizes: small, default and large.
+People meet badges next to a title, in a table cell, on a tab or in a list row. A badge tells them the state of the thing beside it, so they can scan a page without opening each item.
 
 ## Best practices
 
-**Use a badge for a state, not for an action.** A badge reads as a label, so people don't expect to press it. When something should happen on a press, use a button.
+**Use a badge for a state, not for an action.** It reads as a label, so people don't expect to press it. When something should happen on a press, use a button.
 
-**Keep one badge per item.** When every row carries three badges, none of them stands out. Show the one state people scan for, and put the rest on the detail page.
+**Keep one badge per item.** When every row carries three, none of them stands out. Show the one state people scan for, and put the rest on the detail page.
 
 <DoDont>
   <Dont>
@@ -35,60 +29,48 @@ Every tone comes in three sizes: small, default and large.
 
 **Pick the tone by meaning, the same way every time.** People learn the colors fast and stop reading the words. If Success once means something that failed, they stop trusting every badge on the page.
 
-<Callout tone="developer">
-  If a badge must act, such as a tag that opens a filtered list, pass a link or a button to
-  `render`. It then gets a pointer cursor, a hover color, a focus ring and a 44 × 44 px touch area.
-</Callout>
+**Write the state, not the field name.** Overdue, not Status: overdue. The place of the badge already says what it describes.
 
-## Content
-
-People read a badge in a glance, next to other text. Every extra word slows them down.
-
-**Write the state, not the field name.** Overdue, not Status: overdue. The badge's place already says what it describes.
-
-<DoDont>
-  <Dont>
-    <Badge variant="error">Status: overdue</Badge>
-  </Dont>
-  <Do>
-    <Badge variant="error">Overdue</Badge>
-  </Do>
-</DoDont>
-
-**Keep the Cobalt count for what waits.** A blue number reads as unread or to do, such as 3 new orders. A quiet gray one is for a count that only informs.
+**Change the badge where it stands.** When an order turns Paid while people read the list, swap the badge and leave it at that. A toast about the same change is noise.
 
 ## Variants
 
-The variant tells people how much the state matters. Pick it by meaning, not by look.
-
-- **Default.** A filled Cobalt badge, the loudest. Use it for a count of what waits for people and for news they should notice, such as New.
-- **Secondary.** A light gray wash. A neutral state that should stay in the background, such as Draft, or a quiet count on a page.
-- **Outline.** A white badge with an edge. Tags and categories, where many badges sit side by side.
-- **Success.** A light green fill. Something is done or ready, such as Paid or In stock.
-- **Warning.** A light amber fill. Something needs attention soon, such as Low stock.
-- **Error.** A light red fill. Something failed or is late, such as Overdue.
-- **Info.** A light blue fill. Neutral news that is worth a look, such as Updated.
-- **Destructive.** A solid red fill with white text. Keep it for the rare state that needs action now, so it keeps its weight.
-
-Six more colors tell kinds apart: <Badge variant="cobalt" size="lg">cobalt</Badge> blue, <Badge variant="azure" size="lg">azure</Badge> light blue, <Badge variant="iris" size="lg">iris</Badge> purple, <Badge variant="jade" size="lg">jade</Badge> green, <Badge variant="ember" size="lg">ember</Badge> orange and <Badge variant="citron" size="lg">citron</Badge> yellow. Use them when people need to see at a glance which group an item belongs to, such as where stock came from.
-
-**Keep kinds and states apart.** A color for a kind is neither good nor bad news. A green Recycling next to a green Paid makes people read both twice. Show kinds in one column and states in another, and give each kind one color everywhere.
-
-**Use as few colors as you can.** Outline is enough for most tags. Past four colors people stop matching them to a meaning and read the words.
+<Looks>
+  <Look name="Default" sample={<Badge>New</Badge>}>
+    The loudest. News people should notice, or a count of what waits for them.
+  </Look>
+  <Look name="Secondary" sample={<Badge variant="secondary">Draft</Badge>}>
+    A state that stays in the background, or a count that only informs.
+  </Look>
+  <Look name="Outline" sample={<Badge variant="outline">Network</Badge>}>
+    Tags and categories, where many badges sit side by side.
+  </Look>
+  <Look name="Success" sample={<Badge variant="success">In stock</Badge>}>
+    Something is done or ready.
+  </Look>
+  <Look name="Warning" sample={<Badge variant="warning">Low stock</Badge>}>
+    Something needs attention soon.
+  </Look>
+  <Look name="Error" sample={<Badge variant="error">Overdue</Badge>}>
+    Something failed or is late.
+  </Look>
+  <Look name="Info" sample={<Badge variant="info">Updated</Badge>}>
+    Neutral news that is worth a look.
+  </Look>
+  <Look name="Destructive" sample={<Badge variant="destructive">Down</Badge>}>
+    The rare state that needs action now. Keep it rare, so it keeps its weight.
+  </Look>
+</Looks>
 
 **Pick the size by the text next to it.** Small fits dense tables and tabs, default fits list rows, large sits next to a page title.
 
-## Behavior
+## Colors for kinds
 
-A badge is a label, so it stays still and never pretends to be a control.
+Six more colors tell kinds apart: <Badge variant="cobalt" size="lg">cobalt</Badge>, <Badge variant="azure" size="lg">azure</Badge>, <Badge variant="iris" size="lg">iris</Badge>, <Badge variant="jade" size="lg">jade</Badge>, <Badge variant="ember" size="lg">ember</Badge> and <Badge variant="citron" size="lg">citron</Badge>. Use them when people need to see at a glance which group an item belongs to, such as where stock came from.
 
-**Never lift or press.** A badge has no shadow and no press state. People can tell it from a button at a glance.
+**Keep kinds and states apart.** A green Recycling next to a green Paid makes people read both twice. Show kinds in one column and states in another, and give each kind one color everywhere.
 
-**A single digit makes a square.** The badge is never narrower than it is tall. Add `rounded-full` and the 7 stands in a circle.
-
-**Change the badge where it stands.** When an order turns Paid while people read the list, swap the badge and leave it at that. A toast about the same change is noise. Keep counts in step with the data: a count that lags sends people looking for news that is already gone.
-
-**Answer only when it acts.** A badge rendered as a link or a button shows a focus ring for keyboard users, and the filled and outline tones change a little on hover. A plain badge does neither, so it never looks pressable.
+**Use as few colors as you can.** Outline is enough for most tags. Past four colors people stop matching them to a meaning and read the words.
 
 ### Specifications
 
@@ -113,6 +95,11 @@ A badge is a label, so it stays still and never pretends to be a control.
       name: 'Colors for kinds',
       description:
         'The color at 12% as the fill, 16% in dark mode. Text at 5.5:1 or more on white, on gray and in dark mode.',
+    },
+    {
+      name: 'Shape',
+      description:
+        'No shadow and no press state, so nobody takes it for a button. Never narrower than it is tall.',
     },
     { name: 'Icon', description: '14 px, 12 px from 640 px, at 80% opacity.' },
     {
@@ -199,59 +186,29 @@ The look of the badge as a class string, built with `class-variance-authority`. 
 
 ## Examples
 
-### Outline
+### Variants
 
-<Example name="badge-2" />
+<Example name="badge-variants" />
 
-### Secondary
+### Sizes
 
-<Example name="badge-3" />
-
-### Destructive
-
-<Example name="badge-4" />
-
-### Info
-
-<Example name="badge-5" />
-
-### Success
-
-<Example name="badge-6" />
-
-### Warning
-
-<Example name="badge-7" />
-
-### Error
-
-<Example name="badge-8" />
-
-### Colors for kinds
-
-<Example name="badge-14" />
-
-### Small
-
-<Example name="badge-9" />
-
-### Large
-
-<Example name="badge-10" />
+<Example name="badge-sizes" />
 
 ### With icon
 
 <Example name="badge-11" />
 
-### With link
-
-A link with the badge look. It keeps its address and is announced as a link.
-
-<Example name="badge-12" />
-
 ### With count
 
+A single digit is a square. Add `rounded-full`, and it stands in a circle.
+
 <Example name="badge-13" />
+
+### A badge that acts
+
+Pass a link or a button to `render`, for a tag that opens a filtered list. The badge then gets a pointer cursor, a hover color, a focus ring and a touch area of 44 × 44 px. A plain badge has none of them.
+
+<Example name="badge-12" />
 
 ## Resources
 
@@ -282,6 +239,12 @@ A link with the badge look. It keeps its address and is announced as a link.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'A shorter guide, with a sample next to every variant. One example shows all of them.',
+      pr: 110,
+    },
     {
       name: '28 December 2026',
       description:
