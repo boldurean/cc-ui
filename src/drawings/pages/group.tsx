@@ -1,70 +1,107 @@
-import { EllipsisIcon, FileIcon, ImageIcon } from 'lucide-react';
-import { across, makeDrawing, moves, Note, opacity } from '@/drawings/kit';
-import { Box, Icon, Label, Rule } from '@/drawings/ui';
+import { areaOf, beat, type Box, slants, soft } from '@/drawings/geometry';
+import { Clip, Ink, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const loop = 6.4;
-const widths = [78, 84, 36];
-const starts = [0, 78, 162];
-const gap = 12;
+const wall = 12;
+const size = { y: 60, w: 132, h: 108 };
+const pitch = size.w - wall;
+const corner = 30;
+const apart = 28;
+const names = ['Files', 'Media', 'More'];
+const media = 174;
+const words = size.y + size.h + 26;
 
-const Contents = ({ index }: { index: number }) => {
-  const x = starts.at(index) ?? 0;
-  if (index === 2) return <Icon of={EllipsisIcon} x={x + 18} y={18} className="text-foreground" />;
-  const [name, icon] = index === 0 ? ['Files', FileIcon] : ['Media', ImageIcon];
+const joins = [
+  { at: 0.6, side: -1 },
+  { at: 2.8, side: 1 },
+];
+const [parts, loop] = [6, 7.8];
+
+const stateAt = (time: number, at: number) => ({
+  near: beat(time, at, 0.9) - beat(time, parts + 0.35, 0.9),
+  one: beat(time, at + 1.2, 0.6) - beat(time, parts, 0.5),
+});
+
+type Sides = { left: number; right: number };
+type Place = { x: number; round: Sides };
+
+const outline = ({ x, y, w, h }: Omit<Box, 'r'>, { left, right }: Sides) =>
+  `M${x + left} ${y}H${x + w - right}a${right} ${right} 0 0 1 ${right} ${right}V${y + h - right}a${right} ${right} 0 0 1 ${-right} ${right}H${x + left}a${left} ${left} 0 0 1 ${-left} ${-left}V${y + left}a${left} ${left} 0 0 1 ${left} ${-left}z`;
+
+const bodyOf = ({ x, round }: Place, taller = 0) =>
+  outline({ x, y: size.y - taller, w: size.w, h: size.h + 2 * taller }, round);
+
+const roomOf = ({ x, round: { left, right } }: Place) => {
+  const inside = 1 - wall / corner;
+  return outline(
+    { x: x + wall, y: size.y + wall, w: size.w - 2 * wall, h: size.h - 2 * wall },
+    { left: left * inside, right: right * inside }
+  );
+};
+
+type RoomProps = { id: string; name: string; place: Place; outside: string };
+
+const Room = ({ id, name, place, outside }: RoomProps) => {
+  const hatch = (
+    <Ink as="hatch" clip={`${id}-body`} d={slants(areaOf({ x: place.x, ...size }), 8)} />
+  );
   return (
     <>
-      <Icon of={icon} x={x + 19} y={18} className="text-foreground" />
-      <Label x={x + 32} y={18}>
+      <Clip id={`${id}-body`} d={bodyOf(place)} />
+      <Clip id={`${id}-free`} d={`M0 0H480V256H0z${outside}`} />
+      {place.x === media ? hatch : <g clipPath={`url(#${id}-free)`}>{hatch}</g>}
+      <Ink clip={`${id}-free`} d={bodyOf(place)} />
+      <Solid d={roomOf(place)} />
+      <Label x={place.x + size.w / 2} y={size.y + size.h / 2}>
         {name}
       </Label>
     </>
   );
 };
 
-const slide = (distance: number) => moves(loop, 0.6, [2.4, across(0)], [5.8, across(distance)]);
+const Seam = ({ x, near, one }: { x: number; near: number; one: number }) => (
+  <>
+    <Label quiet opacity={soft(near, 0.8, 1) * (1 - soft(one, 0, 0.4))} x={x} y={words}>
+      Two edges
+    </Label>
+    <Label note opacity={soft(one, 0.6, 1)} x={x} y={words}>
+      One line
+    </Label>
+  </>
+);
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'group',
+export const { Hero, Compact } = makePlan({
   loop,
-  width: 222,
-  height: 36,
-  scale: 1.9,
-  tracks: {
-    first: slide(-gap),
-    second: slide(0),
-    third: slide(gap),
-    joined: opacity([0, 1], [2.4, 1], [2.5, 0], [6.3, 0], [6.4, 1]),
-    apart: opacity([0, 0], [2.4, 0], [2.5, 1], [6.3, 1], [6.4, 0]),
+  still: 4,
+  compact: { x: 6, y: 48, width: 468, height: 132 },
+  draw: (time, id) => {
+    const seams = joins.map(({ at, side }) => {
+      const { near, one } = stateAt(time, at);
+      const shift = side * (pitch + wall * (1 - one) + apart * (1 - near));
+      const x = media + (size.w + shift) / 2;
+      return { near, one, x, round: corner * (1 - one), beside: media + shift };
+    });
+    const [before, after] = seams;
+    if (!before || !after) return null;
+    const files = { x: before.beside, round: { left: corner, right: before.round } };
+    const middle = { x: media, round: { left: before.round, right: after.round } };
+    const more = { x: after.beside, round: { left: after.round, right: corner } };
+    const places = [files, middle, more];
+
+    return (
+      <>
+        <Tint d={places.map((place) => bodyOf(place)).join('')} opacity={1.4} />
+        {places.map((place, index) => {
+          const name = names.at(index) ?? '';
+          const beside = bodyOf(files, -0.7) + bodyOf(more, -0.7);
+          const outside = place === middle ? beside : bodyOf(middle, 0.7);
+          return (
+            <Room key={name} id={`${id}-${name}`} name={name} outside={outside} place={place} />
+          );
+        })}
+        {seams.map(({ near, one, x }) => (
+          <Seam key={Math.sign(x - 240)} near={near} one={one} x={x} />
+        ))}
+      </>
+    );
   },
-  part: (
-    <g transform="translate(12 0)">
-      <g className="group-joined">
-        <Box x={0} y={0} w={198} h={36} look="field" />
-        <Rule d="M78 0.5v35M162 0.5v35" className="stroke-input" />
-      </g>
-      {['first', 'second', 'third'].map((key, index) => (
-        <g key={key} className={`group-${key}`}>
-          <Box
-            x={starts.at(index) ?? 0}
-            y={0}
-            w={widths.at(index) ?? 0}
-            h={36}
-            look="field"
-            className="group-apart"
-          />
-          <Contents index={index} />
-        </g>
-      ))}
-    </g>
-  ),
-  notes: ({ x, y }) => (
-    <>
-      <Note x={x(111)} y={y(52)} anchor="middle" className="group-joined">
-        Together: one frame, round only at its ends
-      </Note>
-      <Note x={x(111)} y={y(52)} anchor="middle" className="group-apart">
-        Apart: each round on its own
-      </Note>
-    </>
-  ),
 });

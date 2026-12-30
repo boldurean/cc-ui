@@ -1,187 +1,91 @@
-import type { ReactNode } from 'react';
-import { Drawing, Leader, Note, opacity, Timeline, Words } from '@/drawings/kit';
-import { cn } from 'cn';
+import { beat, box, part, slants, springAcross, trip } from '@/drawings/geometry';
+import { Clip, Drawn, Ink, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const real = { height: 18, radius: 6, edge: 4, icon: 12, gap: 4, type: 12, rowType: 14 };
+const tall = 140;
+const [left, top] = [76, 40];
+const middle = top + tall / 2;
+const pixel = tall / 18;
+const [digit, pad] = [7 * pixel, 4 * pixel];
+const widthOf = (digits: number) => Math.max(tall, digits * digit + 2 * pad);
 
-const icons = {
-  check: 'M20 6 9 17l-5-5',
-  clock: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6v6l4 2',
-  alert: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01',
+const [gap, thick, plate, wall] = [4, 17, 11, 420];
+const start = left - gap - thick;
+const rail = top + tall + gap + thick;
+const gauge = `M${start} ${top}H${left - gap}V${rail - thick}H${left + tall}V${rail}H${start}z`;
+const frame = `M${wall} ${top}h9V${rail + 9}H${start}v-9H${wall}z`;
+const ground = slants({ left: start - 9, right: wall + 9, top, bottom: rail + 9 }, 8);
+
+const signs = {
+  seven: 'M-18 -33H18L-5 33',
+  one: 'M-10 -21L4 -33V33',
+  two: 'M-18 -15A18 18 0 1 1 14.2 -3.9L-18 33H19',
+  eight: 'M0 -3a18 18 0 1 1 0 36a18 18 0 1 1 0 -36a15 15 0 1 1 0 -30a15 15 0 1 1 0 30',
 };
+const placeOf = (index: number) => left + pad + (index + 0.5) * digit;
 
-type Look = {
-  label: string;
-  text: number;
-  icon?: string;
-  ground: string;
-  ink: string;
-  line: string;
-};
+const [two, three, one, loop] = [1, 2.9, 4.9, 7.2];
+const digits = [
+  { d: signs.one, x: placeOf(0), from: two + 0.2, to: one },
+  { d: signs.two, x: placeOf(1), from: two + 0.35, to: one },
+  { d: signs.eight, x: placeOf(2), from: three + 0.15, to: one },
+];
 
-const looks = {
-  paid: {
-    label: 'Paid',
-    text: 22.82,
-    icon: icons.check,
-    ground: 'fill-success/8 dark:fill-success/16',
-    ink: 'fill-success-foreground',
-    line: 'stroke-success-foreground',
-  },
-  due: {
-    label: 'Due Friday',
-    text: 56.3,
-    icon: icons.clock,
-    ground: 'fill-warning/8 dark:fill-warning/16',
-    ink: 'fill-warning-foreground',
-    line: 'stroke-warning-foreground',
-  },
-  overdue: {
-    label: 'Overdue',
-    text: 45.2,
-    icon: icons.alert,
-    ground: 'fill-destructive/8 dark:fill-destructive/16',
-    ink: 'fill-destructive-foreground',
-    line: 'stroke-destructive-foreground',
-  },
-  draft: {
-    label: 'Draft',
-    text: 26.42,
-    ground: 'fill-secondary',
-    ink: 'fill-secondary-foreground',
-    line: 'stroke-secondary-foreground',
-  },
-} satisfies Record<string, Look>;
+const widthAt = (time: number) =>
+  tall +
+  (widthOf(2) - tall) * trip(time, two, one + 0.15, 0.6) +
+  (widthOf(3) - widthOf(2)) * trip(time, three, one + 0.15, 0.6);
 
-const iconSpace = (look: Look) => (look.icon ? real.icon + real.gap : 0);
-const widthOf = (look: Look) => real.edge * 2 + iconSpace(look) + look.text;
-
-type BadgeProps = { look: Look; x: number; y: number; scale: number; className?: string };
-
-const BadgePart = ({ look, x, y, scale, className }: BadgeProps) => (
-  <g className={className}>
-    <rect
-      x={x}
-      y={y - (real.height * scale) / 2}
-      width={widthOf(look) * scale}
-      height={real.height * scale}
-      rx={real.radius * scale}
-      className={look.ground}
-    />
-    {look.icon ? (
-      <path
-        d={look.icon}
-        transform={`translate(${x + real.edge * scale} ${y - (real.icon * scale) / 2}) scale(${(real.icon * scale) / 24})`}
-        strokeWidth="2"
-        strokeLinecap="round"
-        className={cn('fill-none opacity-80', look.line)}
-      />
-    ) : null}
-    <Words
-      x={x + (real.edge + iconSpace(look)) * scale}
-      y={y}
-      size={real.type * scale}
-      className={look.ink}
-    >
-      {look.label}
-    </Words>
+const Digit = ({ d, x, share }: { d: string; x: number; share: number }) => (
+  <g transform={`translate(${x} ${middle})`}>
+    <Drawn d={d} opacity={share > 0 ? 1 : 0} share={share} />
   </g>
 );
 
-const loop = 6.4;
-const tracks = {
-  due: opacity([0, 1], [2.4, 1], [2.8, 0], [5.8, 0], [6.4, 1]),
-  overdue: opacity([0, 0], [2.4, 0], [2.8, 1], [5.8, 1], [6.4, 0]),
-  before: opacity([0, 1], [2.2, 1], [2.4, 0], [6.2, 0], [6.4, 1]),
-  after: opacity([0, 0], [3, 0], [3.2, 1], [5.6, 1], [5.8, 0], [6.4, 0]),
-};
-
-type ListProps = { width: number; top: number; pitch: number; badgeX: number; scale: number };
-
-const List = ({ width, top, pitch, badgeX, scale }: ListProps) => {
-  const middle = (row: number) => top + pitch * (row + 0.5);
-  const row = (index: number, id: string, amount: string, badge: ReactNode) => (
-    <g key={id}>
-      {index > 0 ? (
-        <path d={`M0 ${top + pitch * index}H${width}`} className="stroke-border" />
-      ) : null}
-      <Words x={0} y={middle(index)} size={real.rowType * scale}>
-        {id}
-      </Words>
-      {badge}
-      <Words
-        x={width}
-        y={middle(index)}
-        size={real.rowType * scale}
-        anchor="end"
-        className="font-normal"
-      >
-        {amount}
-      </Words>
-    </g>
-  );
-  const place = { x: badgeX, scale };
-
-  return (
-    <>
-      {row(0, 'INV-2041', '€1,250.00', <BadgePart look={looks.paid} y={middle(0)} {...place} />)}
-      {row(
-        1,
-        'INV-2042',
-        '€480.00',
-        <>
-          <BadgePart look={looks.due} y={middle(1)} className="badge-due" {...place} />
-          <BadgePart look={looks.overdue} y={middle(1)} className="badge-overdue" {...place} />
-        </>
-      )}
-      {row(2, 'INV-2043', '€96.50', <BadgePart look={looks.draft} y={middle(2)} {...place} />)}
-    </>
-  );
-};
-
-const hero = { width: 480, top: 46, pitch: 56, badgeX: 132, scale: 1.3 };
-const heroMiddle = (row: number) => hero.top + hero.pitch * (row + 0.5);
-const edgeOf = (look: Look) => hero.badgeX + widthOf(look) * hero.scale;
-const iconX = hero.badgeX + (real.edge + real.icon / 2) * hero.scale;
-const labelX = hero.badgeX + (real.edge + iconSpace(looks.paid) + looks.paid.text / 2) * hero.scale;
-const badgeTop = heroMiddle(0) - (real.height * hero.scale) / 2 - 4;
-
-const ToneNote = ({ look, row, children }: { look: Look; row: number; children: string }) => (
+const Count = ({ time }: { time: number }) => (
   <>
-    <Leader d={`M${edgeOf(look) + 6} ${heroMiddle(row)}h14`} />
-    <Note x={edgeOf(look) + 26} y={heroMiddle(row)}>
-      {children}
-    </Note>
+    <Digit
+      d={signs.seven}
+      share={1 - part(time, two - 0.1, two + 0.15) + part(time, one + 0.45, one + 0.85)}
+      x={left + tall / 2}
+    />
+    {digits.map(({ d, x, from, to }) => (
+      <Digit key={x} d={d} share={beat(time, from, 0.5) - part(time, to, to + 0.3)} x={x} />
+    ))}
   </>
 );
 
-export const Hero = () => (
-  <Drawing width={480} height={224}>
-    <Timeline name="badge" loop={loop} tracks={tracks} />
-    <List {...hero} />
-    <g className="badge-before">
-      <Leader d={`M${iconX} 40V${badgeTop}M${labelX} 22V${badgeTop}`} />
-      <Note x={iconX} y={31} anchor="middle">
-        Icon
-      </Note>
-      <Note x={labelX} y={13} anchor="middle">
-        Label
-      </Note>
-      <ToneNote look={looks.paid} row={0}>
-        Tone: success
-      </ToneNote>
-    </g>
-    <g className="badge-after">
-      <ToneNote look={looks.overdue} row={1}>
-        Tone: error
-      </ToneNote>
-    </g>
-  </Drawing>
-);
+export const { Hero, Compact } = makePlan({
+  loop,
+  still: 0.4,
+  compact: { x: 46, y: 26, width: 392, height: 188 },
+  draw: (time, id) => {
+    const wide = widthAt(time);
+    const face = left + wide;
 
-export const Compact = () => (
-  <Drawing width={336} height={128}>
-    <Timeline name="badge" loop={loop} tracks={tracks} />
-    <List width={336} top={1} pitch={42} badgeX={104} scale={1.15} />
-  </Drawing>
-);
+    return (
+      <>
+        <Clip id={`${id}-frame`} d={frame} />
+        <Ink as="detail" clip={`${id}-frame`} d={ground} />
+        <Ink d={`M${wall} ${top}V${rail}H${start}`} />
+        <Tint d={gauge} opacity={2} />
+        <Ink d={gauge} />
+        <Ink d={box({ x: left, y: top, w: wide, h: tall, r: 6 * pixel })} />
+        <Count time={time} />
+        <Ink as="detail" d={springAcross(middle, face + plate, wall, 14, 9)} />
+        <Solid d={box({ x: face, y: top - 8, w: plate, h: rail - top + 8, r: 2 })} />
+        <Label x={start + thick / 2} y={middle}>
+          18
+        </Label>
+        <Label x={left + tall / 2} y={rail - thick / 2}>
+          18
+        </Label>
+        <Label anchor="start" x={start} y={top - 18}>
+          New orders
+        </Label>
+        <Label quiet x={(start + wall) / 2} y={rail + 28}>
+          Never narrower than tall
+        </Label>
+      </>
+    );
+  },
+});
