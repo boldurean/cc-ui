@@ -1,45 +1,81 @@
-import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react';
-import { makeDrawing, pressed, shown } from '@/drawings/kit';
-import { Box, Icon, Label, Lit, Tap, Text } from '@/drawings/ui';
+import { type Box, box, ease, journey, part, soft } from '@/drawings/geometry';
+import { Pointer } from '@/drawings/parts';
+import { Ink, Label, makePlan, Tint } from '@/drawings/plan';
 
-const loop = 7;
+const row = 30;
+const trigger: Box = { x: 132, y: 113, w: 176, h: row, r: 9 };
+const middle = trigger.y + row / 2;
 const options = ['Low', 'Normal', 'High', 'Urgent'];
-const top = 14;
+const list = { x: trigger.x - 6, w: trigger.w + 12, h: options.length * row + 12, r: 13 };
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'select',
+const picks = [
+  { at: 1.4, to: 3 },
+  { at: 3.8, to: 0 },
+  { at: 6.2, to: 1 },
+];
+const loop = 7.2;
+const slides = 0.7;
+
+const pickedAt = (time: number) =>
+  picks.reduce(
+    (place, { at, to }) => place + (to - place) * ease(part(time, at + 0.15, at + 0.15 + slides)),
+    1
+  );
+
+const targetOf = (index: number) => {
+  const from = index === 0 ? 1 : (picks.at(index - 1)?.to ?? 1);
+  return middle + ((picks.at(index)?.to ?? 1) - from) * row;
+};
+
+export const { Hero, Compact } = makePlan({
   loop,
-  width: 220,
-  height: 142,
-  scale: 1.5,
-  tracks: {
-    open: shown(loop, 0, 2.8),
-    normal: shown(loop, 0, 2.4),
-    high: shown(loop, 2.4, 2.8),
-    tap: pressed(loop, 2.6),
-  },
-  part: (
-    <>
-      <Label x={0} y={26}>
-        Priority
-      </Label>
-      <Box x={0} y={46} w={220} h={32} look="field" />
-      <Text x={12} y={62}>
-        High
-      </Text>
-      <Icon of={ChevronsUpDownIcon} x={204} y={62} />
-      <g className="select-open">
-        <Box x={0} y={top} w={220} h={122} look="popup" />
-        <Lit x={4} y={top + 33} w={212} className="select-normal" />
-        <Lit x={4} y={top + 61} w={212} className="select-high" />
-        {options.map((option, index) => (
-          <Text key={option} x={32} y={top + 19 + index * 28}>
-            {option}
-          </Text>
+  still: 1.3,
+  compact: { x: 96, y: 4, width: 288, height: 248 },
+  draw: (time) => {
+    const picked = pickedAt(time);
+    const top = trigger.y - picked * row - 6;
+    const pointer = journey(time, { x: 262, y: middle + 4 }, [
+      ...picks.flatMap(({ at }, index) => [
+        { at, takes: 0.7, x: 262, y: targetOf(index) + 4 },
+        { at: at + 0.15 + slides, takes: slides, x: 262, y: middle + 4 },
+      ]),
+    ]);
+    const press = picks.reduce((most, { at }) => Math.max(most, soft(time, at, at + 0.45) % 1), 0);
+
+    return (
+      <>
+        <Ink d={box({ ...list, y: top })} />
+        <Ink
+          as="guide"
+          d={options
+            .slice(1)
+            .map((_, index) => `M${list.x} ${top + 6 + (index + 1) * row}h${list.w}`)
+            .join('')}
+        />
+        {options.map((name, index) => (
+          <Label anchor="start" key={name} x={trigger.x + 34} y={top + 6 + (index + 0.5) * row}>
+            {name}
+          </Label>
         ))}
-        <Icon of={CheckIcon} x={18} y={top + 47} className="text-foreground" />
-        <Tap x={120} y={top + 75} className="select-tap" />
-      </g>
-    </>
-  ),
+        <Ink
+          as="axis"
+          d={`M70 ${trigger.y}H${list.x - 6}M${list.x + list.w + 6} ${trigger.y}h12M70 ${trigger.y + row}H${list.x - 6}M${list.x + list.w + 6} ${trigger.y + row}h12`}
+        />
+        <Tint d={box(trigger)} opacity={2} />
+        <Ink d={box(trigger)} />
+        <Ink d={`M${trigger.x + 13} ${middle}l4 4l8 -9`} />
+        <Ink
+          d={`M${trigger.x + trigger.w - 20} ${middle - 3}l4 -4l4 4m0 6l-4 4l-4 -4`}
+          opacity={0.6}
+        />
+        <Pointer press={press} {...pointer} />
+        <Label anchor="start" quiet x={list.x + list.w + 26} y={middle - 8}>
+          The picked one
+        </Label>
+        <Label anchor="start" quiet x={list.x + list.w + 26} y={middle + 8}>
+          lies on the button
+        </Label>
+      </>
+    );
+  },
 });

@@ -644,6 +644,44 @@ const thereAndBack =
     'the way back leads to the same place': () => page.goBack().then(() => isInView(spot)),
   });
 
+const middleOf = async (locator) => {
+  const { x, y, width, height } = await locator.boundingBox();
+  return [x + width / 2, y + height / 2];
+};
+
+const windowIn = (page, spot, name) => {
+  const frame = page.locator(`iframe[title="${name}"]`);
+  const inside = page.frameLocator(`iframe[title="${name}"]`);
+  const ready = () =>
+    page
+      .locator(spot)
+      .evaluate((heading) => heading.scrollIntoView())
+      .then(() => frame.waitFor())
+      .then(() => page.waitForTimeout(700));
+  return {
+    inside,
+    pointAt: async (words) => {
+      await ready();
+      await page.mouse.move(...(await middleOf(inside.getByText(words))));
+    },
+    pressOn: async (button, role = 'button') => {
+      await ready();
+      await page.mouse.click(...(await middleOf(inside.getByRole(role, { name: button }))));
+    },
+    stands: () =>
+      frame.evaluate(({ parentElement: stage }) => {
+        stage.scrollLeft = 40;
+        if (stage.scrollLeft !== 0) throw new Error('it goes aside');
+      }),
+  };
+};
+
+const scrollsOn = async (page) => {
+  const before = await page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 200);
+  await page.waitForFunction((top) => scrollY > top + 100, before);
+};
+
 const site = {
   '/docs': ({ goes, hasFocus, holdsFocus, keys, page, shows, type }) => {
     const pastTheMenu = page.getByRole('link', { name: 'Skip to the page' });
@@ -728,21 +766,60 @@ const site = {
     };
   },
   '/docs/deleting': ({ goes, page, shows }) => {
-    const scene = page.getByRole('region', { name: 'Ask first' });
-    const inside = scene.frameLocator('iframe');
+    const { inside, pressOn, stands } = windowIn(page, '#ask-first', 'Ask first');
     const question = inside.getByRole('alertdialog');
-    const pressOn = async (name) => {
-      const { x, y, width, height } = await inside.getByRole('button', { name }).boundingBox();
-      await page.mouse.click(x + width / 2, y + height / 2);
-    };
     return {
-      'the question stands open': () => scene.scrollIntoViewIfNeeded().then(() => shows(question)),
+      'the question stands open': () => shows(question),
       'the first press on its button counts': () =>
-        page
-          .waitForTimeout(400)
-          .then(() => pressOn('Keep draft'))
-          .then(() => goes(question)),
+        pressOn('Keep draft').then(() => goes(question)),
+      'a press with the mouse leaves no ring': () => goes(inside.locator(':focus-visible').first()),
       'the button behind it asks again': () => pressOn('Delete draft').then(() => shows(question)),
+      'nothing pushes the window aside': stands,
+    };
+  },
+  '/docs/dialogs-and-sheets': ({ page, shows }) => {
+    const { inside, pressOn, stands } = windowIn(page, '#dialog', 'Dialog');
+    const sheet = windowIn(page, '#sheet', 'Sheet');
+    return {
+      'the first press in an open dialog picks': () =>
+        shows(inside.getByRole('dialog'))
+          .then(() => pressOn('CSV', 'radio'))
+          .then(() => shows(inside.getByRole('radio', { checked: true, name: 'CSV' }))),
+      'the dialog stands still': stands,
+      'the page scrolls on over a window nobody has pressed': () =>
+        shows(sheet.inside.getByRole('dialog'))
+          .then(() => sheet.pointAt('Patch cable, 3 m'))
+          .then(() => scrollsOn(page)),
+    };
+  },
+  '/docs/button': ({ is, isInView, keys, page }) => {
+    const farDown = 5000;
+    const views = page.getByRole('navigation', { name: 'Guide and scenes' });
+    const view = (name) => views.getByRole('link', { name });
+    const pageIsAt = (place) =>
+      page.waitForFunction((wanted) => Math.round(scrollY) === wanted, place);
+    return {
+      'far down the page the way to the scenes is still in view': () =>
+        page
+          .evaluate((place) => window.scrollTo(0, place), farDown)
+          .then(() => pageIsAt(farDown))
+          .then(() => isInView('a[href="/docs/scenes/button"]')),
+      'the keyboard goes through the bar, and the page stays where it is': () =>
+        view('Guide')
+          .evaluate((link) => link.focus({ preventScroll: true }))
+          .then(() => keys('Tab', 'Tab', 'Shift+Tab', 'Shift+Tab'))
+          .then(() => page.waitForTimeout(300))
+          .then(() => pageIsAt(farDown)),
+      'Scenes leads to the start of the scenes': () =>
+        keys('Tab', 'Enter')
+          .then(() => page.waitForURL('**/docs/scenes/button'))
+          .then(() => is(view('Scenes'), ['aria-current', 'page']))
+          .then(() => pageIsAt(0)),
+      'Guide leads back': () =>
+        view('Guide')
+          .click()
+          .then(() => page.waitForURL('**/docs/button'))
+          .then(() => is(view('Guide'), ['aria-current', 'page'])),
     };
   },
   '/docs/select': thereAndBack('#installation'),

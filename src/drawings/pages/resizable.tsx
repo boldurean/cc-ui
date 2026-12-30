@@ -1,95 +1,140 @@
-import { across, makeDrawing, moves, pressed, shown } from '@/drawings/kit';
-import { Label, Quiet, Tap } from '@/drawings/ui';
+import {
+  areaOf,
+  around,
+  beat,
+  type Box,
+  box,
+  mix,
+  path,
+  slants,
+  soft,
+  type Spot,
+} from '@/drawings/geometry';
+import { Clip, Dot, Ink, Joint, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const loop = 7;
-const frame = { w: 336, h: 176 };
-const edge = 116;
-const pull = 58;
-const gap = 10;
-const sheetClass = 'fill-popover';
-const litClass = 'fill-[color-mix(in_srgb,var(--popover),var(--foreground)_5%)]';
+const frame: Box = { x: 36, y: 10, w: 408, h: 124, r: 18 };
+const floor = frame.y + frame.h;
+const inner = { x: frame.x + 5, y: frame.y + 5, end: frame.x + frame.w - 5, h: 114, r: 13 };
+const half = 7;
+const [smallest, usual, largest] = [124, 200, 268];
+const parts = [
+  { name: 'Docking station', length: 58 },
+  { name: 'Patch cable', length: 42 },
+  { name: 'Power supply', length: 50 },
+];
+const letter = 5.6;
+const textLength = 640;
 
-const rows = [
-  { title: 'Disk 4 failed', time: '07:52', y: 34 },
-  { title: 'Line is down', time: '08:44', y: 66 },
-  { title: 'Too warm', time: '08:20', y: 98 },
+const band = floor + 20;
+const roller = 6;
+const core = 4.5;
+const thick = 8.5;
+const spare = 44;
+const clamp = { w: 18, h: 12, r: 3 };
+const stopAt = (x: number): Box => ({ x, y: floor, w: 8, h: 25, r: 0 });
+const stops = [stopAt(smallest - clamp.w / 2 - 8), stopAt(largest + clamp.w / 2)];
+const stopShapes = stops.map(box).join('');
+const stopLines = stops.map((stop) => slants(areaOf(stop), 5)).join('');
+const reels = [
+  { side: -1, center: { x: 98, y: 210 }, guide: { x: 44, y: band + roller } },
+  { side: 1, center: { x: 382, y: 210 }, guide: { x: 436, y: band + roller } },
 ];
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'resizable',
-  loop,
-  width: frame.w,
-  height: frame.h,
-  scale: 1.2,
-  tracks: {
-    edge: moves(loop, 0.9, [2, across(0)], [5.2, across(pull)]),
-    time: shown(loop, 2.5, 5.2),
-    dark: shown(loop, 1.8, 2.9),
-    tap: pressed(loop, 2.3, 5.5),
-  },
-  part: (
-    <>
-      <rect
-        className="fill-[color-mix(in_srgb,var(--popover),var(--foreground)_10%)] stroke-border dark:fill-[color-mix(in_srgb,var(--popover),var(--foreground)_7%)]"
-        height={frame.h - 1}
-        rx={14}
-        width={frame.w - 1}
-        x={0.5}
-        y={0.5}
-      />
-      <rect className={sheetClass} height={168} rx={10} width={104} x={4} y={4} />
-      <rect className={sheetClass} height={168} rx={10} width={130} x={frame.w - 134} y={4} />
-      <g className="resizable-edge">
-        <rect className={sheetClass} height={168} rx={10} width={96} x={edge - 96} y={4} />
-        <rect className={sheetClass} height={168} rx={10} width={110} x={edge + gap} y={4} />
-      </g>
-      <rect className={litClass} height={28} rx={8} width={94} x={10} y={20} />
-      <g className="resizable-edge">
-        <rect className={litClass} height={28} rx={8} width={84} x={edge - 90} y={20} />
-      </g>
-      {rows.map(({ title, y }) => (
-        <Label className="font-normal" key={title} x={18} y={y}>
-          {title}
-        </Label>
-      ))}
-      <g className="resizable-edge">
-        <g className="resizable-time">
-          {rows.map(({ time, y }) => (
-            <Quiet anchor="end" key={time} x={edge - 12} y={y}>
-              {time}
-            </Quiet>
-          ))}
+const handleAt = (time: number) =>
+  usual +
+  (largest - usual) * beat(time, 0.7, 1.2) +
+  (smallest - largest) * beat(time, 3, 1.6) +
+  (usual - smallest) * beat(time, 5.7, 1.1);
+
+const shortened = (name: string, room: number) =>
+  name.length * letter <= room
+    ? name
+    : `${name.slice(0, Math.floor(room / letter) - 1).trimEnd()}…`;
+
+const List = ({ end }: { end: number }) => (
+  <>
+    <Solid d={box({ ...inner, w: end - inner.x })} />
+    {parts.map(({ name, length }, index) => {
+      const y = inner.y + 24 + index * 32;
+      return (
+        <g key={name}>
+          <Label anchor="start" x={inner.x + 14} y={y}>
+            {shortened(name, end - inner.x - 28)}
+          </Label>
+          <Ink as="detail" d={`M${end - 14} ${y}h${-length}`} opacity={soft(end, 205, 235)} />
         </g>
-        <Label className="font-semibold" x={edge + gap + 16} y={34}>
-          Disk 4 failed
-        </Label>
-        <Quiet x={edge + gap + 16} y={64}>
-          Server 2, rack A4
-        </Quiet>
-        <Quiet x={edge + gap + 16} y={88}>
-          A new one comes
-        </Quiet>
-        <Quiet x={edge + gap + 16} y={110}>
-          at 10:30
-        </Quiet>
-        <rect
-          className="fill-foreground/20"
-          height={28}
-          rx={2}
-          width={4}
-          x={edge + 3}
-          y={frame.h / 2 - 14}
-        />
-        <rect
-          className="resizable-dark fill-foreground"
-          height={40}
-          rx={2}
-          width={4}
-          x={edge + 3}
-          y={frame.h / 2 - 20}
-        />
-        <Tap className="resizable-tap" x={edge + 5} y={frame.h / 2} />
-      </g>
+      );
+    })}
+  </>
+);
+
+const Content = ({ from }: { from: number }) => {
+  const room = inner.end - from - 32;
+  const lines = Array.from({ length: Math.ceil(textLength / room) }, (_, index) => ({
+    y: inner.y + 46 + index * 12,
+    length: Math.min(room, textLength - index * room),
+  }));
+  return (
+    <>
+      <Solid d={box({ ...inner, x: from, w: inner.end - from })} />
+      <Label anchor="start" x={from + 16} y={inner.y + 24}>
+        PO-48213
+      </Label>
+      <Ink as="detail" d={lines.map(({ y, length }) => `M${from + 16} ${y}h${length}`).join('')} />
     </>
-  ),
+  );
+};
+
+type ReelProps = { side: number; center: Spot; guide: Spot; length: number };
+
+const Reel = ({ side, center, guide, length }: ReelProps) => {
+  const radius = Math.sqrt(core ** 2 + (length * thick) / Math.PI);
+  const [dx, dy] = [center.x - guide.x, center.y - guide.y];
+  const leaves = Math.atan2(dy, dx) - side * Math.acos((roller - radius) / Math.hypot(dx, dy));
+  const turned = (2 * Math.PI * (radius - core)) / thick;
+  const coil = Array.from({ length: 73 }, (_, index) =>
+    around(center, mix(radius, core, index / 72), leaves + (side * turned * index) / 72)
+  );
+  return (
+    <>
+      <Ink d={path([around(guide, roller, leaves), ...coil])} />
+      <Joint {...guide} r={roller} />
+      <Joint {...center} r={core} />
+      <Dot {...guide} />
+      <Dot {...center} />
+    </>
+  );
+};
+
+export const { Hero, Compact } = makePlan({
+  loop: 7.4,
+  still: 2.4,
+  compact: { x: 28, y: 2, width: 424, height: 242 },
+  draw: (time, id) => {
+    const handle = handleAt(time);
+    const [given, kept] = [handle - smallest, largest - handle];
+
+    return (
+      <>
+        <Tint d={box(frame)} opacity={2} />
+        <Ink d={box(frame)} />
+        <List end={handle - half} />
+        <Content from={handle + half} />
+        <Clip id={`${id}-stops`} d={stopShapes} />
+        <Ink as="detail" clip={`${id}-stops`} d={stopLines} />
+        <Ink d={stopShapes} />
+        <Ink
+          d={`M${handle} ${frame.y + 48}V${band}M${reels.map(({ guide }) => `${guide.x} ${band}`).join('L')}`}
+        />
+        <Solid d={box({ x: handle - 2.5, y: frame.y + 48, w: 5, h: 28, r: 2.5 })} />
+        {reels.map((reel) => (
+          <Reel {...reel} key={reel.side} length={spare + (reel.side < 0 ? kept : given)} />
+        ))}
+        <Solid d={box({ ...clamp, x: handle - clamp.w / 2, y: band - clamp.h / 2 })} />
+        <Label quiet x={240} y={212}>
+          One gives, the other takes
+        </Label>
+      </>
+    );
+  },
 });

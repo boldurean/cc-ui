@@ -14,6 +14,8 @@ export const Choice = late(async () => (await loadChoices()).Choice);
 const loadColors = () => import('@/components/docs/kit/colors');
 export const Palette = late(async () => (await loadColors()).Palette);
 export const Roles = late(async () => (await loadColors()).Roles);
+export const ColorJobs = late(async () => (await loadColors()).ColorJobs);
+export const ColorJob = late(async () => (await loadColors()).ColorJob);
 
 const loadPrimitives = () => import('@/components/docs/kit/primitive-tables');
 export const PrimitivesTable = late(async () => (await loadPrimitives()).PrimitivesTable);
@@ -57,7 +59,7 @@ const partsOf: Partial<Record<string, readonly Part[]>> = {
   about: [Checks],
   patterns: [PatternList],
   check: [CheckYourScreen, WatchExample],
-  colors: [Palette, Roles],
+  colors: [Palette, Roles, ColorJobs, ColorJob],
   primitives: [PrimitivesTable, AliasesTable],
   components: [AllComponents, ...toastParts],
   toast: toastParts,

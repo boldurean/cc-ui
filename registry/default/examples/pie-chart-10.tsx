@@ -6,6 +6,7 @@ import { pie, polar, radialArc } from '@tanstack/charts/polar';
 import { useMemo, useState } from 'react';
 import { Chart } from '@/registry/default/ui/charts';
 import { RadioGroupPrimitive, RadioPrimitive } from '@/registry/default/ui/radio-group';
+import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import { SegmentedControl, SegmentedControlItem } from '@/registry/default/ui/segmented-control';
 
 const devices = [
@@ -73,20 +74,25 @@ export function PieChart10() {
   const count = devices.find(({ kind }) => kind === picked)?.count ?? 0;
 
   return (
-    <div className="grid w-full justify-items-center gap-4">
-      <SegmentedControl
-        aria-label="Kind of device"
-        render={
-          <RadioGroupPrimitive onValueChange={(value) => setPicked(String(value))} value={picked} />
-        }
-        size="sm"
-      >
-        {devices.map(({ kind }) => (
-          <SegmentedControlItem key={kind} render={<RadioPrimitive.Root value={kind} />}>
-            {kind}
-          </SegmentedControlItem>
-        ))}
-      </SegmentedControl>
+    <div className="grid w-full grid-cols-1 justify-items-center gap-4">
+      <ScrollArea className="h-auto w-auto max-w-full" scrollFade>
+        <SegmentedControl
+          aria-label="Kind of device"
+          render={
+            <RadioGroupPrimitive
+              onValueChange={(value) => setPicked(String(value))}
+              value={picked}
+            />
+          }
+          size="sm"
+        >
+          {devices.map(({ kind }) => (
+            <SegmentedControlItem key={kind} render={<RadioPrimitive.Root value={kind} />}>
+              {kind}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+      </ScrollArea>
       <div className="relative w-60">
         <Chart
           ariaLabel="Devices by kind, 967 in all"

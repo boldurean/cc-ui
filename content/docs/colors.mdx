@@ -3,11 +3,34 @@ title: Colors
 description: The colors of CC UI, and the one job each of them does.
 ---
 
-CC UI is calm on purpose. Surfaces and text are neutral grays, and one accent, Cobalt, fills the main button and marks what is chosen. Every color has one job, and a part asks for it by that job, never by its shade.
+CC UI is calm on purpose. Surfaces and text are gray, one blue fills the main button, and every other color speaks only when it has something to say.
 
-- **Roles.** Named jobs, such as `--foreground` for text or `--primary` for the main action. Parts use roles only.
-- **Palette.** The shades behind the roles: Gray, Cobalt, Azure and Navy in steps from 50 to 950, and Danger from 300 to 700.
-- **Themes.** Light and dark fill the same roles with different shades.
+## What each color is for
+
+<ColorJobs title="Every day" note="On every screen">
+  <ColorJob name="Gray">Surfaces, edges and all text.</ColorJob>
+  <ColorJob name="Cobalt">The main action, and what is chosen.</ColorJob>
+  <ColorJob name="Azure">The focus ring.</ColorJob>
+  <ColorJob name="Navy">Code in a text, and the words on the main button in dark mode.</ColorJob>
+</ColorJobs>
+
+<ColorJobs title="Says how it is" note="A state, always with a word">
+  <ColorJob name="Danger">Delete and errors.</ColorJob>
+  <ColorJob name="Success">It worked. It is healthy.</ColorJob>
+  <ColorJob name="Warning">Look here soon.</ColorJob>
+  <ColorJob name="Info">Good to know.</ColorJob>
+</ColorJobs>
+
+<ColorJobs title="Tells apart" note="A kind, a team or a person, never a state">
+  <ColorJob name="Jade">The first kind, such as spreadsheets.</ColorJob>
+  <ColorJob name="Iris">The second, such as archives.</ColorJob>
+  <ColorJob name="Ember">A third.</ColorJob>
+  <ColorJob name="Citron">A fourth.</ColorJob>
+</ColorJobs>
+
+<ColorJobs title="Counts" note="Only inside a chart">
+  <ColorJob name="Charts">Lines, bars and slices, in this order.</ColorJob>
+</ColorJobs>
 
 ## Best practices
 
@@ -87,18 +110,6 @@ Each role in light, then dark.
   ]}
 />
 
-## Palette
-
-- **Gray.** Every surface, edge and text, in 11 steps from `gray-50` to `gray-950`.
-- **Cobalt.** The one accent. `cobalt-800` fills the main button and marks selected states, `cobalt-600` colors the Paper Loader on white.
-- **Azure.** Keyboard focus, and nothing else.
-- **Navy.** The tint behind code in text, and the label of the main button in dark mode.
-- **Danger.** A clear interface red, from `danger-300` to `danger-700`.
-
-<Palette names={['gray', 'cobalt', 'azure', 'navy', 'danger']} />
-
-The brand colors of the logo and of marketing pages stay out of the app. Built from them, screens looked heavy.
-
 ## Contrast
 
 **Measure text on the color it sits on.** Text needs 4.5:1 against its real background, not against white. Gray 600 on gray 100 is only 4.46:1, so labels on gray surfaces use gray 700 or darker.
@@ -115,6 +126,14 @@ The brand colors of the logo and of marketing pages stay out of the app. Built f
 ## Dark mode
 
 Dark is designed on its own, not inverted. The ground is `gray-950`, text `gray-50`, and edges and fills are white at 4 to 8%. Raised surfaces, such as cards and popovers, are a touch lighter than the page. The main button turns light, `gray-50` with a Navy label, so it still stands out. Quieter text is `gray-500`, 5.1:1 on a card. Red text lightens to `danger-300`, focus to `azure-400`.
+
+## All shades
+
+Take a role first. A shade is for a drawing, a chart or a mark of your own.
+
+<Palette names={['gray', 'cobalt', 'azure', 'navy', 'danger', 'jade', 'iris', 'ember', 'citron']} />
+
+Success, Warning and Info come from Tailwind, as emerald, amber and blue. The brand colors of the logo stay out of the app. Built from them, screens looked heavy.
 
 ## Resources
 
@@ -137,6 +156,12 @@ Dark is designed on its own, not inverted. The ground is `gray-950`, text `gray-
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '30 December 2026',
+      description:
+        'Every color of the theme now has its job on this page, also Jade, Iris, Ember and Citron.',
+      pr: 108,
+    },
     {
       name: '15 December 2026',
       description:

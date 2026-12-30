@@ -38,6 +38,49 @@ export const Palette = ({ names }: { names: string[] }) => (
   </div>
 );
 
+const lightAndDark = (role: string) => [
+  themes.dark[`--${role}-foreground`],
+  themes.light[`--${role}`],
+  themes.light[`--${role}-foreground`],
+];
+
+const chartShades = ['petrol', 'orange', 'amber', 'teal', 'sky', 'gray'].map(
+  (name) => `var(--chart-${name})`
+);
+
+const shadesOf = (name: string) => {
+  const slug = name.toLowerCase();
+  if (slug === 'charts') return chartShades;
+  const ramp = pickRamps(ramps, [slug]).at(0);
+  return ramp ? ramp.swatches.map(({ hex }) => hex) : lightAndDark(slug);
+};
+
+type ColorJobProps = { name: string; children: ReactNode };
+
+export const ColorJob = ({ name, children }: ColorJobProps) => (
+  <li className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 text-sm leading-5 @lg:grid-cols-[5rem_13rem_minmax(0,1fr)]">
+    <strong className="font-medium text-foreground">{name}</strong>
+    <span aria-hidden="true" className="flex h-7 w-fit overflow-hidden rounded-lg">
+      {shadesOf(name).map((shade) => (
+        <span className="w-4.5" key={shade} style={{ backgroundColor: shade }} />
+      ))}
+    </span>
+    <span className="text-muted-foreground @max-lg:col-start-2">{children}</span>
+  </li>
+);
+
+type ColorJobsProps = { title: string; note: string; children: ReactNode };
+
+export const ColorJobs = ({ title, note, children }: ColorJobsProps) => (
+  <section className="not-prose @container border-t py-5 first:border-t-0">
+    <div className="mb-3 flex flex-wrap items-baseline gap-x-2 text-sm leading-5">
+      <h3 className="text-base font-semibold text-foreground">{title}</h3>
+      <p className="text-muted-foreground">{note}</p>
+    </div>
+    <ul className="flex flex-col gap-2.5">{children}</ul>
+  </section>
+);
+
 type Kind = 'ground' | 'text' | 'fill' | 'edge' | 'ring' | 'tone';
 export type RoleSample = { role: string; kind: Kind };
 

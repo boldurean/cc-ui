@@ -1,72 +1,103 @@
-import { BoxIcon, ClipboardListIcon, MapPinIcon, PanelLeftIcon, TruckIcon } from 'lucide-react';
-import { across, makeDrawing, moves, opacity, pressed, shown } from '@/drawings/kit';
-import { Box, Icon, Label, Rule, Tap, Text, Window } from '@/drawings/ui';
+import { type Box, box, circle, mix, soft, trip } from '@/drawings/geometry';
+import { Clip, Ink, Label, makePlan, Solid, Span, Tint } from '@/drawings/plan';
 
-const loop = 9;
-const pages = [
-  { name: 'Orders', icon: ClipboardListIcon },
-  { name: 'Stock', icon: BoxIcon },
-  { name: 'Transfers', icon: TruckIcon },
-  { name: 'Sites', icon: MapPinIcon },
-];
-const open = 132;
-const rail = 44;
+const screen = { left: 20, right: 460, top: 14, bottom: 190 };
+const units = 768;
+const scale = (screen.right - screen.left) / units;
+const [open, folded] = [256, 48];
+const half = (folded * scale) / 2;
+const axis = screen.left + half;
+const wall = Array.from(
+  { length: 22 },
+  (_, index) => `M${screen.left} ${screen.top + index * 8}l-8 8`
+);
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'sidebar',
-  loop,
-  width: 340,
-  height: 168,
-  scale: 1.3,
-  tracks: {
-    row: moves(loop, 0.2, [2, across(0)], [8.4, across(0, 32)]),
-    orders: shown(loop, 0, 2),
-    stock: shown(loop, 2, 8.4),
-    page: moves(loop, 0.5, [4.4, across(0)], [7, across(rail - open)]),
-    names: opacity([0, 1], [4.3, 1], [4.6, 0], [7.2, 0], [7.5, 1], [loop, 1]),
-    pick: pressed(loop, 2),
-    fold: pressed(loop, 4.4),
-    unfold: pressed(loop, 7),
+const current = 'Stock';
+const rows = [
+  { name: 'Orders', y: 34, icon: 'M-6 -4h12v9h-12zl2 -3h8l2 3M-2 0h4' },
+  {
+    name: 'Stock',
+    y: 68,
+    icon: 'M-6 -3l6 -3.5 6 3.5v6.5l-6 3.5 -6 -3.5zl6 3.5 6 -3.5M0 0.5v6.5',
   },
-  part: (
-    <Window w={340} h={168}>
-      <rect width="340" height="168" className="fill-sidebar" />
-      <g className="sidebar-row">
-        <Box x={8} y={10} w={28} h={28} r={8} look="page" />
-        <Box x={8} y={10} w={open - 16} h={28} r={8} look="page" className="sidebar-names" />
-      </g>
-      {pages.map(({ name, icon }, index) => (
+  { name: 'People', y: 102, icon: `${circle(0, -3, 3)}M-6 6.5a6 6 0 0 1 12 0` },
+  { name: 'Racks', y: 136, icon: 'M-5 -6.5h10v13h-10zM-5 -2.2h10M-5 2.2h10' },
+  { name: 'Reports', y: 170, icon: 'M-6 6.5h12M-4 6.5v-5M0 6.5v-12M4 6.5v-8' },
+];
+const cells = [
+  { share: 0, length: 40 },
+  { share: 0.42, length: 30 },
+  { share: 0.84, length: 24 },
+];
+
+const axisAt = (x: number) =>
+  `M${x} 8V${rows.map(({ y }) => `${y - half}M${x} ${y + half}V`).join('')}${screen.bottom + 6}`;
+
+const Rows = ({ id, edge }: { id: string; edge: number }) => {
+  const pillAt = (y: number) =>
+    box({ x: screen.left, y: y - half, w: edge - screen.left, h: 2 * half, r: half });
+  return (
+    <>
+      <Clip id={`${id}-rows`} d={rows.map(({ y }) => pillAt(y)).join('')} />
+      {rows.map(({ name, y, icon }) => (
         <g key={name}>
-          <Icon of={icon} x={22} y={24 + index * 32} className="text-foreground" />
-          <Text x={38} y={24 + index * 32} className="sidebar-names">
-            {name}
-          </Text>
+          {name === current ? <Tint d={pillAt(y)} opacity={2} /> : null}
+          <Ink d={pillAt(y)} />
+          <g transform={`translate(${axis} ${y})`}>
+            <Ink d={icon} />
+          </g>
+          <g clipPath={`url(#${id}-rows)`}>
+            <Label anchor="start" x={axis + 19} y={y} opacity={soft(edge, axis + 58, axis + 94)}>
+              {name}
+            </Label>
+          </g>
         </g>
       ))}
-      <Tap x={80} y={56} className="sidebar-pick" />
-      <g className="sidebar-page">
-        <rect x={open} y="0" width="320" height="168" className="fill-background" />
-        <Rule d={`M${open + 0.5} 0v168M${open} 44.5h320`} />
-        <Icon of={PanelLeftIcon} x={open + 22} y={22} />
-        <Tap x={open + 22} y={22} className="sidebar-fold" />
-        <Tap x={open + 22} y={22} className="sidebar-unfold" />
-        {[
-          ['orders', 'Orders', 'PO-48213', 'PO-48212', 'PO-48209'],
-          ['stock', 'Stock', 'Laptop, 40', 'Monitor, 12', 'Dock, 8'],
-        ].map(([key, title, ...rows]) => (
-          <g key={key} className={`sidebar-${key}`}>
-            <Label x={open + 42} y={22}>
-              {title}
-            </Label>
-            {rows.map((name, index) => (
-              <Text key={name} x={open + 16} y={66 + index * 36}>
-                {name}
-              </Text>
-            ))}
-          </g>
-        ))}
-        <Rule d={`M${open} 84.5h320M${open} 120.5h320`} />
-      </g>
-    </Window>
-  ),
+    </>
+  );
+};
+
+const Page = ({ edge }: { edge: number }) => {
+  const width = screen.right - edge;
+  const page: Box = { x: edge, y: screen.top, w: width, h: screen.bottom - screen.top, r: 14 };
+  const lines = rows.flatMap(({ y }) =>
+    cells.map(({ share, length }) => `M${edge + 26 + share * (width - 56)} ${y}h${length}`)
+  );
+  return (
+    <>
+      <Solid d={box(page)} />
+      <Ink as="detail" d={lines.join('')} />
+    </>
+  );
+};
+
+export const { Hero, Compact } = makePlan({
+  loop: 6.6,
+  still: 1,
+  compact: { x: 8, y: 6, width: 460, height: 192 },
+  draw: (time, id) => {
+    const menu = mix(open, folded, trip(time, 1.4, 4.4, 1.2));
+    const edge = screen.left + menu * scale;
+    const foot = screen.bottom + 4;
+
+    return (
+      <>
+        <Ink as="hatch" d={wall.join('')} />
+        <Ink d={`M${screen.left} ${screen.top}V${screen.bottom}`} />
+        <Ink as="axis" d={axisAt(axis)} />
+        <Ink as="axis" d={axisAt(edge - half)} opacity={0.6} />
+        <Rows id={id} edge={edge} />
+        <Page edge={edge} />
+        <Span from={screen.left} to={edge} at={211} foot={foot}>
+          {`${Math.round(menu)}`}
+        </Span>
+        <Span from={edge} to={screen.right} at={211} foot={foot}>
+          {`${units - Math.round(menu)}`}
+        </Span>
+        <Span from={screen.left} to={screen.right} at={236} foot={foot}>
+          {`${units}`}
+        </Span>
+      </>
+    );
+  },
 });

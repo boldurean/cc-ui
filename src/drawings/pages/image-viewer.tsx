@@ -1,94 +1,86 @@
-import { ChevronLeftIcon, ChevronRightIcon, MinusIcon, PlusIcon, XIcon } from 'lucide-react';
-import { makeDrawing, moves, pressed, shown } from '@/drawings/kit';
-import { Box, Framed, Icon, Label, Quiet, Tap } from '@/drawings/ui';
+import {
+  areaOf,
+  type Box,
+  box,
+  circle,
+  cornersOf,
+  journey,
+  lineBetween,
+  mix,
+  scaled,
+  soft,
+  type Spot,
+  trip,
+} from '@/drawings/geometry';
+import { Pointer } from '@/drawings/parts';
+import { Clip, Ink, Label, makePlan, Tint } from '@/drawings/plan';
 
-const loop = 7.4;
-const closer = 2.2;
-const away = 5.6;
-
-const top = 40;
-const bottom = 126;
-const disks = Array.from({ length: 12 }, (_, index) => ({
-  isOut: index === 6,
-  x: 16 + (index % 4) * 68,
-  y: top + 6 + Math.floor(index / 4) * 26,
+const stage: Box = { x: 40, y: 14, w: 400, h: 200, r: 14 };
+const picture: Box = { x: 118, y: 46, w: 244, h: 136, r: 8 };
+const disks = [0, 1, 2, 3, 4, 5, 6, 7].map((index) => ({
+  name: index + 1,
+  x: picture.x + 14 + (index % 4) * 55,
+  y: picture.y + 14 + Math.floor(index / 4) * 56,
+  w: 49,
+  h: 50,
+  r: 5,
 }));
+const target = disks.at(6) ?? picture;
+const spot: Spot = { x: target.x + 37, y: target.y + 38 };
+const most = 2.7;
 
-const Disk = ({ isOut, x, y }: { isOut: boolean; x: number; y: number }) => (
+const Disk = ({ at, by, name }: { at: Box; by: number; name: number }) => (
   <>
-    <rect
-      className={isOut ? 'fill-gray-400' : 'fill-gray-600'}
-      height={isOut ? 26 : 22}
-      rx={2}
-      width={isOut ? 68 : 62}
-      x={isOut ? x - 3 : x}
-      y={isOut ? y - 3 : y}
+    <Ink as="detail" d={box(at)} opacity={1.4} />
+    <Ink
+      as="detail"
+      d={`M${at.x + 7 * by} ${at.y + 9 * by}h${24 * by}M${at.x + 7 * by} ${at.y + 15 * by}h${16 * by}`}
+      opacity={0.7}
     />
-    <path
-      className="stroke-gray-800"
-      d={`M${x + 6} ${y + 6}h32M${x + 6} ${y + 11}h32M${x + 6} ${y + 16}h32`}
-      strokeWidth={2}
-    />
-    <circle
-      className={isOut ? 'fill-warning' : 'fill-success'}
-      cx={x + 52}
-      cy={y + 15}
-      r={isOut ? 3.5 : 1.8}
-    />
+    <Ink d={circle(at.x + 37 * by, at.y + 38 * by, 4 * by)} opacity={name === 7 ? 1 : 0.4} />
+    {name === 7 ? <Tint d={circle(at.x + 37 * by, at.y + 38 * by, 4 * by)} opacity={5} /> : null}
   </>
 );
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'image-viewer',
-  loop,
-  width: 304,
-  height: 168,
-  scale: 1.3,
-  tracks: {
-    near: shown(loop, closer, away),
-    picture: moves(
-      loop,
-      0.5,
-      [closer, 'translate(0px,0px) scale(1)'],
-      [away, 'translate(-292px,-126px) scale(2.5)']
-    ),
-    press: pressed(loop, closer),
-    whole: shown(loop, 0, closer),
-  },
-  part: (id) => (
-    <>
-      <defs>
-        <clipPath id={`${id}-stage`}>
-          <path d={`M4 ${top}H300V${bottom - 10}a10 10 0 0 1 -10 10H14a10 10 0 0 1 -10 -10Z`} />
-        </clipPath>
-      </defs>
-      <Framed h={168} sheet={bottom - 4} w={304} x={0} y={0} />
-      <Label className="font-semibold" x={16} y={22}>
-        Disk 7.jpg
-      </Label>
-      <Icon of={XIcon} x={284} y={22} />
-      <g clipPath={`url(#${id}-stage)`}>
-        <g className="image-viewer-picture">
-          <rect className="fill-gray-800" height={bottom - top} width={296} x={4} y={top} />
-          {disks.map((disk) => (
-            <Disk key={`${disk.x} ${disk.y}`} {...disk} />
+export const { Hero, Compact } = makePlan({
+  loop: 7.2,
+  still: 3.2,
+  compact: { x: 32, y: 6, width: 416, height: 216 },
+  draw: (time, id) => {
+    const by = mix(1, most, trip(time, 1.4, 5, 1.2));
+    const at = scaled(picture, spot, by);
+    const near = soft(by, 1.6, most);
+    const pointer = journey(time, { x: 410, y: 190 }, [
+      { at: 1.2, takes: 0.8, ...spot },
+      { at: 7, takes: 0.8, x: 410, y: 190 },
+    ]);
+    const { left, right, top, bottom } = areaOf(stage);
+
+    return (
+      <>
+        <Clip id={`${id}-stage`} d={box(stage)} />
+        <g clipPath={`url(#${id}-stage)`}>
+          <Ink
+            as="guide"
+            d={cornersOf(scaled(picture, spot, 4))
+              .map((corner) => lineBetween(spot, corner, 10, 0))
+              .join('')}
+            opacity={2 * soft(by, 1, 1.3)}
+          />
+          <Tint d={box(at)} />
+          <Ink d={box(at)} />
+          <Ink as="hidden" d={box(picture)} opacity={soft(by, 1, 1.4)} />
+          {disks.map(({ name, ...disk }) => (
+            <Disk at={scaled(disk, spot, by)} by={by} key={name} name={name} />
           ))}
         </g>
-      </g>
-      <Box h={28} look="field" w={28} x={8} y={133} />
-      <Icon of={ChevronLeftIcon} x={22} y={147} />
-      <Box h={28} look="field" w={28} x={42} y={133} />
-      <Icon of={ChevronRightIcon} x={56} y={147} />
-      <Quiet x={80} y={147}>
-        2 of 4
-      </Quiet>
-      <Icon className="image-viewer-near" of={MinusIcon} x={200} y={147} />
-      <Quiet anchor="middle" className="image-viewer-near" x={236} y={147}>
-        250%
-      </Quiet>
-      <Icon className="image-viewer-whole opacity-40" of={MinusIcon} x={248} y={147} />
-      <Icon of={PlusIcon} x={280} y={147} />
-      <Tap className="image-viewer-press" x={281} y={149} />
-    </>
-  ),
+        <Ink d={box(stage)} />
+        <Pointer press={soft(time, 1.2, 1.7)} {...pointer} />
+        <Label quiet x={(left + right) / 2} y={bottom + 20}>
+          {near > 0.5 ? 'Disk 7, amber light' : 'It grows around the spot you press'}
+        </Label>
+        <Ink as="guide" d={`M${left} ${top}`} />
+      </>
+    );
+  },
 });

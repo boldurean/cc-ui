@@ -115,3 +115,38 @@ export const areaOf = ({ x, y, w, h }: Omit<Box, 'r'>): Area => ({
 
 export const shortNumbers = (d: string) =>
   d.replaceAll(/-?\d+\.\d{3,}(?:e-?\d+)?/g, (number) => `${Number(Number(number).toFixed(2))}`);
+
+export const trip = (time: number, goes: number, returns: number, takes: number) =>
+  beat(time, goes, takes) - beat(time, returns, takes);
+
+export const seen = (time: number, from: number, to: number, fades = 0.25) =>
+  soft(time, from, from + fades) * (1 - soft(time, to - fades, to));
+
+type Stop = Spot & { at: number; takes?: number };
+
+export const journey = (time: number, start: Spot, stops: readonly Stop[]) =>
+  stops.reduce<Spot>(
+    (place, { at, takes = 0.7, x, y }) => middleOf(place, { x, y }, beat(time, at - takes, takes)),
+    start
+  );
+
+export const fold = (value: number, low: number, high: number) => {
+  const room = high - low;
+  const along = (((value - low) % (2 * room)) + 2 * room) % (2 * room);
+  return low + (along > room ? 2 * room - along : along);
+};
+
+export const scaled = ({ x, y, w, h, r }: Box, from: Spot, by: number): Box => ({
+  x: mix(from.x, x, by),
+  y: mix(from.y, y, by),
+  w: w * by,
+  h: h * by,
+  r: r * by,
+});
+
+export const cornersOf = ({ x, y, w, h }: Box): Spot[] => [
+  { x, y },
+  { x: x + w, y },
+  { x: x + w, y: y + h },
+  { x, y: y + h },
+];

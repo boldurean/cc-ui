@@ -119,10 +119,10 @@ export const { Hero, Compact, Still } = makePlan({
             {name}
           </Label>
         ))}
-        <Label x={shell.x + shell.w / 2} y={208}>
+        <Label note x={shell.x + shell.w / 2} y={208}>
           Every answer sits on one line
         </Label>
-        <Label opacity={0.35 + 0.65 * soft(turned, 0, 0.4)} x={front.x} y={232}>
+        <Label note opacity={0.35 + 0.65 * soft(turned, 0, 0.4)} x={front.x} y={232}>
           Then it turns
         </Label>
       </>

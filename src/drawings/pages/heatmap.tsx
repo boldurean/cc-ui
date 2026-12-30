@@ -1,79 +1,121 @@
-import { across, makeDrawing, moves, shown } from '@/drawings/kit';
-import { Box, Label, Quiet } from '@/drawings/ui';
+import { type Box, box, journey, soft, type Spot } from '@/drawings/geometry';
+import { Clip, Ink, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const loop = 8;
-const cell = 32;
-const days = [
-  { day: 'Mon', tickets: [6, 22, 31, 18, 12, 9, 5] },
-  { day: 'Tue', tickets: [4, 14, 19, 12, 10, 8, 3] },
-  { day: 'Wed', tickets: [5, 12, 16, 11, 14, 24, 6] },
-  { day: 'Thu', tickets: [3, 11, 14, 9, 8, 7, 2] },
-];
-const hours = ['8:00', '10:00', '12:00', '14:00'];
-
-const visits = [
-  { name: 'first', column: 2, row: 0, words: '31 tickets', from: 0, to: 2.4 },
-  { name: 'second', column: 5, row: 2, words: '24 tickets', from: 2.4, to: 4.8 },
-  { name: 'third', column: 1, row: 1, words: '14 tickets', from: 4.8, to: 7.5 },
+const [pitch, cell, gap] = [34, 30, 4];
+const field: Spot = { x: 68, y: 44 };
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const hours = ['9', '10', '11', '12', '13', '14', '15', '16', '17'];
+const legend = ['20', '15', '10', '5'];
+const tickets = [
+  [20, 20, 15, 10, 5, 10, 15, 10, 5],
+  [15, 20, 20, 10, 5, 10, 15, 10, 5],
+  [10, 15, 10, 10, 5, 5, 10, 10, 5],
+  [10, 15, 15, 10, 5, 10, 20, 15, 10],
+  [15, 15, 10, 5, 5, 5, 10, 5, 5],
 ];
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'heatmap',
-  loop,
-  width: 270,
-  height: 156,
-  scale: 1.4,
-  tracks: {
-    at: moves(
-      loop,
-      0.35,
-      ...visits.map(({ column, row, to }) => [to, across(column * cell, row * cell)] as const)
-    ),
-    ...Object.fromEntries(visits.map(({ name, from, to }) => [name, shown(loop, from, to)])),
-  },
-  part: (
-    <>
-      {days.map(({ day, tickets }, row) => (
-        <g key={day}>
-          <Quiet size={12} x={0} y={(row + 0.5) * cell}>
-            {day}
-          </Quiet>
-          {tickets.map((count, column) => (
-            <rect
-              className="fill-(--chart-petrol)"
-              fillOpacity={0.08 + (count / 31) * 0.92}
-              height={cell - 3}
-              key={`${day} ${column + 8}`}
-              rx={5}
-              width={cell - 3}
-              x={36 + column * cell}
-              y={row * cell}
-            />
-          ))}
-        </g>
-      ))}
-      {hours.map((hour, index) => (
-        <Quiet anchor="middle" key={hour} size={12} x={50 + index * 2 * cell} y={4 * cell + 12}>
-          {hour}
-        </Quiet>
-      ))}
-      <g className="heatmap-at">
-        <rect
-          className="stroke-foreground"
-          height={cell + 1}
-          rx={7}
-          strokeWidth="1.5"
-          width={cell + 1}
-          x={34}
-          y={-2}
-        />
-        <Box h={26} look="popup" r={8} w={76} x={12} y={36} />
-        {visits.map(({ name, words }) => (
-          <Label anchor="middle" className={`heatmap-${name}`} key={name} size={12} x={50} y={49}>
-            {words}
-          </Label>
-        ))}
-      </g>
-    </>
+const cellAt = (column: number, row: number): Spot => ({
+  x: field.x + column * pitch,
+  y: field.y + row * pitch,
+});
+const swatchAt = (step: number): Spot => ({ x: 408, y: field.y + (step * 4 * pitch) / 3 });
+
+const linesIn = ({ x, y }: Spot, count: number) =>
+  Array.from({ length: count }, (_, index) => ((index + 0.5) * 2 * cell) / count)
+    .map((sum) => {
+      const [low, high] = [Math.max(sum - cell, 0), Math.min(sum, cell)];
+      return `M${x + high} ${y + sum - high}L${x + low} ${y + sum - low}`;
+    })
+    .join('');
+
+const lines = [
+  ...tickets.flatMap((row, index) =>
+    row.map((count, column) => linesIn(cellAt(column, index), count))
   ),
+  ...legend.map((count, step) => linesIn(swatchAt(step), Number(count))),
+].join('');
+
+const each = 1.9;
+const reads = [
+  { cell: cellAt(6, 1), swatch: swatchAt(1) },
+  { cell: cellAt(8, 4), swatch: swatchAt(3) },
+  { cell: cellAt(3, 2), swatch: swatchAt(2) },
+  { cell: cellAt(1, 0), swatch: swatchAt(0) },
+].map((read, index) => ({ ...read, at: (index + 1) * each - 0.5 }));
+const cells = reads.map((read) => ({ ...read.cell, at: read.at }));
+const swatches = reads.map((read) => ({ ...read.swatch, at: read.at + 0.35, takes: 0.5 }));
+
+const slot = ({ x, y }: Spot): Box => ({
+  x: x - gap,
+  y: y - gap,
+  w: cell + 2 * gap,
+  h: cell + 2 * gap,
+  r: 8,
+});
+
+type NamesProps = {
+  names: readonly string[];
+  placeOf: (index: number) => Spot;
+  read: Spot;
+  anchor?: 'start' | 'end';
+};
+
+const Names = ({ names, placeOf, read, anchor }: NamesProps) =>
+  names.map((name, index) => {
+    const { x, y } = placeOf(index);
+    const far = soft(Math.hypot(x - read.x, y - read.y), 0.3 * pitch, 0.7 * pitch);
+    return (
+      <Label key={name} anchor={anchor} x={x} y={y} opacity={1 - 0.3 * far}>
+        {name}
+      </Label>
+    );
+  });
+
+export const { Hero, Compact } = makePlan({
+  loop: each * reads.length,
+  still: 0.1,
+  compact: { x: 6, y: 2, width: 466, height: 224 },
+  draw: (time, id) => {
+    const place = journey(time, cellAt(1, 0), cells);
+    const match = journey(time, swatchAt(0), swatches);
+    const middle = { x: place.x + cell / 2, y: place.y + cell / 2 };
+    const slots = `${box(slot(place))}${box(slot(match))}`;
+    const row = { ...slot(place), x: field.x - 56, w: 56 + hours.length * pitch };
+    const column = { ...slot(place), y: field.y - 36, h: 36 + days.length * pitch };
+
+    return (
+      <>
+        <Clip id={`${id}-slots`} d={slots} />
+        <Tint d={box(row)} />
+        <Tint d={box(column)} />
+        <Ink d={lines} opacity={0.42} />
+        <Solid d={slots} />
+        <Tint d={slots} opacity={2} />
+        <Ink clip={`${id}-slots`} d={lines} opacity={0.85} />
+        <Names
+          anchor="end"
+          names={days}
+          placeOf={(index) => ({ x: 42, y: cellAt(0, index).y + cell / 2 })}
+          read={{ x: 42, y: middle.y }}
+        />
+        <Names
+          names={hours}
+          placeOf={(index) => ({ x: cellAt(index, 0).x + cell / 2, y: 16 })}
+          read={{ x: middle.x, y: 16 }}
+        />
+        <Names
+          anchor="start"
+          names={legend}
+          placeOf={(index) => ({ x: match.x + cell + 14, y: swatchAt(index).y + cell / 2 })}
+          read={{ x: match.x + cell + 14, y: match.y + cell / 2 }}
+        />
+        <Label quiet x={match.x + cell / 2} y={16}>
+          Tickets
+        </Label>
+        <Label note quiet x={field.x + (hours.length * pitch - gap) / 2} y={232}>
+          One line for every ticket
+        </Label>
+      </>
+    );
+  },
 });

@@ -1,137 +1,115 @@
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  CalendarIcon,
-  ClipboardIcon,
-  CornerDownLeftIcon,
-  ListXIcon,
-  NotebookPenIcon,
-  SearchIcon,
-} from 'lucide-react';
-import type { ReactNode } from 'react';
-import { makeDrawing, Note, shown } from '@/drawings/kit';
-import { Box, Icon, Quiet, Rule, Text, Typed } from '@/drawings/ui';
+import { type Box, box, circle, part, seen, settle, soft } from '@/drawings/geometry';
+import { Plate } from '@/drawings/parts';
+import { Dot, Ink, Label, makePlan, Tint } from '@/drawings/plan';
 
-const loop = 6.8;
-const size = { w: 340, h: 224, r: 22 };
-const firstRow = 92;
-const rowPitch = 44;
-const footer = { top: 180, middle: 202 };
-const lists = [
-  {
-    key: 'all',
-    group: 'Suggestions',
-    items: [
-      { name: 'Calendar', icon: CalendarIcon, keys: '' },
-      { name: 'Notes', icon: NotebookPenIcon, keys: '' },
-    ],
-  },
-  {
-    key: 'some',
-    group: 'Commands',
-    items: [
-      { name: 'Clipboard history', icon: ClipboardIcon, keys: '⌥C' },
-      { name: 'Clear filters', icon: ListXIcon, keys: '⌥F' },
-    ],
-  },
+const names = ['Orders', 'Stock', 'Swap a disk', 'Switch 48'];
+const letters = [
+  { letter: 's', x: 100, typed: 0.8, gone: 6.7 },
+  { letter: 'w', x: 168, typed: 2, gone: 6.35 },
+  { letter: 'i', x: 236, typed: 3.2, gone: 6 },
 ];
-const strip = `M.5 ${footer.top}H339.5V202a21.5 21.5 0 0 1 -21.5 21.5H22a21.5 21.5 0 0 1 -21.5 -21.5z`;
+const field: Box = { x: 32, y: 18, w: 416, h: 36, r: 12 };
+const [left, right] = [44, 292];
+const first = { x: right, y: 74, w: field.x + field.w - right, h: 36, r: 10 };
+const [top, pitch] = [first.y + first.h / 2, 40];
+const bend = 27;
 
-type KeyProps = { x: number; w?: number; children: ReactNode };
-
-const Key = ({ x, w = 20, children }: KeyProps) => (
-  <>
-    <Box x={x} y={footer.middle - 10} w={w} h={20} r={6} look="muted" />
-    {children}
-  </>
-);
-
-const Hint = ({ x, anchor, children }: { x: number; anchor?: 'end'; children: string }) => (
-  <Quiet x={x} y={footer.middle} size={12} anchor={anchor}>
-    {children}
-  </Quiet>
-);
-
-const Footer = () => (
-  <>
-    <path d={strip} className="fill-background dark:fill-muted" />
-    <Rule d={`M0 ${footer.top + 0.5}h${size.w}`} />
-    <Key x={20}>
-      <Icon of={ArrowUpIcon} x={30} y={footer.middle} size={12} />
-    </Key>
-    <Key x={44}>
-      <Icon of={ArrowDownIcon} x={54} y={footer.middle} size={12} />
-    </Key>
-    <Hint x={72}>Navigate</Hint>
-    <Key x={138}>
-      <Icon of={CornerDownLeftIcon} x={148} y={footer.middle} size={12} />
-    </Key>
-    <Hint x={166}>Open</Hint>
-    <Key x={251} w={29}>
-      <Quiet x={265.5} y={footer.middle} size={12} anchor="middle" className="font-medium">
-        Esc
-      </Quiet>
-    </Key>
-    <Hint x={320} anchor="end">
-      Close
-    </Hint>
-  </>
-);
-
-export const { Hero, Compact } = makeDrawing({
-  name: 'command',
-  loop,
-  width: size.w,
-  height: size.h,
-  scale: 0.97,
-  tracks: {
-    all: shown(loop, 0, 2.6),
-    some: shown(loop, 2.6, 6.2),
+const fits = (name: string, count: number) =>
+  letters.slice(0, count).every(({ letter }, index) => name.toLowerCase().at(index) === letter);
+const ordered = letters.reduce(
+  (orders, _, index) => {
+    const before = orders.at(-1) ?? names;
+    return [
+      ...orders,
+      [true, false].flatMap((isIn) => before.filter((name) => fits(name, index + 1) === isIn)),
+    ];
   },
-  part: (
+  [names]
+);
+const rankOf = (name: string, count: number) => ordered.at(count)?.indexOf(name) ?? 0;
+
+const shareAt = (time: number, { typed, gone }: { typed: number; gone: number }) =>
+  settle(part(time, typed, typed + 0.8)) - settle(part(time, gone, gone + 0.6));
+
+const Row = ({ name, shares }: { name: string; shares: readonly number[] }) => {
+  const heightAfter = (count: number) =>
+    top +
+    pitch *
+      shares
+        .slice(0, count)
+        .reduce(
+          (rank, share, index) => rank + share * (rankOf(name, index + 1) - rankOf(name, index)),
+          rankOf(name, 0)
+        );
+  const bends = letters.map(({ x }, index) => {
+    const [from, to] = [heightAfter(index), heightAfter(index + 1)];
+    return `H${x - bend}C${x} ${from} ${x} ${to} ${x + bend} ${to}`;
+  });
+  const kept = letters.filter((_, index) => fits(name, index + 1)).length;
+  const lost = shares.at(kept) ?? 0;
+  const cut = (letters.at(kept)?.x ?? right + bend) - bend;
+  const rest = `M${cut} ${heightAfter(kept)}${bends.slice(kept).join('')}H${right}`;
+
+  return (
     <>
-      <Box x={0} y={0} {...size} look="card" className="dark:stroke-input" />
-      <Box x={8} y={8} w={324} h={48} r={14} look="field" className="dark:fill-input" />
-      <Icon of={SearchIcon} x={30} y={32} size={20} />
-      <Quiet x={50} y={32} size={16} className="command-all">
-        Search for apps and commands…
-      </Quiet>
-      <Typed x={50} y={32} size={16} className="command-some">
-        cl
-      </Typed>
-      <rect x="8" y={firstRow} width="324" height="40" rx="14" className="fill-primary/8" />
-      {lists.map(({ key, group, items }) => (
-        <g key={key} className={`command-${key}`}>
-          <Quiet x={20} y={74} size={12} className="font-medium">
-            {group}
-          </Quiet>
-          {items.map(({ name, icon, keys }, index) => {
-            const y = firstRow + 20 + index * rowPitch;
-            return (
-              <g key={name}>
-                <Icon of={icon} x={30} y={y} className={index === 0 ? 'text-primary' : undefined} />
-                <Text x={50} y={y}>
-                  {name}
-                </Text>
-                <Quiet x={320} y={y} size={12} anchor="end" className="font-medium">
-                  {keys}
-                </Quiet>
-              </g>
-            );
-          })}
-        </g>
+      <Dot x={left} y={heightAfter(0)} r={2} />
+      <Ink d={`M${left} ${heightAfter(0)}${bends.slice(0, kept).join('')}H${cut}`} />
+      <Ink d={rest} opacity={1 - lost} />
+      <Ink as="hidden" d={rest} opacity={lost} />
+      <Label
+        anchor="start"
+        x={right + 14}
+        y={heightAfter(letters.length)}
+        opacity={1 - soft(lost, 0, 0.3) + 0.6 * soft(lost, 0.75, 1)}
+      >
+        {name}
+      </Label>
+    </>
+  );
+};
+
+const Field = ({ time, shares }: { time: number; shares: readonly number[] }) => {
+  const typed = letters.filter((letter) => time >= letter.typed && time < letter.gone);
+  const caret = (typed.at(-1)?.x ?? 72) + 9;
+  return (
+    <>
+      <Ink d={box(field)} />
+      <Ink as="detail" d={`${circle(53, 35, 5)}M56.5 38.5l4.5 4.5`} />
+      <Ink d={`M${caret} 29v14`} />
+      {typed.map(({ letter, x }) => (
+        <Label key={letter} x={x} y={36}>
+          {letter}
+        </Label>
       ))}
-      <Footer />
+      {letters.map(({ letter, x }, index) => (
+        <Ink
+          key={letter}
+          as="guide"
+          d={`M${x} ${field.y + field.h + 6}V${top + 3 * pitch + 12}`}
+          opacity={shares.at(index)}
+        />
+      ))}
     </>
-  ),
-  notes: ({ x, y }) => (
-    <>
-      <Note x={x(0) - 14} y={y(firstRow + 12)} anchor="end">
-        Always the first match,
-      </Note>
-      <Note x={x(0) - 14} y={y(firstRow + 12) + 16} anchor="end">
-        so Enter runs it
-      </Note>
-    </>
-  ),
+  );
+};
+
+export const { Hero, Compact } = makePlan({
+  loop: 7.8,
+  still: 4.4,
+  compact: { x: 24, y: 10, width: 432, height: 222 },
+  draw: (time) => {
+    const shares = letters.map((letter) => shareAt(time, letter));
+    const enter = { x: first.x + first.w - 54, y: first.y + 7, w: 46, h: 22, r: 7 };
+
+    return (
+      <>
+        <Field time={time} shares={shares} />
+        <Tint d={box(first)} opacity={2} />
+        {names.map((name) => (
+          <Row key={name} name={name} shares={shares} />
+        ))}
+        <Plate at={enter} name="Enter" tint={3 * seen(time, 5.1, 5.6, 0.12)} />
+      </>
+    );
+  },
 });

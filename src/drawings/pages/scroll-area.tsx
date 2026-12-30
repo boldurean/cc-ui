@@ -1,99 +1,103 @@
-import { across, makeDrawing, moves, Note, opacity, shown } from '@/drawings/kit';
-import { Box, Text } from '@/drawings/ui';
+import { beat, box, middleOf, path, soft, type Spot } from '@/drawings/geometry';
+import { Dot, Ink, Joint, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const loop = 8;
-const view = { w: 250, h: 148 };
-const row = 30;
-const orders = Array.from({ length: 11 }, (_, index) => `Order ${4821 - index}`);
-const travel = orders.length * row + 8 - view.h;
-const track = view.h - 8;
-const thumb = (track * view.h) / (orders.length * row + 8);
-const strips = Array.from({ length: 12 }, (_, index) => index);
+const names = [
+  'Patch cable',
+  'SSD',
+  'Docking station',
+  'Monitor',
+  'Headset',
+  'Keyboard',
+  'Webcam',
+  'Router',
+  'Rack shelf',
+  'Power supply',
+];
+const row = 22;
+const seen = 4;
+const share = seen / names.length;
+const lamp: Spot = { x: 36, y: 128 };
+const list = { x: 296, y: 18, w: 148, h: names.length * row, r: 12 };
+const sight = seen * row;
+const wide = { track: 20, thumb: 14 };
+const letter = 5.2;
 
-const Fade = ({ bottom = false, className }: { bottom?: boolean; className: string }) => (
-  <g className={className}>
-    {strips.map((strip) => (
-      <rect
-        key={strip}
-        x="1"
-        y={bottom ? view.h - (strip + 1) * 2 : strip * 2}
-        width={view.w - 2}
-        height="2"
-        fillOpacity={0.96 - strip * 0.08}
-        className="fill-background"
-      />
-    ))}
-  </g>
-);
+const stops = [
+  { at: 1, takes: 1.1, rows: 3 },
+  { at: 3.2, takes: 1.1, rows: 3 },
+  { at: 5.3, takes: 1.4, rows: -6 },
+];
+const scrolledAt = (time: number) =>
+  row * stops.reduce((sum, { at, takes, rows }) => sum + rows * beat(time, at, takes), 0);
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'scroll-area',
-  loop,
-  width: view.w,
-  height: view.h,
-  scale: 1.35,
-  tracks: {
-    list: moves(
-      loop,
-      0.8,
-      [1.8, across(0)],
-      [4.2, across(0, -travel / 2)],
-      [7, across(0, -travel)]
-    ),
-    thumb: moves(
-      loop,
-      0.8,
-      [1.8, across(0)],
-      [4.2, across(0, (track - thumb) / 2)],
-      [7, across(0, track - thumb)]
-    ),
-    above: opacity([0, 0], [1.8, 0], [2.2, 1], [7.2, 1], [7.8, 0], [loop, 0]),
-    below: opacity([0, 1], [4.6, 1], [5, 0], [7, 0], [7.4, 1], [loop, 1]),
-    top: shown(loop, 0, 1.8),
-    middle: shown(loop, 2.6, 4.2),
-    end: shown(loop, 5, 7),
-  },
-  part: (
-    <>
-      <svg width={view.w} height={view.h} overflow="hidden">
-        <g className="scroll-area-list">
-          {orders.map((order, index) => (
-            <Text key={order} x={16} y={4 + row * (index + 0.5)}>
-              {order}
-            </Text>
-          ))}
-        </g>
-        <Fade className="scroll-area-above" />
-        <Fade bottom className="scroll-area-below" />
-        <rect
-          x={view.w - 10}
-          y="4"
-          width="6"
-          height={thumb}
-          rx="3"
-          className="scroll-area-thumb fill-foreground/24"
+const onTrack = (y: number) => middleOf(lamp, { x: list.x, y }, share);
+const pill = (from: Spot, to: Spot, w: number) =>
+  box({ x: from.x - w / 2, y: from.y, w, h: to.y - from.y, r: w / 2 });
+
+const Rows = ({ top }: { top: number }) =>
+  names.map((name, index) => {
+    const y = list.y + (index + 0.5) * row;
+    const depth = Math.min(y - top, top + sight - y);
+    return (
+      <g key={name}>
+        <Ink
+          as="detail"
+          d={`M${list.x + 18} ${y}h${name.length * letter}`}
+          opacity={0.8 * (1 - soft(depth, -9, -2))}
         />
-      </svg>
-      <Box x={0} y={0} w={view.w} h={view.h} look="line" />
-    </>
-  ),
-  notes: ({ x, y }) => (
+        <Label anchor="start" opacity={soft(depth, 5, 10)} x={list.x + 18} y={y}>
+          {name}
+        </Label>
+      </g>
+    );
+  });
+
+const Light = ({ top }: { top: number }) => {
+  const [from, to] = [
+    { x: list.x, y: top },
+    { x: list.x, y: top + sight },
+  ];
+  const middle = middleOf(from, to);
+  const right = list.x + list.w;
+  const view = `M${from.x} ${from.y}H${right - 8}a8 8 0 0 1 8 8V${to.y - 8}a8 8 0 0 1 -8 8H${to.x}z`;
+  return (
     <>
-      {[
-        ['top', 'Start: only below fades', 12],
-        ['middle', 'Middle: both edges fade', 74],
-        ['end', 'End: only above fades', 136],
-      ].map(([key, words, at]) => (
-        <Note
-          key={key}
-          x={x(0) - 12}
-          y={y(Number(at))}
-          anchor="end"
-          className={`scroll-area-${key}`}
-        >
-          {String(words)}
-        </Note>
-      ))}
+      <Tint d={`${path([from, lamp, to])}z`} opacity={1.4} />
+      <Tint d={view} opacity={1.4} />
+      <Ink as="detail" d={path([from, lamp, to])} />
+      <Ink d={view} />
+      <Label quiet {...middleOf(lamp, middle, share + 0.12)}>
+        40%
+      </Label>
+      <Label anchor="end" quiet x={right - 14} y={middle.y}>
+        40%
+      </Label>
     </>
-  ),
+  );
+};
+
+export const { Hero, Compact } = makePlan({
+  loop: 7.4,
+  still: 2.6,
+  compact: { x: 24, y: 10, width: 432, height: 236 },
+  draw: (time) => {
+    const top = list.y + scrolledAt(time);
+    const [start, end] = [
+      { x: list.x, y: list.y },
+      { x: list.x, y: list.y + list.h },
+    ];
+
+    return (
+      <>
+        <Ink as="guide" d={path([start, lamp, end])} />
+        <Ink as="hidden" d={box(list)} />
+        <Light top={top} />
+        <Rows top={top} />
+        <Ink as="detail" d={pill(onTrack(start.y), onTrack(end.y), wide.track)} />
+        <Solid d={pill(onTrack(top), onTrack(top + sight), wide.thumb)} />
+        <Joint {...lamp} r={6} />
+        <Dot {...lamp} />
+      </>
+    );
+  },
 });

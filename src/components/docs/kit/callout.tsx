@@ -16,7 +16,7 @@ export const Callout = ({ tone = 'note', label, children }: CalloutProps) => {
   return (
     <Alert variant={variant} role="note" className="not-prose my-6">
       <AlertTitle>{label ?? toneLabel}</AlertTitle>
-      <AlertDescription className="[&>p+p]:mt-0">{children}</AlertDescription>
+      <AlertDescription className="wrap-anywhere [&>p+p]:mt-0">{children}</AlertDescription>
     </Alert>
   );
 };

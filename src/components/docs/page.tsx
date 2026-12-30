@@ -1,6 +1,6 @@
 import { AnchorProvider, ScrollProvider, type TOCItemType, TOCItem } from 'fumadocs-core/toc';
 import { Link } from '@tanstack/react-router';
-import { BugIcon } from 'lucide-react';
+import { BugIcon, CheckIcon, CopyIcon } from 'lucide-react';
 import { type ReactNode, type RefObject, use, useEffect, useRef, useState } from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
 import { WorksIn } from '@/components/docs/kit/pattern-links';
@@ -17,8 +17,10 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/registry/default/ui/breadcrumb';
+import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import { ScrollArea } from '@/registry/default/ui/scroll-area';
+import { SegmentedControl, SegmentedControlItem } from '@/registry/default/ui/segmented-control';
 import { Separator } from '@/registry/default/ui/separator';
 import { SidebarTrigger } from '@/registry/default/ui/sidebar';
 
@@ -26,6 +28,9 @@ const copyMarkdown = async (url: string) => {
   const text = await fetch(url).then((response) => response.text());
   await navigator.clipboard.writeText(text);
 };
+
+const onNarrowBar = '@2xl:hidden';
+const onWideBar = '@max-2xl:sr-only';
 
 const CopyPage = ({ markdownUrl }: { markdownUrl: string }) => {
   const [copied, setCopied] = useState(false);
@@ -35,9 +40,12 @@ const CopyPage = ({ markdownUrl }: { markdownUrl: string }) => {
     setCopied(true);
   };
 
+  const Icon = copied ? CheckIcon : CopyIcon;
+
   return (
     <Button variant="outline" size="sm" onClick={handleClick}>
-      {copied ? 'Copied' : 'Copy page'}
+      <Icon className={onNarrowBar} />
+      <span className={onWideBar}>{copied ? 'Copied' : 'Copy page'}</span>
     </Button>
   );
 };
@@ -56,35 +64,52 @@ const ReportIssue = ({ pageUrl }: { pageUrl: string }) => (
       </a>
     )}
   >
-    <BugIcon className="sm:hidden" />
-    <span className="max-sm:sr-only">Report an issue</span>
+    <BugIcon className={onNarrowBar} />
+    <span className={onWideBar}>Report an issue</span>
   </Button>
 );
 
-type PageBarProps = { section?: ReactNode; title: ReactNode; markdownUrl: string };
+type PlaceProps = { section?: ReactNode; title: ReactNode; className?: string };
 
-export const PageBar = ({ section, title, markdownUrl }: PageBarProps) => (
-  <div className="flex h-10 items-center justify-between gap-3 pr-3 pl-1">
-    <div className="flex min-w-0 items-center gap-2">
-      <SidebarTrigger />
-      <Separator orientation="vertical" className="h-4" />
-      <Breadcrumb className="min-w-0">
-        <BreadcrumbList className="flex-nowrap">
-          {section ? (
-            <>
-              <BreadcrumbItem className="shrink-0 max-sm:hidden">{section}</BreadcrumbItem>
-              <BreadcrumbSeparator className="max-sm:hidden" />
-            </>
-          ) : null}
-          <BreadcrumbItem className="min-w-0">
-            <BreadcrumbPage className="truncate">{nameUnder(section, title)}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-    </div>
-    <div className="flex shrink-0 gap-1.5">
-      <ReportIssue pageUrl={markdownUrl.replace(/\.md$/, '')} />
-      <CopyPage markdownUrl={markdownUrl} />
+const Place = ({ section, title, className }: PlaceProps) => (
+  <Breadcrumb className={cn('min-w-0', className)}>
+    <BreadcrumbList className="flex-nowrap">
+      {section ? (
+        <>
+          <BreadcrumbItem className="shrink-0 @max-2xl:hidden">{section}</BreadcrumbItem>
+          <BreadcrumbSeparator className="@max-2xl:hidden" />
+        </>
+      ) : null}
+      <BreadcrumbItem className="min-w-0">
+        <BreadcrumbPage className="truncate">{nameUnder(section, title)}</BreadcrumbPage>
+      </BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+);
+
+type PageBarProps = {
+  section?: ReactNode;
+  title: ReactNode;
+  markdownUrl: string;
+  children?: ReactNode;
+};
+
+const barClass =
+  '@container sticky top-0 z-10 -m-2 bg-background p-2 **:-scroll-mt-14 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-background after:to-background/0 md:rounded-t-3xl';
+
+export const PageBar = ({ section, title, markdownUrl, children }: PageBarProps) => (
+  <div className={barClass} data-slot="page-bar">
+    <div className="grid min-h-10 grid-cols-[minmax(0,1fr)_auto_minmax(min-content,1fr)] items-center gap-3 pr-3 pl-1">
+      <div className="flex min-w-0 items-center gap-2">
+        <SidebarTrigger />
+        <Separator orientation="vertical" className={cn('h-4', children && '@max-md:hidden')} />
+        <Place section={section} title={title} className={cn(children && '@max-md:hidden')} />
+      </div>
+      {children}
+      <div className="col-start-3 flex shrink-0 justify-end gap-1.5">
+        <ReportIssue pageUrl={markdownUrl.replace(/\.md$/, '')} />
+        <CopyPage markdownUrl={markdownUrl} />
+      </div>
     </div>
   </div>
 );
@@ -147,32 +172,38 @@ export const Hero = ({ slug, title, description }: HeroProps) => (
 type ViewProps = { to: string; current: boolean; children: ReactNode };
 
 const View = ({ to, current, children }: ViewProps) => (
-  <Link
-    to="/docs/$"
-    params={{ _splat: to }}
-    resetScroll={false}
-    activeOptions={{ exact: true }}
-    aria-current={current ? 'page' : undefined}
-    className="-mb-px flex items-center gap-2 rounded-t-sm border-b-2 border-transparent px-0.5 pb-2.5 text-base leading-5 font-medium text-muted-foreground outline-hidden transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:border-primary aria-[current=page]:text-docs-ink dark:aria-[current=page]:border-docs-ink"
+  <SegmentedControlItem
+    className="@2xl:w-31"
+    render={({ children: name, ...props }) => (
+      <Link
+        {...props}
+        to="/docs/$"
+        params={{ _splat: to }}
+        activeOptions={{ exact: true }}
+        aria-current={current ? 'page' : undefined}
+      >
+        {name}
+      </Link>
+    )}
   >
     {children}
-  </Link>
+  </SegmentedControlItem>
 );
 
-type ViewsProps = { component: string; title: string; scenes: number; inScenes: boolean };
+type ViewsProps = { component: string; scenes: number; inScenes: boolean };
 
-export const Views = ({ component, title, scenes, inScenes }: ViewsProps) => (
-  <div className="px-3 pt-6 lg:pr-8 lg:pl-10">
-    <nav aria-label={title} className={cn(pageColumn, 'flex gap-6 border-b')}>
-      <View to={component} current={!inScenes}>
-        Guide
-      </View>
-      <View to={`scenes/${component}`} current={inScenes}>
-        Scenes
-        <span className="text-sm font-normal text-muted-foreground tabular-nums">{scenes}</span>
-      </View>
-    </nav>
-  </div>
+export const Views = ({ component, scenes, inScenes }: ViewsProps) => (
+  <SegmentedControl aria-label="Guide and scenes" render={<nav />} size="lg">
+    <View to={component} current={!inScenes}>
+      Guide
+    </View>
+    <View to={`scenes/${component}`} current={inScenes}>
+      Scenes
+      <Badge className="@max-xs:hidden" variant="secondary">
+        {scenes}
+      </Badge>
+    </View>
+  </SegmentedControl>
 );
 
 const TocGroupView = ({ label, items }: TocGroup) => (
@@ -193,7 +224,7 @@ const TocGroupView = ({ label, items }: TocGroup) => (
   </div>
 );
 
-const stuckAt = 24;
+const stuckAt = 80;
 
 const useStartOf = (nav: RefObject<HTMLElement | null>) => {
   useEffect(() => {
@@ -226,7 +257,7 @@ export const Toc = ({ className, groups, toc }: TocProps) => {
     <AnchorProvider toc={toc} single>
       <ScrollProvider containerRef={list}>
         <div className={cn('shrink-0', className)}>
-          <nav ref={nav} aria-label="On this page" className="sticky top-6">
+          <nav ref={nav} aria-label="On this page" className="sticky top-20">
             <ScrollArea
               ref={list}
               className="flex h-auto max-h-[calc(100dvh-var(--contents-top,14rem)-24px)] flex-col **:data-[slot=scroll-area-scrollbar]:hidden"

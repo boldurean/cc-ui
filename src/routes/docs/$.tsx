@@ -125,16 +125,15 @@ const Content = (props: ContentProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <PageBar section={section} title={title} markdownUrl={markdownUrl} />
+      <PageBar section={section} title={title} markdownUrl={markdownUrl}>
+        {scenes > 0 ? <Views component={slug} scenes={scenes} inScenes={inScenes} /> : null}
+      </PageBar>
       {toolPages.has(slug) ? (
         <ToolHero title={title} description={description} />
       ) : (
         <Hero slug={slug} title={title} description={description} />
       )}
-      {scenes > 0 ? (
-        <Views component={slug} title={title} scenes={scenes} inScenes={inScenes} />
-      ) : null}
-      <div className="px-3 pt-6 pb-8 lg:pr-8 lg:pl-10">
+      <div className="isolate px-3 pt-6 pb-8 lg:pr-8 lg:pl-10">
         <Body key={path} path={path} slug={slug} end={end} />
       </div>
     </div>
