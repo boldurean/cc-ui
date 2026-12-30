@@ -68,6 +68,17 @@ export const foundationsIndex = (pages, siteUrl) =>
     '',
   ].join('\n');
 
+export const patternsIndex = (pages, siteUrl) =>
+  [
+    '# CC UI patterns',
+    '',
+    'Jobs that need several parts, generated from the docs: do not edit by hand. Read the page for the',
+    'job first. It says which part to take when, the rules, and the code of a scene for each case.',
+    '',
+    ...listOf(pages, siteUrl),
+    '',
+  ].join('\n');
+
 export const hooksIndex = (pages, siteUrl) =>
   [
     '# CC UI hooks',

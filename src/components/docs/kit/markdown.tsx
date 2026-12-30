@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
 import { calloutTones } from '@/components/docs/kit/callout';
 import { checks } from '@/components/docs/kit/checks';
-import { type ChoiceProps, slugOf } from '@/components/docs/kit/choices';
+import type { ChoiceProps } from '@/components/docs/kit/choices';
 import { pickRamps, rampsOf, themesOf } from '@/components/docs/kit/color-values';
 import {
   aliasColumns,
@@ -15,6 +15,7 @@ import type { RoleSample } from '@/components/docs/kit/colors';
 import type { DoorProps } from '@/components/docs/kit/doors';
 import { guidelineSides } from '@/components/docs/kit/guideline-switch';
 import { type Job, jobs } from '@/components/docs/kit/jobs';
+import { type Pattern, patternAt, patterns } from '@/components/docs/kit/patterns';
 import { pieceGroups, piecesIn } from '@/components/docs/kit/pieces';
 import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
@@ -22,7 +23,7 @@ import type { ResourceGroup } from '@/components/docs/kit/sections';
 import { loadExampleSource, snippetSource, toInstallCode } from '@/components/docs/kit/sources';
 import type { AttributeRow, FactRow, PropRow } from '@/components/docs/kit/tables';
 import { absoluteUrl } from '@/lib/meta';
-import { pullUrl } from '@/lib/shared';
+import { pullUrl, slugOf } from '@/lib/shared';
 import themeCss from '@/registry/default/styles/cc.css?raw';
 
 const inline = async (node: ReactNode) => (await md`${node}`).trim();
@@ -52,6 +53,35 @@ const Scene = async ({ name, children }: { name: string; children: ReactNode }) 
   asMarkdown();
   const source = sourceBlock(await loadExampleSource(name), `${name}.tsx`);
   return blocks(await inline(children), source.trim());
+};
+
+const partLinks = (parts: readonly string[]) =>
+  parts.map((name) => `[${name}](/docs/${slugOf(name)})`).join(', ');
+
+type CaseProps = {
+  when: string;
+  uses: readonly string[];
+  scene: string;
+  children: ReactNode;
+};
+
+const Case = async ({ when, uses, scene, children }: CaseProps) => {
+  asMarkdown();
+  const source = sourceBlock(await loadExampleSource(scene), `${scene}.tsx`);
+  return blocks(await inline(children), `When: ${when}. Take: ${partLinks(uses)}.`, source.trim());
+};
+
+const PartsAtWork = ({ pattern }: { pattern: string }) => {
+  asMarkdown();
+  return blocks(`${partLinks(patternAt(pattern)?.parts ?? [])}.`);
+};
+
+const patternLine = ({ slug, name, job, parts }: Pattern) =>
+  `- [${name}](/docs/${slug}). ${job} Parts: ${parts.join(', ')}.`;
+
+const PatternList = () => {
+  asMarkdown();
+  return blocks(patterns.map(patternLine).join('\n'));
 };
 
 type SnippetProps = { name: string; title?: string };
@@ -303,6 +333,9 @@ export const markdownComponents = {
   Scenes,
   Task,
   Scene,
+  Case,
+  PartsAtWork,
+  PatternList,
   Snippet,
   Install,
   Callout,

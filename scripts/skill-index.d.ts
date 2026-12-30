@@ -20,3 +20,4 @@ export declare const foundationsIndex: (
   pages: readonly FoundationPage[],
   siteUrl: string
 ) => string;
+export declare const patternsIndex: (pages: readonly FoundationPage[], siteUrl: string) => string;

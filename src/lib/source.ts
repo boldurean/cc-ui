@@ -5,6 +5,7 @@ import type { MDXProps } from 'mdx/types';
 import { createElement, type FC } from 'react';
 import { markdownComponents } from '@/components/docs/kit/markdown';
 import { absoluteLinks, withoutHeadingIds } from '@/components/docs/kit/markdown-text';
+import { patternsWith } from '@/components/docs/kit/patterns';
 import site from '@/registry/site.json';
 import { docs } from './docs';
 import { absoluteUrl } from './meta';
@@ -27,6 +28,13 @@ const scenesLine = async (slugs: readonly string[]) => {
   return `\nScenes: ${absoluteUrl(scenes.url)}.md (${names.map((name) => name.trim()).join(', ')})`;
 };
 
+const patternsLine = (slugs: readonly string[]) => {
+  const links = patternsWith(slugs.at(0) ?? '').map(
+    ({ name, slug }) => `${name} (${absoluteUrl(`${docsRoute}/${slug}`)}.md)`
+  );
+  return links.length === 0 ? '' : `\nWorks in: ${links.join(', ')}`;
+};
+
 const agentMarkdown = (text: string) => withoutHeadingIds(absoluteLinks(text, site.url));
 
 type Page = ReturnType<typeof source.getPages>[number];
@@ -43,7 +51,7 @@ export const docsLlms = llms(source, {
 
 ${page.data.description ?? ''}
 
-Page: ${absoluteUrl(page.url)}${await scenesLine(page.slugs)}
+Page: ${absoluteUrl(page.url)}${patternsLine(page.slugs)}${await scenesLine(page.slugs)}
 
 ${agentMarkdown(await markdownOf(page))}`,
 });

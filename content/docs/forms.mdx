@@ -1,13 +1,71 @@
 ---
 title: Forms
-description: How fields become a whole form. What to check and when, how to say what is wrong, and how to send it.
+description: Ask for little, check it once, and say what came of it.
 ---
+
+<Case when="A few fields" uses={['Form', 'Field']} scene="form-4">
+
+## One column, one button
+
+People go from top to bottom. The button says what happens: Add site.
+
+</Case>
+
+<Case when="Several topics" uses={['Fieldset']} scene="fieldset-2">
+
+## Groups with a name
+
+Fields that belong together stand under one legend.
+
+</Case>
+
+<Case when="One answer decides the next" uses={['Stepper']} scene="stepper-12">
+
+## Steps
+
+Three to five of them. Each is checked before the next one opens.
+
+</Case>
+
+## Rules
+
+**Ask only for what you need.** Every field is one more thing to read, type and get wrong.
+
+**Fill in what you know.** Today, the site people work at, what they picked last time.
+
+**Mark the few.** What is optional when most is required, or the other way round. Never both.
+
+**Keep the button awake.** A gray button does not say what is missing. Let people press, and show them.
+
+**Let Enter send it.** People expect it from every other form.
+
+**Ask the next question when it applies.** What happened shows up after Something else. Everybody else never sees it.
+
+**Say what came of it.** Ticket T-2054 is open. When a form only goes empty, people wonder whether to send it again.
+
+**Keep all rules in one list.** The form and the server read the same one, so they never disagree.
+
+## Yours to change
+
+How many columns a group has. What a step holds. When a field checks itself.
+
+## Parts at work
+
+<PartsAtWork pattern="forms" />
+
+What is wrong, and where? See [Errors](/docs/errors). Which control? See [Choosing](/docs/choosing). Not sent yet? See [Saving](/docs/saving).
+
+<Part title="For developers">
+  How our fields and TanStack Form fit together, from one field to rows that people add.
+</Part>
+
+## A whole form
 
 <Example name="forms-1" scene />
 
 Press Send report before you fill anything in. The form says what is missing, and the cursor lands in the first field that needs you. Then try SN-7731-0049, a number the server does not know.
 
-A [field](/docs/field) holds one value, and a [form](/docs/form) is the frame around the fields. This guide is about the work between them. A whole form does four things.
+A [field](/docs/field) holds one value, and a [form](/docs/form) is the frame around the fields. The work between them is four things.
 
 - **It keeps the values.** What people typed and picked, in one place.
 - **It checks them.** Against rules that stand in one list.
@@ -21,30 +79,6 @@ Take the smallest one that does the job.
 - **[Form](/docs/form) alone.** A few fields with simple rules, such as a sign-in or a search. The browser checks them, and there is nothing to install.
 - **[Form with a schema](/docs/form#using-with-zod).** The same rules run in the browser and on the server.
 - **A form library.** Fields depend on each other, people add rows, changes can get lost, the server has a say, or the app has many forms. A date picker or a file needs one too: `Form` reads only fields with a `name`. This guide takes [TanStack Form](https://tanstack.com/form).
-
-## Best practices
-
-**Check when people send, then while they fix it.** Red under a word that is half typed feels like a scolding. After the first try it is the other way around: people want to see each error go as soon as they fixed it.
-
-**Keep all rules in one list.** One schema says what a right answer is. The types come from it, and the server can run it too. Rules that live in the fields drift apart.
-
-**Write the message next to the rule.** Whoever adds a rule knows what to do about it. Say that in one short line, as the [Field](/docs/field#content) page explains.
-
-**Take people to the first problem.** On a long form the red text can be off the screen. Move the focus into the field, and the page follows.
-
-**Keep what people typed.** When the server says no, every value stays. People change one field and send again. Empty the form only after it arrived.
-
-**Show that it is on its way.** The button shows the loader and takes no second press, so nothing is sent twice. It keeps the focus, so people on a keyboard don't lose their place.
-
-**Say what came of it.** Ticket T-2054 is open. When a form only goes empty, people wonder whether to send it again.
-
-**Ask the next question when it applies.** In the form above, What happened shows up after Something else. Everybody else never sees it.
-
-**Cut a long form into parts.** Give each topic a [fieldset](/docs/fieldset) with a name. When one answer decides what comes next, or when there are more than about ten fields, use [steps](#a-form-in-steps).
-
-<Part title="For developers">
-  How our fields and TanStack Form fit together, from one field to rows that people add.
-</Part>
 
 ## Installation
 
@@ -113,7 +147,7 @@ Several boxes, or several radio buttons, answer one question together. The quest
 
 <Snippet name="forms-boxes" title="boxes-field.tsx" highlight={[18, 20, 30]} />
 
-### Rules
+### Rules in code
 
 A rule can let the empty start in and still ask for a real value. `nullable()` takes the `null` that a field starts with, and `pipe` refuses it with your own words. A rule about two fields goes to the end, and `path` names the field that shows the message.
 
@@ -246,6 +280,12 @@ export const HoursFields = ({ form }: { form: SiteForm }) => (
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '30 December 2026',
+      description:
+        'The guide is a pattern now. It starts with three kinds of forms and their rules, and the code comes after them.',
+      pr: 107,
+    },
     {
       name: '30 December 2026',
       description:

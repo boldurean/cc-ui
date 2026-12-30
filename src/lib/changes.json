@@ -121,6 +121,7 @@
     "form-2026-12-28",
     "form-2026-12-15",
     "form-2026-12-10",
+    "forms-2026-12-30-2",
     "forms-2026-12-30",
     "forms-2026-12-29",
     "forms-2026-12-28",
@@ -194,6 +195,7 @@
     "paper-loader-2026-12-10",
     "paper-loader-2026-12-09",
     "password-field-2026-12-22",
+    "patterns-2026-12-30",
     "pie-chart-2026-12-22",
     "popover-2026-12-16-2",
     "popover-2026-12-16",
@@ -311,8 +313,6 @@
     "use-media-query-2026-12-29",
     "use-media-query-2026-12-28",
     "use-selection-2026-12-28",
-    "which-component-2026-12-22",
-    "which-component-2026-12-16",
     "writing-2026-12-10"
   ],
   "notify": [
@@ -374,6 +374,7 @@
     "otp-field-2026-12-16-2",
     "pagination-2026-12-21",
     "password-field-2026-12-22",
+    "patterns-2026-12-30",
     "popover-2026-12-16",
     "progress-2026-12-23",
     "resizable-2026-12-18",
@@ -409,7 +410,6 @@
     "use-copy-2026-12-28",
     "use-media-query-2026-12-29",
     "use-media-query-2026-12-28",
-    "use-selection-2026-12-28",
-    "which-component-2026-12-16"
+    "use-selection-2026-12-28"
   ]
 }

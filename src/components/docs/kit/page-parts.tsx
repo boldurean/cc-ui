@@ -1,9 +1,11 @@
+import { patternAt } from '@/components/docs/kit/patterns';
 import { late } from '@/lib/late';
 
 const loadScenes = () => import('@/components/docs/scenes');
 export const Scenes = late(async () => (await loadScenes()).Scenes);
 export const Task = late(async () => (await loadScenes()).Task);
 export const Scene = late(async () => (await loadScenes()).Scene);
+export const Case = late(async () => (await loadScenes()).Case);
 
 const loadChoices = () => import('@/components/docs/kit/choices');
 export const Choices = late(async () => (await loadChoices()).Choices);
@@ -20,6 +22,10 @@ export const AliasesTable = late(async () => (await loadPrimitives()).AliasesTab
 const loadToast = () => import('@/registry/default/ui/toast');
 export const ToastProvider = late(async () => (await loadToast()).ToastProvider);
 export const AnchoredToastProvider = late(async () => (await loadToast()).AnchoredToastProvider);
+
+export const PatternList = late(
+  async () => (await import('@/components/docs/kit/pattern-list')).PatternList
+);
 
 export const Checks = late(async () => (await import('@/components/docs/kit/checks')).Checks);
 export const GuidelineSwitch = late(
@@ -49,7 +55,7 @@ const partsOf: Partial<Record<string, readonly Part[]>> = {
   index: [StartFromJob],
   lint: [GuidelineSwitch],
   about: [Checks],
-  'which-component': [Choices, Choice],
+  patterns: [PatternList],
   check: [CheckYourScreen, WatchExample],
   colors: [Palette, Roles],
   primitives: [PrimitivesTable, AliasesTable],
@@ -58,10 +64,12 @@ const partsOf: Partial<Record<string, readonly Part[]>> = {
   'scenes/toast': toastParts,
 };
 const sceneParts = [Scenes, Task, Scene];
+const patternParts = [Case, Choices, Choice];
+
+const sharedParts = (page: string) => {
+  if (page.startsWith('scenes/')) return sceneParts;
+  return patternAt(page) ? patternParts : [];
+};
 
 export const preloadParts = (page: string) =>
-  Promise.all(
-    [...(partsOf[page] ?? []), ...(page.startsWith('scenes/') ? sceneParts : [])].map(({ ready }) =>
-      ready()
-    )
-  );
+  Promise.all([...(partsOf[page] ?? []), ...sharedParts(page)].map(({ ready }) => ready()));

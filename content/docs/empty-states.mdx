@@ -1,0 +1,50 @@
+---
+title: Empty states
+description: An empty place says what belongs there, and how to fill it.
+---
+
+<Case when="Nobody has added anything yet" uses={['Empty', 'Button']} scene="empty-2">
+
+## Show the first step
+
+The title names what is missing. One button fills it.
+
+</Case>
+
+<Case when="Search or filters left nothing" uses={['Empty', 'Data table']} scene="empty-15">
+
+## Give the way back
+
+Say which filters are on, and take each of them away in one press.
+
+</Case>
+
+<Case when="Everything is done" uses={['Empty']} scene="empty-4">
+
+## Say so, and ask for nothing
+
+It is good news. No main button has to fill this place.
+
+</Case>
+
+## Rules
+
+**Never say empty when it failed.** People act on it. Say what broke, and offer Try again.
+
+**Wait for the answer first.** An empty place that flashes while the list loads tells people something wrong, and they create the same order twice.
+
+**Keep the place.** A tab or a panel with nothing in it stays where it is. Places that come and go make a page feel shaky.
+
+**Name the thing.** No sites yet, or No parts match. Not No data, and not Nothing here.
+
+**Write a dash for one missing fact.** Never N/A. It can mean unknown, not needed or forgotten.
+
+## Yours to change
+
+The drawing. The words. Whether there is a second, quiet action.
+
+## Parts at work
+
+<PartsAtWork pattern="empty-states" />
+
+Still coming? See [Loading](/docs/loading). It broke? See [Errors](/docs/errors).

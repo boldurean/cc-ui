@@ -6,6 +6,7 @@ import {
   frontmatter,
   hooksIndex,
   installItem,
+  patternsIndex,
 } from './skill-index.js';
 
 const root = new URL('../', import.meta.url);
@@ -19,6 +20,7 @@ const groupOf = (name) => {
   return end < 0 ? after : after.slice(0, end);
 };
 const foundationSlugs = groupOf('Foundations');
+const patternSlugs = groupOf('Patterns');
 const hookSlugs = groupOf('Hooks');
 const charts = new Set(groupOf('Charts'));
 const listed = new Set(meta.pages.filter((page) => !charts.has(page)));
@@ -56,6 +58,7 @@ const byTitle = (a, b) => a.title.localeCompare(b.title);
 
 const wordsOf = async (slug) => ({ ...frontmatter((await page(slug)).mdx), slug });
 const foundationPages = await Promise.all(foundationSlugs.map(wordsOf));
+const patternPages = await Promise.all(patternSlugs.map(wordsOf));
 const hookPages = await Promise.all(hookSlugs.map(wordsOf));
 
 const out = new URL('skills/cc-ui/references/', root);
@@ -65,7 +68,8 @@ await writeFile(
   componentsIndex(componentPages.toSorted(byTitle), site.url)
 );
 await writeFile(new URL('foundations.md', out), foundationsIndex(foundationPages, site.url));
+await writeFile(new URL('patterns.md', out), patternsIndex(patternPages, site.url));
 await writeFile(new URL('hooks.md', out), hooksIndex(hookPages, site.url));
 process.stdout.write(
-  `skills/cc-ui: ${componentPages.length} components, ${foundationPages.length} foundations, ${hookPages.length} pages about hooks\n`
+  `skills/cc-ui: ${componentPages.length} components, ${foundationPages.length} foundations, ${patternPages.length} patterns, ${hookPages.length} pages about hooks\n`
 );

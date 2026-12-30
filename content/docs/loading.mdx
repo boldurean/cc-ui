@@ -1,0 +1,52 @@
+---
+title: Loading
+description: The place is ready before the thing. Nothing jumps when it arrives.
+---
+
+<Case when="You know what will come" uses={['Skeleton']} scene="skeleton-3">
+
+## Skeleton
+
+Same lines, same sizes. Only the color changes when the data lands.
+
+</Case>
+
+<Case when="People pressed a button" uses={['Button', 'Spinner']} scene="button-42">
+
+## The button shows it
+
+At once, because a press needs an answer. It keeps its width and takes no second press.
+
+</Case>
+
+<Case when="You can count the work" uses={['Progress']} scene="progress-9">
+
+## Progress bar
+
+85 of 120 printed, and about a minute left. People decide whether to wait.
+
+</Case>
+
+## Rules
+
+**Wait 300 ms before you show anything else.** Fast work never flashes. Once a loader shows, it stays for half a second.
+
+**Say what is coming.** Loading orders, not Loading. A screen reader says it once.
+
+**Show one sign for one task.** Three spinners on a page say nothing.
+
+**Never let it run forever.** When the work stalls, say so in its place and offer Try again.
+
+**Give a way out of a long one.** Cancel stands beside the bar. People carry on with something else meanwhile.
+
+**Give a chart or an unknown shape the [Paper Loader](/docs/paper-loader).** People would try to read gray bars.
+
+## Yours to change
+
+The words. Which lines of a card get a gray shape. What people can cancel.
+
+## Parts at work
+
+<PartsAtWork pattern="loading" />
+
+Nothing came? See [Empty states](/docs/empty-states). It broke? See [Errors](/docs/errors).

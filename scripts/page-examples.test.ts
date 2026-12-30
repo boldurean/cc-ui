@@ -40,6 +40,12 @@ describe('homeOf', () => {
     );
   });
 
+  it('keeps a scene that another page shows too alone', () => {
+    expect(homeOf('toast-14', { 'scenes/toast': ['toast-14'], deleting: ['toast-14'] })).toBe(
+      'alone/toast-14'
+    );
+  });
+
   it('keeps an example of the page with every component alone', () => {
     expect(homeOf('table-1', { components: ['table-1'], table: ['table-1', 'table-2'] })).toBe(
       'alone/table-1'

@@ -1,0 +1,50 @@
+---
+title: Deleting
+description: Can it come back? Do it at once, and offer Undo. Is it gone for good? Ask first.
+---
+
+<Case when="It can come back" uses={['Button', 'Toast']} scene="toast-14">
+
+## Do it at once, and offer Undo
+
+A question would only slow people down. The toast stays until they press Undo or close it.
+
+</Case>
+
+<Case when="It is gone for good" uses={['Alert dialog']} scene="alert-dialog-6" opened>
+
+## Ask first
+
+The question names the thing. The way out has the focus, so an early Enter changes nothing.
+
+</Case>
+
+<Case when="It takes a lot with it" uses={['Alert dialog', 'Field']} scene="alert-dialog-8" opened>
+
+## Ask for its name
+
+A site goes with its racks and its stock. Typing the name gives people a moment to think.
+
+</Case>
+
+## Rules
+
+**Ask only where there is no way back.** A question before every delete teaches people to press without reading. Then the one that matters gets the same reflex.
+
+**Name the thing.** Delete the Dublin site? says it. Are you sure? says nothing.
+
+**Say what goes with it.** One sentence: what else is gone, and that there is no Undo.
+
+**Keep red for the last step.** In a menu only the words are red. The filled red button stands inside the question. Something that can come back gets the usual button.
+
+**Put Delete last, after a line.** A slip of the pointer never lands on it.
+
+## Yours to change
+
+The words of the question and of both answers. Which things ask for their name.
+
+## Parts at work
+
+<PartsAtWork pattern="deleting" />
+
+Delete or Remove? [Writing](/docs/writing#one-word-per-action) has the words. Where does the focus go? See [Accessibility](/docs/accessibility#what-your-app-must-do).
