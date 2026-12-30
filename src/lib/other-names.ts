@@ -22,6 +22,7 @@ export const otherNames: Record<string, readonly string[]> = {
   combobox: ['multi select', 'multiselect', 'searchable select', 'tag input', 'chips input'],
   command: ['command palette', 'command menu', 'quick search'],
   components: ['overview', 'all components', 'showcase', 'kitchen sink'],
+  controls: ['disabled', 'read only', 'focus ring', 'touch target', 'states', 'sizes'],
   'context-menu': ['right click menu'],
   'data-table': ['data grid', 'sortable table'],
   'date-picker': ['date field', 'date range picker', 'datepicker'],

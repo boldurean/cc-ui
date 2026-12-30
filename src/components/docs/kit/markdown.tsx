@@ -315,6 +315,13 @@ const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
   );
 };
 
+type StateProps = { name: string; note: string };
+
+const State = ({ name, note }: StateProps) => {
+  asMarkdown();
+  return `\n- **${name}.** ${note}`;
+};
+
 const CheckYourScreen = () => {
   asMarkdown();
   return blocks(
@@ -350,6 +357,8 @@ export const markdownComponents = {
   Do,
   Dont,
   DoDont,
+  States: Choices,
+  State,
   Steps,
   Step,
   Palette,

@@ -3,9 +3,6 @@ title: Alert
 description: An alert tells people about something that matters on the page they are on.
 ---
 
-import { CircleAlertIcon } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '../../registry/default/ui/alert';
-
 <Example name="alert-1" />
 
 People meet alerts at the top of a form, above a table or inside a card, when something there needs their attention. An alert stays on the page until the reason for it is gone. Every alert is made of up to four parts.
@@ -17,44 +14,15 @@ People meet alerts at the top of a form, above a table or inside a card, when so
 
 ## Best practices
 
-**Use an alert for a message about this page.** An alert sits next to the content it is about, and stays there while people read. A message about something that just happened somewhere else, such as a saved draft, belongs in a [toast](/docs/toast). A question that needs an answer before people go on belongs in an [alert dialog](/docs/alert-dialog).
-
-**Keep alerts rare.** When every section has an alert, people stop reading them. Show one alert for the most important thing, and fold smaller notes into the content.
+**Use an alert for a message about this page.** It sits next to the content it is about, and stays there while people read.
 
 **Put the alert where the problem is.** An alert above a form explains the form. An alert above the page header makes people search for what it is about. Only news for the whole site, such as planned work tonight, runs as a banner above the page bar.
-
-**Pair the color with an icon.** Red, amber, green and blue mean nothing to people who can't tell them apart. The icon and the title carry the meaning, the color only backs it up.
 
 ## Content
 
 People read the title first and often stop there. A clear title tells them enough to decide whether to read on.
 
-**Say what happened in the title.** Payment failed, Only 3 parts left. A title such as Error or Warning names the kind of message, which the color and the icon already show.
-
-<DoDont>
-  <Dont>
-    <Alert variant="error" className="w-full">
-      <CircleAlertIcon />
-      <AlertTitle>Error</AlertTitle>
-      <AlertDescription>Something went wrong.</AlertDescription>
-    </Alert>
-  </Dont>
-  <Do>
-    <Alert variant="error" className="w-full">
-      <CircleAlertIcon />
-      <AlertTitle>Payment failed</AlertTitle>
-      <AlertDescription>The card was declined. Try another card.</AlertDescription>
-    </Alert>
-  </Do>
-</DoDont>
-
 **Say what to do next in the description.** The title names the problem, the description gives the way out. One or two sentences or a short list are enough. More belongs on its own page.
-
-**Keep references as text people can copy.** People paste an order number or an error code into a ticket or a chat. Put it in the description as plain text, never only in an image or a tooltip, so they can select it instead of typing it again.
-
-**Don't blame people.** The card was declined reads as a fact. You entered a wrong card reads as a fault, even when it is one.
-
-**Label actions with a verb.** Try again and Update card say what the button does. OK only says that the message was read.
 
 ## Variants
 
@@ -71,8 +39,6 @@ Every colored variant tints the frame and the fill with its color and draws the 
 ## Behavior
 
 An alert is calm. It doesn't move, fade or close on its own, so people can read it at their own pace.
-
-**Stay until the reason is gone.** An alert that disappears on a timer can vanish while people still read it. Remove it when the problem is solved, or give people a Dismiss button.
 
 <Callout tone="developer">
   When Dismiss removes the alert, move focus to the content it was about, or to the next control.

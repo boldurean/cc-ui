@@ -15,7 +15,7 @@ People meet date pickers in forms, wherever a date sits next to other fields, su
 
 **Use a date picker inside a form.** A calendar on its own is seven columns wide and six rows tall. In a form, people need to see the other fields too, so the date picker keeps the calendar closed until they ask for it.
 
-**Show the chosen date on the trigger.** The trigger is the field. When people come back to the form, the date they picked is right there, written in full.
+**Show the chosen date on the trigger.** The trigger is the field. When people come back to the form, the date they picked is right there. For a range it shows the start while the calendar waits for the end.
 
 **Close the popover when a single date is picked.** One press is the whole task, so the calendar can go. Keep it open for a range, until people have picked the end too.
 
@@ -29,15 +29,11 @@ People meet date pickers in forms, wherever a date sits next to other fields, su
 
 The trigger is a button that reads like a field. Its words do the work of both.
 
-**Label the field.** Start date, Delivery date. The trigger's text changes with the date, so a label above it says what the date is for.
-
 <Callout tone="developer">
   The trigger is a button, and its name is the date on it. Give the label an `id`, and pass
   `aria-labelledby` with that `id` and the trigger's own, so a screen reader says Delivery date, 14
   December 2026.
 </Callout>
-
-**Write the chosen date in full.** 14 December 2026. Pass the locale to `Intl.DateTimeFormat`, so the date reads the way people write it.
 
 <Callout tone="developer">
   Pass a locale to `Calendar` as well, from `@daypicker/react/locale`. The trigger and the grid then
@@ -61,13 +57,7 @@ Each variant is a Calendar feature or a change to the popover. Pick the one that
 
 A date picker should feel like a field that unfolds. It opens where people pressed and folds away when they are done.
 
-**Open next to the trigger.** The popover opens under the trigger, centered on it by default, and flips above it near the bottom of the screen.
-
-**Show the date on the trigger at once.** A press on a day writes it on the trigger in the same frame. For a range, the trigger shows the start while the calendar waits for the end.
-
-**Close the way every popover closes.** Escape, a press outside, or the pick of a single date. Focus goes back to the trigger, so keyboard users carry on from the field.
-
-**Work the calendar from the keyboard.** Focus moves to the chosen day as the popover opens, or to today. The arrow keys move between days and Enter picks one, as on Calendar. With presets the focus starts on the first of them.
+**Start on the chosen day.** The focus goes there as the popover opens, or to today. With presets it starts on the first of them. The keys are those of the [calendar](/docs/calendar#behavior).
 
 <Callout tone="developer">
   Give `Calendar` `autoFocus`. Without it the focus lands on the button for the month before, and

@@ -51,15 +51,11 @@ The frame takes the height of its input, 28, 32 or 36 px. With a textarea, or an
 
 **Put one action next to a line of text at most.** A Search button or a copy button belongs to the value and sits well inside. Two or three buttons squeeze the text, and people stop seeing where to type. A button that clears a search does not count, and a textarea has room for a row of actions above or below the text.
 
-**Let people clear a live search in one press.** When the list follows every letter, people want the whole list back fast. A clear button at the end empties the box at once, so show it as soon as the box holds text. After it clears, keep the cursor in the box, so people can type the next search right away.
-
 <Callout tone="developer">
   With `type="search"` the input hides the browser's own clear button, so the group shows none by
   itself. Add a ghost icon `Button` in an `inline-end` addon with `aria-label="Clear search"`, and
   call `focus()` on the input after it clears.
 </Callout>
-
-**Show work in the field it belongs to.** While a search runs, a spinner at the end of the input tells people the result is on its way, right where they look.
 
 <Callout tone="developer">
   Put every addon after the control in your code, whatever its `align`. The group moves it into
@@ -70,12 +66,6 @@ The frame takes the height of its input, 28, 32 or 36 px. With a textarea, or an
 ## Content
 
 **Keep addon text short.** €, kg, https://. One word or a symbol is read at a glance. A sentence belongs in the field's description.
-
-**Give icon buttons a name.** A button with only an icon always needs an `aria-label` that says what it does, such as Copy to clipboard. Add a tooltip when the icon is not one that everyone knows.
-
-**Use the placeholder for an example.** e.g. PO-48213 shows the shape of an order number. It disappears as people type, so it never holds anything they need later.
-
-**Say what a search box searches.** A search box may go without a label above it, because the magnifier already says what it is for. Its placeholder then names the scope, such as Search orders, so people know they are not searching the whole app. Give the input an `aria-label` with the same words, since the placeholder goes as soon as they type.
 
 ## Variants
 
@@ -90,19 +80,9 @@ The control comes in three sizes, 28, 32 and 36 px tall. Set `size` on the `Inpu
 
 ## Behavior
 
-An input group should feel like one field. People press anywhere on it and type.
+An input group should feel like one field. The focus ring, a problem and the gray of a field that is off cover the whole frame. When people can only read the value, a copy button in it still works.
 
 **Focus the input from anywhere.** A press on an icon or on addon text puts the cursor in the input, so the whole frame is a target. A press on a button in an addon goes to the button instead.
-
-**Light the whole frame.** When the control has focus, the frame shows the 3 px ring, not the input alone. People see one field, not two.
-
-**Show a problem on the frame.** When the control is invalid, the frame's edge turns red, and the ring turns red with focus.
-
-**Dim the whole group when the control is off.** A disabled input fades the frame, the addons and all, to 64%.
-
-**Flatten the whole group when people can only read it.** With a read-only input the group is a quiet gray plate without an edge or a shadow, and a copy button in it still works.
-
-**Grow on small screens.** Below 640 px the control is one step taller, icons grow from 16 to 18 px, and the text grows to 16 px, so iOS never zooms the page.
 
 ### Specifications
 

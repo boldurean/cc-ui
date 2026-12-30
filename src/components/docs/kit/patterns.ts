@@ -42,7 +42,7 @@ export const patterns: readonly Pattern[] = [
     slug: 'forms',
     name: 'Forms',
     job: 'People answer several questions and send them.',
-    parts: ['Form', 'Field', 'Fieldset', 'Stepper', 'Button'],
+    parts: ['Form', 'Field', 'Fieldset', 'Input', 'Textarea', 'Stepper', 'Button'],
   },
   {
     slug: 'saving',
@@ -87,6 +87,36 @@ export const patterns: readonly Pattern[] = [
     parts: ['Popover', 'Dialog', 'Sheet', 'Drawer', 'Alert dialog', 'Tooltip', 'Preview card'],
   },
 ];
+
+export const controls = [
+  'Autocomplete',
+  'Button',
+  'Calendar',
+  'Checkbox',
+  'Combobox',
+  'Group',
+  'Input',
+  'Input group',
+  'Listbox',
+  'Menu',
+  'Number field',
+  'OTP field',
+  'Password field',
+  'Radio group',
+  'Segmented control',
+  'Select',
+  'Slider',
+  'Switch',
+  'Tabs',
+  'Textarea',
+  'Time field',
+  'Toggle',
+  'Toggle group',
+  'Toolbar',
+];
+
+export const isControl = (component: string) =>
+  controls.some((control) => slugOf(control) === component);
 
 export const patternAt = (slug: string) => patterns.find((pattern) => pattern.slug === slug);
 

@@ -3,6 +3,14 @@ title: Loading
 description: The place is ready before the thing. Nothing jumps when it arrives.
 ---
 
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from '../../registry/default/ui/progress';
+
 <Case when="You know what will come" uses={['Skeleton']} scene="skeleton-3">
 
 ## Skeleton
@@ -31,11 +39,36 @@ At once, because a press needs an answer. It keeps its width and takes no second
 
 **Wait 300 ms before you show anything else.** Fast work never flashes. Once a loader shows, it stays for half a second.
 
-**Say what is coming.** Loading orders, not Loading. A screen reader says it once.
+**Say what is coming.** Loading orders, not Loading. A screen reader says it once. After a few seconds the words stand next to the dots for everyone.
 
-**Show one sign for one task.** Three spinners on a page say nothing.
+<DoDont>
+  <Dont>
+    <Progress value={60} className="w-full">
+      <div className="flex items-center justify-between gap-2">
+        <ProgressLabel>Loading</ProgressLabel>
+        <ProgressValue />
+      </div>
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+    </Progress>
+  </Dont>
+  <Do>
+    <Progress value={60} className="w-full">
+      <div className="flex items-center justify-between gap-2">
+        <ProgressLabel>Exporting orders</ProgressLabel>
+        <ProgressValue />
+      </div>
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+    </Progress>
+  </Do>
+</DoDont>
 
-**Never let it run forever.** When the work stalls, say so in its place and offer Try again.
+**Show it where people look.** In the button they pressed, in the field they search, in the card that waits. One sign for one task is enough: three spinners on a page say nothing.
+
+**Never let it run forever.** When the work stalls, say so in its place and offer Try again. A dialog would only stop people who did nothing.
 
 **Give a way out of a long one.** Cancel stands beside the bar. People carry on with something else meanwhile.
 

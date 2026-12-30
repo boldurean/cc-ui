@@ -17,8 +17,6 @@ A second layout, the card frame, puts one gray frame with its own header around 
 
 **Give each card one subject.** One project, one order, one group of settings. People read a card as a unit, and expect every field and button in it to act on the same thing.
 
-**Use a table for many records of one kind.** Thirty orders read faster as rows than as thirty cards, because people scan a column from top to bottom. Keep cards for a few subjects that people look at one by one, and put long lists in a [table](/docs/table).
-
 **Group cards in a frame, never in another card.** A card inside a card draws a second gray frame, and people lose track of which level they are on. In a card frame the cards give up their own, so the group reads as one object.
 
 **Don't wrap a whole page in a card.** A card tells people that a few things belong together. One that fills the page groups nothing, and only draws an edge around everything.
@@ -30,8 +28,6 @@ A second layout, the card frame, puts one gray frame with its own header around 
 ## Content
 
 The header is read first. It should tell people what the card is about before they read anything else.
-
-**Name the subject in the title.** Billing, Create project, Warehouses. A few words in sentence case, without a full stop. The title may also be the one question the card asks, such as How should it ship?
 
 <Callout tone="developer">
   `CardTitle` renders a `div`, so screen readers don't hear it as a heading. Pass `render={<h2 />}`,
@@ -70,8 +66,6 @@ A card adjusts its own spacing, so people see clear sections without extra lines
 **Keep the header action in its corner.** `CardAction` sits in the top-right and spans the title and the description, so it stays in the same place however long the description runs.
 
 **Line up corners in a frame.** Cards in a card frame drop their own frame and lie on the shared one, 4 px from its edge and 4 px from each other. Their corners take 13 px, so they run parallel to the 18 px corners of the frame.
-
-**Keep the card in place while it loads.** An empty gap looks broken, and the page jumps when the card arrives. Show the card and its title at once, with a [skeleton](/docs/skeleton) where the content will be.
 
 ### Specifications
 

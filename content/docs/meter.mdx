@@ -53,23 +53,15 @@ Pass no children and the meter draws the track and the indicator alone. Then say
 
 ## Content
 
-**Name the thing, not the bar.** Storage usage, Warehouse space. People know they are looking at a meter, they need to know what it measures.
-
-**Write the value in the unit people think in.** A percentage suits a share of a whole. A score reads better as 3 / 5 and a speed as 700 Mbps. Pass a function to `MeterValue` to write it your way.
-
 **Name the ends when the range is not obvious.** People read a half-full bar as half of everything. When the range runs from 500 to 1000 Mbps, or from 1 to 5, put the low and high values under the track, so the length means what it shows.
-
-**Keep the label short.** One line, three words or fewer. The value sits on the same line, at the end.
 
 ## Behavior
 
 A meter is a quiet reading. It changes only when the value changes.
 
-**Move smoothly to a new value.** When the value changes, the indicator slides to its new length in 500 ms, so people see which way it went. With reduced motion on, it jumps there.
-
 **Stay inside the range.** A value below `min` shows an empty bar, a value above `max` a full one. The number and the bar always agree.
 
-**Read the same to a screen reader.** The meter has the `meter` role, the label as its name and the formatted value as its text, so a screen reader says Storage usage, 75%.
+**A screen reader hears Storage usage, 75%.** The meter has the `meter` role, the label is its name and the formatted value its text.
 
 <Callout tone="developer">
   If the visible value needs more words to make sense when heard alone, pass `getAriaValueText`. It

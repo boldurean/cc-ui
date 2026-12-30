@@ -66,8 +66,6 @@ A label above can also work as a scrub area: people drag it sideways to change t
 
 ## Content
 
-**Name what is counted.** Quantity, Seats, Days. The label is a noun people can scan.
-
 **Name the buttons after the value.** A screen reader on a phone reads the buttons on their own, as Increase and Decrease. In a form with Quantity, Seats and Days, people can't tell which value a button changes. Say it in the name, such as Increase quantity.
 
 <Callout tone="developer">
@@ -77,8 +75,6 @@ A label above can also work as a scrub area: people drag it sideways to change t
 
 **Start at a value that makes sense.** 1 for a quantity people order, 0 only when nothing is a valid answer. A good default saves a press.
 
-**Use `format` for money and percentages.** It writes the currency and the decimals the way people expect in their language, so they read the value without doing sums.
-
 ## Variants
 
 The parts stay the same. The root changes the size, and the label can turn into a scrub area.
@@ -87,13 +83,11 @@ The parts stay the same. The root changes the size, and the label can turn into 
 - **With a scrub label.** `NumberFieldScrubArea` turns the label into a handle. People drag it left or right to change the value, which is quick for big jumps.
 - **Formatted.** `format` takes `Intl.NumberFormatOptions` for currency, units or percent.
 
-**Pick the size by the space, not by importance.** Set `size` on `NumberField`. Small fits tables and toolbars, the default fits forms, large fits one value on its own.
-
 ## Behavior
 
 A number field should feel like a dial with a keypad. Every way in lands on a valid number.
 
-**Step with the keyboard.** Up and Down change the value by one step. Shift moves by `largeStep`, 10 by default. Alt moves by `smallStep`, 0.1 by default. Home and End jump to `min` and `max` when they are set.
+**Count with the arrow keys.** Up and Down change the value by one step. Shift moves by `largeStep`, 10 by default. Alt moves by `smallStep`, 0.1 by default. Home and End jump to `min` and `max` when they are set.
 
 **Hold a button to keep counting.** A press changes the value once. Held down, the button repeats until people let go.
 
@@ -102,16 +96,6 @@ A number field should feel like a dial with a keypad. Every way in lands on a va
 **Stop at the limits.** At `max` the plus button turns off, and at `min` the minus button does. People see that there is no further step.
 
 **Drag the label to scrub.** On a scrub area the pointer turns into a two-way arrow. Dragging changes the value by one step for every 2 px moved.
-
-**Dim what people can't use.** A disabled number field fades to 64% and ignores presses.
-
-**Flatten what people can only read.** A read-only number field is a quiet gray plate without an edge or a shadow, like a read-only [input](/docs/input). The minus and plus buttons go away, because they have nothing to do.
-
-**Grow on small screens.** Below 640 px the field is one step taller, icons grow from 16 to 18 px, and the text grows to 16 px, so iOS never zooms the page.
-
-<Callout>
-  On touch screens the minus and plus buttons have an invisible hit area of at least 44 × 44 px.
-</Callout>
 
 ### Specifications
 

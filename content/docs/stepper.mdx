@@ -3,16 +3,6 @@ title: Stepper
 description: A stepper leads people through a task in steps, and shows where they are.
 ---
 
-import {
-  Stepper,
-  StepperContent,
-  StepperItem,
-  StepperMarker,
-  StepperNote,
-  StepperTitle,
-  StepperTrigger,
-} from '../../registry/default/ui/stepper';
-
 <Example name="stepper-1" />
 
 A stepper cuts a long form into short parts: an order, a request, a setup. People see one part at a time, and they always know how much is left. A stepper is made of four parts.
@@ -40,82 +30,6 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 ## Content
 
-**Name a step with one or two words.** Delivery, not Please enter your delivery information. The form below says the rest.
-
-<DoDont>
-  <Dont>
-    <Stepper orientation="vertical" value={2}>
-      <StepperItem step={1}>
-        <StepperTrigger>
-          <StepperMarker />
-          <StepperContent>
-            <StepperTitle>Step 1: Choose your device</StepperTitle>
-          </StepperContent>
-        </StepperTrigger>
-      </StepperItem>
-      <StepperItem step={2}>
-        <StepperTrigger>
-          <StepperMarker />
-          <StepperContent>
-            <StepperTitle>Step 2: Enter delivery information</StepperTitle>
-          </StepperContent>
-        </StepperTrigger>
-      </StepperItem>
-    </Stepper>
-  </Dont>
-  <Do>
-    <Stepper orientation="vertical" value={2}>
-      <StepperItem step={1}>
-        <StepperTrigger>
-          <StepperMarker />
-          <StepperContent>
-            <StepperTitle>Device</StepperTitle>
-          </StepperContent>
-        </StepperTrigger>
-      </StepperItem>
-      <StepperItem step={2}>
-        <StepperTrigger>
-          <StepperMarker />
-          <StepperContent>
-            <StepperTitle>Delivery</StepperTitle>
-          </StepperContent>
-        </StepperTrigger>
-      </StepperItem>
-    </Stepper>
-  </Do>
-</DoDont>
-
-**Say what is missing, not that something is.** The note under the step names it, and the button next to it mends it.
-
-<DoDont>
-  <Dont>
-    <Stepper orientation="vertical" value={2}>
-      <StepperItem state="failed" step={1}>
-        <StepperTrigger>
-          <StepperMarker />
-          <StepperContent>
-            <StepperTitle>Delivery</StepperTitle>
-            <StepperNote>Invalid input</StepperNote>
-          </StepperContent>
-        </StepperTrigger>
-      </StepperItem>
-    </Stepper>
-  </Dont>
-  <Do>
-    <Stepper orientation="vertical" value={2}>
-      <StepperItem state="failed" step={1}>
-        <StepperTrigger>
-          <StepperMarker />
-          <StepperContent>
-            <StepperTitle>Delivery</StepperTitle>
-            <StepperNote>No day yet</StepperNote>
-          </StepperContent>
-        </StepperTrigger>
-      </StepperItem>
-    </Stepper>
-  </Do>
-</DoDont>
-
 **Let the last button name the result.** Continue leads from step to step. The last one says Order, Send or Add rack.
 
 ## Variants
@@ -134,7 +48,7 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 **The focus goes along.** When a panel opens, the focus moves into it, because the button that was pressed is gone. With a button below the stepper, the focus stays on that button.
 
-**State is never only a color.** The plate, the tick and the cross differ in shape. A screen reader hears Done, Problem or Not yet before the name.
+**A screen reader hears Done, Problem or Not yet before the name.** For everyone else the plate, the tick and the cross differ in shape.
 
 **Changes are said aloud.** Put the words Step 3 of 4 into a `StepperStatus`, in view or only for screen readers.
 

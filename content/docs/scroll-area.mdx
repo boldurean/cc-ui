@@ -50,10 +50,6 @@ People meet scroll areas inside a dialog, a sidebar, a menu or a card, wherever 
   </Do>
 </DoDont>
 
-**Avoid scrolling in two directions.** People scroll down without thinking, but sideways only when they know there is more. Let wide content such as a table scroll sideways only when its columns can't wrap.
-
-**Don't put a scroll area inside another that scrolls the same way.** The inner one catches the wheel, and people get stuck halfway down the outer one.
-
 ## Behavior
 
 A scroll area should feel like the browser's own scrolling, because it is. Only the scrollbar is drawn by us.
@@ -70,8 +66,6 @@ A scroll area should feel like the browser's own scrolling, because it is. Only 
   Pass `viewportProps` with `role="region"` and an `aria-label`. The label goes there and not on the
   root, because the viewport takes the focus.
 </Callout>
-
-**Keep focus rings inside the edge.** The area clips anything drawn past its edge. A ring around a row that touches the edge is cut off, and keyboard users lose their place.
 
 <Callout tone="developer">
   Give rows that fill the width `focus-visible:ring-inset`, as the [sidebar](/docs/sidebar) does, or

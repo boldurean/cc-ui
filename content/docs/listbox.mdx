@@ -3,8 +3,6 @@ title: Listbox
 description: A listbox is a list that is always open, to pick one thing or several.
 ---
 
-import { Listbox, ListboxItem, ListboxLabel, ListboxList } from '../../registry/default/ui/listbox';
-
 <Example name="listbox-1" />
 
 People see all the choices at once and press the one they want. Nothing opens over the page, and what is picked stays in view. A listbox is made of three parts.
@@ -27,31 +25,6 @@ People see all the choices at once and press the one they want. Nothing opens ov
 
 ## Content
 
-**Start each row with the word that differs.** Floor 1, Floor 2, Warehouse. Typing the first letters jumps to a row, and that works only when they differ.
-
-<DoDont>
-  <Dont>
-    <Listbox defaultValue="1">
-      <ListboxLabel>Printer</ListboxLabel>
-      <ListboxList>
-        <ListboxItem value="1">The printer in the reception</ListboxItem>
-        <ListboxItem value="2">The printer in the warehouse</ListboxItem>
-      </ListboxList>
-    </Listbox>
-  </Dont>
-  <Do>
-    <Listbox defaultValue="1">
-      <ListboxLabel>Printer</ListboxLabel>
-      <ListboxList>
-        <ListboxItem value="1">Reception</ListboxItem>
-        <ListboxItem value="2">Warehouse</ListboxItem>
-      </ListboxList>
-    </Listbox>
-  </Do>
-</DoDont>
-
-**Say why something can't be picked.** Out of stock until 12 January. A gray row without a reason leaves people guessing.
-
 **Say how many are picked.** With several choices, put the number under the list. Part of the list may be out of view.
 
 ## Variants
@@ -63,13 +36,9 @@ People see all the choices at once and press the one they want. Nothing opens ov
 
 ## Behavior
 
-**The list is one stop for Tab.** The focus goes to the picked row, or to the first. The next Tab leaves the list.
-
-**The arrow keys move, and Enter or Space picks.** Home and End go to both ends. Typing the first letters jumps to a row.
+**The arrow keys move, and Enter or Space picks.** The focus starts on the picked row, or on the first. Typing the first letters jumps to a row.
 
 **Shift takes a whole range.** Press one row, hold Shift and press another. It works with the arrow keys too, and the first row stays where it was.
-
-**A row that is off can't be picked.** Its text fades to 64%.
 
 **A press on the label moves the focus into the list.**
 

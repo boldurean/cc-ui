@@ -9,7 +9,6 @@ import {
   TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineNote,
   TimelineTime,
   TimelineTitle,
 } from '../../registry/default/ui/timeline';
@@ -24,7 +23,7 @@ People meet a timeline when they ask where something is, or how it came to this:
 
 ## Best practices
 
-**Use it for one thing.** One order, one ticket, one server. A list of many orders with their dates is a [table](/docs/table).
+**Use it for the story of one thing.** One order, one ticket, one server. A list of many orders with their dates is a [table](/docs/table).
 
 **Choose one direction and keep it.** Put the newest event first in a history, since people come to see what changed. Put the first step first when there is a way to go, such as a delivery.
 
@@ -89,40 +88,6 @@ People meet a timeline when they ask where something is, or how it came to this:
   </Do>
 </DoDont>
 
-**Write the time the way people say it.** Today at 08:40, Yesterday, 5 December. The further back, the less exact it needs to be.
-
-**Say why something failed, and what helps.** The note under the event holds the reason. The button to go on stands right below it.
-
-<DoDont>
-  <Dont>
-    <Timeline>
-      <TimelineItem state="failed">
-        <TimelineMarker />
-        <TimelineContent>
-          <TimelineHeader>
-            <TimelineTitle>Error</TimelineTitle>
-            <TimelineTime>01:25</TimelineTime>
-          </TimelineHeader>
-        </TimelineContent>
-      </TimelineItem>
-    </Timeline>
-  </Dont>
-  <Do>
-    <Timeline>
-      <TimelineItem state="failed">
-        <TimelineMarker />
-        <TimelineContent>
-          <TimelineHeader>
-            <TimelineTitle>Leeds did not answer</TimelineTitle>
-            <TimelineTime>01:25</TimelineTime>
-          </TimelineHeader>
-          <TimelineNote>The line was down until 01:40</TimelineNote>
-        </TimelineContent>
-      </TimelineItem>
-    </Timeline>
-  </Do>
-</DoDont>
-
 ## Variants
 
 - **Vertical.** From top to bottom. The one to start with, since events can hold as many words as they need.
@@ -134,7 +99,7 @@ People meet a timeline when they ask where something is, or how it came to this:
 
 **The time finds its place.** It stands at the end of the line. Where the title needs the width, it goes under it.
 
-**State is never only a color.** The ring, the empty dot and the red dot differ in shape or come with words. A screen reader hears Now, Not yet or Failed before the event.
+**A screen reader hears Now, Not yet or Failed before the event.** For everyone else the ring, the empty dot and the red dot differ in shape or come with words.
 
 **It is a list in order.** A screen reader says how many events there are, and which one people are at.
 

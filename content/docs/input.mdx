@@ -3,9 +3,6 @@ title: Input
 description: An input takes one line of text that people type.
 ---
 
-import { Input } from '../../registry/default/ui/input';
-import { Label } from '../../registry/default/ui/label';
-
 <Example name="input-1" />
 
 People meet inputs everywhere they type: a name, an order number, a search. Every input is made of two parts.
@@ -17,46 +14,13 @@ Every input comes in three sizes, 28, 32 and 36 px tall.
 
 ## Best practices
 
-**Always give an input a visible label.** A placeholder is gone as soon as people type, and with it the name of the box. Put the input in a `Field` with a `FieldLabel`, so the name stays above it and screen readers read it. Only a search box may go without one, when it has a search icon and an `aria-label`.
-
-**Use the placeholder for an example, not for instructions.** e.g. 5CD1234XYZ shows the shape of a serial number. Rules people must follow belong in the field's description, where they stay visible.
-
-<DoDont>
-  <Dont>
-    <Input aria-label="Serial number" placeholder="Serial number" />
-  </Dont>
-  <Do>
-    <div className="flex w-full flex-col gap-2">
-      <Label htmlFor="serial-do">Serial number</Label>
-      <Input
-        autoCapitalize="characters"
-        autoCorrect="off"
-        id="serial-do"
-        placeholder="e.g. 5CD1234XYZ"
-        spellCheck={false}
-      />
-    </div>
-  </Do>
-</DoDont>
-
 **Pick the type that fits the value.** `type="email"`, `tel` and `url` bring up the right keyboard on a phone and give the browser a check for free. Use `inputMode="numeric"` when the value is digits but not an amount, such as an account number. For amounts people count or nudge, use a [number field](/docs/number-field).
 
 **Turn off corrections for codes.** A phone capitalises the first letter and swaps a serial number for a word it knows, and people rarely notice. Set `autoCorrect="off"` and `spellCheck={false}` on serial numbers, order numbers and user names. Add `autoCapitalize="off"` for a user name, and `autoCapitalize="characters"` for a code in capitals, such as PO-48213.
 
 **Size the input to the value people expect.** A postcode box as wide as the page suggests a long answer. A short box tells people the answer is short before they type.
 
-**Hide passwords, and let people paste them.** Others can read a screen over a shoulder, so `type="password"` shows dots as people type. Many people keep passwords in a manager and paste them in. Blocking paste makes them type a long password by hand, and they get it wrong.
-
-<Callout tone="developer">
-  Set `autoComplete="current-password"` on sign-in and `autoComplete="new-password"` where people
-  choose one. Password managers then fill the first and offer to save the second.
-</Callout>
-
 ## Content
-
-**Write placeholders as an example value.** Start with e.g. so nobody mistakes it for a value already filled in.
-
-**Don't put the unit in the label when you can show it.** Weight with kg after the box is easier to read than Weight (kg). Use an input group for the unit.
 
 **Help the browser fill in.** Set `autoComplete` to the right token, such as `email` or `postal-code`, so people fill a form with little typing.
 
@@ -64,33 +28,17 @@ Every input comes in three sizes, 28, 32 and 36 px tall.
 
 ## Variants
 
-**Pick the size by the space around it.** All three sizes look the same and behave the same.
-
-- **Small.** 28 px tall. For filters in a toolbar or dense table headers.
-- **Default.** 32 px tall. For most forms and dialogs.
-- **Large.** 36 px tall. For a form that stands on its own, such as sign-in.
-
 **Use the file type for uploads.** `type="file"` shows a Choose file button inside the same frame, so a file picker sits in a form like any other field. When people drop files, send several, or need to see how far each one is, use a [file upload](/docs/file-upload).
 
 ## Behavior
 
-**Show focus on the frame.** When the input has focus, its edge turns to the ring color with a 3 px soft ring around it. People see at once which box they are typing in.
-
-**Show a problem on the frame.** When a `Field` marks the input invalid, the edge turns red. The message sits under it, in the field.
-
-**Dim what people can't use.** A disabled input fades to 64%, so it never pretends to take text.
-
-**Flatten what people can only read.** A read-only input is a quiet gray plate without an edge or a shadow. The words keep their full ink, so people see that they can pick and copy them, but not type. Use it for a value that belongs to the form, such as the number of an order. A page of facts with nothing to change needs no inputs, only text.
+**Keep autofill calm.** When the browser fills the box in, the frame takes a light gray tint instead of the browser's yellow.
 
 <Callout tone="developer">
   Pass `readOnly` and the look comes with it. The value is still sent with the form, which a
   disabled input does not do. Don't pass it to an input that opens a picker or records keys, because
   people do change that one. `inputMode="none"` alone keeps the phone keyboard away.
 </Callout>
-
-**Grow on small screens.** A fingertip needs a bigger target, and iOS zooms the page into any text under 16 px. Below 640 px every size grows by 4 px, to 32, 36 and 40 px, and the text grows to 16 px.
-
-**Keep autofill calm.** When the browser fills the box in, the frame takes a light gray tint instead of the browser's yellow.
 
 ### Specifications
 

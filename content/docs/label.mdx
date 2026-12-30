@@ -3,6 +3,7 @@ title: Label
 description: A label names a control, so people know what to enter or choose.
 ---
 
+import { Checkbox } from '../../registry/default/ui/checkbox';
 import { Label } from '../../registry/default/ui/label';
 
 <Example name="input-6" />
@@ -14,11 +15,22 @@ People meet labels above fields and next to checkboxes, switches and radio butto
 
 ## Best practices
 
-**Give every control a visible label.** A placeholder disappears as soon as people type, and then they forget what the field was for. A label stays. An `aria-label` is enough for a search box with a search icon, and for a control in a toolbar or a table row, where the place already says what it is.
-
 **Connect the label to its control.** Point `htmlFor` at the control's `id`, or put the control inside the label. A press on the label then focuses the field or toggles the checkbox, which gives people a much bigger target.
 
-**Keep the name people hear the same as the words they see.** People who steer by voice say the label out loud, such as Click Email. If the control carries a different name, the command finds nothing.
+<DoDont>
+  <Dont>
+    <div className="flex items-center gap-2 text-sm">
+      <Checkbox aria-label="Email me when the parts arrive" />
+      <span>Email me when the parts arrive</span>
+    </div>
+  </Dont>
+  <Do>
+    <Label>
+      <Checkbox />
+      Email me when the parts arrive
+    </Label>
+  </Do>
+</DoDont>
 
 <Callout tone="developer">
   Don't add `aria-label` to a control that has a visible label. It replaces the label as the name.
@@ -29,32 +41,7 @@ People meet labels above fields and next to checkboxes, switches and radio butto
 
 **Use a label only to name a control.** A section title or a hint is not a label. Screen readers announce a label together with its control, so text that names nothing confuses them.
 
-## Content
-
-People read the label first, then decide what to type. A clear label saves them a wrong first try.
-
-**Name the value, not the action.** Email, Delivery date, Quantity. The label reads as the question the field answers.
-
-**Write in sentence case, without a colon.** Email, not Email: and not EMAIL. The layout already shows that the label belongs to the field.
-
-<DoDont>
-  <Dont>
-    <Label>EMAIL ADDRESS:</Label>
-  </Dont>
-  <Do>
-    <Label>Email</Label>
-  </Do>
-</DoDont>
-
-**Keep the label short and move rules to a description.** Password, with At least 12 characters under the field. A long label is hard to scan in a column of fields.
-
-**Say what becomes true for a checkbox.** Accept terms and conditions, Email me when the order ships. People read a checked box as a yes to that sentence.
-
 ## Behavior
-
-**Pass a press to the control.** A press on a connected label focuses its field, or toggles its checkbox or switch. The browser does this, with no code of your own.
-
-**Grow on small screens.** Below 640 px the text is 16 px, from 640 px it is 14 px. It matches the field text at both sizes, so the label and the value read as one pair.
 
 **Line up a control inside.** A checkbox or switch inside the label sits 8 px from the text, centered on its line.
 

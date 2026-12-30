@@ -37,15 +37,17 @@ It comes up from the bottom, in reach of a thumb. A swipe sends it back.
 
 ## Rules
 
-**Close it in every way people know.** Escape, a press outside, the cross and Cancel. Only a [question they must answer](/docs/alert-dialog) stays when they press outside.
+**Close it in every way people know.** Escape, a press outside, the cross and Cancel. Escape closes the last thing people opened. Only a [question they must answer](/docs/alert-dialog) stays when they press outside.
 
 **Bring the focus in, and back.** It starts in the first field and returns to the button that opened it.
 
-**Close one layer at a time.** Escape closes the last thing people opened.
-
 **Scroll the content.** The title and the buttons stay in view.
 
-**Stay with two layers.** A third one means that the task wants a page.
+**Stay with two layers.** A second window for one quick question is fine, and the first one steps back. A third one means that the task wants a page.
+
+**Let the side say what it is.** From the right come details, because the start of each row stays in view. From the left comes navigation. On a phone everything comes from the bottom, full width, with the main button on top.
+
+**Open small things next to their button.** A popover, a menu or a list stands 4 px away, and changes sides when there is no room.
 
 **Leave live tools on the page.** What changes the page while people watch cannot stand in front of it.
 
@@ -53,7 +55,7 @@ It comes up from the bottom, in reach of a thumb. A swipe sends it back.
 
 ## Tooltip, popover or preview card?
 
-All of them open next to something small. What is inside?
+All of them open next to something small. What is inside? One of them can serve several buttons: then it slides to the next one, and does not close first.
 
 <Choices>
   <Choice component="Tooltip" job="The name of an icon">
@@ -69,7 +71,7 @@ All of them open next to something small. What is inside?
 
 ## Accordion or collapsible?
 
-Neither opens on top. Both hide a part of the page until people ask for it. How many parts are there?
+Neither opens on top. Both hide a part of the page until people ask for it, so a warning or a field they must fill in never goes there. How many parts are there?
 
 <Choices>
   <Choice component="Accordion" job="Several, one under the other">

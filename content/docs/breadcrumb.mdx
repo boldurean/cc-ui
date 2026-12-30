@@ -31,14 +31,6 @@ People meet breadcrumbs at the top of a page deep in a hierarchy, such as one or
   at each width, and which stay in the list.
 </Callout>
 
-## Content
-
-**Use the page titles as they are.** When the step says Order 4821 and the page heading says Order 4821, people know they landed where they meant to.
-
-**Keep each step short.** One to three words. A long trail wraps to a second line on a phone, and people then read it as two trails.
-
-**Cut a long file name in the middle.** It is the one title you may shorten. The start says what the file is and the end says which one. Show the full name on the page, and give it to screen readers in the step too.
-
 ## Variants
 
 - **Chevron.** The default separator. It points down the hierarchy, and flips in right-to-left languages.
@@ -51,7 +43,7 @@ People meet breadcrumbs at the top of a page deep in a hierarchy, such as one or
 
 **Wrap as a last resort.** A trail that is still too long after you collapse it wraps onto a new line. Every step stays readable, and long words break rather than spill out.
 
-**Read as one list.** A screen reader announces the breadcrumb as a navigation landmark with an ordered list, and the current page with `aria-current="page"`. Separators are hidden from it, so people hear the steps and not the marks between them.
+**A screen reader hears the steps, and not the marks between them.** The breadcrumb is a navigation landmark with an ordered list, and the current page has `aria-current="page"`.
 
 <Callout tone="important">
   `BreadcrumbEllipsis` hides its own More label from screen readers. When it sits in a menu trigger,

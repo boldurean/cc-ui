@@ -113,7 +113,5 @@ export const areaOf = ({ x, y, w, h }: Omit<Box, 'r'>): Area => ({
   bottom: y + h,
 });
 
-export const canvas = 'M-20 -20H500V276H-20z';
-
 export const shortNumbers = (d: string) =>
   d.replaceAll(/-?\d+\.\d{3,}(?:e-?\d+)?/g, (number) => `${Number(Number(number).toFixed(2))}`);

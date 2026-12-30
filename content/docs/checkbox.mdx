@@ -3,9 +3,6 @@ title: Checkbox
 description: A checkbox turns one option on or off.
 ---
 
-import { Checkbox } from '../../registry/default/ui/checkbox';
-import { Label } from '../../registry/default/ui/label';
-
 <Example name="checkbox-1" />
 
 People meet checkboxes in forms, settings and lists where they pick more than one thing. Every checkbox is made of three parts.
@@ -18,28 +15,9 @@ A checkbox has three states: off, on and mixed. Mixed is only for a parent box w
 
 ## Best practices
 
-**Use a checkbox for a choice that stands on its own.** People can tick any number of boxes, and each one means the same thing whatever the others say. When only one option of several can be true, use a radio group.
-
-**Don't act the moment the box is ticked.** A checkbox records a choice, and a button sends it later. People expect to change their mind before anything happens. When a setting must apply at once, use a switch.
+**Use a checkbox for a choice that stands on its own.** People can tick any number of boxes, and each one means the same thing whatever the others say.
 
 **Don't tick a box that signs people up.** A box that sends people mail or agrees to terms starts empty. A tick they did not make is not their yes, and many never notice it is there.
-
-**Always give the box a label people can press.** A 16 px square is a small target. Wrap the box in `Label`, or in a `Field`, and the whole line becomes the target.
-
-<DoDont>
-  <Dont>
-    <div className="flex items-center gap-2 text-sm">
-      <Checkbox aria-label="Email me when the parts arrive" />
-      <span>Email me when the parts arrive</span>
-    </div>
-  </Dont>
-  <Do>
-    <Label>
-      <Checkbox />
-      Email me when the parts arrive
-    </Label>
-  </Do>
-</DoDont>
 
 **Name a box that has no words beside it.** In a table row, people see what the box picks from the row around it. A screen reader only hears "checkbox". Give it an `aria-label` that names the row, such as Select order 1042.
 
@@ -58,10 +36,6 @@ People read the label to know what they agree to. A clear label saves them a sec
 
 **Don't write the label as a negative.** Don't email me makes people tick to say no, and they have to read it twice to be sure. Turn it around so that on always means yes.
 
-**Keep the label to one line.** Put the detail in a short description under it, in a smaller gray line. People scan the labels and read the description only when they need it.
-
-**Use sentence case and no full stop.** A label is a name for a choice, not a sentence about it.
-
 ## Variants
 
 A checkbox has one look. It changes with the layout around it, not with a prop.
@@ -74,15 +48,7 @@ A checkbox has one look. It changes with the layout around it, not with a prop.
 
 A checkbox should feel like ticking a box on paper. It answers at once and shows the result right where people looked.
 
-**Tick on press, with no delay.** The tick appears in the same frame as the press. Space ticks the box from the keyboard. Enter does not, so it never ticks a box by accident while people submit a form.
-
-**Show focus only to keyboard users.** People who move with Tab need to see where they are. Keyboard focus draws a 2 px Azure ring with a 1 px gap around the box.
-
-**Show a problem on the box itself.** When a `Field` marks the checkbox as invalid, the edge turns red. The message sits in the field, under the label.
-
-**Dim what people can't use.** A disabled checkbox fades to 64% and shows the not-allowed cursor, so it never pretends to work.
-
-**Grow on small screens.** Below 640 px the box grows from 16 to 18 px, and the tick from 12 to 14 px, so a thumb finds it.
+**Tick with Space, not with Enter.** Enter sends the form, so it never ticks a box by accident.
 
 ### Specifications
 

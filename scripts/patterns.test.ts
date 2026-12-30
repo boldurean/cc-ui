@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { choicePictures } from '@/components/docs/kit/choice-pictures';
 import { stills } from '@/components/docs/kit/pattern-list';
-import { patterns, patternsWith } from '@/components/docs/kit/patterns';
+import { controls, isControl, patterns, patternsWith } from '@/components/docs/kit/patterns';
 import { slugOf } from '@/lib/shared';
 
 const docs = new URL('../content/docs/', import.meta.url);
@@ -44,6 +44,25 @@ it('puts every pattern in the menu, after the overview', () => {
 it('tells a part the patterns it works in', () => {
   expect(patternsWith('toast').map(({ name }) => name)).toEqual(['Deleting', 'Messages']);
   expect(patternsWith('kbd')).toEqual([]);
+});
+
+it('leads every control to the page about controls', () => {
+  expect(controls.map(slugOf).filter((control) => !hasPage(control))).toEqual([]);
+  expect(isControl('input')).toBe(true);
+  expect(isControl('dialog')).toBe(false);
+});
+
+it('gives one rule one home', () => {
+  const pages = readdirSync(docs).filter((file) => file.endsWith('.mdx'));
+  const rules = pages.flatMap((file) => {
+    const text = textOf(file.replace('.mdx', '')).replace(/^```[\s\S]*?^```/gm, '');
+    return found(text, /^\*\*(.+?[.?!])\*\*/gm).map((rule) => ({ file, rule }));
+  });
+  const twice = rules
+    .filter(({ rule }, index) => rules.findIndex((other) => other.rule === rule) !== index)
+    .map(({ file, rule }) => `${file}: ${rule}`);
+  expect(rules.length).toBeGreaterThan(500);
+  expect(twice).toEqual([]);
 });
 
 it('has a picture for every small choice, and no picture too many', () => {

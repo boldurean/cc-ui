@@ -35,8 +35,6 @@ Every tone comes in three sizes: small, default and large.
 
 **Pick the tone by meaning, the same way every time.** People learn the colors fast and stop reading the words. If Success once means something that failed, they stop trusting every badge on the page.
 
-**Never rely on color alone.** About one in twelve men cannot tell red from green. The word carries the meaning, and the color only makes it faster to find.
-
 <Callout tone="developer">
   If a badge must act, such as a tag that opens a filtered list, pass a link or a button to
   `render`. It then gets a pointer cursor, a hover color, a focus ring and a 44 × 44 px touch area.
@@ -45,8 +43,6 @@ Every tone comes in three sizes: small, default and large.
 ## Content
 
 People read a badge in a glance, next to other text. Every extra word slows them down.
-
-**Use one to three short words.** Paid, In stock, On its way. A short label stays on one line, even in a narrow table column.
 
 **Write the state, not the field name.** Overdue, not Status: overdue. The badge's place already says what it describes.
 
@@ -59,11 +55,7 @@ People read a badge in a glance, next to other text. Every extra word slows them
   </Do>
 </DoDont>
 
-**Write in sentence case, without a full stop.** A badge is a label, not a sentence. Capitals only where a name needs them.
-
-**Show a count as digits.** 7, not seven. Digits are read faster and line up in a list.
-
-**Keep the Cobalt count for what waits for people.** A blue number reads as unread or to do, such as 3 new orders. A count of bins in stock looks like news that is not there. On a page a quiet gray count is fine, on a menu leave it out. Never let the count be the only sign of something urgent: say it on the page too.
+**Keep the Cobalt count for what waits.** A blue number reads as unread or to do, such as 3 new orders. A quiet gray one is for a count that only informs.
 
 ## Variants
 
@@ -92,18 +84,11 @@ A badge is a label, so it stays still and never pretends to be a control.
 
 **Never lift or press.** A badge has no shadow and no press state. People can tell it from a button at a glance.
 
-**Grow on small screens.** Text on a phone is read at arm's length and touched with a thumb. Below 640 px every size goes one step up, so the default badge is 22 px tall instead of 18, with 14 px text instead of 12.
-
-**Turn a single character into a square.** The minimum width equals the height, so a count such as 7 makes a square. Add `rounded-full` and it becomes a circle.
+**A single digit makes a square.** The badge is never narrower than it is tall. Add `rounded-full` and the 7 stands in a circle.
 
 **Change the badge where it stands.** When an order turns Paid while people read the list, swap the badge and leave it at that. A toast about the same change is noise. Keep counts in step with the data: a count that lags sends people looking for news that is already gone.
 
 **Answer only when it acts.** A badge rendered as a link or a button shows a focus ring for keyboard users, and the filled and outline tones change a little on hover. A plain badge does neither, so it never looks pressable.
-
-<Callout>
-  On touch screens a badge that is a link or a button has an invisible hit area of at least 44 × 44
-  px. It looks the same, but a thumb finds it the first time.
-</Callout>
 
 ### Specifications
 

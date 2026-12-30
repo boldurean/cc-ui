@@ -3,6 +3,9 @@ title: Messages
 description: How much may a message stop people? That picks the part.
 ---
 
+import { CircleAlertIcon } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '../../registry/default/ui/alert';
+
 <Case when="It worked" uses={['Toast']} scene="toast-13">
 
 ## Toast
@@ -48,6 +51,23 @@ On a tab or in the menu. Nobody is called away.
 **Keep alerts rare.** One on a page gets read. Five do not.
 
 **Say what happened.** Order sent, or Only 3 parts left. Not Success, and not Warning.
+
+<DoDont>
+  <Dont>
+    <Alert variant="error" className="w-full">
+      <CircleAlertIcon />
+      <AlertTitle>Error</AlertTitle>
+      <AlertDescription>Something went wrong.</AlertDescription>
+    </Alert>
+  </Dont>
+  <Do>
+    <Alert variant="error" className="w-full">
+      <CircleAlertIcon />
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>The card was declined. Try another card.</AlertDescription>
+    </Alert>
+  </Do>
+</DoDont>
 
 ## Yours to change
 

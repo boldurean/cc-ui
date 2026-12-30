@@ -3,6 +3,10 @@ title: Choosing
 description: Count the answers, and ask when they take effect. That picks the part.
 ---
 
+import { Fieldset, FieldsetLegend } from '../../registry/default/ui/fieldset';
+import { Label } from '../../registry/default/ui/label';
+import { Radio, RadioGroup } from '../../registry/default/ui/radio-group';
+
 <Case when="One of a few" uses={['Radio group']} scene="radio-group-10">
 
 ## Radio group
@@ -47,11 +51,42 @@ An exact amount is typed. A rough one is dragged, with the number beside it. A n
 
 **Start with the usual answer.** Most people only confirm it. Leave it open when a default would push them.
 
-**Put the answers in an order people expect.** By size, by time, or the likeliest first.
+<DoDont>
+  <Dont>
+    <Fieldset className="flex flex-col gap-3">
+      <FieldsetLegend className="font-medium text-sm">Delivery speed</FieldsetLegend>
+      <RadioGroup>
+        <Label>
+          <Radio value="standard" />
+          Standard
+        </Label>
+        <Label>
+          <Radio value="express" />
+          Express
+        </Label>
+      </RadioGroup>
+    </Fieldset>
+  </Dont>
+  <Do>
+    <Fieldset className="flex flex-col gap-3">
+      <FieldsetLegend className="font-medium text-sm">Delivery speed</FieldsetLegend>
+      <RadioGroup defaultValue="standard">
+        <Label>
+          <Radio value="standard" />
+          Standard
+        </Label>
+        <Label>
+          <Radio value="express" />
+          Express
+        </Label>
+      </RadioGroup>
+    </Fieldset>
+  </Do>
+</DoDont>
+
+**Put the answers in an order people expect.** By size, by time, or the likeliest first. Never shuffle them.
 
 **Write them as answers to one question.** Short, and all in the same form.
-
-**Take one kind of control for one list.** When switches and checkboxes mix, nobody knows what counts already.
 
 **Give a way out.** A question people may skip has an answer such as Not sure.
 

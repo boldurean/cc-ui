@@ -3,37 +3,170 @@ title: Writing
 description: How CC UI words its labels, messages and help, so people know what happens before they press.
 ---
 
-The words in an interface are part of the design. A clear label saves a wasted press, a clear error saves a call. CC UI writes short, plain and the same way everywhere.
+import { ChevronDownIcon } from 'lucide-react';
+import { Collapsible, CollapsibleTrigger } from '../../registry/default/ui/collapsible';
+import { Input } from '../../registry/default/ui/input';
+import { Label } from '../../registry/default/ui/label';
+import { Listbox, ListboxItem, ListboxLabel, ListboxList } from '../../registry/default/ui/listbox';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../../registry/default/ui/table';
 
-- **Labels.** The names of buttons, fields, menu items and tabs.
-- **Messages.** Errors, confirmations and empty states.
-- **Help.** Descriptions under fields, tooltips and hints.
+The words in an interface are part of the design. A clear label saves a wasted press, a clear error saves a call. CC UI writes short, plain and the same way everywhere.
 
 ## Best practices
 
 **Write in English.** Spell it the way the code does: color, behavior, center, gray. Then the words on the page match what people type.
 
-**Use sentence case everywhere.** Page titles, dialog titles, buttons, menu items, tabs and labels: Save draft, not Save Draft. Names keep their capitals, such as Paper Loader. One case across every screen lets people read the words, not the styling.
+**Use sentence case everywhere.** Page titles, dialog titles, buttons, menu items, tabs and labels: Save draft, not Save Draft. Names keep their capitals, such as Paper Loader. A name takes no colon and no full stop.
 
-**Start a button with a verb.** Book transfer, Move pieces, Delete pieces. People should know what happens before they press.
-
-**End with an ellipsis when more is asked first.** Move pieces… opens a dialog. Move pieces, inside it, does the move.
-
-**Name the result, not OK or Yes.** People guess what Yes agrees to. Delete order and Keep order leave nothing to guess.
+<DoDont>
+  <Dont>
+    <Label>EMAIL ADDRESS:</Label>
+  </Dont>
+  <Do>
+    <Label>Email</Label>
+  </Do>
+</DoDont>
 
 **Use verbs that fit every device.** Choose, select, open, press. Not click or tap: people use a mouse, a finger and a keyboard, often on the same screen. A context menu opens with "Right-click or press and hold".
 
 **Speak to "you".** Not "the user", and no "we" unless it is the team speaking. Keep jokes and idioms out of labels and messages: they wear thin and translate badly.
 
-## Content
-
-**Say what went wrong and how to fix it.** Enter a delivery date after today says both. Invalid date says neither. Never blame people for the mistake.
-
-**Use the placeholder for an example.** e.g. PO-48213 shows the format. The label above the field names it, because the placeholder goes as soon as people type.
-
-**Write numbers as digits.** 7, not seven. Format amounts, numbers and dates with `Intl` and the person's locale, so 1,234.50 and 1.234,50 each read right where they are used.
-
 **Keep it short.** One idea per message, and as few words as the job needs. Read it out loud: what sounds clumsy reads clumsy.
+
+## Buttons
+
+**Start a button with a verb.** Book transfer, Move pieces, Send answer. People should know what happens before they press. New order works too, because people know it from every app.
+
+<DoDont>
+  <Dont>
+    <Button>Submit</Button>
+  </Dont>
+  <Do>
+    <Button>Send answer</Button>
+  </Do>
+</DoDont>
+
+**End with an ellipsis when more is asked first.** Move pieces… opens a dialog. Move pieces, inside it, does the move.
+
+**Name the result, not OK or Yes.** People guess what Yes agrees to. Delete order and Keep order leave nothing to guess.
+
+**Say what is behind it.** Show delivery notes, or Returns. More and Details say only that something is hidden.
+
+<DoDont grows>
+  <Dont>
+    <Collapsible>
+      <CollapsibleTrigger className="inline-flex items-center gap-2 text-sm font-medium">
+        More
+        <ChevronDownIcon className="size-4" />
+      </CollapsibleTrigger>
+    </Collapsible>
+  </Dont>
+  <Do>
+    <Collapsible>
+      <CollapsibleTrigger className="inline-flex items-center gap-2 text-sm font-medium">
+        Show delivery notes
+        <ChevronDownIcon className="size-4" />
+      </CollapsibleTrigger>
+    </Collapsible>
+  </Do>
+</DoDont>
+
+## Names
+
+**Name a field, a setting or a group with a noun.** Order number, Low stock alerts, Delivery address. Not Enter the order number, and not Enable alerts.
+
+**Take one to three words.** For tabs, steps, columns, badges and rows of a menu. The detail stands under the name, in one short gray line.
+
+**Take the word people say.** In stock, not the name of a field in the database.
+
+<DoDont>
+  <Dont>
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>PART_NAME</TableHead>
+          <TableHead className="text-end">STOCK_QTY</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Patch cable, 3 m</TableCell>
+          <TableCell className="text-end">340.00</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Dont>
+  <Do>
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Part</TableHead>
+          <TableHead className="text-end">In stock</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Patch cable, 3 m</TableCell>
+          <TableCell className="text-end">340</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </Do>
+</DoDont>
+
+**Put the word people look for first.** Newcastle upon Tyne, not NCL – Newcastle upon Tyne. The first letters people type lead to it.
+
+<DoDont>
+  <Dont>
+    <Listbox defaultValue="1">
+      <ListboxLabel>Printer</ListboxLabel>
+      <ListboxList>
+        <ListboxItem value="1">The printer in the reception</ListboxItem>
+        <ListboxItem value="2">The printer in the warehouse</ListboxItem>
+      </ListboxList>
+    </Listbox>
+  </Dont>
+  <Do>
+    <Listbox defaultValue="1">
+      <ListboxLabel>Printer</ListboxLabel>
+      <ListboxList>
+        <ListboxItem value="1">Reception</ListboxItem>
+        <ListboxItem value="2">Warehouse</ListboxItem>
+      </ListboxList>
+    </Listbox>
+  </Do>
+</DoDont>
+
+**Put a link on the words that name the page.** The port plan, not click here, and not the whole address.
+
+## Values
+
+**Use the placeholder for an example.** e.g. 5CD1234XYZ shows the format. The label above the field names it, because the placeholder goes as soon as people type.
+
+<DoDont>
+  <Dont>
+    <Input aria-label="Serial number" placeholder="Serial number" />
+  </Dont>
+  <Do>
+    <div className="flex w-full flex-col gap-2">
+      <Label htmlFor="serial-do">Serial number</Label>
+      <Input id="serial-do" placeholder="e.g. 5CD1234XYZ" />
+    </div>
+  </Do>
+</DoDont>
+
+**Write numbers as digits, in the unit people think in.** 7, not seven. 502 of 512 MB for a file, 3 of 5 for a score, 48% for a share. `Intl` formats amounts, numbers and dates for the person's language, so 1,234.50 and 1.234,50 each read right where they are used.
+
+**Write a date with the month in words.** 14 December 2026. What is near reads as Today at 08:40 or Yesterday. A date like 12/11 is two different days in the UK and the US.
+
+**Cut a long name in the middle.** ORD-2026…0412. The start says what it is and the end says which one. The whole name stands on its own page.
 
 ## One word per action
 

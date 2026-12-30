@@ -3,14 +3,6 @@ title: Progress
 description: A progress bar shows how far a task has come and how much is left.
 ---
 
-import {
-  Progress,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
-} from '../../registry/default/ui/progress';
-
 <Example name="progress-1" />
 
 People meet progress bars while a task runs that takes more than a moment, such as an export, an upload or an import. A progress bar is made of four parts.
@@ -24,60 +16,17 @@ Pass no children and the progress bar draws the track and the indicator alone. T
 
 ## Best practices
 
-**Use a progress bar for a task you can measure.** People wait more calmly when they see how much is left. When you know the number of rows or bytes, show it with a progress bar. When you don't, a [spinner](/docs/spinner) says that work is running without promising an end. Only when that work is the main thing on the page, such as a search for printers, can a moving bar without a number take the place of the spinner.
-
-**Use a meter for a level.** A progress bar only moves forward, towards done. A value that can go up and down, such as storage used, belongs in a [meter](/docs/meter).
+**Use a progress bar for a task you can measure.** People wait more calmly when they see how much is left. A moving bar without a number is only for work that is the main thing on the page, such as a search for printers.
 
 **Never move the bar backwards.** A bar that shrinks tells people the work got undone. When a step fails and starts again, say so in the label instead.
-
-**Keep people free to do something else.** A long task doesn't need to block the page. Put the bar where the task lives, such as a row in a table or a card, and let people carry on.
-
-**Offer a way out of a long task.** People change their minds, or notice they picked the wrong file. Put Cancel beside the bar when stopping is safe. When stopping throws work away, ask first in an [alert dialog](/docs/alert-dialog), with Keep going as the safe answer.
-
-## Content
-
-**Say what is happening.** Exporting orders, Uploading invoice.pdf. A label such as Loading or Please wait says that something runs, not what.
-
-<DoDont>
-  <Dont>
-    <Progress value={60} className="w-full">
-      <div className="flex items-center justify-between gap-2">
-        <ProgressLabel>Loading</ProgressLabel>
-        <ProgressValue />
-      </div>
-      <ProgressTrack>
-        <ProgressIndicator />
-      </ProgressTrack>
-    </Progress>
-  </Dont>
-  <Do>
-    <Progress value={60} className="w-full">
-      <div className="flex items-center justify-between gap-2">
-        <ProgressLabel>Exporting orders</ProgressLabel>
-        <ProgressValue />
-      </div>
-      <ProgressTrack>
-        <ProgressIndicator />
-      </ProgressTrack>
-    </Progress>
-  </Do>
-</DoDont>
-
-**Write the value in the unit people think in.** A percentage suits most tasks. For files, 502 / 512 MB tells people more. Pass a function as the `children` of `ProgressValue` to write it your way.
-
-**Keep the label to one line.** The value sits on the same line, at the right, and the bar stays right under them.
 
 ## Behavior
 
 A progress bar should feel steady. It moves only forward, and only as fast as the work.
 
-**Move smoothly.** Each new value slides the indicator to its new length in 500 ms. Small jumps blend into one even movement, so the bar never seems to stall and leap. With reduced motion on, it jumps there.
-
 **Show when the task is done.** When the value reaches `max`, the parts get `data-complete`. Use it to change the label or the color, or replace the bar with a result.
 
-**Say so when the work stops.** A bar that stands still reads as a frozen page, and people reload and lose the task. When the work stalls or fails, swap the bar for what went wrong and what to do next, such as Try again.
-
-**Read the same to a screen reader.** The bar has the `progressbar` role, the label as its name and the formatted value as its text, so a screen reader says Export data, 60%.
+**A screen reader hears Export data, 60%.** The bar has the `progressbar` role, the label is its name and the formatted value its text.
 
 <Callout tone="developer">
   Pass `value={null}` while the size of the task is still unknown. The bar is then indeterminate and

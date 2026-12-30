@@ -12,23 +12,13 @@ People meet spinners inside a button they just pressed, in a search field while 
 
 ## Best practices
 
-**Show the spinner where people acted.** In the button they pressed or the field they typed in. People look where they acted, so they see at once that their action landed.
+**Use a spinner in a small place.** In a button, in a field, or next to a line of text.
 
 **Prefer the `loading` prop on Button.** It disables the button, keeps its width and shows the same loader, so you never wire that up by hand. Put a spinner in a button yourself only when Button's `loading` prop does not fit.
-
-**Show one spinner per task.** When several run on one page, people can't tell what is still working and what is done.
-
-**Use a progress bar when you can count the work.** A spinner says that work runs, but not how much is left. When you know the rows or the bytes, a [progress bar](/docs/progress) lets people decide whether to wait or do something else.
-
-**Use the Paper Loader strip for a whole area.** A spinner is for small places. When a panel or a page is loading, the wider strip from [Paper Loader](/docs/paper-loader) fills the space better.
 
 ## Content
 
 The dots say something is happening. Words say what.
-
-**Name what is loading.** Change the label from Loading to what is happening, such as Loading orders. People who use a screen reader hear the label instead of seeing the dots.
-
-**Add words for long waits.** If the work takes more than a few seconds, add a line of text next to the spinner, such as Checking the network…. Dots alone for a long time look stuck.
 
 ## Behavior
 
@@ -36,15 +26,11 @@ The dots say something is happening. Words say what.
 
 **Tell screen readers once.** The spinner is an `<output>` element with its label, so a screen reader reads it without moving focus.
 
-**Wait a moment before you show it, and don't let it blink.** A spinner that flashes for a tenth of a second looks like a glitch, and one left behind says the page is still busy. Outside a button, show it after 300 ms, keep it at least 500 ms, and take it away as soon as the work ends.
-
 <Callout tone="developer">
   `useLoaderVisible(isLoading)` from the [Paper Loader](/docs/paper-loader) does the 300 ms wait and
   the 500 ms minimum. Button's `loading` prop shows its loader at once, since a press needs an
   answer.
 </Callout>
-
-**Calm down for reduced motion.** When people ask for less motion, the dots switch with no fade, at a third of the speed.
 
 ### Specifications
 

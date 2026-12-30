@@ -17,7 +17,7 @@ People meet switches in settings, where each line is one thing they can turn on 
 
 ## Best practices
 
-**Use a switch when the change applies at once.** A switch works like a light switch: people flip it and the light comes on. When the change waits for a Save button, use a checkbox, which records a choice instead.
+**Use a switch when the change applies at once.** A switch works like a light switch: people flip it and the light comes on. A change that waits for Save is a [checkbox](/docs/checkbox).
 
 <DoDont>
   <Dont>
@@ -38,21 +38,11 @@ People meet switches in settings, where each line is one thing they can turn on 
   </Do>
 </DoDont>
 
-**Show the result right away.** If flipping the switch changes something people can see, change it in the same moment. If the change takes a while, show that it is on its way, and flip the switch back if it fails.
-
-**Always give the switch a label.** A track alone says on or off, but not what is on. Wrap the switch in `Label`, or a `FieldLabel`, and the whole line becomes the target.
-
 **Don't use a switch for a choice between two things.** Grid or List is two options, not on and off. Use a segmented control or a radio group.
-
-**Keep one kind of control in a list of settings.** A switch applies at once and a checkbox waits for Save. When both sit in one list, people can't tell which lines have already changed. Use switches for the whole list, or checkboxes with one Save button.
 
 ## Content
 
 **Name the setting, not the state.** Low stock alerts. The track already says on or off, so a label like Enable low stock alerts says it twice.
-
-**Don't change the label when the switch flips.** A label that turns from Alerts on to Alerts off makes people wonder whether the label shows the state or the action.
-
-**Put the detail in a description.** One short gray line under the label says what the setting changes.
 
 ## Variants
 
@@ -72,10 +62,6 @@ A switch should feel like a real one: it answers at once and moves the way peopl
 **Stretch under the finger.** While people press, the thumb widens to 110%, like a soft key under a fingertip. It settles back when they let go.
 
 **Flip from the keyboard.** Space and Enter both flip the switch.
-
-**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap around the track.
-
-**Grow on small screens.** Below 640 px the thumb grows from 16 to 20 px, and the track with it.
 
 ### Specifications
 

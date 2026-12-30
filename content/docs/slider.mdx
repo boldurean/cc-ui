@@ -19,7 +19,7 @@ A label and a readout of the value can sit above the track. The look follows the
 
 **Pair a wide range with a number field.** On a range such as 0 to 5,000, a slider gets people close and a [number field](/docs/number-field) beside it takes the exact value. Keep both on one value, so each follows the other.
 
-**Show the value.** Dragging without a number is guesswork. Put a `SliderValue` next to the label, so people see the value change as they move.
+**Show the value, with its unit.** Dragging without a number is guesswork. Put a `SliderValue` next to the label, so people see it change as they move. `format` writes 50% or €120 the way people expect in their language.
 
 **Use two thumbs for a range.** A minimum and a maximum price on one track read as one choice. People see the gap between the ends at a glance.
 
@@ -33,10 +33,6 @@ A label and a readout of the value can sit above the track. The look follows the
 </Callout>
 
 ## Content
-
-**Name the setting in the label.** Volume, Opacity, Price. The label is a noun people can scan.
-
-**Show the unit with the value.** `format` writes 50% or €120 in the way people expect in their language. A bare 50 makes people guess.
 
 **Mark the scale when the ends are not obvious.** Small labels under the track, such as 5 GB, 20 GB and 35 GB, tell people what the range covers before they drag.
 
@@ -58,15 +54,11 @@ A slider should feel like a physical fader. It follows the finger and lands wher
 
 **Grow the thumb while dragging.** The thumb scales to 120% while people drag it, so it stays visible under a finger.
 
-**Step with the keyboard.** The arrow keys move the thumb by one step. Shift with an arrow, or Page Up and Page Down, move by `largeStep`, 10 by default. Home and End jump to `min` and `max`.
+**Move the thumb with the arrow keys.** They move it by one step. Shift with an arrow, or Page Up and Page Down, move by `largeStep`, 10 by default. Home and End jump to `min` and `max`.
 
 **Keep the ends of a range in order.** When one thumb reaches the other, it pushes it along. Set `thumbCollisionBehavior` to `swap` to let them pass, or to `none` to stop them, and `minStepsBetweenValues` to keep a gap.
 
 **Commit when people let go.** `onValueChange` fires on every move. `onValueCommitted` fires once, when the drag or the key press ends, so a slow request runs only for the final value.
-
-**Dim what people can't use.** A disabled slider fades to 64% and ignores presses.
-
-**Grow on small screens.** Below 640 px the thumb grows from 20 × 14 to 24 × 18 px, so a finger finds it.
 
 ### Specifications
 

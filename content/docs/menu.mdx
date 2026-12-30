@@ -17,27 +17,17 @@ People meet menus behind a button such as Actions, a more button in a table row,
 
 **Keep the main action outside the menu.** People should never have to open a menu for the thing they came to do. Put Save on a button and the rest behind Actions.
 
-**Keep it short.** Five to seven items, the most used ones first. Use groups with a label when the list mixes kinds, and a submenu only for a set that belongs together, such as playlists.
+**Stay with five to seven items.** The most used ones come first. Use groups with a label when the list mixes kinds, and a submenu only for a set that belongs together, such as playlists.
 
 **Give a menu at least three items.** One or two actions are not worth opening a menu for. Show them as buttons beside the rest, or as a toggle when it is one setting.
 
 **Keep submenus one level deep.** Each level makes people steer the pointer along a narrow path and press more keys to get back. When a set grows past about five items, give it its own menu.
-
-**Put destructive actions last, after a separator.** A slip of the pointer should never land on Delete. The `destructive` variant colors the item red, so people slow down.
-
-**Open on hover only as an extra.** `openOnHover` suits a menu bar, where people move from menu to menu. A press still opens it, because touch screens have no hover and keyboard users need a key.
-
-**Use a select for a value in a form.** A menu runs actions. When people pick a value that a form sends, a [select](/docs/select) shows the current value on the trigger.
 
 ## Content
 
 **Label the trigger with what's inside.** Actions, Sort, Share. The name of a thing works too when the menu acts on it, such as Box 1042 or an account. A plain more icon works in a dense row, with an `aria-label` that says what it holds, such as More actions.
 
 **Start each item with a verb, or name a place.** Edit order and Duplicate do something, Profile and Billing are places people go to. When the trigger is the verb, the items are its answers, such as Spreadsheet under Export.
-
-**Add an ellipsis when the item asks for more.** Cancel order… opens a dialog first, Duplicate acts at once. The three dots tell people they can still look before anything happens.
-
-**Show the shortcut when there is one.** ⌘P next to Play teaches people to skip the menu next time.
 
 ## Variants
 
@@ -50,17 +40,13 @@ People meet menus behind a button such as Actions, a more button in a table row,
 
 ## Behavior
 
-**Open next to the trigger.** The popup opens below the trigger, 4 px away, centered by default. Near the edge of the screen it flips or slides to stay in view, and a long menu scrolls inside.
-
 **Appear at once, then glide.** The menu has no open animation. People asked for it with a press, and any delay feels slow. When one menu serves several triggers, such as File, Edit and View, it glides to the next trigger, resizes and cross-fades its items, so people see it is the same menu moving.
 
-**Close after an action.** A press on an item, a press outside, Escape or a second press on the trigger closes the menu, and focus returns to the trigger. Checkbox, switch and radio items stay open, so people can change several settings in a row.
+**Stay open for settings.** Checkbox, switch and radio items keep the menu open, so people can change several in a row. Every other item closes it.
 
 **Dim an item that can't run now.** People learn a menu by where things sit. An item that vanishes moves the others and looks gone for good. Keep it in place, faded, and keep the trigger working even when every item is off, so people can still look inside.
 
 **Move with the keyboard.** Enter, Space or the down arrow on the trigger opens the menu with the first item highlighted. Arrow keys move the highlight and wrap around at the ends. Typing a letter jumps to the next item that starts with it. Right arrow opens a submenu, left arrow closes it.
-
-**Grow on small screens.** Below 640 px items are 32 px tall with 16 px text, so a fingertip hits the right one. From 640 px they are 28 px with 14 px text.
 
 <Callout tone="developer">
   To open a dialog from a menu item, control the dialog with state and set it in the item's

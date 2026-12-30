@@ -20,25 +20,15 @@ A fieldset is also the frame around a checkbox group or a radio group, where its
 
 **Don't nest fieldsets more than one level.** A group inside a group inside a group turns the form into a tree people have to climb. When a form needs that much structure, split it into steps.
 
-**Tuck rarely used groups away.** A form that shows every option at once buries the few fields most people fill in. Put a group only some people need, such as Customs details, inside a [Collapsible](/docs/collapsible), and keep the common fields in view.
-
-**Disable a whole group at once.** When a choice makes a part of the form not apply, such as Same as billing address, disable its fieldset. Every field inside goes off together, and people see which part no longer counts.
-
-**Keep the reason a group is off in view.** A group that dims for no visible cause looks broken, and a disabled field can't show a tooltip. Put the choice that turns it off right above the legend, so people see why and how to turn it back on.
+**Disable a whole group at once.** When a choice makes a part of the form not apply, such as Same as billing address, disable its fieldset. Every field inside goes off with it. Keep that choice right above the legend, so people see why.
 
 ## Content
-
-**Write the legend as a short noun phrase.** Delivery address, Contact details. People scan the legends to find the part of the form they need.
-
-**Let the options answer the legend.** For a group of options, write a question or a short noun phrase. Which sites should get the report? and Sites both work, because the options under them are the answers.
 
 **Keep the legend different from the labels.** A legend Address above a label Address says the same thing twice. Name the group and let the labels name the parts.
 
 ## Behavior
 
 **Name the group for screen readers.** The fieldset points to its legend with `aria-labelledby`, so moving into the first field reads the legend first.
-
-**Pass `disabled` down to every field.** A disabled fieldset disables every Field inside it, and each Field dims its own label and control.
 
 ### Specifications
 

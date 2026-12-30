@@ -14,13 +14,9 @@ People meet skeletons in lists, cards and profiles, in the moment before the dat
 
 **Match the final layout exactly.** Same lines, sizes, padding and widths as the real content. When the data arrives only the color changes and nothing jumps, so people keep their place and never press a button that just moved.
 
-**Use a skeleton when you know the shape.** A list, a card or a profile has a layout you can draw in advance. When you don't know what will come, or when an action is in progress, use the [Paper Loader](/docs/paper-loader) or a [Spinner](/docs/spinner).
-
-**Skip the skeleton for fast loads.** If the data arrives in a moment, a flash of gray blocks is more distracting than the short wait. Consider waiting about 300 ms before you show it, as the Paper Loader does.
+**Use a skeleton when you know the shape.** A list, a card or a profile has a layout you can draw in advance.
 
 **Draw the main shapes only.** An avatar, two lines and a button are enough for a row. Every small icon drawn as a block turns the skeleton into noise.
-
-**Say what is loading, in words too.** People who can't see the page get nothing from gray shapes. A short status, such as Loading orders, tells them what is on its way, as the shapes tell everyone else.
 
 <Callout tone="developer">
   `aria-busy` alone is not read out. Add a hidden status beside the region, not inside it, such as
@@ -44,8 +40,6 @@ A skeleton should feel calm. It tells people to wait, not to worry.
 **Move as one.** The light is fixed to the window, not to each block. A page of skeletons shimmers as one surface, instead of a crowd of bars each blinking on its own.
 
 **Swap in each part as it arrives.** A header that is ready shouldn't wait for a slow list. Real content that lands piece by piece makes the page feel quicker, and the skeleton keeps every part in its place.
-
-**Never shimmer forever.** A skeleton that never ends reads as a page that hangs. When the data fails, swap the skeleton for a short message in its place and a way to try again. Don't open a dialog for it: people haven't done anything yet.
 
 **Stay quiet in dark mode.** On a dark page the light drops from 64% to 4% white, so the sweep stays a hint.
 

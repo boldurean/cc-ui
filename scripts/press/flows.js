@@ -713,6 +713,20 @@ const site = {
       'the loader leaves': () => goes(words('Interactions added')),
     };
   },
+  '/docs/patterns': ({ goes, isInView, page, shows }) => {
+    const card = page.locator('main li a', { hasText: 'Dialogs and sheets' });
+    return {
+      'a drawing leads to its page': () =>
+        card.click().then(() => shows(title(page, 'Dialogs and sheets'))),
+      'the way back leads to the same place': () =>
+        page.goBack().then(() => isInView('main li a[href="/docs/dialogs-and-sheets"]')),
+      'the old page Which component? leads here': () =>
+        page
+          .goto(new URL('/docs/which-component', page.url()).href)
+          .then(() => shows(title(page, 'Patterns')))
+          .then(() => goes(title(page, 'Which component?'))),
+    };
+  },
   '/docs/deleting': ({ goes, page, shows }) => {
     const scene = page.getByRole('region', { name: 'Ask first' });
     const inside = scene.frameLocator('iframe');

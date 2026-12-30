@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { Fragment } from 'react';
-import { patternAt, patternsWith } from '@/components/docs/kit/patterns';
+import { isControl, patternAt, patternsWith } from '@/components/docs/kit/patterns';
 import { linkClassName } from '@/components/docs/kit/sections';
 import { slugOf } from '@/lib/shared';
 import { cn } from 'cn';
@@ -29,12 +29,25 @@ export const PartsAtWork = ({ pattern }: { pattern: string }) => (
   <PartLinks parts={patternAt(pattern)?.parts ?? []} className="my-3.5" />
 );
 
+const LikeEveryControl = () => (
+  <>
+    Sizes, states and keys are those of every{' '}
+    <PageLinks links={[{ name: 'control', slug: 'controls' }]} />.
+  </>
+);
+
 export const WorksIn = ({ component }: { component: string }) => {
   const links = patternsWith(component);
-  if (links.length === 0) return null;
+  const isOne = isControl(component);
+  if (links.length === 0 && !isOne) return null;
   return (
     <p className="text-sm leading-5 text-muted-foreground">
-      Works in <PageLinks links={links} />
+      {links.length > 0 ? (
+        <>
+          Works in <PageLinks links={links} />.{' '}
+        </>
+      ) : null}
+      {isOne ? <LikeEveryControl /> : null}
     </p>
   );
 };

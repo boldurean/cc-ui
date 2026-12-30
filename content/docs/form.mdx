@@ -13,42 +13,24 @@ People meet a form whenever they send something: an order, a search, a change of
 
 ## Best practices
 
-**Check the whole form when people send it.** People fill in a form from top to bottom and expect to hear about problems once, at the end. By default the form checks every field on submit, and after that each field checks itself again as people fix it.
+**Take it for a few fields with simple rules.** A sign-in, a search, a small order. For rows that people add or a form in steps, see [Which way to build it](/docs/forms#which-way-to-build-it).
 
-**Move people to the first problem.** When a check fails, the form does not send. It puts focus in the first field with an error, so people start fixing at once and never hunt for the red text.
-
-**Show server errors on the field they belong to.** Some problems only the server can see, such as an order number that does not exist. Pass them to `errors` under each field's name, and they appear right under that field, like any other error.
+**Pass the answer of the server to `errors`.** An order number that does not exist then shows under its own field, like any other error.
 
 <Callout tone="developer">
   `errors` takes an object keyed by the `name` on each `Field`, with a message or a list of
   messages. When it changes after a submit, the form moves focus to the first field with an error.
 </Callout>
 
-**Keep the button active.** A submit button that stays disabled until the form is valid gives people no clue what is missing. Let them press it and show them. Turn it off only when there is nothing to send, such as when every change is saved.
-
-## Content
-
-**Label the button with what the form does.** Track order, Book delivery. Submit says nothing about what happens next.
-
-**Ask only for what you need.** Every field is one more thing to read, type and get wrong. If a value is optional and rarely used, leave it out of the form.
-
-**Fill in what you already know.** Typing is slow, and every value people retype is one more chance to get it wrong. Start each field with a sensible default, such as today's date or the person's own site, and let them change it.
-
-**Write error messages the same way in every form.** Say how to fix the value, in one short sentence, as the Field page explains.
-
 ## Behavior
 
 **Use the form's own messages, not the browser's.** The form turns off the browser's error bubbles with `noValidate`, but keeps its checks: `required`, `type="email"`, `min` and the rest still run. The message shows under the field, in the same place and style as your own.
 
-**Choose when fields check themselves.** `validationMode` on the form sets it for every field. `onSubmit` is the default, `onBlur` checks when people leave a field, `onChange` checks as they type. A field's own `validationMode` wins.
+**Choose when fields check themselves.** `validationMode` on the form sets it for every field. `onSubmit` is the default: every field is checked when people send the form, and from then on again while they mend it. `onBlur` checks when people leave a field, `onChange` as they type. A field's own `validationMode` wins.
 
 **Let it lay itself out.** The form adds no spacing of its own. Pass `className`, such as `flex w-full flex-col gap-4`, for a column of fields.
 
-**Keep the Tab order the same as the order on screen.** Keyboard users move down the form with Tab. When focus jumps to a field they can't see coming, they type into the wrong box. Follow the source order, and never move fields with grid `order` or a positive `tabIndex`.
-
 **In a dialog, keep the header outside the form.** Wrap only `DialogPanel` and `DialogFooter` in `<Form className="contents">`. The form then takes no space of its own, and the panel and footer keep the dialog's layout.
-
-**Let Enter send the form.** People finish the last field and press Enter, the way they do on every other site. The browser presses the form's submit button for them, so the main action needs to be one.
 
 <Callout tone="developer">
   `Button` renders `type="button"` by default, so it never sends a form by itself. Give the main

@@ -18,31 +18,13 @@ For several picks, the input becomes a box of chips, one per item, each with an 
 
 **Use a combobox when the value must come from the list.** People type to find an item, but only items count. When people may add an item, offer it as a row of its own, as in Create new options below. When any text is a valid answer, use an [autocomplete](/docs/autocomplete).
 
-**Use a select for a short list.** Under about ten items, people read the whole list faster than they type. A [select](/docs/select) opens with one press and shows every option. Count the items in your real data. The examples here show only a few of them.
-
-**Give the combobox a visible label.** The placeholder is gone as soon as people type. Put the combobox in a `Field` with a `FieldLabel`, so the name stays above it and screen readers read it.
-
 **Show every pick in a multiple combobox.** With `multiple`, each pick becomes a chip in the box. People see what they chose without opening the list, and remove a pick with one press.
-
-**Say when nothing matches.** `ComboboxEmpty` shows a line such as No sites match. A list that simply vanishes looks like a fault.
 
 <Callout tone="developer">
   Items shaped `{ value, label }` work as they are. For other shapes, pass `itemToStringLabel`
   for the text in the input and `isItemEqualToValue` when your value is a copy of the item, not the
   same object.
 </Callout>
-
-## Content
-
-People scan the list for the words they have in mind. Clear items let them pick without reading every row.
-
-**Put the word people type first.** Newcastle upon Tyne, not NCL – Newcastle upon Tyne. The list filters on what people type, so the first word decides whether they find it.
-
-**Sort the list the way people look for things.** Names from A to Z, sizes from small to large. People who browse with the trigger read from the top.
-
-**Use the placeholder for an example.** e.g. Bristol shows what kind of value fits. Instructions belong in the field's description, where they stay visible.
-
-**Say what was not found.** No sites match tells people to try other words. No results, error suggests that something broke.
 
 ## Variants
 
@@ -52,8 +34,6 @@ People scan the list for the words they have in mind. Clear items let them pick 
 - **With start icon.** `startAddon` puts an icon, such as a magnifier, at the start of the input or the chips box.
 - **Input in the popup.** A button shows the value and opens a popup with a search field on top. Use it where the closed field should look like a [select](/docs/select). `SelectButton` gives the trigger that look.
 - **Grouped.** Items under small gray labels, when the list mixes kinds of things.
-
-**Pick the size by the space, not by importance.** Small fits toolbars and dense tables, medium fits forms, large fits one field on its own.
 
 ## Behavior
 
@@ -75,13 +55,6 @@ A combobox should feel like a list that comes to meet people. It filters on ever
 **Say what the list is doing.** People who use a screen reader cannot see the list load or shrink. Put a short line in `ComboboxStatus`, such as Loading sites… or 12 sites, and it is read out each time it changes.
 
 **Remove chips from the keyboard.** In a multiple combobox, Backspace in the empty input removes the last chip. Each chip also has its own remove button.
-
-**Grow on small screens.** Below 640 px the input is one step taller, items grow from 28 to 32 px, and the text grows to 16 px, so iOS never zooms the page.
-
-<Callout>
-  On touch screens the clear and trigger buttons have an invisible hit area of at least 44 × 44 px.
-  They look small, but a thumb finds them the first time.
-</Callout>
 
 ### Specifications
 

@@ -4,7 +4,8 @@ The guidelines every component follows, generated from the docs: do not edit by 
 
 - [Colors](https://cc-ui.dev/docs/colors.md): The colors of CC UI, and the one job each of them does.
 - [Typography](https://cc-ui.dev/docs/typography.md): The two typefaces of CC UI, the sizes controls use, and how numbers line up.
-- [Layout and radius](https://cc-ui.dev/docs/layout.md): How CC UI rounds its corners, sizes its controls and fits any screen.
+- [Layout and radius](https://cc-ui.dev/docs/layout.md): How CC UI rounds its corners, spaces its parts and fits any screen.
+- [Controls](https://cc-ui.dev/docs/controls.md): What every button, field and box does the same way, so people learn it once.
 - [Icons](https://cc-ui.dev/docs/icons.md): Which icons CC UI uses, how they are sized and named, and which icon means which action.
 - [Motion](https://cc-ui.dev/docs/motion.md): When CC UI moves, how fast, and what changes when people ask for less motion.
 - [Theming](https://cc-ui.dev/docs/theming.md): How CC UI is themed through color roles, and what a theme may change.

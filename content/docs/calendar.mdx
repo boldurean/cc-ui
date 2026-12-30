@@ -30,18 +30,6 @@ A calendar picks one day, any number of days, or a range from one day to another
 
 **Keep the height steady.** The calendar always shows six weeks, even when a month needs five. The grid never jumps when people move between months, and nothing under it moves either.
 
-**Put the calendar in a popover inside a form.** A form field needs to stay one line tall. The date picker opens the calendar from a button and closes it again. See [Date picker](/docs/date-picker).
-
-## Content
-
-The calendar writes its own words from the locale. What is left to you is how the chosen date reads elsewhere.
-
-**Write the chosen date in words.** 14 December 2026. People check the day they picked against a written date, not against a dot in a grid. You can leave out the year when the calendar stands next to the date.
-
-**Use the same date format across the product.** Day, month in words and year. A date like 12/11 reads as two different days in the UK and the US.
-
-**Say why a day is blocked when it is not obvious.** Weekends and public holidays explain themselves. A blocked Wednesday needs a line under the calendar, such as No deliveries on 24 December.
-
 ## Variants
 
 The mode sets how many days people can pick. Pick it by what the date means.
@@ -56,19 +44,15 @@ The mode sets how many days people can pick. Pick it by what the date means.
 
 A calendar should feel like a paper calendar on a desk. A press on a day marks it, and the rest of the month stays where it was.
 
-**Pick on press.** The day fills in the same frame as the press. In single mode, a press on the chosen day clears it, unless `required` is set.
+**A second press clears the day.** That is so in single mode, unless `required` is set.
 
 **Draw a range as it grows.** The first press sets the start, the second sets the end. The ends take the full fill and keep their shape. A light blue band runs under them and the days between, round at the ends of each week, so the range reads as one piece.
 
-**Take one Tab stop.** Tab moves to the grid and out again. In the grid, the arrow keys move by a day or a week, Page Up and Page Down by a month, and Home and End to the start and end of the week. Hold Shift with Page Up or Page Down to move by a year. Enter and Space pick the day in focus.
-
-**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap around the day.
+**Move by a day, a week, a month or a year.** The arrow keys move by a day or a week, Page Up and Page Down by a month, and with Shift by a year. Home and End go to the start and the end of the week. Enter and Space pick the day.
 
 **Mark today, whatever is chosen.** A 3 px dot sits under today's number. On a filled day the dot takes the background color, so it stays in view.
 
 **Fade what is outside the month.** Days from the months before and after fade to 72%, so the current month stands out. Blocked days fade too, and a line runs through them.
-
-**Grow on small screens.** Below 640 px each day grows from 36 to 40 px and its number from 14 to 16 px, so a thumb hits the right day.
 
 ### Specifications
 

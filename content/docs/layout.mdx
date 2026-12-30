@@ -1,12 +1,11 @@
 ---
 title: Layout and radius
-description: How CC UI rounds its corners, sizes its controls and fits any screen.
+description: How CC UI rounds its corners, spaces its parts and fits any screen.
 ---
 
 A button in a card in a dialog shares one corner center with them, so the shapes nest the way objects nest in the hand. Containers set the radius, and everything inside follows it. Sizes come in a few fixed steps, and every part works from a narrow phone to a wide screen.
 
 - **Radius.** Seven steps, from 6 to 26 px.
-- **Heights.** Five control heights, from 24 to 40 px.
 - **Space.** A few padding steps that keep the corners in line.
 
 ## Best practices
@@ -67,27 +66,9 @@ From 10 px up, the steps are 4 apart, so a padding of 4 moves one step. Common p
   inner element keeps its own radius. The inner radius is never larger than the outer one.
 </Callout>
 
-## Sizes
+## Space
 
-<FactsTable
-  columns={['Part', 'Value']}
-  rows={[
-    {
-      name: 'Button heights',
-      description:
-        '24, 28, 32, 36 and 40 px from 640 px. Below 640 px each goes one step up, to 28 to 44 px.',
-    },
-    {
-      name: 'Padding steps',
-      description: '2, 4, 6, 8, 12 and 16 px. Other values break the radius pairs.',
-    },
-    {
-      name: 'Touch',
-      description:
-        'On a touch screen, buttons, toggles, selects, checkboxes, radios, switches and slider thumbs grow an invisible area of at least 44 × 44 px. They look the same.',
-    },
-  ]}
-/>
+Padding comes in 2, 4, 6, 8, 12 and 16 px. Other values break the pairs above. How tall a button or a field is stands in [Controls](/docs/controls#sizes).
 
 ## Any screen
 

@@ -33,7 +33,22 @@ What still works stays in view, and people see how old it is.
 
 **Go to the first problem.** The focus lands in the field, and the page follows.
 
-**Say how to mend it.** Enter a date after today. Invalid date leaves people guessing.
+**Say how to mend it.** Use the format PO-12345. Not after 18:00. Invalid input leaves people guessing.
+
+<DoDont>
+  <Dont>
+    <div className="flex flex-col gap-2 text-xs">
+      <span className="text-sm font-medium">Order number</span>
+      <span className="text-destructive-foreground">Invalid input.</span>
+    </div>
+  </Dont>
+  <Do>
+    <div className="flex flex-col gap-2 text-xs">
+      <span className="text-sm font-medium">Order number</span>
+      <span className="text-destructive-foreground">Use the format PO-12345.</span>
+    </div>
+  </Do>
+</DoDont>
 
 **Keep what people typed.** When the server says no, every value stays.
 

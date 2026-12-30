@@ -3,6 +3,14 @@ title: Empty states
 description: An empty place says what belongs there, and how to fill it.
 ---
 
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '../../registry/default/ui/empty';
+
 <Case when="Nobody has added anything yet" uses={['Empty', 'Button']} scene="empty-2">
 
 ## Show the first step
@@ -33,9 +41,31 @@ It is good news. No main button has to fill this place.
 
 **Wait for the answer first.** An empty place that flashes while the list loads tells people something wrong, and they create the same order twice.
 
-**Keep the place.** A tab or a panel with nothing in it stays where it is. Places that come and go make a page feel shaky.
+**Keep the place.** A tab or a panel with nothing in it stays where it is, and stays open to a press. Places that come and go make a page feel shaky.
 
-**Name the thing.** No sites yet, or No parts match. Not No data, and not Nothing here.
+**Name what is missing.** No sites yet, or No parts match. Not No data, and not Nothing here.
+
+<DoDont>
+  <Dont>
+    <Empty className="p-0">
+      <EmptyHeader>
+        <EmptyTitle>Nothing here</EmptyTitle>
+        <EmptyDescription>There is no data to show.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  </Dont>
+  <Do>
+    <Empty className="p-0">
+      <EmptyHeader>
+        <EmptyTitle>No upcoming meetings</EmptyTitle>
+        <EmptyDescription>Create a meeting to get started.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm">Create meeting</Button>
+      </EmptyContent>
+    </Empty>
+  </Do>
+</DoDont>
 
 **Write a dash for one missing fact.** Never N/A. It can mean unknown, not needed or forgotten.
 

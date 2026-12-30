@@ -27,8 +27,6 @@ People meet frames around a group of settings, a summary or a preview, where a t
 
 The header names the section, the panels hold it, and the footer adds what people may want to check.
 
-**Name the section in the title.** Shipping, Billing address, Notifications. A plain noun lets people scan a page of frames like a table of contents. A form or a task may start with a verb, such as Book a pickup. A list with checkboxes may count what is picked, such as 2 of 5 boxes.
-
 <Callout tone="developer">
   `FrameTitle` renders a `<div>` unless you pass a heading. Pass `render={<h2 />}`, or the level that
   fits the page, so screen readers can jump to the section.
@@ -49,11 +47,7 @@ A frame has no variant prop. It changes with how many panels it holds.
 
 A frame is still. Its job is to make a group of panels read as one object.
 
-**Nest the corners.** The frame's corners are 18 px and the panel's are 14 px, 4 px inside. The two corners share one center, like a button in a sheet on iOS, so the panel looks cut from the same shape.
-
 **Lift the panels a little.** Each panel has a 1 px edge, a soft shadow and a bottom edge 4% darker, so it sits on the tint like paper on a desk. In dark mode a faint light line on the top edge does the same work.
-
-**Stack panels with the same gap.** Every panel after the first gets 4 px above it, so the gaps match the frame's own padding.
 
 ### Specifications
 
