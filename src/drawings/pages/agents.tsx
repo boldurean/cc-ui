@@ -1,90 +1,128 @@
-import { ArrowUpIcon } from 'lucide-react';
-import { hidden, makeDrawing, Note, pressed, shown, type Stop } from '@/drawings/kit';
-import { Box, Btn, Icon, Label, Tap, Text, Typed } from '@/drawings/ui';
+import { around, beat, type Box, box, mix } from '@/drawings/geometry';
+import { Plate } from '@/drawings/parts';
+import { Clip, Ink, Joint, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const loop = 9;
-const sent = 6.4;
-const typing = [
-  { from: 3.3, until: 3.9, lines: [''] },
-  { from: 3.9, until: 4.5, lines: ['Add the @cc dialog'] },
-  { from: 4.5, until: 5.1, lines: ['Add the @cc dialog and use it to'] },
-  { from: 5.1, until: 5.7, lines: ['Add the @cc dialog and use it to', 'confirm deleting'] },
+const page: Box = { x: 48, y: 12, w: 172, h: 212, r: 10 };
+const across = 212;
+const copy: Box = { ...page, x: page.x + across };
+const [left, wide] = [page.x + 16, page.w - 32];
+const middle = left + wide / 2;
+
+const title = 44;
+const frame: Box = { x: left, y: 62, w: wide, h: 60, r: 8 };
+const button: Box = { x: middle - 32, y: 79, w: 64, h: 26, r: 7 };
+const table: Box = { x: left, y: 140, w: wide, h: 54, r: 6 };
+const rows = [
+  { y: 149, first: 30, second: 42 },
+  { y: 167, first: 44, second: 24 },
+  { y: 185, first: 36, second: 32 },
 ];
-const request = ['Add the @cc dialog and use it to', 'confirm deleting an order.'];
-const line = (index: number) => 20 + index * 20;
+const example = frame.y + frame.h / 2;
+const heights = [title, example, ...rows.map(({ y }) => y)];
 
-const arrives: Stop[] = [
-  [0, 'transform:none;opacity:1'],
-  [3, 'transform:none;opacity:1'],
-  [3.2, 'transform:none;opacity:0'],
-  [3.3, 'transform:translateY(8px) scale(.96);opacity:0'],
-  [sent, 'transform:translateY(8px) scale(.96);opacity:0'],
-  [sent + 0.35, 'transform:none;opacity:1'],
-  [loop, 'transform:none;opacity:1'],
+const words = rows
+  .map(({ y, first, second }) => `M${left + 10} ${y}h${first}M${middle + 10} ${y}h${second}`)
+  .join('');
+const grid = `${box(table)}M${left} 158h${wide}M${left} 176h${wide}M${middle} ${table.y}v${table.h}`;
+const pipes = [left, middle, left + wide]
+  .flatMap((x) => rows.map(({ y }) => `M${x} ${y - 5}v10`))
+  .join('');
+const ways = heights.map((y) => `M${page.x + page.w - 8} ${y}H${copy.x + 8}`).join('');
+
+const cords = { left: 24, right: 456, top: 8, bottom: 232 };
+const wheel = 7;
+const wheels = [
+  { x: cords.left + wheel, turns: 1 },
+  { x: cords.right - wheel, turns: -1 },
 ];
+const pins = [cords.left, cords.right].flatMap((x) => [
+  { x, y: cords.top },
+  { x, y: cords.bottom },
+]);
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'agents',
-  loop,
-  width: 340,
-  height: 162,
-  scale: 1.3,
-  tracks: {
-    dialog: arrives,
-    asked: hidden(loop, 3.2, 5.7),
-    ...Object.fromEntries(
-      typing.map(({ from, until }, index) => [`typed-${index}`, shown(loop, from, until)])
-    ),
-    send: pressed(loop, sent - 0.1),
-  },
-  part: (
-    <>
-      <Box x={0} y={0} w={262} h={60} r={14} look="field" />
-      <g className="agents-asked">
-        <Text x={16} y={line(0)}>
-          {request.at(0)}
-        </Text>
-        <Typed x={16} y={line(1)}>
-          {request.at(1)}
-        </Typed>
-      </g>
-      {typing.map(({ until, lines }, index) => (
-        <g key={until} className={`agents-typed-${index}`}>
-          {lines.slice(0, -1).map((words, row) => (
-            <Text key={words} x={16} y={line(row)}>
-              {words}
-            </Text>
-          ))}
-          <Typed x={16} y={line(lines.length - 1)}>
-            {lines.at(-1)}
-          </Typed>
+const top = 26;
+const reads = [
+  { at: 0.7, to: 54 },
+  { at: 2, to: 131 },
+  { at: 3.4, to: 208 },
+];
+const ruleAt = (time: number) => {
+  const read = reads.reduce((y, { at, to }) => mix(y, to, beat(time, at, 0.95)), top);
+  return mix(read, top, beat(time, 6, 1.5));
+};
+
+const Page = () => (
+  <>
+    <Label anchor="start" x={left} y={title}>
+      Button
+    </Label>
+    <Ink as="detail" d={box(frame) + grid + words} />
+    <Plate at={button} name="Order" />
+  </>
+);
+
+const Copy = () => (
+  <g transform={`translate(${across} 0)`}>
+    <Label anchor="start" x={left} y={title}>
+      # Button
+    </Label>
+    <Label anchor="start" x={left} y={example}>
+      {'<Button>Order</Button>'}
+    </Label>
+    <Ink d={pipes} />
+    <Ink as="detail" d={words} />
+  </g>
+);
+
+const Rule = ({ y }: { y: number }) => (
+  <>
+    <Ink
+      as="detail"
+      d={`M${cords.left} ${cords.top}V${cords.bottom}M${cords.right} ${cords.top}V${cords.bottom}`}
+    />
+    <Solid d={box({ x: cords.left + wheel, y: y - 4, w: 418, h: 8, r: 4 })} />
+    {wheels.map(({ x, turns }) => {
+      const mark = around({ x, y }, wheel - 2, (turns * y) / wheel);
+      return (
+        <g key={x}>
+          <Joint x={x} y={y} r={wheel} />
+          <Ink d={`M${x} ${y}L${mark.x} ${mark.y}`} />
         </g>
-      ))}
-      <circle cx="240" cy="38" r="12" className="fill-primary" />
-      <Icon of={ArrowUpIcon} x={240} y={38} size={14} className="text-primary-foreground" />
-      <Tap x={240} y={38} className="agents-send" />
-      <g className="agents-dialog" style={{ transformOrigin: '205px 116px' }}>
-        <Box x={70} y={70} w={270} h={92} look="popup" r={14} />
-        <Label x={88} y={94} size={16} className="font-semibold">
-          Delete order 4821?
+      );
+    })}
+    {pins.map((pin) => (
+      <Joint key={`${pin.x} ${pin.y}`} {...pin} r={3} />
+    ))}
+  </>
+);
+
+export const { Hero, Compact } = makePlan({
+  loop: 8,
+  still: 3.1,
+  compact: { x: 16, y: 0, width: 448, height: 240 },
+  draw: (time, id) => {
+    const y = ruleAt(time);
+
+    return (
+      <>
+        <Clip id={`${id}-read`} d={`M0 0H480V${y}H0z`} />
+        <g clipPath={`url(#${id}-read)`}>
+          <Tint d={box(page) + box(copy)} />
+        </g>
+        <Ink d={box(page) + box(copy)} />
+        <Page />
+        <g clipPath={`url(#${id}-read)`}>
+          <Ink as="transfer" d={ways} />
+          <Copy />
+        </g>
+        <Rule y={y} />
+        <Label quiet x={page.x + page.w / 2} y={241}>
+          For people
         </Label>
-        <Btn x={130} y={118} w={92}>
-          Keep order
-        </Btn>
-        <Btn x={230} y={118} w={98} look="danger">
-          Delete order
-        </Btn>
-      </g>
-    </>
-  ),
-  notes: ({ x, y }) => (
-    <>
-      <Note x={x(274)} y={y(30)}>
-        You ask
-      </Note>
-      <Note x={x(0)} y={y(116)}>
-        You get
-      </Note>
-    </>
-  ),
+        <Label quiet x={copy.x + copy.w / 2} y={241}>
+          For agents
+        </Label>
+      </>
+    );
+  },
 });
