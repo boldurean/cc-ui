@@ -4,6 +4,7 @@ import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
 import { calloutTones } from '@/components/docs/kit/callout';
 import { checks } from '@/components/docs/kit/checks';
 import type { ChoiceProps } from '@/components/docs/kit/choices';
+import type { CommandRow } from '@/components/docs/kit/commands';
 import { pickRamps, rampsOf, themesOf } from '@/components/docs/kit/color-values';
 import {
   aliasColumns,
@@ -315,6 +316,13 @@ const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
   );
 };
 
+const Commands = ({ rows }: { rows: readonly CommandRow[] }) => {
+  asMarkdown();
+  return blocks(
+    rows.map((row) => `- **${row.name}.** ${row.note} ${code(row.command)}`).join('\n')
+  );
+};
+
 type ColorJobsProps = { title: string; note: string; children: ReactNode };
 
 const ColorJobs = ({ title, note, children }: ColorJobsProps) => {
@@ -376,6 +384,7 @@ export const markdownComponents = {
   Do,
   Dont,
   DoDont,
+  Commands,
   ColorJobs,
   ColorJob,
   TextStyles: Choices,

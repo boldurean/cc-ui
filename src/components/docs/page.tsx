@@ -3,7 +3,6 @@ import { Link } from '@tanstack/react-router';
 import { BugIcon, CheckIcon, CopyIcon } from 'lucide-react';
 import { type ReactNode, type RefObject, use, useEffect, useRef, useState } from 'react';
 import { GlassMark } from '@/components/brand/glass-mark';
-import { WorksIn } from '@/components/docs/kit/pattern-links';
 import type { TocGroup } from '@/components/docs/toc-groups';
 import { nameUnder } from '@/components/docs/tree';
 import { cn } from 'cn';
@@ -168,7 +167,6 @@ export const Hero = ({ slug, title, description }: HeroProps) => (
     <div className={cn(pageColumn, 'flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12')}>
       <div className="flex flex-1 flex-col gap-3 lg:min-w-80 [&>p]:max-w-md">
         <HeroWords title={title} description={description} />
-        <WorksIn component={slug} />
       </div>
       <div className="@container flex w-full max-w-[480px] lg:min-w-0 lg:justify-end">
         <Art slug={slug} />

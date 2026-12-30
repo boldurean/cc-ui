@@ -6,10 +6,7 @@
     "installation",
     "check",
     "agents",
-    "lint",
-    "primitives",
     "changelog",
-    "about",
     "---Foundations---",
     "colors",
     "typography",
@@ -58,6 +55,10 @@
     "network",
     "map",
     "sparkline",
+    "---More---",
+    "lint",
+    "primitives",
+    "about",
     "!scenes"
   ]
 }

@@ -5,6 +5,7 @@ import { LastVisit, NewMark, PullLink } from '@/components/docs/changes';
 import { Anatomy } from '@/components/docs/kit/anatomy';
 import { Callout } from '@/components/docs/kit/callout';
 import { CodeBlock } from '@/components/docs/kit/code-block';
+import { Commands } from '@/components/docs/kit/commands';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { nodeText } from '@/components/docs/kit/node-text';
 import { Door, Doors } from '@/components/docs/kit/doors';
@@ -33,7 +34,7 @@ import {
   ToastProvider,
   WatchExample,
 } from '@/components/docs/kit/page-parts';
-import { PartsAtWork } from '@/components/docs/kit/pattern-links';
+import { PartsAtWork, WorksIn } from '@/components/docs/kit/pattern-links';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
 import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
 import { State, States } from '@/components/docs/kit/states';
@@ -164,6 +165,13 @@ const MdxCell = ({ className, ...props }: ComponentProps<'td'>) => (
 
 const Hr = (props: ComponentProps<'hr'>) => <hr {...props} className="my-10 border-t" />;
 
+const PartAfterPatterns = (props: ComponentProps<typeof Part>) => (
+  <>
+    <WorksIn />
+    <Part {...props} />
+  </>
+);
+
 export const getMDXComponents = (components?: MDXComponents) =>
   ({
     h2: H2,
@@ -188,6 +196,7 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Scene,
     Snippet,
     Install,
+    Commands,
     Callout,
     PropsTable,
     AttributesTable,
@@ -195,7 +204,7 @@ export const getMDXComponents = (components?: MDXComponents) =>
     AliasesTable,
     FactsTable,
     Anatomy,
-    Part,
+    Part: PartAfterPatterns,
     Resources,
     Do,
     Dont,

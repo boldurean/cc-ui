@@ -3,7 +3,7 @@ title: AI and agents
 description: Give your coding agent the components, their props and the guidelines, so it builds with CC UI the way the docs say.
 ---
 
-CC UI is written for people and for the coding agents that work beside them. Three things give an agent what it needs: a skill with the rules, the shadcn MCP server for the registry, and a Markdown version of every page.
+Three things give a coding agent what it needs: a skill with the rules, the shadcn MCP server for the components, and a Markdown version of every page.
 
 ## Install the skill
 
@@ -22,19 +22,16 @@ It works with any agent that supports skills. [skills.sh](https://skills.sh) exp
 
 ## Connect the registry
 
-The shadcn MCP server lets an agent browse, search and install components from a registry. Point it at CC UI once per project:
+The shadcn MCP server lets an agent find and install components. [Installation](/docs/installation) gives CC UI its short name, `@cc`. Then run this once per project. It asks which editor or agent you use, and writes its settings:
 
 ```bash title="Terminal"
-npx shadcn@latest registry add '@cc=https://cc-ui.dev/r/{name}.json'
 npx shadcn@latest mcp init
 ```
 
-The first command adds the `@cc` registry to `components.json`. The second asks which editor or agent you use and writes its MCP settings. Restart the agent, then ask for components by name:
+Restart the agent, then ask for components by name:
 
 - Show me the components in the @cc registry.
 - Add the @cc dialog and use it to confirm deleting an order.
-
-The registry also gives you short commands: `npx shadcn@latest add @cc/button`.
 
 ## Read the docs as Markdown
 
