@@ -23,10 +23,10 @@ Never invent a prop, a part or a variant. If the docs page does not show it, it 
 
 ## Set up a project
 
-A new Vite app on Base UI with the theme and every component, in one command:
+A new Vite app on Base UI with the theme, the fonts and every component, in one command:
 
 ```bash
-npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json
+npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json https://cc-ui.dev/r/fonts.json
 ```
 
 In an app that already has React 19, Tailwind CSS 4 and the `@/` alias:
@@ -39,9 +39,9 @@ npx shadcn@latest add https://cc-ui.dev/r/ui.json
 Or one component at a time, such as `npx shadcn@latest add https://cc-ui.dev/r/button.json`. The CLI adds the helpers and the colors the component needs and the app lacks, and leaves the colors the app has. Then:
 
 - For the look of CC UI, add the theme once with `npx shadcn@latest add https://cc-ui.dev/r/style.json`. It writes over the colors in the CSS file, so ask first in an app that has its own.
-- Add Inter Tight and JetBrains Mono once with `npx shadcn@latest add https://cc-ui.dev/r/fonts.json`, unless the app keeps its own fonts. The CLI loads them with `next/font` in Next.js and as Fontsource imports in the CSS file elsewhere.
+- In an app that exists already, add Inter Tight and JetBrains Mono once with `npx shadcn@latest add https://cc-ui.dev/r/fonts.json`, unless the app keeps its own fonts. The CLI loads them with `next/font` in Next.js and as Fontsource imports in the CSS file elsewhere.
 - Wrap the app in an element with `isolation: isolate`, and set `position: relative` on `body`, so popups stay on top and backdrops cover the screen on iOS.
-- Put the `dark` class on `html` for dark mode, before the page paints.
+- Put the `dark` class on `html` for dark mode, before the page paints. In the new Vite app take the letter D out of `src/components/theme-provider.tsx`: it flips dark and light while people type in an open list. https://cc-ui.dev/docs/theming.md says which lines go.
 
 Details: https://cc-ui.dev/docs/installation.md
 
@@ -90,7 +90,7 @@ To update a component, add it again. `--dry-run` names the files that would chan
 
 - Fill one button per view: the main action uses the default variant, the rest are `outline`, `ghost` or `secondary`.
 - Mark what is chosen in the same Cobalt: a ticked box, the selected tab. Don't add a second accent.
-- Ask for a role, never a shade: `bg-primary`, `text-muted-foreground`, `border-border`, `bg-card`. Never a palette class such as `bg-cobalt-600` in components.
+- Ask for a role, never a shade: `bg-primary`, `text-muted-foreground`, `border-border`, `bg-card`. Never a palette class such as `bg-cobalt-600` in components. The initials of a person are the one exception: they may have a family color, such as `bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300`.
 - Keep red for loss: `destructive` only for actions that delete or lose something.
 - Never say it with color alone: pair status color with an icon or a word.
 
@@ -110,7 +110,7 @@ To update a component, add it again. `--dry-run` names the files that would chan
 
 - Give every motion a job, and move less what happens more. Whatever a shortcut opens or folds is instant.
 - Stay under 300 ms, start fast and land softly. Animate `transform` and `opacity` with CSS transitions, not width, height or keyframes.
-- For a short list whose rows come and go, and for a form in steps, add `@cc/motion` and spread `useRowMotion()` or `useStepMotion(step)` on `motion` elements. Everything else moves with CSS.
+- For a short list whose rows come and go, and for a form that swaps its steps in one place, such as in a dialog, add `@cc/motion` and spread `useRowMotion()` or `useStepMotion(step)` on `motion` elements. Everything else moves with CSS, also a stepper whose steps open below each other.
 - Never make people wait for motion, and never let it be the only sign. Under reduced motion, slides and growth become fades.
 
 ### Accessibility
