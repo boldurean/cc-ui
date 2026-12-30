@@ -139,8 +139,38 @@ People who get dizzy or distracted by motion turn it down in their system settin
 />
 
 <Part title="For developers">
-  How to write a move of your own, and how to add the motion of the list and the steps.
+  How to add the motion of the list and the steps, and how to write a move of your own.
 </Part>
+
+## Installation
+
+The command adds one file, `lib/motion.ts`, with two hooks. It brings the package Motion, 56 KB when it is packed. So it is not part of `@cc/ui`, and only apps that use it carry the weight.
+
+<Install item="motion" dependencies={['motion']} />
+
+## Usage
+
+There is nothing new to draw. Your list and your form stay what they are, and the hooks return the props that move them. Both follow reduced motion on their own.
+
+### A list
+
+Render each row as a `motion.li` and spread the row motion on it. Give it a `key` that belongs to its content, never its place in the list. The key tells which row is gone.
+
+<Snippet name="motion-list" title="order-lines.tsx" highlight={[5, 9, 11]} />
+
+A part of ours glides too when you pass the row to its `render`, as the files of a [file upload](/docs/file-upload) do here. When the row is a component of your own, let it take a `ref` and pass it on.
+
+<Example name="motion-2" />
+
+### A form in steps
+
+`useStepMotion` takes the number of the step. A higher one comes from the right, a lower one from the left. It returns the props for four elements, from the outside in. Leave 24 px of padding at both sides, as a dialog has, so a step that slides is not cut off.
+
+<Snippet name="motion-steps" title="order-step.tsx" highlight={[6, 9, 10, 11, 12]} />
+
+A step that left is gone with everything in it, so hold the answers next to the steps.
+
+<Example name="motion-4" />
 
 ## A move of your own
 
@@ -174,36 +204,6 @@ People who get dizzy or distracted by motion turn it down in their system settin
     },
   ]}
 />
-
-## Installation
-
-The command adds one file, `lib/motion.ts`, with two hooks. It brings the package Motion, 56 KB when it is packed. So it is not part of `@cc/ui`, and only apps that use it carry the weight.
-
-<Install item="motion" dependencies={['motion']} />
-
-## Usage
-
-There is nothing new to draw. Your list and your form stay what they are, and the hooks return the props that move them. Both follow reduced motion on their own.
-
-### A list
-
-Render each row as a `motion.li` and spread the row motion on it. Give it a `key` that belongs to its content, never its place in the list. The key tells which row is gone.
-
-<Snippet name="motion-list" title="order-lines.tsx" highlight={[5, 9, 11]} />
-
-A part of ours glides too when you pass the row to its `render`, as the files of a [file upload](/docs/file-upload) do here. When the row is a component of your own, let it take a `ref` and pass it on.
-
-<Example name="motion-2" />
-
-### A form in steps
-
-`useStepMotion` takes the number of the step. A higher one comes from the right, a lower one from the left. It returns the props for four elements, from the outside in. Leave 24 px of padding at both sides, as a dialog has, so a step that slides is not cut off.
-
-<Snippet name="motion-steps" title="order-step.tsx" highlight={[6, 9, 10, 11, 12]} />
-
-A step that left is gone with everything in it, so hold the answers next to the steps.
-
-<Example name="motion-4" />
 
 ## Resources
 
