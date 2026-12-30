@@ -1,18 +1,16 @@
 ---
 title: Image viewer
-description: An image viewer shows a picture large over the page, with a way to the next one and a closer look.
+description: An image viewer lets a small picture grow to its full size, and puts it back where it was.
 ---
 
 <Example name="image-viewer-1" />
 
-People meet it where a small picture is not enough: the photo of a broken disk, a label, a screenshot in a ticket. A press on the small one opens it large. An image viewer is made of four parts.
+People meet it where a small picture is not enough: the photo of a broken disk, a label, a screenshot in a ticket. They press the picture, and it grows out of its place to the middle of the screen. A second press puts it back. There are two kinds.
 
-- **Small picture.** The thing people press. A photo, a row in a list or a button.
-- **Header.** The name of the picture, and a short note such as who took it.
-- **Stage.** The picture, as large as the window allows. People zoom in and move it around.
-- **Footer.** The arrows, the count, the zoom, and one thing to do.
+- **One picture.** `ImageZoom` takes the place of any `img`, with the same props. Nothing is on the screen but the picture.
+- **Several pictures.** `ImageViewer` holds a set, such as all photos of a ticket. A quiet bar has the arrows, the zoom, and one thing to do.
 
-It is our [dialog](/docs/dialog) with a picture in it, so it opens and closes the same way.
+<Example name="image-viewer-22" />
 
 ## Best practices
 
@@ -26,11 +24,11 @@ It is our [dialog](/docs/dialog) with a picture in it, so it opens and closes th
 
 <Example name="image-viewer-3" />
 
-**Load a small file for the small picture.** The large one comes only when people open it, and the viewer gets its neighbors ready.
+**Load small files for many small pictures.** With fifty photos on a page, give the `img` in each trigger a small file, and the list the large ones. A large one comes only when people open it, and the viewer gets its neighbors ready.
 
 ## Content
 
-**Name the picture by what it shows.** Disk 7, amber light says more than IMG 2041. The name is the title of the window and the name of the saved file.
+**Name the picture by what it shows.** Disk 7, amber light says more than IMG 2041. The name stands above the picture, and the saved file has it too.
 
 **Keep the note to one fact.** The size, the time or the person. More belongs under the picture, as in Words under the photo.
 
@@ -38,11 +36,15 @@ It is our [dialog](/docs/dialog) with a picture in it, so it opens and closes th
 
 ## Behavior
 
-**The window keeps its size.** Wide or tall, every picture lies on the same stage. So the arrows never move away from the pointer.
+**It grows out of the place people pressed.** So nobody asks where it came from. It goes back the same way. After people turned to another picture, it goes to the place of that one.
+
+**A press puts it back.** On the picture or beside it, and Escape does the same. People can change their mind halfway, and it turns around where it is.
+
+**Pull it away.** The picture follows the finger or the mouse, and the page shines through. Let go near, and it comes back to the middle. Let go far away or with a flick, and it goes home.
 
 **Every way to turn works.** The arrows, the arrow keys, and on a phone a swipe. At the first and the last picture the arrow is off, and nothing starts over.
 
-**Zoom goes where people point.** A double press or a pinch grows the picture around that spot. People then drag it, and it never leaves the stage. The next picture starts whole again.
+**Zoom goes where people point.** Two fingers, or the wheel with ⌘ or Ctrl, grow the picture around that spot. The buttons and the keys grow it from the middle. People then drag it, and the next picture starts whole again.
 
 **A single picture has no arrows and no count.**
 
@@ -69,31 +71,37 @@ It is our [dialog](/docs/dialog) with a picture in it, so it opens and closes th
   columns={['Part', 'Value']}
   rows={[
     {
-      name: 'Window',
-      description:
-        '28 px of space above and below, up to 896 px tall, and 1.4 times as wide. Below 640 px it takes the full width and leaves 48 px on top.',
+      name: 'Ground',
+      description: 'Nearly black in both themes, so the picture is the brightest thing.',
     },
-    { name: 'Header', description: '52 px, on a phone 56 px. The name is 16 px semibold.' },
-    { name: 'Footer', description: 'The gray frame of the dialog, 8 px around the buttons.' },
+    {
+      name: 'Picture',
+      description:
+        'As large as the window allows, with 24 px of air, on a phone 12 px. Its corners are 10 px.',
+    },
+    {
+      name: 'Bar',
+      description: 'Radius 14 px, 4 px around its buttons, 16 px above the lower edge.',
+    },
     {
       name: 'Zoom',
       description:
-        '100, 150, 200, 250, 300, 400 and 600%. A double press goes to 250% and back. The buttons are gone below 640 px, where people pinch.',
+        '100, 150, 200, 250, 300, 400 and 600%. The buttons are gone below 640 px, where people use two fingers.',
     },
     {
-      name: 'Swipe',
-      description: '72 px to one side, or a quick one of 24 px.',
+      name: 'Swipe and pull',
+      description: '72 px, or a quick one of 24 px.',
     },
     {
       name: 'Motion',
       description:
-        'The buttons and a double press zoom in 200 ms. Keys, a wheel and fingers move the picture at once. With reduced motion nothing glides.',
+        'Out of its place in 350 ms, and back in 300 ms. The buttons zoom in 200 ms. Keys, a wheel and fingers move the picture at once. With reduced motion it fades in and out where it is.',
     },
   ]}
 />
 
 <Part title="For developers">
-  How to install the image viewer, put your own buttons into it, and every prop it takes.
+  How to let one picture grow, how to show a set, and every prop the parts take.
 </Part>
 
 ## Installation
@@ -102,9 +110,19 @@ It is our [dialog](/docs/dialog) with a picture in it, so it opens and closes th
 
 ## Usage
 
+### One picture
+
+Write `ImageZoom` where you would write `img`. It takes the same props and puts the same single `img` on the page, so nothing around it moves. Opened, the picture has its own size, or as much of it as the screen holds.
+
+<Snippet name="image-viewer-zoom" title="ticket-photo.tsx" highlight={[4]} />
+
+### Several pictures
+
 Give it the list of pictures, and each trigger the `src` it opens. The `src` is also the name of a picture in the list, so it has to be there only once.
 
 <Snippet name="image-viewer-usage" title="ticket-photos.tsx" highlight={[13, 15, 19]} />
+
+The picture grows out of the `img` inside the trigger that has its `src`. A trigger without an `img`, such as a button, lets it fade in.
 
 With nothing inside, the popup brings its own header, stage and footer. Put the parts in yourself to change them. `useImageViewer` tells your own parts which picture is open.
 
@@ -115,7 +133,7 @@ With nothing inside, the popup brings its own header, stage and footer. Put the 
 <Anatomy
   root={{
     tag: 'div',
-    slot: 'dialog-popup',
+    slot: 'image-viewer-popup',
     children: [
       {
         tag: 'div',
@@ -134,9 +152,10 @@ With nothing inside, the popup brings its own header, stage and footer. Put the 
           { tag: 'div', slot: 'image-viewer-message' },
         ],
       },
+      { tag: 'div', slot: 'image-viewer-extra', note: 'your own parts' },
       {
         tag: 'div',
-        slot: 'dialog-footer',
+        slot: 'image-viewer-footer',
         children: [
           { tag: 'div', slot: 'image-viewer-arrows' },
           { tag: 'p', slot: 'image-viewer-place' },
@@ -150,6 +169,28 @@ With nothing inside, the popup brings its own header, stage and footer. Put the 
 
 ## API reference
 
+### ImageZoom
+
+One picture. It is an `img`, and takes every prop of one: `width`, `loading`, `style`, `ref` and all the others.
+
+<PropsTable
+  rows={[
+    { name: 'src', type: 'string', description: 'The picture, on the page and opened.' },
+    {
+      name: 'alt',
+      type: 'string',
+      description:
+        'What the picture shows. People press it, so it needs a name, and the alt is that name.',
+    },
+    {
+      name: 'srcSet',
+      type: 'string',
+      description:
+        'The same picture in several sizes, as on any img. Opened, the browser takes the one that fits the screen. The source tags of a picture around it count too.',
+    },
+  ]}
+/>
+
 ### ImageViewer
 
 It takes the props of [Dialog](/docs/dialog) too, such as `open` and `onOpenChange`.
@@ -159,7 +200,8 @@ It takes the props of [Dialog](/docs/dialog) too, such as `open` and `onOpenChan
     {
       name: 'images',
       type: 'ImageViewerImage[]',
-      description: 'The pictures in their order. Each has src, name, and if you like alt and note.',
+      description:
+        'The pictures in their order. Each has src and name, and if you like alt, note and srcSet.',
     },
     {
       name: 'value',
@@ -201,7 +243,11 @@ It takes every prop of `DialogTrigger`, `render` among them.
 
 ### ImageViewerPopup
 
-The window. It takes the props of `DialogPopup`. Its children take the place of the header, the stage and the footer.
+The dark ground with everything on it. It takes the props of the Base UI `Dialog.Popup`, and `showCloseButton`, `closeProps`, `backdropProps` and `portalProps` as our dialog does. Its children take the place of the header, the stage and the footer.
+
+### ImageViewerExtra
+
+For your own parts around the picture: words below it, a list beside it, a notice above it. It comes and goes with the buttons.
 
 ### ImageViewerHeader
 
@@ -209,7 +255,7 @@ The name and the note. Its children take their place.
 
 ### ImageViewerStage
 
-The ground the picture lies on, with the wheel, the fingers and the double press. Its children take the place of `ImageViewerPicture`.
+The room of the picture. It listens to the press, the pull, the fingers and the wheel. Its children take the place of `ImageViewerPicture`.
 
 **Data attributes**
 
@@ -242,7 +288,7 @@ A few words in place of the picture.
 
 ### ImageViewerFooter
 
-The bar with the buttons. It takes the props of `DialogFooter`. Its children take the place of the four parts below.
+The bar with the buttons. Its children take the place of the four parts below.
 
 - `ImageViewerArrows`: both arrows. Nothing when there is only one picture.
 - `ImageViewerPlace`: 2 of 4. Its children take the place of the count, and screen readers hear them when they change.
@@ -285,6 +331,13 @@ For your own parts inside `ImageViewer`.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '30 December 2026',
+      description:
+        'New: ImageZoom, one picture that grows out of its place. ImageViewer works the same way now. The window and its frame are gone, and a press or a pull puts the picture back where it was. Two quick presses no longer open it zoomed in. Around the picture, use ImageViewerExtra for your own parts. The prop viewportProps is gone.',
+      pr: 109,
+      notify: true,
+    },
     {
       name: '28 December 2026',
       description:

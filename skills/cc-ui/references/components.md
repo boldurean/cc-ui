@@ -285,11 +285,11 @@ A heatmap shows a table of numbers as colors, so the high ones stand out.
 
 ## Image viewer
 
-An image viewer shows a picture large over the page, with a way to the next one and a closer look.
+An image viewer lets a small picture grow to its full size, and puts it back where it was.
 
 - Docs: https://cc-ui.dev/docs/image-viewer.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/image-viewer.json`
-- Import: `import { imageViewerWords, useImageViewer, ImageViewer, ImageViewerTrigger, ImageViewerPopup, ImageViewerHeader, ImageViewerNote, ImageViewerStage, ImageViewerPicture, ImageViewerMap, ImageViewerMessage, ImageViewerFooter, ImageViewerArrows, ImageViewerPlace, ImageViewerZoom, ImageViewerDownload } from '@/components/ui/image-viewer'`
+- Import: `import { imageViewerWords, useImageViewer, ImageViewer, ImageViewerTrigger, ImageViewerPopup, ImageViewerExtra, ImageViewerHeader, ImageViewerNote, ImageViewerStage, ImageViewerPicture, ImageViewerMap, ImageViewerMessage, ImageViewerFooter, ImageViewerArrows, ImageViewerPlace, ImageViewerZoom, ImageViewerDownload, ImageZoom } from '@/components/ui/image-viewer'`
 
 ## Input
 

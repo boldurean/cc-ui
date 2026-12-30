@@ -5,6 +5,7 @@ import { type MouseEvent, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
   ImageViewer,
+  ImageViewerExtra,
   ImageViewerFooter,
   ImageViewerHeader,
   ImageViewerPicture,
@@ -38,17 +39,19 @@ const Dot = ({ children }: { children: number }) => (
 );
 
 const MarkList = ({ marks }: { marks: Mark[] }) => (
-  <ol className="flex w-60 flex-col gap-4 overflow-y-auto p-5 max-sm:hidden">
-    {marks.map(({ id, title, note }) => (
-      <li className="flex gap-2.5" key={id}>
-        <Dot>{id}</Dot>
-        <span className="text-sm leading-5">
-          <span className="block font-medium">{title}</span>
-          <span className="block text-muted-foreground text-xs">{note}</span>
-        </span>
-      </li>
-    ))}
-  </ol>
+  <ImageViewerExtra className="w-60 overflow-y-auto px-5 max-sm:hidden">
+    <ol className="flex flex-col gap-4">
+      {marks.map(({ id, title, note }) => (
+        <li className="flex gap-2.5" key={id}>
+          <Dot>{id}</Dot>
+          <span className="text-sm leading-5">
+            <span className="block font-medium">{title}</span>
+            <span className="block text-muted-foreground text-xs">{note}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </ImageViewerExtra>
 );
 
 export function ImageViewer14() {

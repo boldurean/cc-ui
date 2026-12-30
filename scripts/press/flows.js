@@ -1,5 +1,13 @@
 import { setTimeout as wait } from 'node:timers/promises';
 
+const pull = async (page, grip, by) => {
+  await grip.hover();
+  const { height, width, x, y } = await grip.boundingBox();
+  await page.mouse.down();
+  await page.mouse.move(x + width / 2 + by, y + height / 2, { steps: 8 });
+  await page.mouse.up();
+};
+
 const pdf = { name: 'plan.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') };
 const zip = { name: 'logs.zip', mimeType: 'application/zip', buffer: Buffer.from('zip') };
 
@@ -84,7 +92,25 @@ const windows = {
         .then(() => shows(words('Disk 7, amber light.jpg'))),
     'the arrow key turns to the next one': () =>
       keys('ArrowRight').then(() => shows(words('Serial number.jpg'))),
-    'Escape closes it': () => keys('Escape').then(() => goes(dialog('Serial number.jpg'))),
+    'Escape puts it back': () => keys('Escape').then(() => goes(dialog('Serial number.jpg'))),
+    'a second press puts it back too, and never zooms in': () =>
+      page
+        .locator('[data-slot=image-viewer-trigger]')
+        .first()
+        .click()
+        .then(() => page.waitForTimeout(150))
+        .then(() => page.mouse.down({ clickCount: 2 }))
+        .then(() => page.mouse.up({ clickCount: 2 }))
+        .then(() => goes(page.locator('[data-image-viewer]'))),
+    'pulled far enough, it goes home': () =>
+      page
+        .locator('[data-slot=image-viewer-trigger]')
+        .first()
+        .click()
+        .then(() => shows(words('Rack A4, front.jpg')))
+        .then(() => page.waitForTimeout(500))
+        .then(() => pull(page, page.locator('[data-slot=image-viewer-picture]'), 160))
+        .then(() => goes(page.locator('[data-image-viewer]'))),
   }),
 };
 
@@ -616,14 +642,6 @@ const forms = {
 };
 
 const slowly = (route) => wait(800).then(() => route.continue());
-
-const pull = async (page, grip, by) => {
-  await grip.hover();
-  const { height, width, x, y } = await grip.boundingBox();
-  await page.mouse.down();
-  await page.mouse.move(x + width / 2 + by, y + height / 2, { steps: 8 });
-  await page.mouse.up();
-};
 
 const thereAndBack =
   (spot) =>

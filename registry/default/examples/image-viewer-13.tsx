@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import {
   ImageViewer,
+  ImageViewerExtra,
   ImageViewerFooter,
   ImageViewerHeader,
   ImageViewerPopup,
@@ -33,14 +34,14 @@ const words: Record<string, string> = {
 const PhotoWords = () => {
   const { image } = useImageViewer();
   return (
-    <p className="flex min-h-13 shrink-0 items-center gap-2.5 px-4 py-2.5 text-sm">
+    <ImageViewerExtra className="mx-auto flex items-center gap-2.5 px-4 pt-3 text-sm">
       <Avatar className="[--avatar-size:--spacing(6)]">
         <AvatarFallback className="bg-jade-500/12 text-[.625rem] text-jade-700 dark:bg-jade-400/16 dark:text-jade-300">
           TC
         </AvatarFallback>
       </Avatar>
-      {words[image?.src ?? ''] ?? 'Everything is tied up here. No loose cables.'}
-    </p>
+      <p>{words[image?.src ?? ''] ?? 'Everything is tied up here. No loose cables.'}</p>
+    </ImageViewerExtra>
   );
 };
 
