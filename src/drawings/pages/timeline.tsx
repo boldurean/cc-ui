@@ -1,115 +1,99 @@
-import { makeDrawing, shown } from '@/drawings/kit';
-import { Label, Quiet } from '@/drawings/ui';
+import { around, beat, circle, mix, path, soft, type Spot } from '@/drawings/geometry';
+import { Dot, Ink, Joint, Label, makePlan, Solid, Tint } from '@/drawings/plan';
 
-const loop = 8;
-const moved = 3;
-const end = 7.4;
-const row = 46;
-const top = 12;
-const y = (index: number) => top + index * row;
-
-const steps = [
-  ['Ordered', '5 December'],
-  ['Packed', 'Yesterday'],
-  ['On its way', 'Today'],
-  ['Arrives', 'Thursday'],
+const events = [
+  { name: 'Ordered', when: '5 December' },
+  { name: 'Packed', when: 'Yesterday' },
+  { name: 'On its way', when: 'Today' },
+  { name: 'Arrives', when: 'Thursday' },
 ];
+const pitch = 45;
+const heightOf = (place: number) => 98 + place * pitch;
 
-const Done = ({ index }: { index: number }) => (
+const clock: Spot & { r: number } = { x: 134, y: 40, r: 30 };
+const drum = pitch / (2 * Math.PI);
+const line = clock.x + drum;
+const names = line + 32;
+const edge = 384;
+
+const leaves = [0.9, 2.5, 4.1];
+const takes = 1;
+const wound = { at: 6.1, takes: 1.1 };
+const loop = 7.6;
+
+const turnsAt = (time: number) => leaves.reduce((sum, at) => sum + beat(time, at, takes), 0);
+
+const ticks = Array.from({ length: 12 }, (_, hour) => (hour / 6) * Math.PI)
+  .map((heading) =>
+    path([around(clock, clock.r - 6, heading), around(clock, clock.r - 3, heading)])
+  )
+  .join('');
+
+const Clock = ({ turns }: { turns: number }) => (
   <>
-    <circle className="fill-primary" cx="10" cy={y(index)} r="4" />
-    <path
-      className="stroke-primary/40"
-      d={`M10 ${y(index) + 14}v18`}
-      strokeLinecap="round"
-      strokeWidth="1.5"
-    />
+    <Solid d={circle(clock.x, clock.y, clock.r)} />
+    <Ink as="detail" d={ticks} />
+    <Solid d={circle(clock.x, clock.y, drum)} />
+    <Ink d={path([clock, around(clock, clock.r - 9, (2 * turns - 0.5) * Math.PI)])} />
+    <Dot {...clock} r={2} />
   </>
 );
 
-const Current = ({ index }: { index: number }) => (
-  <>
-    <circle
-      className="fill-background stroke-primary"
-      cx="10"
-      cy={y(index)}
-      r="4.5"
-      strokeWidth="3"
-    />
-    <path
-      className="stroke-foreground/14"
-      d={`M10 ${y(index) + 14}v18`}
-      strokeLinecap="round"
-      strokeWidth="1.5"
-    />
-  </>
-);
-
-const Next = ({ index, last = false }: { index: number; last?: boolean }) => (
-  <>
-    <circle
-      className="fill-background stroke-foreground/28"
-      cx="10"
-      cy={y(index)}
-      r="4.25"
-      strokeWidth="1.5"
-    />
-    {!last && (
-      <path
-        className="stroke-foreground/14"
-        d={`M10 ${y(index) + 14}v18`}
-        strokeLinecap="round"
-        strokeWidth="1.5"
-      />
-    )}
-  </>
-);
-
-type WordsProps = { index: number; look?: 'plain' | 'strong' | 'quiet' };
-
-const Line = ({ index, look = 'plain' }: WordsProps) => {
-  const [title, time] = steps[index] ?? [];
-  const Title = look === 'quiet' ? Quiet : Label;
+const Weight = ({ y }: { y: number }) => {
+  const body = `M${line - 7} ${y - 11}h14l4 25h-22z`;
   return (
     <>
-      <Title className={look === 'strong' ? 'font-semibold' : undefined} x={36} y={y(index)}>
-        {title}
-      </Title>
-      <Quiet anchor="end" size={13} x={300} y={y(index)}>
-        {time}
-      </Quiet>
+      <Solid d={body} />
+      <Tint d={body} opacity={2.4} />
+      <Joint x={line} y={y - 14} r={3} />
     </>
   );
 };
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'timeline',
-  loop,
-  width: 300,
-  height: top + row * 3 + 12,
-  scale: 1.3,
-  tracks: {
-    before: shown(loop, 0, moved),
-    after: shown(loop, moved, end),
-  },
-  part: (
+type RowProps = (typeof events)[number] & { index: number; place: number };
+
+const Row = ({ name, when, index, place }: RowProps) => {
+  const spot = { x: line, y: heightOf(index) };
+  const reached = mix(0.6, 1, soft(place, index - 0.4, index));
+  return (
     <>
-      <Done index={0} />
-      <Line index={0} />
-      <g className="timeline-before">
-        <Current index={1} />
-        <Line index={1} look="strong" />
-        <Next index={2} />
-        <Line index={2} look="quiet" />
-      </g>
-      <g className="timeline-after">
-        <Done index={1} />
-        <Line index={1} />
-        <Current index={2} />
-        <Line index={2} look="strong" />
-      </g>
-      <Next index={3} last />
-      <Line index={3} look="quiet" />
+      {place > index ? (
+        <Dot {...spot} r={4 * soft(place - index, 0.4, 0.7)} />
+      ) : (
+        <Joint {...spot} r={4} />
+      )}
+      <Label anchor="start" x={names} y={spot.y} opacity={reached}>
+        {name}
+      </Label>
+      <Label anchor="end" x={edge} y={spot.y} opacity={0.7 * reached}>
+        {when}
+      </Label>
     </>
-  ),
+  );
+};
+
+export const { Hero, Compact } = makePlan({
+  loop,
+  still: 3.8,
+  compact: { x: 98, y: 4, width: 292, height: 248 },
+  draw: (time) => {
+    const turns = turnsAt(time);
+    const place = turns * (1 - beat(time, wound.at, wound.takes));
+    const y = heightOf(place);
+
+    return (
+      <>
+        <Label anchor="start" x={names} y={clock.y}>
+          PO-48213
+        </Label>
+        <Clock turns={turns} />
+        <Ink as="hidden" d={`M${line} ${heightOf(events.length - 1)}V${y}`} />
+        <Ink d={`M${line} ${clock.y}V${y}`} />
+        {events.map((event, index) => (
+          <Row key={event.name} {...event} index={index} place={place} />
+        ))}
+        <Weight y={y} />
+      </>
+    );
+  },
 });
