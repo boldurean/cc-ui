@@ -83,7 +83,7 @@ export function Sparkline5() {
         />
       </CardPanel>
       <CardFooter className="px-5 pb-3 text-muted-foreground text-sm">
-        {weekAgo} on Tuesday last week
+        Better than last Tuesday, when it was {weekAgo}
       </CardFooter>
     </Card>
   );

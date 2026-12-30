@@ -50,7 +50,7 @@ export const CommandGrouped = () => (
               <CommandGroupLabel>{group.value}</CommandGroupLabel>
               <CommandCollection>
                 {(item: Item) => (
-                  <CommandItem key={item.value} value={item.value}>
+                  <CommandItem key={item.value} value={item}>
                     {item.label}
                   </CommandItem>
                 )}

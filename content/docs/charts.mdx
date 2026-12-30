@@ -243,6 +243,13 @@ What answers to people stands after the function: `tooltip`, `focus`, `focusRing
 
 Keep the definition outside of the component when the data never changes. When it does, build it inside. The React Compiler, or `useMemo`, keeps it from being built twice.
 
+Let the scales and the shades follow the data too. The examples here have fixed numbers, and a fixed top cuts off the first week that goes over it. Take the highest number, and let `nice()` round it up:
+
+```tsx title="tickets-chart.tsx"
+const most = Math.max(...weeks.map(({ tickets }) => tickets));
+const y = scaleLinear().domain([0, most]).nice();
+```
+
 ### Add motion
 
 One line in the definition is enough. It costs no extra package, and works for bars, lines, dots, boxes and rings:
@@ -329,6 +336,8 @@ To write the numbers above the charts, read the cursor with `useSyncExternalStor
 ### Your own tooltip
 
 `renderTooltipBody` takes any JSX, so a tooltip can hold our components, such as a [badge](/docs/badge) or an [avatar](/docs/avatar).
+
+A tooltip stays inside of its chart, and a chart lower than about 70 px has no room for it. Give it `portal` from `@tanstack/charts/tooltip/portal`, as in `tooltip: { use: tooltip, portal, items }`. Then it may leave the chart, and no frame cuts it off.
 
 ## API reference
 
@@ -425,6 +434,8 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+{ name: '30 December 2026', description: 'New: scales that follow the data, and a tooltip that may leave a low chart.', pr: 106, },
+
     {
       name: '23 December 2026',
       description:
@@ -439,5 +450,6 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
       notify: true,
       pr: 90,
     },
-  ]}
+
+]}
 />

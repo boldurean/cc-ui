@@ -86,10 +86,12 @@ export function BarChart15() {
       <Frame className="w-full">
         <FrameHeader className="h-12 flex-row items-center justify-between gap-4 px-4 py-0">
           <FrameTitle>Devices by site</FrameTitle>
-          <TabsList>
-            <TabsTab value="chart">Chart</TabsTab>
-            <TabsTab value="table">Table</TabsTab>
-          </TabsList>
+          <div className="shrink-0">
+            <TabsList>
+              <TabsTab value="chart">Chart</TabsTab>
+              <TabsTab value="table">Table</TabsTab>
+            </TabsList>
+          </div>
         </FrameHeader>
         <FramePanel className="min-h-73 p-4">
           <TabsPanel value="chart">

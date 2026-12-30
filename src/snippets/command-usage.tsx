@@ -29,7 +29,7 @@ export const GoTo = () => (
           <CommandEmpty>No pages found.</CommandEmpty>
           <CommandList>
             {(page: Page) => (
-              <CommandItem key={page.value} value={page.value}>
+              <CommandItem key={page.value} value={page}>
                 {page.label}
               </CommandItem>
             )}

@@ -19,17 +19,17 @@ const week = {
   Thu: [3, 10, 17, 20, 14, 9, 13, 15, 11, 7, 4, 1],
   Fri: [2, 8, 15, 14, 11, 6, 7, 9, 6, 3, 1, 0],
 };
-const steps = [4, 10, 16, 22, 100];
-const levels = steps.map((_, level) => `${level}`);
+const busiest = Math.max(...Object.values(week).flat());
 const shades = [6, 26, 48, 72, 100].map(
   (part) => `color-mix(in oklab, var(--chart-petrol) ${part}%, var(--background))`
 );
+const levels = shades.map((_, level) => `${level}`);
 const slots = Object.entries(week).flatMap(([day, counts]) =>
   counts.map((tickets, index) => ({
     day,
     tickets,
     hour: hours.at(index) ?? 0,
-    level: `${steps.findIndex((top) => tickets < top)}`,
+    level: `${Math.ceil((tickets / busiest) * 4)}`,
   }))
 );
 
