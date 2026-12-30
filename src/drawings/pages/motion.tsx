@@ -1,74 +1,90 @@
-import { ListFilterIcon } from 'lucide-react';
-import { makeDrawing, Note, pressed, shown, type Stop } from '@/drawings/kit';
-import { Box, Btn, Check, Icon, Label, Tap, Text } from '@/drawings/ui';
+import { around, beat, part, rod, soft, type Spot } from '@/drawings/geometry';
+import { Plate } from '@/drawings/parts';
+import { Clip, Dot, Ink, Joint, Label, makePlan } from '@/drawings/plan';
 
-const loop = 6.4;
-const origin = '46px 36px';
-const grown: Stop[] = [
-  [0, 'transform:scale(1);opacity:1'],
-  [2.6, 'transform:scale(1);opacity:1'],
-  [3, 'transform:scale(.2);opacity:0'],
-  [4.4, 'transform:scale(.2);opacity:0'],
-  [5.2, 'transform:scale(1);opacity:1'],
-  [loop, 'transform:scale(1);opacity:1'],
-];
-const options = ['Shipped', 'Packed', 'Ordered'];
+const floor = 222;
+const reach = 184;
+const hub: Spot = { x: 212, y: floor };
+const toast = { after: 14, w: 92, h: 34, r: 9 };
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'motion',
-  loop,
-  width: 220,
-  height: 168,
-  scale: 1.3,
-  tracks: {
-    panel: grown,
-    trace: shown(loop, 2.7, 5),
-    tap: pressed(loop, 2.6, 4.4),
-  },
-  part: (
+const [starts, takes] = [0.7, 2];
+const returns = 4.4;
+
+const softly = (share: number) => Math.sin((share * Math.PI) / 2);
+const evenly = (share: number) => share;
+const heightOf = (rises: typeof softly, share: number) => floor - reach * rises(share);
+
+const near = { name: 'Lands softly', scale: 236, rises: softly };
+const far = { name: 'Even speed', scale: 356, rises: evenly };
+
+const tipAt = (share: number, longer = 0) =>
+  around(hub, reach + longer, Math.PI + (share * Math.PI) / 2);
+
+const dial = `M${hub.x - reach} ${floor}A${reach} ${reach} 0 0 1 ${hub.x} ${floor - reach}`;
+const marks = Array.from({ length: 9 }, (_, index) => index / 8).map((share) => {
+  const [on, off] = [tipAt(share), tipAt(share, 7)];
+  return {
+    share,
+    tick: `M${on.x} ${on.y}L${off.x} ${off.y}`,
+    guide: `M${on.x} ${on.y}H${near.scale}`,
+    stops: [near, far].map(({ scale, rises }) => `M${scale} ${heightOf(rises, share)}h8`).join(''),
+  };
+});
+
+const Marks = ({ share, opacity }: { share: number; opacity: number }) =>
+  marks.map((mark) => (
+    <g key={mark.share} opacity={opacity * soft(share, mark.share - 0.02, mark.share + 0.03)}>
+      <Ink as="guide" d={mark.guide} opacity={1.6} />
+      <Ink as="detail" d={mark.stops} />
+    </g>
+  ));
+
+type WayProps = typeof near & { share: number; above: string };
+
+const Way = ({ name, scale, rises, share, above }: WayProps) => {
+  const { after, ...size } = toast;
+  return (
     <>
-      <Box x={0} y={0} w={92} h={32} look="field" />
-      <Icon of={ListFilterIcon} x={20} y={16} className="text-foreground" />
-      <Label x={36} y={16}>
-        Filter
+      <Ink as="detail" d={`M${scale} ${floor}V${floor - reach - 8}`} />
+      <g clipPath={`url(#${above})`}>
+        <Plate
+          at={{ x: scale + after, y: heightOf(rises, share), ...size }}
+          name="Order sent"
+          tint={2}
+        />
+      </g>
+      <Label quiet x={scale + after + size.w / 2} y={floor + 18}>
+        {name}
       </Label>
-      <g className="motion-panel" style={{ transformOrigin: origin }}>
-        <Box x={0} y={38} w={220} h={130} look="popup" r={12} />
-        {options.map((option, index) => (
-          <g key={option}>
-            <Check x={16} y={54 + index * 26} state={index === 0 ? 'on' : 'off'} />
-            <Text x={42} y={62 + index * 26}>
-              {option}
-            </Text>
-          </g>
-        ))}
-        <Btn x={138} y={126} w={68} look="main">
-          Apply
-        </Btn>
-      </g>
-      <Tap x={46} y={16} className="motion-tap" />
     </>
-  ),
-  notes: ({ x, y, scale }) => (
-    <>
-      <Note x={x(0) - 14} y={y(38)} anchor="end">
-        Grows from here
-      </Note>
-      <path d={`M${x(0) - 10} ${y(38)}H${x(44)}`} className="stroke-draw-faint" />
-      <g className="motion-trace">
-        {[0.4, 0.7].map((share) => (
-          <rect
-            key={share}
-            x={x(46 - 46 * share)}
-            y={y(36 + 2 * share)}
-            width={220 * share * scale}
-            height={130 * share * scale}
-            rx={12 * share * scale}
-            strokeDasharray="4 5"
-            className="stroke-draw-faint"
-          />
-        ))}
-      </g>
-    </>
-  ),
+  );
+};
+
+export const { Hero, Compact } = makePlan({
+  loop: 6.4,
+  still: 1.9,
+  compact: { x: 14, y: 24, width: 452, height: 208 },
+  draw: (time, id) => {
+    const share = part(time, starts, starts + takes) - beat(time, returns, 0.9);
+    const tip = tipAt(share);
+    const above = `${id}-above`;
+
+    return (
+      <>
+        <Clip d={`M0 0H480V${floor - 1}H0z`} id={above} />
+        <Ink as="detail" d={`M16 ${floor}H464${dial}${marks.map(({ tick }) => tick).join('')}`} />
+        <Marks opacity={1 - soft(time, returns, returns + 0.4)} share={share} />
+        <Way {...near} above={above} share={share} />
+        <Way {...far} above={above} share={share} />
+        <Ink as="detail" d={`M${tip.x} ${tip.y}H${near.scale + toast.after}`} />
+        <Ink d={rod(hub, tip)} />
+        <Joint {...hub} r={5} />
+        <Joint {...tip} r={5} />
+        <Dot {...tip} />
+        <Label quiet anchor="start" x={20} y={40}>
+          Equal steps in time
+        </Label>
+      </>
+    );
+  },
 });
