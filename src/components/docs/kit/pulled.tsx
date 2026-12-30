@@ -11,16 +11,21 @@ const withoutALook =
 
 const phone = 328;
 const wideScene = 672;
+const roomForWords = 56;
 
 export const Pulled = ({ children }: { children: ReactNode }) => {
-  const panel = useResizablePanel({ defaultSize: wideScene, minSize: phone });
+  const panel = useResizablePanel({
+    defaultSize: wideScene,
+    maxSize: wideScene,
+    minSize: phone,
+  });
 
   return (
     <ResizablePanelGroup className={withoutALook}>
       <ResizablePanel panel={panel}>{children}</ResizablePanel>
       <ResizableHandle aria-label="Width of the scene" panel={panel} />
-      <ResizablePanel className="justify-center ps-2" minSize={0}>
-        <p className="truncate text-xs text-muted-foreground @max-lg/resizable:hidden">
+      <ResizablePanel className="justify-center ps-2" minSize={roomForWords}>
+        <p className="text-balance text-xs text-muted-foreground @max-lg/resizable:hidden">
           Pull to change the width
         </p>
       </ResizablePanel>
