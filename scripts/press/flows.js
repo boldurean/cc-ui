@@ -564,6 +564,14 @@ const slowly = (route) => wait(800).then(() => route.continue());
 
 const title = (page, name) => page.getByRole('heading', { exact: true, level: 1, name });
 
+const pull = async (page, grip, by) => {
+  await grip.hover();
+  const { height, width, x, y } = await grip.boundingBox();
+  await page.mouse.down();
+  await page.mouse.move(x + width / 2 + by, y + height / 2, { steps: 8 });
+  await page.mouse.up();
+};
+
 const thereAndBack =
   (spot) =>
   ({ comesAlive, isInView, page, shows }) => ({
@@ -654,6 +662,30 @@ const site = {
   },
   '/docs/select': thereAndBack('#installation'),
   '/docs/scenes/form': thereAndBack('#one-step-of-three'),
+  '/docs/scenes/data-table': ({ page, shows }) => {
+    const scene = page.locator('#from-table-to-list');
+    const grip = scene.getByRole('separator', { name: 'Width of the scene' });
+    const staysTogether = () =>
+      page.waitForFunction(() => {
+        const part = (selector) => document.querySelector(`#from-table-to-list ${selector}`);
+        const table = part('[data-slot=frame]').getBoundingClientRect();
+        const handle = part('[data-slot=resizable-handle]').getBoundingClientRect();
+        const words = part('[data-slot=resizable-panel]:not([data-sized]) p');
+        const areWhole = words.clientWidth > 0 && words.scrollWidth <= words.clientWidth;
+        return Math.abs(handle.left - table.right) < 2 && areWhole;
+      });
+    return {
+      'pulled far to the right, the grip stays at the table and its words stay whole': () =>
+        scene
+          .scrollIntoViewIfNeeded()
+          .then(() => pull(page, grip, 260))
+          .then(staysTogether),
+      'they stay together in a smaller window': () =>
+        page.setViewportSize({ height: 800, width: 1024 }).then(staysTogether),
+      'pulled to the left, the table becomes a list': () =>
+        pull(page, grip, -260).then(() => shows(scene.getByText('Until March 2027'))),
+    };
+  },
   '/docs/scenes/menu': ({ button, goes, page, shows }) => {
     const groups = page.locator('section:has(h2)');
     return {
