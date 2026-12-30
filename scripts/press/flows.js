@@ -792,6 +792,36 @@ const site = {
           .then(() => scrollsOn(page)),
     };
   },
+  '/docs/button': ({ is, isInView, keys, page }) => {
+    const farDown = 5000;
+    const views = page.getByRole('navigation', { name: 'Guide and scenes' });
+    const view = (name) => views.getByRole('link', { name });
+    const pageIsAt = (place) =>
+      page.waitForFunction((wanted) => Math.round(scrollY) === wanted, place);
+    return {
+      'far down the page the way to the scenes is still in view': () =>
+        page
+          .evaluate((place) => window.scrollTo(0, place), farDown)
+          .then(() => pageIsAt(farDown))
+          .then(() => isInView('a[href="/docs/scenes/button"]')),
+      'the keyboard goes through the bar, and the page stays where it is': () =>
+        view('Guide')
+          .evaluate((link) => link.focus({ preventScroll: true }))
+          .then(() => keys('Tab', 'Tab', 'Shift+Tab', 'Shift+Tab'))
+          .then(() => page.waitForTimeout(300))
+          .then(() => pageIsAt(farDown)),
+      'Scenes leads to the start of the scenes': () =>
+        keys('Tab', 'Enter')
+          .then(() => page.waitForURL('**/docs/scenes/button'))
+          .then(() => is(view('Scenes'), ['aria-current', 'page']))
+          .then(() => pageIsAt(0)),
+      'Guide leads back': () =>
+        view('Guide')
+          .click()
+          .then(() => page.waitForURL('**/docs/button'))
+          .then(() => is(view('Guide'), ['aria-current', 'page'])),
+    };
+  },
   '/docs/select': thereAndBack('#installation'),
   '/docs/scenes/form': thereAndBack('#one-step-of-three'),
   '/docs/scenes/data-table': ({ page, shows }) => {
