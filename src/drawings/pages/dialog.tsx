@@ -1,88 +1,106 @@
-import { XIcon } from 'lucide-react';
-import { makeDrawing, pressed, shown } from '@/drawings/kit';
-import {
-  Backdrop,
-  Box,
-  Btn,
-  Framed,
-  Icon,
-  Label,
-  Quiet,
-  Ring,
-  Rule,
-  Tap,
-  Text,
-  Typed,
-  Window,
-} from '@/drawings/ui';
+import { areaOf, beat, type Box, box, mix, morph, slants, soft } from '@/drawings/geometry';
+import { Clip, Ink, Label, makePlan } from '@/drawings/plan';
 
-const loop = 7.4;
+const page: Box = { x: 36, y: 30, w: 296, h: 196, r: 12 };
+const trigger: Box = { x: 56, y: 48, w: 52, h: 20, r: 6 };
+const dialog: Box = { x: 92, y: 72, w: 184, h: 112, r: 12 };
+const cross: Box = { x: 246, y: 84, w: 16, h: 16, r: 5 };
+const field: Box = { x: 108, y: 112, w: 152, h: 22, r: 6 };
+const cancel: Box = { x: 160, y: 150, w: 46, h: 20, r: 6 };
+const save: Box = { x: 214, y: 150, w: 46, h: 20, r: 6 };
+const layers = { page: 382, backdrop: 412, dialog: 442, thick: 6 };
+const middle = { x: page.x + page.w / 2, y: 128 };
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'dialog',
-  loop,
-  width: 340,
-  height: 168,
-  scale: 1.3,
-  tracks: {
-    open: shown(loop, 0, 3.4),
-    before: shown(loop, 0, 1.4),
-    after: shown(loop, 1.4, 3.4),
-    old: shown(loop, 0, 3.4),
-    new: shown(loop, 3.4, 6.9),
-    tap: pressed(loop, 3.2),
-  },
-  part: (
-    <Window w={340} h={168}>
-      <Label x={20} y={26} size={16} className="font-semibold">
-        Orders
-      </Label>
-      <Rule d="M0 48.5h340M0 88.5h340M0 128.5h340" />
-      <Text x={20} y={68}>
-        PO-48213
-      </Text>
-      <Text x={110} y={68} className="dialog-old">
-        Laptops, floor 2
-      </Text>
-      <Text x={110} y={68} className="dialog-new">
-        Laptops, floor 3
-      </Text>
-      <Text x={20} y={108}>
-        PO-48212
-      </Text>
-      <Text x={110} y={108}>
-        Rack servers
-      </Text>
-      <g className="dialog-open">
-        <Backdrop w={340} h={168} />
-        <Framed x={30} y={6} w={280} h={150} sheet={98} />
-        <Label x={48} y={30} size={16} className="font-semibold">
-          Rename order
+const ringOf = ({ x, y, w, h, r }: Box): Box => ({
+  x: x - 4,
+  y: y - 4,
+  w: w + 8,
+  h: h + 8,
+  r: r + 4,
+});
+
+const visits = [
+  { at: 1.75, takes: 0.6, on: ringOf(field) },
+  { at: 3, takes: 0.4, on: ringOf(cancel) },
+  { at: 3.9, takes: 0.4, on: ringOf(save) },
+  { at: 4.8, takes: 0.5, on: ringOf(cross) },
+  { at: 5.8, takes: 0.5, on: ringOf(field) },
+  { at: 6.9, takes: 0.5, on: dialog },
+];
+
+const focusAt = (time: number) =>
+  visits.reduce((ring, { at, takes, on }) => morph(ring, on, beat(time, at, takes)), dialog);
+
+const plate = (x: number, { y, h }: Box) =>
+  box({ x: x - layers.thick / 2, y, w: layers.thick, h, r: 2 });
+
+const Page = ({ id, shape, open }: { id: string; shape: Box; open: number }) => (
+  <>
+    <Clip id={`${id}-waits`} d={box(page) + box(shape)} />
+    <Ink as="hatch" clip={`${id}-waits`} d={slants(areaOf(page))} opacity={0.8 * open} />
+    <Ink as="detail" d={box(page) + box(trigger)} />
+    <Ink as="axis" d={`M${middle.x} 16V234M20 ${middle.y}H462`} opacity={0.6} />
+    <Ink as="hidden" d={box(dialog)} opacity={1 - open} />
+  </>
+);
+
+const Inside = ({ time, open }: { time: number; open: number }) => (
+  <>
+    <g opacity={soft(open, 0.85, 1)}>
+      <Ink
+        as="detail"
+        d={`${box(field)}${box(cancel)}${box(save)}M108 92h64M${cross.x + 4} ${cross.y + 4}l8 8m0 -8l-8 8`}
+      />
+    </g>
+    <Ink d={box(focusAt(time))} opacity={open > 0.999 ? 1 : 0} />
+  </>
+);
+
+const Side = ({ shape, open }: { shape: Box; open: number }) => {
+  const front = mix(layers.page, layers.dialog, open);
+  const edge = shape.x + shape.w - shape.r;
+  return (
+    <>
+      <Ink as="guide" d={`M${edge} ${shape.y}H${front}M${edge} ${shape.y + shape.h}H${front}`} />
+      <Ink d={plate(layers.page, page)} />
+      <Ink
+        as="hidden"
+        d={plate(layers.backdrop, page) + plate(layers.dialog, dialog)}
+        opacity={1 - open}
+      />
+      <Ink as="detail" d={plate(mix(layers.page, layers.backdrop, open), page)} />
+      <Ink d={plate(front, shape)} />
+    </>
+  );
+};
+
+export const { Hero, Compact, Still } = makePlan({
+  loop: 9,
+  still: 2.6,
+  compact: { x: 20, y: 24, width: 440, height: 208 },
+  draw: (time, id) => {
+    const open = beat(time, 0.8, 1) - beat(time, 7.3, 1);
+    const shape = morph(ringOf(trigger), dialog, open);
+
+    return (
+      <>
+        <Page id={id} shape={shape} open={open} />
+        <Inside time={time} open={open} />
+        <Ink d={box(shape)} />
+        <Side shape={shape} open={open} />
+        <Label quiet x={layers.page} y={242}>
+          Page
         </Label>
-        <Icon of={XIcon} x={290} y={30} />
-        <Quiet x={48} y={52} size={13}>
-          People see this name in the list.
-        </Quiet>
-        <Box x={48} y={66} w={244} h={32} look="field" />
-        <Ring x={48} y={66} w={244} h={32} />
-        <g className="dialog-before">
-          <Typed x={60} y={82}>
-            Laptops, floor 2
-          </Typed>
-        </g>
-        <g className="dialog-after">
-          <Typed x={60} y={82}>
-            Laptops, floor 3
-          </Typed>
-        </g>
-        <Btn x={164} y={116} w={72}>
-          Cancel
-        </Btn>
-        <Btn x={244} y={116} w={58} look="main">
-          Save
-        </Btn>
-        <Tap x={273} y={132} className="dialog-tap" />
-      </g>
-    </Window>
-  ),
+        <Label quiet x={layers.backdrop} y={16}>
+          Backdrop
+        </Label>
+        <Label x={layers.dialog} y={200}>
+          Dialog
+        </Label>
+        <Label quiet x={middle.x} y={244}>
+          Focus goes in, round, and back
+        </Label>
+      </>
+    );
+  },
 });
