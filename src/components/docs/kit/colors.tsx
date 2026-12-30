@@ -62,11 +62,7 @@ export const ColorJob = ({ name, children }: ColorJobProps) => (
     <strong className="font-medium text-foreground">{name}</strong>
     <span aria-hidden="true" className="flex h-7 w-fit overflow-hidden rounded-lg">
       {shadesOf(name).map((shade) => (
-        <span
-          className="w-[calc(100%/11)] min-w-5"
-          key={shade}
-          style={{ backgroundColor: shade }}
-        />
+        <span className="w-4.5" key={shade} style={{ backgroundColor: shade }} />
       ))}
     </span>
     <span className="text-muted-foreground @max-lg:col-start-2">{children}</span>

@@ -147,10 +147,13 @@ type WindowProps = {
   wide: boolean;
   awake: boolean;
   frame: RefObject<HTMLIFrameElement | null>;
+  onPoint: () => void;
+  onLeave: () => void;
   onPress: (spot: Spot) => void;
 };
 
-const OpenedWindow = ({ name, title, wide, awake, frame, onPress }: WindowProps) => {
+const OpenedWindow = (props: WindowProps) => {
+  const { name, title, wide, awake, frame, onPoint, onLeave, onPress } = props;
   const stage = useRef<HTMLDivElement>(null);
   const near = useNear(stage);
   const { theme } = rootApi.useLoaderData();
@@ -161,9 +164,11 @@ const OpenedWindow = ({ name, title, wide, awake, frame, onPress }: WindowProps)
       ref={stage}
       role="presentation"
       className={cn(
-        'relative cursor-pointer overflow-hidden rounded-2xl bg-canvas text-foreground',
+        'relative cursor-pointer overflow-clip rounded-2xl bg-canvas text-foreground',
         height
       )}
+      onPointerEnter={({ pointerType }) => pointerType === 'mouse' && onPoint()}
+      onPointerLeave={onLeave}
       onClick={(event) => frame.current && onPress(spotIn(frame.current, event))}
     >
       {near ? (
@@ -210,8 +215,11 @@ type OpenedProps = Omit<CardProps, 'stage'> & { name: string; wide: boolean; loo
 const OpenedScene = ({ name, title, wide, actions, look: Card, ...card }: OpenedProps) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [awake, setAwake] = useState(false);
+  const wake = () => flushSync(() => setAwake(true));
+  const rest = () => setAwake(document.activeElement === frame.current);
   const enter = (detail?: Spot) => {
-    flushSync(() => setAwake(true));
+    wake();
+    frame.current?.contentWindow?.focus();
     frame.current?.contentWindow?.dispatchEvent(new CustomEvent(enterScene, { detail }));
   };
 
@@ -226,6 +234,8 @@ const OpenedScene = ({ name, title, wide, actions, look: Card, ...card }: Opened
           wide={wide}
           awake={awake}
           frame={frame}
+          onPoint={wake}
+          onLeave={rest}
           onPress={enter}
         />
       }
