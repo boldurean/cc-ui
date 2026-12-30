@@ -72,9 +72,15 @@ export type DataTableToolsProps = React.ComponentProps<'div'> & {
   picked?: ReactNode;
 };
 
+const isSeen = (element: Element) => element.getClientRects().length > 0;
+
+const focusFirstSeen = (frame: Element, selector: string) =>
+  [...frame.querySelectorAll<HTMLElement>(selector)].find(isSeen)?.focus();
+
 const handsFocusTo = (selector: string) => (part: HTMLElement | null) => () => {
-  if (!part?.contains(document.activeElement)) return;
-  part.closest('[data-slot=frame]')?.querySelector<HTMLElement>(selector)?.focus();
+  const frame = part?.closest('[data-slot=frame]');
+  if (!frame || !part?.contains(document.activeElement)) return;
+  queueMicrotask(() => focusFirstSeen(frame, selector));
 };
 const toFirstBox = handsFocusTo('[data-slot=frame-panel] [role=checkbox]:not([data-disabled])');
 const toFirstFilter = handsFocusTo('[data-slot=data-table-filter] button');
@@ -548,7 +554,11 @@ export function DataTableCards<Row extends RowData>({
       ) : (
         <ul {...props}>
           {rows.map((row) => (
-            <li className="border-t px-4 py-3 first:border-t-0" key={row.id}>
+            <li
+              className="border-t px-4 py-3 first:border-t-0 data-[state=selected]:bg-[color-mix(in_srgb,var(--background),var(--primary)_8%)]"
+              data-state={row.getIsSelected() ? 'selected' : undefined}
+              key={row.id}
+            >
               {children(row.original as Row)}
             </li>
           ))}
