@@ -1,3 +1,4 @@
+import { lights, places } from '../src/components/docs/brand-mark.ts';
 import { stamps } from './link-stamps.js';
 
 const cobalt = '#0D21A0';
@@ -93,33 +94,28 @@ ${spots.map((spot, index) => tileAt(neighborOf(slug, index), spot, grounds.gray)
 ${tileAt(slug, center, grounds.cobalt)}`
   );
 
-const dot = { radius: 56, apart: 100, top: 130 };
-const dots = [
-  [0, 0, 'lit'],
-  [1, 0, 'resting'],
-  [2, 0, 'lit'],
-  [0, 1, 'resting'],
-  [1, 1, 'lit'],
-  [2, 1, 'lit'],
-];
-const dotLooks = {
+const light = { size: 50, apart: 59, top: 62, round: 12.5 };
+const lightLooks = {
+  quiet: 'fill="#FFFFFF" fill-opacity="0.14"',
   lit: 'fill="url(#lit)" filter="url(#drop)"',
-  resting: 'fill="#FFFFFF" fill-opacity="0.28" stroke="#FFFFFF" stroke-opacity="0.4"',
+  main: 'fill="url(#main)" filter="url(#drop)"',
 };
-const dotAt = ([column, row, look]) =>
-  `<circle cx="${middle + (column - 1) * dot.apart}" cy="${dot.top + row * dot.apart}" r="${dot.radius}" ${dotLooks[look]}/>`;
-const drawnLast = ([, , look]) => (look === 'lit' ? 1 : 0);
+const lightAt = ({ x, y }, look) =>
+  `<rect x="${middle + (x - 2) * light.apart + (light.apart - light.size) / 2}" y="${light.top + y * light.apart}" width="${light.size}" height="${light.size}" rx="${light.round}" ${lightLooks[look]}/>`;
+const lookOf = (place) => {
+  const lit = lights.find(({ x, y }) => x === place.x && y === place.y);
+  if (lit === undefined) return 'quiet';
+  return lit.part === 'button' ? 'main' : 'lit';
+};
 
 export const sitePictureSvg = ({ name, lines }) =>
   svg(
     `<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4C76F4"/><stop offset="1" stop-color="${cobalt}"/></linearGradient>
 <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E8FA"/></linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF9330"/><stop offset="1" stop-color="#FF6A00"/></linearGradient>
 <filter id="drop" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#04114C" flood-opacity="0.35"/></filter>`,
     `<rect width="${picture.width}" height="${picture.height}" fill="url(#ground)"/>
-${dots
-  .toSorted((a, b) => drawnLast(a) - drawnLast(b))
-  .map(dotAt)
-  .join('')}
+${places.map((place) => lightAt(place, lookOf(place))).join('')}
 ${textAt(name, { y: 420, size: 92, weight: 700, color: '#FFFFFF' })}
 ${lines.map((line, index) => textAt(line, { y: 492 + index * 44, size: 34, weight: 600, color: '#DCE4FF' })).join('\n')}`
   );

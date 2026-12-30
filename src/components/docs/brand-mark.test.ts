@@ -1,39 +1,36 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import {
-  faviconHref,
-  loadingFrames,
-  markDots,
-  markSvg,
-  restOpacity,
-} from '@/components/docs/brand-mark';
+import { lights, loadingIcons, markSvg, places } from '@/components/docs/brand-mark';
+
+const spot = ({ x, y }: { x: number; y: number }) => `${x} ${y}`;
 
 describe('brand mark', () => {
-  it('lays the loader dots out 3 across and 2 down', () => {
-    expect(markDots).toHaveLength(6);
-    expect(new Set(markDots.map(({ x }) => x)).size).toBe(3);
-    expect(new Set(markDots.map(({ y }) => y)).size).toBe(2);
-  });
-
-  it('gives every frame and the rest state one opacity per dot', () => {
-    expect([restOpacity, ...loadingFrames].every((frame) => frame.length === markDots.length)).toBe(
-      true
+  it('lights six of sixteen places, and they are two C turned to each other', () => {
+    expect(places).toHaveLength(16);
+    expect(new Set(lights.map(spot)).size).toBe(6);
+    expect(lights.map(({ x, y }) => spot({ x: 3 - x, y: 3 - y })).toSorted()).toEqual(
+      lights.map(spot).toSorted()
     );
   });
 
-  it('draws white dots on one Cobalt tile, for light and dark tab bars alike', () => {
-    const svg = markSvg(restOpacity);
-    expect(svg).toContain('stop-color="#0d21a0"');
-    expect(svg).not.toContain('@media');
-    expect(svg.match(/<circle fill="#fff"/g)).toHaveLength(6);
-    expect(svg).toContain('fill-opacity="0.4"');
+  it('steps from the two C to the two rows of the loader', () => {
+    const rows = lights.map(({ step: [right, down], x, y }) => spot({ x: x + right, y: y + down }));
+    expect(rows.toSorted()).toEqual(['0 2', '1 1', '1 2', '2 1', '2 2', '3 1']);
   });
 
-  it('encodes the icon as a data URL', () => {
-    expect(faviconHref(restOpacity).startsWith('data:image/svg+xml,')).toBe(true);
+  it('shows one main button, for light and dark tab bars alike', () => {
+    const svg = markSvg(lights);
+    expect(svg.match(/fill="#ff7900"/g)).toHaveLength(1);
+    expect(svg.match(/fill="#fff"/g)).toHaveLength(5);
+    expect(svg).not.toContain('@media');
+  });
+
+  it('moves the icon in the tab between two pictures', () => {
+    expect(new Set(loadingIcons).size).toBe(2);
+    expect(loadingIcons.every((icon) => icon.startsWith('data:image/svg+xml,'))).toBe(true);
   });
 
   it('matches the still icon file the site serves', () => {
-    expect(readFileSync('public/favicon.svg', 'utf8')).toBe(markSvg(restOpacity));
+    expect(readFileSync('public/favicon.svg', 'utf8')).toBe(markSvg(lights));
   });
 });

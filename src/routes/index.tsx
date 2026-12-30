@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { GlassMark } from '@/components/brand/glass-mark';
+import { Logo } from '@/components/brand/logo';
 import { absoluteUrl, shareMeta, siteData, siteDescription, siteName } from '@/lib/meta';
 import { buttonVariants } from '@/registry/default/ui/button';
 
 const Home = () => (
   <main className="flex min-h-dvh flex-1 flex-col items-center justify-center gap-6 bg-background p-6 text-center">
-    <GlassMark className="size-[min(44vw,max(6rem,28dvh),24rem)]" />
+    <Logo className="size-[min(44vw,max(6rem,28dvh),24rem)]" />
     <h1 className="pt-4 text-[44px] leading-12 font-semibold tracking-[-0.025em] text-foreground">
       CC UI
     </h1>

@@ -1,45 +1,41 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { type CSSProperties, useEffect } from 'react';
-import {
-  dotRadius,
-  faviconHref,
-  loadingFrames,
-  markDots,
-  restOpacity,
-} from '@/components/docs/brand-mark';
-import { dotTiming, loaderRhythms, seedFrom, useLoaderVisible } from '@/registry/default/ui/loader';
+import { type ComponentProps, type CSSProperties, useEffect } from 'react';
+import { type Light, lights, loadingIcons, places } from '@/components/docs/brand-mark';
+import { useLoaderVisible } from '@/registry/default/ui/loader';
 import { cn } from 'cn';
 
 export const useNavigationBusy = () =>
   useLoaderVisible(useRouterState({ select: (state) => state.isLoading }));
 
-const seed = seedFrom('cc-ui-mark');
+const edge = 2.5;
+const pitch = 6;
 
-const dotStyle = (index: number) => {
-  const { cycle, delay } = dotTiming(seed, index, loaderRhythms.compact);
-  return { '--dot-cycle': `${cycle}ms`, '--dot-delay': `${delay}ms` } as CSSProperties;
-};
+const Square = ({
+  x,
+  y,
+  ...props
+}: Omit<ComponentProps<'rect'>, 'x' | 'y'> & Pick<Light, 'x' | 'y'>) => (
+  <rect x={edge + x * pitch} y={edge + y * pitch} width={5} height={5} rx={1.25} {...props} />
+);
+
+const stepOf = ({ step: [right, down] }: Light) =>
+  ({ '--step': `${right * pitch}px ${down * pitch}px` }) as CSSProperties;
 
 export const BrandMark = ({ busy = false, className }: { busy?: boolean; className?: string }) => (
-  <span
-    aria-hidden="true"
-    className={cn(
-      'shrink-0 rounded-[25%] bg-linear-to-b from-blueprint-top to-blueprint-bottom inset-ring inset-ring-white/16',
-      className
-    )}
-  >
-    <svg viewBox="0 0 32 32" className="size-full">
-      {markDots.map(({ key, x, y }, index) => (
-        <circle
-          key={key}
-          cx={x}
-          cy={y}
-          r={dotRadius}
-          fillOpacity={busy ? 1 : restOpacity.at(index)}
-          style={busy ? dotStyle(index) : undefined}
+  <span aria-hidden="true" className={cn('shrink-0 rounded-[26%] bg-cobalt-800', className)}>
+    <svg viewBox="0 0 28 28" className="size-full">
+      {places.map(({ x, y }) => (
+        <Square key={`${x}-${y}`} x={x} y={y} className="fill-white/13" />
+      ))}
+      {lights.map((light) => (
+        <Square
+          key={light.part}
+          x={light.x}
+          y={light.y}
+          style={stepOf(light)}
           className={cn(
-            'fill-white',
-            busy && 'animate-loader-dot-compact motion-reduce:animate-loader-dot-reduced'
+            light.part === 'button' ? 'fill-ember-400' : 'fill-white',
+            busy && 'motion-safe:animate-mark-step motion-reduce:animate-pulse'
           )}
         />
       ))}
@@ -47,7 +43,7 @@ export const BrandMark = ({ busy = false, className }: { busy?: boolean; classNa
   </span>
 );
 
-const frameMs = 140;
+const beatMs = 450;
 
 export const restFavicon = '/favicon.svg';
 
@@ -57,10 +53,10 @@ export const useFavicon = (busy: boolean) => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!link || !busy || still) return undefined;
 
-    const frames = loadingFrames.map((frame) => faviconHref(frame));
     const id = window.setInterval(() => {
-      link.href = frames.at(Math.floor(Date.now() / frameMs) % frames.length) ?? restFavicon;
-    }, frameMs);
+      link.href =
+        loadingIcons.at(Math.floor(Date.now() / beatMs) % loadingIcons.length) ?? restFavicon;
+    }, beatMs);
 
     return () => {
       window.clearInterval(id);

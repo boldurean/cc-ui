@@ -2,7 +2,6 @@ import { AnchorProvider, ScrollProvider, type TOCItemType, TOCItem } from 'fumad
 import { Link } from '@tanstack/react-router';
 import { BugIcon, CheckIcon, CopyIcon } from 'lucide-react';
 import { type ReactNode, type RefObject, use, useEffect, useRef, useState } from 'react';
-import { GlassMark } from '@/components/brand/glass-mark';
 import type { TocGroup } from '@/components/docs/toc-groups';
 import { nameUnder } from '@/components/docs/tree';
 import { cn } from 'cn';
@@ -125,18 +124,17 @@ export const pageColumn = 'mx-auto w-full max-w-242';
 
 const Art = ({ slug }: { slug: string }) => {
   const drawing = use(preloadDrawing(slug));
-  if (drawing)
-    return (
-      <>
-        <div className="w-full max-w-sm @md:hidden">
-          <drawing.Compact />
-        </div>
-        <div className="w-full @max-md:hidden">
-          <drawing.Hero />
-        </div>
-      </>
-    );
-  return <GlassMark className="size-28 lg:size-42" />;
+  if (!drawing) return null;
+  return (
+    <>
+      <div className="w-full max-w-sm @md:hidden">
+        <drawing.Compact />
+      </div>
+      <div className="w-full @max-md:hidden">
+        <drawing.Hero />
+      </div>
+    </>
+  );
 };
 
 type HeroProps = { slug: string; title: ReactNode; description?: ReactNode };
