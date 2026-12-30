@@ -1,7 +1,7 @@
 import { createFileRoute, getRouteApi } from '@tanstack/react-router';
 import { createElement, Suspense, useEffect } from 'react';
 import { useExample } from '@/components/docs/kit/sources';
-import { enterScene } from '@/lib/shared';
+import { enterScene, type Spot } from '@/lib/shared';
 
 const routeApi = getRouteApi('/examples/$name');
 
@@ -21,16 +21,25 @@ const press = () =>
     )
     ?.click();
 
-const enter = () => {
+const goIn = () => {
   const popup = document.querySelector<HTMLElement>('[role=dialog], [role=alertdialog]');
   return popup ? popup.focus() : press();
 };
 
+const pressAt = ({ x, y }: Spot) => {
+  const control = document
+    .elementFromPoint(x, y)
+    ?.closest<HTMLElement>('a, button, input, textarea, label, [role], [tabindex]');
+  control?.focus();
+  control?.click();
+};
+
 const openAsPicture = () => {
   const { focus } = HTMLElement.prototype;
-  const handleEnter = () => {
+  const handleEnter = (event: Event) => {
+    const { detail: spot } = event as CustomEvent<Spot | null>;
     HTMLElement.prototype.focus = focus;
-    enter();
+    return spot ? pressAt(spot) : goIn();
   };
 
   if (window.frameElement?.hasAttribute('inert')) HTMLElement.prototype.focus = () => undefined;

@@ -713,6 +713,24 @@ const site = {
       'the loader leaves': () => goes(words('Interactions added')),
     };
   },
+  '/docs/deleting': ({ goes, page, shows }) => {
+    const scene = page.getByRole('region', { name: 'Ask first' });
+    const inside = scene.frameLocator('iframe');
+    const question = inside.getByRole('alertdialog');
+    const pressOn = async (name) => {
+      const { x, y, width, height } = await inside.getByRole('button', { name }).boundingBox();
+      await page.mouse.click(x + width / 2, y + height / 2);
+    };
+    return {
+      'the question stands open': () => scene.scrollIntoViewIfNeeded().then(() => shows(question)),
+      'the first press on its button counts': () =>
+        page
+          .waitForTimeout(400)
+          .then(() => pressOn('Keep draft'))
+          .then(() => goes(question)),
+      'the button behind it asks again': () => pressOn('Delete draft').then(() => shows(question)),
+    };
+  },
   '/docs/select': thereAndBack('#installation'),
   '/docs/scenes/form': thereAndBack('#one-step-of-three'),
   '/docs/scenes/data-table': ({ page, shows }) => {
