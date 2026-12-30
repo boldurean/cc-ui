@@ -1,61 +1,87 @@
-import { ArchiveIcon } from 'lucide-react';
-import { across, makeDrawing, moves, opacity, pressed, shown } from '@/drawings/kit';
-import { Box, Btn, Icon, Label, Quiet, Rule, Tap, Text, Window } from '@/drawings/ui';
+import { type Box, box, journey, mix, part, path, seen, settle, soft } from '@/drawings/geometry';
+import { Lines, Plate, Pointer } from '@/drawings/parts';
+import { Clip, Ink, Joint, Label, makePlan } from '@/drawings/plan';
 
-const loop = 7;
+const screen: Box = { x: 40, y: 88, w: 400, h: 156, r: 14 };
+const toast = { w: 190, h: 50, r: 10 };
+const edge = 16;
+const rest = { x: screen.x + screen.w - toast.w - edge, y: screen.y + screen.h - toast.h - edge };
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'toast',
-  loop,
-  width: 340,
-  height: 168,
-  scale: 1.3,
-  tracks: {
-    card: moves(loop, 0.4, [2.4, across(0)], [5.4, across(0, 70)]),
-    seen: opacity([0, 1], [2.4, 1], [2.8, 0], [5.4, 0], [5.6, 1], [loop, 1]),
-    back: shown(loop, 3.2, 5.3),
-    gone: opacity([0, 1], [3, 1], [3.2, 0], [5.3, 0], [5.5, 1], [loop, 1]),
-    tap: pressed(loop, 5.3),
-  },
-  part: (
-    <Window w={340} h={168}>
-      <Label x={20} y={26} size={16} className="font-semibold">
-        Orders
+const rail = { from: 88, to: 420, y: 44 };
+const seconds = [0, 1, 2, 3, 4, 5];
+const xOf = (second: number) => mix(rail.from, rail.to, second / 5);
+
+const comes = 0.5;
+const [enters, exits] = [2.6, 4.8];
+const second = 0.95;
+const halt = (enters - comes) / second;
+const leaves = exits + (5 - halt) * second;
+const loop = leaves + 1.6;
+
+const clockAt = (time: number) =>
+  Math.min(
+    5,
+    time < enters ? Math.max(0, time - comes) / second : halt + Math.max(0, time - exits) / second
+  );
+
+const Rail = ({ at, held }: { at: number; held: number }) => (
+  <>
+    <Ink
+      as="detail"
+      d={`M${rail.from} ${rail.y}H${rail.to}${seconds.map((one) => `M${xOf(one)} ${rail.y - 5}v10`).join('')}`}
+    />
+    <Ink d={`M${rail.from} ${rail.y}H${xOf(at)}`} />
+    {seconds.map((one) => (
+      <Label key={one} quiet x={xOf(one)} y={rail.y - 18}>
+        {one}
       </Label>
-      <Rule d="M0 48.5h340M0 88.5h340M0 128.5h340" />
-      <g className="toast-gone">
-        <Text x={20} y={68}>
-          Order 4820
-        </Text>
-        <Text x={20} y={108}>
-          Order 4819
-        </Text>
-      </g>
-      <g className="toast-back">
-        <Text x={20} y={68}>
-          Order 4821
-        </Text>
-        <Text x={20} y={108}>
-          Order 4820
-        </Text>
-      </g>
-      <Icon of={ArchiveIcon} x={312} y={68} />
-      <Icon of={ArchiveIcon} x={312} y={108} />
-      <Tap x={312} y={68} className="toast-tap" />
-      <g className="toast-seen">
-        <g className="toast-card">
-          <Box x={104} y={96} w={224} h={60} look="popup" r={12} />
-          <Label x={120} y={116}>
-            Order archived
+    ))}
+    <Joint x={xOf(at)} y={rail.y} r={5} />
+    <Label opacity={held} x={xOf(at)} y={rail.y + 20}>
+      Waits while you read
+    </Label>
+  </>
+);
+
+export const { Hero, Compact } = makePlan({
+  loop,
+  still: 3.6,
+  compact: { x: 32, y: 14, width: 416, height: 236 },
+  draw: (time, id) => {
+    const rises = settle(part(time, comes - 0.35, comes + 0.1));
+    const out = soft(time, leaves, leaves + 0.4);
+    const x = rest.x + 230 * out;
+    const y = mix(screen.y + screen.h + 4, rest.y, rises);
+    const held = seen(time, enters, exits + 0.2, 0.2);
+    const pointer = journey(time, { x: 150, y: 150 }, [
+      { at: enters, takes: 0.7, x: rest.x + 104, y: rest.y + 34 },
+      { at: exits + 0.6, takes: 0.7, x: 150, y: 150 },
+    ]);
+
+    return (
+      <>
+        <Rail at={clockAt(time)} held={held} />
+        <Clip id={`${id}-screen`} d={box(screen)} />
+        <Ink d={box(screen)} />
+        <Lines lengths={[92, 130, 74]} pitch={22} x={screen.x + 24} y={screen.y + 32} />
+        <g clipPath={`url(#${id}-screen)`}>
+          <Plate at={{ x, y, ...toast }} tint={1 + held} />
+          <Label anchor="start" x={x + 16} y={y + 18}>
+            Order sent
           </Label>
-          <Quiet x={120} y={136} size={13}>
-            Order 4821 left the list.
-          </Quiet>
-          <Btn x={268} y={104} w={50} h={26}>
-            Undo
-          </Btn>
+          <Ink as="detail" d={`M${x + 16} ${y + 35}h84`} />
+          <Plate at={{ x: x + 134, y: y + 14, w: 44, h: 22, r: 6 }} name="Undo" />
         </g>
-      </g>
-    </Window>
-  ),
+        <Ink
+          as="guide"
+          d={path([
+            { x: rest.x + toast.w, y: rest.y - 12 },
+            { x: rest.x + toast.w, y: screen.y + screen.h },
+          ])}
+        />
+        <Ink as="guide" d={`M${rest.x - 12} ${rest.y + toast.h}H${screen.x + screen.w}`} />
+        <Pointer {...pointer} />
+      </>
+    );
+  },
 });
