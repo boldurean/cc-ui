@@ -56,7 +56,7 @@ Dark mode follows the `dark` class on `html`. When React sets the class, the pag
 </script>
 ```
 
-- **In the Vite app from our first command**, `src/components/theme-provider.tsx` does the rest. It keeps the choice under the same name, `theme`, follows the system, and `useTheme` gives you `theme` and `setTheme` for a switch, such as the one below. It also flips dark and light when somebody presses the letter D, even while they type Dublin in an open list. Take that out: delete the `useEffect` with `handleKeyDown`, and `isEditableTarget` with it.
+- **In the Vite app from our first command**, `src/components/theme-provider.tsx` does the rest. It keeps the choice under the same name, `theme`, follows the system, and `useTheme` gives you `theme` and `setTheme` for a switch, such as the one below. The file from the shadcn template also flips dark and light on the letter D, even while people type Dublin in an open list. If your app has that one, `npx shadcn@latest add https://cc-ui.dev/r/theme-provider.json` puts ours in its place.
 - **In Next.js**, take [next-themes](https://github.com/pacocoursey/next-themes) with `attribute="class"`. It brings such lines of its own.
 
 People look for the switch in the menu with their name. System comes first there, because most people never touch it:
@@ -97,7 +97,7 @@ export const ThemeChoice = () => {
     {
       name: '30 December 2026',
       description:
-        'New: a theme switch for a menu, and how to take out the letter D, which flips dark and light in the Vite app while people type in a list.',
+        'New: a theme switch for a menu, and a theme provider for Vite. The one from the shadcn template flips dark and light on the letter D, also while people type in a list. Add @cc/theme-provider to replace it.',
       pr: 106,
       notify: true,
     },

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-provider",
+  "title": "Theme provider",
+  "description": "Light, dark or like the computer, for an app made with Vite. It takes the place of the file from the shadcn template, which also flips the theme on the letter D.",
+  "files": [
+    {
+      "path": "registry/default/components/theme-provider.tsx",
+      "content": "'use client';\n\nimport { createContext, type ReactNode, use, useEffect, useState } from 'react';\n\nconst themes = ['system', 'light', 'dark'] as const;\n\nexport type Theme = (typeof themes)[number];\n\nconst storageKey = 'theme';\nconst darkQuery = '(prefers-color-scheme: dark)';\n\nconst savedTheme = (): Theme => {\n  const saved = localStorage.getItem(storageKey);\n  return themes.find((theme) => theme === saved) ?? 'system';\n};\n\nconst paint = (theme: Theme) => {\n  const isDark = theme === 'dark' || (theme === 'system' && matchMedia(darkQuery).matches);\n  document.documentElement.classList.toggle('dark', isDark);\n};\n\ntype ThemeChoice = { theme: Theme; setTheme: (theme: Theme) => void };\n\nconst ThemeContext = createContext<ThemeChoice | null>(null);\n\nexport const ThemeProvider = ({ children }: { children: ReactNode }) => {\n  const [theme, setChosen] = useState(savedTheme);\n\n  useEffect(() => {\n    const system = matchMedia(darkQuery);\n    const follow = () => paint(theme);\n    follow();\n    system.addEventListener('change', follow);\n    return () => system.removeEventListener('change', follow);\n  }, [theme]);\n\n  useEffect(() => {\n    const followOtherTabs = ({ key }: StorageEvent) => {\n      if (key === storageKey) setChosen(savedTheme());\n    };\n    window.addEventListener('storage', followOtherTabs);\n    return () => window.removeEventListener('storage', followOtherTabs);\n  }, []);\n\n  const setTheme = (next: Theme) => {\n    localStorage.setItem(storageKey, next);\n    setChosen(next);\n  };\n\n  return <ThemeContext value={{ theme, setTheme }}>{children}</ThemeContext>;\n};\n\nexport const useTheme = () => {\n  const choice = use(ThemeContext);\n  if (choice === null) throw new Error('useTheme needs a ThemeProvider around it');\n  return choice;\n};\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
