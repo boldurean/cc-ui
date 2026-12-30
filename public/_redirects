@@ -1,2 +1,5 @@
 /og.png /og/4/site.png 301
 /og/:picture /og/4/:picture 301
+/favicon.ico /icons/2/favicon.ico 301
+/favicon.svg /icons/2/favicon.svg 301
+/apple-touch-icon.png /icons/2/apple-touch-icon.png 301

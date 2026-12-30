@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { lights, loadingIcons, markSvg, places } from '@/components/docs/brand-mark';
+import { iconAt } from '@/lib/meta';
 
 const spot = ({ x, y }: { x: number; y: number }) => `${x} ${y}`;
 
@@ -31,6 +32,15 @@ describe('brand mark', () => {
   });
 
   it('matches the still icon file the site serves', () => {
-    expect(readFileSync('public/favicon.svg', 'utf8')).toBe(markSvg(lights));
+    expect(readFileSync(`public${iconAt('favicon.svg')}`, 'utf8')).toBe(markSvg(lights));
+  });
+
+  it('names the icons of today in the manifest', () => {
+    const { icons } = JSON.parse(readFileSync('public/site.webmanifest', 'utf8'));
+    const files = icons.map(({ src }: { src: string }) => src);
+    expect(files).toEqual(
+      ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png'].map((file) => iconAt(file))
+    );
+    expect(files.every((file: string) => existsSync(`public${file}`))).toBe(true);
   });
 });

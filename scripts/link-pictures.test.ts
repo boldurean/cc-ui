@@ -47,11 +47,17 @@ describe('the pictures for shared links', () => {
     expect(new Set(shapes).size).toBe(shapes.length);
   });
 
-  it('sends the old addresses to the pictures of today', () => {
+  it('sends the old addresses to the pictures and icons of today', () => {
     const targets = readFileSync(new URL('public/_redirects', root), 'utf8')
       .trim()
       .split('\n')
       .map((line) => line.split(' ').at(1));
-    expect(targets).toEqual([`${site.pictures}/site.png`, `${site.pictures}/:picture`]);
+    expect(targets).toEqual([
+      `${site.pictures}/site.png`,
+      `${site.pictures}/:picture`,
+      `${site.icons}/favicon.ico`,
+      `${site.icons}/favicon.svg`,
+      `${site.icons}/apple-touch-icon.png`,
+    ]);
   });
 });

@@ -14,7 +14,7 @@ import { getPreferences, systemThemeScript, themeClass } from '@/lib/preferences
 import textFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import appCss from '@/styles/app.css?url';
 import { cn } from 'cn';
-import { shareMeta, siteDescription, siteMeta, siteName } from '@/lib/meta';
+import { iconAt, shareMeta, siteDescription, siteMeta, siteName } from '@/lib/meta';
 import { restFavicon, useFavicon, useNavigationBusy } from '@/components/docs/brand';
 
 const rootApi = getRouteApi('__root__');
@@ -59,9 +59,9 @@ export const Route = createRootRoute({
     links: [
       { rel: 'preload', as: 'font', type: 'font/woff2', href: textFont, crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
-      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+      { rel: 'icon', href: iconAt('favicon.ico'), sizes: '32x32' },
       { rel: 'icon', type: 'image/svg+xml', href: restFavicon },
-      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      { rel: 'apple-touch-icon', href: iconAt('apple-touch-icon.png') },
       { rel: 'manifest', href: '/site.webmanifest' },
     ],
   }),

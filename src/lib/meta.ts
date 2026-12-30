@@ -10,6 +10,7 @@ export const pageTitle = (title?: string) =>
   title && title !== siteName ? `${title} – ${siteName}` : siteName;
 
 export const absoluteUrl = (path: string) => `${site.url}${path}`;
+export const iconAt = (file: string) => `${site.icons}/${file}`;
 
 type ComponentPage = { title: string; description: string; examples: number; inScenes: boolean };
 

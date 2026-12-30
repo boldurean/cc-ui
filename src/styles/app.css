@@ -41,16 +41,12 @@ html > body[data-scroll-locked] {
 
 :root {
   --canvas: var(--sidebar);
-  --logo-top: #4c76f4;
-  --logo-bottom: var(--color-cobalt-800);
   --docs-ink: var(--color-cobalt-800);
   --code-chip: var(--color-navy-50);
   --code-chip-foreground: var(--color-navy-900);
 }
 
 .dark {
-  --logo-top: #33447f;
-  --logo-bottom: #0c1230;
   --docs-ink: var(--color-cobalt-300);
   --code-chip: color-mix(in srgb, var(--color-navy-400) 14%, transparent);
   --code-chip-foreground: var(--color-navy-200);

@@ -1,6 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { type ComponentProps, type CSSProperties, useEffect } from 'react';
 import { type Light, lights, loadingIcons, places } from '@/components/docs/brand-mark';
+import { iconAt } from '@/lib/meta';
 import { useLoaderVisible } from '@/registry/default/ui/loader';
 import { cn } from 'cn';
 
@@ -45,7 +46,7 @@ export const BrandMark = ({ busy = false, className }: { busy?: boolean; classNa
 
 const beatMs = 450;
 
-export const restFavicon = '/favicon.svg';
+export const restFavicon = iconAt('favicon.svg');
 
 export const useFavicon = (busy: boolean) => {
   useEffect(() => {

@@ -8,10 +8,14 @@ const tile =
 const Tile = () => (
   <svg viewBox="0 0 512 512" className="absolute inset-0 size-full overflow-visible">
     <linearGradient id="logo-tile" x2="0" y2="1">
-      <stop className="[stop-color:var(--logo-top)]" />
-      <stop offset="1" className="[stop-color:var(--logo-bottom)]" />
+      <stop className="[stop-color:var(--color-cobalt-500)] dark:[stop-color:#1d2030]" />
+      <stop offset="1" className="[stop-color:var(--color-cobalt-800)] dark:[stop-color:#0b0c14]" />
     </linearGradient>
-    <path d={tile} fill="url(#logo-tile)" className="stroke-white/20 stroke-2" />
+    <path
+      d={tile}
+      fill="url(#logo-tile)"
+      className="stroke-white/20 stroke-2 dark:stroke-cobalt-300/30"
+    />
   </svg>
 );
 
@@ -57,7 +61,7 @@ const Part = ({ part }: Pick<Light, 'part'>) => (
   <span
     className={cn(
       'rounded-[4.5cqw] bg-linear-to-b from-white to-[#dfe6ff] text-cobalt-800',
-      'shadow-[0_0.6cqw_0.8cqw_rgb(5_15_90/0.35),0_2.2cqw_3.6cqw_rgb(5_15_90/0.38)]',
+      'shadow-[0_0.6cqw_0.8cqw,0_2.2cqw_3.6cqw] shadow-cobalt-950/40 dark:shadow-black/60',
       looks[part]
     )}
   >
@@ -73,7 +77,13 @@ const Part = ({ part }: Pick<Light, 'part'>) => (
 );
 
 const Quiet = () => (
-  <span className="rounded-[4.5cqw] bg-linear-to-b from-white/20 to-white/10 inset-ring inset-ring-white/10 nth-1:rounded-tl-[11cqw] nth-4:rounded-tr-[11cqw] nth-13:rounded-bl-[11cqw] nth-16:rounded-br-[11cqw]" />
+  <span
+    className={cn(
+      'rounded-[4.5cqw] nth-1:rounded-tl-[11cqw] nth-4:rounded-tr-[11cqw] nth-13:rounded-bl-[11cqw] nth-16:rounded-br-[11cqw]',
+      'bg-linear-to-b from-white/20 to-white/10 inset-ring inset-ring-white/10',
+      'dark:from-cobalt-500/25 dark:to-cobalt-500/15 dark:inset-ring-cobalt-300/10'
+    )}
+  />
 );
 
 export const Logo = ({ className }: { className?: string }) => (
