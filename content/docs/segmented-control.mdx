@@ -24,8 +24,6 @@ A segmented control is a look, not a behavior. You pass it the element that does
 
 **Use 2 to 5 segments.** People take in a few choices at a glance. More than 5 don't fit on a phone and turn the control into a list. Use a [select](/docs/select) for more.
 
-**Keep actions out of the track.** A segment stays chosen after a press, so Refresh or Export there looks like a view that is now on. Put actions in a [group](/docs/group) of buttons beside the control.
-
 **Make the segments equal.** The same kind of thing, the same length of word. A segment that is much longer than the others pulls the eye and looks like a different control.
 
 **Start with one segment on.** The thumb shows the current state, and a track with no thumb looks broken. Only a filter in a toggle group may be cleared, and the thumb then hides.
@@ -34,18 +32,6 @@ A segmented control is a look, not a behavior. You pass it the element that does
   Never pass `multiple` to a toggle group under this look. The thumb sits behind the first pressed
   segment only, so a second choice shows no pill and looks off.
 </Callout>
-
-## Content
-
-**Use one or two words, or an icon.** List, Map. Monthly, Yearly. Segments are short by nature, and long labels wrap or squeeze the others.
-
-**Use words or icons, not a mix.** A track with one word and two icons reads as two controls pushed together. Pick one kind for every segment.
-
-**Name the control for screen readers.** The segments say what each choice is, not what the choice is about. Pass an `aria-label` such as Billing period to the control.
-
-**Name every icon segment.** An icon can be read in more than one way, and a screen reader has no words for it. Give each icon segment an `aria-label`. Add a tooltip with the same words when the icon is not one that everyone knows.
-
-**Use sentence case in every segment.** Day, Week, Month. One case across the library lets people read the control as part of the page around it.
 
 ## Variants
 
@@ -59,13 +45,9 @@ Every segmented control comes in three sizes. The track is a little taller than 
 
 **Slide the thumb to the new choice.** People see where their choice went. The thumb moves and resizes in 200 ms with an ease-in-out curve. With reduced motion it jumps.
 
-**Keep the label's weight.** The chosen label turns to the full text color, the others stay muted. Nothing turns bold, so the segments never change width.
-
 **Show the thumb before the page wakes up.** Before JavaScript runs, the chosen segment paints its own white pill. Once the page is ready, the sliding thumb takes over, so nothing jumps.
 
 **Answer hover with color.** Hover takes a muted label to the full text color, so people see what they point at without a second thumb.
-
-**Move with the keyboard.** The behavior underneath sets the keys. A radio group moves the choice with the arrow keys, links take Tab and Enter. Keyboard focus draws a 2 px ring around the segment.
 
 <Callout tone="developer">
   Links move the thumb only when the control stays on screen across pages, such as in a shared

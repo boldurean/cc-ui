@@ -17,12 +17,6 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 **Fill one button per view.** Only the main action is a filled Cobalt button, so people see at once where to press. The same Cobalt marks what is chosen, such as a ticked box, never a second button. Export, Filter and Save draft stay outline or ghost beside it.
 
-**Put the main action last.** People read a row from left to right and finish on the action that moves them forward. A way out, such as Discard or Cancel, comes first. In a stack on a phone the main action goes on top, where people look first.
-
-**Keep row actions small.** A table row repeats its actions on every line. Use the xs size, outline for the one named action and a ghost icon button for the rest, so the rows read as data first.
-
-**Ask before a delete, or offer Undo when it can come back.** An everyday delete is red text on a quiet button, or a ghost trash icon in a row. The red fill appears only inside the question that asks before anything is gone for good.
-
 <DoDont>
   <Dont>
     <Button>Save draft</Button>
@@ -34,24 +28,11 @@ Every variant comes in five sizes, from 24 to 40 px tall.
   </Do>
 </DoDont>
 
+**Put the main action last.** People read a row from left to right and finish on the action that moves them forward. A way out, such as Discard or Cancel, comes first. In a stack on a phone the main action goes on top, where people look first.
+
+**Keep row actions small.** A table row repeats its actions on every line. Use the xs size, outline for the one named action and a ghost icon button for the rest, so the rows read as data first.
+
 <Example name="button-form" />
-
-## Content
-
-**Start with a verb, or with New for something that gets created.** Book transfer, Move pieces, New order. People should know what happens before they press.
-
-**Name the thing when it helps.** Delete pieces is clearer than Delete in a dialog that could mean the order, the site or the pieces.
-
-**Avoid Yes, No and OK.** A dialog that asks about a delete and offers Yes leaves people to guess what Yes does. Name the result, such as Delete pieces, and keep Cancel for the way out.
-
-**End with an ellipsis when more is asked first.** Move pieces… opens a dialog. Move pieces, inside it, does the move.
-
-**Name every icon button.** An icon alone can mean several things, and a screen reader reads it as just "button". Give it a short name, such as Copy link. Add a tooltip with the same words when the icon is not one that everyone knows.
-
-<Callout tone="developer">
-  An icon-only button gets its name from `aria-label`. When it needs a [Tooltip](/docs/tooltip), use
-  the same words there, so what people hear and what they see match.
-</Callout>
 
 ## Variants
 
@@ -73,9 +54,7 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 **Hold still when a popup opens next to the button.** A button that opens a popover, a menu or a list only takes the inner shade. The popup takes its width and its place from the button, so a button that shrinks would make it open too narrow and then grow. A button that opens a dialog, a sheet or a drawer shrinks like any other.
 
-**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap, the same on every variant.
-
-**Block a second press while work runs.** A double press can send the same order twice. While `loading` is on, the button is disabled and dimmed to 64%, and the compact Paper Loader sits over the label. The label stays in place, hidden, so the button keeps its width.
+**Keep the width while work runs.** With `loading` the button dims to 64% and takes no press, and the compact Paper Loader sits over the label. The label stays in its place, hidden, so nothing moves.
 
 <Example name="button-saving" />
 
@@ -83,24 +62,9 @@ Every variant comes in five sizes, from 24 to 40 px tall.
 
 <Example name="button-57" />
 
-**Confirm in a dialog, not in the button.** A button that changes its label to Are you sure? moves under the pointer. Open a dialog that asks, and keep the answer in its footer.
-
-<Example name="button-dialog" />
-
-<Example name="button-delete" />
-
-**Let Enter send the form.** People who type into a form expect Enter to finish it. Make the main action the form's submit button, so Enter presses it.
-
 <Callout tone="developer">
   The button renders `type="button"` by default, so it never sends a form by accident. Set
   `type="submit"` on the main action of a form.
-</Callout>
-
-**Grow on small screens.** Below 640 px every size goes one step up, and the label grows one step, to 16 px at the default size, so iOS never zooms the page.
-
-<Callout>
-  On touch screens every button has an invisible hit area of at least 44 × 44 px, even the smallest.
-  It looks the same, but a thumb finds it the first time.
 </Callout>
 
 ### Specifications
@@ -361,6 +325,14 @@ Every button example, grouped by what it shows. The link rendered as a button is
 <Example name="button-18" />
 
 ### Use cases
+
+**Button that asks first.**
+
+<Example name="button-dialog" />
+
+**Button that deletes for good.** The red fill comes only inside the question.
+
+<Example name="button-delete" />
 
 **Paired buttons (Cancel/Save).**
 

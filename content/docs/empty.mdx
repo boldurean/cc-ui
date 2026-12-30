@@ -3,15 +3,6 @@ title: Empty
 description: An empty state tells people why there is nothing here yet and what to do next.
 ---
 
-import { Button } from '../../registry/default/ui/button';
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from '../../registry/default/ui/empty';
-
 <Example name="empty-1" />
 
 People meet an empty state where a list, a table or a search would show results, but there are none. It fills the space with a reason and a way forward. Every empty state is made of up to four parts.
@@ -23,51 +14,13 @@ People meet an empty state where a list, a table or a search would show results,
 
 ## Best practices
 
-**Offer a way forward.** A blank list with no action is a dead end, and people leave to look for help. Give them the action that fills it, right where they are looking. Leave the action out only when the place fills by itself, or when everything is done.
-
-**Tell a first visit apart from no results.** No orders yet asks for a Create order button. No results for "bolt" asks for a way to change the search. The same message for both leaves people unsure whether something is wrong.
-
-**Keep one main action.** When two actions sit side by side, put the main one last and make the other one outline, such as View docs beside Create meeting. People see at once which one moves them forward.
-
-**Never say a list is empty when it failed to load.** Say what failed and offer Try again. People who read that there is nothing act on it. The same parts can carry both messages, only the words change.
-
-**Wait for the data before you say there is none.** An empty state that flashes while the list loads tells people there is nothing, and they act on it, such as creating the same order again. Show a [skeleton](/docs/skeleton) or the [Paper Loader](/docs/paper-loader) until the answer is in.
-
-**Keep the empty place, and explain it there.** Don't hide or disable a tab or a panel because it has nothing in it yet. Places that come and go make the page feel unstable, and the empty state inside tells people how to fill it.
+**Use it where a list, a table or a panel has nothing to show.** Nothing yet, nothing found and all done each ask for other words and another button. [Empty states](/docs/empty-states) shows the three.
 
 ## Content
 
 People read an empty state top to bottom, once. Each line should answer the question the one before it raises.
 
-**Name what is missing in the title.** No upcoming meetings, No orders yet. People recognize the place by the word they came for. Nothing here or No data says nothing about where they are.
-
-<DoDont>
-  <Dont>
-    <Empty className="p-0">
-      <EmptyHeader>
-        <EmptyTitle>Nothing here</EmptyTitle>
-        <EmptyDescription>There is no data to show.</EmptyDescription>
-      </EmptyHeader>
-    </Empty>
-  </Dont>
-  <Do>
-    <Empty className="p-0">
-      <EmptyHeader>
-        <EmptyTitle>No upcoming meetings</EmptyTitle>
-        <EmptyDescription>Create a meeting to get started.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button size="sm">Create meeting</Button>
-      </EmptyContent>
-    </Empty>
-  </Do>
-</DoDont>
-
 **Keep the description to one or two short sentences.** Say what fills this space, or why it is empty. The longer story belongs in the docs, behind a link.
-
-**Start the action with the verb that fills the space.** Create meeting under No upcoming meetings. The title and the button then read as one thought.
-
-**Keep it plain.** People see the same empty state again and again. A joke wears thin by the third visit and often reads wrong in another language. Say what is missing and what to do.
 
 ## Variants
 

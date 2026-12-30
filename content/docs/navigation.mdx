@@ -1,0 +1,75 @@
+---
+title: Navigation
+description: People always know where they are, and how to get back.
+---
+
+<Case when="Go to another area" uses={['Sidebar']} scene="sidebar-1">
+
+## Sidebar
+
+It stays in place on every page. The page people are on is the one white row.
+
+</Case>
+
+<Case when="Go deeper, and back up" uses={['Breadcrumb']} scene="breadcrumb-9">
+
+## Breadcrumb
+
+From the third level on, a trail above the title names every step. Each one is a link, except the last.
+
+</Case>
+
+<Case when="See another side of one thing" uses={['Tabs']} scene="tabs-20">
+
+## Tabs
+
+The thing stays, the view changes. Never for steps, and never to leave the page.
+
+</Case>
+
+<Case when="Go on in a long list" uses={['Pagination']} scene="pagination-10">
+
+## Pages
+
+Page 3 is a place people can come back to, or send to a colleague.
+
+</Case>
+
+## Rules
+
+**Call a place by one name.** The same words in the menu, on the page and in the trail.
+
+**Give every place an address.** A link brings people back to the same page of the same list.
+
+**Keep the order.** People learn where a page stands. Nothing moves by itself.
+
+**Stay within two levels in the menu.** A whole second tree gets a list of its own, with a way back at the top.
+
+**Count only what waits.** A number in the menu means work for this person. Counts on every row are noise.
+
+## Tabs, segmented control or toggle group?
+
+All of them are a short row, and one of them stays pressed. Refresh or Export is none of them: it is done the moment it runs, so it is a [button](/docs/button) beside the row. What changes when people press one?
+
+<Choices>
+  <Choice component="Tabs" job="Another panel shows">
+    Details, parts and history of one order, or a chart and the table of its numbers. Each tab has a
+    panel of its own.
+  </Choice>
+  <Choice component="Segmented control" job="The same content, another view">
+    Day or week, list or grid. One of them is always on.
+  </Choice>
+  <Choice component="Toggle group" job="A tool stays pressed">
+    Bold and italic. People press one again to release it.
+  </Choice>
+</Choices>
+
+## Yours to change
+
+The groups and their names. What folds to icons. Which page opens first.
+
+## Parts at work
+
+<PartsAtWork pattern="navigation" />
+
+They know the name already? See [Search and filters](/docs/search-and-filters). Which words? See [Writing](/docs/writing).

@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
-import { slugOf } from '@/components/docs/kit/choices';
+import { slugOf } from '@/lib/shared';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { addCommand } from '@/components/docs/kit/install';
 import { jobPictures } from '@/components/docs/kit/job-pictures';

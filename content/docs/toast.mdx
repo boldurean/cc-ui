@@ -20,31 +20,17 @@ Toasts stack in a corner. A second toast slides in front of the first, which pee
 
 ## Best practices
 
-**Use a toast to confirm what people just did.** A toast answers the question Did it work? without taking people away from their task. Messages about a page that stay true while people read belong in an [alert](/docs/alert). A question that needs an answer belongs in an [alert dialog](/docs/alert-dialog).
-
-**Skip the toast when the result is in view.** A new row in the list people are reading already says the save worked. A toast on top of it is noise, and people learn to ignore the corner. Keep toasts for results that happen out of sight.
-
-**Don't put the only copy of important news in a toast.** A toast leaves after 5 seconds, and people may be looking elsewhere. When people must act on something, such as a failed payment, show it on the page too.
-
-**Offer an undo instead of asking first.** For actions that are easy to reverse, such as archiving, act at once and show a toast with Undo. People keep their pace, and still have a way back.
+**Use a toast to confirm what people just did.** It answers the question Did it work? without taking people away from their task.
 
 **Anchor a toast to its control when the link matters.** A short confirmation next to a Copy or Save button, such as Copied, shows exactly which press it answers. A short error can stand next to its button too, as long as the page says it as well. Use the stacked toast for everything else.
-
-**Keep toasts few.** Three toasts for one press make people read the corner instead of their work. Show one toast per action, and update it when the same action runs again. Things that happen on their own, such as trucks that arrive, may each have a toast.
 
 ## Content
 
 People read a toast in passing. A clear title lets them glance and move on.
 
-**Say what happened in the title.** Order sent, Draft saved. A title such as Success! names the kind of message, which the icon already shows.
-
 **Add a description only when it helps.** Order 4821 is on its way to the supplier says which order. A description that repeats the title makes the toast taller and slower to read.
 
-**Keep private details out.** A toast appears wherever people are looking, even on a screen shared in a meeting. Name the thing, such as Order 4821, and leave prices, names and notes on the page.
-
-**Write errors as a way forward.** Couldn't send the order. Try again in a minute. People need to know what to do, not only that something broke.
-
-**Label the action with a verb.** Undo, Retry, View. One word is best. The action button is small and the toast is narrow.
+**Give the action one word.** Undo, Retry, View. The toast is narrow.
 
 ## Variants
 
@@ -82,8 +68,6 @@ A toast should feel like a nod: brief, out of the way, and gone without a press.
 **Let Escape dismiss a toast.** A toast has no close button. People who move into the toasts with F6 need a quick way out of the one they have read, so Escape closes the toast that has focus.
 
 **Speak politely.** Screen readers read a toast when it appears, after what they are reading now. Pass `priority: 'high'` for news that must interrupt.
-
-**Slide in, or fade with reduced motion.** A toast slides in from the edge in 400 ms with an ease-out. With reduced motion on, it fades in place instead.
 
 ### Specifications
 

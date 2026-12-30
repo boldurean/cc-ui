@@ -13,6 +13,7 @@ export const examplesIn = (text, examples) => {
 };
 
 const isNamedAfter = (example, page) => example.startsWith(`${page}-`);
+const isBorrowed = (example, page) => !page.startsWith('scenes/') && !isNamedAfter(example, page);
 
 export const everyPieceOnOnePage = 'components';
 const alone = 'alone/';
@@ -24,7 +25,12 @@ export const homeOf = (example, pages) => {
     .filter((page) => pages[page].includes(example))
     .toSorted((a, b) => b.length - a.length);
 
-  return showing.find((page) => isNamedAfter(example, page)) ?? showing.at(0);
+  const own = showing.find((page) => isNamedAfter(example, page));
+  if (own) return own;
+  const hasScene = showing.some((page) => page.startsWith('scenes/'));
+  return hasScene && showing.some((page) => isBorrowed(example, page))
+    ? `${alone}${example}`
+    : showing.at(0);
 };
 
 const pagesIn = (root) => [

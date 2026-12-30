@@ -1,0 +1,114 @@
+---
+title: Choosing
+description: Count the answers, and ask when they take effect. That picks the part.
+---
+
+import { Fieldset, FieldsetLegend } from '../../registry/default/ui/fieldset';
+import { Label } from '../../registry/default/ui/label';
+import { Radio, RadioGroup } from '../../registry/default/ui/radio-group';
+
+<Case when="One of a few" uses={['Radio group']} scene="radio-group-10">
+
+## Radio group
+
+Two to five answers, all in view, so people compare before they pick.
+
+</Case>
+
+<Case when="One of many" uses={['Select', 'Combobox']} scene="combobox-26">
+
+## Select or combobox
+
+Up to about ten stand in a select. From there on people type a few letters. When any text is a valid answer, take an [autocomplete](/docs/autocomplete).
+
+</Case>
+
+<Case when="Any number of them" uses={['Checkbox', 'Checkbox group']} scene="checkbox-group-11">
+
+## Checkboxes
+
+Each one is true or not, whatever the others say. Nothing happens until a button sends them.
+
+</Case>
+
+<Case when="On or off, right now" uses={['Switch']} scene="switch-8">
+
+## Switch
+
+It works like a light switch. There is no Save.
+
+</Case>
+
+<Case when="How much" uses={['Number field', 'Slider']} scene="slider-25">
+
+## Number field or slider
+
+An exact amount is typed. A rough one is dragged, with the number beside it. A number that is a name, such as an order number, goes in an [input](/docs/input).
+
+</Case>
+
+## Rules
+
+**Start with the usual answer.** Most people only confirm it. Leave it open when a default would push them.
+
+<DoDont>
+  <Dont>
+    <Fieldset className="flex flex-col gap-3">
+      <FieldsetLegend className="font-medium text-sm">Delivery speed</FieldsetLegend>
+      <RadioGroup>
+        <Label>
+          <Radio value="standard" />
+          Standard
+        </Label>
+        <Label>
+          <Radio value="express" />
+          Express
+        </Label>
+      </RadioGroup>
+    </Fieldset>
+  </Dont>
+  <Do>
+    <Fieldset className="flex flex-col gap-3">
+      <FieldsetLegend className="font-medium text-sm">Delivery speed</FieldsetLegend>
+      <RadioGroup defaultValue="standard">
+        <Label>
+          <Radio value="standard" />
+          Standard
+        </Label>
+        <Label>
+          <Radio value="express" />
+          Express
+        </Label>
+      </RadioGroup>
+    </Fieldset>
+  </Do>
+</DoDont>
+
+**Put the answers in an order people expect.** By size, by time, or the likeliest first. Never shuffle them.
+
+**Write them as answers to one question.** Short, and all in the same form.
+
+**Give a way out.** A question people may skip has an answer such as Not sure.
+
+## Menu or select?
+
+Both open a short list. What does a press on an item do?
+
+<Choices>
+  <Choice component="Menu" job="It runs an action">
+    Duplicate, export, delete. Nothing stays chosen.
+  </Choice>
+  <Choice component="Select" job="It picks a value">
+    The value shows on the trigger, and the form sends it.
+  </Choice>
+</Choices>
+
+## Yours to change
+
+The first answer. The order. A card or a tile in place of a plain row.
+
+## Parts at work
+
+<PartsAtWork pattern="choosing" />
+
+When is it saved? See [Saving](/docs/saving). The answer is wrong? See [Errors](/docs/errors).

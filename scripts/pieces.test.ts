@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { slugOf } from '@/components/docs/kit/choices';
+import { slugOf } from '@/lib/shared';
 import { pieceGroups, piecesIn } from '@/components/docs/kit/pieces';
 
 const root = new URL('../', import.meta.url);

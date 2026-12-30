@@ -3,10 +3,6 @@ title: Radio group
 description: A radio group lets people pick exactly one option from a short list.
 ---
 
-import { Fieldset, FieldsetLegend } from '../../registry/default/ui/fieldset';
-import { Label } from '../../registry/default/ui/label';
-import { Radio, RadioGroup } from '../../registry/default/ui/radio-group';
-
 <Example name="radio-group-1" />
 
 People meet radio groups when a question has one answer, such as a delivery speed or a plan. A radio group is made of three parts.
@@ -17,62 +13,11 @@ People meet radio groups when a question has one answer, such as a delivery spee
 
 ## Best practices
 
-**Use a radio group when exactly one answer is right.** Picking one option drops the one before, and people expect that from a round button. When people can pick several, use checkboxes.
-
-**Show every option at once.** A radio group lets people compare all the answers before they pick. Keep it to about five options. For a longer list, use a select.
-
-**Pick a sensible default.** When one answer suits most people, start with it picked. People confirm instead of choose, and the form never sends an empty answer by accident. Leave the group empty only when a default would push people towards an answer they should think about.
-
-<DoDont>
-  <Dont>
-    <Fieldset className="flex flex-col gap-3">
-      <FieldsetLegend className="font-medium text-sm">Delivery speed</FieldsetLegend>
-      <RadioGroup>
-        <Label>
-          <Radio value="standard" />
-          Standard
-        </Label>
-        <Label>
-          <Radio value="express" />
-          Express
-        </Label>
-      </RadioGroup>
-    </Fieldset>
-  </Dont>
-  <Do>
-    <Fieldset className="flex flex-col gap-3">
-      <FieldsetLegend className="font-medium text-sm">Delivery speed</FieldsetLegend>
-      <RadioGroup defaultValue="standard">
-        <Label>
-          <Radio value="standard" />
-          Standard
-        </Label>
-        <Label>
-          <Radio value="express" />
-          Express
-        </Label>
-      </RadioGroup>
-    </Fieldset>
-  </Do>
-</DoDont>
-
-**Give people a way out of an optional question.** Once an option is picked, the group can't go back to empty. When people may skip the question, add an answer such as Not sure, so a slip of the finger is never final.
-
-**Name the question.** Put the question above the options, in a `Fieldset` legend. Without it, a screen reader announces Express with nothing to say what it answers.
+**Use a radio group when exactly one answer is right.** Picking one option drops the one before, and people expect that from a round button. All of the answers stay in view, so keep it to about five.
 
 **Don't use a radio group for on and off.** Two options that mean yes and no read better as one checkbox or one switch.
 
 **Use the segmented look in tight spaces.** A column of round buttons reads as a form and takes room. In a toolbar or a card header, a [segmented control](/docs/segmented-control) holds the same radio group in one short row.
-
-## Content
-
-**Write each option as an answer to the question.** Standard, 3 to 5 days. People read the legend once and then compare the answers.
-
-**Keep options short and parallel.** When every option has the same shape, the difference between them is the only thing people see.
-
-**Order options in a way people can follow.** From slow to fast, small to large, or cheapest first. Never shuffle them.
-
-**Put detail in a description under the option.** One short gray line, so the labels stay easy to scan.
 
 ## Variants
 
@@ -84,15 +29,9 @@ A radio group has one look. It changes with the layout around it, not with a pro
 
 ## Behavior
 
-**Move with the arrow keys.** Tab moves into the group and lands on the picked option, so the whole group is one stop in the Tab order. The arrow keys then move between the options and pick each one as they go.
-
-**Pick on press, with no delay.** The dot appears in the same frame as the press, and the dot in the old option goes away.
+**The arrow keys pick as they go.** Tab lands on the picked option, and each arrow moves to the next one and picks it.
 
 **Never unpick.** Pressing a picked option keeps it picked. People change an answer by picking another one.
-
-**Show focus only to keyboard users.** Keyboard focus draws a 2 px Azure ring with a 1 px gap around the radio.
-
-**Grow on small screens.** Below 640 px the radio grows from 16 to 18 px, and the dot from 6 to 8 px, so a thumb finds it.
 
 ### Specifications
 

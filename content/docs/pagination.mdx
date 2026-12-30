@@ -14,7 +14,7 @@ People meet pagination under a long table or list, such as all orders of a year.
 
 ## Best practices
 
-**Use pagination when people need to find their place again.** Page 4 is a place people can return to, share in a link or mention to a colleague. A feed people only scroll through is better as one long list that loads more at the end.
+**Use pagination when people need to find their place again.** A feed people only scroll through is better as one long list that loads more at the end.
 
 **Put it below the list, centered.** People reach the end of the page and look for a way on. The row sits there, under the last item. In the footer of a table it can stand at the right end, next to the count. Around a single sheet, one arrow stands on each side.
 
@@ -22,11 +22,7 @@ People meet pagination under a long table or list, such as all orders of a year.
 
 **Don't color the current page.** The edge already sets it apart from the quiet links around it. A filled page number would look like a button to press, and compete with the main action of the view.
 
-**Make every page a real link.** Each page has its own address, such as `?page=4`. People can open a page in a new tab, and the browser's Back button returns to the page before.
-
 ## Content
-
-**Use numbers for pages.** 1, 2, 3. People know what comes next without reading.
 
 **Leave Previous and Next as they are.** The words and chevrons are built in. Screen readers hear Go to previous page and Go to next page. In a tight footer, arrows without words are fine as long as each keeps that name.
 
@@ -43,11 +39,11 @@ People meet pagination under a long table or list, such as all orders of a year.
 
 **Show the link under the pointer.** Hover gives a page link a light gray fill at once, the same as a ghost button.
 
-**Grow on small screens.** Below 640 px the links are 36 px square and Previous and Next drop their words. Keep the pages to five places there, since Previous and Next lead to the neighbors that don't fit. The row then fits a phone, and each link is a fair target for a thumb. From 640 px the links are 32 px.
+**Drop the words on a phone.** Below 640 px Previous and Next show only their arrows. Keep to five places there, since the arrows lead to the neighbors that don't fit.
 
 **Follow the reading direction.** In a right-to-left language the row starts on the right and the chevrons turn round, so Next still points the way people read.
 
-**Read as one list.** A screen reader announces the row as a navigation landmark with a list of links. The ellipsis is hidden from it, so people hear only links they can follow.
+**A screen reader hears a list of pages.** The row is a navigation landmark. The ellipsis is hidden from it, so people hear only links they can follow.
 
 <Callout tone="developer">
   `PaginationLink` with `render` keeps only your `className` and drops the button look. Give the

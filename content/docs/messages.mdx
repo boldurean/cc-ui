@@ -1,0 +1,80 @@
+---
+title: Messages
+description: How much may a message stop people? That picks the part.
+---
+
+import { CircleAlertIcon } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '../../registry/default/ui/alert';
+
+<Case when="It worked" uses={['Toast']} scene="toast-13">
+
+## Toast
+
+It confirms what people just did, out of their sight, and goes by itself.
+
+</Case>
+
+<Case when="Something is true about this page" uses={['Alert']} scene="alert-11">
+
+## Alert
+
+It stands next to what it is about, and stays until the reason is gone.
+
+</Case>
+
+<Case when="They must decide now" uses={['Alert dialog']} scene="alert-dialog-14" opened>
+
+## Alert dialog
+
+The work stops until they answer.
+
+</Case>
+
+<Case when="Something waits for them" uses={['Badge']} scene="tabs-19">
+
+## A count
+
+On a tab or in the menu. Nobody is called away.
+
+</Case>
+
+## Rules
+
+**Say nothing when people see it.** A new row in the list already says that it worked.
+
+**Send one message for one action.** When it runs again, the same toast changes its words.
+
+**Put nothing important only in a toast.** It leaves after 5 seconds. What people must act on stands on the page too.
+
+**Keep private things out.** A toast shows up on a shared screen too. Name the order, and leave prices, names and notes on the page.
+
+**Keep alerts rare.** One on a page gets read. Five do not.
+
+**Say what happened.** Order sent, or Only 3 parts left. Not Success, and not Warning.
+
+<DoDont>
+  <Dont>
+    <Alert variant="error" className="w-full">
+      <CircleAlertIcon />
+      <AlertTitle>Error</AlertTitle>
+      <AlertDescription>Something went wrong.</AlertDescription>
+    </Alert>
+  </Dont>
+  <Do>
+    <Alert variant="error" className="w-full">
+      <CircleAlertIcon />
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>The card was declined. Try another card.</AlertDescription>
+    </Alert>
+  </Do>
+</DoDont>
+
+## Yours to change
+
+The corner where toasts stand. How long they stay. Which news gets a count.
+
+## Parts at work
+
+<PartsAtWork pattern="messages" />
+
+With Undo? See [Deleting](/docs/deleting). It broke? See [Errors](/docs/errors).

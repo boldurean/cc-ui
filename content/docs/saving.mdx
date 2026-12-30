@@ -1,0 +1,48 @@
+---
+title: Saving
+description: People never wonder whether it is saved.
+---
+
+<Case when="One small setting" uses={['Switch']} scene="switch-11">
+
+## Save it at once
+
+The switch moves, and a quiet Saved stands beside it. When it fails, the switch goes back and says why.
+
+</Case>
+
+<Case when="Several answers that belong together" uses={['Form', 'Button']} scene="form-13">
+
+## One Save for all of them
+
+The bar counts what is not saved, and one press takes it back.
+
+</Case>
+
+<Case when="People leave with changes" uses={['Alert dialog']} scene="alert-dialog-7" opened>
+
+## Ask before they are lost
+
+The question shows what changed. Keep editing has the focus, so an early Enter loses nothing.
+
+</Case>
+
+## Rules
+
+**Never mix both ways in one list.** Either every line saves itself, with a switch, or one button saves all the checkboxes. When they mix, nobody knows what counts already.
+
+**Ask only when there is something to lose.** No change, no question.
+
+**Keep the draft.** Whatever closes by accident, a dialog, a sheet, a drawer or a popover, still has the words when it opens again. Only Cancel drops them.
+
+**Count a change once.** When people put the old value back, nothing is left to save.
+
+## Yours to change
+
+The words beside the button. How long Saved stays. Where a draft is kept.
+
+## Parts at work
+
+<PartsAtWork pattern="saving" />
+
+On its way? See [Loading](/docs/loading). It did not work? See [Errors](/docs/errors). It worked, but out of sight? See [Messages](/docs/messages). The code that asks before people leave stands in [Forms](/docs/forms#changes-that-are-not-saved).

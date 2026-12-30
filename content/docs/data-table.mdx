@@ -4,15 +4,7 @@ description: A data table holds many rows of one kind, with the tools to find, s
 ---
 
 import { Badge } from '../../registry/default/ui/badge';
-import { Button } from '../../registry/default/ui/button';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '../../registry/default/ui/table';
+import { Table, TableBody, TableCell, TableRow } from '../../registry/default/ui/table';
 
 <Example name="data-table-1" />
 
@@ -27,10 +19,6 @@ People open a data table to find a few rows among many, and then do something wi
 
 **Take a plain table when there is little to find.** Ten rows that everybody reads from top to bottom are a [table](/docs/table). Search, filters and pages only pay off when people look for something.
 
-**Sort by what people came for.** The first look should already answer a question: the fullest disk, the oldest ticket, the warranty that ends next.
-
-**Offer two or three filters.** Take the ones people name when they ask a colleague: urgent ones, the ones in Cork, mine. Leave the rest to the search.
-
 **Start with few columns.** Five that fit on the screen help more than twelve that scroll. Hide the others, and let people add them.
 
 **Keep each action where its rows are.** What works on one row stands in the row. What works on many appears when rows are picked.
@@ -38,59 +26,6 @@ People open a data table to find a few rows among many, and then do something wi
 **Show the rows as a list on a phone.** Two lines with the name, the state and one more fact read better than columns that scroll sideways.
 
 ## Content
-
-**Name a column with the word people say.** In stock, not a field from the database. One or two words are enough.
-
-<DoDont>
-  <Dont>
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>PART_NAME</TableHead>
-          <TableHead className="text-end">STOCK_QTY</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow>
-          <TableCell>Patch cable, 3 m</TableCell>
-          <TableCell className="text-end">340.00</TableCell>
-        </TableRow>
-      </TableBody>
-    </Table>
-  </Dont>
-  <Do>
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Part</TableHead>
-          <TableHead className="text-end">In stock</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow>
-          <TableCell>Patch cable, 3 m</TableCell>
-          <TableCell className="text-end">340</TableCell>
-        </TableRow>
-      </TableBody>
-    </Table>
-  </Do>
-</DoDont>
-
-**Say what the rows are when you count them.** 5 of 25 tickets tells people that a filter is on. 5 results does not.
-
-**Say why nothing fits, and offer the way out.** Name the word and the filter that left no row, with a button that takes one of them away.
-
-<DoDont>
-  <Dont>
-    <p className="text-muted-foreground text-sm">No data</p>
-  </Dont>
-  <Do>
-    <div className="flex flex-col items-center gap-3 text-center text-sm">
-      <p className="font-medium">No “printer” in Cork</p>
-      <Button variant="outline">Search all sites</Button>
-    </div>
-  </Do>
-</DoDont>
 
 **Mark only what needs attention.** One [badge](/docs/badge) among plain numbers is seen at once. A badge in every cell is not.
 
@@ -135,11 +70,7 @@ People open a data table to find a few rows among many, and then do something wi
 
 **A press on a column name sorts.** Words go from A to Z first, numbers from the largest. The arrow has its place from the start, so no column moves.
 
-**A filter counts before people choose.** Next to each choice stands how many rows it would leave, with the other filters and the search in mind.
-
-**Search and filters go back to the first page.** So people never land on a page that is empty now.
-
-**Picked rows stay picked.** They survive sorting, search and a change of page. Shift and a click pick everything in between.
+**Shift and a click pick everything in between.** The ticks stay through sorting, search and a change of page.
 
 **The tools make way.** While rows are picked, the count and the actions stand in place of the search. When none is picked any more, the search comes back, and the focus goes to the box that picks all rows.
 

@@ -49,7 +49,7 @@ To update a component, add it again. `--dry-run` names the files that would chan
 
 ## Write the code
 
-1. Find the component in `references/components.md`. Prefer a CC UI component, or several composed, over custom markup. When two could do the job, https://cc-ui.dev/docs/which-component.md says which one fits.
+1. Find the component in `references/components.md`. Prefer a CC UI component, or several composed, over custom markup. For a job that needs several parts, such as deleting, waiting or saving, start in `references/patterns.md`: each page says which part to take, with the rules and runnable code.
 2. Read its docs page for the props and an example close to the task. The pages are long, so read one up to `## Examples`, then list its `###` headings and open only the example you need.
 3. Import from `@/components/ui/<name>`, using the names the index lists.
 4. Check the result against the rules and the checklist below.

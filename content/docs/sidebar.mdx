@@ -25,13 +25,7 @@ People meet a sidebar as the frame of an app: the pages it has, the place they a
 
 **Fold to icons on dense screens.** A table of orders needs the width more than a list of page names. Give every page an icon when the sidebar can fold to icons, and a tooltip names it.
 
-**Swap the whole list for a second level.** A manual or a settings area with its own pages replaces the main list, with a row back at the top. Never nest a whole second tree inside the first. A few pages under one item are fine, such as Open orders and Past orders under Orders.
-
 ## Content
-
-**Use one to three short words per row.** Orders, Users, Bill of materials. The sidebar is read in a glance, not studied.
-
-**Show a count only for work that waits.** A number beside Approvals tells people how much is waiting for them. Counts on every row turn into noise, and a count that lags behind the page sends people hunting for items that are gone.
 
 **Keep the person and the version at the bottom.** The footer is the place for who is signed in, the manual and what is new.
 
@@ -59,8 +53,6 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
   The sidebar renders a `nav`. Give `Sidebar` an `aria-label`, such as Main, so screen readers list
   the landmark by name.
 </Callout>
-
-**Keep focus visible inside the list.** The list scrolls, and a scrolling box clips anything drawn outside its edge. Draw the focus ring inside the row with `focus-visible:ring-inset`, as our docs do.
 
 <Callout tone="developer">
   The provider writes the `sidebar_state` cookie on every toggle, with the word true or false. A

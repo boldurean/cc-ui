@@ -17,32 +17,12 @@ The input comes in three sizes, 28, 32 and 36 px tall. It can carry a clear butt
 
 **Use an autocomplete when any text is a valid answer.** A search, a note, a name that may be new. The suggestions save typing but never limit it. When the answer must be one of the items, use a [combobox](/docs/combobox). It keeps only what is in the list.
 
-**Give the input a visible label.** The placeholder is gone as soon as people type, and with it the name of the box. Put the autocomplete in a `Field` with a `FieldLabel`, or give it a `Label`.
-
 **Keep the list short.** People read the first few suggestions and type more when they don't see their answer. Set `limit` to show the first matches, and say how many more there are in `AutocompleteStatus`. Show a long list in full only when people also browse it, as in the Virtualized example.
-
-**Say when nothing matches.** `AutocompleteEmpty` shows a line such as No parts match. A list that simply vanishes looks like a fault.
-
-**Show that results are loading.** When the suggestions come from a server, put Searching… in `AutocompleteStatus`. People then know the list is not final yet.
 
 <Callout tone="developer">
   For a search that runs on the server, pass the results in `items` and turn off the built-in filter
   with `filter={null}`. The Async search example shows the whole pattern.
 </Callout>
-
-## Content
-
-People scan the suggestions for the words they have in mind. Clear suggestions let them pick without reading every row.
-
-**Write suggestions the way people say them.** USB-C dock, not Dock, USB-C (Type C). People match on the first word, so put the word they type first.
-
-**Put the likeliest suggestions first.** People read the top few and stop. The list keeps the order of `items`, and `limit` shows only the first matches, so a rare item near the top can push a common one out of view.
-
-**Use the placeholder for an example.** e.g. dock shows what kind of text fits. Instructions belong in the field's description, where they stay visible.
-
-**Say what was not found, not that something failed.** No parts match tells people to try other words. No results found, error suggests that the search broke.
-
-**Use sentence case for items and group labels.** A suggestion is a name, not a heading.
 
 ## Variants
 
@@ -56,26 +36,15 @@ The parts stay the same. Props add buttons and icons to the input, and change ho
 
 **Pick the mode by how much the input should follow the list.** In `list`, the default, the list filters and the input keeps what people typed. In `both`, the input also shows the highlighted item while people move with the arrow keys, as in the Inline autocomplete example.
 
-**Pick the size by the space, not by importance.** Small fits toolbars and dense tables, the default fits forms, large fits one search on its own.
-
 ## Behavior
 
-An autocomplete should feel like a helper that types ahead. It answers on every key and never takes the text away.
+An autocomplete should feel like a helper that types ahead. It answers on every key and never takes the text away. The keys are the same as in a [combobox](/docs/combobox#behavior).
 
 **Open as people type.** The list opens on the first character and filters on every key. It does not open when people press the input, so it never covers the form for people who only pass through. Set `openOnInputClick` to change that.
-
-**Keep the keyboard in the input.** Focus stays in the input while Up and Down move the highlight through the list. People can keep typing at any point. Enter picks the highlighted item, Escape closes the list.
 
 **Highlight the first match when people know the list.** With `autoHighlight`, the first match is ready as people type, so Enter picks it at once.
 
 **Leave the text alone.** Picking an item fills the input. Typing after that changes it again. Nothing is rejected, because any text is a valid value.
-
-**Grow on small screens.** Below 640 px the input is one step taller, items grow from 28 to 32 px, and the text grows to 16 px, so iOS never zooms the page.
-
-<Callout>
-  On touch screens the clear and trigger buttons have an invisible hit area of at least 44 × 44 px.
-  They look small, but a thumb finds them the first time.
-</Callout>
 
 ### Specifications
 

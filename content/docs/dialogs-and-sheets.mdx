@@ -1,0 +1,93 @@
+---
+title: Dialogs and sheets
+description: The bigger the task, the bigger the place. The page is still there when people come back.
+---
+
+<Case when="A small task at one control" uses={['Popover']} scene="popover-16">
+
+## Popover
+
+One idea, a field or two. The page stays in use.
+
+</Case>
+
+<Case when="A short task" uses={['Dialog']} scene="dialog-14" opened>
+
+## Dialog
+
+A few fields, done in a minute. The page waits behind it.
+
+</Case>
+
+<Case when="Details, or a longer task" uses={['Sheet']} scene="sheet-5" opened>
+
+## Sheet
+
+As tall as the screen. People still see the edge of where they came from.
+
+</Case>
+
+<Case when="Either of them, on a phone" uses={['Drawer']} scene="drawer-27" opened>
+
+## Drawer
+
+It comes up from the bottom, in reach of a thumb. A swipe sends it back.
+
+</Case>
+
+## Rules
+
+**Close it in every way people know.** Escape, a press outside, the cross and Cancel. Escape closes the last thing people opened. Only a [question they must answer](/docs/alert-dialog) stays when they press outside.
+
+**Bring the focus in, and back.** It starts in the first field and returns to the button that opened it.
+
+**Scroll the content.** The title and the buttons stay in view.
+
+**Stay with two layers.** A second window for one quick question is fine, and the first one steps back. A third one means that the task wants a page.
+
+**Let the side say what it is.** From the right come details, because the start of each row stays in view. From the left comes navigation. On a phone everything comes from the bottom, full width, with the main button on top.
+
+**Open small things next to their button.** A popover, a menu or a list stands 4 px away, and changes sides when there is no room.
+
+**Leave live tools on the page.** What changes the page while people watch cannot stand in front of it.
+
+**Name the task in the title.** Rename order, or Order 40-1187. People check it after they look away.
+
+## Tooltip, popover or preview card?
+
+All of them open next to something small. What is inside? One of them can serve several buttons: then it slides to the next one, and does not close first.
+
+<Choices>
+  <Choice component="Tooltip" job="The name of an icon">
+    A word or two. Never something people need, because it doesn't open on a touch screen.
+  </Choice>
+  <Choice component="Popover" job="Something people act in">
+    Fields and buttons, opened with a press.
+  </Choice>
+  <Choice component="Preview card" job="A glimpse of what is behind a link">
+    The main facts, while the pointer rests on it. The link still opens the page.
+  </Choice>
+</Choices>
+
+## Accordion or collapsible?
+
+Neither opens on top. Both hide a part of the page until people ask for it, so a warning or a field they must fill in never goes there. How many parts are there?
+
+<Choices>
+  <Choice component="Accordion" job="Several, one under the other">
+    People open the one they need, and the one before it closes.
+  </Choice>
+  <Choice component="Collapsible" job="One extra part">
+    Details that most people don't need, behind one press.
+  </Choice>
+</Choices>
+
+## Yours to change
+
+The width. The side a sheet comes from. The heights where a drawer rests.
+
+## Parts at work
+
+<PartsAtWork pattern="dialogs-and-sheets" />
+
+A question about loss? See [Deleting](/docs/deleting). Closed by accident? See [Saving](/docs/saving).

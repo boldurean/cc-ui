@@ -15,27 +15,17 @@ The page around the popover stays in view and in use. A press anywhere outside c
 
 ## Best practices
 
-**Use a popover for a small task tied to one control.** It opens where people already look and leaves the page around it untouched. A short task that needs their full attention belongs in a [dialog](/docs/dialog), and a longer form in a [sheet](/docs/sheet).
-
-**Keep it short.** One idea, a few controls, no scrolling. A popover that grows into a form with sections is a [sheet](/docs/sheet) in the wrong shape.
+**Use a popover for a small task tied to one control.** It opens where people already look, and the page around it stays in use, so they can scroll or press something else.
 
 **Show one popover at a time.** A popover opened from inside another covers the first, and people lose track of which one they are in. A task that needs a second panel has outgrown the popover, so use a [dialog](/docs/dialog).
 
-**Don't use a popover for a warning.** A press anywhere outside closes it, so people can miss a warning or dismiss it by accident. Say it in an inline [alert](/docs/alert), or ask in an [alert dialog](/docs/alert-dialog) when people must answer.
-
-**Use a tooltip for a name or a hint.** A popover holds things people act on. Text that only names a control belongs in a [tooltip](/docs/tooltip), which needs no press.
-
 **Use the tooltip style when a hint must open on touch screens.** Tooltips never open on touch screens. A popover with `tooltipStyle` and `openOnHover` looks like a tooltip and opens on hover and on a press. Use it for a hint people can live without, such as why a password has to be long. The rule itself stands on the page.
-
-**Use a drawer for a form on phones.** A small panel next to a button is hard to hit with a thumb and leaves little room above the keyboard. Below 768 px, show the same content in a bottom [drawer](/docs/drawer).
 
 ## Content
 
 **Add a title when the popover holds a task.** Send us feedback tells people what the panel is for before they read the fields. A popover with a single fact can skip it.
 
 **Use the description for one sentence of help.** Let us know how we can improve. Longer help belongs on a page people can come back to.
-
-**Label the action with a verb.** Send feedback, Save filter. The same rules apply as for any [button](/docs/button).
 
 ## Variants
 
@@ -46,24 +36,10 @@ The page around the popover stays in view and in use. A press anywhere outside c
 
 ## Behavior
 
-**Open next to the trigger.** The popup sits 4 px from the trigger and keeps at least 5 px from the screen edge. When there is no room, it flips to the other side or slides along the edge.
-
-**Close the way people expect.** A press outside, Escape, a second press on the trigger and `PopoverClose` all close the popover. The page stays usable while it is open, so people can scroll or press something else.
-
-**Keep what people typed.** A stray press outside closes the popover, and losing a half-written note to a slip feels like a fault. Keep the input when the popover closes on its own, and drop it only when people press Cancel.
-
 <Callout tone="developer">
   The popup unmounts when it closes, and its fields lose their values. Keep the values in state
   outside the popover, or pass `portalProps={{ keepMounted: true }}` to `PopoverPopup`.
 </Callout>
-
-**Move focus in and back.** On open, focus moves to the first field or button in the popup, so people can type at once. On a touch screen the popup itself takes focus instead, so the keyboard doesn't jump up. On close, focus returns to the trigger.
-
-**Grow from the trigger.** The popup fades in and grows from 98%, from the side of the trigger, so it reads as coming out of it.
-
-**Move between triggers instead of closing.** When several triggers share one popover through a handle, the popup slides and resizes from one to the next, as in the Animated popovers example. People see one panel change, not two panels blink.
-
-**Open on hover only as an extra.** `openOnHover` opens the popover after 300 ms of hover. A press still opens it, because touch screens have no hover and keyboard users need a key.
 
 ### Specifications
 

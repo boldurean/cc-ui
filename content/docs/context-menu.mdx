@@ -21,23 +21,9 @@ People meet context menus when they right-click a row, a card or a file, or pres
 
 **Leave out what doesn't apply.** A context menu is about one thing. A faded Paste on a row with nothing to paste is noise, so drop the item. Fading belongs in a [menu](/docs/menu), where people learn what sits where.
 
-**Keep it short.** Five to seven items, the most used ones first. A long context menu covers the thing people wanted to act on.
-
-**Put destructive actions last, after a separator.** A slip of the pointer should never land on Delete. The `destructive` variant colors the item red, so people slow down.
-
 **Mark the trigger area when it isn't obvious.** A dashed edge and a hint such as Right-click or press and hold here, as in the examples, tell people the area holds a menu. On real content, such as a row, the hover state is enough.
 
 **Leave text fields to the browser.** People right-click a field to paste or fix a spelling. An input inside a trigger area opens your menu instead, and the browser's paste and spelling fixes are gone.
-
-## Content
-
-**Start each item with a verb.** Open, Duplicate, Send copy. People scan for the action, not the object, because they already picked the object with the right-click.
-
-**Add an ellipsis when the item asks for more.** Rename… opens a field first, Delete acts at once. The three dots tell people they can still look before anything happens.
-
-**Show the shortcut when there is one.** ⌘C next to Copy teaches people to skip the menu next time.
-
-**Name groups only when the menu mixes kinds.** File and Share labels help a long menu. A menu of four items reads fine without them.
 
 ## Variants
 
@@ -50,6 +36,8 @@ People meet context menus when they right-click a row, a card or a file, or pres
 
 ## Behavior
 
+The words, the length and the keys are those of a [menu](/docs/menu).
+
 **Open where people are looking.** The popup opens at the pointer, so the first item is right under the finger or the cursor. Near the edge of the screen it flips or slides to stay in view.
 
 **Keep the target marked while the menu is open.** People want proof that Delete hits the row they meant. Keep the row highlighted until the menu closes.
@@ -60,14 +48,6 @@ People meet context menus when they right-click a row, a card or a file, or pres
 </Callout>
 
 **Open on a long press on touch.** Touch screens have no right-click. Holding a finger on the trigger area opens the same menu. There the text inside can't be selected, because one long press can't do both. With a mouse it still can.
-
-**Appear at once.** The menu has no open animation. People asked for it on purpose, and any delay feels slow.
-
-**Close after an action.** Choosing an item, pressing outside or pressing Escape closes the menu. Checkbox, switch and radio items stay open, so people can change several settings in a row.
-
-**Move with the keyboard.** Arrow keys move the highlight and wrap around at the ends. Typing a letter jumps to the next item that starts with it. Enter or Space runs the item. Right arrow opens a submenu, left arrow closes it.
-
-**Grow on small screens.** Below 640 px items are 32 px tall with 16 px text, so a fingertip hits the right one. From 640 px they are 28 px with 14 px text.
 
 ### Specifications
 

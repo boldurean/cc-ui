@@ -17,25 +17,11 @@ Inside go the controls you already know: [buttons](/docs/button), toggles, toggl
 
 **Use a toolbar for the controls of one area.** A toolbar belongs to the editor or table it sits on. People look at it when they work on that area, and the page around it keeps its own actions.
 
-**Keep only the tools people use most.** Every extra control makes the others harder to tell apart and to hit. Put the everyday tools in the bar and the rare ones in a [menu](/docs/menu) at the end.
+**Keep only the tools people use most.** Every extra control makes the others harder to tell apart and to hit. The rare ones go into a [menu](/docs/menu) at the end, so the bar stays on one line, on a phone too.
 
 **Group by task and keep the order steady.** Alignment together, number formats together, Save at the end. People learn where each group is and reach for it without reading.
 
-**Prefer icons with a name.** A toolbar is dense, so icons save room. Every icon button needs an `aria-label`, and a [tooltip](/docs/tooltip) with the same words, so people who don't know the icon can learn it.
-
 **Use a toggle, not a switch or a checkbox.** A bar holds tools. A switch there reads as a saved setting and a checkbox as part of a form, so people miss both. A toggle shows on and off the way the other tools do.
-
-**Keep the main action at the end.** Save, or whatever finishes the work, goes last as a filled button. People read the bar from left to right and finish on it, like in a dialog footer.
-
-**Fit the bar on a phone.** A toolbar that wraps onto two lines loses its groups. Move rare controls into a [menu](/docs/menu) at the end on narrow screens.
-
-## Content
-
-**Name icon buttons by what they do.** Align left, Format as currency. The same words go in the `aria-label` and the tooltip.
-
-**Label text buttons with a verb.** Save, Export. A toolbar button runs an action like any other button. New works too, because people know it from every app.
-
-**Name the toolbar when the page has more than one.** An `aria-label` such as Note formatting tells screen reader users which area the bar controls.
 
 ## Variants
 
@@ -49,7 +35,7 @@ The toolbar has one look. Its controls bring their own:
 
 ## Behavior
 
-**Take one Tab stop.** People Tab into the toolbar and Tab out of it again, instead of stopping on every control. Inside, the arrow keys move between controls and wrap around at the ends. The focus stays on the last control used, so Tab back in returns there.
+**Tab returns to the control people used last.** Inside the bar the arrow keys move, and wrap around at the ends.
 
 **Keep disabled buttons reachable.** A disabled toolbar button stays in the arrow key path, so screen reader users still hear that it exists and that it is off.
 

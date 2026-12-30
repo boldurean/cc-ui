@@ -713,6 +713,38 @@ const site = {
       'the loader leaves': () => goes(words('Interactions added')),
     };
   },
+  '/docs/patterns': ({ goes, isInView, page, shows }) => {
+    const card = page.locator('main li a', { hasText: 'Dialogs and sheets' });
+    return {
+      'a drawing leads to its page': () =>
+        card.click().then(() => shows(title(page, 'Dialogs and sheets'))),
+      'the way back leads to the same place': () =>
+        page.goBack().then(() => isInView('main li a[href="/docs/dialogs-and-sheets"]')),
+      'the old page Which component? leads here': () =>
+        page
+          .goto(new URL('/docs/which-component', page.url()).href)
+          .then(() => shows(title(page, 'Patterns')))
+          .then(() => goes(title(page, 'Which component?'))),
+    };
+  },
+  '/docs/deleting': ({ goes, page, shows }) => {
+    const scene = page.getByRole('region', { name: 'Ask first' });
+    const inside = scene.frameLocator('iframe');
+    const question = inside.getByRole('alertdialog');
+    const pressOn = async (name) => {
+      const { x, y, width, height } = await inside.getByRole('button', { name }).boundingBox();
+      await page.mouse.click(x + width / 2, y + height / 2);
+    };
+    return {
+      'the question stands open': () => scene.scrollIntoViewIfNeeded().then(() => shows(question)),
+      'the first press on its button counts': () =>
+        page
+          .waitForTimeout(400)
+          .then(() => pressOn('Keep draft'))
+          .then(() => goes(question)),
+      'the button behind it asks again': () => pressOn('Delete draft').then(() => shows(question)),
+    };
+  },
   '/docs/select': thereAndBack('#installation'),
   '/docs/scenes/form': thereAndBack('#one-step-of-three'),
   '/docs/scenes/data-table': ({ page, shows }) => {

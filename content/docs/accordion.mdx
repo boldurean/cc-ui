@@ -3,13 +3,6 @@ title: Accordion
 description: An accordion stacks sections under headings, so people open only the ones they need.
 ---
 
-import {
-  Accordion,
-  AccordionItem,
-  AccordionPanel,
-  AccordionTrigger,
-} from '../../registry/default/ui/accordion';
-
 <Example name="accordion-1" />
 
 People meet accordions in help pages, settings and long forms, where most sections can stay closed. An accordion is a list of items, and every item is made of two parts.
@@ -23,8 +16,6 @@ A thin line runs between the items, so the list reads as one block.
 
 **Use an accordion when people need only part of the content.** In a page of questions, people look for their one question and skip the rest. When people need to read every section, show the sections open. A closed section costs a press, and a reader who needs all of them pays it every time.
 
-**Keep what people must see out of a closed panel.** A required field or a warning inside a closed section is easy to miss. Put it above the accordion, where nobody has to open anything to find it. Steps are the exception, as long as each one opens by itself when its turn comes.
-
 **Let one section open at a time by default.** Opening a section closes the one before, so the list stays short and people keep their place. Allow several open sections only when people compare them side by side, or when steps open by themselves.
 
 **Don't nest accordions.** A section inside a section hides content two presses deep, and people lose track of what is open. Split the content into more items at one level instead.
@@ -33,38 +24,7 @@ A thin line runs between the items, so the list reads as one block.
 
 People scan the headings to decide what to open. A clear heading saves them from opening every section to find out.
 
-**Name what is inside.** Delivery times, Returns, Warranty. A heading that names the content tells people whether to open it. More or Details says only that something is hidden.
-
-<DoDont grows>
-  <Dont>
-    <Accordion className="w-full">
-      <AccordionItem value="1">
-        <AccordionTrigger>Details</AccordionTrigger>
-        <AccordionPanel>Most orders arrive within 2 working days.</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="2">
-        <AccordionTrigger>More</AccordionTrigger>
-        <AccordionPanel>Send a part back within 30 days.</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
-  </Dont>
-  <Do>
-    <Accordion className="w-full">
-      <AccordionItem value="1">
-        <AccordionTrigger>Delivery times</AccordionTrigger>
-        <AccordionPanel>Most orders arrive within 2 working days.</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="2">
-        <AccordionTrigger>Returns</AccordionTrigger>
-        <AccordionPanel>Send a part back within 30 days.</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
-  </Do>
-</DoDont>
-
 **Ask the question people would ask.** In a help page, write the heading as the question itself, such as When do the parts arrive? People recognize their own words faster than a topic name.
-
-**Keep headings short.** A heading that wraps still works, and the chevron stays on its first line. But a column of two-line headings is slow to scan.
 
 **Answer first in the panel.** People open a section for one fact. Put that fact in the first sentence and the detail after it.
 
@@ -82,9 +42,7 @@ An accordion should feel like turning a page in place. It opens where people pre
 
 **Open in place.** The heading people pressed stays where it is. The panel grows from nothing to its full height in 200 ms, and the items below slide down to make room. The chevron turns over at the same pace.
 
-**Let people change their mind.** A second press on a section that is still opening closes it from where it is. Nothing waits for the motion to end, so a quick reader is never held up.
-
-**Work the same with a keyboard.** Every trigger is a button in the Tab order. Enter and Space open and close it, and focus stays on the trigger, so people can open the next section right away.
+**Enter and Space open and close it.** The focus stays on the heading, so people can open the next one right away.
 
 <Callout tone="developer">
   Every trigger sits inside an `h3`, so screen reader users can jump from section to section by
@@ -97,8 +55,6 @@ An accordion should feel like turning a page in place. It opens where people pre
   Pass `hiddenUntilFound` to keep closed panels in the page with `hidden="until-found"`. Find in
   page then searches them and opens the section that matches.
 </Callout>
-
-**Dim what people can't open.** A disabled item, or a whole disabled accordion, dims its triggers to 64% and ignores presses.
 
 ### Specifications
 

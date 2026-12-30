@@ -76,7 +76,7 @@ const ResultCount = () => {
 
   return (
     <AutocompleteStatus className="sr-only">
-      {count > 0 && `${count} ${count === 1 ? 'result' : 'results'}`}
+      {count > 0 && `${count} of ${suggestions.length + commands.length} entries`}
     </AutocompleteStatus>
   );
 };

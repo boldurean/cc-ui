@@ -30,20 +30,12 @@ Most palettes live in a dialog. The same parts also work on the page, without on
 
 ## Content
 
-**Name items the way people would type them.** Clipboard history, not History (clipboard). The filter matches what people type against the label, so the first word should be the one they think of first.
-
 **Write a placeholder that says what to search.** A form field has a label above it, a palette has not. So the placeholder tells people what the list holds before they type, such as Search for apps and commands…
 
 <Callout tone="developer">
   A placeholder is a hint, and it goes away as people type. Pass `aria-label` to `CommandInput` too,
   such as Search pages and actions, so a screen reader always has a name for the field.
 </Callout>
-
-**Say plainly when nothing matches.** No results found. Keep it short. The input above already shows what they typed.
-
-**Offer a next step when you can.** An empty list leaves people stuck. One item such as Search all orders for the typed words, or a line on what the palette can find, keeps them moving.
-
-**Show the shortcut next to an item when it has one.** People who see ⌥N next to Create snippet learn to skip the palette next time.
 
 ## Variants
 
@@ -63,10 +55,6 @@ Most palettes live in a dialog. The same parts also work on the page, without on
   The list filters without a word to screen readers, and only `CommandEmpty` is read out. Add an
   `AutocompleteStatus` inside `Command` that says how many items match, such as 12 results.
 </Callout>
-
-**Move with the keyboard.** Up and down arrows move the highlight, Enter runs the item, Escape closes the palette and focus goes back to the button that opened it.
-
-**Open at once.** The palette stands near the top of the screen, where people's eyes already are. It opens and closes with no motion, because people call it with a shortcut many times a day and start to type right away. The backdrop dims the page to 32% black and blurs it.
 
 **Scroll inside, never the page.** The palette is at most 480 px tall. Longer lists scroll inside the panel and fade at the edge, so people see there is more.
 

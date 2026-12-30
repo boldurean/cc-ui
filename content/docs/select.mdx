@@ -15,15 +15,7 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 
 ## Best practices
 
-**Use a select for a short, fixed list.** People open it, see every option and pick one. Two to five options that people should compare go in a [radio group](/docs/radio-group) when the page has room for them. From about ten options on, let people type: give the list a [search](#with-search), or take a [combobox](/docs/combobox), where they start right in the field. A combobox can also be emptied again.
-
-**Show a value from the start.** When one answer is the usual one, make it the default. When there is no good default, show a placeholder that asks, such as Select a priority, so people see the field is still open.
-
-**Give the select a visible label.** Put it in a `Field` with a `FieldLabel`, or give it a `SelectLabel`. A trigger that only shows Normal does not say what is normal. In a row or a table, where the words beside it say what it is about, an `aria-label` such as Role of Fergal Coffey is enough.
-
-**Use a menu for actions.** A select holds a value. When the options do something, such as Export or Delete, use a [menu](/docs/menu).
-
-**Don't use a select to switch between views.** A select hides its choices until people press it. When a few views fit side by side, [tabs](/docs/tabs) show them all and switch in one press.
+**Use a select for a short, fixed list.** People open it, see every option and pick one. From about ten options on, give it a [search](#with-search).
 
 <Callout tone="developer">
   Pass the options to `items` on the root as well. `SelectValue` then shows the label of the picked
@@ -32,15 +24,7 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 
 ## Content
 
-**Name the setting in the label.** Priority, Country, Delivery. The label is a noun people can scan.
-
-**Keep options short and alike.** Low, Normal, High, Urgent. Options of the same shape are easier to compare, and they fit the trigger without being cut off.
-
-**Order options the way people think of them.** From low to high, from small to large, or from A to Z. Put the most common first only when there is no natural order.
-
-**Use sentence case and no full stops.** An option is a name, not a sentence.
-
-**Keep the help short.** Help for the whole choice goes in a `FieldDescription` below the trigger, where it stays in view while the list is closed. An option can have one short second line when its name does not say enough, such as what a role allows.
+**Give an option a second line only when its name does not say enough,** such as what a role allows. Help for the whole choice goes in a `FieldDescription` below the trigger, where it stays in view while the list is closed.
 
 ## Variants
 
@@ -51,8 +35,6 @@ Long lists can split into groups with small gray labels. The trigger comes in th
 - **With an avatar.** A person's avatar before the name, the same one in the trigger and in the list. A 20 px avatar has as much space on its left as above and below.
 - **With search.** A field above the options that narrows them. Use it from about ten options on, when people know the name of what they want.
 - **Grouped.** `SelectGroup` with a `SelectGroupLabel`, and a `SelectSeparator` between groups, for a list that mixes kinds of things.
-
-**Pick the size by the space, not by importance.** Set `size` on `SelectTrigger`. Small fits toolbars and dense tables, default fits forms, large fits one choice on its own.
 
 ## Behavior
 
@@ -69,13 +51,6 @@ A select should feel like a native menu. It opens where people look and closes a
 **Keep the page still while the list is open.** The page behind does not scroll, and a press outside only closes the list. Set `modal={false}` to keep the page usable.
 
 **Scroll a long list with arrows.** When the list is taller than the screen, arrows at the top and the bottom scroll it while the pointer rests on them.
-
-**Grow on small screens.** Below 640 px the trigger is one step taller, items grow from 28 to 32 px, and the text grows to 16 px, so iOS never zooms the page.
-
-<Callout>
-  On touch screens the trigger has an invisible hit area of at least 44 px high, even at the small
-  size.
-</Callout>
 
 ### Specifications
 

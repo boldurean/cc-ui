@@ -76,8 +76,7 @@ export function InputGroup20() {
             </Button>
           )}
           <span aria-live="polite">
-            {count}
-            <span className="@max-2xs:sr-only">{count === 1 ? ' result' : ' results'}</span>
+            {count} of {countIn(scope, '')}
           </span>
         </InputGroupAddon>
         <Select items={scopes} onValueChange={(next) => setScope(next ?? scope)} value={scope}>

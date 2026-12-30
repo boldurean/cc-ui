@@ -2,9 +2,8 @@ import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { choicePictures } from '@/components/docs/kit/choice-pictures';
 import { linkClassName } from '@/components/docs/kit/sections';
+import { slugOf } from '@/lib/shared';
 import { cn } from 'cn';
-
-export const slugOf = (component: string) => component.toLowerCase().replaceAll(' ', '-');
 
 export type ChoiceProps = { component: string; job: string; children: ReactNode };
 

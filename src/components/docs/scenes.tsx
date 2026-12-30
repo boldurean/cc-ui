@@ -3,22 +3,25 @@ import {
   Children,
   createElement,
   isValidElement,
+  type MouseEvent,
   type ReactNode,
   type RefObject,
   useEffect,
   useRef,
   useState,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { CodePanel } from '@/components/docs/kit/code-block';
 import { CopyButton } from '@/components/docs/kit/copy-button';
 import { all, Group, type GroupProps, Groups } from '@/components/docs/kit/groups';
 import { holdStill } from '@/components/docs/kit/hold-still';
+import { PartLinks } from '@/components/docs/kit/pattern-links';
 import { Pulled } from '@/components/docs/kit/pulled';
 import { Sleeping, whenNear } from '@/components/docs/kit/sleeping';
 import { isExampleReady, toInstallCode, useExample } from '@/components/docs/kit/sources';
 import { Toc } from '@/components/docs/page';
 import { headingOf, sceneGroups, textOf } from '@/components/docs/toc-groups';
-import { enterScene } from '@/lib/shared';
+import { enterScene, type Spot } from '@/lib/shared';
 import { Button } from '@/registry/default/ui/button';
 import {
   Dialog,
@@ -132,33 +135,36 @@ const useNear = (element: RefObject<HTMLElement | null>) => {
 
 const rootApi = getRouteApi('__root__');
 
+const spotIn = (frame: HTMLIFrameElement, { clientX, clientY }: MouseEvent): Spot => {
+  const { left, top, width } = frame.getBoundingClientRect();
+  const scale = frame.offsetWidth / width;
+  return { x: (clientX - left) * scale, y: (clientY - top) * scale };
+};
+
 type WindowProps = {
   name: string;
   title: string;
   wide: boolean;
-  presses: number;
-  onPress: () => void;
+  awake: boolean;
+  frame: RefObject<HTMLIFrameElement | null>;
+  onPress: (spot: Spot) => void;
 };
 
-const OpenedWindow = ({ name, title, wide, presses, onPress }: WindowProps) => {
+const OpenedWindow = ({ name, title, wide, awake, frame, onPress }: WindowProps) => {
   const stage = useRef<HTMLDivElement>(null);
-  const frame = useRef<HTMLIFrameElement>(null);
   const near = useNear(stage);
   const { theme } = rootApi.useLoaderData();
   const { height, frame: frameClass } = windows[name.replace(/-\d+$/, '')] ?? dialogWindow;
 
-  useEffect(() => {
-    if (presses > 0) frame.current?.contentWindow?.dispatchEvent(new Event(enterScene));
-  }, [presses]);
-
   return (
     <div
       ref={stage}
+      role="presentation"
       className={cn(
         'relative cursor-pointer overflow-hidden rounded-2xl bg-canvas text-foreground',
         height
       )}
-      onPointerDown={onPress}
+      onClick={(event) => frame.current && onPress(spotIn(frame.current, event))}
     >
       {near ? (
         // oxlint-disable-next-line react/iframe-missing-sandbox
@@ -167,7 +173,7 @@ const OpenedWindow = ({ name, title, wide, presses, onPress }: WindowProps) => {
           ref={frame}
           title={title}
           src={`/examples/${name}?open=true`}
-          inert={presses === 0}
+          inert={!awake}
           className={cn(
             'absolute top-1/2 h-[calc(100%/var(--shrink))] w-[calc(100%/var(--shrink))] -translate-y-1/2 scale-(--shrink) [--shrink:0.9]',
             wide && wideWindow,
@@ -185,8 +191,9 @@ type CardProps = {
   actions: ReactNode;
   stage: ReactNode;
 };
+type Look = (props: CardProps) => ReactNode;
 
-const Card = ({ id, title, actions, stage }: CardProps) => (
+const SceneCard = ({ id, title, actions, stage }: CardProps) => (
   <>
     {stage}
     <div className="flex items-center gap-1">
@@ -198,15 +205,15 @@ const Card = ({ id, title, actions, stage }: CardProps) => (
   </>
 );
 
-const OpenedScene = ({
-  name,
-  title,
-  wide,
-  actions,
-  ...card
-}: Omit<CardProps, 'stage'> & { name: string; wide: boolean }) => {
-  const [presses, setPresses] = useState(0);
-  const press = () => setPresses((count) => count + 1);
+type OpenedProps = Omit<CardProps, 'stage'> & { name: string; wide: boolean; look: Look };
+
+const OpenedScene = ({ name, title, wide, actions, look: Card, ...card }: OpenedProps) => {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [awake, setAwake] = useState(false);
+  const enter = (detail?: Spot) => {
+    flushSync(() => setAwake(true));
+    frame.current?.contentWindow?.dispatchEvent(new CustomEvent(enterScene, { detail }));
+  };
 
   return (
     <Card
@@ -217,13 +224,19 @@ const OpenedScene = ({
           name={name}
           title={textOf(title)}
           wide={wide}
-          presses={presses}
-          onPress={press}
+          awake={awake}
+          frame={frame}
+          onPress={enter}
         />
       }
       actions={
         <>
-          <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={press}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+            onClick={() => enter()}
+          >
             Try it<span className="sr-only">: {title}</span>
           </Button>
           {actions}
@@ -246,8 +259,9 @@ const LiveScene = ({
   wide = false,
   opened = false,
   pulled = false,
+  look: Card = SceneCard,
   children,
-}: SceneProps) => {
+}: SceneProps & { look?: Look }) => {
   const code = useExample(name)?.code ?? '';
   const { id, children: title } = headingOf(children);
   const about = Children.toArray(children).filter(isValidElement).slice(1);
@@ -259,7 +273,7 @@ const LiveScene = ({
   };
 
   return opened ? (
-    <OpenedScene {...card} name={name} wide={wide} />
+    <OpenedScene {...card} name={name} wide={wide} look={Card} />
   ) : (
     <Card {...card} stage={pulled ? <Pulled>{stage}</Pulled> : stage} />
   );
@@ -284,3 +298,42 @@ export const Scene = (props: SceneProps) => {
     </article>
   );
 };
+
+const CaseCard = ({ actions, stage }: CardProps) => (
+  <>
+    {stage}
+    <div className="flex">{actions}</div>
+  </>
+);
+
+type CaseProps = {
+  when: string;
+  uses: readonly string[];
+  scene: string;
+  opened?: boolean;
+  children: ReactNode;
+};
+
+export const Case = ({ when, uses, scene, opened, children }: CaseProps) => (
+  <section
+    aria-labelledby={headingOf(children).id}
+    className="@container border-t py-6 first:border-t-0 first:pt-0"
+  >
+    <div className="grid gap-x-7 gap-y-5 @min-[42rem]:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="flex flex-col items-start gap-1.5 [&_:is(h2,p)]:m-0">
+        <p>{when}</p>
+        {children}
+        <PartLinks parts={uses} className="pt-1 text-sm leading-5" />
+      </div>
+      <Sleeping
+        name={`scene/${scene}`}
+        className="flex min-w-0 flex-col gap-1.5"
+        isReady={isExampleReady(scene)}
+      >
+        <LiveScene name={scene} opened={opened} look={CaseCard}>
+          {children}
+        </LiveScene>
+      </Sleeping>
+    </div>
+  </section>
+);

@@ -14,12 +14,14 @@ import {
   AliasesTable,
   AllComponents,
   AnchoredToastProvider,
+  Case,
   Checks,
   CheckYourScreen,
   Choice,
   Choices,
   GuidelineSwitch,
   Palette,
+  PatternList,
   PrimitivesTable,
   Roles,
   Scene,
@@ -29,8 +31,10 @@ import {
   ToastProvider,
   WatchExample,
 } from '@/components/docs/kit/page-parts';
+import { PartsAtWork } from '@/components/docs/kit/pattern-links';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
 import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
+import { State, States } from '@/components/docs/kit/states';
 import { Step, Steps } from '@/components/docs/kit/steps';
 import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/tables';
 import { Demo, Example } from '@/components/example';
@@ -173,6 +177,9 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Button,
     Demo,
     Example,
+    Case,
+    PartsAtWork,
+    PatternList,
     Scenes,
     Task,
     Scene,
@@ -190,6 +197,8 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Do,
     Dont,
     DoDont,
+    States,
+    State,
     Steps,
     Step,
     Palette,

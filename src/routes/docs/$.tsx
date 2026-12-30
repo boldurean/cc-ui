@@ -166,7 +166,7 @@ const Page = () => {
   );
 };
 
-const movedPages: Record<string, string> = { colours: 'colors' };
+const movedPages: Record<string, string> = { colours: 'colors', 'which-component': 'patterns' };
 
 type PageData = Awaited<ReturnType<typeof serverLoader>>;
 

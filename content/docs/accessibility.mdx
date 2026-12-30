@@ -5,32 +5,30 @@ description: What CC UI does for people who use a keyboard, a screen reader or l
 
 Every CC UI part is built on Base UI, so roles, keys and focus come with it. Some things only your app can do: name things, write the words and keep the order. This page says which is which.
 
-- **What the parts do.** Keyboard, focus, overlays, touch, status and text size, out of the box.
+- **What the parts do.** Keyboard, focus, touch, status and text size, out of the box.
 - **What your app does.** Names, labels, order and words.
 - **How to check.** A short list to run before a screen ships.
 
 ## What the parts do for you
 
-- **Keyboard.** Every control works with Tab, Enter, Space and the arrow keys. Menus, tabs and toolbars take one Tab stop and move with the arrows inside.
-- **Focus.** Buttons and other controls draw a 2 px Azure ring with a 1 px gap when the keyboard reaches them, never when people press them with a mouse or a finger. A field turns its edge Azure while people type in it. A control that is half out of view scrolls in, so people always see the whole ring.
-- **Overlays.** Dialogs, sheets and drawers keep focus inside, close with Escape and give focus back to the control that opened them.
-- **Touch.** Buttons, toggles, selects, checkboxes, radios, switches and slider thumbs grow an invisible area of at least 44 × 44 px on touch screens, so a thumb finds them the first time.
+- **Keyboard, focus and touch.** Every control answers the same keys, shows the same ring and has room for a thumb. See [Controls](/docs/controls).
+- **Windows.** Dialogs, sheets and drawers keep the focus inside and give it back. See [Dialogs and sheets](/docs/dialogs-and-sheets).
 - **Status.** The Paper Loader and toasts tell screen readers once, without moving focus.
 - **Text size.** Sizes are in `rem`, so every part grows with the text size people set in the browser.
 
 ## What your app must do
 
-**Name every icon-only control.** A bin icon means nothing to a screen reader, so people hear only "button". Give it an `aria-label` with the words its tooltip shows, such as Delete order.
+**Name every icon-only control.** A bin icon means nothing to a screen reader, so people hear only "button". Give it an `aria-label`, such as Delete order, and a [tooltip](/docs/tooltip) with the same words when not everyone knows the icon.
 
-**Put a label on every field.** Wrap the control in a [Field](/docs/field) with a label. A placeholder is an example, not a name: it goes as soon as people type.
+**Put a label on every field.** Wrap the control in a [Field](/docs/field) with a label. A placeholder goes as soon as people type. An `aria-label` alone is enough only for a search box, and where the place already says what it is, such as a row of a table.
+
+**Name every group.** A group of boxes has its question as the [legend](/docs/fieldset). A toolbar, a row of buttons or a segmented control gets an `aria-label`, such as Text alignment. A screen reader says it when people come in.
 
 **Keep the name people hear the same as the words they see.** People who steer by voice say the label they see. An `aria-label` with other words breaks their command.
 
-**Never show a state with color alone.** A red edge or a green badge needs a word or an icon too. Some people can't tell red from green, and a screen reader hears no color.
+**Keep the name when the state changes.** The pressed look already says that it is on. A name that flips from Mute to Unmute sounds like another control.
 
 **Keep the order on screen and in the code the same.** People who use Tab or a screen reader move in source order. Never reorder with CSS `order` or a positive `tabIndex`.
-
-**Let Enter send a form.** Give the main button `type="submit"`. A button renders `type="button"` unless you say so, and then neither Enter nor a press sends the form.
 
 **Leave the focus ring some room.** A box that scrolls or hides what sticks out of it cuts the ring off too, and people on a keyboard lose their place. Give the box 4 px of padding, or draw the ring inside the control with `focus-visible:ring-inset`.
 

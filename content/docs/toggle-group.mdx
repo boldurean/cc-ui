@@ -24,11 +24,7 @@ A group lets one item be on at a time, or any number with `multiple`. It comes i
 
 **Group tools that act on the same thing.** Bold, italic and underline all change the selected text. Alignment changes the paragraph. A group tells people that its items belong together, so keep unrelated tools in their own group.
 
-**Keep actions out of a toggle group.** Every item in a group stays pressed or released. Clear formatting, put among them, looks like one more thing to turn on. Give it its own button beside the group.
-
 **Pick one or many by what the options mean.** Text can only be aligned one way, so an alignment group lets one item be on. Text can be bold and italic at once, so a format group takes `multiple`.
-
-**Name the group.** Pass `aria-label` to the group, such as Text alignment. A screen reader says the name when focus enters, so people know what the items choose between.
 
 **Put a separator between outline items.** The outline group joins its items into one frame and drops the edges between them. Without a separator, the items run together and people can't see where one ends.
 
@@ -74,12 +70,6 @@ A group lets one item be on at a time, or any number with `multiple`. It comes i
 
 People read the items to know what each one turns on. The rules for a toggle label apply to every item.
 
-**Give every icon item a name.** Pass `aria-label` to each item, and add a tooltip when the icon is not one that everyone knows.
-
-**Keep the order people expect.** Left, center, right. Bold, italic, underline. People find a tool by where it was last time, so don't sort by use.
-
-**Use icons or words, not both.** A row that is half pictures and half words looks like two controls pushed together. If one item needs a word, give every item one.
-
 **Keep groups short.** Two to five items. A longer row is hard to scan, and on a phone it wraps or overflows. Move the rest into a menu. The seven days of a week are the exception, because everyone knows them and their order.
 
 ## Variants
@@ -100,14 +90,6 @@ A toggle group should feel like a row of keys that know about each other. A pres
 **Release the others on press.** In a group that allows one, pressing an item turns it on and releases the item that was on before. Pressing the item that is on releases it too.
 
 **Let each item stand alone with `multiple`.** Every item turns on and off by itself, like separate toggles that share a frame.
-
-**Take one Tab stop.** Tab moves into the group and out again. Arrow keys move between items, Home and End jump to the first and last, and focus loops from the end back to the start. Space and Enter press the item in focus.
-
-**Show focus only to keyboard users.** Keyboard focus draws a 2 px ring with a 1 px gap. The item in focus rises above its neighbors, so the ring is never cut off.
-
-**Dim what people can't use.** A disabled group fades every item to 64%. A single disabled item fades alone, and the rest keep working.
-
-**Grow on small screens.** Below 640 px every size goes one step up, to 32, 36 and 40 px tall, as Toggle does.
 
 ### Specifications
 

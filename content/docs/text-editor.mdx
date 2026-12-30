@@ -3,7 +3,6 @@ title: Text editor
 description: A text editor takes an answer, a note or a guide, with lists, links and bold words.
 ---
 
-import { Button } from '../../registry/default/ui/button';
 import { RichText } from '../../registry/default/ui/rich-text';
 
 <Example name="text-editor-1" />
@@ -24,24 +23,9 @@ People write in a text editor when one plain line of words is not enough: an ans
 
 **Let people write the way they know.** A dash and a space start a list, and the usual keys make words bold. Nobody has to take the hand off the keyboard.
 
-**Never lose a word.** Keep a draft while people write, and keep the text when sending fails.
-
 **Show a stored text without the editor.** Fifty comments need no fifty editors. `RichText` draws them with the same look.
 
 ## Content
-
-**Name the text, not the field.** Write an answer, What did you see? The placeholder says what helps, and it goes away with the first letter.
-
-**Say on the button what happens.** Send answer, Save note, Publish. Submit leaves people guessing who will read it.
-
-<DoDont>
-  <Dont>
-    <Button>Submit</Button>
-  </Dont>
-  <Do>
-    <Button>Send answer</Button>
-  </Do>
-</DoDont>
 
 **Use one look to say one thing.** A bold time is found at once. A line in which half is bold has no point that stands out.
 
@@ -81,8 +65,6 @@ People write in a text editor when one plain line of words is not enough: an ans
     />
   </Do>
 </DoDont>
-
-**Put a link on the words that name the page.** The port plan, not click here and not the whole address.
 
 ## Behavior
 

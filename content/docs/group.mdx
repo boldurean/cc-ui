@@ -3,7 +3,6 @@ title: Group
 description: A group joins a few related controls into one row, so people read them as one tool.
 ---
 
-import { Button } from '../../registry/default/ui/button';
 import { Group, GroupSeparator } from '../../registry/default/ui/group';
 
 <Example name="group-1" />
@@ -48,8 +47,6 @@ A group can also hold fixed text, such as https:// in front of an input, and oth
   </Do>
 </DoDont>
 
-**Name the group.** Pass `aria-label`, such as File actions. A screen reader says the name when focus enters the group, so people know what the controls are for.
-
 **Keep one variant and one size in a group.** A group reads as one control. When one part is filled and the next is outlined, or one is taller, the row looks broken.
 
 **Keep the main action out of the group.** Save or Book transfer finishes the work, so it stands alone at the end of the row. Joined to Print and Export, it reads as one more everyday action. It may share a group only with a button that opens other ways to do the same thing, such as a menu with Order next Monday beside Place order.
@@ -67,8 +64,6 @@ The controls in a group follow their own content rules. The group adds two of it
 
 **Write group text as the value reads.** https://, .com, kg. The text is part of the value people build, so write it exactly as it will appear, not as an instruction such as Enter a domain.
 
-**Give every icon button a name.** In a row of icons, people tell them apart by shape alone. Pass `aria-label` to each, and add a tooltip when the icon is not one that everyone knows.
-
 ## Variants
 
 A group has no variants of its own. It takes the look of the controls inside it.
@@ -76,8 +71,6 @@ A group has no variants of its own. It takes the look of the controls inside it.
 - **Horizontal.** The default. Controls sit side by side.
 - **Vertical.** Set `orientation="vertical"` to stack controls, such as zoom in and zoom out on a map. Turn the separators to `orientation="horizontal"`.
 - **Nested.** A group of groups, such as page numbers next to previous and next. The outer group spaces the inner ones 8 px apart.
-
-**Pick the size on the controls.** Give every control in a group the same size. The group follows them.
 
 ## Behavior
 
@@ -87,11 +80,7 @@ A group should feel like one control with several keys. It changes how the contr
 
 **Use a toolbar for a long row.** Eight icon buttons in a group are eight Tab stops, and keyboard users press Tab eight times to get past them. A [toolbar](/docs/toolbar) makes the row one stop, with the arrow keys inside.
 
-**Show the whole focus ring.** The control in focus rises above its neighbors, so its ring is never cut off by the next control.
-
 **Keep the edge whole around a focused input.** When an input, select or number field next to a separator has focus, the separator takes the ring color and moves 1 px. The focus edge then runs unbroken around the field.
-
-**Dim only what people can't use.** A disabled control fades alone. The others in the group keep working.
 
 ### Specifications
 

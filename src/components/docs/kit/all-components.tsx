@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { createElement, useState } from 'react';
-import { slugOf } from '@/components/docs/kit/choices';
+import { slugOf } from '@/lib/shared';
 import { all, Group, Groups } from '@/components/docs/kit/groups';
 import { holdStill } from '@/components/docs/kit/hold-still';
 import { lastLook } from '@/components/docs/kit/last-visit';

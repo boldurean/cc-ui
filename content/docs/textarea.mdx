@@ -16,8 +16,6 @@ Every textarea comes in three sizes, which differ in padding and starting height
 
 **Use a textarea when the answer can run over one line.** A one-line input hides the start of a long sentence as people type. A textarea shows all of it, so people can read back what they wrote.
 
-**Always give it a visible label.** As with an input, the placeholder goes away when people type. Put the textarea in a `Field` with a `FieldLabel`. When it is the only field in a card, the card's title can be its label, linked with `aria-labelledby`.
-
 **Say how much people may write.** When there is a limit, put it in the description and set `maxLength`, so the browser stops at the limit instead of the server refusing the form.
 
 **Show what is left as people near the limit.** At the limit the box stops taking letters and says nothing, so people think it is stuck. Once they get close, let the description count down, such as 40 characters left.
@@ -28,11 +26,9 @@ Every textarea comes in three sizes, which differ in padding and starting height
   instead.
 </Callout>
 
-**Let it grow.** The textarea starts at about three lines and grows with the text, so people never scroll inside a small box. In a tight space, cap it with `className="[&_textarea]:max-h-40"`, and the text scrolls inside from there.
+**Let it grow.** The textarea starts at about three lines and grows one line at a time, so people never scroll inside a small box. A browser without `field-sizing: content` keeps the starting height and scrolls. In a tight space, cap it with `className="[&_textarea]:max-h-40"`.
 
 ## Content
-
-**Use the placeholder for an example.** e.g. Ring the bell at gate 3 shows the kind of note that helps. Rules belong in the description.
 
 **Say in the label what people should write about.** Reason for the return tells them. Comments leaves them to guess.
 
@@ -45,18 +41,6 @@ Every textarea comes in three sizes, which differ in padding and starting height
 - **Large.** More padding, for a form where writing is the main task.
 
 ## Behavior
-
-**Grow with the text.** The textarea uses `field-sizing: content`, so it grows one line at a time as people type, in browsers that support it. Elsewhere it keeps its starting height and scrolls.
-
-**Show focus on the frame.** When the textarea has focus, its edge turns to the ring color with a 3 px soft ring around it.
-
-**Show a problem on the frame.** When a `Field` marks the textarea invalid, the edge turns red and the message sits under it.
-
-**Dim what people can't use.** A disabled textarea fades to 64%.
-
-**Flatten what people can only read.** A read-only textarea is a quiet gray plate without an edge or a shadow. The words keep their full ink, so people can read, pick and copy them.
-
-**Grow on small screens.** Below 640 px the text grows to 16 px so iOS never zooms the page, and the starting height grows with it.
 
 ### Specifications
 

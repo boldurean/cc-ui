@@ -18,18 +18,10 @@ The field wires these together for screen readers, so the label names the contro
 
 **Wrap every form control in a field.** A field gives the control its name, its hint and its error in one place. Without it, a screen reader announces an input with no name, and people who can't see the screen don't know what to type. A control that needs only a name, with no hint and no error, can have a [label](/docs/label) instead.
 
-**Always show a label.** A placeholder disappears as soon as people type, and with it the only clue to what the box is for. Keep the label above the control and use the placeholder only for an example value. A search box may go without a visible label when it has a search icon and an `aria-label`.
-
-**Validate when people are done, not while they type.** A red message after the first letter scolds people for a value they have not finished. By default a field checks on submit. Use `validationMode="onBlur"` to check when people leave the control.
-
 <Callout tone="developer">
   `validate` sits on `Field` only. `validationMode` sits on `Field`, or on `Form` for every field at
   once. A field's own setting wins.
 </Callout>
-
-**Put the error where people look.** The message sits right under the control it is about, not in a list at the top of the form. People fix the value without searching for it.
-
-**Never mark a field with red alone.** Some people can't tell red from gray, and a screen reader only says invalid. Show the message in words under the control, so everyone learns what is wrong and how to fix it.
 
 <Callout tone="developer">
   `invalid` on `Field` turns the edge red but shows no message by itself. When you set it, render a
@@ -38,28 +30,7 @@ The field wires these together for screen readers, so the label names the contro
 
 ## Content
 
-**Name the value, not the action.** Order number, Delivery date. A label is a noun people can scan. Leave the verbs for the buttons.
-
 **Use the description for what people need before they type.** Where to find a number, which format to use. Keep it to one line. If it needs more, the form needs to be simpler.
-
-**Say why you ask for personal details.** People hold back a phone number or a birth date when they can't see what it is for. Put the reason in the description, in one plain sentence, such as We call only if the delivery is late.
-
-**Say how to fix it, not only that it is wrong.** Enter the order number, or Use the format PO-12345. An error that only says Invalid leaves people guessing.
-
-<DoDont>
-  <Dont>
-    <div className="flex flex-col gap-2 text-xs">
-      <span className="text-sm font-medium">Order number</span>
-      <span className="text-destructive-foreground">Invalid input.</span>
-    </div>
-  </Dont>
-  <Do>
-    <div className="flex flex-col gap-2 text-xs">
-      <span className="text-sm font-medium">Order number</span>
-      <span className="text-destructive-foreground">Use the format PO-12345.</span>
-    </div>
-  </Do>
-</DoDont>
 
 <Callout tone="developer">
   `FieldError` with no children shows the browser's own message, such as Please fill out this field.
@@ -68,8 +39,6 @@ The field wires these together for screen readers, so the label names the contro
   schema, pass what it gives to `errors` instead, and set `invalid` on `Field`. [Forms](/docs/forms)
   shows it.
 </Callout>
-
-**Mark what is required, or what is optional, never both.** When most fields are required, mark the few optional ones. When most are optional, mark the required ones with an asterisk.
 
 <Callout tone="developer">
   `FieldRequired` draws the asterisk. Screen readers skip it, because they already hear Required

@@ -1,0 +1,135 @@
+---
+title: Controls
+description: What every button, field and box does the same way, so people learn it once.
+---
+
+import { Checkbox } from '../../registry/default/ui/checkbox';
+import { Input } from '../../registry/default/ui/input';
+import { Label } from '../../registry/default/ui/label';
+
+People learn a control once and then stop thinking about it. That works only when the next one answers the same way. So the shared part stands here, and the page of each control says what is special about it.
+
+## Sizes
+
+<FactsTable
+  columns={['Height', 'Where it goes']}
+  rows={[
+    { name: 'xs, 24 px', description: 'Buttons that repeat in every row of a table.' },
+    { name: 'sm, 28 px', description: 'Toolbars, filters and dense tables.' },
+    { name: 'default, 32 px', description: 'Forms, dialogs and most of a page.' },
+    {
+      name: 'lg, 36 px',
+      description: 'One control that stands on its own, such as a search or a sign-in.',
+    },
+    { name: 'xl, 40 px', description: 'The one button of a first page.' },
+  ]}
+/>
+
+**Pick the size by the space, not by importance.** All sizes look and work the same. What matters most is filled, not taller.
+
+**Grow on small screens.** Below 640 px every size goes one step up, and the words grow to 16 px. A fingertip needs the room, and iOS zooms the page into smaller text.
+
+**Leave room for a thumb.** On a touch screen every button, box, switch and slider has an invisible area of at least 44 × 44 px. It looks the same.
+
+## States
+
+<States>
+  <State name="At rest" note="An edge or a fill says that it can be pressed.">
+    <Button variant="outline">Print label</Button>
+    <Checkbox aria-label="Print two" defaultChecked />
+  </State>
+  <State name="Focus" note="An Azure ring, 2 px wide, with a gap of 1 px.">
+    <Button className="ring-2 ring-ring ring-offset-1 ring-offset-background" variant="outline">
+      Print label
+    </Button>
+    <Checkbox
+      aria-label="Print two, with the focus"
+      className="ring-2 ring-ring ring-offset-1 ring-offset-background"
+      defaultChecked
+    />
+  </State>
+  <State name="Busy" note="It keeps its width and takes no second press.">
+    <Button loading>Print label</Button>
+  </State>
+  <State name="Off" note="It fades to 64%, and the reason stands beside it.">
+    <Button disabled variant="outline">
+      Print label
+    </Button>
+    <span className="text-xs text-muted-foreground">No printer near you</span>
+  </State>
+  <State name="Only to read" note="A gray plate without an edge.">
+    <Label className="flex w-full max-w-40 flex-col items-stretch gap-2">
+      Order
+      <Input defaultValue="PO-48213" readOnly />
+    </Label>
+  </State>
+  <State name="Wrong" note="A red edge, and under it what would be right.">
+    <Label className="flex w-full max-w-40 flex-col items-stretch gap-2">
+      Labels
+      <Input aria-invalid defaultValue="500" />
+      <span className="text-xs font-normal text-destructive-foreground">One roll has 250</span>
+    </Label>
+  </State>
+</States>
+
+**Answer at once.** Hover, a press and a tick show in the same frame. Nothing waits for a motion to end.
+
+**Take hover as an extra.** Touch screens have none. What opens under the pointer opens with a press and with the keyboard too.
+
+**Show the ring only to people on a keyboard.** A press with the mouse draws none. A field is the exception: it lights up while people type in it.
+
+**Never mark what is chosen in bold.** Bold words are wider, and everything beside them moves. The color or the ground changes.
+
+**Dim what people can't use, and say why.** It keeps its place and takes no press. The reason stands next to it in words, because a tooltip does not open there.
+
+**Flatten what people can only read.** The words keep their full ink, so people can pick and copy them. A page of facts with nothing to change needs no fields at all.
+
+## Keyboard
+
+<FactsTable
+  columns={['Key', 'What it does']}
+  rows={[
+    { name: 'Tab', description: 'Goes to the next control, or into a group and out again.' },
+    { name: 'Arrow keys', description: 'Move inside a group, a list, a menu or a calendar.' },
+    { name: 'Home, End', description: 'Go to the first and to the last one.' },
+    { name: 'Letters', description: 'Jump to the row of a list that starts with them.' },
+    { name: 'Enter, Space', description: 'Press what has the focus.' },
+    { name: 'Escape', description: 'Closes what opened last.' },
+  ]}
+/>
+
+**Make a group one stop.** Eight tools in a bar are one Tab and not eight, and Tab comes back to the one people used last.
+
+## Yours to change
+
+The color of the ring and of what is chosen, in one place each. See [Theming](/docs/theming).
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Button', href: '/docs/button' },
+        { label: 'Field', href: '/docs/field' },
+        { label: 'Errors', href: '/docs/errors' },
+        { label: 'Accessibility', href: '/docs/accessibility' },
+      ],
+    },
+  ]}
+/>
+
+## Change log
+
+<FactsTable
+  columns={['Date', 'Changes']}
+  rows={[
+    {
+      name: '30 December 2026',
+      description:
+        'New. The sizes, states and keys that all controls share. They stood on more than thirty pages before.',
+      pr: 107,
+    },
+  ]}
+/>

@@ -1,0 +1,52 @@
+---
+title: Search and filters
+description: Few words in, few rows out. People see what they took away, and can bring it back.
+---
+
+<Case when="They know its name" uses={['Command', 'Input group']} scene="command-4">
+
+## A search field
+
+It says what it reads, and counts what fits: 6 of 214 orders.
+
+</Case>
+
+<Case when="They know what kind it is" uses={['Data table', 'Badge']} scene="badge-17">
+
+## Two or three filters
+
+The ones people name when they ask a colleague. Each stands above the list, and goes in one press.
+
+</Case>
+
+<Case when="They want the first one" uses={['Data table', 'Select']} scene="select-32">
+
+## Sorting
+
+The first row already answers a question: the next due date, the fullest disk, the oldest ticket.
+
+</Case>
+
+## Rules
+
+**Say how many are left, and of what.** 3 of 8 deliveries says that a filter is on. 3 results does not.
+
+**Show what each filter would leave.** The number stands next to the choice, before people press.
+
+**Start again at page one.** After a search or a filter nobody lands on a page that is empty now.
+
+**Keep what people picked.** Ticked rows stay ticked when the list changes.
+
+**Let the list follow at once.** Only a filter sheet on a phone may wait for its button.
+
+**Clear it in one press.** The cursor stays in the field, so people can type the next search right away.
+
+## Yours to change
+
+Which filters there are. What the search reads. The first order of the list.
+
+## Parts at work
+
+<PartsAtWork pattern="search-and-filters" />
+
+Nothing fits? See [Empty states](/docs/empty-states). Still looking? See [Loading](/docs/loading).
