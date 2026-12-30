@@ -118,7 +118,10 @@ const windows: Partial<Record<string, { height: string; frame: string }>> = {
   'alert-dialog': { height: 'h-100', frame: centered },
   sheet: { height: 'h-130', frame: `right-0 origin-right ${atLeastDesktop}` },
   drawer: { height: 'h-120', frame: 'left-1/2 -translate-x-1/2' },
-  'image-viewer': { height: 'h-88 max-sm:h-120', frame: `${centered} sm:[--shrink:0.72]` },
+  'image-viewer': {
+    height: 'h-88 max-sm:h-120',
+    frame: 'left-1/2 -translate-x-1/2 sm:[--shrink:0.72]',
+  },
 };
 const dialogWindow = { height: 'h-120', frame: centered };
 

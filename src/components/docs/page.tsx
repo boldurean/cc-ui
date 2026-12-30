@@ -76,8 +76,8 @@ const Place = ({ section, title, className }: PlaceProps) => (
     <BreadcrumbList className="flex-nowrap">
       {section ? (
         <>
-          <BreadcrumbItem className="shrink-0 @max-2xl:hidden">{section}</BreadcrumbItem>
-          <BreadcrumbSeparator className="@max-2xl:hidden" />
+          <BreadcrumbItem className="shrink-0 @max-[60rem]:hidden">{section}</BreadcrumbItem>
+          <BreadcrumbSeparator className="@max-[60rem]:hidden" />
         </>
       ) : null}
       <BreadcrumbItem className="min-w-0">
@@ -97,9 +97,17 @@ type PageBarProps = {
 const barClass =
   '@container sticky top-0 z-10 -m-2 bg-background p-2 **:-scroll-mt-14 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-background after:to-background/0 md:rounded-t-3xl';
 
+const inTheMiddle =
+  '@max-md:grid-cols-[minmax(0,1fr)_auto_minmax(min-content,1fr)] @2xl:grid-cols-[minmax(0,1fr)_auto_minmax(min-content,1fr)]';
+
 export const PageBar = ({ section, title, markdownUrl, children }: PageBarProps) => (
   <div className={barClass} data-slot="page-bar">
-    <div className="grid min-h-10 grid-cols-[minmax(0,1fr)_auto_minmax(min-content,1fr)] items-center gap-3 pr-3 pl-1">
+    <div
+      className={cn(
+        'grid min-h-10 grid-cols-[minmax(0,1fr)_auto_min-content] items-center gap-3 pr-3 pl-1',
+        children && inTheMiddle
+      )}
+    >
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger />
         <Separator orientation="vertical" className={cn('h-4', children && '@max-md:hidden')} />

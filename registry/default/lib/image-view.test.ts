@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  flightFrom,
   formatNobodyShows,
+  groundUnder,
   isLargest,
+  isPulledAway,
   isZoomed,
   keepInView,
   largerStep,
@@ -141,6 +144,51 @@ describe('a swipe', () => {
     ['one that goes down', { x: -80, y: 200 }, 100, undefined],
     ['a tap that trembles', { x: -4, y: 1 }, 5, undefined],
   ])('%s', (_name, way, time, answer) => expect(wayOfSwipe(way, time)).toBe(answer));
+});
+
+describe('a pull', () => {
+  it.each([
+    ['a long one down', { x: 0, y: 90 }, 900, true],
+    ['a long one up', { x: 10, y: -90 }, 900, true],
+    ['a short and quick one', { x: 0, y: 40 }, 60, true],
+    ['a short and slow one', { x: 0, y: 40 }, 600, false],
+    ['a press that trembles', { x: 2, y: 3 }, 5, false],
+  ])('%s', (_name, way, time, answer) => expect(isPulledAway(way, time)).toBe(answer));
+
+  it('lets the page shine through, but never takes the ground away', () => {
+    expect(groundUnder({ x: 0, y: 0 })).toBe(1);
+    expect(groundUnder({ x: 0, y: 100 })).toBe(0.75);
+    expect(groundUnder({ x: 0, y: 4000 })).toBe(0.4);
+  });
+});
+
+describe('the flight from the small picture', () => {
+  const large = { height: 400, width: 800, x: 100, y: 100 };
+
+  it('starts where the small one lies', () => {
+    const small = { height: 100, isWhole: false, radius: 10, width: 200, x: 0, y: 0 };
+    expect(flightFrom(small, large)).toEqual({
+      clip: { radius: 40, x: 0, y: 0 },
+      move: { x: -400, y: -250 },
+      scale: 0.25,
+    });
+  });
+
+  it('starts with the cut of a square one, so nothing jumps', () => {
+    const small = { height: 100, isWhole: false, radius: 10, width: 100, x: 0, y: 0 };
+    expect(flightFrom(small, large)).toMatchObject({
+      clip: { radius: 40, x: 200, y: 0 },
+      scale: 0.25,
+    });
+  });
+
+  it('cuts nothing off when the small one shows the whole picture', () => {
+    const small = { height: 100, isWhole: true, radius: 0, width: 100, x: 0, y: 0 };
+    expect(flightFrom(small, large)).toMatchObject({
+      clip: { radius: 0, x: 0, y: 0 },
+      scale: 0.125,
+    });
+  });
 });
 
 describe('the place in the row', () => {

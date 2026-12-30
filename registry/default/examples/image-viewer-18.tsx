@@ -2,6 +2,7 @@
 
 import {
   ImageViewer,
+  ImageViewerExtra,
   ImageViewerFooter,
   ImageViewerHeader,
   ImageViewerPopup,
@@ -43,15 +44,15 @@ const SmallOnes = () => {
   const { image, setValue } = useImageViewer();
 
   return (
-    <div className="flex shrink-0 justify-center gap-2.5 px-3 py-3.5 max-sm:gap-2">
+    <ImageViewerExtra className="flex justify-center gap-2.5 px-3 pt-4 pb-1 max-sm:gap-2">
       {photos.map(({ name, src }) => (
         <button
           aria-label={name}
           aria-pressed={src === image?.src}
           className={cn(
-            'w-14 min-w-0 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover',
+            'w-14 min-w-0 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
             src === image?.src
-              ? 'ring-2 ring-primary ring-offset-2 ring-offset-popover'
+              ? 'ring-2 ring-primary ring-offset-2 ring-offset-background'
               : 'opacity-64 hover:opacity-100'
           )}
           key={src}
@@ -61,7 +62,7 @@ const SmallOnes = () => {
           <img alt="" className="aspect-8/5 w-full rounded-md object-cover" src={src} />
         </button>
       ))}
-    </div>
+    </ImageViewerExtra>
   );
 };
 

@@ -5,6 +5,7 @@ import { Button } from '@/registry/default/ui/button';
 import {
   ImageViewer,
   ImageViewerDownload,
+  ImageViewerExtra,
   ImageViewerFooter,
   ImageViewerHeader,
   ImageViewerPlace,
@@ -30,18 +31,18 @@ const Notice = () => {
   const isOld = image?.src === second;
 
   return (
-    <div
-      className="flex min-h-11 shrink-0 items-center gap-2 bg-warning/8 ps-4 pe-2 text-sm data-current:bg-success/8 sm:mx-1"
+    <ImageViewerExtra
+      className="mx-auto mb-3 flex min-h-9 max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-lg bg-warning/16 ps-3 pe-1 text-sm data-current:bg-success/16"
       data-current={isOld ? undefined : ''}
     >
       <InfoIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
       <p aria-live="polite" className="flex-1">
         {isOld ? 'Version 3 is from today.' : 'This is the newest one.'}
       </p>
-      <Button onClick={() => setValue(isOld ? third : second)} size="sm" variant="outline">
+      <Button onClick={() => setValue(isOld ? third : second)} size="sm" variant="ghost">
         {isOld ? 'Open version 3' : 'Back to version 2'}
       </Button>
-    </div>
+    </ImageViewerExtra>
   );
 };
 

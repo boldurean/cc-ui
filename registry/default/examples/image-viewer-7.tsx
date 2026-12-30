@@ -2,6 +2,7 @@ import { Button } from '@/registry/default/ui/button';
 import {
   ImageViewer,
   ImageViewerDownload,
+  ImageViewerExtra,
   ImageViewerFooter,
   ImageViewerHeader,
   ImageViewerPlace,
@@ -36,7 +37,7 @@ export function ImageViewer7() {
       <ImageViewerPopup>
         <ImageViewerHeader />
         <ImageViewerStage className="place-items-stretch">
-          <div className="grid min-h-0 grid-cols-2 gap-0.75 max-sm:grid-cols-1 max-sm:grid-rows-2">
+          <ImageViewerExtra className="grid min-h-0 grid-cols-2 gap-0.75 overflow-hidden rounded-lg max-sm:grid-cols-1 max-sm:grid-rows-2">
             {sides.map(({ alt, label, src }) => (
               <figure className="relative min-h-0 min-w-0" key={label}>
                 <img alt={alt} className="absolute size-full object-cover" src={src} />
@@ -45,7 +46,7 @@ export function ImageViewer7() {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </ImageViewerExtra>
         </ImageViewerStage>
         <ImageViewerFooter>
           <ImageViewerPlace>Cleaned up on 14 December</ImageViewerPlace>

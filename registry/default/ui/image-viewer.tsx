@@ -8,6 +8,7 @@ import {
   ImageOffIcon,
   MinusIcon,
   PlusIcon,
+  XIcon,
 } from 'lucide-react';
 import type React from 'react';
 import {
@@ -15,14 +16,18 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
 import {
-  doublePressZoom,
+  flightFrom,
   formatNobodyShows,
+  groundUnder,
   isLargest,
+  isPulledAway,
   isZoomed,
   largerStep,
   moveBy,
@@ -42,9 +47,9 @@ import {
 import { Button } from '@/registry/default/ui/button';
 import {
   Dialog,
-  DialogFooter,
-  DialogPopup,
-  type DialogPrimitive,
+  DialogBackdrop,
+  DialogPortal,
+  DialogPrimitive,
   DialogTitle,
   DialogTrigger,
 } from '@/registry/default/ui/dialog';
@@ -56,11 +61,13 @@ export type ImageViewerImage = {
   name: string;
   alt?: string;
   note?: string;
+  srcSet?: string;
 };
 
 export const imageViewerWords = {
   cannotShow: (format: string) => `This browser cannot show ${format} photos`,
   checkConnection: 'Check your connection and try again.',
+  close: 'Close',
   download: 'Download',
   downloadToOpen: 'Download it to open it on your computer.',
   larger: 'Zoom in',
@@ -96,8 +103,78 @@ const freshly = (src: string): Shown => ({
 
 const center: Point = { x: 0, y: 0 };
 
-const useShown = (src: string) => {
+const triggerOf = (viewer: string, src: string) =>
+  [...document.querySelectorAll<HTMLElement>('[data-slot=image-viewer-trigger]')].find(
+    ({ dataset }) => dataset.viewer === viewer && dataset.image === src
+  );
+
+const imageIn = (element?: Element) =>
+  element instanceof HTMLImageElement ? element : element?.querySelector('img');
+
+const radiusOf = (...elements: readonly Element[]) =>
+  elements
+    .map((element) => Number.parseFloat(getComputedStyle(element).borderTopLeftRadius))
+    .find((radius) => radius > 0) ?? 0;
+
+const smallPictureIn = (trigger?: HTMLElement) => {
+  const image = imageIn(trigger);
+  if (!trigger || !image) return undefined;
+  const { height, width, x, y } = image.getBoundingClientRect();
+  if (width === 0 || height === 0) return undefined;
+  const isWhole = getComputedStyle(image).objectFit === 'contain';
+  return { height, isWhole, radius: radiusOf(image, trigger), width, x, y };
+};
+
+const startOfFlight = (picture: HTMLElement, trigger?: HTMLElement) => {
+  const small = smallPictureIn(trigger);
+  if (small === undefined) return { '--from-clip': '', '--from-move': '', '--from-scale': '' };
+  const { x, y } = (picture.offsetParent ?? document.body).getBoundingClientRect();
+  const { clip, move, scale } = flightFrom(small, {
+    height: picture.offsetHeight,
+    width: picture.offsetWidth,
+    x: x + picture.offsetLeft,
+    y: y + picture.offsetTop,
+  });
+  return {
+    '--from-clip': `inset(${clip.y}px ${clip.x}px round ${clip.radius}px)`,
+    '--from-move': `${move.x}px ${move.y}px`,
+    '--from-scale': `${scale}`,
+  };
+};
+
+const useFlight = (viewer: string, src: string) => {
+  const flightRef = useRef<HTMLDivElement>(null);
+  const groundRef = useRef<HTMLDivElement>(null);
+
+  const findStart = useCallback(() => {
+    const { current: picture } = flightRef;
+    if (picture === null) return;
+    const start = startOfFlight(picture, triggerOf(viewer, src));
+    picture.toggleAttribute('data-from-nowhere', start['--from-move'] === '');
+    Object.entries(start).forEach(([name, value]) => picture.style.setProperty(name, value));
+  }, [src, viewer]);
+
+  const pull = useCallback((by?: Point) => {
+    const { current: picture } = flightRef;
+    const { current: ground } = groundRef;
+    const transition = by === undefined ? '' : 'none';
+    Object.assign(picture?.style ?? {}, {
+      transition,
+      translate: by === undefined ? '' : `${by.x}px ${by.y}px`,
+    });
+    Object.assign(ground?.style ?? {}, {
+      opacity: by === undefined ? '' : `${groundUnder(by)}`,
+      transition,
+    });
+    picture?.closest('[data-image-viewer]')?.toggleAttribute('data-pulled', by !== undefined);
+  }, []);
+
+  return { findStart, flightRef, groundRef, pull };
+};
+
+const useShown = (viewer: string, src: string) => {
   const [state, setState] = useState(() => freshly(src));
+  const flight = useFlight(viewer, src);
   const stageRef = useRef<HTMLDivElement>(null);
   const pictureRef = useRef<HTMLImageElement>(null);
   const shown = state.src === src ? state : freshly(src);
@@ -127,13 +204,21 @@ const useShown = (src: string) => {
 
   const startOver = useCallback(() => setState(freshly(src)), [src]);
 
-  return { ...shown, changeView, pictureRef, stageRef, startOver, update };
+  return { ...shown, ...flight, changeView, pictureRef, stageRef, startOver, update };
 };
 
+type Source = { media?: string; srcSet?: string; type?: string };
+type Preview = { of: string; src: string; ratio: number; sources: readonly Source[] };
+
 type ImageViewerContextValue = {
+  close: () => void;
+  first: string;
   images: readonly ImageViewerImage[];
-  value: string;
+  preview?: Preview;
+  setPreview: (preview?: Preview) => void;
   setValue: (src: string) => void;
+  value: string;
+  viewer: string;
   words: ImageViewerWords;
 };
 
@@ -182,26 +267,42 @@ export function ImageViewer({
   onValueChange,
   words,
   children,
+  onOpenChange,
   onOpenChangeComplete,
   ...props
 }: ImageViewerProps): React.ReactElement {
-  const [own, setOwn] = useState(defaultValue ?? images.at(0)?.src ?? '');
+  const viewer = useId();
+  const first = defaultValue ?? images.at(0)?.src ?? '';
+  const [own, setOwn] = useState(first);
+  const [preview, setPreview] = useState<Preview>();
   const value = controlled ?? own;
-  const shown = useShown(value);
-  const { startOver } = shown;
+  const actionsRef = useRef<DialogPrimitive.Root.Actions>(null);
+  const shown = useShown(viewer, value);
+  const { findStart, startOver, update } = shown;
   const context = useMemo(
     () => ({
+      close: () => actionsRef.current?.close(),
+      first,
       images,
+      preview,
+      setPreview,
       setValue: (src: string) => {
         setOwn(src);
         onValueChange?.(src);
       },
       value,
+      viewer,
       words: { ...imageViewerWords, ...words },
     }),
-    [images, onValueChange, value, words]
+    [first, images, onValueChange, preview, value, viewer, words]
   );
 
+  const handleOpenChange: typeof onOpenChange = (open, details) => {
+    onOpenChange?.(open, details);
+    if (open || details.isCanceled) return;
+    findStart();
+    update(() => ({ view: wholePicture }));
+  };
   const handleOpenChangeComplete = (open: boolean) => {
     onOpenChangeComplete?.(open);
     if (!open) startOver();
@@ -210,7 +311,12 @@ export function ImageViewer({
   return (
     <ImageViewerContext value={context}>
       <ShownContext value={shown}>
-        <Dialog onOpenChangeComplete={handleOpenChangeComplete} {...props}>
+        <Dialog
+          actionsRef={actionsRef}
+          onOpenChange={handleOpenChange}
+          onOpenChangeComplete={handleOpenChangeComplete}
+          {...props}
+        >
           {children}
         </Dialog>
       </ShownContext>
@@ -218,27 +324,56 @@ export function ImageViewer({
   );
 }
 
+const sourcesAround = (image: HTMLImageElement): readonly Source[] =>
+  [...(image.closest('picture')?.querySelectorAll('source') ?? [])].map((source) => ({
+    media: source.getAttribute('media') ?? undefined,
+    srcSet: source.srcset,
+    type: source.getAttribute('type') ?? undefined,
+  }));
+
+const previewIn = (trigger: Element, of: string): Preview | undefined => {
+  const image = imageIn(trigger);
+  if (!image || image.naturalWidth === 0) return undefined;
+  return {
+    of,
+    ratio: image.naturalWidth / image.naturalHeight,
+    sources: image.getAttribute('src') === of ? sourcesAround(image) : [],
+    src: image.currentSrc,
+  };
+};
+
 export function ImageViewerTrigger({
   value,
   onClick,
+  onPointerDown,
   className,
   ...props
 }: DialogPrimitive.Trigger.Props & { value?: string }): React.ReactElement {
-  const { setValue } = useImages();
+  const { first, setPreview, setValue, viewer } = useImages();
+  const src = value ?? first;
+  const handlePointerDown: typeof onPointerDown = (event) => {
+    onPointerDown?.(event);
+    Object.assign(new Image(), { src });
+  };
   const handleClick: typeof onClick = (event) => {
     onClick?.(event);
+    setPreview(previewIn(event.currentTarget, src));
     if (value !== undefined) setValue(value);
   };
 
   return (
     <DialogTrigger
       className={cn(
+        'data-away:opacity-0 **:data-away:opacity-0',
         props.render === undefined &&
           'cursor-zoom-in overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         className
       )}
+      data-image={src}
       data-slot="image-viewer-trigger"
+      data-viewer={viewer}
       onClick={handleClick}
+      onPointerDown={handlePointerDown}
       {...props}
     />
   );
@@ -302,91 +437,8 @@ const NeighborsReady = () => {
   return null;
 };
 
-export function ImageViewerPopup({
-  className,
-  children,
-  onKeyDown,
-  viewportProps,
-  ...props
-}: React.ComponentProps<typeof DialogPopup>): React.ReactElement {
-  const shown = useShownImage();
-  const popupRef = useRef<HTMLDivElement>(null);
-  const handleKeys = useKeys(shown);
-  const handleKeyDown: typeof onKeyDown = (event) => {
-    onKeyDown?.(event);
-    handleKeys(event);
-  };
-
-  return (
-    <DialogPopup
-      className={cn(
-        '[--viewer-height:min(100dvh-3.5rem,56rem)] h-(--viewer-height) max-sm:h-[calc(100dvh-3rem)] sm:max-w-[calc(var(--viewer-height)*1.4)]',
-        className
-      )}
-      data-image-viewer=""
-      initialFocus={popupRef}
-      onKeyDown={handleKeyDown}
-      ref={popupRef}
-      viewportProps={{
-        ...viewportProps,
-        className: cn('sm:grid-rows-[1fr_auto_1fr]', viewportProps?.className),
-      }}
-      {...props}
-    >
-      <NeighborsReady />
-      {children ?? (
-        <>
-          <ImageViewerHeader />
-          <ImageViewerStage />
-          <ImageViewerFooter />
-        </>
-      )}
-    </DialogPopup>
-  );
-}
-
-export function ImageViewerHeader({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'div'>): React.ReactElement {
-  const { image } = useImageViewer();
-
-  return (
-    <div
-      className={cn(
-        'flex h-13 shrink-0 items-center gap-2.5 ps-4 pe-13 max-sm:h-14 max-sm:pe-14',
-        className
-      )}
-      data-slot="image-viewer-header"
-      {...props}
-    >
-      {children ?? (
-        <>
-          <DialogTitle className="min-w-0 truncate font-semibold text-base leading-5.5">
-            {image?.name}
-          </DialogTitle>
-          <ImageViewerNote>{image?.note}</ImageViewerNote>
-        </>
-      )}
-    </div>
-  );
-}
-
-export function ImageViewerNote({
-  className,
-  ...props
-}: React.ComponentProps<'p'>): React.ReactElement {
-  return (
-    <p
-      className={cn('shrink-0 text-muted-foreground text-sm sm:text-[.8125rem]', className)}
-      data-slot="image-viewer-note"
-      {...props}
-    />
-  );
-}
-
-const controls = 'a, button, input, textarea, select, label, [data-slot=image-viewer-over]';
+const controls =
+  'a, button, input, textarea, select, label, h2, p, li, [data-slot=image-viewer-footer], [data-slot=image-viewer-message], [data-slot=image-viewer-over]';
 const isControl = (target: EventTarget | null) =>
   target instanceof Element && target.closest(controls) !== null;
 
@@ -421,11 +473,25 @@ const useWheel = ({ changeView, stageRef }: ShownContextValue) => {
 };
 
 type Finger = Point & { id: number };
-type Touch = { fingers: readonly Finger[]; start: Point; startedAt: number; hadTwo: boolean };
+type Touch = {
+  fingers: readonly Finger[];
+  start: Point;
+  startedAt: number;
+  hadTwo: boolean;
+  isPress: boolean;
+};
 
-const noTouch: Touch = { fingers: [], hadTwo: false, start: center, startedAt: 0 };
+const noTouch: Touch = {
+  fingers: [],
+  hadTwo: false,
+  isPress: false,
+  start: center,
+  startedAt: 0,
+};
+const tremble = 4;
 
-const useFingers = ({ view: shownView, changeView }: ShownContextValue) => {
+const useFingers = ({ view: shownView, changeView, pull, stageRef }: ShownContextValue) => {
+  const { close } = useImages();
   const { turn } = useImageViewer();
   const touch = useRef(noTouch);
 
@@ -434,49 +500,62 @@ const useFingers = ({ view: shownView, changeView }: ShownContextValue) => {
     const { clientX: x, clientY: y, pointerId: id, timeStamp } = event;
     event.currentTarget.setPointerCapture(id);
     const fingers = [...touch.current.fingers, { id, x, y }].slice(-2);
-    touch.current =
-      fingers.length === 1
-        ? { fingers, hadTwo: false, start: { x, y }, startedAt: timeStamp }
-        : { ...touch.current, fingers, hadTwo: true };
+    const isFirst = fingers.length === 1;
+    touch.current = isFirst
+      ? { fingers, hadTwo: false, isPress: true, start: { x, y }, startedAt: timeStamp }
+      : { ...touch.current, fingers, hadTwo: true, isPress: false };
+    if (!isFirst) pull();
   };
 
   const handleMove = (event: React.PointerEvent<HTMLElement>) => {
-    const { currentTarget: stage, clientX: x, clientY: y, pointerId: id } = event;
-    const { fingers } = touch.current;
+    const { clientX: x, clientY: y, pointerId: id } = event;
+    const { current: stage } = stageRef;
+    const { fingers, hadTwo, start } = touch.current;
     const last = fingers.find((finger) => finger.id === id);
     if (last === undefined) return;
     const other = fingers.find((finger) => finger.id !== id);
+    const by = { x: x - start.x, y: y - start.y };
+    const isPress = touch.current.isPress && Math.hypot(by.x, by.y) < tremble;
     touch.current = {
       ...touch.current,
       fingers: fingers.map((finger) => (finger.id === id ? { id, x, y } : finger)),
+      isPress,
     };
 
-    const now = { x, y };
-
-    if (other === undefined)
+    if (other !== undefined && stage !== null) {
+      const second = pointIn(stage, other);
+      const before = { one: pointIn(stage, last), other: second };
+      const after = { one: pointIn(stage, { x, y }), other: second };
+      return changeView((view, room) => pinchBy(view, before, after, room));
+    }
+    if (isZoomed(shownView))
       return changeView((view, room) => moveBy(view, { x: x - last.x, y: y - last.y }, room));
-
-    const second = pointIn(stage, other);
-    const before = { one: pointIn(stage, last), other: second };
-    const after = { one: pointIn(stage, now), other: second };
-    changeView((view, room) => pinchBy(view, before, after, room));
+    if (!isPress && !hadTwo) pull(by);
   };
 
   const handleUp = (event: React.PointerEvent<HTMLElement>) => {
-    const { fingers, hadTwo, start, startedAt } = touch.current;
+    const { fingers, hadTwo, isPress, start, startedAt } = touch.current;
     const { clientX, clientY, pointerId, pointerType, timeStamp, type } = event;
     if (!fingers.some(({ id }) => id === pointerId)) return;
     const left = fingers.filter(({ id }) => id !== pointerId);
-    touch.current = left.length === 0 ? noTouch : { ...touch.current, fingers: left };
+    touch.current = { ...touch.current, fingers: left };
+    pull();
+    if (left.length > 0 || hadTwo || isPress || type !== 'pointerup') return;
+    if (isZoomed(shownView)) return;
 
-    const canTurn =
-      type === 'pointerup' && pointerType !== 'mouse' && !hadTwo && !isZoomed(shownView);
-    if (!canTurn) return;
-    const way = wayOfSwipe({ x: clientX - start.x, y: clientY - start.y }, timeStamp - startedAt);
-    if (way !== undefined) turn(way);
+    const by = { x: clientX - start.x, y: clientY - start.y };
+    const time = timeStamp - startedAt;
+    const way = pointerType === 'mouse' ? undefined : wayOfSwipe(by, time);
+    if (way !== undefined) return turn(way);
+    if (isPulledAway(by, time)) close();
+  };
+
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    if (touch.current.isPress && !isControl(event.target)) close();
   };
 
   return {
+    onClick: handleClick,
     onPointerCancel: handleUp,
     onPointerDown: handleDown,
     onPointerMove: handleMove,
@@ -484,38 +563,162 @@ const useFingers = ({ view: shownView, changeView }: ShownContextValue) => {
   };
 };
 
+const thereUntilThePictureIsHome = 'transition-opacity duration-300 data-ending-style:opacity-99';
+
+const aroundThePicture =
+  'transition-opacity delay-100 duration-200 in-data-ending-style:opacity-0 in-data-pulled:opacity-0 in-data-starting-style:opacity-0 in-data-ending-style:delay-0 in-data-ending-style:duration-100 in-data-pulled:delay-0';
+
+export function ImageViewerPopup({
+  className,
+  children,
+  onKeyDown,
+  showCloseButton = true,
+  backdropProps,
+  closeProps,
+  portalProps,
+  ...props
+}: DialogPrimitive.Popup.Props & {
+  showCloseButton?: boolean;
+  backdropProps?: DialogPrimitive.Backdrop.Props;
+  closeProps?: DialogPrimitive.Close.Props;
+  portalProps?: DialogPrimitive.Portal.Props;
+}): React.ReactElement {
+  const { value, viewer, words } = useImages();
+  const { image } = useImageViewer();
+  const shown = useShownImage();
+  const popupRef = useRef<HTMLDivElement>(null);
+  const handleKeys = useKeys(shown);
+  const fingers = useFingers(shown);
+  const handleKeyDown: typeof onKeyDown = (event) => {
+    onKeyDown?.(event);
+    handleKeys(event);
+  };
+
+  return (
+    <DialogPortal {...portalProps}>
+      <DialogBackdrop
+        data-slot="image-viewer-ground"
+        ref={shown.groundRef}
+        {...backdropProps}
+        className={cn(
+          'bg-[#0c0d0f]/92 backdrop-blur-md duration-300 data-ending-style:pointer-events-none',
+          backdropProps?.className
+        )}
+      />
+      <DialogPrimitive.Popup
+        aria-label={image?.name}
+        className={cn(
+          'dark fixed inset-0 z-50 flex cursor-zoom-out touch-none flex-col overflow-hidden text-foreground scheme-dark [&_:is(h2,p,li)]:cursor-auto outline-none data-ending-style:pointer-events-none',
+          thereUntilThePictureIsHome,
+          className
+        )}
+        data-image-viewer=""
+        data-slot="image-viewer-popup"
+        finalFocus={() => triggerOf(viewer, value) ?? true}
+        initialFocus={popupRef}
+        onKeyDown={handleKeyDown}
+        ref={popupRef}
+        {...fingers}
+        {...props}
+      >
+        <NeighborsReady />
+        {children ?? (
+          <>
+            <ImageViewerHeader />
+            <ImageViewerStage />
+            <ImageViewerFooter />
+          </>
+        )}
+        {showCloseButton && (
+          <DialogPrimitive.Close
+            aria-label={words.close}
+            render={<Button size="icon" variant="ghost" />}
+            {...closeProps}
+            className={cn('absolute end-2.5 top-2.5 z-1', aroundThePicture, closeProps?.className)}
+          >
+            <XIcon />
+          </DialogPrimitive.Close>
+        )}
+      </DialogPrimitive.Popup>
+    </DialogPortal>
+  );
+}
+
+export function ImageViewerExtra({
+  className,
+  ...props
+}: React.ComponentProps<'div'>): React.ReactElement {
+  return (
+    <div
+      className={cn('min-w-0 shrink-0', aroundThePicture, className)}
+      data-slot="image-viewer-extra"
+      {...props}
+    />
+  );
+}
+
+export function ImageViewerHeader({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'div'>): React.ReactElement {
+  const { image } = useImageViewer();
+
+  return (
+    <div
+      className={cn(
+        'relative z-1 flex h-14 shrink-0 items-center gap-2.5 ps-5 pe-15',
+        aroundThePicture,
+        className
+      )}
+      data-slot="image-viewer-header"
+      {...props}
+    >
+      {children ?? (
+        <>
+          <DialogTitle className="min-w-0 truncate font-semibold text-base leading-5.5">
+            {image?.name}
+          </DialogTitle>
+          <ImageViewerNote>{image?.note}</ImageViewerNote>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function ImageViewerNote({
+  className,
+  ...props
+}: React.ComponentProps<'p'>): React.ReactElement {
+  return (
+    <p
+      className={cn('shrink-0 text-muted-foreground text-sm sm:text-[.8125rem]', className)}
+      data-slot="image-viewer-note"
+      {...props}
+    />
+  );
+}
+
 export function ImageViewerStage({
   className,
   children,
   ...props
 }: React.ComponentProps<'div'>): React.ReactElement {
   const shown = useShownImage();
-  const { changeView, stageRef, status, view } = shown;
-  const fingers = useFingers(shown);
+  const { stageRef, status, view } = shown;
   useWheel(shown);
-
-  const handleDoubleClick = (event: React.MouseEvent<HTMLElement>) => {
-    if (isControl(event.target)) return;
-    const point = pointIn(event.currentTarget, { x: event.clientX, y: event.clientY });
-    changeView(
-      (last, room) => zoomAround(last, isZoomed(last) ? 1 : doublePressZoom, point, room),
-      true
-    );
-  };
 
   return (
     <div
       className={cn(
-        'relative mx-(--dialog-ring) grid min-h-0 flex-1 touch-none select-none place-items-center overflow-hidden bg-[color-mix(in_srgb,var(--popover),var(--foreground)_6%)] [container-type:size] dark:bg-background',
+        'relative mx-3 grid min-h-0 flex-1 select-none place-items-center [container-type:size] first:my-3 sm:mx-6 sm:first:my-6',
         isZoomed(view) && 'cursor-grab active:cursor-grabbing',
         className
       )}
       data-slot="image-viewer-stage"
       data-status={status}
       data-zoomed={isZoomed(view) ? '' : undefined}
-      onDoubleClick={handleDoubleClick}
       ref={stageRef}
-      {...fingers}
       {...props}
     >
       {children ?? <ImageViewerPicture />}
@@ -529,43 +732,104 @@ const Waiting = () => {
   return isLong ? <Loader className="col-start-1 row-start-1" label={words.loading} /> : null;
 };
 
+const onItsWay =
+  'duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] in-data-starting-style:transition-none in-data-ending-style:duration-300';
+
+const flight = cn(
+  'transition-[translate,scale,opacity] in-data-ending-style:transition-[translate,scale,opacity,transform]',
+  'motion-safe:in-data-ending-style:[scale:var(--from-scale,0.98)] motion-safe:in-data-ending-style:[translate:var(--from-move,0_0)]',
+  'motion-safe:in-data-starting-style:[scale:var(--from-scale,0.98)] motion-safe:in-data-starting-style:[translate:var(--from-move,0_0)]',
+  'data-from-nowhere:in-data-ending-style:opacity-0 data-from-nowhere:in-data-starting-style:opacity-0',
+  'motion-reduce:transition-opacity motion-reduce:in-data-ending-style:opacity-0 motion-reduce:in-data-starting-style:opacity-0'
+);
+
+const cut = cn(
+  'block transition-[clip-path] [clip-path:inset(0_round_var(--radius-lg))]',
+  'motion-safe:in-data-ending-style:[clip-path:var(--from-clip,inset(0_round_var(--radius-lg)))] motion-safe:in-data-starting-style:[clip-path:var(--from-clip,inset(0_round_var(--radius-lg)))]'
+);
+
 export function ImageViewerPicture({
   className,
   children,
   ...props
 }: React.ComponentProps<'div'>): React.ReactElement {
+  const { preview, value, viewer } = useImages();
   const { image } = useImageViewer();
-  const { isGliding, pictureRef, src, status, tries, update, view } = useShownImage();
-  if (image === undefined) return <ImageViewerProblem />;
-  if (status === 'failed') return <ImageViewerProblem />;
+  const { findStart, flightRef, isGliding, pictureRef, src, status, tries, update, view } =
+    useShownImage();
+  const isLoading = status === 'loading';
+  const pressed = preview?.of === src ? preview : undefined;
+
+  useLayoutEffect(() => {
+    const small = imageIn(triggerOf(viewer, value));
+    findStart();
+    small?.setAttribute('data-away', '');
+    window.addEventListener('resize', findStart);
+    return () => {
+      small?.removeAttribute('data-away');
+      window.removeEventListener('resize', findStart);
+    };
+  }, [findStart, value, viewer]);
+
+  if (image === undefined || status === 'failed') return <ImageViewerProblem />;
 
   return (
     <>
-      {status === 'loading' && <Waiting />}
       <div
         className={cn(
           'relative col-start-1 row-start-1',
-          status === 'loading' && 'opacity-0',
-          isGliding &&
-            'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+          onItsWay,
+          flight,
+          isGliding && 'transition-transform duration-200 motion-reduce:transition-none',
           className
         )}
         data-slot="image-viewer-picture"
+        key={src}
+        ref={flightRef}
         style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
         {...props}
       >
-        <img
-          alt={image.alt ?? image.name}
-          className="block max-h-[100cqh] max-w-[100cqw]"
-          draggable={false}
-          key={`${src} ${tries}`}
-          onError={() => update(() => ({ status: 'failed' }))}
-          onLoad={() => update(() => ({ status: 'ready' }))}
-          ref={pictureRef}
-          src={image.src}
-        />
-        {status === 'ready' && children}
+        {isLoading && pressed !== undefined && (
+          <img
+            alt=""
+            className={cn(onItsWay, cut)}
+            src={pressed.src}
+            style={{ aspectRatio: pressed.ratio, width: `min(100cqw, ${pressed.ratio} * 100cqh)` }}
+          />
+        )}
+        <picture className="contents">
+          {pressed?.sources.map(({ media, srcSet, type }) => (
+            <source
+              key={`${media} ${type} ${srcSet}`}
+              media={media}
+              sizes="100vw"
+              srcSet={srcSet}
+              type={type}
+            />
+          ))}
+          <img
+            alt={image.alt ?? image.name}
+            className={cn(
+              onItsWay,
+              cut,
+              'max-h-[100cqh] max-w-[100cqw]',
+              isLoading && 'absolute inset-0 opacity-0'
+            )}
+            draggable={false}
+            key={`${src} ${tries}`}
+            onError={() => update(() => ({ status: 'failed' }))}
+            onLoad={() => update(() => ({ status: 'ready' }))}
+            ref={pictureRef}
+            sizes={image.srcSet && '100vw'}
+            src={image.src}
+            srcSet={image.srcSet}
+          />
+        </picture>
+        {status === 'ready' && children !== undefined && (
+          <ImageViewerExtra className="absolute inset-0">{children}</ImageViewerExtra>
+        )}
       </div>
+      {isLoading && <Waiting />}
     </>
   );
 }
@@ -614,7 +878,8 @@ export function ImageViewerMessage({
   return (
     <div
       className={cn(
-        'flex max-w-80 select-text flex-col items-center gap-3 text-balance p-4 text-center text-sm [&>svg]:size-6 [&>svg]:text-muted-foreground',
+        'flex max-w-80 cursor-auto select-text flex-col items-center gap-3 text-balance p-4 text-center text-sm [&>svg]:size-6 [&>svg]:text-muted-foreground',
+        aroundThePicture,
         className
       )}
       data-slot="image-viewer-message"
@@ -667,10 +932,15 @@ export function ImageViewerFooter({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof DialogFooter>): React.ReactElement {
+}: React.ComponentProps<'div'>): React.ReactElement {
   return (
-    <DialogFooter
-      className={cn('flex-row items-center justify-start sm:justify-start', className)}
+    <div
+      className={cn(
+        'relative z-1 mx-auto mt-3 cursor-default mb-[max(--spacing(4),env(safe-area-inset-bottom,0px))] flex w-fit max-w-[calc(100%-1.5rem)] shrink-0 items-center gap-1 rounded-xl bg-[#2a2b2e]/88 p-1 shadow-lg/20 backdrop-blur-xl',
+        aroundThePicture,
+        className
+      )}
+      data-slot="image-viewer-footer"
       {...props}
     >
       {children ?? (
@@ -681,7 +951,7 @@ export function ImageViewerFooter({
           <ImageViewerDownload />
         </>
       )}
-    </DialogFooter>
+    </div>
   );
 }
 
@@ -695,7 +965,7 @@ export function ImageViewerArrows({
 
   return (
     <div
-      className={cn('flex shrink-0 gap-2', className)}
+      className={cn('flex shrink-0 gap-1', className)}
       data-slot="image-viewer-arrows"
       {...props}
     >
@@ -705,7 +975,7 @@ export function ImageViewerArrows({
         focusableWhenDisabled
         onClick={() => turn('previous')}
         size="icon"
-        variant="outline"
+        variant="ghost"
       >
         <ChevronLeftIcon className="rtl:rotate-180" />
       </Button>
@@ -715,7 +985,7 @@ export function ImageViewerArrows({
         focusableWhenDisabled
         onClick={() => turn('next')}
         size="icon"
-        variant="outline"
+        variant="ghost"
       >
         <ChevronRightIcon className="rtl:rotate-180" />
       </Button>
@@ -736,7 +1006,7 @@ export function ImageViewerPlace({
     <p
       aria-live="polite"
       className={cn(
-        'min-w-0 flex-1 truncate ps-1 text-muted-foreground text-sm tabular-nums sm:text-[.8125rem]',
+        'min-w-0 flex-1 truncate px-1.5 text-muted-foreground text-sm tabular-nums empty:hidden sm:text-[.8125rem]',
         className
       )}
       data-slot="image-viewer-place"
@@ -807,10 +1077,36 @@ export function ImageViewerDownload({
           {link.children}
         </a>
       )}
-      variant="outline"
+      variant="ghost"
       {...props}
     >
       {children ?? words.download}
     </Button>
+  );
+}
+
+export type ImageZoomProps = React.ComponentProps<'img'> & { alt: string; src: string };
+
+export function ImageZoom({
+  alt,
+  src,
+  srcSet,
+  className,
+  ...props
+}: ImageZoomProps): React.ReactElement {
+  return (
+    <ImageViewer images={[{ alt, name: alt, src, srcSet }]}>
+      <ImageViewerTrigger
+        className={cn(
+          'cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+          className
+        )}
+        nativeButton={false}
+        render={<img alt={alt} src={src} srcSet={srcSet} {...props} />}
+      />
+      <ImageViewerPopup closeProps={{ className: 'not-focus-visible:sr-only' }}>
+        <ImageViewerStage />
+      </ImageViewerPopup>
+    </ImageViewer>
   );
 }

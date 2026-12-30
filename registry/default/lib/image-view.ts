@@ -1,11 +1,11 @@
 export type Point = { x: number; y: number };
 export type Size = { width: number; height: number };
 export type View = Point & { zoom: number };
+export type Box = Point & Size;
 export type Room = { picture: Size; stage: Size };
 export type Way = 'next' | 'previous';
 
 export const wholePicture: View = { x: 0, y: 0, zoom: 1 };
-export const doublePressZoom = 2.5;
 
 const zoomSteps = [1, 1.5, 2, 2.5, 3, 4, 6];
 const smallestZoom = 1;
@@ -74,16 +74,47 @@ export const pinchBy = (view: View, before: TwoFingers, after: TwoFingers, room:
   return zoomAround(moved, (view.zoom * distanceOf(after)) / distanceOf(before), to, room);
 };
 
-const farSwipe = 72;
-const shortSwipe = 24;
-const quickSwipe = 0.4;
+const farPull = 72;
+const shortPull = 24;
+const quickPull = 0.4;
+
+const isFarOrQuick = (length: number, milliseconds: number) =>
+  length >= farPull || (length > shortPull && length / Math.max(milliseconds, 1) > quickPull);
 
 export const wayOfSwipe = ({ x, y }: Point, milliseconds: number): Way | undefined => {
-  const length = Math.abs(x);
-  const isSideways = length > Math.abs(y);
-  const isQuick = length > shortSwipe && length / Math.max(milliseconds, 1) > quickSwipe;
-  if (!isSideways || (length < farSwipe && !isQuick)) return undefined;
+  const isSideways = Math.abs(x) > Math.abs(y);
+  if (!isSideways || !isFarOrQuick(Math.abs(x), milliseconds)) return undefined;
   return x < 0 ? 'next' : 'previous';
+};
+
+export const isPulledAway = ({ x, y }: Point, milliseconds: number) =>
+  isFarOrQuick(Math.hypot(x, y), milliseconds);
+
+const farthestFade = 400;
+const leastGround = 0.4;
+
+export const groundUnder = ({ x, y }: Point) =>
+  Math.max(1 - Math.hypot(x, y) / farthestFade, leastGround);
+
+type SmallPicture = Box & { radius: number; isWhole: boolean };
+
+export const flightFrom = (small: SmallPicture, large: Box) => {
+  const shares = [small.width / large.width, small.height / large.height];
+  const scale = small.isWhole ? Math.min(...shares) : Math.max(...shares);
+  const cutOff = (largeLength: number, smallLength: number) =>
+    Math.max((largeLength - smallLength / scale) / 2, 0);
+  return {
+    clip: {
+      radius: small.radius / scale,
+      x: cutOff(large.width, small.width),
+      y: cutOff(large.height, small.height),
+    },
+    move: {
+      x: small.x + small.width / 2 - large.x - large.width / 2,
+      y: small.y + small.height / 2 - large.y - large.height / 2,
+    },
+    scale,
+  };
 };
 
 export const placeOf = <Image extends { src: string }>(images: readonly Image[], src: string) => {
