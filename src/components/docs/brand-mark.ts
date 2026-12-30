@@ -25,16 +25,21 @@ const stepped = lights.map(({ step: [right, down], x, y, ...light }) => ({
   y: y + down,
 }));
 
-const icon = { edge: 2, light: 3 };
-const colors = { ground: '#0d21a0', light: '#fff', main: '#ff7900' };
+const icon = { edge: 3, pitch: 7, light: 6 };
+
+const fade = (id: string, top: string, bottom: string) =>
+  `<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`;
 
 export const markSvg = (lit: readonly Pick<Light, 'part' | 'x' | 'y'>[]) =>
   [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">',
-    `<rect fill="${colors.ground}" width="16" height="16" rx="4"/>`,
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">',
+    fade('tile', '#4d74f7', '#0d21a0'),
+    fade('light', '#fff', '#dfe6ff'),
+    fade('main', '#ff9330', '#ff6a00'),
+    '<rect fill="url(#tile)" width="32" height="32" rx="8"/>',
     ...lit.map(
       ({ part, x, y }) =>
-        `<rect fill="${part === 'button' ? colors.main : colors.light}" x="${icon.edge + x * icon.light}" y="${icon.edge + y * icon.light}" width="${icon.light}" height="${icon.light}"/>`
+        `<rect fill="url(#${part === 'button' ? 'main' : 'light'})" x="${icon.edge + x * icon.pitch}" y="${icon.edge + y * icon.pitch}" width="${icon.light}" height="${icon.light}" rx="1.6"/>`
     ),
     '</svg>',
   ].join('');

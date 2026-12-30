@@ -1,4 +1,3 @@
-import { lights, places } from '../src/components/docs/brand-mark.ts';
 import { stamps } from './link-stamps.js';
 
 const cobalt = '#0D21A0';
@@ -94,28 +93,13 @@ ${spots.map((spot, index) => tileAt(neighborOf(slug, index), spot, grounds.gray)
 ${tileAt(slug, center, grounds.cobalt)}`
   );
 
-const light = { size: 50, apart: 59, top: 62, round: 12.5 };
-const lightLooks = {
-  quiet: 'fill="#FFFFFF" fill-opacity="0.14"',
-  lit: 'fill="url(#lit)" filter="url(#drop)"',
-  main: 'fill="url(#main)" filter="url(#drop)"',
-};
-const lightAt = ({ x, y }, look) =>
-  `<rect x="${middle + (x - 2) * light.apart + (light.apart - light.size) / 2}" y="${light.top + y * light.apart}" width="${light.size}" height="${light.size}" rx="${light.round}" ${lightLooks[look]}/>`;
-const lookOf = (place) => {
-  const lit = lights.find(({ x, y }) => x === place.x && y === place.y);
-  if (lit === undefined) return 'quiet';
-  return lit.part === 'button' ? 'main' : 'lit';
-};
+const logo = { size: 268, top: 58 };
 
-export const sitePictureSvg = ({ name, lines }) =>
+export const sitePictureSvg = ({ logoPng, name, lines }) =>
   svg(
-    `<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4C76F4"/><stop offset="1" stop-color="${cobalt}"/></linearGradient>
-<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E8FA"/></linearGradient>
-<linearGradient id="main" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF9330"/><stop offset="1" stop-color="#FF6A00"/></linearGradient>
-<filter id="drop" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#04114C" flood-opacity="0.35"/></filter>`,
-    `<rect width="${picture.width}" height="${picture.height}" fill="url(#ground)"/>
-${places.map((place) => lightAt(place, lookOf(place))).join('')}
-${textAt(name, { y: 420, size: 92, weight: 700, color: '#FFFFFF' })}
-${lines.map((line, index) => textAt(line, { y: 492 + index * 44, size: 34, weight: 600, color: '#DCE4FF' })).join('\n')}`
+    `<filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#050F5A" flood-opacity="0.2"/></filter>`,
+    `<rect width="${picture.width}" height="${picture.height}" fill="#FFFFFF"/>
+<image x="${middle - logo.size / 2}" y="${logo.top}" width="${logo.size}" height="${logo.size}" filter="url(#lift)" href="data:image/png;base64,${logoPng}"/>
+${textAt(name, { y: 432, size: 92, weight: 700, color: '#18191B' })}
+${lines.map((line, index) => textAt(line, { y: 502 + index * 44, size: 34, weight: 600, color: '#6B6F76' })).join('\n')}`
   );

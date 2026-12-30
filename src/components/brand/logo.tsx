@@ -1,99 +1,215 @@
-import type { ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useId } from 'react';
 import { type Light, lights, places } from '@/components/docs/brand-mark';
 import { cn } from 'cn';
 
-const tile =
-  'M299.2 0c74.487 0 111.73 0 140.181 14.496a133 133 0 0 1 58.123 58.123c14.496 28.45 14.496 65.694 14.496 140.181V299.2c0 74.487 0 111.73-14.496 140.181a133 133 0 0 1-58.123 58.123c-28.45 14.496-65.694 14.496-140.181 14.496H212.8c-74.487 0-111.73 0-140.181-14.496a133 133 0 0 1-58.123-58.123c-14.496-28.45-14.496-65.694-14.496-140.181V212.8c0-74.487 0-111.73 14.496-140.181a133 133 0 0 1 58.123-58.123c28.45-14.496 65.694-14.496 140.181-14.496Z';
+type Place = Pick<Light, 'x' | 'y'>;
 
-const Tile = () => (
-  <svg viewBox="0 0 512 512" className="absolute inset-0 size-full overflow-visible">
-    <linearGradient id="logo-tile" x2="0" y2="1">
-      <stop className="[stop-color:var(--color-cobalt-500)] dark:[stop-color:#1d2030]" />
-      <stop offset="1" className="[stop-color:var(--color-cobalt-800)] dark:[stop-color:#0b0c14]" />
-    </linearGradient>
-    <path
-      d={tile}
-      fill="url(#logo-tile)"
-      className="stroke-white/20 stroke-2 dark:stroke-cobalt-300/30"
-    />
-  </svg>
+const pitch = 120;
+const cornerOf = ({ x, y }: Place) => ({ x: 50 + x * pitch, y: 50 + y * pitch });
+const isLit = ({ x, y }: Place) => lights.some((light) => light.x === x && light.y === y);
+
+const outline =
+  'M326.4 0c81.8 0 122.7 0 153.9 15.9a146 146 0 0 1 63.8 63.8c15.9 31.2 15.9 72.1 15.9 153.9L560 326.4c0 81.8 0 122.7-15.9 153.9a146 146 0 0 1-63.8 63.8c-31.2 15.9-72.1 15.9-153.9 15.9L233.6 560c-81.8 0-122.7 0-153.9-15.9a146 146 0 0 1-63.8-63.8c-15.9-31.2-15.9-72.1-15.9-153.9L0 233.6c0-81.8 0-122.7 15.9-153.9a146 146 0 0 1 63.8-63.8c31.2-15.9 72.1-15.9 153.9-15.9Z';
+
+const cellPath = (place: Place) => {
+  const { x, y } = cornerOf(place);
+  const round = (column: number, row: number) => (place.x === column && place.y === row ? 60 : 25);
+  const [a, b, c, d] = [round(0, 0), round(3, 0), round(3, 3), round(0, 3)] as const;
+  return `M${x + a} ${y}h${100 - a - b}a${b} ${b} 0 0 1 ${b} ${b}v${100 - b - c}a${c} ${c} 0 0 1 ${-c} ${c}h${c + d - 100}a${d} ${d} 0 0 1 ${-d} ${-d}v${a + d - 100}a${a} ${a} 0 0 1 ${a} ${-a}z`;
+};
+
+type Stop = { at?: number; color: string; opacity?: number };
+
+const Fade = ({ id, stops }: { id: string; stops: readonly Stop[] }) => (
+  <linearGradient id={id} x2="0" y2="1">
+    {stops.map(({ at = 0, color, opacity }) => (
+      <stop key={at} offset={at} stopOpacity={opacity} className={color} />
+    ))}
+  </linearGradient>
 );
 
-const dots = [35, 57].flatMap((y) => [24, 46, 68].map((x) => ({ x, y })));
+const Shadow = ({ y, blur, opacity }: { y: number; blur: number; opacity: number }) => (
+  <feDropShadow
+    dx="0"
+    dy={y}
+    stdDeviation={blur}
+    floodOpacity={opacity}
+    className="[flood-color:#050f5a] dark:[flood-color:#000]"
+  />
+);
+
+const glass = '[stop-color:#fff] dark:[stop-color:var(--color-cobalt-500)]';
+const shine = '[stop-color:#fff] dark:[stop-color:var(--color-cobalt-300)]';
+
+const Paints = ({ id }: { id: string }) => (
+  <defs>
+    <Fade
+      id={`${id}tile`}
+      stops={[
+        { color: '[stop-color:#4d74f7] dark:[stop-color:#1d2030]' },
+        { at: 1, color: '[stop-color:var(--color-cobalt-800)] dark:[stop-color:#0b0c14]' },
+      ]}
+    />
+    <Fade
+      id={`${id}off`}
+      stops={[
+        { color: glass, opacity: 0.24 },
+        { at: 1, color: glass, opacity: 0.12 },
+      ]}
+    />
+    <Fade
+      id={`${id}on`}
+      stops={[{ color: '[stop-color:#fff]' }, { at: 1, color: '[stop-color:#dfe6ff]' }]}
+    />
+    <Fade
+      id={`${id}main`}
+      stops={[{ color: '[stop-color:#ff9330]' }, { at: 1, color: '[stop-color:#ff6a00]' }]}
+    />
+    <Fade
+      id={`${id}rim`}
+      stops={[
+        { color: shine, opacity: 0.75 },
+        { at: 0.35, color: shine, opacity: 0.08 },
+        { at: 1, color: shine, opacity: 0.24 },
+      ]}
+    />
+    <clipPath id={`${id}inside`}>
+      <path d={outline} />
+    </clipPath>
+    <filter id={`${id}lift`} x="-20%" y="-10%" width="140%" height="140%">
+      <Shadow y={9} blur={9} opacity={0.2} />
+    </filter>
+    <filter id={`${id}float`} x="-20%" y="-10%" width="140%" height="140%">
+      <Shadow y={3} blur={2} opacity={0.36} />
+      <Shadow y={13} blur={12} opacity={0.4} />
+    </filter>
+  </defs>
+);
+
+const dots = [38, 62].flatMap((y) => [26, 50, 74].map((x) => ({ x, y })));
 
 const signs: Record<Light['part'], ReactNode> = {
-  button: <path d="M46 24V68M24 46H68" />,
+  button: <path d="M50 26V74M26 50H74" className="stroke-white" />,
   loader: dots.map(({ x, y }, index) => (
     <circle
       key={`${x}-${y}`}
       cx={x}
       cy={y}
-      r="7.6"
+      r="8.3"
       style={{ animationDelay: `${((index * 5) % 6) * 70}ms` }}
-      className="fill-current stroke-none motion-safe:animate-logo-wait"
+      className="fill-cobalt-800 stroke-none motion-safe:animate-logo-wait"
     />
   )),
   switch: (
     <>
-      <rect x="13" y="25" width="66" height="42" rx="21" className="fill-current stroke-none" />
-      <circle cx="58" cy="46" r="13.5" className="fill-white stroke-none" />
+      <rect x="14" y="27" width="72" height="46" rx="23" className="fill-cobalt-800 stroke-none" />
+      <circle cx="63" cy="50" r="14.7" className="fill-white stroke-none" />
     </>
   ),
   cursor: (
     <path
-      d="M46 31V61M35 23Q46 23 46 31Q46 23 57 23M35 69Q46 69 46 61Q46 69 57 69"
-      className="stroke-10"
+      d="M50 34V66M38 25Q50 25 50 34Q50 25 62 25M38 75Q50 75 50 66Q50 75 62 75"
+      className="stroke-11"
     />
   ),
-  radio: <circle cx="46" cy="46" r="17" className="fill-current stroke-none" />,
+  radio: <circle cx="50" cy="50" r="18.5" className="fill-cobalt-800 stroke-none" />,
   check: (
-    <path d="M25 48L40 63L67 32" strokeDasharray="66" className="motion-safe:animate-logo-check" />
+    <path
+      d="M27 52L43.5 68.5L73 35"
+      strokeDasharray="72"
+      className="motion-safe:animate-logo-check"
+    />
   ),
 };
 
-const looks: Partial<Record<Light['part'], string>> = {
-  button: 'from-[#ff9330] to-[#ff6a00] text-white motion-safe:animate-logo-press',
-  radio: 'rounded-full',
-  check: 'motion-safe:animate-logo-done',
+const story: Partial<Record<Light['part'], string>> = {
+  button: '@min-[3rem]:motion-safe:animate-logo-press',
+  check: '@min-[3rem]:motion-safe:animate-logo-done',
 };
 
-const Part = ({ part }: Pick<Light, 'part'>) => (
-  <span
-    className={cn(
-      'rounded-[4.5cqw] bg-linear-to-b from-white to-[#dfe6ff] text-cobalt-800',
-      'shadow-[0_0.6cqw_0.8cqw,0_2.2cqw_3.6cqw] shadow-cobalt-950/40 dark:shadow-black/60',
-      looks[part]
-    )}
-  >
-    <svg
-      viewBox="0 0 92 92"
-      className="size-full fill-none stroke-current stroke-13"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {signs[part]}
-    </svg>
-  </span>
-);
+const movesOf = (light: Light, isBusy: boolean) => {
+  const { x, y } = cornerOf(light);
+  const [right, down] = light.step;
+  return {
+    className: cn(
+      story[light.part],
+      isBusy && 'motion-safe:animate-mark-step motion-reduce:animate-pulse'
+    ),
+    style: {
+      '--step': `${right * pitch}px ${down * pitch}px`,
+      transformOrigin: `${x + 50}px ${y + 50}px`,
+    } as CSSProperties,
+  };
+};
 
-const Quiet = () => (
-  <span
+const Plate = ({ light, fill }: { light: Light; fill: string }) => (
+  <rect
+    {...cornerOf(light)}
+    width="100"
+    height="100"
+    fill={fill}
+    strokeWidth="2"
     className={cn(
-      'rounded-[4.5cqw] nth-1:rounded-tl-[11cqw] nth-4:rounded-tr-[11cqw] nth-13:rounded-bl-[11cqw] nth-16:rounded-br-[11cqw]',
-      'bg-linear-to-b from-white/20 to-white/10 inset-ring inset-ring-white/10',
-      'dark:from-cobalt-500/25 dark:to-cobalt-500/15 dark:inset-ring-cobalt-300/10'
+      '[rx:25px]',
+      light.part === 'button' ? 'stroke-white/35' : 'stroke-white/90',
+      light.part === 'radio' && '@min-[3rem]:[rx:50px]'
     )}
   />
 );
 
-export const Logo = ({ className }: { className?: string }) => (
-  <div aria-hidden="true" className={cn('@container relative', className)}>
-    <Tile />
-    <div className="absolute inset-[9.375cqw] grid grid-cols-4 grid-rows-4 gap-[3.125cqw]">
-      {places.map(({ x, y }) => {
-        const light = lights.find((one) => one.x === x && one.y === y);
-        return light ? <Part key={light.part} part={light.part} /> : <Quiet key={`${x}-${y}`} />;
-      })}
-    </div>
-  </div>
-);
+const Sign = ({ light }: { light: Light }) => {
+  const { x, y } = cornerOf(light);
+  return (
+    <g
+      transform={`translate(${x} ${y})`}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="fill-none stroke-cobalt-800 stroke-14 @max-[3rem]:hidden"
+    >
+      {signs[light.part]}
+    </g>
+  );
+};
+
+export const Logo = ({ busy = false, className }: { busy?: boolean; className?: string }) => {
+  const id = useId();
+  const paint = (name: string) => `url(#${id}${name})`;
+  return (
+    <span aria-hidden="true" className={cn('@container block', className)}>
+      <svg viewBox="0 0 560 560" className="size-full overflow-visible">
+        <Paints id={id} />
+        <path d={outline} fill={paint('tile')} filter={paint('lift')} />
+        <path
+          d={outline}
+          fill="none"
+          stroke={paint('rim')}
+          clipPath={paint('inside')}
+          strokeWidth="6"
+        />
+        {places.map((place) => (
+          <path
+            key={`${place.x}-${place.y}`}
+            d={cellPath(place)}
+            fill={paint('off')}
+            stroke={paint('rim')}
+            strokeOpacity="0.5"
+            strokeWidth="2.5"
+            className={cn(isLit(place) && '@min-[3rem]:hidden')}
+          />
+        ))}
+        <g filter={paint('float')}>
+          {lights.map((light) => (
+            <g key={light.part} {...movesOf(light, busy)}>
+              <Plate light={light} fill={paint(light.part === 'button' ? 'main' : 'on')} />
+            </g>
+          ))}
+        </g>
+        {lights.map((light) => (
+          <g key={light.part} {...movesOf(light, busy)}>
+            <Sign light={light} />
+          </g>
+        ))}
+      </svg>
+    </span>
+  );
+};

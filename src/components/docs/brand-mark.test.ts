@@ -21,8 +21,8 @@ describe('brand mark', () => {
 
   it('shows one main button, for light and dark tab bars alike', () => {
     const svg = markSvg(lights);
-    expect(svg.match(/fill="#ff7900"/g)).toHaveLength(1);
-    expect(svg.match(/fill="#fff"/g)).toHaveLength(5);
+    expect(svg.match(/fill="url\(#main\)"/g)).toHaveLength(1);
+    expect(svg.match(/fill="url\(#light\)"/g)).toHaveLength(5);
     expect(svg).not.toContain('@media');
   });
 

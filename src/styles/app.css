@@ -99,7 +99,7 @@ html > body[data-scroll-locked] {
   }
   18%,
   54% {
-    stroke-dashoffset: 66;
+    stroke-dashoffset: 72;
   }
   60%,
   100% {
