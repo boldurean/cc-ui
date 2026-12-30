@@ -91,8 +91,8 @@ const SearchField = ({ query, count, onSearch }: SearchFieldProps) => {
         >
           {query !== '' && (
             <>
-              {count}
-              <span className="@max-2xs:sr-only">{count === 1 ? ' result' : ' results'}</span>
+              {count} of {orders.length}
+              <span className="@max-2xs:sr-only"> orders</span>
             </>
           )}
         </span>
