@@ -87,12 +87,23 @@ export const Words = ({ children }: { children: ReactNode }) =>
 type LabelProps = Spot & {
   anchor?: 'start' | 'middle' | 'end';
   quiet?: boolean;
+  note?: boolean;
   opacity?: number;
   children: ReactNode;
 };
 
-export const Label = ({ x, y, anchor = 'middle', quiet, opacity = 1, children }: LabelProps) => {
-  if (use(WithoutWords)) return null;
+const letter = 5.2;
+const shiftOf = { start: 0, middle: 0.5, end: 1 };
+
+const WordsAsLine = ({ x, y, anchor = 'middle', opacity, children }: LabelProps) => {
+  const width = typeof children === 'string' ? children.length * letter : 0;
+  if (width === 0) return null;
+  return <Ink as="detail" d={`M${x - width * shiftOf[anchor]} ${y}h${width}`} opacity={opacity} />;
+};
+
+export const Label = (props: LabelProps) => {
+  const { x, y, anchor = 'middle', quiet, note, opacity = 1, children } = props;
+  if (use(WithoutWords)) return quiet || note ? null : <WordsAsLine {...props} />;
   return (
     <text
       x={x}

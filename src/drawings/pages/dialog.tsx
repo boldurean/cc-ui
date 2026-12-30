@@ -94,7 +94,7 @@ export const { Hero, Compact, Still } = makePlan({
         <Label quiet x={layers.backdrop} y={16}>
           Backdrop
         </Label>
-        <Label x={layers.dialog} y={200}>
+        <Label note x={layers.dialog} y={200}>
           Dialog
         </Label>
         <Label quiet x={middle.x} y={244}>

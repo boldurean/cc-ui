@@ -51,7 +51,7 @@ const placeAt = (time: number) =>
 export const { Hero, Compact } = makePlan({
   loop,
   still: 2.6,
-  compact: { x: 120, y: 10, width: 244, height: 232 },
+  compact: { x: 126, y: 8, width: 236, height: 242 },
   draw: (time) => {
     const place = placeAt(time);
     const down = lowest - place.y;

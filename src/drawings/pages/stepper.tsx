@@ -113,7 +113,7 @@ const Notes = () => {
       <Span from={hub.x} to={hub.x + pitch} at={37} foot={strip.top - 4}>
         1 step
       </Span>
-      <Label anchor="start" x={hub.x + 72} y={hub.y + 46}>
+      <Label note anchor="start" x={hub.x + 72} y={hub.y + 46}>
         One press, one turn
       </Label>
       <Label quiet anchor="end" x={hub.x - 76} y={hub.y + 46}>

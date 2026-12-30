@@ -68,10 +68,10 @@ export const { Hero, Compact } = makePlan({
           <Ink as="guide" d={`M${phone.x + phone.w} ${Math.min(top, floor)}H${toX(time)}`} />
           <Record time={time} />
           <Joint x={toX(Math.min(time, again))} y={Math.min(top, floor)} r={3} />
-          <Label x={toX(2)} y={92} opacity={soft(time, 2, 2.3)}>
+          <Label note x={toX(2)} y={92} opacity={soft(time, 2, 2.3)}>
             Let go: it comes back
           </Label>
-          <Label anchor="end" x={toX(3.75)} y={limit + 18} opacity={soft(time, 4.1, 4.4)}>
+          <Label note anchor="end" x={toX(3.75)} y={limit + 18} opacity={soft(time, 4.1, 4.4)}>
             Let go: it leaves
           </Label>
         </g>

@@ -69,7 +69,7 @@ export const { Hero, Compact, Still } = makePlan({
         <Span from={base} to={gate} at={14} foot={24}>
           {`${Math.round(limit)}`}
         </Span>
-        <Label anchor="start" x={gate + 14} y={32}>
+        <Label note anchor="start" x={gate + 14} y={32}>
           At least this much
         </Label>
         <Label anchor="start" x={edge + 8} y={206}>

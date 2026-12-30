@@ -24,7 +24,7 @@ const endAt = (time: number) =>
 export const { Hero, Compact } = makePlan({
   loop,
   still: 3.4,
-  compact: { x: 96, y: 8, width: 262, height: 234 },
+  compact: { x: 54, y: 8, width: 304, height: 236 },
   draw: (time) => {
     const end = endAt(time);
     const [from, to] = [Math.min(anchor, end), Math.max(anchor, end)];

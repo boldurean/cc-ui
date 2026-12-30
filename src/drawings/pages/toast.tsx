@@ -37,7 +37,7 @@ const Rail = ({ at, held }: { at: number; held: number }) => (
       </Label>
     ))}
     <Joint x={xOf(at)} y={rail.y} r={5} />
-    <Label opacity={held} x={xOf(at)} y={rail.y + 20}>
+    <Label note opacity={held} x={xOf(at)} y={rail.y + 20}>
       Waits while you read
     </Label>
   </>
