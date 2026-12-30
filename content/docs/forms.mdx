@@ -40,7 +40,7 @@ Take the smallest one that does the job.
 
 **Ask the next question when it applies.** In the form above, What happened shows up after Something else. Everybody else never sees it.
 
-**Cut a long form into parts.** Give each topic a [fieldset](/docs/fieldset) with a name. When one answer decides what comes next, or when there are more than about ten fields, use [steps](/docs/stepper).
+**Cut a long form into parts.** Give each topic a [fieldset](/docs/fieldset) with a name. When one answer decides what comes next, or when there are more than about ten fields, use [steps](#a-form-in-steps).
 
 <Part title="For developers">
   How our fields and TanStack Form fit together, from one field to rows that people add.
@@ -107,6 +107,12 @@ A [date picker](/docs/date-picker) is a button that opens a calendar. The `Field
 
 <Snippet name="forms-date" title="date-field.tsx" highlight={[24, 29, 30, 31, 42]} />
 
+### A group of boxes
+
+Several boxes, or several radio buttons, answer one question together. The question is a legend and not a label, because a label belongs to one control. The `Field` renders a `Fieldset`, and the message stands below the last box.
+
+<Snippet name="forms-boxes" title="boxes-field.tsx" highlight={[18, 20, 30]} />
+
 ### Rules
 
 A rule can let the empty start in and still ask for a real value. `nullable()` takes the `null` that a field starts with, and `pipe` refuses it with your own words. A rule about two fields goes to the end, and `path` names the field that shows the message.
@@ -153,6 +159,27 @@ People come to a page with settings, change three things, and forget one of them
 
 `isDefaultValue` is true again when people put the old value back, so the count goes down. Feed `defaultValues` from the place that holds the saved values, such as the answer of your server. After a save, `reset(value)` makes the new ones the start.
 
+### Ask before people leave
+
+A link in the menu, the Back button or a closed tab takes everything along that is not saved. Ask first, and only when there is something to lose.
+
+<Snippet name="forms-leave" title="leave-guard.tsx" highlight={[15, 17, 18, 23]} />
+
+Put it next to the form and give it the `form`. This one works with TanStack Router. React Router has a `useBlocker` too, and `useBeforeUnload` for a tab that closes.
+
+## A form in steps
+
+Press Continue before you fill anything in. Then name the site Cork, go on to the end and send it. The server has a Cork already, so the form opens the step where people can change the name.
+
+<Example name="forms-5" scene />
+
+It is one form with one list of rules. Name the values after the steps, such as `site.name` and `hours.from`, and `form.FormGroup` takes care of one step at a time.
+
+- **Check a step with Continue.** The group gets its part of the rules, `rules.shape.site`, and `group.handleSubmit()` runs them. When all is right, `onGroupSubmit` opens the next step.
+- **Let the names of the steps lead back only.** `canOpen={(one) => one < step}` keeps people from walking past a check. Continue opens the next step, and never jumps to the furthest one, because an answer on the way there may be wrong by now.
+- **Ask the server at the end.** `onSubmitAsync` runs with every Continue too. `formApi.state.isSubmitting` is true only when the whole form is on its way.
+- **Open the step first, then go to the field.** `focusFirstError` finds only what people can see. `flushSync` opens the step before the next line runs.
+
 ## A check while people type
 
 Some answers are worth asking for early, such as a name that has to be free. Try CRK, the code of Cork.
@@ -168,6 +195,17 @@ When you have written the same field for the fifth time, give it a name. It take
 <Snippet name="forms-text-field" title="text-field.tsx" foldAfter={18} />
 
 Start with the two or three you need most. One file per control is plenty, because labels, hints and errors already live in `FormField`. TanStack Form can also [hand such parts to every form](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition).
+
+A long form needs more than one file. Put `useForm` into a hook of your own and take the type from it, so nobody has to write that type down.
+
+```tsx title="site-form.tsx"
+export const useSiteForm = () => useForm({ defaultValues: emptySite, validators });
+export type SiteForm = ReturnType<typeof useSiteForm>;
+
+export const HoursFields = ({ form }: { form: SiteForm }) => (
+  <form.Field name="hours.from">{(field) => …}</form.Field>
+);
+```
 
 <Callout tone="developer">
   This guide is about version 1 of TanStack Form. Version 2 is in the making, and reads values and
@@ -208,6 +246,13 @@ Start with the two or three you need most. One file per control is plenty, becau
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '30 December 2026',
+      description:
+        'New: a form in steps with one list of rules, a group of boxes with its message, and a question before people leave with changes.',
+      pr: 106,
+      notify: true,
+    },
     {
       name: '29 December 2026',
       description: 'New: a date in a form, with its message.',

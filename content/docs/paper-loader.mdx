@@ -42,8 +42,11 @@ Wait 300 ms before showing a loader, so fast loads never flash. Once it is shown
 ```tsx title="loader-visible.tsx"
 const loaderVisible = useLoaderVisible(isLoading);
 
-return loaderVisible ? <Loader label="Loading 142 bins" showLabel /> : <Content />;
+if (loaderVisible) return <Loader label="Loading 142 bins" showLabel />;
+return bins === undefined ? <div className="h-60" /> : <Bins bins={bins} />;
 ```
+
+The very first time there are no bins yet. In those 300 ms an empty box of the right height keeps the place.
 
 Press Fast request and Slow request in the example below. The fast one shows no loader. The slow one shows it for at least 500 ms.
 

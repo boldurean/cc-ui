@@ -56,8 +56,24 @@ Dark mode follows the `dark` class on `html`. When React sets the class, the pag
 </script>
 ```
 
-- **In the Vite app from our first command**, `src/components/theme-provider.tsx` does the rest. It keeps the choice under the same name, `theme`, follows the system, and `useTheme` gives you `theme` and `setTheme` for a switch.
+- **In the Vite app from our first command**, `src/components/theme-provider.tsx` does the rest. It keeps the choice under the same name, `theme`, follows the system, and `useTheme` gives you `theme` and `setTheme` for a switch, such as the one below. The file from the shadcn template also flips dark and light on the letter D, even while people type Dublin in an open list. If your app has that one, `npx shadcn@latest add https://cc-ui.dev/r/theme-provider.json` puts ours in its place.
 - **In Next.js**, take [next-themes](https://github.com/pacocoursey/next-themes) with `attribute="class"`. It brings such lines of its own.
+
+People look for the switch in the menu with their name. System comes first there, because most people never touch it:
+
+```tsx title="theme-choice.tsx"
+export const ThemeChoice = () => {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <MenuRadioGroup aria-label="Theme" onValueChange={setTheme} value={theme}>
+      <MenuRadioItem value="system">System</MenuRadioItem>
+      <MenuRadioItem value="light">Light</MenuRadioItem>
+      <MenuRadioItem value="dark">Dark</MenuRadioItem>
+    </MenuRadioGroup>
+  );
+};
+```
 
 ## Resources
 
@@ -78,6 +94,13 @@ Dark mode follows the `dark` class on `html`. When React sets the class, the pag
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '30 December 2026',
+      description:
+        'New: a theme switch for a menu, and a theme provider for Vite. The one from the shadcn template flips dark and light on the letter D, also while people type in a list. Add @cc/theme-provider to replace it.',
+      pr: 106,
+      notify: true,
+    },
     {
       name: '29 December 2026',
       description: 'New: the lines that set dark before the page paints.',

@@ -1,0 +1,12 @@
+{
+  "name": "theme-provider",
+  "type": "registry:component",
+  "title": "Theme provider",
+  "description": "Light, dark or like the computer, for an app made with Vite. It takes the place of the file from the shadcn template, which also flips the theme on the letter D.",
+  "files": [
+    {
+      "path": "registry/default/components/theme-provider.tsx",
+      "type": "registry:component"
+    }
+  ]
+}

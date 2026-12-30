@@ -2,6 +2,7 @@
 
 import {
   ChartColumnIcon,
+  ChevronRightIcon,
   ChevronsUpDownIcon,
   FileTextIcon,
   HouseIcon,
@@ -12,6 +13,12 @@ import {
   TruckIcon,
 } from 'lucide-react';
 import { useState } from 'react';
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from '@/registry/default/ui/collapsible';
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 import { Separator } from '@/registry/default/ui/separator';
 import {
   Sidebar,
@@ -24,6 +31,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
@@ -37,39 +47,111 @@ const work: Page[] = [
   { title: 'Orders', icon: FileTextIcon },
   { title: 'Stock', icon: PackageIcon },
   { title: 'Transfers', icon: TruckIcon },
-  { title: 'Sites', icon: MapPinIcon },
 ];
+
+const sites = ['Dublin', 'Leeds', 'Bristol', 'Cork'];
 
 const insights: Page[] = [
   { title: 'Reports', icon: ChartColumnIcon },
   { title: 'Settings', icon: SettingsIcon },
 ];
 
-type PageLinksProps = { pages: Page[]; current: string; onPick: (title: string) => void };
+type PickProps = { current: string; onPick: (title: string) => void };
 
-const PageLinks = ({ pages, current, onPick }: PageLinksProps) => {
+const PageLinks = ({ pages, current, onPick }: PickProps & { pages: Page[] }) =>
+  pages.map(({ title, icon: Icon }) => (
+    <SidebarMenuItem key={title}>
+      <SidebarMenuButton
+        aria-current={title === current ? 'page' : undefined}
+        isActive={title === current}
+        onClick={() => onPick(title)}
+        tooltip={title}
+      >
+        <Icon aria-hidden="true" />
+        <span>{title}</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  ));
+
+const SitesBelow = ({ current, onPick }: PickProps) => (
+  <Collapsible defaultOpen render={<SidebarMenuItem />}>
+    <CollapsibleTrigger render={<SidebarMenuButton />}>
+      <MapPinIcon aria-hidden="true" />
+      <span>Sites</span>
+      <ChevronRightIcon
+        aria-hidden="true"
+        className="ms-auto transition-transform duration-200 in-data-panel-open:rotate-90 motion-reduce:transition-none"
+      />
+    </CollapsibleTrigger>
+    <CollapsiblePanel className="-mx-1 px-1 motion-reduce:transition-none">
+      <SidebarMenuSub className="me-0 pe-0">
+        {sites.map((site) => (
+          <SidebarMenuSubItem key={site}>
+            <SidebarMenuSubButton
+              aria-current={site === current ? 'page' : undefined}
+              className="w-full"
+              isActive={site === current}
+              onClick={() => onPick(site)}
+              render={(props) => <button {...props} type="button" />}
+            >
+              {site}
+            </SidebarMenuSubButton>
+          </SidebarMenuSubItem>
+        ))}
+      </SidebarMenuSub>
+    </CollapsiblePanel>
+  </Collapsible>
+);
+
+const SitesBeside = ({ current, onPick }: PickProps) => (
+  <SidebarMenuItem>
+    <Menu>
+      <MenuTrigger
+        render={<SidebarMenuButton isActive={sites.includes(current)} tooltip="Sites" />}
+      >
+        <MapPinIcon aria-hidden="true" />
+        <span>Sites</span>
+      </MenuTrigger>
+      <MenuPopup align="start" side="right">
+        {sites.map((site) => (
+          <MenuItem key={site} onClick={() => onPick(site)}>
+            {site}
+          </MenuItem>
+        ))}
+      </MenuPopup>
+    </Menu>
+  </SidebarMenuItem>
+);
+
+const Sites = (picking: PickProps) => {
+  const { isMobile, state } = useSidebar();
+  const isFolded = state === 'collapsed' && !isMobile;
+  return isFolded ? <SitesBeside {...picking} /> : <SitesBelow {...picking} />;
+};
+
+const Pages = ({ current, onPick }: PickProps) => {
   const { setOpenMobile } = useSidebar();
   const pick = (title: string) => {
     onPick(title);
     setOpenMobile(false);
   };
+  const picking = { current, onPick: pick };
 
   return (
-    <SidebarMenu>
-      {pages.map(({ title, icon: Icon }) => (
-        <SidebarMenuItem key={title}>
-          <SidebarMenuButton
-            aria-current={title === current ? 'page' : undefined}
-            isActive={title === current}
-            onClick={() => pick(title)}
-            tooltip={title}
-          >
-            <Icon aria-hidden="true" />
-            <span>{title}</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      ))}
-    </SidebarMenu>
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarMenu>
+          <PageLinks pages={work} {...picking} />
+          <Sites {...picking} />
+        </SidebarMenu>
+      </SidebarGroup>
+      <SidebarGroup>
+        <SidebarGroupLabel>Insights</SidebarGroupLabel>
+        <SidebarMenu>
+          <PageLinks pages={insights} {...picking} />
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
   );
 };
 
@@ -115,15 +197,7 @@ export const SidebarIconsExample = () => {
         <SidebarHeader>
           <Product />
         </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <PageLinks pages={work} current={current} onPick={setCurrent} />
-          </SidebarGroup>
-          <SidebarGroup>
-            <SidebarGroupLabel>Insights</SidebarGroupLabel>
-            <PageLinks pages={insights} current={current} onPick={setCurrent} />
-          </SidebarGroup>
-        </SidebarContent>
+        <Pages current={current} onPick={setCurrent} />
         <SidebarFooter>
           <Person />
         </SidebarFooter>
@@ -136,7 +210,8 @@ export const SidebarIconsExample = () => {
           <h1 className="text-sm font-medium">{current}</h1>
         </header>
         <p className="p-6 text-sm text-muted-foreground">
-          Press the trigger to fold the sidebar to icons. Then point at one for its name.
+          Press the trigger to fold the sidebar to icons. Then point at one for its name, or press
+          Sites for the pages in it.
         </p>
       </SidebarInset>
     </SidebarProvider>

@@ -111,7 +111,7 @@ const pages: PageRow[] = [
 
 const lines = ['w-5/6', 'w-5/8', 'w-full', 'w-5/7', 'w-1/2', 'w-9/10', 'w-2/3', 'w-4/5'];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -284,7 +284,7 @@ export function Sidebar11() {
   const shared = { currentId, toRowId, onOpen: setCurrentId, onPin: pin };
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="@container w-full max-w-md">
         <div className="flex h-94 overflow-hidden rounded-2xl border bg-sidebar">
           <Sidebar

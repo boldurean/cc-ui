@@ -60,6 +60,17 @@ export default [
 ];
 ```
 
+The Vite app from our first command has a parser and a `defineConfig` already. One import and one more entry at the end are enough:
+
+```js title="eslint.config.js"
+import { recommended } from './lint/cc-ui.mjs';
+
+export default defineConfig([
+  // what is there already
+  { files: ['**/*.{jsx,tsx}'], ...recommended },
+]);
+```
+
 ## What each rule finds
 
 A rule looks at a component when your file imports it from a `ui` folder, such as `@/components/ui/button`. The name you give it there doesn't matter. The parts of shadcn/ui count too, such as `DialogContent` or `SheetContent`.
@@ -219,6 +230,8 @@ Every message names the fix and links to the guideline behind it, so the agent c
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+{ name: '30 December 2026', description: 'New: the lines for the ESLint config of the Vite app.', pr: 106, },
+
     {
       name: '18 December 2026',
       description:
@@ -239,5 +252,6 @@ Every message names the fix and links to the guideline behind it, so the agent c
       pr: 61,
       notify: true,
     },
-  ]}
+
+]}
 />

@@ -35,7 +35,7 @@ export function Card2() {
       </CardHeader>
       <CardPanel className="flex items-center gap-2.5">
         <p className="font-bold text-4xl tabular-nums leading-10">340</p>
-        <Badge variant="error">
+        <Badge variant="warning">
           <ArrowDownRightIcon aria-hidden="true" />
           <span className="sr-only">Down</span>
           12%
@@ -43,7 +43,8 @@ export function Card2() {
       </CardPanel>
       <CardFooter>
         <CardDescription>
-          A month ago <span className="font-medium text-foreground tabular-nums">386</span>
+          Running low, a month ago it was{' '}
+          <span className="font-medium text-foreground tabular-nums">386</span>
         </CardDescription>
       </CardFooter>
     </Card>

@@ -33,7 +33,7 @@ const pages = [
 
 const lines = ['w-3/5', 'w-18/25', 'w-1/2', 'w-2/3'];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -65,7 +65,7 @@ export function Sidebar1() {
   const [current, setCurrent] = useState('Orders');
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="@container w-full max-w-md">
         <div className="flex h-107.5 overflow-hidden rounded-2xl border bg-sidebar">
           <Sidebar aria-label="Main" className="w-52 shrink-0 @max-sm:w-full" collapsible="none">

@@ -129,7 +129,7 @@ export function Command1() {
                       <CommandItem
                         key={item.value}
                         onClick={() => handleItemClick(item)}
-                        value={item.value}
+                        value={item}
                       >
                         <item.icon />
                         <span className="flex-1">{item.label}</span>

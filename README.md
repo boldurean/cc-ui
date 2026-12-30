@@ -12,7 +12,7 @@ Docs: https://cc-ui.dev
 Add every component to a new Vite app:
 
 ```bash
-npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json
+npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json https://cc-ui.dev/r/fonts.json https://cc-ui.dev/r/theme-provider.json
 ```
 
 Or add one component to an app you have:

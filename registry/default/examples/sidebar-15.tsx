@@ -92,7 +92,7 @@ const pages: PageRow[] = [
   },
 ];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'collapsed',
   open: false,
   setOpen: () => undefined,
@@ -206,7 +206,7 @@ export function Sidebar15() {
   };
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="w-full max-w-82">
         <div
           className="group flex h-116 overflow-hidden rounded-2xl border bg-sidebar"

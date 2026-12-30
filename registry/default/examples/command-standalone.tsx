@@ -23,7 +23,7 @@ export const CommandStandalone = () => (
       <CommandEmpty>No results found.</CommandEmpty>
       <CommandList>
         {(item: Item) => (
-          <CommandItem key={item.value} value={item.value}>
+          <CommandItem key={item.value} value={item}>
             {item.label}
           </CommandItem>
         )}

@@ -5,70 +5,63 @@ import { Button } from '@/registry/default/ui/button';
 import { Field, FieldLabel } from '@/registry/default/ui/field';
 import { Fieldset, FieldsetLegend } from '@/registry/default/ui/fieldset';
 import { Frame, FrameFooter, FrameHeader, FramePanel } from '@/registry/default/ui/frame';
-import { Input } from '@/registry/default/ui/input';
 import { Switch } from '@/registry/default/ui/switch';
+import { TimeField } from '@/registry/default/ui/time-field';
 
 type Day = { name: string; open: boolean; from: string; to: string };
 
 const week: Day[] = [
-  { name: 'Monday', open: true, from: '7:00', to: '16:00' },
-  { name: 'Tuesday', open: true, from: '7:00', to: '16:00' },
-  { name: 'Wednesday', open: true, from: '7:00', to: '16:00' },
-  { name: 'Thursday', open: true, from: '7:00', to: '19:00' },
-  { name: 'Friday', open: false, from: '7:00', to: '16:00' },
+  { name: 'Monday', open: true, from: '07:00', to: '16:00' },
+  { name: 'Tuesday', open: true, from: '07:00', to: '16:00' },
+  { name: 'Wednesday', open: true, from: '07:00', to: '16:00' },
+  { name: 'Thursday', open: true, from: '07:00', to: '19:00' },
+  { name: 'Friday', open: false, from: '07:00', to: '16:00' },
 ];
 
-const minutesOf = (time: string) => {
-  const [, hours, minutes] = /^(\d{1,2}):([0-5]\d)$/.exec(time.trim()) ?? [];
-  if (hours === undefined || Number(hours) > 24) return null;
-  return Number(hours) * 60 + Number(minutes);
+const toHours = (time: string) => {
+  const [hours = 0, minutes = 0] = time.split(':').map(Number);
+  return hours + minutes / 60;
 };
 
-const hoursOf = ({ from, to }: Day) => {
-  const [start, end] = [minutesOf(from), minutesOf(to)];
-  if (start === null || end === null || end <= start) return null;
-  return (end - start) / 60;
-};
+const hoursOf = ({ from, to }: Day) => Math.max(0, toHours(to) - toHours(from));
 
 const asText = (hours: number) => hours.toLocaleString('en', { maximumFractionDigits: 1 });
 
 const weekHours = (days: Day[]) =>
-  days.filter(({ open }) => open).reduce((sum, day) => sum + (hoursOf(day) ?? 0), 0);
+  days.filter(({ open }) => open).reduce((sum, day) => sum + hoursOf(day), 0);
 
 const likeMonday = (days: Day[]) => days.map((day) => ({ ...day, ...days.at(0), name: day.name }));
 
 type DayPartProps = { day: Day; onChange: (change: Partial<Day>) => void };
 
-const Times = ({ day, onChange }: DayPartProps) => {
-  const wrong = hoursOf(day) === null ? true : undefined;
-
-  return (
-    <div className="flex items-center gap-2 @max-sm:order-last @max-sm:basis-full @max-sm:ps-10">
-      <Input
-        aria-invalid={wrong}
-        aria-label={`${day.name}, opens at`}
-        className="w-18"
-        onValueChange={(from) => onChange({ from })}
-        value={day.from}
-      />
-      <span aria-hidden="true" className="text-muted-foreground">
-        –
-      </span>
-      <Input
-        aria-invalid={wrong}
-        aria-label={`${day.name}, closes at`}
-        className="w-18"
-        onValueChange={(to) => onChange({ to })}
-        value={day.to}
-      />
-    </div>
-  );
-};
+const Times = ({ day, onChange }: DayPartProps) => (
+  <div className="flex items-center gap-2 @max-sm:order-last @max-sm:basis-full @max-sm:ps-10">
+    <TimeField
+      aria-label={`${day.name}, opens at`}
+      className="w-18"
+      locale="en-GB"
+      onValueChange={(from) => from && onChange({ from })}
+      showTrigger={false}
+      value={day.from}
+    />
+    <span aria-hidden="true" className="text-muted-foreground">
+      –
+    </span>
+    <TimeField
+      aria-label={`${day.name}, closes at`}
+      className="w-18"
+      locale="en-GB"
+      onValueChange={(to) => to && onChange({ to })}
+      showTrigger={false}
+      value={day.to}
+    />
+  </div>
+);
 
 const DayHours = ({ day }: { day: Day }) => {
   const hours = hoursOf(day);
   if (!day.open) return <span className="text-muted-foreground">Closed</span>;
-  if (hours === null) return <span className="text-destructive-foreground">Check</span>;
+  if (hours === 0) return <span className="text-destructive-foreground">Check</span>;
   return <span className="text-muted-foreground">{asText(hours)} h</span>;
 };
 

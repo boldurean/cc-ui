@@ -59,7 +59,7 @@ type AnswerProps = { part: Part; site: Site; change: (value: string) => void };
 
 const Answer = ({ part, site, change }: AnswerProps) =>
   choices[part] === undefined ? (
-    <Input onChange={({ target }) => change(target.value)} value={site[part]} />
+    <Input onChange={({ target }) => change(target.value)} required value={site[part]} />
   ) : (
     <Select onValueChange={(value) => value && change(value)} value={site[part]}>
       <SelectTrigger>
@@ -83,7 +83,7 @@ export function Stepper8() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (isOpen) restart();
-    else goTo(Math.max(step + 1, reached));
+    else goTo(step + 1);
   };
 
   return (
@@ -92,7 +92,7 @@ export function Stepper8() {
         <div className="shrink-0 p-3 @lg:w-52">
           <Stepper
             aria-label="Open a site in Cork"
-            canOpen={isOpen ? () => false : undefined}
+            canOpen={(one) => !isOpen && one < step}
             onValueChange={goTo}
             orientation="vertical"
             reached={reached}

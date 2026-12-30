@@ -46,7 +46,7 @@ const pages = [
   { name: 'People', Icon: UsersIcon },
 ];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -142,7 +142,7 @@ export function Sidebar6() {
   const [dark, setDark] = useState(false);
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div
         className={`@container w-full max-w-md [--sidebar-accent-foreground:var(--foreground)] ${dark ? 'dark' : ''}`}
       >

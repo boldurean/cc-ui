@@ -53,7 +53,7 @@ const lines = [
   { name: 'w-21/50', amount: 'w-9' },
 ];
 
-const ownState: SidebarContextProps = {
+const demoState: SidebarContextProps = {
   state: 'expanded',
   open: true,
   setOpen: () => undefined,
@@ -133,7 +133,7 @@ export function Sidebar12() {
   const [current, setCurrent] = useState('Stock');
 
   return (
-    <SidebarContext.Provider value={ownState}>
+    <SidebarContext.Provider value={demoState}>
       <div className="@container w-full max-w-md">
         <div className="flex h-94 overflow-hidden rounded-2xl border bg-sidebar">
           <Sidebar aria-label="Main" className="w-52 shrink-0 @max-sm:w-full" collapsible="none">

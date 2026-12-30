@@ -41,7 +41,7 @@ People meet a sidebar as the frame of an app: the pages it has, the place they a
 - **Sidebar.** The sidebar fills its edge with a hairline beside the page.
 - **Floating.** The sidebar is a card of its own, a little away from the edges.
 
-Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slides it away, `icon` folds it to a 48 px rail of icons, `none` keeps it open.
+Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slides it away, `icon` folds it to a 48 px rail of icons, `none` keeps it open. A rail has no room for sub-menus, so they go. Open the pages of such a group in a [menu](/docs/menu) beside its icon, as in the example [Fold to icons](#fold-to-icons).
 
 ## Behavior
 
@@ -51,7 +51,7 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
 
 **Remember the choice.** The open state is kept in the `sidebar_state` cookie, so the server can render it open or closed from the first byte, as our docs do.
 
-**Become a sheet on phones.** Below 800 px the sidebar is a sheet over the page. Choosing a page should close it.
+**Become a sheet on phones.** Below 768 px the sidebar is a sheet over the page. Choosing a page should close it.
 
 **Mark it as the main navigation.** Screen reader users jump from landmark to landmark. A sidebar marked as navigation is one key away from anywhere on the page.
 
@@ -63,9 +63,11 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
 **Keep focus visible inside the list.** The list scrolls, and a scrolling box clips anything drawn outside its edge. Draw the focus ring inside the row with `focus-visible:ring-inset`, as our docs do.
 
 <Callout tone="developer">
-  The provider writes the `sidebar_state` cookie on every toggle. Two sidebars on one site share it,
-  so give an app one provider at its root. The sheet on phones stays open until you close it. Call
-  `setOpenMobile(false)` from `useSidebar` when people pick a page.
+  The provider writes the `sidebar_state` cookie on every toggle, with the word true or false. A
+  server hands it to `defaultOpen`. An app without a server, such as one made with Vite, reads it by
+  itself: `defaultOpen={!document.cookie.includes('sidebar_state=false')}`. Two sidebars on one site
+  share it, so give an app one provider at its root. The sheet on phones stays open until you close
+  it. Call `setOpenMobile(false)` from `useSidebar` when people pick a page.
 </Callout>
 
 ### Specifications
@@ -253,8 +255,7 @@ The provider renders a wrapper around the sidebar and the page. Each part has a 
     {
       name: 'isMobile',
       type: 'boolean',
-      description:
-        'True below 800 px, where the sidebar is a sheet. useMediaQuery sets this breakpoint, a little above the 768 px of Tailwind md.',
+      description: 'True below 768 px, where the sidebar is a sheet. That is the md of Tailwind.',
     },
   ]}
 />
@@ -262,6 +263,8 @@ The provider renders a wrapper around the sidebar and the page. Each part has a 
 The other parts, from `SidebarHeader` to `SidebarMenuSubButton`, take the props of the element they render.
 
 ## Examples
+
+These are whole sidebars. The [scenes](/docs/scenes/sidebar) show one part each, in a small box with a `demoState` of its own. Leave that out, and put the rows into the `SidebarProvider` of your page.
 
 ### Fold to icons
 
@@ -305,6 +308,12 @@ The other parts, from `SidebarHeader` to `SidebarMenuSubButton`, take the props 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '30 December 2026',
+      description: 'New: folded to icons, the pages of a group open in a menu.',
+      pr: 106,
+      notify: true,
+    },
     {
       name: '28 December 2026',
       description:
