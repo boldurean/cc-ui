@@ -126,7 +126,7 @@ export function ScatterChart9() {
         </Button>
         <Slider
           aria-label="Year"
-          className="flex-1"
+          className="min-w-0 flex-1 **:data-[slot=slider-control]:min-w-0!"
           max={last}
           min={first}
           onValueChange={(value) => pick(Number(value))}
