@@ -39,8 +39,6 @@ html > body[data-scroll-locked] {
   --canvas: var(--sidebar);
   --blueprint-top: #4c76f4;
   --blueprint-bottom: var(--color-cobalt-800);
-  --draw-line: color-mix(in srgb, var(--foreground) 40%, transparent);
-  --draw-faint: color-mix(in srgb, var(--foreground) 18%, transparent);
   --docs-ink: var(--color-cobalt-800);
   --code-chip: var(--color-navy-50);
   --code-chip-foreground: var(--color-navy-900);
@@ -84,8 +82,6 @@ html > body[data-scroll-locked] {
   --color-blueprint-top: var(--blueprint-top);
   --color-blueprint-bottom: var(--blueprint-bottom);
   --color-docs-ink: var(--docs-ink);
-  --color-draw-line: var(--draw-line);
-  --color-draw-faint: var(--draw-faint);
   --color-code-chip: var(--code-chip);
   --color-code-chip-foreground: var(--code-chip-foreground);
 }
