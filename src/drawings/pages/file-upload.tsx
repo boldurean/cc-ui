@@ -1,204 +1,180 @@
-import { across, makeDrawing, moves, opacity, shown } from '@/drawings/kit';
-import { Box, Btn, Label, Quiet } from '@/drawings/ui';
+import {
+  areaOf,
+  around,
+  beat,
+  type Box,
+  box,
+  circle,
+  mix,
+  morph,
+  part,
+  path,
+  runsEvenly,
+  seen,
+  settle,
+  slants,
+  soft,
+} from '@/drawings/geometry';
+import { Clip, Ink, Label, makePlan, Solid, Words } from '@/drawings/plan';
 
-const loop = 8;
-const near = 1.5;
-const letGo = 2.6;
-const sent = 5.2;
-const end = 7.4;
+const perMegabyte = 9;
+const ground = 206;
+const limit = ground - 10 * perMegabyte;
+const wall = { x: 240, y: 18, w: 12, h: limit - 18 };
+const beam = { x: 216, y: 18, w: 60, h: 10 };
+const belt: Box = { x: 58, y: ground, w: 244, h: 16, r: 8 };
+const rollers = [66, 98.5, 131, 163.5, 196, 228.5, 261, 294];
+const sheet = { w: 44, fold: 10 };
 
-const turn = (x: number, y: number, degrees: number) =>
-  `translate(${x}px,${y}px) rotate(${degrees}deg)`;
+const [starts, knocks, clears, renews] = [0.5, 3.3, 6.1, 6.5];
+const loop = 7.1;
+const queue = { x: 62, pitch: 58 };
+const files = [
+  { name: 'Site plan', size: 4, x: queue.x + 2 * queue.pitch, leaves: 2.1 },
+  { name: 'Rack photo', size: 8, x: queue.x + queue.pitch, leaves: 3.2 },
+  { name: 'Site video', size: 14, x: queue.x, leaves: 2 * loop },
+];
+const way = wall.x - sheet.w - queue.x;
+const top = ground - 14 * perMegabyte;
 
-const sheetMoves = (side: 1 | -1) =>
-  moves(
-    loop,
-    0.28,
-    [near, turn(side * 17, 1, side * 10)],
-    [letGo, turn(side * 25, 2, side * 18)],
-    [letGo + 0.36, turn(0, 2, 0)],
-    [end, turn(side * 17, 1, side * 10)]
+const list: Box = { x: 316, y: 56, w: 150, h: 150, r: 12 };
+const rowAt = (row: number) => list.y + 48 + row * 36;
+
+const beltAt = (time: number) => {
+  const runs = way * runsEvenly(part(time, starts, knocks), 0.12);
+  const bounces = 6 * Math.sin(Math.PI * part(time, knocks, knocks + 0.4));
+  return runs - bounces;
+};
+
+const outlineOf = ({ x, y, w, h, r }: Box) =>
+  `M${x} ${y}h${w - r}l${r} ${r}v${h - r}h${-w}zM${x + w - r} ${y}v${r}h${r}`;
+
+type FileProps = (typeof files)[number] & { time: number; row: number };
+
+const File = ({ name, size, x, leaves, time, row }: FileProps) => {
+  const h = size * perMegabyte;
+  const carried = x + beltAt(Math.min(time, leaves + 0.2));
+  const moved = beat(time, leaves, 0.75);
+  const at = morph(
+    { x: carried, y: ground - h, w: sheet.w, h, r: sheet.fold },
+    { x: list.x + 18, y: rowAt(row) - 8, w: 13, h: 16, r: 4 },
+    moved
   );
+  const written = soft(moved, 0.8, 1);
+  return (
+    <>
+      <Solid d={outlineOf(at)} />
+      <Label x={at.x + at.w / 2} y={ground - 17} opacity={1 - soft(moved, 0, 0.12)}>
+        {`${size} MB`}
+      </Label>
+      <Label anchor="start" x={list.x + 39} y={rowAt(row)} opacity={written}>
+        {name}
+      </Label>
+      <Label quiet anchor="end" x={list.x + list.w - 15} y={rowAt(row)} opacity={written}>
+        {`${size} MB`}
+      </Label>
+    </>
+  );
+};
 
-const around = '[transform-box:fill-box] [transform-origin:center]';
-const edge = 'fill-background stroke-foreground/20';
-const mark = 'stroke-foreground/18';
-
-const Sheet = ({ className }: { className: string }) => (
-  <rect
-    className={className}
-    height="38"
-    rx="6"
-    vectorEffect="non-scaling-stroke"
-    width="30"
-    x="145"
-    y="19"
-  />
-);
-
-const Arrow = ({ className }: { className: string }) => (
-  <path
-    className={className}
-    d="M160 42.5v-11M154.5 37l5.5-5.5 5.5 5.5"
-    strokeLinecap="round"
-    strokeWidth="2"
-  />
-);
-
-const Tile = ({ x, y }: { x: number; y: number }) => (
+const List = () => (
   <>
-    <rect className="fill-danger-500/12" height="32" rx="8" width="32" x={x} y={y} />
-    <Label
-      anchor="middle"
-      className="fill-destructive-foreground font-bold"
-      size={10}
-      x={x + 16}
-      y={y + 16}
-    >
-      PDF
+    <Ink as="detail" d={box(list)} />
+    <Label anchor="start" x={list.x + 13} y={list.y + 18}>
+      Files
     </Label>
+    {files.map(({ name }, row) => (
+      <Ink
+        as="hidden"
+        key={name}
+        d={box({ x: list.x + 9, y: rowAt(row) - 14, w: list.w - 18, h: 28, r: 7 })}
+      />
+    ))}
   </>
 );
 
-export const { Hero, Compact } = makeDrawing({
-  name: 'file-upload',
-  loop,
-  width: 320,
-  height: 190,
-  scale: 1.16,
-  tracks: {
-    left: sheetMoves(-1),
-    right: sheetMoves(1),
-    front: moves(
-      loop,
-      0.28,
-      [near, across(0)],
-      [letGo, across(0, -6)],
-      [letGo + 0.36, `${across(0, 2)} scale(.92)`],
-      [end, across(0)]
-    ),
-    over: shown(loop, near, letGo),
-    rest: opacity([0, 1], [near, 1], [near + 0.15, 0], [letGo, 0], [letGo + 0.15, 1], [loop, 1]),
-    carried: moves(loop, 1.1, [0.5, across(52, 66)], [letGo + 0.3, across(0)]),
-    held: opacity([0, 0], [0.2, 0], [0.5, 1], [letGo, 1], [letGo + 0.2, 0], [loop, 0]),
-    row: shown(loop, letGo + 0.3, end),
-    sending: shown(loop, letGo + 0.3, sent),
-    done: shown(loop, sent + 0.1, end),
-    bar: [
-      [0, 'transform:scaleX(.06)'],
-      [letGo + 0.4, 'transform:scaleX(.06)'],
-      [sent - 0.2, 'transform:scaleX(1)'],
-      [end, 'transform:scaleX(1)'],
-      [loop, 'transform:scaleX(.06)'],
-    ],
-  },
-  part: (
+const Belt = ({ moved }: { moved: number }) => (
+  <>
+    <Ink d={box(belt)} />
+    <Ink
+      as="detail"
+      d={rollers
+        .map((x) => {
+          const hub = { x, y: ground + belt.r };
+          return circle(x, hub.y, 5) + path([hub, around(hub, 5, moved / belt.r)]);
+        })
+        .join('')}
+    />
+  </>
+);
+
+const Gate = ({ id }: { id: string }) => {
+  const outline = `M${beam.x} ${beam.y}h${beam.w}v${beam.h}H${wall.x + wall.w}V${limit}H${wall.x}V${beam.y + beam.h}H${beam.x}z`;
+  const [middle, foot] = [(limit + ground) / 2, 34];
+  return (
     <>
-      <g className="file-upload-rest">
-        <rect
-          className="fill-background stroke-foreground/30"
-          height="129"
-          rx="13.5"
-          strokeDasharray="4 4"
-          vectorEffect="non-scaling-stroke"
-          width="319"
-          x="0.5"
-          y="0.5"
+      <Clip id={`${id}-wall`} d={outline} />
+      <Ink as="detail" clip={`${id}-wall`} d={slants(areaOf({ ...beam, h: wall.h }), 8)} />
+      <Ink d={outline} />
+      <Ink as="axis" d={`M${foot - 12} ${limit}H${wall.x - 4}`} />
+      <Words>
+        <Ink
+          as="detail"
+          d={`M${foot} ${limit}V${middle - 10}M${foot} ${middle + 10}V${ground}M${foot - 4} ${limit + 4}l8 -8M${foot - 4} ${ground + 4}l8 -8M${foot - 12} ${ground}h24`}
         />
-      </g>
-      <g className="file-upload-over">
-        <rect className="fill-background" height="129" rx="13.5" width="319" x="0.5" y="0.5" />
-        <rect
-          className="fill-primary/6 stroke-primary"
-          height="129"
-          rx="13.5"
-          vectorEffect="non-scaling-stroke"
-          width="319"
-          x="0.5"
-          y="0.5"
-        />
-      </g>
-      <g className={`file-upload-left ${around}`}>
-        <Sheet className={edge} />
-        <path
-          className={mark}
-          d="M151 29.5h9M151 35.5h13M151 41.5h10"
-          strokeLinecap="round"
-          strokeWidth="2"
-        />
-      </g>
-      <g className={`file-upload-right ${around}`}>
-        <Sheet className={edge} />
-        <path
-          className={mark}
-          d="m154.5 46.5 5-7 4 5 2-2 4 4"
-          strokeLinecap="round"
-          strokeWidth="2"
-        />
-        <circle className="fill-foreground/18" cx="166" cy="30.5" r="2.5" />
-      </g>
-      <g className={`file-upload-front ${around}`}>
-        <rect
-          className={edge}
-          height="43"
-          rx="7"
-          vectorEffect="non-scaling-stroke"
-          width="33"
-          x="143.5"
-          y="15.5"
-        />
-        <Arrow className="stroke-foreground/80" />
-        <g className="file-upload-over">
-          <rect className="fill-primary" height="44" rx="7.5" width="34" x="143" y="15" />
-          <Arrow className="stroke-primary-foreground" />
-        </g>
-      </g>
-      <g className="file-upload-rest">
-        <Label anchor="middle" className="font-semibold" x={160} y={77}>
-          Drop files here
-        </Label>
-      </g>
-      <g className="file-upload-over">
-        <Label anchor="middle" className="fill-primary font-semibold" x={160} y={77}>
-          Let go to add
-        </Label>
-      </g>
-      <Btn h={28} w={104} x={108} y={92}>
-        Choose files
-      </Btn>
-      <g className="file-upload-row">
-        <Tile x={0} y={144} />
-        <Label size={13} x={44} y={152}>
-          Delivery note.pdf
-        </Label>
-        <g className="file-upload-sending">
-          <rect className="fill-foreground/12" height="4" rx="2" width="276" x="44" y="167" />
-          <rect
-            className="file-upload-bar fill-primary [transform-box:fill-box] [transform-origin:left]"
-            height="4"
-            rx="2"
-            width="276"
-            x="44"
-            y="167"
-          />
-        </g>
-        <g className="file-upload-done">
-          <Quiet size={12} x={44} y={169}>
-            840 KB
-          </Quiet>
-        </g>
-      </g>
-      <g className="file-upload-held">
-        <g className="file-upload-carried">
-          <Box h={40} look="popup" r={10} w={40} x={222} y={72} />
-          <Tile x={226} y={76} />
-          <path
-            className="fill-foreground stroke-background"
-            d="M250 102l5.5 16 3.2-6.6 7-2.2z"
-            strokeWidth="1.5"
-          />
-        </g>
-      </g>
+      </Words>
+      <Label quiet x={foot} y={middle}>
+        10 MB
+      </Label>
     </>
-  ),
+  );
+};
+
+const Excess = ({ id, x, opacity }: { id: string; x: number; opacity: number }) => {
+  const over = { x, y: top, w: sheet.w, h: limit - top };
+  return (
+    <g opacity={opacity}>
+      <Clip
+        id={`${id}-over`}
+        d={`M${x} ${top}h${sheet.w - sheet.fold}v${sheet.fold}h${sheet.fold}V${limit}H${x}z`}
+      />
+      <Ink as="detail" clip={`${id}-over`} d={slants(areaOf(over), 7)} />
+      <Label quiet anchor="end" x={x - 10} y={(top + limit) / 2}>
+        4 MB too big
+      </Label>
+    </g>
+  );
+};
+
+export const { Hero, Compact } = makePlan({
+  loop,
+  still: 4.4,
+  compact: { x: 48, y: 12, width: 426, height: 218 },
+  draw: (time, id) => {
+    const isNew = time > renews;
+    const clock = isNew ? 0 : time;
+    const arrives = isNew ? mix(-12, 0, settle(part(time, renews, loop))) : 0;
+    const there = isNew ? soft(time, renews, loop - 0.1) : 1 - soft(time, clears, renews);
+
+    return (
+      <>
+        <List />
+        <Belt moved={beltAt(clock) + arrives} />
+        <Gate id={id} />
+        <g opacity={there} transform={`translate(${arrives} 0)`}>
+          {files.map((file, row) => (
+            <File key={file.name} {...file} row={row} time={clock} />
+          ))}
+        </g>
+        <Excess
+          id={id}
+          x={queue.x + beltAt(clock)}
+          opacity={seen(time, knocks + 0.1, renews, 0.4)}
+        />
+        <Label quiet x={180} y={238}>
+          What fits goes through
+        </Label>
+      </>
+    );
+  },
 });
