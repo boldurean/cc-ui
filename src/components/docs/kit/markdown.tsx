@@ -14,6 +14,7 @@ import {
 } from '@/components/docs/kit/primitive-tables';
 import type { RoleSample } from '@/components/docs/kit/colors';
 import type { DoorProps } from '@/components/docs/kit/doors';
+import type { LookProps } from '@/components/docs/kit/looks';
 import { guidelineSides } from '@/components/docs/kit/guideline-switch';
 import { type Job, jobs } from '@/components/docs/kit/jobs';
 import { type Pattern, patternAt, patterns } from '@/components/docs/kit/patterns';
@@ -323,6 +324,11 @@ const Commands = ({ rows }: { rows: readonly CommandRow[] }) => {
   );
 };
 
+const Look = async ({ name, children }: LookProps) => {
+  asMarkdown();
+  return `\n- **${name}.** ${await inline(children)}`;
+};
+
 type ColorJobsProps = { title: string; note: string; children: ReactNode };
 
 const ColorJobs = ({ title, note, children }: ColorJobsProps) => {
@@ -385,6 +391,8 @@ export const markdownComponents = {
   Dont,
   DoDont,
   Commands,
+  Look,
+  Looks: Choices,
   ColorJobs,
   ColorJob,
   TextStyles: Choices,

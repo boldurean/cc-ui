@@ -7,6 +7,7 @@ import { Callout } from '@/components/docs/kit/callout';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { Commands } from '@/components/docs/kit/commands';
 import { CopyButton } from '@/components/docs/kit/copy-button';
+import { Look, Looks } from '@/components/docs/kit/looks';
 import { nodeText } from '@/components/docs/kit/node-text';
 import { Door, Doors } from '@/components/docs/kit/doors';
 import { Do, DoDont, Dont } from '@/components/docs/kit/guides';
@@ -197,6 +198,8 @@ export const getMDXComponents = (components?: MDXComponents) =>
     Snippet,
     Install,
     Commands,
+    Look,
+    Looks,
     Callout,
     PropsTable,
     AttributesTable,

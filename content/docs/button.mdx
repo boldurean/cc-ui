@@ -5,17 +5,11 @@ description: A button starts an action right away.
 
 <Example name="button-orders" />
 
-People meet buttons in page headers, toolbars, table rows, forms and dialog footers. On a screen like the one above, only one of them is filled: the action the page exists for. Every button is made of three parts.
-
-- **Variant.** How loud the action is, from the filled main action to a plain link.
-- **Label.** One to three words that say what happens, with an optional icon before them.
-- **State.** What the button is doing now: at rest, hovered, pressed, focused, disabled or loading.
-
-Every variant comes in five sizes, from 24 to 40 px tall.
+People meet buttons in page headers, toolbars, table rows, forms and dialog footers. One of them is filled: the action the page exists for.
 
 ## Best practices
 
-**Fill one button per view.** Only the main action is a filled Cobalt button, so people see at once where to press. The same Cobalt marks what is chosen, such as a ticked box, never a second button. Export, Filter and Save draft stay outline or ghost beside it.
+**Fill one button per view.** People see at once where to press. Export, Filter and Save draft stay quiet beside it.
 
 <DoDont>
   <Dont>
@@ -28,37 +22,41 @@ Every variant comes in five sizes, from 24 to 40 px tall.
   </Do>
 </DoDont>
 
-**Put the main action last.** People read a row from left to right and finish on the action that moves them forward. A way out, such as Discard or Cancel, comes first. In a stack on a phone the main action goes on top, where people look first.
+**Put the main action last.** People read to the right and finish on the action that moves them forward. In a stack on a phone it goes on top.
 
-**Keep row actions small.** A table row repeats its actions on every line. Use the xs size, outline for the one named action and a ghost icon button for the rest, so the rows read as data first.
+**Keep row actions small.** A table repeats them on every line. Use `xs`, outline for the one named action and a ghost icon button for the rest.
 
 <Example name="button-form" />
 
 ## Variants
 
-- **Default.** Cobalt with a white label. The main action of the view.
-- **Secondary.** A gray wash. A helpful action that never competes, on a white surface. On a gray toolbar or the footer of a card it melts into the ground, so use outline there.
-- **Outline.** A white button with an edge. The other actions of the page, such as Export, Filter and Save draft, and every quiet action in a card, such as View bays.
-- **Ghost.** No surface until hover. Actions in toolbars and rows, and Cancel in a dialog.
-- **Destructive outline.** Red text on a quiet button. Everyday delete.
-- **Destructive.** A red fill. Only the confirm button of a question that asks before a delete.
-- **Link.** Text that underlines on hover. Help beside a main action, such as Read the guide.
-
-<Example name="button-card" />
-
-<Example name="button-empty" />
+<Looks>
+  <Look name="Default" sample={<Button>New order</Button>}>
+    The main action of the view.
+  </Look>
+  <Look name="Outline" sample={<Button variant="outline">Export</Button>}>
+    The other actions of a page, and every quiet action in a card.
+  </Look>
+  <Look name="Secondary" sample={<Button variant="secondary">Filter</Button>}>
+    A helpful action on white. On gray it melts into the ground, so use outline there.
+  </Look>
+  <Look name="Ghost" sample={<Button variant="ghost">Cancel</Button>}>
+    Actions in toolbars and rows, and Cancel in a dialog.
+  </Look>
+  <Look name="Destructive outline" sample={<Button variant="destructive-outline">Delete</Button>}>
+    Everyday delete.
+  </Look>
+  <Look name="Destructive" sample={<Button variant="destructive">Delete 3 orders</Button>}>
+    Only the confirm button of a question that asks before a delete.
+  </Look>
+  <Look name="Link" sample={<Button variant="link">Read the guide</Button>}>
+    Help beside a main action.
+  </Look>
+</Looks>
 
 ## Behavior
 
-**Answer the moment people press.** On pointer-down the button shrinks to 97%, drops its small shadow and takes a faint inner shade, with no delay. Hover changes the fill at once.
-
-**Hold still when a popup opens next to the button.** A button that opens a popover, a menu or a list only takes the inner shade. The popup takes its width and its place from the button, so a button that shrinks would make it open too narrow and then grow. A button that opens a dialog, a sheet or a drawer shrinks like any other.
-
-**Keep the width while work runs.** With `loading` the button dims to 64% and takes no press, and the compact Paper Loader sits over the label. The label stays in its place, hidden, so nothing moves.
-
-<Example name="button-saving" />
-
-**Say what happened, on the button itself.** When the work is done, change the words to Saved for a moment, right where people look. They come in as the loader goes. Give the button a `min-width` for its longest words, so it never jumps, and say the result in an `aria-live` line too.
+**Say what happened, on the button itself.** While work runs the button keeps its width, so nothing around it moves. Then change the words to Saved for a moment, right where people look. Give the button a `min-width` for its longest words, and say the result in an `aria-live` line too.
 
 <Example name="button-57" />
 
@@ -242,181 +240,17 @@ It takes `variant` and `size`, with the same values and defaults as Button.
 
 ## Examples
 
-Every button example, grouped by what it shows. The link rendered as a button is under `buttonVariants` above.
-
 ### Variants
 
-**Default button.**
-
-<Example name="button-1" />
-
-**Secondary button.**
-
-<Example name="button-3" />
-
-**Outline button.**
-
-<Example name="button-2" />
-
-**Ghost button.**
-
-<Example name="button-6" />
-
-**Destructive outline button.**
-
-<Example name="button-5" />
-
-**Destructive button.**
-
-<Example name="button-4" />
-
-**Link button.**
-
-<Example name="button-7" />
+<Example name="button-variants" />
 
 ### Sizes
 
-**Extra-small button.**
+<Example name="button-sizes" />
 
-<Example name="button-8" />
+### Loading and disabled
 
-**Small button.**
-
-<Example name="button-9" />
-
-**Large button.**
-
-<Example name="button-10" />
-
-**Extra-large button.**
-
-<Example name="button-11" />
-
-### Icons
-
-**Button with icon.**
-
-<Example name="button-16" />
-
-**Icon button.**
-
-<Example name="button-13" />
-
-**Small icon button.**
-
-<Example name="button-14" />
-
-**Large icon button.**
-
-<Example name="button-15" />
-
-### States
-
-**Disabled button.**
-
-<Example name="button-12" />
-
-**Button using the built-in `loading` prop.**
-
-<Example name="button-41" />
-
-**A loading button that keeps its words.** The `loading` prop hides the label. Place the Paper Loader by hand only when people should read what is going on.
-
-<Example name="button-18" />
-
-### Use cases
-
-**Button that asks first.**
-
-<Example name="button-dialog" />
-
-**Button that deletes for good.** The red fill comes only inside the question.
-
-<Example name="button-delete" />
-
-**Paired buttons (Cancel/Save).**
-
-<Example name="button-33" />
-
-**Button with keyboard shortcut indicator.**
-
-<Example name="button-31" />
-
-**Button with notification badge.**
-
-<Example name="button-32" />
-
-**Button with avatar.**
-
-<Example name="button-28" />
-
-**Outline Like button with count.**
-
-<Example name="button-23" />
-
-**Star with a count.** A star stays on until people take it back, so this is a [toggle](/docs/toggle) and not a button.
-
-<Example name="button-26" />
-
-**Back link button with chevron.**
-
-<Example name="button-20" />
-
-**Expandable show more/less toggle button.**
-
-<Example name="button-19" />
-
-**Pill-shaped button with `rounded-full` styling.**
-
-<Example name="button-29" />
-
-**Button with animated arrow on hover.**
-
-<Example name="button-30" />
-
-**Button with animated status dot.** The dot shows that Tim is online, and a screen reader hears it after the label.
-
-<Example name="button-34" />
-
-**Icon-only copy button with feedback.**
-
-<Example name="button-35" />
-
-**Copy button with feedback.**
-
-<Example name="button-36" />
-
-**Rotating icon button (FAB-style toggle).**
-
-<Example name="button-37" />
-
-**Hamburger menu button with animated icon.**
-
-<Example name="button-39" />
-
-**Card-style button with heading and description.**
-
-<Example name="button-21" />
-
-**Directional pad control buttons.**
-
-<Example name="button-22" />
-
-**Social login icon buttons.**
-
-<Example name="button-24" />
-
-**Social login buttons (Google, X, GitHub).**
-
-<Example name="button-38" />
-
-**Sign in, with a QR code as the other way.** Both do the same thing, so they may share a [group](/docs/group).
-
-<Example name="button-27" />
-
-**Download button with progress and cancel action.**
-
-<Example name="button-40" />
+<Example name="button-states" />
 
 ## Resources
 
