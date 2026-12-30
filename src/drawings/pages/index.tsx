@@ -22,7 +22,7 @@ const tileAt = (x: number, y: number, size: number): Box => ({
 });
 const large = tileAt(108, 38, 168);
 const small = tileAt(366, 110, 24);
-const share = { edge: 0.09375, pitch: 0.2109, cell: 0.1797 };
+const share = { edge: 5 / 56, pitch: 12 / 56, cell: 10 / 56 };
 
 const cellIn = (tile: Box, { x, y }: Spot): Box => {
   const size = tile.w * share.cell;
