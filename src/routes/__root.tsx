@@ -27,7 +27,7 @@ const RootComponent = () => {
   const ground = isHome ? 'bg-background' : 'bg-canvas';
 
   return (
-    <html lang="en" className={cn(ground, themeClass(theme))} suppressHydrationWarning>
+    <html lang="en" className={themeClass(theme)} suppressHydrationWarning>
       <head>
         <ScriptOnce>{missingFileScript}</ScriptOnce>
         <ScriptOnce>{holdPressScript}</ScriptOnce>
