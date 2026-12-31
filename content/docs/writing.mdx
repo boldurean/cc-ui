@@ -3,11 +3,8 @@ title: Writing
 description: How CC UI words its labels, messages and help, so people know what happens before they press.
 ---
 
-import { ChevronDownIcon } from 'lucide-react';
-import { Collapsible, CollapsibleTrigger } from '../../registry/default/ui/collapsible';
 import { Input } from '../../registry/default/ui/input';
 import { Label } from '../../registry/default/ui/label';
-import { Listbox, ListboxItem, ListboxLabel, ListboxList } from '../../registry/default/ui/listbox';
 import {
   Table,
   TableBody,
@@ -21,7 +18,7 @@ The words in an interface are part of the design. A clear label saves a wasted p
 
 ## Best practices
 
-**Write in English.** Spell it the way the code does: color, behavior, center, gray. Then the words on the page match what people type.
+**Spell it the way the code does.** English, with color, behavior, center and gray. Then the words on the page match what people type.
 
 **Use sentence case everywhere.** Page titles, dialog titles, buttons, menu items, tabs and labels: Save draft, not Save Draft. Names keep their capitals, such as Paper Loader. A name takes no colon and no full stop.
 
@@ -34,11 +31,9 @@ The words in an interface are part of the design. A clear label saves a wasted p
   </Do>
 </DoDont>
 
-**Use verbs that fit every device.** Choose, select, open, press. Not click or tap: people use a mouse, a finger and a keyboard, often on the same screen. A context menu opens with "Right-click or press and hold".
+**Use verbs that fit every device.** Choose, select, open, press. Not click or tap: people use a mouse, a finger and a keyboard, often on the same screen.
 
-**Speak to "you".** Not "the user", and no "we" unless it is the team speaking. Keep jokes and idioms out of labels and messages: they wear thin and translate badly.
-
-**Keep it short.** One idea per message, and as few words as the job needs. Read it out loud: what sounds clumsy reads clumsy.
+**Speak to "you".** Not "the user", and no "we" unless it is the team speaking. Keep jokes and idioms out: they wear thin and translate badly.
 
 ## Buttons
 
@@ -58,25 +53,6 @@ The words in an interface are part of the design. A clear label saves a wasted p
 **Name the result, not OK or Yes.** People guess what Yes agrees to. Delete order and Keep order leave nothing to guess.
 
 **Say what is behind it.** Show delivery notes, or Returns. More and Details say only that something is hidden.
-
-<DoDont grows>
-  <Dont>
-    <Collapsible>
-      <CollapsibleTrigger className="inline-flex items-center gap-2 text-sm font-medium">
-        More
-        <ChevronDownIcon className="size-4" />
-      </CollapsibleTrigger>
-    </Collapsible>
-  </Dont>
-  <Do>
-    <Collapsible>
-      <CollapsibleTrigger className="inline-flex items-center gap-2 text-sm font-medium">
-        Show delivery notes
-        <ChevronDownIcon className="size-4" />
-      </CollapsibleTrigger>
-    </Collapsible>
-  </Do>
-</DoDont>
 
 ## Names
 
@@ -121,28 +97,7 @@ The words in an interface are part of the design. A clear label saves a wasted p
   </Do>
 </DoDont>
 
-**Put the word people look for first.** Newcastle upon Tyne, not NCL – Newcastle upon Tyne. The first letters people type lead to it.
-
-<DoDont>
-  <Dont>
-    <Listbox defaultValue="1">
-      <ListboxLabel>Printer</ListboxLabel>
-      <ListboxList>
-        <ListboxItem value="1">The printer in the reception</ListboxItem>
-        <ListboxItem value="2">The printer in the warehouse</ListboxItem>
-      </ListboxList>
-    </Listbox>
-  </Dont>
-  <Do>
-    <Listbox defaultValue="1">
-      <ListboxLabel>Printer</ListboxLabel>
-      <ListboxList>
-        <ListboxItem value="1">Reception</ListboxItem>
-        <ListboxItem value="2">Warehouse</ListboxItem>
-      </ListboxList>
-    </Listbox>
-  </Do>
-</DoDont>
+**Put the word people look for first.** Newcastle upon Tyne, not NCL – Newcastle upon Tyne. Reception, not The printer in the reception. The first letters people type lead to it.
 
 **Put a link on the words that name the page.** The port plan, not click here, and not the whole address.
 
@@ -204,5 +159,12 @@ People read two words as two actions. Use one word for each, everywhere.
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[{ name: '10 December 2026', description: 'First version.' }]}
+  rows={[
+    {
+      name: '31 December 2026',
+      description: 'Shorter. Four pairs of examples instead of seven, and fewer words.',
+      pr: 112,
+    },
+    { name: '10 December 2026', description: 'First version.' },
+  ]}
 />

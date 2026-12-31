@@ -3,25 +3,17 @@ title: Theming
 description: How CC UI is themed through color roles, and what a theme may change.
 ---
 
-Every CC UI part takes its colors from a small set of roles, such as `--background`, `--foreground` and `--primary`. A theme fills those roles. Light and dark are two themes, and your app can bring its own.
-
-- **Roles.** CSS variables named by their job. See [Colors](/docs/colors) for the full list.
-- **Light and dark.** The same roles with different values. Dark mode switches on with a `dark` class on the `html` element.
-- **Radius.** One base value, `--radius`, from which the corner ladder is built.
+Every part takes its colors from a small set of [roles](/docs/colors), such as `--background`, `--foreground` and `--primary`. A theme fills those roles. Light and dark are two themes, a `dark` class on the `html` element switches between them, and your app can bring its own.
 
 ## Best practices
 
-**Change color, never behavior.** A theme may change what a part looks like. It never changes its size, its place or what it does, so a select in a themed app works the way people learned it everywhere else.
-
-**Theme by role.** Set `--primary` to change the accent, `--ring` to change focus. Every part that plays that role follows at once, and nothing else changes.
+**Theme by role.** Set `--primary` to change the accent, `--ring` to change focus. Every part that plays that role follows at once. The size, the place and what a part does never change, so it works the way people learned it everywhere else.
 
 **Check contrast after every change.** A new `--primary` needs a label at 4.5:1 on it, and a new `--ring` needs 3:1 against the page. A theme that looks right can still fail people with low vision.
 
-**Change the colors in your own CSS file.** The [theme](/docs/installation#add-the-theme) writes them there once. After that they belong to your app. A component you add or update brings only what the file lacks, and never changes a color you set.
+**Change the colors in your own CSS file.** The [theme](/docs/installation#add-the-theme) writes them there once. After that they belong to your app. A component you add or update brings only what the file lacks.
 
-**Follow the system by default.** Start in light or dark as the person's system is set, and set the class before the page paints, so it never flashes white. Offer a switch with System as its default if you offer one at all.
-
-**Leave the radius at 10 px.** From 10 px up the ladder steps by 4 px, so a padding of 4 px moves one step and nested corners line up. Another base scales every step and breaks those pairs.
+**Leave the radius at 10 px.** `--radius` is the base of all corners. From 10 px up they step by 4 px, so a padding of 4 px moves one step and nested corners line up. Another base breaks those pairs.
 
 ## What dark changes
 
@@ -43,7 +35,7 @@ Every CC UI part takes its colors from a small set of roles, such as `--backgrou
 
 ## Set dark before the page paints
 
-Dark mode follows the `dark` class on `html`. When React sets the class, the page has been painted once already, and people in dark mode see a white flash. A few lines in the `head` come first:
+Start the way the device is set, until people choose. When React sets the class, the page has been painted once already, and people in the dark see a white flash. A few lines in the `head` come first:
 
 ```html title="index.html"
 <script>
@@ -54,10 +46,10 @@ Dark mode follows the `dark` class on `html`. When React sets the class, the pag
 </script>
 ```
 
-- **In the Vite app from our first command**, `src/components/theme-provider.tsx` does the rest. It keeps the choice under the same name, `theme`, follows the system, and `useTheme` gives you `theme` and `setTheme` for a switch, such as the one below. The file from the shadcn template also flips dark and light on the letter D, even while people type Dublin in an open list. If your app has that one, `npx shadcn@latest add https://cc-ui.dev/r/theme-provider.json` puts ours in its place.
+- **In the Vite app from our first command**, `src/components/theme-provider.tsx` does the rest. It keeps the choice under the same name, `theme`, follows the device, and `useTheme` gives you `theme` and `setTheme`. The one from the shadcn template also flips dark and light on the letter D, even while people type in an open list. `npx shadcn@latest add https://cc-ui.dev/r/theme-provider.json` puts ours in its place.
 - **In Next.js**, take [next-themes](https://github.com/pacocoursey/next-themes) with `attribute="class"`. It brings such lines of its own.
 
-People look for the switch in the menu with their name. System comes first there, because most people never touch it:
+Put the switch into the menu with the name of the person. System comes first there, because most people never touch it:
 
 ```tsx title="theme-choice.tsx"
 export const ThemeChoice = () => {
@@ -92,6 +84,11 @@ export const ThemeChoice = () => {
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'Shorter. Four rules instead of six.',
+      pr: 112,
+    },
     {
       name: '30 December 2026',
       description:
