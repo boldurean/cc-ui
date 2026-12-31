@@ -87,6 +87,18 @@ export const wayOfSwipe = ({ x, y }: Point, milliseconds: number): Way | undefin
   return x < 0 ? 'next' : 'previous';
 };
 
+export type Goal = 'turn' | 'pull';
+
+export const goalOf = ({ x, y }: Point, canTurn: boolean): Goal =>
+  canTurn && Math.abs(x) > Math.abs(y) ? 'turn' : 'pull';
+
+const slipAtTheEnd = 1 / 3;
+
+export const slideTowards = (x: number, neighbors: Partial<Record<Way, unknown>>) => {
+  const neighbor = x < 0 ? neighbors.next : neighbors.previous;
+  return neighbor === undefined ? x * slipAtTheEnd : x;
+};
+
 export const isPulledAway = ({ x, y }: Point, milliseconds: number) =>
   isFarOrQuick(Math.hypot(x, y), milliseconds);
 

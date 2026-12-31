@@ -22,9 +22,12 @@ import {
   useRef,
   useState,
 } from 'react';
+import { flushSync } from 'react-dom';
 import {
   flightFrom,
   formatNobodyShows,
+  type Goal,
+  goalOf,
   groundUnder,
   isLargest,
   isPulledAway,
@@ -37,6 +40,7 @@ import {
   placeOf,
   type Point,
   type Room,
+  slideTowards,
   smallerStep,
   type View,
   type Way,
@@ -154,22 +158,35 @@ const useFlight = (viewer: string, src: string) => {
     Object.entries(start).forEach(([name, value]) => picture.style.setProperty(name, value));
   }, [src, viewer]);
 
-  const pull = useCallback((by?: Point) => {
+  const pull = useCallback((by: Point) => {
     const { current: picture } = flightRef;
     const { current: ground } = groundRef;
-    const transition = by === undefined ? '' : 'none';
-    Object.assign(picture?.style ?? {}, {
-      transition,
-      translate: by === undefined ? '' : `${by.x}px ${by.y}px`,
-    });
-    Object.assign(ground?.style ?? {}, {
-      opacity: by === undefined ? '' : `${groundUnder(by)}`,
-      transition,
-    });
-    picture?.closest('[data-image-viewer]')?.toggleAttribute('data-pulled', by !== undefined);
+    Object.assign(picture?.style ?? {}, { transition: 'none', translate: `${by.x}px ${by.y}px` });
+    Object.assign(ground?.style ?? {}, { opacity: `${groundUnder(by)}`, transition: 'none' });
+    picture?.closest('[data-image-viewer]')?.toggleAttribute('data-pulled', true);
   }, []);
 
-  return { findStart, flightRef, groundRef, pull };
+  const slide = useCallback((x: number) => {
+    const { current: picture } = flightRef;
+    Object.assign(picture?.style ?? {}, { transition: 'none', translate: `${x}px` });
+    picture?.toggleAttribute('data-turning', true);
+  }, []);
+
+  const settle = useCallback(() => {
+    const { current: picture } = flightRef;
+    const { current: ground } = groundRef;
+    Object.assign(ground?.style ?? {}, { opacity: '', transition: '' });
+    if (picture === null) return;
+    picture.getBoundingClientRect();
+    Object.assign(picture.style, { transition: '', translate: '' });
+    picture.closest('[data-image-viewer]')?.removeAttribute('data-pulled');
+    void Promise.all(picture.getAnimations().map(({ finished }) => finished)).then(
+      () => picture.removeAttribute('data-turning'),
+      () => undefined
+    );
+  }, []);
+
+  return { findStart, flightRef, groundRef, pull, settle, slide };
 };
 
 const useShown = (viewer: string, src: string) => {
@@ -420,23 +437,6 @@ const useKeys = ({ view, changeView }: ShownContextValue) => {
   };
 };
 
-const useNeighborsReady = () => {
-  const { next, previous } = useImageViewer();
-  const nextSrc = next?.src;
-  const previousSrc = previous?.src;
-
-  useEffect(() => {
-    [nextSrc, previousSrc]
-      .filter((src) => src !== undefined)
-      .forEach((src) => Object.assign(new Image(), { src }));
-  }, [nextSrc, previousSrc]);
-};
-
-const NeighborsReady = () => {
-  useNeighborsReady();
-  return null;
-};
-
 const controls =
   'a, button, input, textarea, select, label, h2, p, li, [data-slot=image-viewer-footer], [data-slot=image-viewer-message], [data-slot=image-viewer-over]';
 const isControl = (target: EventTarget | null) =>
@@ -477,22 +477,32 @@ type Touch = {
   fingers: readonly Finger[];
   start: Point;
   startedAt: number;
+  slidBy: number;
   hadTwo: boolean;
   isPress: boolean;
+  goal?: Goal;
 };
 
 const noTouch: Touch = {
   fingers: [],
   hadTwo: false,
   isPress: false,
+  slidBy: 0,
   start: center,
   startedAt: 0,
 };
 const tremble = 4;
+const gap = 24;
 
-const useFingers = ({ view: shownView, changeView, pull, stageRef }: ShownContextValue) => {
+const slidByNow = (picture: HTMLElement | null) =>
+  picture?.hasAttribute('data-turning')
+    ? Number.parseFloat(getComputedStyle(picture).translate)
+    : 0;
+
+const useFingers = (shown: ShownContextValue) => {
+  const { view: shownView, changeView, flightRef, pull, settle, slide, stageRef } = shown;
   const { close } = useImages();
-  const { turn } = useImageViewer();
+  const { count, next, previous, turn } = useImageViewer();
   const touch = useRef(noTouch);
 
   const handleDown = (event: React.PointerEvent<HTMLElement>) => {
@@ -502,24 +512,30 @@ const useFingers = ({ view: shownView, changeView, pull, stageRef }: ShownContex
     event.currentTarget.setPointerCapture(id);
     const fingers = [...touch.current.fingers, { id, x, y }].slice(-2);
     const isFirst = fingers.length === 1;
+    const slidBy = slidByNow(flightRef.current);
     touch.current = isFirst
-      ? { fingers, hadTwo: false, isPress: true, start: { x, y }, startedAt: timeStamp }
-      : { ...touch.current, fingers, hadTwo: true, isPress: false };
-    if (!isFirst) pull();
+      ? { fingers, hadTwo: false, isPress: true, slidBy, start: { x, y }, startedAt: timeStamp }
+      : { ...touch.current, fingers, goal: undefined, hadTwo: true, isPress: false };
+    if (!isFirst) return settle();
+    if (slidBy !== 0) slide(slidBy);
   };
 
   const handleMove = (event: React.PointerEvent<HTMLElement>) => {
-    const { clientX: x, clientY: y, pointerId: id } = event;
+    const { clientX: x, clientY: y, pointerId: id, pointerType } = event;
     const { current: stage } = stageRef;
-    const { fingers, hadTwo, start } = touch.current;
+    const { fingers, hadTwo, slidBy, start } = touch.current;
     const last = fingers.find((finger) => finger.id === id);
     if (last === undefined) return;
     const other = fingers.find((finger) => finger.id !== id);
     const by = { x: x - start.x, y: y - start.y };
     const isPress = touch.current.isPress && Math.hypot(by.x, by.y) < tremble;
+    const isFree = !isPress && !hadTwo && !isZoomed(shownView);
+    const goal =
+      touch.current.goal ?? (isFree ? goalOf(by, pointerType !== 'mouse' && count > 1) : undefined);
     touch.current = {
       ...touch.current,
       fingers: fingers.map((finger) => (finger.id === id ? { id, x, y } : finger)),
+      goal,
       isPress,
     };
 
@@ -531,24 +547,30 @@ const useFingers = ({ view: shownView, changeView, pull, stageRef }: ShownContex
     }
     if (isZoomed(shownView))
       return changeView((view, room) => moveBy(view, { x: x - last.x, y: y - last.y }, room));
-    if (!isPress && !hadTwo) pull(by);
+    if (goal === 'turn') return slide(slideTowards(slidBy + by.x, { next, previous }));
+    if (goal === 'pull') pull(by);
+  };
+
+  const slideOver = (way: Way, slidBy: number) => {
+    const { current: before } = flightRef;
+    const length = (stageRef.current?.clientWidth ?? 0) + gap;
+    flushSync(() => turn(way));
+    if (flightRef.current !== before) slide(slidBy + (way === 'next' ? length : -length));
   };
 
   const handleUp = (event: React.PointerEvent<HTMLElement>) => {
-    const { fingers, hadTwo, isPress, start, startedAt } = touch.current;
-    const { clientX, clientY, pointerId, pointerType, timeStamp, type } = event;
+    const { fingers, goal, slidBy, start, startedAt } = touch.current;
+    const { clientX, clientY, pointerId, timeStamp, type } = event;
     if (!fingers.some(({ id }) => id === pointerId)) return;
-    const left = fingers.filter(({ id }) => id !== pointerId);
-    touch.current = { ...touch.current, fingers: left };
-    pull();
-    if (left.length > 0 || hadTwo || isPress || type !== 'pointerup') return;
-    if (isZoomed(shownView)) return;
-
+    touch.current = { ...touch.current, fingers: fingers.filter(({ id }) => id !== pointerId) };
     const by = { x: clientX - start.x, y: clientY - start.y };
     const time = timeStamp - startedAt;
-    const way = pointerType === 'mouse' ? undefined : wayOfSwipe(by, time);
-    if (way !== undefined) return turn(way);
-    if (isPulledAway(by, time)) close();
+    const isDone = type === 'pointerup';
+    const way = isDone && goal === 'turn' ? wayOfSwipe({ x: by.x, y: 0 }, time) : undefined;
+
+    if (way !== undefined) slideOver(way, slidBy + by.x);
+    settle();
+    if (isDone && goal === 'pull' && isPulledAway(by, time)) close();
   };
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -625,7 +647,6 @@ export function ImageViewerPopup({
         {...fingers}
         {...props}
       >
-        <NeighborsReady />
         {children ?? (
           <>
             <ImageViewerHeader />
@@ -762,6 +783,30 @@ const cut = cn(
   'motion-safe:in-data-ending-style:[clip-path:var(--from-clip,inset(0_round_var(--radius-lg)))] motion-safe:in-data-starting-style:[clip-path:var(--from-clip,inset(0_round_var(--radius-lg)))]'
 );
 
+const beside: Record<Way, string> = {
+  next: 'left-[calc(50%+100cqw+1.5rem)]',
+  previous: 'left-[calc(50%-100cqw-1.5rem)]',
+};
+
+const Neighbor = ({ way }: { way: Way }) => {
+  const { [way]: image } = useImageViewer();
+  if (image === undefined) return null;
+
+  return (
+    <img
+      alt=""
+      className={cn(
+        'absolute top-1/2 hidden max-h-[100cqh] max-w-[100cqw] -translate-1/2 rounded-lg in-data-turning:block',
+        beside[way]
+      )}
+      draggable={false}
+      sizes={image.srcSet && '100vw'}
+      src={image.src}
+      srcSet={image.srcSet}
+    />
+  );
+};
+
 export function ImageViewerPicture({
   className,
   children,
@@ -784,6 +829,11 @@ export function ImageViewerPicture({
       window.removeEventListener('resize', findStart);
     };
   }, [findStart, value, viewer]);
+
+  useLayoutEffect(() => {
+    const { current: picture } = pictureRef;
+    if (picture?.complete && picture.naturalWidth > 0) update(() => ({ status: 'ready' }));
+  }, [pictureRef, update]);
 
   if (image === undefined || status === 'failed') return <ImageViewerProblem />;
 
@@ -842,6 +892,8 @@ export function ImageViewerPicture({
         {status === 'ready' && children !== undefined && (
           <ImageViewerExtra className="absolute inset-0">{children}</ImageViewerExtra>
         )}
+        <Neighbor way="previous" />
+        <Neighbor way="next" />
       </div>
       {isLoading && <Waiting />}
     </>

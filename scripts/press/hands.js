@@ -45,6 +45,25 @@ export const handsOn = (page) => ({
 
   isOff: (locator) =>
     untilTrue(page, locator, ({ element }) => getComputedStyle(element).pointerEvents === 'none'),
+  swipe: async (locator, by, onTheWay = () => undefined) => {
+    const { height, width, x, y } = await locator.boundingBox();
+    const from = { x: x + width / 2, y: y + height / 2 };
+    const steps = Array.from({ length: 8 }, (_, step) => ({
+      x: from.x + (by * (step + 1)) / 8,
+      y: from.y,
+    }));
+    const finger = await page.context().newCDPSession(page);
+    const touch = (type, touchPoints) =>
+      finger.send('Input.dispatchTouchEvent', { type, touchPoints });
+    await touch('touchStart', [from]);
+    await steps.reduce(
+      (before, point) => before.then(() => touch('touchMove', [point])),
+      Promise.resolve()
+    );
+    await onTheWay();
+    await touch('touchEnd', []);
+    await finger.detach();
+  },
   hasGround: (locator) =>
     untilTrue(
       page,
