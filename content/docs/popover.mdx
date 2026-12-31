@@ -5,41 +5,28 @@ description: A popover opens a small panel next to a button, for a quick task th
 
 <Example name="popover-1" />
 
-People meet popovers right next to the control they belong to: a feedback form under a button, the stock level of a part, a short setting. Every popover is made of three parts.
-
-- **Trigger.** The button that opens the popover. A second press closes it.
-- **Popup.** A small panel anchored to the trigger, with an optional title and description.
-- **Close.** An optional button inside that closes the popover.
-
-The page around the popover stays in view and in use. A press anywhere outside closes it.
+People meet popovers right next to the control they belong to: a feedback form under a button, the stock level of a part, a short setting. The page around the popover stays in view and in use, so people can still scroll or press something else.
 
 ## Best practices
 
-**Use a popover for a small task tied to one control.** It opens where people already look, and the page around it stays in use, so they can scroll or press something else.
+**Use a popover for a small task tied to one control.** It opens right where people already look, so they don't lose their place on the page. For a hint, a glimpse behind a link or a longer task, [Dialogs and sheets](/docs/dialogs-and-sheets) shows which part fits.
 
 **Show one popover at a time.** A popover opened from inside another covers the first, and people lose track of which one they are in. A task that needs a second panel has outgrown the popover, so use a [dialog](/docs/dialog).
 
-**Use the tooltip style when a hint must open on touch screens.** Tooltips never open on touch screens. A popover with `tooltipStyle` and `openOnHover` looks like a tooltip and opens on hover and on a press. Use it for a hint people can live without, such as why a password has to be long. The rule itself stands on the page.
-
-## Content
-
 **Add a title when the popover holds a task.** Send us feedback tells people what the panel is for before they read the fields. A popover with a single fact can skip it.
 
-**Use the description for one sentence of help.** Let us know how we can improve. Longer help belongs on a page people can come back to.
+**Keep the help to one sentence.** Under the title of a feedback form, Let us know how we can improve is enough. Longer help belongs on a page people can come back to, because a popover is gone with the next press outside.
+
+**Let the popover pick its side.** It opens below the trigger, centered. Near an edge of the screen it flips to the other side by itself, so set a side only when the space around the trigger is always the same.
 
 ## Variants
 
-- **Default.** 16 px of padding, a 10 px radius and a soft shadow. For forms, facts and short lists.
-- **Tooltip style.** Smaller and quieter: 12 px text, 8 px padding at the sides, an 8 px radius. For a one-line hint that must also open on touch screens.
-
-**Let the popover pick its side.** It opens below the trigger, centered, by default. Near an edge of the screen it flips to the other side, so set `side` only when the space around the trigger is always the same.
+- **Default.** A panel with a soft shadow. It suits forms, facts and short lists.
+- **[Tooltip style](#tooltip-style).** Smaller and quieter, for a hint of one line. It looks like a tooltip, but it also opens on a press, so it reaches touch screens, where a tooltip never opens. Use it for a hint people can live without, such as why a password has to be long. The rule itself, at least 12 characters, stands on the page.
 
 ## Behavior
 
-<Callout tone="developer">
-  The popup unmounts when it closes, and its fields lose their values. Keep the values in state
-  outside the popover, or pass `portalProps={{ keepMounted: true }}` to `PopoverPopup`.
-</Callout>
+**A second press on the trigger closes it.** So do Escape and a press anywhere outside. A [close button](#with-close-button) inside the popover is optional.
 
 ### Specifications
 
@@ -91,6 +78,11 @@ The page around the popover stays in view and in use. A press anywhere outside c
 Import the parts. Set the width on `PopoverPopup`, and put a `PopoverClose` inside when people should have a button to close it.
 
 <Snippet name="popover-usage" title="stock-level.tsx" highlight={[14, 19]} />
+
+### What to look out for
+
+- **A closed popover forgets what people typed.** The popup unmounts when it closes, and its fields lose their values. One press outside is enough for that. Keep the values in state outside the popover, or pass `portalProps={{ keepMounted: true }}` to `PopoverPopup`.
+- **The tooltip style is only a look.** `tooltipStyle` on the popup changes nothing about how it opens. Set `openOnHover` on the trigger too, and the hint opens on hover and on a press.
 
 ## Anatomy
 
@@ -444,6 +436,11 @@ Open one, then move to the other button. One popover moves and resizes between t
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 112,
+    },
     {
       name: '16 December 2026',
       description: 'Five new scenes. They are sorted by task now.',

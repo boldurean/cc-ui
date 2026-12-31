@@ -5,54 +5,31 @@ description: A dialog opens a short task over the page and returns people to it 
 
 <Example name="dialog-1" />
 
-People meet dialogs when a short task needs their full attention for a moment, such as editing a profile or renaming an order. Every dialog is made of four parts.
-
-- **Trigger.** The button that opens the dialog. Its label ends with an ellipsis, because more input follows.
-- **Header.** A title that names the task and an optional description.
-- **Panel.** The content: a form, a summary or text to read. It scrolls when it is long.
-- **Footer.** The actions: a way out and the main action.
-
-A close button sits in the top-right corner by default. The page behind dims, and a press on it closes the dialog.
+People meet dialogs when a short task needs their full attention for a moment, such as editing a profile or renaming an order. The page behind dims and waits until they are done.
 
 ## Best practices
 
-**Use a dialog for a short task people finish and leave.** A dialog hides the page behind it. That suits a few fields, done in a minute, or two or three short steps.
+**Use a dialog for a short task people finish and leave.** It hides the page behind it, so it suits what is done in a minute: a few fields, or two or three short steps. For something smaller, or a task that takes longer, [Dialogs and sheets](/docs/dialogs-and-sheets) shows which window fits.
 
-**Group a part of the content with a [Frame](/docs/frame).** Order lines or a few settings can have a frame of their own inside the dialog, with a title and a note on top. For a short list, lines between the rows are enough. Pack an order and Approve an order, both among the [dialog scenes](/docs/scenes/dialog), show one of each.
+**Give people one clear way out.** A dialog comes with a cross in its corner, so people can leave without reading the footer. When the footer has Cancel, turn the cross off. Two ways out that do the same make people wonder what the difference is.
 
-## Content
+**Say in the description what people need to know first.** The line under the title is read before the fields. One sentence is enough, such as where a change will show: The new name shows in every list that holds this order. Leave it out when the title says it all.
 
-**Use the description for what people need to know first.** One sentence, such as where a change will show. Leave it out when the title says it all.
+**Fit the width to the fields.** A dialog is up to 512 px wide. A short form reads better at 384 px, because a field for a name then doesn't stretch far past what it holds.
 
-<Callout tone="developer">
-  `DialogTitle` names the dialog for screen readers through `aria-labelledby`, and
-  `DialogDescription` is read after it. Keep a title in every dialog. Without one, people hear only
-  "dialog" and have to explore to learn what it asks.
-</Callout>
+**Group a part of the content with a [frame](/docs/frame).** Order lines or a few settings can stand in a frame of their own, with a title and a note on top, so they read as one group. [Pack an order](/docs/scenes/dialog#pack-an-order) shows it. For a short list, lines between the rows are enough, as in [Approve an order](/docs/scenes/dialog#approve-an-order).
 
 ## Variants
 
-- **Default footer.** The dialog becomes a white sheet in a gray frame, and the actions stand on the frame, 8 px from its edges. Text and fields keep the white ground, where they read best, and the actions are always a part of their own. It fits most dialogs.
-- **Bare footer.** No frame. The actions stand on the same white as the content. It suits a short form, where a frame would make the dialog look heavier than the task.
-- **Close button.** On by default, in the top-right corner. It gives people a way out without reading the footer. Turn it off when the footer already has Cancel, so the dialog has one clear exit.
-
-**Fit the width to the content.** The dialog is up to 512 px wide. A short form reads better at 384 px (`sm:max-w-sm`), so the fields don't stretch past what they hold.
+- **Default footer.** The dialog is a white sheet in a gray frame, and the actions stand on the frame, always a part of their own. Text and fields keep the white ground, where they read best. It fits most dialogs.
+- **[Bare footer](#bare-footer).** No frame. The actions stand on the same white as the content. It suits a short form, where a frame would make the dialog look heavier than the task.
+- **[No surface](#elements-outside-the-popup).** The dialog itself draws nothing, no background, edge or shadow. Its content is a card of its own, so a button can stand outside it, such as a cross above the card.
 
 ## Behavior
 
-A dialog is a short stop. It takes the focus while it is open and gets out of the way the moment people are done.
+How a dialog closes, where the focus goes and how it sits on a phone is [the same for every window](/docs/dialogs-and-sheets#rules). Only a long text makes a difference.
 
-**Let the page scroll under a long text.** When people read from top to bottom, such as terms, the whole dialog may scroll, as in the Scroll the page example. Everything else scrolls inside the panel.
-
-<Callout tone="developer">
-  Wrap the panel and the footer in a `Form` and give the main button `type="submit"`. Close the
-  dialog in `onSubmit` once the work is saved, with a controlled `open`.
-</Callout>
-
-<Callout tone="developer">
-  If you turn off the close button, keep a `DialogClose` in the footer. Touch screen readers need a
-  button inside the popup to leave it.
-</Callout>
+**A long text may scroll as a whole.** Usually the title and the buttons stay in view, and the content scrolls between them. A text that people read from top to bottom, such as terms, can run past the edge of the screen instead. Then the whole dialog scrolls [like a page](#scroll-the-page), with no second scroll bar inside.
 
 ### Specifications
 
@@ -120,6 +97,14 @@ Import the parts. Put the fields in `DialogPanel` and the actions in `DialogFoot
 
 <Snippet name="dialog-usage" title="rename-order.tsx" highlight={[27, 28, 29, 30, 31, 32, 33]} />
 
+### What to look out for
+
+- **Keep a title in every dialog.** `DialogTitle` names the dialog for screen readers, and `DialogDescription` is read after it. Without a title, people hear only "dialog" and have to explore to learn what it asks.
+- **Keep a button inside that closes it.** When you turn the cross off with `showCloseButton={false}`, put a `DialogClose` in the footer. Touch screen readers need a button inside the popup to leave it.
+- **Put the form around the panel and the footer.** `<Form className="contents">` takes no space of its own, so the dialog keeps its layout. Give the main button `type="submit"`, because a `Button` sends no form by itself.
+- **Close the dialog once the work is saved.** Control it with `open`, and set that to false in `onSubmit`. A main button that is a `DialogClose` closes at once, saved or not.
+- **Make a short form narrower.** `className="sm:max-w-sm"` on `DialogPopup` gives it 384 px. On a phone it keeps the full width.
+
 ## Anatomy
 
 The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
@@ -175,7 +160,7 @@ The root renders nothing. The trigger is a `<button>` in place, and the popup go
 - **Backdrop.** Dims the page behind. A press on it closes the dialog.
 - **Viewport.** A full-screen grid that places the popup above the middle, or at the bottom on phones.
 - **Popup.** The Base UI `Dialog.Popup`. It traps focus and carries `role="dialog"`.
-- **Header.** A `<div>` around the title and the description. Base UI links both to the popup, so a screen reader reads them when the dialog opens.
+- **Header.** A `<div>` around the title and the description. Base UI links both to the popup, the title through `aria-labelledby`, so a screen reader reads them when the dialog opens.
 - **Panel.** A `<div>` inside a `ScrollArea`. It takes the space left between the header and the footer, and scrolls.
 - **Footer.** A `<div>` around the actions. A row on wide screens, a stack on phones.
 - **Close button.** A ghost icon Button with the label Close. It comes last in the popup, so Tab reaches the content first.
@@ -566,6 +551,11 @@ The close button sits above the card, outside it. `variant="bare"` drops the sur
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 112,
+    },
     {
       name: '28 December 2026',
       description:
