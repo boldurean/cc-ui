@@ -388,7 +388,7 @@ export function ComboboxChip({
 
   return (
     <ComboboxPrimitive.Chip
-      className="flex items-center rounded-sm bg-accent aria-readonly:bg-background aria-readonly:pe-2 ps-2 font-medium text-accent-foreground text-sm outline-hidden sm:text-xs/(--text-xs--line-height) [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
+      className="flex items-center rounded-sm bg-accent data-readonly:bg-background data-readonly:pe-2 ps-2 font-medium text-accent-foreground text-sm outline-hidden sm:text-xs/(--text-xs--line-height) [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
       data-slot="combobox-chip"
       {...props}
     >
@@ -401,7 +401,7 @@ export function ComboboxChip({
 export function ComboboxChipRemove(props: ComboboxPrimitive.ChipRemove.Props): React.ReactElement {
   return (
     <ComboboxPrimitive.ChipRemove
-      className="in-aria-readonly:hidden h-full shrink-0 cursor-pointer px-1.5 opacity-80 hover:opacity-100 [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
+      className="in-data-readonly:hidden h-full shrink-0 cursor-pointer px-1.5 opacity-80 hover:opacity-100 [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
       data-slot="combobox-chip-remove"
       {...props}
     >

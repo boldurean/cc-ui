@@ -164,7 +164,7 @@ Import the parts. Name the group, give every item a `value`, and put a separator
 
 - **The value is a list, also when only one item can be on.** Write `defaultValue={['left']}`, and expect an empty list in `onValueChange` when people release the last item.
 - **An empty group is allowed.** To keep one item on, call `eventDetails.cancel()` in `onValueChange` when the new value is empty, [as here](#one-or-many).
-- **Turn the separators in a vertical group.** They take `orientation="horizontal"` when the group takes `orientation="vertical"`. A default group has no separators and needs `className="flex-col"` as well, or its items stay in a row.
+- **Turn the separators in a vertical group.** They take `orientation="horizontal"` when the group takes `orientation="vertical"`. A default group has none.
 
 ## Anatomy
 
@@ -404,5 +404,14 @@ Each item is the trigger of its own tooltip, through `render`. Hover or focus an
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[{ name: '10 December 2026', description: 'First release on the Base UI Toggle Group.' }]}
+  rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'A group with orientation="vertical" stands in a column in both looks. The default one stayed in a row.',
+      pr: 113,
+      notify: true,
+    },
+    { name: '10 December 2026', description: 'First release on the Base UI Toggle Group.' },
+  ]}
 />
