@@ -3,7 +3,14 @@ title: Toggle group
 description: A toggle group keeps a row of related toggles in step, so one press can release the others.
 ---
 
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from 'lucide-react';
+import {
+  AlignCenterIcon,
+  AlignLeftIcon,
+  AlignRightIcon,
+  BoldIcon,
+  ItalicIcon,
+  UnderlineIcon,
+} from 'lucide-react';
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -12,19 +19,15 @@ import {
 
 <Example name="toggle-group-1" />
 
-People meet toggle groups in editors and toolbars, where a few tools act on the same thing. Every toggle group is made of three parts.
-
-- **Group.** The row that holds the toggles and knows which are on. It sets the variant and the size for all of them.
-- **Items.** The toggles. Each has a value, and the group presses and releases them.
-- **Separators.** Thin lines between the items of an outline group.
-
-A group lets one item be on at a time, or any number with `multiple`. It comes in the same three sizes as Toggle: 28, 32 and 36 px tall.
+People meet toggle groups in editors and toolbars, where a few tools act on the same thing. Each item is a [toggle](/docs/toggle), and the rules for its label stand there. The group knows which items are on, so a press on one can release the others. To switch between named views, such as Day and Week, take a [segmented control](/docs/segmented-control).
 
 ## Best practices
 
 **Group tools that act on the same thing.** Bold, italic and underline all change the selected text. Alignment changes the paragraph. A group tells people that its items belong together, so keep unrelated tools in their own group.
 
 **Pick one or many by what the options mean.** Text can only be aligned one way, so an alignment group lets one item be on. Text can be bold and italic at once, so a format group takes `multiple`.
+
+**Keep one on when there is always one.** People can press the item that is on and release it, so none is on. That suits a filter or a tool such as a pen. A column always has an alignment, so there the last item stays on.
 
 **Put a separator between outline items.** The outline group joins its items into one frame and drops the edges between them. Without a separator, the items run together and people can't see where one ends.
 
@@ -59,37 +62,58 @@ A group lets one item be on at a time, or any number with `multiple`. It comes i
   </Do>
 </DoDont>
 
-**Keep one on when there is always one.** People can press the item that is on and release it, so none is on. That suits a filter or a tool such as a pen. A column always has an alignment, so there the last item stays on. To switch between named views, such as Day and Week, use a [segmented control](/docs/segmented-control).
-
-<Callout tone="developer">
-  To keep one item on in a toggle group, control `value` and call `eventDetails.cancel()` in
-  `onValueChange` when the new value is empty.
-</Callout>
-
-## Content
-
-People read the items to know what each one turns on. The rules for a toggle label apply to every item.
-
-**Keep groups short.** Two to five items. A longer row is hard to scan, and on a phone it wraps or overflows. Move the rest into a menu. The seven days of a week are the exception, because everyone knows them and their order.
+**Keep groups short.** Two to five items. A longer row is hard to scan, and on a phone it wraps or overflows. Move the rest into a [menu](/docs/menu). The seven days of a week are the exception, because everyone knows them and their order.
 
 ## Variants
 
-The variant tells people whether the group belongs to a toolbar or stands on its own.
+<Looks>
+  <Look
+    name="Default"
+    sample={
+      <ToggleGroup aria-label="Text style" defaultValue={['bold']} multiple>
+        <ToggleGroupItem aria-label="Bold" value="bold">
+          <BoldIcon />
+        </ToggleGroupItem>
+        <ToggleGroupItem aria-label="Italic" value="italic">
+          <ItalicIcon />
+        </ToggleGroupItem>
+        <ToggleGroupItem aria-label="Underline" value="underline">
+          <UnderlineIcon />
+        </ToggleGroupItem>
+      </ToggleGroup>
+    }
+  >
+    Items sit 2 px apart, with no fill until one is pressed or hovered. Use it in toolbars, next to
+    other tools.
+  </Look>
+  <Look
+    name="Outline"
+    sample={
+      <ToggleGroup aria-label="Text style" defaultValue={['bold']} multiple variant="outline">
+        <ToggleGroupItem aria-label="Bold" value="bold">
+          <BoldIcon />
+        </ToggleGroupItem>
+        <ToggleGroupSeparator />
+        <ToggleGroupItem aria-label="Italic" value="italic">
+          <ItalicIcon />
+        </ToggleGroupItem>
+        <ToggleGroupSeparator />
+        <ToggleGroupItem aria-label="Underline" value="underline">
+          <UnderlineIcon />
+        </ToggleGroupItem>
+      </ToggleGroup>
+    }
+  >
+    Items share one frame, with a thin line between each. Use it when the group stands alone, so
+    people see one control with several parts.
+  </Look>
+</Looks>
 
-- **Default.** Items sit 2 px apart, with no fill until one is pressed or hovered. Use it in toolbars, next to other tools.
-- **Outline.** Items share one frame, with a thin line between each. Use it when the group stands alone, so people see one control with several parts.
-
-**Lay a group out by the space.** A group runs across by default. Set `orientation="vertical"` to stack it in a side panel, and turn the separators to `orientation="horizontal"`.
-
-**Pick the size on the group.** The group passes its size to every item, so the row always lines up.
+The group sets one size for all its items, small, default or large, so the row always lines up. It runs across by default. In a side panel an outline group can [stand upright](#vertical).
 
 ## Behavior
 
-A toggle group should feel like a row of keys that know about each other. A press on one shows its effect on the others in the same frame.
-
-**Release the others on press.** In a group that allows one, pressing an item turns it on and releases the item that was on before. Pressing the item that is on releases it too.
-
-**Let each item stand alone with `multiple`.** Every item turns on and off by itself, like separate toggles that share a frame.
+**Release the others on press.** In a group that allows one, pressing an item turns it on and releases the item that was on before, in the same frame. With `multiple`, every item turns on and off by itself, like separate toggles that share a row.
 
 ### Specifications
 
@@ -135,6 +159,12 @@ The CLI adds Toggle and Separator too. The group is built from them.
 Import the parts. Name the group, give every item a `value`, and put a separator between outline items.
 
 <Snippet name="toggle-group-usage" title="note-alignment.tsx" highlight={[9, 13]} />
+
+### What to look out for
+
+- **The value is a list, also when only one item can be on.** Write `defaultValue={['left']}`, and expect an empty list in `onValueChange` when people release the last item.
+- **An empty group is allowed.** To keep one item on, call `eventDetails.cancel()` in `onValueChange` when the new value is empty, [as here](#one-or-many).
+- **Turn the separators in a vertical group.** They take `orientation="horizontal"` when the group takes `orientation="vertical"`. A default group has no separators and needs `className="flex-col"` as well, or its items stay in a row.
 
 ## Anatomy
 
@@ -314,35 +344,29 @@ A thin line between two items. Renders a Separator.
 
 ## Examples
 
-### Small toggles
+### Variants
 
-<Example name="toggle-group-2" />
+<Example name="toggle-group-variants" />
 
-### Large toggles
+### Sizes
 
-<Example name="toggle-group-3" />
+<Example name="toggle-group-sizes" />
 
-### With outline toggles
+### Disabled
 
-<Example name="toggle-group-4" />
+`disabled` on one item, and on the whole group.
+
+<Example name="toggle-group-disabled" />
+
+### One or many
+
+A press on Center releases Left, and one side always stays on. With `multiple`, bold and italic are on at the same time.
+
+<Example name="toggle-group-one-or-many" />
 
 ### Vertical
 
 <Example name="toggle-group-5" />
-
-### Disabled
-
-<Example name="toggle-group-6" />
-
-### With a disabled toggle
-
-<Example name="toggle-group-7" />
-
-### Multiple selection
-
-With `multiple`, bold and italic are on at the same time.
-
-<Example name="toggle-group-8" />
 
 ### With tooltips
 

@@ -3,13 +3,11 @@ title: Tabs
 description: Tabs split related content into panels and show one at a time, so people switch without leaving the page.
 ---
 
+import { Tabs, TabsList, TabsTab } from '../../registry/default/ui/tabs';
+
 <Example name="tabs-1" />
 
-People meet tabs on a page that holds more than one view of the same thing, such as an order's details, parts and history. Every set of tabs is made of three parts.
-
-- **Tab list.** The row of tabs, on a gray track or above a line.
-- **Tabs.** One per panel, each with a short label and an optional icon.
-- **Panels.** The content. Only the panel of the active tab shows.
+People meet tabs on a page that holds more than one view of the same thing, such as the details, parts and history of an order. Each tab opens a panel of its own, and only that panel shows. A segmented control and a toggle group look much the same and do another job. [Navigation](/docs/navigation#tabs-segmented-control-or-toggle-group) tells the three apart.
 
 ## Best practices
 
@@ -19,40 +17,50 @@ People meet tabs on a page that holds more than one view of the same thing, such
 
 **Keep each panel to itself.** A control in one panel should change only that panel. People see one panel at a time, so a change in a tab they can't see looks like nothing happened, then surprises them later.
 
-**Pick the variant by weight.** The default track is a compact switch for a card or a panel. The underline marks the active tab with a line and suits a page, a large section, or a card when the tabs are its head. Give its wrapper a `border-b` for a base line under the tabs, as the Underline variant example does.
-
-## Content
-
 **Name a view or a state.** Settings is a view, On its way is a state. A tab doesn't run an action, so Change settings is a button.
+
+**Bring people back to the tab they left.** People often return to the same view of an order, such as its history. After a reload or from a shared link, open the tab they had, not the first one again.
 
 ## Variants
 
-- **Default.** A gray track with a white thumb on the active tab, the same look as a [segmented control](/docs/segmented-control).
-- **Underline.** No track. A 2 px Cobalt line marks the active tab, and hover gives the others a light fill.
+<Looks>
+  <Look
+    name="Default"
+    sample={
+      <Tabs defaultValue="details">
+        <TabsList>
+          <TabsTab value="details">Details</TabsTab>
+          <TabsTab value="parts">Parts</TabsTab>
+        </TabsList>
+      </Tabs>
+    }
+  >
+    A gray track with a white thumb on the open tab, the same look as a [segmented
+    control](/docs/segmented-control). It is a compact switch for a card or a panel.
+  </Look>
+  <Look
+    name="Underline"
+    sample={
+      <Tabs defaultValue="details">
+        <TabsList variant="underline">
+          <TabsTab value="details">Details</TabsTab>
+          <TabsTab value="parts">Parts</TabsTab>
+        </TabsList>
+      </Tabs>
+    }
+  >
+    No track. A Cobalt line marks the open tab, and hover gives the others a light fill. It suits a
+    page, a large section, or a card when the tabs are its head.
+  </Look>
+</Looks>
 
-Both come in three sizes, small, default and large, and both work in a row or in a vertical list next to the panel.
+Both come in three sizes, small, default and large, and both work in a row or in a [vertical list](#vertical) next to the panel.
 
 ## Behavior
 
-**Slide the marker to the new tab.** People see which tab they picked. The thumb or the underline moves and resizes in 200 ms, ease-in-out. With reduced motion it jumps.
+**The row scrolls when it does not fit.** On a phone, or in a narrow card, the tabs keep their size and the row moves sideways. It fades at the edge that has more, so people see there is something to reach. Two to six tabs are still the aim: scrolling is for the small screen, not a way to fit ten.
 
-**Scroll sideways when the row does not fit.** On a phone, or in a narrow card, the tabs keep their size and the row scrolls. It fades at the edge that has more, so people see there is something to reach. It never moves up and down under a finger. Two to six tabs are still the aim: scrolling is for the small screen, not a way to fit ten.
-
-**Enter or Space opens the focused tab.** The arrow keys only move the focus from one tab to the next, and wrap around at the ends.
-
-<Callout tone="developer">
-  Arrow keys move focus without opening a tab. `activateOnFocus` on `TabsList` opens each tab as
-  focus lands on it. Turn it on only when each panel shows straight away, with nothing to load.
-</Callout>
-
-**Show one panel, keep the rest out of the way.** Hidden panels leave the page, so their content isn't read or searched. Pass `keepMounted` to keep a panel's state, such as a half-filled form, while people look at another tab.
-
-**Bring people back to the tab they left.** People often come back to the same view of an order, such as its history. After a reload or from a shared link, open the tab they had, not the first one again.
-
-<Callout tone="developer">
-  Control the tabs with `value` and `onValueChange` on `Tabs`, and keep the value in the URL, so a
-  reload or a shared link opens the same tab.
-</Callout>
+**Enter or Space opens the focused tab.** The arrow keys only move the focus from one tab to the next, and wrap around at the ends. So nothing opens or loads while people walk along the row.
 
 ### Specifications
 
@@ -104,6 +112,13 @@ Import the parts. Give each tab and its panel the same `value`, and set `default
 
 <Snippet name="tabs-usage" title="order-tabs.tsx" highlight={[4, 6, 10]} />
 
+### What to look out for
+
+- **Hidden panels leave the page.** Their content isn't read or searched, and their state is gone. Pass `keepMounted` to keep it, such as a half-filled form, while people look at another tab.
+- **The arrow keys move the focus without opening a tab.** `activateOnFocus` on `TabsList` opens each tab as focus lands on it. Turn it on only when every panel shows straight away, with nothing to load.
+- **Keep the open tab in the URL.** Control the tabs with `value` and `onValueChange` on `Tabs`, so a reload or a shared link opens the same tab.
+- **The underline has no base line of its own.** To draw one under the whole row, put `TabsList` in a wrapper with `border-b`, as the [first example](#examples) does.
+
 ## Anatomy
 
 Tabs render a `<div>` with the list and the panels inside. Each part has a `data-slot`, so you can style or test it without new class names.
@@ -130,7 +145,7 @@ Tabs render a `<div>` with the list and the panels inside. Each part has a `data
 
 - **Root.** The Base UI `Tabs.Root`. It holds the active value and the orientation, and lays the list and the panels out in a column, or a row when vertical.
 - **List.** The Base UI `Tabs.List` with `role="tablist"`. It moves focus between the tabs with the arrow keys.
-- **Tab.** The Base UI `Tabs.Tab` on a `<button>` with `role="tab"`, linked to its panel with `aria-controls`.
+- **Tab.** The Base UI `Tabs.Tab` on a `<button>` with `role="tab"`, linked to its panel with `aria-controls`. It holds a short label, and an icon when that helps.
 - **Indicator.** The Base UI `Tabs.Indicator`. It reads the active tab's size and place and draws the thumb or the underline there.
 - **Panel.** The Base UI `Tabs.Panel` with `role="tabpanel"`, labeled by its tab.
 
@@ -325,29 +340,23 @@ The whole Base UI `Tabs`. Every part is wrapped above, the indicator inside `Tab
 
 ## Examples
 
-### Small
+### Variants
 
-<Example name="tabs-14" />
+<Example name="tabs-variants" />
 
-### Large
+### Sizes
 
-<Example name="tabs-15" />
+<Example name="tabs-sizes" />
+
+### Vertical
+
+`orientation="vertical"` on `Tabs` puts the list next to the panel. The wrapper of the underline then takes `border-s` in place of `border-b`.
+
+<Example name="tabs-vertical" />
 
 ### More tabs than fit
 
 <Example name="tabs-17" />
-
-### Underline variant
-
-<Example name="tabs-2" />
-
-### Vertical orientation
-
-<Example name="tabs-3" />
-
-### Underline with vertical orientation
-
-<Example name="tabs-4" />
 
 ### Animated panels
 

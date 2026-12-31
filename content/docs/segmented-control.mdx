@@ -3,56 +3,99 @@ title: Segmented control
 description: A segmented control shows a few related choices side by side, with a white thumb on the one that is on.
 ---
 
+import { RadioGroupPrimitive, RadioPrimitive } from '../../registry/default/ui/radio-group';
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from '../../registry/default/ui/segmented-control';
+
 <Example name="radio-group-8" />
 
-People meet segmented controls when they switch between a few views, filters or values, such as Monthly and Yearly billing. Every segmented control is made of three parts.
-
-- **Track.** The gray surface that holds the segments.
-- **Segments.** 2 to 5 choices of the same kind, each a short word or an icon.
-- **Thumb.** The white pill behind the chosen segment. It slides to the new one when the choice changes.
-
-A segmented control is a look, not a behavior. You pass it the element that does the work: a radio group, a list of links, a toggle group or [tabs](/docs/tabs).
+People meet segmented controls when they switch between a few views, filters or values, such as Monthly and Yearly billing. A segmented control is a look, not a behavior. You pass it the element that does the work, such as a radio group or a row of links.
 
 ## Best practices
 
-**Pick the behavior first, then give it this look.** The look is the same for all of them, but people with a screen reader or a keyboard meet the behavior underneath.
+**Pick the behavior first, then give it this look.** The look is always the same, but people with a screen reader or a keyboard meet the behavior underneath. In a radio group the arrow keys pick, and with links Tab goes from one to the next.
 
-- **A value in a form.** Use a [radio group](/docs/radio-group). It holds one value and sends it with the form.
+- **One value or one view.** Use a [radio group](/docs/radio-group). One segment is always on, and a form sends its value.
 - **A move to another page.** Use links. They keep the address, the browser history and `aria-current`.
-- **A filter or mode that can be cleared.** Use a toggle group. It holds the pressed state of an action.
-- **Panels of related content.** Use [tabs](/docs/tabs). Each segment then belongs to a panel.
+- **A filter or mode that can be cleared.** Use a [toggle group](/docs/toggle-group). It holds the pressed state of an action.
+- **Panels of related content.** Use [tabs](/docs/tabs). They come with the same look, and each tab belongs to a panel.
 
 **Use 2 to 5 segments.** People take in a few choices at a glance. More than 5 don't fit on a phone and turn the control into a list. Use a [select](/docs/select) for more.
 
-**Make the segments equal.** The same kind of thing, the same length of word. A segment that is much longer than the others pulls the eye and looks like a different control.
+**Make the segments equal.** They name the same kind of thing, in words of about the same length. A segment that is much longer than the others pulls the eye and looks like a different control.
 
-**Start with one segment on.** The thumb shows the current state, and a track with no thumb looks broken. Only a filter in a toggle group may be cleared, and the thumb then hides.
-
-<Callout tone="developer">
-  Never pass `multiple` to a toggle group under this look. The thumb sits behind the first pressed
-  segment only, so a second choice shows no pill and looks off.
-</Callout>
+**Start with one segment on.** The white thumb shows the current state, and a track with no thumb looks broken. Only a filter in a toggle group may be cleared, and the thumb then hides.
 
 ## Variants
 
-Every segmented control comes in three sizes. The track is a little taller than a button of the same size, so the inset thumb looks balanced next to it.
+The look comes in three sizes. The track is a little taller than a button of the same size, so the inset thumb looks balanced next to it.
 
-- **Small.** A 34 px track, 30 px from 640 px. For toolbars and dense rows.
-- **Default.** A 38 px track, 34 px from 640 px. For forms and page headers.
-- **Large.** A 42 px track, 38 px from 640 px. For a control that stands on its own.
+<Looks>
+  <Look
+    name="Small"
+    sample={
+      <SegmentedControl
+        aria-label="Billing period"
+        render={<RadioGroupPrimitive defaultValue="monthly" />}
+        size="sm"
+      >
+        <SegmentedControlItem render={<RadioPrimitive.Root value="monthly" />}>
+          Monthly
+        </SegmentedControlItem>
+        <SegmentedControlItem render={<RadioPrimitive.Root value="yearly" />}>
+          Yearly
+        </SegmentedControlItem>
+      </SegmentedControl>
+    }
+  >
+    A 34 px track, 30 px from 640 px. For toolbars and dense rows.
+  </Look>
+  <Look
+    name="Default"
+    sample={
+      <SegmentedControl
+        aria-label="Billing period"
+        render={<RadioGroupPrimitive defaultValue="monthly" />}
+      >
+        <SegmentedControlItem render={<RadioPrimitive.Root value="monthly" />}>
+          Monthly
+        </SegmentedControlItem>
+        <SegmentedControlItem render={<RadioPrimitive.Root value="yearly" />}>
+          Yearly
+        </SegmentedControlItem>
+      </SegmentedControl>
+    }
+  >
+    A 38 px track, 34 px from 640 px. For forms and page headers.
+  </Look>
+  <Look
+    name="Large"
+    sample={
+      <SegmentedControl
+        aria-label="Billing period"
+        render={<RadioGroupPrimitive defaultValue="monthly" />}
+        size="lg"
+      >
+        <SegmentedControlItem render={<RadioPrimitive.Root value="monthly" />}>
+          Monthly
+        </SegmentedControlItem>
+        <SegmentedControlItem render={<RadioPrimitive.Root value="yearly" />}>
+          Yearly
+        </SegmentedControlItem>
+      </SegmentedControl>
+    }
+  >
+    A 42 px track, 38 px from 640 px. For a control that stands on its own.
+  </Look>
+</Looks>
 
 ## Behavior
 
-**Slide the thumb to the new choice.** People see where their choice went. The thumb moves and resizes in 200 ms with an ease-in-out curve. With reduced motion it jumps.
-
-**Show the thumb before the page wakes up.** Before JavaScript runs, the chosen segment paints its own white pill. Once the page is ready, the sliding thumb takes over, so nothing jumps.
+**Slide the thumb to the new choice.** People see where their choice went. With reduced motion it jumps.
 
 **Answer hover with color.** Hover takes a muted label to the full text color, so people see what they point at without a second thumb.
-
-<Callout tone="developer">
-  Links move the thumb only when the control stays on screen across pages, such as in a shared
-  layout. On a page that renders the control anew, the thumb appears in place.
-</Callout>
 
 ### Specifications
 
@@ -101,10 +144,11 @@ Import the parts and the behavior you need. Put behavior props such as `defaultV
 
 <Snippet name="segmented-control-usage" title="stock-view.tsx" highlight={[5, 6]} />
 
-<Callout tone="developer">
-  Use `RadioGroupPrimitive` and `RadioPrimitive.Root` from the radio group, not `RadioGroup` and
-  `Radio`. The primitives have no round radio mark, so only the segment shows.
-</Callout>
+### What to look out for
+
+- **Take the primitives of the radio group.** Use `RadioGroupPrimitive` and `RadioPrimitive.Root`, not `RadioGroup` and `Radio`. The primitives have no round radio mark, so only the segment shows.
+- **Never pass `multiple` to a toggle group under this look.** The thumb sits behind the first pressed segment only, so a second choice shows no pill and looks off.
+- **Links move the thumb only when the control stays on screen across pages.** Put it in a layout the pages share. On a page that renders the control anew, the thumb appears in place.
 
 ## Anatomy
 
@@ -124,8 +168,8 @@ The control renders the element you pass, with its segments and the thumb after 
 />
 
 - **Track.** A `<div>` by default. With a radio group it becomes the group, with `role="radiogroup"`. With `render={<nav />}` it becomes a navigation landmark.
-- **Segment.** A `<button type="button">` by default. With a radio it becomes a radio, with a link an `<a>`.
-- **Thumb.** A `<span>` hidden from screen readers. It finds the active segment by `data-checked`, `aria-current="page"` or `data-pressed`, and follows it as it moves or resizes. It is hidden when no segment is active.
+- **Segment.** A `<button type="button">` by default. With a radio it becomes a radio, with a link an `<a>`. It holds a short word or an icon.
+- **Thumb.** A `<span>` hidden from screen readers. It finds the active segment by `data-checked`, `aria-current="page"` or `data-pressed`, and follows it as it moves or resizes. It is hidden when no segment is active. Before JavaScript runs, the chosen segment paints its own white pill. The sliding thumb takes over once the page is ready, so nothing jumps.
 
 ## API reference
 
@@ -209,35 +253,23 @@ The file also exports `segmentedControlItemSizeClassNames`, `segmentedControlIte
 
 ## Examples
 
-### Small radio group
+### Sizes
 
-<Example name="radio-group-7" />
+The behavior is a radio group here.
 
-### Default radio group
+<Example name="segmented-control-sizes" />
 
-<Example name="radio-group-8" />
+### Links
 
-### Large radio group
-
-<Example name="radio-group-9" />
-
-### Small navigation
-
-<Example name="navigation-2" />
-
-### Default navigation
+Put `render={<nav />}` on the control and a link in each segment. `aria-current="page"` moves the thumb.
 
 <Example name="navigation-1" />
 
-### Large navigation
+### A filter people can clear
 
-<Example name="navigation-3" />
+A toggle group under the same look. Press Late again, and no segment is on.
 
-### Tabs with the same look
-
-When each segment shows its own panel, use [tabs](/docs/tabs). They keep the Base UI indicator and add panels and vertical lists, with the same sizes and thumb.
-
-<Example name="tabs-1" />
+<Example name="segmented-control-filter" />
 
 ## Resources
 
