@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { fileSize } from '@/registry/default/lib/files';
+import { fileSize, type RefusedFile } from '@/registry/default/lib/files';
 import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
 import {
   FileUpload,
@@ -20,17 +20,24 @@ import {
   FileUploadTrigger,
 } from '@/registry/default/ui/file-upload';
 
-type Note = Pick<File, 'name' | 'size'>;
+type Note = Pick<File, 'name' | 'size'> & { problem?: string };
+
+const problems = {
+  count: 'Choose one file',
+  folder: 'Choose a file, not a folder',
+  size: 'Over 10 MB, choose a smaller one',
+  type: 'Not a PDF and not a photo',
+};
 
 const firstNote: Note = { name: 'Delivery note PO-48213.pdf', size: 840_000 };
 
 const NoteFile = ({ note, onRemove }: { note: Note; onRemove: () => void }) => (
   <FileUploadList className="rounded-xl border border-input px-3">
-    <FileUploadItem>
+    <FileUploadItem state={note.problem ? 'failed' : undefined}>
       <FileUploadItemIcon name={note.name} />
       <FileUploadItemContent>
         <FileUploadItemName>{note.name}</FileUploadItemName>
-        <FileUploadItemNote>{fileSize(note.size)}</FileUploadItemNote>
+        <FileUploadItemNote>{note.problem ?? fileSize(note.size)}</FileUploadItemNote>
       </FileUploadItemContent>
       <FileUploadTrigger autoFocus={note !== firstNote}>Replace</FileUploadTrigger>
       <FileUploadItemRemove
@@ -56,14 +63,17 @@ const NoteArea = ({ isBack }: { isBack: boolean }) => (
 export function FileUpload4() {
   const [note, setNote] = useState<Note | null | undefined>(firstNote);
 
+  const add = ([file]: File[], [refused]: RefusedFile[]) => {
+    if (file) return setNote(file);
+    if (!refused) return;
+    const { name, size } = refused.file;
+    setNote({ name, problem: problems[refused.reason], size });
+  };
+
   return (
     <Field className="w-full max-w-md">
       <FieldLabel>Delivery note</FieldLabel>
-      <FileUpload
-        accept=".pdf,image/*"
-        maxSize={10_000_000}
-        onFilesAdd={([file]) => setNote(file ?? note)}
-      >
+      <FileUpload accept=".pdf,image/*" maxSize={10_000_000} onFilesAdd={add}>
         {note ? (
           <NoteFile note={note} onRemove={() => setNote(null)} />
         ) : (

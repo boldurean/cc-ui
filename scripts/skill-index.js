@@ -35,7 +35,9 @@ export const componentEntry = ({ title, description, slug, item, module, names, 
     description,
     '',
     `- Docs: ${siteUrl}/docs/${slug}.md`,
-    ...(item ? [`- Install: \`npx shadcn@latest add ${siteUrl}/r/${item}.json\``] : []),
+    item
+      ? `- Install: \`npx shadcn@latest add ${siteUrl}/r/${item}.json\``
+      : '- Install: nothing of its own. The page shows which parts to put together.',
     ...(names.length > 0
       ? [`- Import: \`${importLine(names, `@/components/ui/${module}`)}\``]
       : []),

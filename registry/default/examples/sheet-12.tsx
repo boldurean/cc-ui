@@ -137,9 +137,9 @@ const LimitField = ({ rule, onChange }: FormProps) => {
         value={rule.limit}
       >
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="A lower limit" />
           <NumberFieldInput className="font-semibold" />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="A higher limit" />
         </NumberFieldGroup>
       </NumberField>
     </Field>

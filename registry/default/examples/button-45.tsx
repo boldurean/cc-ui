@@ -26,7 +26,7 @@ const CopyItem = () => {
 const MoreMenu = ({ servers, onChange }: ServersProps) => (
   <Menu>
     <MenuTrigger
-      render={<Button aria-label={`More actions for ${rack.name}`} size="icon" variant="ghost" />}
+      render={<Button aria-label={`Actions for ${rack.name}`} size="icon" variant="ghost" />}
     >
       <EllipsisIcon aria-hidden="true" />
     </MenuTrigger>

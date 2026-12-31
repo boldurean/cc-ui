@@ -1,3 +1,6 @@
+'use client';
+
+import { useRef } from 'react';
 import {
   AlertDialog,
   AlertDialogClose,
@@ -19,10 +22,12 @@ const euros = (amount: number) =>
   `€${amount.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export function AlertDialog7() {
+  const keepRef = useRef<HTMLButtonElement>(null);
+
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="outline" />}>Leave page…</AlertDialogTrigger>
-      <AlertDialogPopup className="sm:max-w-96">
+      <AlertDialogPopup className="sm:max-w-96" initialFocus={keepRef}>
         <AlertDialogHeader className="pb-4">
           <AlertDialogTitle>Save before you leave?</AlertDialogTitle>
           <AlertDialogDescription>You changed two prices from Hartmann.</AlertDialogDescription>
@@ -46,9 +51,9 @@ export function AlertDialog7() {
           ))}
         </ul>
         <AlertDialogFooter>
-          <AlertDialogClose render={<Button variant="outline" />}>Keep editing</AlertDialogClose>
-          <AlertDialogClose render={<Button className="-order-1" variant="ghost" />}>
-            Drop changes
+          <AlertDialogClose render={<Button variant="ghost" />}>Discard changes</AlertDialogClose>
+          <AlertDialogClose ref={keepRef} render={<Button variant="outline" />}>
+            Keep editing
           </AlertDialogClose>
           <AlertDialogClose render={<Button />}>Save and leave</AlertDialogClose>
         </AlertDialogFooter>

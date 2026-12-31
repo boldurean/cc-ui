@@ -73,6 +73,7 @@ Import the parts. Give the trigger an `href`, and put a few facts in the popup.
 ### What to look out for
 
 - **Keep the trigger a real link.** Give it an `href`. A screen reader then announces it as a link, a click opens the page, and a middle click opens a new tab, just like any other link. A person without a page of their own can lead to an email, with `mailto:`. When people need what is in the card on a phone too, take a [popover](/docs/popover).
+- **The link has no look of its own.** In a line of text give it the one of a [link](/docs/typography#eleven-styles-and-where-each-one-goes), and `data-popup-open:decoration-primary` while its card is open.
 - **The card always opens below the link.** `PreviewCardPopup` takes no `side`. It flips above the link only when there is no room below.
 
 ## Anatomy

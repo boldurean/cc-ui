@@ -69,7 +69,7 @@ const Actions = ({ disabled, onInvert, onRemove }: ActionsProps) => (
     </Button>
     <Menu>
       <MenuTrigger
-        render={<Button aria-label="More for these boxes" size="icon-sm" variant="ghost" />}
+        render={<Button aria-label="Actions for these boxes" size="icon-sm" variant="ghost" />}
       >
         <EllipsisIcon aria-hidden="true" />
       </MenuTrigger>

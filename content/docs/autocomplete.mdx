@@ -123,6 +123,8 @@ Import the parts and pass the suggestions to `items`. `AutocompleteList` takes a
 
 ### What to look out for
 
+- **Close the list when nothing fits.** `AutocompleteEmpty` says that nothing matches, and that reads like an error where any answer is fine. Without it a small empty box stays open. So hold `open` yourself, and open the list only while something matches, as in [Email ending](/docs/scenes/autocomplete#email-ending). `preventBaseUIHandler` hands Enter and the arrow keys back to the input while the list is closed.
+- **For an email take `inputMode="email"`.** It brings up the same keyboard as `type="email"`. With the type a browser refuses to move the cursor, and Home and End do nothing.
 - **A search on the server needs `filter={null}`.** Pass its results to `items`. The built-in filter would otherwise go through them once more, and hide what the server found by something other than the name. [Async search](#async-search) shows the whole pattern.
 - **`limit` shows only the first matches.** Count the rest yourself and say it in `AutocompleteStatus`, [as here](#with-limited-results).
 - **A press on the input opens nothing.** Set `openOnInputClick` when the list should be there before people type, as with [past searches](/docs/scenes/autocomplete#past-searches).

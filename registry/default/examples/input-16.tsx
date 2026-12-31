@@ -29,7 +29,7 @@ export function Input16() {
         </Field>
       </CardPanel>
       <CardFooter className="justify-end">
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button disabled={name.trim() === ''}>Add person</Button>
       </CardFooter>
     </Card>

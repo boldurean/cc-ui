@@ -22,7 +22,9 @@ export function Card2() {
         <CardAction>
           <Menu>
             <MenuTrigger
-              render={<Button aria-label="More for patch cables" size="icon-sm" variant="ghost" />}
+              render={
+                <Button aria-label="Actions for patch cables" size="icon-sm" variant="ghost" />
+              }
             >
               <EllipsisIcon aria-hidden="true" />
             </MenuTrigger>

@@ -5,7 +5,7 @@ import { cn } from 'cn';
 import { useId, useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Calendar } from '@/registry/default/ui/calendar';
-import { Field, FieldDescription, FieldLabel } from '@/registry/default/ui/field';
+import { Field, FieldLabel } from '@/registry/default/ui/field';
 import {
   Frame,
   FrameFooter,
@@ -134,10 +134,10 @@ export function Frame8() {
           <DevicesField count={devices} onChange={setDevices} />
         </div>
         <Field>
-          <div className="flex w-full items-center justify-between gap-4">
-            <FieldLabel>Note for the engineer</FieldLabel>
-            <FieldDescription className="text-sm leading-4">Optional</FieldDescription>
-          </div>
+          <FieldLabel className="w-full justify-between">
+            Note for the engineer
+            <span className="font-normal text-muted-foreground text-xs">Optional</span>
+          </FieldLabel>
           <Input placeholder="e.g. Ring the bell at gate 2" />
         </Field>
       </FramePanel>

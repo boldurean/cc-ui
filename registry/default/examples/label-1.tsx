@@ -18,8 +18,8 @@ export function Label1() {
         <Input defaultValue="Dublin, Hall 1, rack B4" id={`${id}-place`} required />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor={`${id}-serial`}>
-          Serial number <span className="font-normal text-muted-foreground">optional</span>
+        <Label className="w-full justify-between" htmlFor={`${id}-serial`}>
+          Serial number <span className="font-normal text-muted-foreground text-xs">Optional</span>
         </Label>
         <Input
           autoCapitalize="characters"

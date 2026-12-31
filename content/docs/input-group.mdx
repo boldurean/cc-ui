@@ -18,7 +18,7 @@ People meet input groups in search boxes, in fields with a unit or a prefix, and
 
 ## Best practices
 
-**Use an addon for what belongs to the value.** A unit, a currency, the start of an address. People read it as part of the field, so it should finish the sentence the value starts, as in 2.4 kg.
+**Use an addon for what belongs to the value.** A unit, a currency, the start of an address. People read it as part of the field, so it should finish the sentence the value starts, as in 2.4 kg. A plain amount needs no addon, because a [number field](/docs/number-field) writes the unit into the value itself.
 
 **Keep addon text short.** €, kg and https:// are read at a glance. A whole sentence belongs in the hint below the [field](/docs/field).
 
@@ -169,6 +169,7 @@ Put the input first, then the addons. Set `align` on an addon to move it.
 
 - **Put every addon after the control in your code, whatever its `align`.** The group moves it into place with CSS. Screen readers then read the control first, and the small size trims the padding of an addon only when it follows the input.
 - **A search needs a clear button of its own.** With `type="search"` the input hides the one of the browser, so the group shows none by itself. Add a ghost icon `Button` in an `inline-end` addon with `aria-label="Clear search"`, and call `focus()` on the input after it clears.
+- **People paste the whole address.** Behind a fixed https:// cut a pasted one off in `onValueChange`. Set `inputMode="url"` for the keyboard, not `type="url"`, because the rest alone is no address for the browser. `*:[input]:ps-0!` moves the text up to the fixed part.
 - **The size sits on the input.** Set `size` on `InputGroupInput`, and the frame takes its height.
 
 ## Anatomy

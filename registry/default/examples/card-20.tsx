@@ -35,7 +35,7 @@ export function Card20() {
           <CardTitle>Rack C2</CardTitle>
           <CardDescription>Waits for its servers</CardDescription>
           <CardAction>
-            <Button aria-label="More for rack C2" size="icon-sm" variant="ghost">
+            <Button aria-label="Actions for rack C2" size="icon-sm" variant="ghost">
               <EllipsisIcon aria-hidden="true" />
             </Button>
           </CardAction>

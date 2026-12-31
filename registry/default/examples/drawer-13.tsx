@@ -1,6 +1,6 @@
 'use client';
 
-import { CopyIcon, EllipsisIcon, PencilIcon, ShareIcon, TrashIcon } from 'lucide-react';
+import { CopyIcon, EllipsisIcon, PencilIcon, ShareIcon, Trash2Icon } from 'lucide-react';
 import { useMediaQuery } from '@/registry/default/hooks/use-media-query';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -103,7 +103,7 @@ export function Drawer13() {
               <DrawerMenuGroup>
                 <DrawerMenuGroupLabel>Danger zone</DrawerMenuGroupLabel>
                 <DrawerClose render={<DrawerMenuItem variant="destructive" />}>
-                  <TrashIcon aria-hidden />
+                  <Trash2Icon aria-hidden />
                   Delete
                 </DrawerClose>
               </DrawerMenuGroup>
@@ -163,7 +163,7 @@ export function Drawer13() {
         <MenuGroup>
           <MenuGroupLabel>Danger zone</MenuGroupLabel>
           <MenuItem variant="destructive">
-            <TrashIcon aria-hidden />
+            <Trash2Icon aria-hidden />
             Delete
           </MenuItem>
         </MenuGroup>

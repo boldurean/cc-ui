@@ -1,6 +1,7 @@
+import { enGB } from '@daypicker/react/locale';
 import type { AnyFieldApi } from '@tanstack/react-form';
 import { CalendarIcon } from 'lucide-react';
-import { useId, useState } from 'react';
+import { type ComponentProps, useId, useState } from 'react';
 import { Calendar } from '@/registry/default/ui/calendar';
 import { Field, FieldError, FieldLabel } from '@/registry/default/ui/field';
 import { Popover, PopoverPopup, PopoverTrigger } from '@/registry/default/ui/popover';
@@ -8,7 +9,13 @@ import { selectTriggerVariants } from '@/registry/default/ui/select';
 
 const inWords = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' });
 
-export const DateField = ({ field, label }: { field: AnyFieldApi; label: string }) => {
+type DateFieldProps = {
+  field: AnyFieldApi;
+  label: string;
+  closed?: ComponentProps<typeof Calendar>['disabled'];
+};
+
+export const DateField = ({ field, label, closed }: DateFieldProps) => {
   const id = useId();
   const [open, setOpen] = useState(false);
   const { meta, value } = field.state;
@@ -36,7 +43,15 @@ export const DateField = ({ field, label }: { field: AnyFieldApi; label: string 
           <CalendarIcon aria-hidden="true" />
         </PopoverTrigger>
         <PopoverPopup align="start">
-          <Calendar autoFocus defaultMonth={value} mode="single" onSelect={pick} selected={value} />
+          <Calendar
+            autoFocus
+            defaultMonth={value}
+            disabled={closed}
+            locale={enGB}
+            mode="single"
+            onSelect={pick}
+            selected={value}
+          />
         </PopoverPopup>
       </Popover>
       <FieldError errors={errors} id={`${id}-error`} />

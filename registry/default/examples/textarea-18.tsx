@@ -64,7 +64,7 @@ export function Textarea18() {
         <CardDescription aria-live="polite" className="@max-sm:basis-full @max-sm:py-1">
           {isSent ? 'Sent to Hartmann' : 'Answers come to your email'}
         </CardDescription>
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button
           disabled={question.trim() === '' || isSent}
           focusableWhenDisabled

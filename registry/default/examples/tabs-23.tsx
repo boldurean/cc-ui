@@ -191,7 +191,7 @@ export function Tabs23() {
         ))}
       </Tabs>
       <CardFooter className="justify-end">
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         {ways
           .filter(({ value }) => value === way)
           .map(({ Action, value }) => (

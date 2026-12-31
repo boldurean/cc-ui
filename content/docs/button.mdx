@@ -9,7 +9,7 @@ People meet buttons in page headers, toolbars, table rows, forms and dialog foot
 
 ## Best practices
 
-**Fill one button per view.** People see at once where to press. Export, Filter and Save draft stay quiet beside it.
+**Fill one button per view.** People see at once where to press. In a list of cards the same button stands in every card, so there all of them have an outline. Export, Filter and Save draft stay quiet beside it.
 
 <DoDont>
   <Dont>
@@ -24,7 +24,7 @@ People meet buttons in page headers, toolbars, table rows, forms and dialog foot
 
 **Put the main action last.** People read to the right and finish on the action that moves them forward. In a stack on a phone it goes on top.
 
-**Keep row actions small.** A table repeats them on every line. Use `xs`, outline for the one named action and a ghost icon button for the rest.
+**Keep row actions small.** A table repeats them on every line. Use `xs` with an outline for the one named action, and a ghost `icon-sm` for the ⋯ that holds the rest.
 
 <Example name="button-form" />
 
@@ -47,7 +47,7 @@ People meet buttons in page headers, toolbars, table rows, forms and dialog foot
     Everyday delete.
   </Look>
   <Look name="Destructive" sample={<Button variant="destructive">Delete 3 orders</Button>}>
-    Only the confirm button of a question that asks before a delete.
+    Only the confirm button of a question that asks before something is gone.
   </Look>
   <Look name="Link" sample={<Button variant="link">Read the guide</Button>}>
     Help beside a main action.
@@ -166,7 +166,7 @@ The whole component. Renders the Base UI `Button`, so it takes every Base UI and
       name: 'icon',
       type: 'ReactNode',
       description:
-        'An icon before the label. The button sizes it and trims the padding on that side.',
+        'An icon before the label. The button sizes it and trims the padding on that side. An icon among the children gets its size too, but the padding stays.',
     },
     {
       name: 'loading',

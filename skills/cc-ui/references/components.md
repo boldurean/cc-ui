@@ -178,6 +178,7 @@ A data table holds many rows of one kind, with the tools to find, sort and chang
 A date picker opens a calendar from a button, so a form field stays one line tall.
 
 - Docs: https://cc-ui.dev/docs/date-picker.md
+- Install: nothing of its own. The page shows which parts to put together.
 
 ## Description list
 
@@ -593,7 +594,7 @@ A table lines up records in rows and columns, so people can scan and compare the
 
 - Docs: https://cc-ui.dev/docs/table.md
 - Install: `npx shadcn@latest add https://cc-ui.dev/r/table.json`
-- Import: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from '@/components/ui/table'`
+- Import: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption, firstColumnStays, headerStays } from '@/components/ui/table'`
 
 ## Tabs
 

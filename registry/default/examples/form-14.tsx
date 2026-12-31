@@ -208,7 +208,7 @@ export function Form14() {
         </Fieldset>
       </CardPanel>
       <CardFooter className="justify-end">
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button disabled={state === 'taken'} loading={state === 'sending'} type="submit">
           {state === 'taken' ? 'Sent' : 'Send again'}
         </Button>

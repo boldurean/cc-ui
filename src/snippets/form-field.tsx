@@ -4,7 +4,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/defa
 
 export type FormFieldProps = {
   field: AnyFieldApi;
-  label: string;
+  label: ReactNode;
   hint?: string;
   children: ReactNode;
 };
@@ -15,7 +15,7 @@ export const FormField = ({ field, label, hint, children }: FormFieldProps) => {
 
   return (
     <Field invalid={shown.length > 0} name={field.name}>
-      <FieldLabel>{label}</FieldLabel>
+      <FieldLabel className="w-full justify-between">{label}</FieldLabel>
       {children}
       {hint && <FieldDescription>{hint}</FieldDescription>}
       <FieldError errors={shown} />

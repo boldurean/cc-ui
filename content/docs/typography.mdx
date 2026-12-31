@@ -1,15 +1,15 @@
 ---
 title: Typography
-description: Two typefaces, ten styles, and where each one goes.
+description: Two typefaces, eleven styles, and where each one goes.
 ---
 
-Two typefaces and ten styles. Inter Tight for everything people read, JetBrains Mono for codes. Each style has one place, so a new screen looks like the last one.
+Two typefaces and eleven styles. Inter Tight for everything people read, JetBrains Mono for codes. Each style has one place, so a new screen looks like the last one.
 
-## Ten styles, and where each one goes
+## Eleven styles, and where each one goes
 
 <TextStyles>
   <TextStyle name="Page title" look="text-2xl font-semibold" sample="Racks in Dublin">
-    Once on a page, at the top.
+    Once on a page, at the top. In the bar beside a sidebar it is `text-sm font-medium`.
   </TextStyle>
   <TextStyle name="Dialog title" look="text-xl font-bold" sample="Delete the Dublin site?">
     Dialog, alert dialog, sheet, drawer and an empty place.
@@ -26,6 +26,13 @@ Two typefaces and ten styles. Inter Tight for everything people read, JetBrains 
   <TextStyle name="Text" look="text-sm" sample="Four racks are full, two have room.">
     What people read. Quiet text is the same in gray.
   </TextStyle>
+  <TextStyle
+    name="Link"
+    look="text-primary underline decoration-primary/40 underline-offset-4"
+    sample="Delivery note PO-48213"
+  >
+    A link in a line of text. On hover `decoration-primary` makes the line full.
+  </TextStyle>
   <TextStyle name="Label" look="text-base font-medium sm:text-sm" sample="Serial number">
     Fields, buttons, tabs and menu items.
   </TextStyle>
@@ -36,13 +43,13 @@ Two typefaces and ten styles. Inter Tight for everything people read, JetBrains 
     One in a card, from 24 to 36 px, as big as its room allows.
   </TextStyle>
   <TextStyle name="Code" look="font-mono text-sm" sample="SN-7731-0049">
-    Serial numbers and code.
+    Code, and a number that people type off.
   </TextStyle>
 </TextStyles>
 
 ## Best practices
 
-**Use mono only for codes.** A serial number or a part number in JetBrains Mono shows every character, so people can tell 0 from O and 1 from l. Never use mono to make numbers line up: tabular figures do that.
+**Use mono only for codes that people read letter by letter.** A serial number they type off a sticker or copy into another system shows every character in JetBrains Mono, so they can tell 0 from O and 1 from l. Among other facts, or in a list, the usual typeface is fine. Never use mono to make numbers line up: tabular figures do that.
 
 **Line up numbers that change or compare.** Amounts in a table, counters, timers and live values use tabular figures, so every digit takes the same width and nothing shifts as a value ticks. Prose keeps the normal figures. The table, the meter and the progress value set them for you.
 

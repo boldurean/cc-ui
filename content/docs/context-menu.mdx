@@ -308,7 +308,7 @@ An action. Renders the Base UI `ContextMenu.Item` on a `<div>` with `role="menui
       name: 'variant',
       type: "'default' | 'destructive'",
       default: "'default'",
-      description: 'destructive colors the label red, for actions that delete or cannot be undone.',
+      description: 'destructive colors the label red, for an action after which something is gone.',
     },
     {
       name: 'inset',
@@ -424,7 +424,7 @@ A line between items or groups. Renders the Base UI `ContextMenu.Separator` with
 
 ### ContextMenuShortcut
 
-A key hint at the end of an item. Renders a `<kbd>`. It only shows the shortcut, so bind the keys yourself.
+A key hint at the end of an item. Renders a `<kbd>`. It only shows the shortcut, so bind the keys yourself. A key for one row works while that row has the focus, as in [Sort a ticket](/docs/scenes/context-menu#sort-a-ticket).
 
 ### ContextMenuSub
 

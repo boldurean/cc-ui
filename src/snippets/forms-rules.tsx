@@ -10,6 +10,7 @@ export const order = z
   .refine(({ isPickup, phone }) => !isPickup || phone !== '', {
     path: ['phone'],
     message: 'Leave a number, we call when it is ready',
+    when: () => true,
   });
 
 export const emptyOrder: z.input<typeof order> = {

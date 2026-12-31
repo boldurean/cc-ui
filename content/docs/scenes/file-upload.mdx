@@ -11,9 +11,9 @@ description: File upload at work, in small pieces of real screens that are ready
 
 ### One file in a form
 
-The file takes the place of the area, and its button now says Replace. Remove it to see the area again.
+The file takes the place of the area, and its button now says Replace. A file that is too large stays too, with the reason, and people replace it. Remove it to see the area again.
 
-In a form that starts empty, start with `undefined`. The area takes the focus only when people took a file away, which is `null`.
+In a form that starts empty, start with `undefined`. The area takes the focus only when people took a file away, which is `null`. A form that asks before people leave counts `null` as a change, so give `undefined` back to the form there, and keep the `null` in a small state of its own.
 
 </Scene>
 

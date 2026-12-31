@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from '@/registry/default/ui/breadcrumb';
 import { Button } from '@/registry/default/ui/button';
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
+import { Menu, MenuLinkItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
 export function Breadcrumb1() {
   return (
@@ -29,34 +29,11 @@ export function Breadcrumb1() {
               <BreadcrumbEllipsis />
             </MenuTrigger>
             <MenuPopup align="start">
-              <MenuItem
-                render={({ children, ...props }) => (
-                  <a {...props} href="/warehouse">
-                    {children}
-                  </a>
-                )}
-              >
-                Warehouse
-              </MenuItem>
-              <MenuItem
-                render={({ children, ...props }) => (
-                  <a {...props} href="/warehouse/orders">
-                    {children}
-                  </a>
-                )}
-              >
-                Orders
-              </MenuItem>
-              <MenuItem
-                className="sm:hidden"
-                render={({ children, ...props }) => (
-                  <a {...props} href="/warehouse/orders/4821">
-                    {children}
-                  </a>
-                )}
-              >
+              <MenuLinkItem href="/warehouse">Warehouse</MenuLinkItem>
+              <MenuLinkItem href="/warehouse/orders">Orders</MenuLinkItem>
+              <MenuLinkItem className="sm:hidden" href="/warehouse/orders/4821">
                 Order 4821
-              </MenuItem>
+              </MenuLinkItem>
             </MenuPopup>
           </Menu>
         </BreadcrumbItem>

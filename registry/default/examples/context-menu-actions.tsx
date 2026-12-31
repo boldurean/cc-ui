@@ -1,4 +1,4 @@
-import { Building2Icon, CopyIcon, FileTextIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { Building2Icon, CopyIcon, FileTextIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import {
   ContextMenu,
   ContextMenuGroup,
@@ -45,7 +45,7 @@ export const ContextMenuActions = () => (
       </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuItem variant="destructive">
-        <TrashIcon aria-hidden="true" />
+        <Trash2Icon aria-hidden="true" />
         Delete…
         <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
       </ContextMenuItem>

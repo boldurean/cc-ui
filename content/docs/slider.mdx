@@ -80,6 +80,7 @@ Put the label and the value inside the slider. They render above the track.
 - **Name every thumb.** Inside a [Field](/docs/field#slider), a `FieldLabel` does it for you. Without one, pass `getAriaLabel` and name each end of a range, such as Minimum price and Maximum price. An `aria-label` on the root does not name the thumbs.
 - **Say the word when a number means little.** For level 2 of 3, pass `getAriaValueText` with the word people see, [as here](#values-with-names).
 - **Send the value when people let go.** `onValueChange` fires on every move. `onValueCommitted` fires once, when the drag or the key press ends, so a slow request runs only for the final value.
+- **The type follows the value.** Give `value` a pair, such as `[20, 60]`, and `onValueChange` hands a pair back. Your own state needs no other type.
 - **Two thumbs can also pass or stop.** Set `thumbCollisionBehavior` to `swap` to let them pass, or to `none` to stop them. `minStepsBetweenValues` keeps a gap between them.
 
 ## Anatomy
