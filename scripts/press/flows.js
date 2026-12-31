@@ -83,7 +83,7 @@ const windows = {
       'Escape takes them away': () => keys('Escape').then(() => goes(popup)),
     };
   },
-  'image-viewer-1': ({ dialog, goes, keys, page, shows, words }) => ({
+  'image-viewer-1': ({ button, dialog, goes, hasGround, keys, page, shows, words }) => ({
     'a press opens that picture': () =>
       page
         .locator('[data-slot=image-viewer-trigger]')
@@ -92,6 +92,8 @@ const windows = {
         .then(() => shows(words('Disk 7, amber light.jpg'))),
     'the arrow key turns to the next one': () =>
       keys('ArrowRight').then(() => shows(words('Serial number.jpg'))),
+    'over a zoomed picture the cross has a ground of its own': () =>
+      keys('+').then(() => hasGround(button('Close'))),
     'Escape puts it back': () => keys('Escape').then(() => goes(dialog('Serial number.jpg'))),
     'a second press puts it back too, and never zooms in': () =>
       page
@@ -489,10 +491,11 @@ const fields = {
           .then(() => is(button('Bold'), ['aria-pressed', 'true'])),
     };
   },
-  'resizable-1': ({ keys, page }) => {
+  'resizable-1': ({ keys, page, selectsNothing }) => {
     const handle = page.getByRole('separator', { name: 'Width of the ticket list' });
     const width = () => handle.getAttribute('aria-valuenow').then(Number);
     return {
+      'a pull at the handle selects nothing': () => selectsNothing(handle),
       'the arrow key makes the list wider': async () => {
         const before = await width();
         await handle.focus();
@@ -911,6 +914,21 @@ const site = {
       'the last name is marked at the end of the page too': () => leadsToItsScene(contents.last()),
       'on a laptop the list is gone': () =>
         page.setViewportSize({ height: 800, width: 1440 }).then(() => goes(contents.first())),
+    };
+  },
+  '/docs/use-media-query': ({ keys, page, selectsNothing, shows }) => {
+    const handle = page.getByRole('separator', { name: 'Width of the window' });
+    const width = () => handle.getAttribute('aria-valuenow').then(Number);
+    return {
+      'a pull at the handle selects nothing': () =>
+        shows(handle).then(() => selectsNothing(handle)),
+      'after a pull the arrow keys go on from there': async () => {
+        await pull(page, handle, -120);
+        const pulled = await width();
+        await keys('ArrowLeft');
+        const after = await width();
+        if (after !== pulled - 32) throw new Error(`from ${pulled} to ${after}`);
+      },
     };
   },
   '/docs/tooltip': ({ page }) => ({

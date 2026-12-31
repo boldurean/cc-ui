@@ -498,6 +498,7 @@ const useFingers = ({ view: shownView, changeView, pull, stageRef }: ShownContex
   const handleDown = (event: React.PointerEvent<HTMLElement>) => {
     if (isControl(event.target) || event.button !== 0) return;
     const { clientX: x, clientY: y, pointerId: id, timeStamp } = event;
+    event.preventDefault();
     event.currentTarget.setPointerCapture(id);
     const fingers = [...touch.current.fingers, { id, x, y }].slice(-2);
     const isFirst = fingers.length === 1;
@@ -568,6 +569,8 @@ const thereUntilThePictureIsHome = 'transition-opacity duration-300 data-ending-
 const aroundThePicture =
   'transition-opacity delay-100 duration-200 in-data-ending-style:opacity-0 in-data-pulled:opacity-0 in-data-starting-style:opacity-0 in-data-ending-style:delay-0 in-data-ending-style:duration-100 in-data-pulled:delay-0';
 
+const readableOverThePicture = 'in-data-zoomed:bg-[#2a2b2e]/94 in-data-zoomed:backdrop-blur-xl';
+
 export function ImageViewerPopup({
   className,
   children,
@@ -614,6 +617,7 @@ export function ImageViewerPopup({
         )}
         data-image-viewer=""
         data-slot="image-viewer-popup"
+        data-zoomed={isZoomed(shown.view) ? '' : undefined}
         finalFocus={() => triggerOf(viewer, value) ?? true}
         initialFocus={popupRef}
         onKeyDown={handleKeyDown}
@@ -634,7 +638,12 @@ export function ImageViewerPopup({
             aria-label={words.close}
             render={<Button size="icon" variant="ghost" />}
             {...closeProps}
-            className={cn('absolute end-2.5 top-2.5 z-1', aroundThePicture, closeProps?.className)}
+            className={cn(
+              'absolute end-2.5 top-2.5 z-1 sm:top-3 in-data-zoomed:hover:bg-[#3a3b3f]',
+              readableOverThePicture,
+              aroundThePicture,
+              closeProps?.className
+            )}
           >
             <XIcon />
           </DialogPrimitive.Close>
@@ -675,12 +684,17 @@ export function ImageViewerHeader({
       {...props}
     >
       {children ?? (
-        <>
+        <div
+          className={cn(
+            '-mx-2.5 flex h-9 min-w-0 items-center gap-2.5 rounded-lg px-2.5 sm:h-8',
+            readableOverThePicture
+          )}
+        >
           <DialogTitle className="min-w-0 truncate font-semibold text-base leading-5.5">
             {image?.name}
           </DialogTitle>
           <ImageViewerNote>{image?.note}</ImageViewerNote>
-        </>
+        </div>
       )}
     </div>
   );
@@ -855,7 +869,7 @@ export function ImageViewerMap({
       <div className="relative overflow-hidden rounded-[3px]">
         <img alt="" className="block max-h-24 max-w-28" src={image.src} />
         <div
-          className="absolute rounded-xs border-2 border-primary"
+          className="absolute rounded-xs border-2 border-white shadow-[0_0_0_100vmax_#0c0d0f8c]"
           style={partInView(view, room)}
         />
       </div>
@@ -936,7 +950,7 @@ export function ImageViewerFooter({
   return (
     <div
       className={cn(
-        'relative z-1 mx-auto mt-3 cursor-default mb-[max(--spacing(4),env(safe-area-inset-bottom,0px))] flex w-fit max-w-[calc(100%-1.5rem)] shrink-0 items-center gap-1 rounded-xl bg-[#2a2b2e]/88 p-1 shadow-lg/20 backdrop-blur-xl',
+        'relative z-1 mx-auto mt-3 cursor-default mb-[max(--spacing(4),env(safe-area-inset-bottom,0px))] flex w-fit max-w-[calc(100%-1.5rem)] shrink-0 items-center gap-1 rounded-xl bg-[#2a2b2e]/94 p-1 shadow-lg/20 backdrop-blur-xl',
         aroundThePicture,
         className
       )}
