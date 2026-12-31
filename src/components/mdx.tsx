@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router';
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps } from 'react';
 import { LastVisit, NewMark, PullLink } from '@/components/docs/changes';
@@ -7,6 +6,7 @@ import { Callout } from '@/components/docs/kit/callout';
 import { CodeBlock } from '@/components/docs/kit/code-block';
 import { Commands } from '@/components/docs/kit/commands';
 import { CopyButton } from '@/components/docs/kit/copy-button';
+import { DocLink } from '@/components/docs/kit/doc-link';
 import { Look, Looks } from '@/components/docs/kit/looks';
 import { nodeText } from '@/components/docs/kit/node-text';
 import { Door, Doors } from '@/components/docs/kit/doors';
@@ -27,17 +27,23 @@ import {
   Palette,
   PatternList,
   PrimitivesTable,
+  Principle,
+  PrinciplePicture,
   Roles,
+  RuleLink,
+  RuleLinks,
   Scene,
   Scenes,
   StartFromJob,
   Task,
+  ThemeLooks,
+  ThemeSample,
   ToastProvider,
   WatchExample,
 } from '@/components/docs/kit/page-parts';
 import { PartsAtWork, WorksIn } from '@/components/docs/kit/pattern-links';
 import { snippetSource, toInstallCode } from '@/components/docs/kit/sources';
-import { linkClassName, Part, Resources } from '@/components/docs/kit/sections';
+import { Part, Resources } from '@/components/docs/kit/sections';
 import { State, States } from '@/components/docs/kit/states';
 import { Step, Steps } from '@/components/docs/kit/steps';
 import { AttributesTable, FactsTable, PropsTable } from '@/components/docs/kit/tables';
@@ -105,28 +111,6 @@ const H3 = ({ className, ...props }: ComponentProps<'h3'>) => (
   />
 );
 
-const A = ({ href = '', className, children, ...props }: ComponentProps<'a'>) => {
-  const [path, hash] = href.split('#');
-  if (!path?.startsWith('/docs'))
-    return (
-      <a href={href} className={cn(linkClassName, className)} {...props}>
-        {children}
-      </a>
-    );
-
-  return (
-    <Link
-      to="/docs/$"
-      params={{ _splat: path.replace(/^\/docs\/?/, '') }}
-      hash={hash}
-      className={cn(linkClassName, className)}
-      {...props}
-    >
-      {children}
-    </Link>
-  );
-};
-
 type PreProps = ComponentProps<'pre'> & { icon?: string };
 
 const Pre = ({ title, icon: _icon, className, children, ...props }: PreProps) => (
@@ -177,7 +161,7 @@ export const getMDXComponents = (components?: MDXComponents) =>
   ({
     h2: H2,
     h3: H3,
-    a: A,
+    a: DocLink,
     pre: Pre,
     table: MdxTable,
     thead: TableHeader,
@@ -232,6 +216,12 @@ export const getMDXComponents = (components?: MDXComponents) =>
     WatchExample,
     Choices,
     Choice,
+    Principle,
+    PrinciplePicture,
+    RuleLinks,
+    RuleLink,
+    ThemeSample,
+    ThemeLooks,
     LastVisit,
     NewMark,
     PullLink,

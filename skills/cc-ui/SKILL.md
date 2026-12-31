@@ -1,13 +1,15 @@
 ---
 name: cc-ui
-description: Build React interfaces with CC UI, a shadcn registry of components on Base UI and Tailwind CSS 4, each with guidelines for using it well. Use when adding, composing, styling or wording CC UI components (buttons, dialogs, menus, selects, forms, tables, toasts, sidebars and more), when setting up a project for CC UI, or when reviewing UI code that uses it.
+description: Build React interfaces with CC UI, a design system of components on Base UI and Tailwind CSS 4 with the rules for using them well, shared as a shadcn registry. Use when adding, composing, styling or wording CC UI components (buttons, dialogs, menus, selects, forms, tables, toasts, sidebars and more), when setting up a project for CC UI, or when reviewing UI code that uses it.
 license: MIT
 compatibility: React 19, Tailwind CSS 4, @base-ui/react and the shadcn CLI.
 ---
 
 # CC UI
 
-CC UI is a set of React components built on Base UI and Tailwind CSS 4, shared as a shadcn registry at https://cc-ui.dev. The CLI copies each component into the app, so the code is the app's own. Every component comes with guidelines: when to use it, how to word it and how it behaves.
+CC UI is a design system for React, built on Base UI and Tailwind CSS 4 and shared as a shadcn registry at https://cc-ui.dev. The CLI copies each component into the app, so the code is the app's own. Every component comes with guidelines: when to use it, how to word it and how it behaves.
+
+Every rule follows from four principles. **Calm**: the work stands in front, the app steps back. **Clear**: one look is enough. **Consistent**: learn it once, use it everywhere. **Kind**: it forgives, and it leaves nobody out. When no rule fits, ask these four. https://cc-ui.dev/docs/principles.md
 
 ## Where the answers are
 
@@ -39,6 +41,7 @@ npx shadcn@latest add https://cc-ui.dev/r/ui.json
 Or one component at a time, such as `npx shadcn@latest add https://cc-ui.dev/r/button.json`. The CLI adds the helpers and the colors the component needs and the app lacks, and leaves the colors the app has. Then:
 
 - For the look of CC UI, add the theme once with `npx shadcn@latest add https://cc-ui.dev/r/style.json`. It writes over the colors in the CSS file, so ask first in an app that has its own.
+- To change the look, change the theme and never single parts: the roles such as `--primary`, `--font-sans`, `--spacing` in `rem`, and `--radius`. All apps of a company share one theme. https://cc-ui.dev/docs/theming.md
 - In an app that exists already, add Inter Tight and JetBrains Mono once with `npx shadcn@latest add https://cc-ui.dev/r/fonts.json`, unless the app keeps its own fonts. The CLI loads them with `next/font` in Next.js and as Fontsource imports in the CSS file elsewhere.
 - Wrap the app in an element with `isolation: isolate`, and set `position: relative` on `body`, so popups stay on top and backdrops cover the screen on iOS.
 - Put the `dark` class on `html` for dark mode, before the page paints. `useTheme` from `@/components/theme-provider` gives `theme` and `setTheme` for a switch. An app from another command may still flip on the letter D: `npx shadcn@latest add https://cc-ui.dev/r/theme-provider.json` replaces that file.
@@ -88,6 +91,7 @@ To update a component, add it again. `--dry-run` names the files that would chan
 
 ### Color
 
+- Keep the frame gray: sidebars, bars, headers and the edges of cards. The color comes with the content, such as a chart, a badge or a photo.
 - Fill one button per view: the main action uses the default variant, the rest are `outline`, `ghost` or `secondary`.
 - Mark what is chosen in the same Cobalt: a ticked box, the selected tab. Don't add a second accent.
 - Ask for a role, never a shade: `bg-primary`, `text-muted-foreground`, `border-border`, `bg-card`. Never a palette class such as `bg-cobalt-600` in components. The initials of a person are the one exception: they may have a family color, such as `bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300`.

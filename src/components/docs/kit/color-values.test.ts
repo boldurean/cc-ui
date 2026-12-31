@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import themeCss from '@/registry/default/styles/cc.css?raw';
 import { blockOf, pickRamps, rampsOf, themesOf } from './color-values';
 
 const css = `
@@ -50,6 +51,13 @@ describe('blockOf', () => {
       '--background': '#ffffff',
       '--primary': 'var(--color-cobalt-800)',
     });
+  });
+
+  it('finds the steps of the corners in our theme', () => {
+    const steps = Object.keys(blockOf(themeCss, '@theme inline'));
+    expect(steps).toEqual(
+      ['sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'].map((step) => `--radius-${step}`)
+    );
   });
 
   it('returns nothing for a missing rule', () => {

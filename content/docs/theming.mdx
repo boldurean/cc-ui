@@ -1,19 +1,52 @@
 ---
 title: Theming
-description: How CC UI is themed through color roles, and what a theme may change.
+description: One theme for all your apps, and the four things it sets.
 ---
 
-Every part takes its colors from a small set of [roles](/docs/colors), such as `--background`, `--foreground` and `--primary`. A theme fills those roles. Light and dark are two themes, a `dark` class on the `html` element switches between them, and your app can bring its own.
+Apps feel like one when they share one theme. So decide once, for all of them, and leave the theme alone inside each app. As it comes, everything is decided already.
+
+## What a theme sets
+
+<States columns={4}>
+  <State
+    name="Colors"
+    note="One role for each job. Cobalt on calm gray."
+    token="--primary, --ring …"
+  >
+    <ThemeSample of="colors" />
+  </State>
+  <State
+    name="Typeface"
+    note="Inter Tight, and JetBrains Mono for codes."
+    token="--font-sans, --font-mono"
+  >
+    <ThemeSample of="typeface" />
+  </State>
+  <State name="Space" note="4 px. Every padding, gap and height counts in it." token="--spacing">
+    <ThemeSample of="space" />
+  </State>
+  <State name="Corners" note="10 px on a button. The ones around it follow." token="--radius">
+    <ThemeSample of="corners" />
+  </State>
+</States>
+
+## One number, and the rest follows
+
+A theme of your own changes numbers, never single parts. A field and a button stay one height, and a corner always follows the one inside it.
+
+<ThemeLooks />
+
+Both stand in `:root` of your CSS file. Set the space in `rem`, so it grows with the text size people choose.
 
 ## Best practices
 
-**Theme by role.** Set `--primary` to change the accent, `--ring` to change focus. Every part that plays that role follows at once. The size, the place and what a part does never change, so it works the way people learned it everywhere else.
+**Give every app the same theme file.** [The command](/docs/installation#what-you-can-add) writes it once, and no component changes it later. An app with a blue of its own looks like it came from another house.
+
+**Give a page more air with a larger step, not a new number.** 32 px between two groups, where 24 feels tight. The steps stand in [Layout](/docs/layout#space).
 
 **Check contrast after every change.** A new `--primary` needs a label at 4.5:1 on it, and a new `--ring` needs 3:1 against the page. A theme that looks right can still fail people with low vision.
 
-**Change the colors in your own CSS file.** The [theme](/docs/installation#what-you-can-add) writes them there once. After that they belong to your app. A component you add or update brings only what the file lacks.
-
-**Leave the radius at 10 px.** `--radius` is the base of all corners. From 10 px up they step by 4 px, so a padding of 4 px moves one step and nested corners line up. Another base breaks those pairs.
+**Let a linter watch over it.** [@shadcn/lint](/docs/lint#use-them-with-shadcnlint) finds a raw color or a restyled part in an app before people do.
 
 ## What dark changes
 
@@ -84,6 +117,12 @@ export const ThemeChoice = () => {
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'Every corner fits the one inside it now, also in a theme with another --radius or --spacing, and a finger keeps its 44 px in a dense one. With our numbers nothing changes. If you have your own, add @cc/style and the components again, then set your numbers.',
+      pr: 115,
+    },
     {
       name: '30 December 2026',
       description:
