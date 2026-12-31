@@ -40,7 +40,7 @@ People meet meters where a page shows a level: storage used, stock on hand, a sc
 
 **Show the number when people act on it.** The bar gives the rough level at a glance. The value lets people decide, for example whether 75% of the storage leaves room for one more import. It can also stand in [its own unit](#values-and-ranges), such as 3 / 5.
 
-**Say it in words when the level needs attention.** A bar at 85% and a bar at 92% look almost the same. Almost full beside the value tells people to act, and it reaches people who can't see the bar or its color.
+**Say it in words when the level needs attention.** A bar at 85% and a bar at 92% look almost the same. Almost full beside the value tells people to act, and it reaches people who can't see the bar or its color. The bar may turn amber then, and red once something has failed. In every other state it keeps its Cobalt.
 
 **Name the ends when the range is not obvious.** People read a half-full bar as half of everything. When the range runs from 500 to 1000 Mbps, or from 1 to 5, put the low and high values [under the bar](#values-and-ranges), so the length means what it shows.
 
@@ -86,6 +86,7 @@ Import the parts. Put the label and the value in a row, then the track with the 
 
 ### What to look out for
 
+- **The color is a class.** Pass `bg-warning` or `bg-destructive` to `MeterIndicator`, as in [How full a rack is](/docs/scenes/description-list#how-full-a-rack-is).
 - **Set the real range.** A meter starts at 0 and ends at 100 by default. When the value lives between other limits, such as bandwidth from 500 to 1000 Mbps, pass `min` and `max`, so the bar fills in the right proportion.
 - **A bar on its own needs a name.** Pass no children, and the meter draws the track and the indicator alone. Say next to it what is measured, and give it a name with `aria-label`.
 - **Some values need more words when heard alone.** Pass `getAriaValueText`. It gets the formatted value and the number, and returns the text a screen reader says.

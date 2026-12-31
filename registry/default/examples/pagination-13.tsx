@@ -62,7 +62,7 @@ const Devices = ({ rows }: { rows: Device[] }) => (
   </ul>
 );
 
-const endClassName = 'aria-disabled:pointer-events-none aria-disabled:opacity-64 sm:px-2';
+const endClassName = 'sm:px-2';
 
 type PagerProps = { page: number; onTurn: (page: number) => void };
 

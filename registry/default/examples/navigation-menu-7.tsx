@@ -167,7 +167,7 @@ const PhoneMenu = ({ current, onGo }: LinksProps) => {
       >
         <MenuIcon aria-hidden="true" />
       </DrawerTrigger>
-      <DrawerPopup showBar>
+      <DrawerPopup showBar showCloseButton>
         <DrawerHeader>
           <DrawerTitle>Equipment</DrawerTitle>
         </DrawerHeader>

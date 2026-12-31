@@ -137,6 +137,7 @@ Import the parts. Put a `BreadcrumbSeparator` between items, and end with a `Bre
 ### What to look out for
 
 - **It never folds by itself.** You choose at each width which steps sit behind `BreadcrumbEllipsis` and which stay in the list. The first example moves one more step into its menu below 640 px.
+- **A step without a page is plain text.** Some steps only name a place, such as a building. Put the words straight into `BreadcrumbItem`. They stay gray and take no press.
 - **Name the button around the ellipsis.** `BreadcrumbEllipsis` hides its own More label from screen readers. Give the trigger of the menu an `aria-label`, such as Show hidden pages, or the button has no name.
 
 ## Anatomy

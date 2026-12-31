@@ -15,9 +15,9 @@ People meet navigation menus at the top of a site or an app: Orders, Help, Statu
 
 **Give a heading a panel only when it holds several links.** A single destination is a plain link in the bar, like Status in the example. A panel with one link is an extra step for nothing.
 
-**Keep the second level inside the panel.** A second level that opens to the side asks people to steer the pointer along a path. When a heading holds groups, show them side by side in the same panel, as Catalog does in [this example](#nested-inline-submenus).
+**Keep the second level inside the panel.** A second level that opens to the side asks people to steer the pointer along a path. When a heading holds groups, show them [side by side](/docs/scenes/navigation-menu#two-columns-of-links) in the same panel, or [one group at a time](#nested-inline-submenus), as Catalog does.
 
-**Show a different menu on phones.** A row of headings with panels needs a wide screen and a pointer. Below 800 px, put the same links behind a menu button, in a [drawer](/docs/drawer) or in a [list that opens in place](/docs/scenes/navigation-menu#on-a-phone).
+**Show a different menu on phones.** A row of headings with panels needs a wide screen and a pointer. Below 768 px, where a [sidebar](/docs/sidebar) turns into a sheet too, put the same links behind a menu button, in a [drawer](/docs/drawer) or in a [list that opens in place](/docs/scenes/navigation-menu#on-a-phone).
 
 ## Content
 
@@ -85,8 +85,10 @@ Import the parts. Put a `NavigationMenuContent` next to each trigger, and one `N
 
 ### What to look out for
 
+- **Give the menu a name.** It renders a `<nav>`, and people with a screen reader jump to it by its `aria-label`. Next to a sidebar take another name than the sidebar has.
+- **Hide it on phones yourself.** `max-md:hidden` takes it away, and a button with `md:hidden` opens the drawer. The scenes [on a phone](/docs/scenes/navigation-menu#on-a-phone) have the code.
 - **Mark the page people are on.** The menu does not know the address. Set `active` on the link to the current page. It turns Cobalt and tells a screen reader that it is the current page.
-- **Bring the link of your router.** `NavigationMenuLink` renders an `<a>`, so a press loads the whole page again. Pass your router's link component to `render`, and the page changes without a reload while the menu keeps its focus and close behavior.
+- **Bring the link of your router.** `NavigationMenuLink` renders an `<a>`, so a press loads the whole page again. Pass your router's link component to `render`, and the page changes without a reload. The bar stays then, and so does an open panel, so set `closeOnClick` too.
 - **A panel can grow taller than the screen.** Cap it with `max-h-(--available-height)` on `NavigationMenuContent` and the popup, and let the content scroll inside a [scroll area](/docs/scroll-area). Better still, split it into two headings.
 
 ## Anatomy

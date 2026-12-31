@@ -235,6 +235,8 @@ The frame. It passes the table to every part inside.
   ]}
 />
 
+A part of your own gets the same table with `useDataTableContext()`, anywhere inside `DataTable`.
+
 ### DataTableTools
 
 The bar above the rows.
@@ -248,6 +250,10 @@ The bar above the rows.
     },
   ]}
 />
+
+### DataTableTitle
+
+What the table holds, at the start of the tools. A `<p>`, so give the table itself its `aria-label` too.
 
 ### DataTableSearch
 
@@ -320,6 +326,12 @@ The table itself.
         'More for the row itself, such as a class. A row takes no keyboard, so what opens it is a button in a cell.',
     },
     {
+      name: 'renderRow',
+      type: '(row: ReactElement, record: Row) => ReactNode',
+      description:
+        'Puts something around each row, such as a context menu. Hand the row on, as in render={row}.',
+    },
+    {
       name: 'render',
       type: 'ReactElement',
       default: '<ScrollArea />',
@@ -389,7 +401,7 @@ Two ready columns: the boxes that pick rows, and the button that opens one. Both
 
 ### firstColumnStays and headerStays
 
-Classes for `DataTableRows`. The first column stays while the others scroll sideways, or the column names stay while the rows scroll below them.
+Classes for `DataTableRows`, or for a plain [table](/docs/table). The first column stays while the others scroll sideways, or the column names stay while the rows scroll below them.
 
 ## Examples
 
@@ -433,6 +445,13 @@ Details that need more room stand beside the list, in a [sheet](/docs/sheet). Ma
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'New: renderRow on DataTableRows puts something around each row, such as a menu for a right click.',
+      pr: 114,
+      notify: true,
+    },
     {
       name: '30 December 2026',
       description:

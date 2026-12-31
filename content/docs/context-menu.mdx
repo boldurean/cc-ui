@@ -15,7 +15,7 @@ People meet context menus when they right-click a row, a card or a file, or pres
 
 **Show only actions for the thing under the pointer.** People right-click a row to act on that row. Page-wide actions such as Settings belong in the page's own menu.
 
-**Leave out what doesn't apply.** A context menu is about one thing. A faded Paste on a row with nothing to paste is noise, so drop the item. Fading belongs in a [menu](/docs/menu), where people learn what sits where.
+**Leave out what never fits, and dim what can't run now.** A context menu is about one thing, so Unpack is not there for a file that is no archive. Restart on a server that is starting up keeps its place and fades, because it works again in a minute.
 
 **Mark the trigger area when it isn't obvious.** A dashed edge and a hint such as Right-click or press and hold here tell people that the area holds a menu. On real content, such as a row, the hover state is enough.
 
@@ -91,6 +91,7 @@ Import the parts. Wrap the area people right-click in `ContextMenuTrigger`, such
 ### What to look out for
 
 - **Mark the open row with `data-popup-open`.** The trigger area carries it while its menu is open. When each row is its own trigger, style the row with it.
+- **Write the actions once.** The items of a context menu work in a `MenuPopup` too, so one list serves the right click and the button, [as here](#with-a-menu-button).
 - **Line up items with and without an icon.** Put `inset` on those without one.
 
 ## Anatomy
@@ -255,6 +256,12 @@ The menu itself. Renders the portal, the positioner and the Base UI `ContextMenu
       name: 'anchor',
       type: 'Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null',
       description: 'Places the popup next to an element instead of the pointer.',
+    },
+    {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description:
+        'Where focus goes on close. By default, back to where it was. Name the next row when an item takes this one away.',
     },
     {
       name: 'portalProps',
@@ -462,7 +469,7 @@ The submenu's popup. Renders a `ContextMenuPopup` on the inline-end side of its 
 
 ### With a menu button
 
-Right-click the file, or press the ⋯ button. Both open the same actions. A context menu is a shortcut, so put its actions in a visible menu too, for people on touch screens and keyboards.
+Right-click the file, or press the ⋯ button. Both open the same list, and it is written once. People on touch screens and keyboards find it behind the button.
 
 <Example name="context-menu-9" />
 

@@ -79,10 +79,7 @@ const TicketList = ({ tickets }: { tickets: Ticket[] }) => (
   </ul>
 );
 
-const turnClassName = cn(
-  buttonVariants({ variant: 'outline' }),
-  'aria-disabled:pointer-events-none aria-disabled:opacity-64 @max-md:w-9 @max-md:px-0'
-);
+const turnClassName = cn(buttonVariants({ variant: 'outline' }), '@max-md:w-9 @max-md:px-0');
 
 type TurnProps = { children: ReactNode; label: string; to: number; onOpen: (page: number) => void };
 

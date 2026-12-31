@@ -57,7 +57,7 @@ const CustomerSwitcher = ({
     <MenuTrigger
       render={<SidebarMenuButton size="lg" className="border bg-background shadow-xs/5" />}
     >
-      <span className="flex size-7 items-center justify-center rounded-md bg-sidebar-accent text-xs font-semibold">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-accent text-xs font-semibold">
         {initialsOf(customer)}
       </span>
       <span className="flex-1 truncate text-left font-medium">{customer}</span>

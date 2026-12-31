@@ -54,7 +54,8 @@ And there are three ways to fold:
     },
     {
       name: 'Rows',
-      description: '32 px, text 14 px. 48 px for a row with a picture and two lines (size="lg").',
+      description:
+        '32 px, text 14 px. 48 px for a row with a picture and two lines (size="lg"). Folded, both are 32 px, so give the picture 32 px too (size-8).',
     },
     {
       name: 'Motion',
@@ -209,7 +210,7 @@ The provider renders a wrapper around the sidebar and the page. Each part has a 
     },
     {
       name: 'render',
-      type: 'ReactElement',
+      type: 'ReactElement | ((props) => ReactElement)',
       description: 'Renders the row as your element, such as a router link.',
     },
   ]}
@@ -242,7 +243,7 @@ The provider renders a wrapper around the sidebar and the page. Each part has a 
   ]}
 />
 
-The other parts, from `SidebarHeader` to `SidebarMenuSubButton`, take the props of the element they render.
+The other parts take the props of the element they render. `SidebarTrigger` is a ghost [button](/docs/button) and brings its own name, Toggle sidebar. `SidebarInset` is a `<main>`, and `SidebarInput` is our [input](/docs/input).
 
 ## Examples
 

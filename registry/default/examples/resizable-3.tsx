@@ -60,12 +60,12 @@ export function Resizable3() {
           <Button
             aria-controls={list.id}
             aria-expanded={!list.isCollapsed}
-            aria-label={list.isCollapsed ? 'Show the page list' : 'Hide the page list'}
             onClick={list.toggle}
-            size="icon-sm"
+            size="sm"
             variant="ghost"
           >
-            <PanelLeftIcon />
+            <PanelLeftIcon aria-hidden="true" />
+            Pages
           </Button>
           <h3 className="font-semibold text-sm">{page?.title}</h3>
         </div>

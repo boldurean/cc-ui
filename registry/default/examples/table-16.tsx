@@ -1,5 +1,7 @@
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
+import { ScrollArea } from '@/registry/default/ui/scroll-area';
 import {
+  headerStays,
   Table,
   TableBody,
   TableCell,
@@ -36,16 +38,10 @@ export function Table16() {
       <FramePanel className="overflow-hidden p-0">
         <Table
           aria-label="Lines of order PO-48213"
-          render={
-            <section
-              aria-label="Order lines"
-              className="max-h-66 overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-              tabIndex={0}
-            />
-          }
+          className={headerStays}
+          render={<ScrollArea className="h-66" />}
         >
-          <TableHeader className="sticky top-0 z-1 bg-background shadow-[inset_0_-1px_var(--border)] [&_tr]:border-0">
+          <TableHeader>
             <TableRow>
               <TableHead>Part</TableHead>
               <TableHead className="text-right">Pieces</TableHead>

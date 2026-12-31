@@ -126,10 +126,7 @@ const Parts = ({ page }: { page: number }) => (
   </ul>
 );
 
-const arrowClassName = cn(
-  buttonVariants({ size: 'icon-xl', variant: 'outline' }),
-  'aria-disabled:pointer-events-none aria-disabled:opacity-64 sm:size-11'
-);
+const arrowClassName = cn(buttonVariants({ size: 'icon-xl', variant: 'outline' }), 'sm:size-11');
 
 type ArrowProps = {
   children: ReactNode;

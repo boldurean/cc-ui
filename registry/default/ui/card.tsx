@@ -40,7 +40,7 @@ export function CardFrame({
     className: cn(
       frameColor,
       'relative flex flex-col rounded-2xl border bg-(--card-frame) not-dark:bg-clip-padding p-1 text-card-foreground',
-      '*:data-[slot=card]:rounded-(--card-corner) *:data-[slot=card]:border-0 *:data-[slot=card]:[--card-corner:calc(var(--radius-2xl)-5px)] *:data-[slot=card]:[--card-ring:0px]',
+      '**:data-[slot=card]:rounded-(--card-corner) **:data-[slot=card]:border-0 **:data-[slot=card]:[--card-corner:calc(var(--radius-2xl)-5px)] **:data-[slot=card]:[--card-ring:0px]',
       '*:[[data-slot=card]+[data-slot=card]]:mt-1',
       className
     ),

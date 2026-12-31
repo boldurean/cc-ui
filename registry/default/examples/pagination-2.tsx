@@ -30,7 +30,7 @@ const widths = [
   { reach: 0, className: 'sm:hidden' },
 ];
 
-const endClassName = 'aria-disabled:pointer-events-none aria-disabled:opacity-64 sm:px-2';
+const endClassName = 'sm:px-2';
 
 export function Pagination2() {
   const [page, setPage] = useState(2);

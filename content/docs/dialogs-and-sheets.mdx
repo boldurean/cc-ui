@@ -15,7 +15,7 @@ One idea, a field or two. The page stays in use.
 
 ## Dialog
 
-A few fields, done in a minute. The page waits behind it.
+A few fields, done in a minute. The page waits behind it. Up to three short steps fit in too.
 
 </Case>
 
@@ -31,7 +31,7 @@ As tall as the screen. People still see the edge of where they came from.
 
 ## Drawer
 
-It comes up from the bottom, in reach of a thumb. A swipe sends it back.
+It comes up from the bottom, in reach of a thumb, and a swipe sends it back. A dialog stands at the bottom of a phone by itself, so it needs a drawer only when people should swipe it away.
 
 </Case>
 
@@ -45,7 +45,7 @@ It comes up from the bottom, in reach of a thumb. A swipe sends it back.
 
 **Stay with two layers.** A second window for one quick question is fine, and the first one steps back. A third one means that the task wants a page.
 
-**Let the side say what it is.** From the right come details, because the start of each row stays in view. From the left comes navigation. On a phone everything comes from the bottom, full width, with the main button on top.
+**Let the side say what it is.** From the right come details, because the start of each row stays in view. From the left comes navigation. On a phone all of them come from the bottom, full width, with the main button on top. Only the [sidebar](/docs/sidebar) still comes from the left.
 
 **Open small things next to their button.** A popover, a menu or a list stands 4 px away, and changes sides when there is no room.
 
@@ -59,7 +59,8 @@ All of them open next to something small. What is inside? One of them can serve 
 
 <Choices>
   <Choice component="Tooltip" job="The name of an icon">
-    A word or two. Never something people need, because it doesn't open on a touch screen.
+    A word or two. Never something people need, because it doesn't open on a touch screen. What a
+    word means goes into a popover with `tooltipStyle`. It looks the same, and opens with a press.
   </Choice>
   <Choice component="Popover" job="Something people act in">
     Fields and buttons, opened with a press.

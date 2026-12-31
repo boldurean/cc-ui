@@ -18,6 +18,7 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/registry/default/ui/collapsible';
+import { Avatar, AvatarFallback } from '@/registry/default/ui/avatar';
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 import { Separator } from '@/registry/default/ui/separator';
 import {
@@ -175,9 +176,11 @@ const Person = () => (
   <SidebarMenu>
     <SidebarMenuItem>
       <SidebarMenuButton size="lg">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">
-          VB
-        </span>
+        <Avatar aria-hidden="true">
+          <AvatarFallback className="bg-cobalt-500/12 text-cobalt-700 dark:bg-cobalt-400/16 dark:text-cobalt-300">
+            VB
+          </AvatarFallback>
+        </Avatar>
         <span className="grid flex-1 text-left leading-tight">
           <span className="font-semibold">Vasilii Boldurean</span>
           <span className="truncate text-xs text-muted-foreground">vasilii@example.com</span>

@@ -103,8 +103,9 @@ Two things belong on one screen, and only the person in front of it knows which 
 
 ### What to look out for
 
-- **The group needs a height.** Give it one from 512 px on, with the container class `@lg/resizable:h-96`. Below that the panels stand one below the other, and each is as tall as its content. A group with `orientation="vertical"` needs a height everywhere.
-- **The size is yours to keep.** Save what `onSettled` gives you, and pass it back as `savedPlace`, as in the scene [It keeps the width](/docs/scenes/resizable#it-keeps-the-width).
+- **The group needs a height.** Give it one from 512 px on, with the container class `@lg/resizable:h-96`. The class goes by the room the group has, not by the window. When the panels fill a whole page, take what is left of the window, such as `@lg/resizable:h-[calc(100dvh-4rem)]` below a bar of 4 rem. In a narrower place the panels stand one below the other, and each is as tall as its content. A group with `orientation="vertical"` needs a height everywhere.
+- **A long list needs a scroll area.** A panel cuts off what does not fit. Its content is a column, so `<ScrollArea className="flex-1">` takes the room there is.
+- **The size is yours to keep.** After every pull, key press and fold `onSettled` gives you the place, such as `{ size: 240, isCollapsed: false }`. Save it, for example in `localStorage`, and pass it back as `savedPlace`. The scene [It keeps the width](/docs/scenes/resizable#it-keeps-the-width) shows the two together.
 - **What people see in a folded panel is up to you.** The panel has `data-collapsed` then, so `group-data-collapsed/resizable-panel:hidden` hides the words and leaves the icons.
 - **Name the handle after what it moves.** Its `aria-label` is Width of the ticket list, not Handle or Separator. Only screen readers say it, and it is all they have.
 - **Let the words fit every width.** Names in a list need `truncate`, so they end with three dots when the panel is narrow. Long text breaks into more lines, and a `max-width` keeps a line below about 70 letters when the panel is wide.
@@ -175,12 +176,13 @@ Takes the sizes of one panel, all in px.
     {
       name: 'savedPlace',
       type: 'PanelPlace',
-      description: 'Where people left the panel last time. It wins over the sizes above.',
+      description:
+        'Where people left the panel last time, as { size, isCollapsed }. It wins over the sizes above.',
     },
     {
       name: 'onSettled',
       type: '(place: PanelPlace) => void',
-      description: 'Called when people let go, with the place to save.',
+      description: 'Called after a pull, a key press or a fold, with the place to save.',
     },
   ]}
 />
@@ -192,7 +194,7 @@ It returns what the parts need, and these for your own buttons:
     {
       name: 'size',
       type: 'number | undefined',
-      description: 'Its size in px, also while it is folded.',
+      description: 'Its size in px while it is open. A folded panel remembers it.',
     },
     { name: 'isCollapsed', type: 'boolean', description: 'Whether it is folded.' },
     {

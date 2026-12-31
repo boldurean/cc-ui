@@ -164,6 +164,7 @@ Import the parts. Give every link its page's address, and set `isActive` on the 
 
 ### What to look out for
 
+- **Switch Previous off on the first page, and Next on the last.** Set `aria-disabled` on the link. It keeps its place, turns pale and takes no press.
 - **With `render` the look is yours.** `PaginationLink` then keeps only your `className` and drops the button look. Give the element you render its own classes, for example with `buttonVariants`.
 - **The words are built in.** `PaginationPrevious` and `PaginationNext` bring their word, their chevron and their name for screen readers. For an arrow alone, or another language, take a `PaginationLink` with an `aria-label` of your own, such as Go to next page.
 

@@ -1,7 +1,8 @@
 'use client';
 
 import { Undo2Icon, XIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Button } from '@/registry/default/ui/button';
 import { Frame, FrameHeader, FramePanel, FrameTitle } from '@/registry/default/ui/frame';
 import { toastManager } from '@/registry/default/ui/toast';
@@ -61,11 +62,15 @@ const PartRow = ({ part, onRemove }: { part: Part; onRemove: () => void }) => (
 
 export function Toast14() {
   const [removed, setRemoved] = useState<string[]>([]);
+  const listRef = useRef<HTMLUListElement>(null);
   const order = parts.filter(({ id }) => !removed.includes(id));
   const total = order.reduce((sum, { cost }) => sum + cost, 0);
 
   const takeOff = (part: Part) => {
-    setRemoved((ids) => [...ids, part.id]);
+    const place = order.indexOf(part);
+    flushSync(() => setRemoved((ids) => [...ids, part.id]));
+    const buttons = [...(listRef.current?.querySelectorAll('button') ?? [])];
+    (buttons.at(place) ?? buttons.at(-1))?.focus();
     showUndo(part, () => setRemoved((ids) => ids.filter((id) => id !== part.id)));
   };
 
@@ -81,7 +86,7 @@ export function Toast14() {
         {order.length === 0 ? (
           <p className="px-4 py-3 text-muted-foreground text-sm">Nothing on the list</p>
         ) : (
-          <ul>
+          <ul ref={listRef}>
             {order.map((part) => (
               <PartRow key={part.id} onRemove={() => takeOff(part)} part={part} />
             ))}

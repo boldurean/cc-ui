@@ -226,7 +226,7 @@ export function Sidebar16() {
         </div>
         <aside
           aria-label="Details of the rack"
-          className={`shrink-0 overflow-hidden transition-[width] duration-500 ease-(--ease-out-circ) @max-xl:transition-none motion-reduce:transition-none ${open ? 'w-64 @max-xl:w-full' : 'w-0'}`}
+          className={`shrink-0 overflow-hidden transition-[width] duration-300 ease-(--ease-out-circ) @max-xl:transition-none motion-reduce:transition-none ${open ? 'w-64 @max-xl:w-full' : 'w-0'}`}
           inert={!open}
         >
           {rack && <Details closer={closer} onClose={close} rack={rack} />}

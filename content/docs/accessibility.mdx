@@ -20,15 +20,17 @@ Every part is built on Base UI, so roles, keys and focus come with it. Some thin
 
 **Name every group.** A group of boxes has its question as the [legend](/docs/fieldset). A toolbar, a row of buttons or a segmented control gets an `aria-label`, such as Text alignment.
 
+**Name every navigation.** People jump from one to the next by its name. An app with a sidebar and a menu at the top has two, so call one Main and the other after what it holds, such as Quick links.
+
 **Keep the name people hear the same as the words they see.** People who steer by voice say the label they see. An `aria-label` with other words breaks their command.
 
 **Keep the name when the state changes.** The pressed look already says that it is on. A name that flips from Mute to Unmute sounds like another control.
 
-**Keep the order on screen and in the code the same.** Tab and screen readers go by the code. Never reorder with CSS `order` or a positive `tabIndex`.
+**Keep the order on screen and in the code the same.** Tab and screen readers go by the code. Never reorder with CSS `order` or a positive `tabIndex`. The footer of a dialog does it once, on a phone: the main button is last in the code and stands on top, in reach of the thumb. Nobody tabs there.
 
 **Leave the focus ring some room.** A box that scrolls or hides what sticks out of it cuts the ring off too. Give the box 4 px of padding, or draw the ring inside the control with `focus-visible:ring-inset`.
 
-**Move focus only when people do.** When the focused row, tag or toast goes away, send focus to the next one, never to the top of the page.
+**Move focus only when people do.** When the focused row, tag or toast goes away, send focus to the next one, never to the top of the page. [Deleting](/docs/deleting#do-it-at-once-and-offer-undo) has the code.
 
 **Give every page its own title.** Name the page people are on, then the app. Screen readers, tabs and history all read it.
 

@@ -23,7 +23,7 @@ People meet tables wherever they compare many records of one kind, such as order
 **Right-align numbers.** Amounts that end on the same edge line up digit by digit, so people compare them at a glance. The table sets every digit to the same width.
 
 <DoDont>
-  <Dont>
+  <Dont caption="The prices start at the left.">
     <Table>
       <TableHeader>
         <TableRow>
@@ -43,7 +43,7 @@ People meet tables wherever they compare many records of one kind, such as order
       </TableBody>
     </Table>
   </Dont>
-  <Do>
+  <Do caption="They end on one line, with text-right.">
     <Table>
       <TableHeader>
         <TableRow>
@@ -76,7 +76,7 @@ People meet tables wherever they compare many records of one kind, such as order
 ## Variants
 
 - **Default.** Plain rows with a thin line between them. It suits a table inside a card or a panel that already has a frame.
-- **Card.** The body has an edge, rounded corners and a light shadow, and the header stays on the page. It suits a table that stands on its own, such as the main table of a page. Put it in a [frame](/docs/frame) or a [card frame](/docs/card) for a full shell.
+- **Card.** The body has an edge, rounded corners and a light shadow, and the header stays on the page. It suits a table that stands on its own, such as the main table of a page. Put it in a [frame](/docs/frame) for a full shell. A [card frame](/docs/card) is for a table that stands next to cards, so the two look alike.
 
 ## Behavior
 
@@ -141,6 +141,7 @@ Import the parts. They map one to one to the native table elements, so the table
 
 - **The table does not sort on its own.** Sort the rows in your data, put a button inside the `TableHead`, and set `aria-sort` to `ascending` or `descending` on the sorted header only. An arrow beside the name shows the order.
 - **A chosen row needs `data-state="selected"`.** The wash comes with it.
+- **A long table can scroll in its own place.** Pass a [scroll area](/docs/scroll-area) with a height to `render`, and `headerStays` as the `className`, so the names of the columns stay in view: `<Table className={headerStays} render={<ScrollArea className="h-72" />}>`. For a table that is too wide, `firstColumnStays` keeps the first column.
 - **Say what the table shows.** People who arrive with a screen reader hear the `TableCaption` first.
 - **Never use a table for layout.** Screen readers announce rows and columns, and a table that is only for looks becomes a puzzle to them.
 

@@ -1,7 +1,6 @@
 'use client';
 
 import { EllipsisIcon, FileTextIcon } from 'lucide-react';
-import type { ComponentType, ReactNode } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
   ContextMenu,
@@ -10,23 +9,15 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from '@/registry/default/ui/context-menu';
-import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from '@/registry/default/ui/menu';
+import { Menu, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
-type ItemProps = { children: ReactNode; variant?: 'default' | 'destructive' };
-
-const FileActions = ({
-  Item,
-  Separator,
-}: {
-  Item: ComponentType<ItemProps>;
-  Separator: ComponentType;
-}) => (
+const FileActions = () => (
   <>
-    <Item>Open</Item>
-    <Item>Download</Item>
-    <Item>Rename…</Item>
-    <Separator />
-    <Item variant="destructive">Delete</Item>
+    <ContextMenuItem>Open</ContextMenuItem>
+    <ContextMenuItem>Download</ContextMenuItem>
+    <ContextMenuItem>Rename…</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
   </>
 );
 
@@ -41,7 +32,7 @@ export const ContextMenu9 = () => (
         </div>
       </ContextMenuTrigger>
       <ContextMenuPopup>
-        <FileActions Item={ContextMenuItem} Separator={ContextMenuSeparator} />
+        <FileActions />
       </ContextMenuPopup>
     </ContextMenu>
 
@@ -53,7 +44,7 @@ export const ContextMenu9 = () => (
         <EllipsisIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuPopup align="end">
-        <FileActions Item={MenuItem} Separator={MenuSeparator} />
+        <FileActions />
       </MenuPopup>
     </Menu>
   </div>

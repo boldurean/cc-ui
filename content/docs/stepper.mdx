@@ -73,7 +73,7 @@ People meet a stepper where a long form is cut into short parts: an order, a req
 ### What to look out for
 
 - **For steps on one page, take panels.** Set `orientation="vertical"` and put each form into a `StepperPanel` inside its step, [as here](#opens-in-place).
-- **A press on a name can lead past a check.** Where a step has rules, let the names lead back only, with `canOpen`. [A form in steps](/docs/forms#a-form-in-steps) has the code, with the rules and the answer of the server.
+- **A press on a name can lead past a check.** Where a step has rules, let the names lead back only, with `canOpen`. [A form in steps](/docs/forms#a-form-in-steps) has the code for steps that open in place, with one list of rules and the answer of the server. For names in a row, [this dialog](/docs/scenes/stepper#in-a-dialog) checks each step as a small form of its own.
 - **Say each change aloud.** Put the words Step 3 of 4 into a `StepperStatus`, in view or only for screen readers.
 - **The forms swap at once.** [Motion](/docs/motion#a-form-in-steps) lets them slide the way people go.
 

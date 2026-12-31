@@ -63,7 +63,7 @@ People meet cards on dashboards, on settings pages and around small forms that s
 ## Variants
 
 - **Card.** A white sheet in a gray frame, as in a [dialog](/docs/dialog). The content lies on the sheet, and the footer with the actions stands on the frame. The one to start with.
-- **[Card frame](#several-cards-in-one-frame).** The same gray frame with a header of its own, around several cards that belong together. It suits a [table](/docs/table#in-a-card-frame) too: the header names the list and holds its action, such as Add.
+- **[Card frame](#several-cards-in-one-frame).** The same gray frame with a header of its own, around several cards that belong together. Side by side they go into a grid of their own inside the frame. A [table](/docs/table) usually stands in a [frame](/docs/frame), and in a card frame only [next to cards](/docs/table#in-a-card-frame).
 
 ## Content
 
@@ -127,6 +127,7 @@ To group cards or give a list a header with an action, wrap them in a card frame
 
 ### What to look out for
 
+- **Cards side by side need a grid.** Put `<div className="grid grid-cols-3 gap-1">` below the header of the card frame, and the cards into it. The gap of 4 px is the one between cards that stand in a column.
 - **The title is not a heading.** `CardTitle` renders a `div`. Pass `render={<h2 />}`, or the level that fits the page, so people with a screen reader can jump from card to card.
 - **A note in the footer needs a `CardDescription`.** It lines up with the content above and takes the free width, so the buttons stay on the right.
 - **A line under the header is one class.** Add `border-b` to `CardHeader`. The line runs from edge to edge, and the panel keeps its full padding below it.

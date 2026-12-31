@@ -432,12 +432,14 @@ export type DataTableRowsProps<Row extends RowData> = Omit<
   details?: (record: Row) => ReactNode;
   render?: React.ComponentProps<typeof Table>['render'];
   rowProps?: (record: Row) => React.ComponentProps<'tr'>;
+  renderRow?: (row: React.ReactElement, record: Row) => ReactNode;
 };
 
 export function DataTableRows<Row extends RowData>({
   empty = <p className="px-4 py-10 text-center text-muted-foreground text-sm">Nothing fits</p>,
   details,
   rowProps,
+  renderRow = (row) => row,
   render = <ScrollArea clampContentMinWidth={false} />,
   ...props
 }: DataTableRowsProps<Row>): React.ReactElement {
@@ -452,19 +454,22 @@ export function DataTableRows<Row extends RowData>({
         <TableBody>
           {rows.map((row) => (
             <Fragment key={row.id}>
-              <TableRow
-                data-state={row.getIsSelected() ? 'selected' : undefined}
-                {...rowProps?.(row.original as Row)}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    className={cn('h-12 py-0', cell.column.columnDef.meta?.className)}
-                    key={cell.id}
-                  >
-                    <table.FlexRender cell={cell} />
-                  </TableCell>
-                ))}
-              </TableRow>
+              {renderRow(
+                <TableRow
+                  data-state={row.getIsSelected() ? 'selected' : undefined}
+                  {...rowProps?.(row.original as Row)}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      className={cn('h-12 py-0', cell.column.columnDef.meta?.className)}
+                      key={cell.id}
+                    >
+                      <table.FlexRender cell={cell} />
+                    </TableCell>
+                  ))}
+                </TableRow>,
+                row.original as Row
+              )}
               {details && row.getIsExpanded() && (
                 <WholeRow className="bg-muted/48">
                   <div className="grid animate-unfold grid-rows-[1fr] motion-reduce:animate-none">
@@ -712,8 +717,4 @@ export const openColumn = <Row extends RowData>(nameOf: (record: Row) => string)
     ),
 });
 
-export const firstColumnStays =
-  '[&_:is(th,td):first-child]:sticky [&_:is(th,td):first-child]:start-0 [&_:is(th,td):first-child]:z-1 [&_:is(th,td):first-child]:bg-background [&_:is(th,td):first-child]:shadow-[1px_0_var(--border)] [&_:is(th,td):not(:first-child)_*]:scroll-ms-44';
-
-export const headerStays =
-  '[&_th]:sticky [&_th]:top-0 [&_th]:z-1 [&_th]:bg-background [&_th]:shadow-[0_1px_var(--border)] [&_td_*]:scroll-mt-11';
+export { firstColumnStays, headerStays } from '@/registry/default/ui/table';
