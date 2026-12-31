@@ -5,49 +5,27 @@ description: A frame sets a section apart on a tinted ground, with its content i
 
 <Example name="frame-1" />
 
-People meet frames around a group of settings, a summary or a preview, where a title and a note sit outside the content they describe. A frame is made of three parts.
-
-- **Frame.** The tinted ground, with 18 px corners.
-- **Panel.** A white surface inside the frame, 4 px from its edge. A frame can hold several.
-- **Header and footer.** A title, a description or a note, set on the tint outside the panels.
+People meet frames around a group of settings, a summary or a preview. The title and the note stand outside the content they describe, on the gray around the white panels.
 
 ## Best practices
 
-**Use a frame to label a section, a card to hold one thing.** In a frame the title sits on the tint, outside the white panel, so it reads as a label for what is inside. A card puts its title on the same surface as its content.
+**Use a frame to label a section, a card to hold one thing.** In a frame the title stands on the gray, outside the white panel, so it reads as a label for what is inside. A [card](/docs/card) has its title on the same sheet as its content, so the two read as one thing.
 
-**Separate panels with the frame, not with lines.** Two panels in one frame sit 4 px apart. The strip of tint between them already reads as a divider, so a line on top would only add noise.
+**Separate panels with the gap, not with lines.** Two panels in one frame stand 4 px apart. The strip of gray between them already reads as a divider, so a line on top would only add noise.
 
-**Don't put a frame inside a panel.** A second tint and a second set of edges make people work out which level they are on, and the frame's corners would be rounder than the panel around them. Inside a panel, group with space or a [separator](/docs/separator).
+**Don't put a frame inside a panel.** It is as hard to follow as [a card inside a card](/docs/card#best-practices). With a second gray and a second set of edges, people have to work out which level they are on. Inside a panel, group with space or a [separator](/docs/separator).
 
-**Keep the 4 px gap.** The panel's 14 px corners follow the frame's 18 px corners because the gap is exactly 4 px. Change the padding and the corners no longer share a center, which the eye reads as sloppy.
+**Keep the header and the footer short.** The panels hold what people came for. A title, one sentence on what the section covers, such as Where orders leave from, and a short note below are enough.
 
-**Keep the header and footer short.** Text on the tint is secondary to the panels. A title, one sentence of description and a short note are enough. Controls that act on the whole frame, such as a search, a filter or an Add button, may stand there too.
-
-## Content
-
-The header names the section, the panels hold it, and the footer adds what people may want to check.
-
-<Callout tone="developer">
-  `FrameTitle` renders a `<div>` unless you pass a heading. Pass `render={<h2 />}`, or the level that
-  fits the page, so screen readers can jump to the section.
-</Callout>
-
-**Use the description for scope.** One sentence on what the section covers, such as Where orders leave from.
-
-**Use the footer for a note, or for what people do with the whole frame.** When it changed, who changed it, or where to read more. Under a table it may hold the sum of what is picked and one button, such as Order 2 parts. Actions that change one thing inside belong in the panel, next to that thing.
+**Put on the gray what belongs to the whole frame.** A search, a filter or an Add button stands at the top. The footer says when the section changed, who changed it, or where to read more. Under a table it may also hold the sum of what is picked and one button, such as Order 2 parts. An action that changes one thing inside belongs in the panel, next to that thing.
 
 ## Variants
 
-A frame has no variant prop. It changes with how many panels it holds.
+A frame has one look. What changes is how its panels are filled.
 
-- **One panel.** A section with a single surface, framed by its header and footer.
-- **Separated panels.** Several panels, 4 px apart, for parts of one section that people read one by one.
-
-## Behavior
-
-A frame is still. Its job is to make a group of panels read as one object.
-
-**Lift the panels a little.** Each panel has a 1 px edge, a soft shadow and a bottom edge 4% darker, so it sits on the tint like paper on a desk. In dark mode a faint light line on the top edge does the same work.
+- **One panel.** A single surface between the title and the note. The one to start with.
+- **[Separated panels](#separated-panels).** Several panels, for the parts of one section that people read one by one.
+- **[Rows from edge to edge](#title-bar-list-and-note).** A panel without padding, for a list or a [table](/docs/table#in-a-frame).
 
 ### Specifications
 
@@ -61,7 +39,7 @@ A frame is still. Its job is to make a group of panels read as one object.
     {
       name: 'Panel',
       description:
-        'Radius 14 px (radius-xl), padding 20 px, 1 px edge, the page color, a soft shadow at 5%.',
+        'Radius 14 px (radius-xl), padding 20 px, 1 px edge, the page color, a soft shadow at 5% and a bottom edge 4% darker. In dark mode a faint light line on the top edge does the same work.',
     },
     { name: 'Header and footer', description: '20 px on the sides, 16 px top and bottom.' },
     { name: 'Gap', description: '4 px between panels.' },
@@ -82,6 +60,11 @@ A frame is still. Its job is to make a group of panels read as one object.
 Import the parts, then put the content in a panel and the title in the header.
 
 <Snippet name="frame-usage" title="shipping-section.tsx" />
+
+### What to look out for
+
+- **Give the title a level.** `FrameTitle` renders a `<div>` unless you pass a heading. Pass `render={<h2 />}`, or the level that fits the page, so people with a screen reader can jump to the section.
+- **Keep the padding of 4 px.** The panel's 14 px corners follow the frame's 18 px corners because the gap is exactly 4 px. With another padding the corners no longer share a center, which the eye reads as sloppy. [Layout and radius](/docs/layout#radius) has the other pairs that fit.
 
 ## Anatomy
 

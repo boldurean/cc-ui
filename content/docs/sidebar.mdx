@@ -5,62 +5,43 @@ description: A sidebar holds the main navigation of an app. It folds away or to 
 
 <Example name="sidebar-app" />
 
-People meet a sidebar as the frame of an app: the pages it has, the place they are in, and who is signed in. It stays put while the page beside it changes. Every sidebar is made of five parts.
-
-- **Provider.** Holds whether the sidebar is open, on the page and on phones.
-- **Sidebar.** The panel itself, with a header, content and a footer.
-- **Groups.** Labeled lists of pages, one row per page.
-- **Inset.** The page beside the sidebar. In the inset variant it is a card on the sidebar ground.
-- **Trigger.** The button that folds the sidebar and brings it back. ⌘B does the same.
+People meet a sidebar as the frame of an app: the pages it has, the place they are in, and who is signed in. It stays put while the page beside it changes, and it folds when the page needs the room.
 
 ## Best practices
 
-**Name the place people are in.** The current page is the one row that stands on the sidebar as a white plate. People glance at the sidebar to see where they are before they read the page.
+**Mark the page people are on.** It is the one row that stands on the gray sidebar as a white plate. People glance there to see where they are before they read the page.
 
-**Group pages by the work people do.** Orders, stock and transfers belong together. Reports and settings belong in a group of their own, with a short label above it.
+**Group pages by the work people do.** Orders, stock and transfers belong together. Reports and settings belong in a group of their own, with a short label above it. People then look through one group, not through the whole list.
 
-**Put a search field at the top of a long list.** People who know a page's name would rather type it than scroll for it. The field sits in the header, above the groups, with a label for screen readers, such as Search the manual.
+**Keep the choice the pages depend on at the top.** When every page works on one customer or one site, put that switch in the header of the sidebar, as in the example with [a customer](#a-customer-and-sub-menus). People then see at once what the whole app is showing.
 
-**Keep the choice the pages depend on at the top.** When every page works on one customer or one site, put that switch in the sidebar header. People then see at once what the whole app is showing.
+**Put a search field above a long list.** People who know the name of a page would rather type it than scroll for it. The field stands in the header too, with a label for screen readers, such as Search the manual.
 
-**Fold to icons on dense screens.** A table of orders needs the width more than a list of page names. Give every page an icon when the sidebar can fold to icons, and a tooltip names it.
+**Keep the person and the version at the bottom.** The footer is the place for who is signed in, the manual and what is new. People need them now and then, so they stand apart from the pages.
 
-## Content
-
-**Keep the person and the version at the bottom.** The footer is the place for who is signed in, the manual and what is new.
+**Start open.** A folded sidebar hides the map of the app, and people new to it may never find the pages it holds. Start folded only for people who folded it themselves the last time.
 
 ## Variants
 
-- **Inset.** The page is a card on the sidebar ground. Our docs use it. Use it for apps where the page is the work.
-- **Sidebar.** The sidebar fills its edge with a hairline beside the page.
+There are [three looks](#three-looks):
+
+- **Inset.** The page is a card on the ground of the sidebar. It suits an app where the page is the work. Our docs use it.
+- **Sidebar.** The sidebar fills its edge of the window, with a hairline beside the page.
 - **Floating.** The sidebar is a card of its own, a little away from the edges.
 
-Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slides it away, `icon` folds it to a 48 px rail of icons, `none` keeps it open. A rail has no room for sub-menus, so they go. Open the pages of such a group in a [menu](/docs/menu) beside its icon, as in the example [Fold to icons](#fold-to-icons).
+And there are three ways to fold:
+
+- **Away.** The sidebar slides out of the window, and the page gets all the room.
+- **[To icons](#fold-to-icons).** A rail of 48 px stays. It suits dense screens, where a table of orders needs the width more than a list of page names. Every page needs an icon then, and a tooltip names it. A rail has no room for sub-menus, so the pages of such a group open in a [menu](/docs/menu) beside its icon.
+- **Not at all.** The sidebar stays open as a plain column.
 
 ## Behavior
 
-**Fold with the trigger, the rail or ⌘B.** From the trigger and the rail it slides in 300 ms, fast at first and with a gentle stop, and the page beside it grows in the same move. The shortcut folds it at once, because people who use it want no waiting.
+**It folds with a button, with its edge or with ⌘B.** From the button and the edge it slides in 300 ms, and the page beside it grows in the same move. The shortcut folds it at once, because people who use it want no waiting.
 
-**Start open.** A folded sidebar hides the map of the app, and people new to it may never find the pages it holds. Leave `defaultOpen` on, unless the app remembers that people folded it.
+**It remembers the choice.** People who fold the sidebar find it folded the next time. A cookie keeps the choice, and an app that [reads it](#what-to-look-out-for) shows the sidebar right from the first moment, without a jump.
 
-**Remember the choice.** The open state is kept in the `sidebar_state` cookie, so the server can render it open or closed from the first byte, as our docs do.
-
-**Become a sheet on phones.** Below 768 px the sidebar is a sheet over the page. Choosing a page should close it.
-
-**Mark it as the main navigation.** Screen reader users jump from landmark to landmark. A sidebar marked as navigation is one key away from anywhere on the page.
-
-<Callout tone="developer">
-  The sidebar renders a `nav`. Give `Sidebar` an `aria-label`, such as Main, so screen readers list
-  the landmark by name.
-</Callout>
-
-<Callout tone="developer">
-  The provider writes the `sidebar_state` cookie on every toggle, with the word true or false. A
-  server hands it to `defaultOpen`. An app without a server, such as one made with Vite, reads it by
-  itself: `defaultOpen={!document.cookie.includes('sidebar_state=false')}`. Two sidebars on one site
-  share it, so give an app one provider at its root. The sheet on phones stays open until you close
-  it. Call `setOpenMobile(false)` from `useSidebar` when people pick a page.
-</Callout>
+**On a phone it becomes a sheet.** Below 768 px it opens over the page. Close it when people choose a page, so they see what they chose.
 
 ### Specifications
 
@@ -108,6 +89,15 @@ Each variant folds in one of three ways, set by `collapsible`: `offcanvas` slide
 Wrap the app in the provider. Put the sidebar and the inset side by side inside it. A row renders a link through `render`.
 
 <Snippet name="sidebar-usage" title="app-shell.tsx" highlight={[23, 24, 25, 26, 27]} />
+
+### What to look out for
+
+- **Give the sidebar a name.** It renders a `nav`, and people with a screen reader jump from landmark to landmark, so it is one key away from anywhere on the page. Give `Sidebar` an `aria-label`, such as Main, so the list of landmarks says which one it is.
+- **The sheet stays open until you close it.** Call `setOpenMobile(false)` from `useSidebar` when people pick a page on a phone.
+- **Hand the cookie to `defaultOpen`.** The provider writes the `sidebar_state` cookie on every toggle, with the word true or false. A server reads it and renders the sidebar open or closed from the first byte, as our docs do. An app without a server, such as one made with Vite, reads it by itself: `defaultOpen={!document.cookie.includes('sidebar_state=false')}`.
+- **An app needs one provider, at its root.** Two sidebars on one site share the cookie, so folding one folds the other the next time.
+- **The edge folds it only with a `SidebarRail`.** Put it last inside `Sidebar`. It is a thin strip along the edge, and a press on it folds the sidebar and brings it back.
+- **`collapsible="none"` is a plain column.** It takes no `variant`, and on phones it stays a column instead of a sheet.
 
 ## Anatomy
 
@@ -257,6 +247,10 @@ The other parts, from `SidebarHeader` to `SidebarMenuSubButton`, take the props 
 ## Examples
 
 These are whole sidebars. The [scenes](/docs/scenes/sidebar) show one part each, in a small box with a `demoState` of its own. Leave that out, and put the rows into the `SidebarProvider` of your page.
+
+### Three looks
+
+<Example name="sidebar-variants" />
 
 ### Fold to icons
 
