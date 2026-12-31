@@ -13,14 +13,7 @@ import {
 
 <Example name="meter-1" />
 
-People meet meters where a page shows a level: storage used, stock on hand, a score out of 5. A meter is made of four parts.
-
-- **Label.** What is measured, such as Storage usage.
-- **Value.** The number, as a percentage or in its own unit.
-- **Track.** The full range, from the lowest value to the highest.
-- **Indicator.** The filled part of the track, as long as the value.
-
-Pass no children and the meter draws the track and the indicator alone. Then say next to it what is measured, and give it a name with `aria-label`.
+People meet meters where a page shows a level: storage used, stock on hand, a score out of 5. A meter is a quiet reading, and it changes only when the value changes.
 
 ## Best practices
 
@@ -45,28 +38,17 @@ Pass no children and the meter draws the track and the indicator alone. Then say
   </Do>
 </DoDont>
 
-**Show the number when people act on it.** The bar gives the rough level at a glance. The value lets people decide, for example whether 75% of the storage leaves room for one more import.
+**Show the number when people act on it.** The bar gives the rough level at a glance. The value lets people decide, for example whether 75% of the storage leaves room for one more import. It can also stand in [its own unit](#values-and-ranges), such as 3 / 5.
 
 **Say it in words when the level needs attention.** A bar at 85% and a bar at 92% look almost the same. Almost full beside the value tells people to act, and it reaches people who can't see the bar or its color.
 
-**Set the real range.** A meter starts at 0 and ends at 100 by default. When the value lives between other limits, such as bandwidth from 500 to 1000 Mbps, pass `min` and `max`, so the bar fills in the right proportion.
-
-## Content
-
-**Name the ends when the range is not obvious.** People read a half-full bar as half of everything. When the range runs from 500 to 1000 Mbps, or from 1 to 5, put the low and high values under the track, so the length means what it shows.
+**Name the ends when the range is not obvious.** People read a half-full bar as half of everything. When the range runs from 500 to 1000 Mbps, or from 1 to 5, put the low and high values [under the bar](#values-and-ranges), so the length means what it shows.
 
 ## Behavior
 
-A meter is a quiet reading. It changes only when the value changes.
+**Stay inside the range.** A value below the range shows an empty bar, a value above it a full one. The number stops at the end too, so 120 out of 100 reads 100%, and the two always agree.
 
-**Stay inside the range.** A value below `min` shows an empty bar, a value above `max` a full one. The number and the bar always agree.
-
-**A screen reader hears Storage usage, 75%.** The meter has the `meter` role, the label is its name and the formatted value its text.
-
-<Callout tone="developer">
-  If the visible value needs more words to make sense when heard alone, pass `getAriaValueText`. It
-  gets the formatted value and the number and returns the text a screen reader says.
-</Callout>
+**A screen reader hears Storage usage, 75%.** The label gives the meter its name, and the value is read right after it.
 
 ### Specifications
 
@@ -101,6 +83,12 @@ A meter is a quiet reading. It changes only when the value changes.
 Import the parts. Put the label and the value in a row, then the track with the indicator inside.
 
 <Snippet name="meter-usage" title="warehouse-space.tsx" highlight={[10]} />
+
+### What to look out for
+
+- **Set the real range.** A meter starts at 0 and ends at 100 by default. When the value lives between other limits, such as bandwidth from 500 to 1000 Mbps, pass `min` and `max`, so the bar fills in the right proportion.
+- **A bar on its own needs a name.** Pass no children, and the meter draws the track and the indicator alone. Say next to it what is measured, and give it a name with `aria-label`.
+- **Some values need more words when heard alone.** Pass `getAriaValueText`. It gets the formatted value and the number, and returns the text a screen reader says.
 
 ## Anatomy
 
@@ -207,21 +195,11 @@ The Base UI `Meter` namespace, for the bare parts without CC UI styles.
 
 ## Examples
 
-### With label and value
+### Values and ranges
 
-<Example name="meter-2" />
+`MeterValue` takes a function, so the rating reads 3 / 5 instead of 60%. The bandwidth runs from 500 to 1000, so 700 fills 40% of the track. The two ends stand under it.
 
-### Formatted value
-
-`MeterValue` takes a function, so the rating reads 3 / 5 instead of 60%.
-
-<Example name="meter-3" />
-
-### Range
-
-The range runs from 500 to 1000, so 700 fills 40% of the track. The two ends stand under it.
-
-<Example name="meter-4" />
+<Example name="meter-ranges" />
 
 ## Resources
 
@@ -245,6 +223,12 @@ The range runs from 500 to 1000, so 700 fills 40% of the track. The two ends sta
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'A shorter guide. What to look out for in the code stands with the code, and one example shows values and ranges.',
+      pr: 112,
+    },
     {
       name: '23 December 2026',
       description: 'The bar jumps to its new value when people ask for less motion.',

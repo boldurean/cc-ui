@@ -52,7 +52,11 @@ export function Tree18() {
         <CardDescription>5 files on SR-118</CardDescription>
       </CardHeader>
       <CardPanel className="min-h-84 px-2 pb-2">
-        <Tree aria-label="Changed files" defaultOpen={folders.map(({ name }) => name)}>
+        <Tree
+          aria-label="Changed files"
+          canPick={() => false}
+          defaultOpen={folders.map(({ name }) => name)}
+        >
           {folders.map(({ name, files }) => (
             <TreeItem end={files.length} icon={<FolderIcon />} key={name} label={name} value={name}>
               {files.map((file) => (

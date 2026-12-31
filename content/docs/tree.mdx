@@ -7,32 +7,30 @@ import { Tree, TreeItem } from '../../registry/default/ui/tree';
 
 <Example name="tree-1" />
 
-People open a tree when they know where something is, but not what it is called: this room, that rack, the second server from the top. It shows the way down, one level at a time. A tree is made of four parts.
-
-- **Row.** One thing, with its name and an icon for its kind.
-- **Arrow.** It opens a branch, and closes it again. A row with nothing inside has no arrow.
-- **Indent.** What lies inside stands a little further to the right. There are no lines, the steps are enough.
-- **End.** A number, a badge or a small button, always at the same edge.
+People open a tree when they know where something is, but not what it is called: this room, that rack, the second server from the top. It shows the way down, one level at a time. A row with others inside is a branch, and its arrow opens it.
 
 ## Best practices
 
-**Use it when things really lie in each other.** Files in folders, servers in racks, people in teams. Things with only one level are a list, and a tree with one branch is an [accordion](/docs/accordion).
+**Use it when things really lie in each other.** Files in folders, servers in racks, people in teams. Things with only one level are a list, and a tree with one branch is an [accordion](/docs/accordion). The menu of an app is a [sidebar](/docs/sidebar), and things people compare by their facts are a [data table](/docs/data-table).
 
 **Open it at the place people came for.** The branches on the way to the picked row stand open, the others are closed. With no place in mind, open the first level.
 
 **Stay with three or four levels.** Each one takes a step of the width. When it gets deeper, start the tree further down, and show the way to it as a [breadcrumb](/docs/breadcrumb).
 
-**Let trouble show through a closed branch.** Put the same sign on every branch above it, so people can follow it down to the one that is broken.
+**Let trouble show through a closed branch.** Put the same sign, such as a red dot, on every branch above it, so people can follow it down to the one that is broken.
 
 **Give a large tree a search.** Show the matches together with the branches they lie in, and put the tree back as it was when the word is gone.
 
-**Tick what people choose many of.** A tick on a branch takes everything inside it. A dash says that only some of it is ticked.
+## Variants
 
-**Use something else for the pages of an app.** The menu of an app is a [sidebar](/docs/sidebar). Things people compare by their facts are a [data table](/docs/data-table).
+- **Pick one.** A press picks a row, and the page shows it. The one to start with.
+- **[Pick only the ends](#only-the-ends-are-picked).** Folders open and close, files are picked. For a handbook, or a place that has to be exact.
+- **[Tick many](#with-ticks).** Each row has a box. A tick on a branch takes everything inside it, and a dash says that only some of it is ticked. For rights, filters and exports.
+- **Just to look.** Nothing is picked, branches open and close. For settings, or what changed since the last backup.
 
 ## Content
 
-**Don't repeat the row above.** Rack A4, not Dublin, rack A4.
+**Don't repeat the row above.** Rack A4, not Dublin, rack A4. People have just read Dublin on their way down.
 
 <DoDont>
   <Dont>
@@ -55,30 +53,15 @@ People open a tree when they know where something is, but not what it is called:
 
 **Take one icon for each kind.** All racks have the same one. An icon for every single row is a picture book, and nobody can read the kinds any more.
 
-**Say what an empty branch means.** Empty, No racks yet. A branch that opens to nothing looks broken.
+**Say what an empty branch means.** A quiet line such as No racks yet is enough. A branch that opens to nothing looks broken.
 
-**Let the number at the end count one thing.** Servers in a rack, or tickets of a team. Say what it counts in the title above, or in the number itself, such as 10 tickets.
-
-## Variants
-
-- **Pick one.** A press picks a row, and the page shows it. The one to start with.
-- **Pick only the ends.** Folders open and close, files are picked. For a handbook, or a place that has to be exact.
-- **Tick many.** Each row has a box. For rights, filters and exports.
-- **Just to look.** Nothing is picked, branches open and close. For settings, or what changed since the last backup.
+**Let the number at the end count one thing.** Say what it counts in the title above, or in the number itself, such as 10 tickets.
 
 ## Behavior
 
 **A press picks the row, and opens it when it is a branch.** A second press on the same branch closes it. The arrow only opens and closes, and leaves the pick alone.
 
-**The arrow keys know the way.** The focus starts on the row people were at last, on the picked one, or on the first. Up and down go through the rows in view. Right opens a branch, and then goes into it. Left closes it, and then goes out. Enter and Space press the row.
-
-**Typing finds a row.** The letters of a name lead to the next row that starts with them.
-
-**Branches can load when they open.** Until then a quiet line says what is on its way. A screen reader can come to that line too.
-
-**Buttons in a row stay out of the way.** They show when people point at the row or come to it with the keys, and always on a touch screen.
-
-**A screen reader says where people are.** It hears the level, whether a branch is open, and whether the row is picked or ticked.
+**The arrow keys know the way.** Up and down go through the rows in view. Right opens a branch, and then goes into it. Left closes it, and then goes out. Letters lead to the next row that starts with them, and Enter or Space presses it.
 
 ### Specifications
 
@@ -109,11 +92,14 @@ Put a `TreeItem` into another one, and the outer one is a branch. Most trees com
 
 <Snippet name="tree-usage" title="folders.tsx" highlight={[8, 9, 10, 11, 12, 19]} />
 
-Each `value` is there once in the whole tree. The tree keeps in mind what is open and what is picked. Pass `open` and `value` to keep them yourself.
+### What to look out for
 
-For ticks, give each item `checked` and `onCheckedChange`. `checkedOf` and `toggleChecked` work out the state of a branch from the ends inside it, as in the [example](#with-ticks).
-
-To load a branch when it opens, put a `TreeNote` with `loading` into it, and swap it for the rows when they arrive. The [example](#loads-when-it-opens) shows it.
+- **Each `value` is there once in the whole tree.** Dublin and Leeds can both have a Room 1, so take an id and not the name.
+- **The tree keeps in mind what is open and what is picked.** Pass `open` and `value` to keep them yourself.
+- **Ticks are yours to keep.** Give each item `checked` and `onCheckedChange`. `checkedOf` and `toggleChecked` work out the state of a branch from the ends inside it, [as here](#with-ticks).
+- **A branch can load when it opens.** Put a `TreeNote` with `loading` into it, and swap it for the rows when they arrive, [as here](#loads-when-it-opens). [Loading](/docs/loading) has the words for that line.
+- **An empty list still makes a branch.** Its arrow opens to nothing. Put a `TreeNote` into it, such as No racks yet, or pass no children at all.
+- **A tree just to look at needs `canPick={() => false}`.** Without it, a press still marks the row.
 
 ## Anatomy
 
@@ -155,6 +141,12 @@ A tree is a `<ul>` with an `<li>` for each row. A branch holds one more `<ul>` w
     ],
   }}
 />
+
+- **Root.** The Tab key comes to it once, and the focus goes to the row people were at last, to the picked one, or to the first.
+- **Item.** A screen reader hears its level, whether the branch is open, and whether the row is picked or ticked.
+- **Turn.** The arrow of a branch. A row with nothing inside has none.
+- **Group.** What lies inside, a step further to the right. There are no lines, the steps are enough.
+- **Note.** The quiet line in place of rows. The keys and a screen reader come to it too.
 
 ## API reference
 
@@ -245,7 +237,7 @@ A quiet line in place of rows: nothing inside, or they are on their way.
 
 ### TreeAction
 
-A small [button](/docs/button) for the `end` of a row, with all props of `Button`. Name it with an `aria-label` that says the row too, such as Actions for Rack A4.
+A small [button](/docs/button) for the `end` of a row, with all props of `Button`. Name it with an `aria-label` that says the row too, such as Actions for Rack A4. It stays out of the way: it shows when people point at the row or come to it with the keys, and always on a touch screen.
 
 ### checkedOf
 
@@ -299,6 +291,11 @@ A small [button](/docs/button) for the `end` of a row, with all props of `Button
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 112,
+    },
     {
       name: '21 December 2026',
       description:

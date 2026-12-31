@@ -21,14 +21,7 @@ import {
 
 <Example name="file-upload-1" />
 
-People meet a file upload when an app needs something they already have, such as a delivery note, a photo of a broken disk or a list of parts. A file upload is made of four parts.
-
-- **Area.** The place people drop a file on. A press anywhere on it opens the file picker too.
-- **Papers.** Three sheets in one pile. They open when the area appears, spread like a fan while a file is held over it, and gather once when it is taken.
-- **Button.** For everyone who does not drag: people on a phone, with a keyboard or with a screen reader.
-- **List.** The files that came in. Each one has a name, a note, and a bar while it is on its way.
-
-The file upload checks the files and hands them to you. Sending them to a server is up to your app.
+People meet a file upload when an app needs something they already have, such as a delivery note, a photo of a broken disk or a list of parts. They drop it on the area or press the button, and a list says how far each file is.
 
 ## Best practices
 
@@ -40,9 +33,13 @@ The file upload checks the files and hands them to you. Sending them to a server
 
 **Let the good files through.** When one of five does not fit, take the other four. Asking people to pick all of them again costs more than the mistake did.
 
-**Ask for a file only when you need one.** If the app can read the number from a text field, a field is quicker. If people have the list in another window, let them paste it.
+**Ask for a file only when you need one.** If the app only needs the number on a delivery note, a text field is quicker. If people have the list of parts in another window, let them paste it.
 
-**Keep the area small in a long form.** The [compact](#compact) one is as high as two lines of text, and fits under a label like any other field.
+## Variants
+
+- **Default.** A large area for a page or a card that is about files.
+- **[Compact](#compact).** As high as two lines of text, so it fits under a label like any other field. For one file in a long form.
+- **[Bare](/docs/scenes/file-upload#in-a-reply).** No look of its own. It lies around a card or a page, so a file can land anywhere on it. A cover shows while a file is held over it.
 
 ## Content
 
@@ -74,7 +71,7 @@ The file upload checks the files and hands them to you. Sending them to a server
   </Do>
 </DoDont>
 
-**Name both numbers.** 14 MB is too much, 10 MB is the most. Then people know what to look for.
+**Name both numbers when a file is too large.** 14 MB is too much, 10 MB is the most. Then people know what to look for.
 
 <DoDont>
   <Dont>
@@ -101,30 +98,13 @@ The file upload checks the files and hands them to you. Sending them to a server
   </Do>
 </DoDont>
 
-**Write sizes the way people read them.** 840 KB and 1.2 MB, never 1240000 bytes. `fileSize` does it for you, in the language you pass.
-
-## Variants
-
-- **Default.** A large area for a page or a card that is about files.
-- **Compact.** One row, for one file among other fields.
-- **Bare.** No look of its own. It lies around a card or a page, so a file can land anywhere on it. `FileUploadOverlay` covers it while a file is held over it.
-
 ## Behavior
 
-**Show that the area is awake.** While a file is held over it, the edge turns Cobalt, the sheets open and the title says what letting go will do.
+**Show that the area is awake.** While a file is held over it, the edge turns Cobalt, the three sheets spread like a fan and the title says what letting go will do.
 
 **A file next to the area does no harm.** A browser opens a file that is dropped on the page, and everything people typed is gone. While a file upload is on the page, such a drop does nothing.
 
-**The same file can come twice.** People fix a list and pick it again under the same name. It is taken as a new one.
-
-**The camera is one press away.** On a phone, a button with `capture` opens the camera instead of the photos.
-
-**Say it to a screen reader too.** After each drop or pick it hears how many files were added and how many did not fit. In a [field](/docs/field) the button is read with its label, such as Delivery note, Choose file.
-
-<Callout tone="developer">
-  The check in the browser helps people, and it does not protect your server. Check the type and the
-  size there again.
-</Callout>
+**The camera is one press away.** On a phone, a button can open the camera instead of the photos.
 
 ### Specifications
 
@@ -163,7 +143,14 @@ Import the parts. `accept`, `maxSize` and `maxFiles` say what fits. `onFilesAdd`
 
 <Snippet name="file-upload-usage" title="order-files.tsx" highlight={[14]} />
 
-The list is yours. Keep the files in your own state, and write the progress of your request into `FileUploadItemProgress`. The [first example](#file-upload) shows all of it together.
+### What to look out for
+
+- **Sending the files is up to your app.** The file upload checks them and hands them to you. Keep them in your own state, and write the progress of your request into `FileUploadItemProgress`. The example at the top shows all of it together.
+- **Check the type and the size on the server again.** The check in the browser helps people, and it does not protect you.
+- **The same file can come twice.** People fix a list and pick it again under the same name. It is taken as a new one, so give each file an id, and don't take the name as the `key` of its row.
+- **A screen reader hears what came in.** It says how many files were added and how many did not fit. `getStatusText` puts it into your language.
+- **Put it in a [field](/docs/field).** The button is then read with its label, such as Delivery note, Choose file.
+- **Write sizes the way people read them.** `fileSize` turns 1240000 bytes into 1.2 MB, in the language you pass.
 
 ## Anatomy
 
@@ -272,7 +259,7 @@ The root. It holds the rules and the hidden file input, and takes every prop of 
 
 ### FileUploadArea
 
-The place people drop files on. Takes `render` to become another element.
+The place people drop files on. A press anywhere on it opens the file picker too, unless it is bare. Takes `render` to become another element.
 
 <PropsTable
   rows={[
@@ -297,7 +284,7 @@ The place people drop files on. Takes `render` to become another element.
 
 ### FileUploadPapers
 
-The three sheets. They follow the area, and need nothing from you.
+Three sheets in one pile. They open when the area appears, spread like a fan while a file is held over it, and gather once when it is taken. They need nothing from you.
 
 ### FileUploadHeader
 
@@ -454,6 +441,11 @@ The title says why, and the description says what helps.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 112,
+    },
     {
       name: '28 December 2026',
       description:
