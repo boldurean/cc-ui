@@ -45,8 +45,8 @@ export function PasswordField6() {
           </FieldLabel>
         </Field>
       </CardPanel>
-      <CardFooter className="@max-2xs:flex-col @max-2xs:items-stretch">
-        <Button className="me-auto @max-2xs:me-0" type="button" variant="link">
+      <CardFooter className="@max-xs:flex-col @max-xs:items-stretch">
+        <Button className="me-auto @max-xs:me-0" type="button" variant="link">
           Forgot the password?
         </Button>
         <Button className="min-w-24" type="submit">

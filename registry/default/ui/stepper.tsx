@@ -173,7 +173,7 @@ export function StepperTrigger({
       {...shared}
       className={cn(
         'relative rounded-md outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-3',
-        'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2',
+        'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-[44px] pointer-coarse:after:-translate-y-1/2',
         !isCurrent &&
           'enabled:cursor-pointer enabled:hover:*:data-[slot=stepper-marker]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--foreground)_10%,transparent)]',
         shared.className

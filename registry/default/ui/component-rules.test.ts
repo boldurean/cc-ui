@@ -95,7 +95,7 @@ describe('fingers', () => {
   it('gives the small thumb of a slider 24 px to grab, and 44 px under a finger', () => {
     const markup = html(make(Slider, { defaultValue: 40 }));
     expect(markup).toContain('after:size-6');
-    expect(markup).toContain('pointer-coarse:after:size-11');
+    expect(markup).toContain('pointer-coarse:after:size-[44px]');
   });
 
   it('selects no text when a long press opens a context menu', () => {

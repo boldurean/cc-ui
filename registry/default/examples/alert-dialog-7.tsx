@@ -27,7 +27,7 @@ export function AlertDialog7() {
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="outline" />}>Leave page…</AlertDialogTrigger>
-      <AlertDialogPopup className="sm:max-w-96" initialFocus={keepRef}>
+      <AlertDialogPopup className="sm:max-w-sm" initialFocus={keepRef}>
         <AlertDialogHeader className="pb-4">
           <AlertDialogTitle>Save before you leave?</AlertDialogTitle>
           <AlertDialogDescription>You changed two prices from Hartmann.</AlertDialogDescription>

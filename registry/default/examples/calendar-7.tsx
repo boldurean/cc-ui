@@ -10,7 +10,7 @@ export function Calendar7() {
 
   return (
     <Calendar
-      className="w-full max-w-82 rounded-2xl border bg-background p-2.5 [--cell-size:--spacing(8.5)]"
+      className="w-full max-w-82 rounded-2xl border bg-background p-2.5"
       classNames={{ day_button: 'mx-auto', month_grid: 'w-full' }}
       defaultMonth={today}
       mode="single"

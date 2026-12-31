@@ -93,7 +93,7 @@ const Bars = ({ period, shown, picked }: BarsProps) => (
   <div
     aria-hidden="true"
     className={cn(
-      'flex h-36 items-end rounded-sm outline-offset-4 peer-focus-visible:outline-2 peer-focus-visible:outline-ring',
+      'flex h-36 items-end rounded-sm outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-ring',
       gaps[period]
     )}
   >
