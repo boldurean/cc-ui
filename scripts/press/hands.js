@@ -80,6 +80,17 @@ export const handsOn = (page) => ({
     await locator.click();
     if (!(await press)) throw new Error('a pull selects the page');
   },
+  pullsWithoutSelecting: async (from, to) => {
+    await from.hover();
+    await page.mouse.down();
+    const mayStart = await page.evaluate(() =>
+      document.body.dispatchEvent(new Event('selectstart', { bubbles: true, cancelable: true }))
+    );
+    await to.hover();
+    const selected = await page.evaluate(() => getSelection().toString());
+    await page.mouse.up();
+    if (mayStart || selected !== '') throw new Error(`a pull selects "${selected}"`);
+  },
   hasFocus: (locator) =>
     untilTrue(page, locator, ({ element }) => element === document.activeElement),
   holdsFocus: (locator) =>

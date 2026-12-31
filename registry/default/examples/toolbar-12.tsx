@@ -121,9 +121,13 @@ const Chart = ({ onPick, ...bars }: ChartProps) => {
     const index = Math.floor(((clientX - left) / width) * shown.length);
     onPick(Math.min(shown.length - 1, Math.max(0, index)));
   };
+  const press = (event: PointerEvent) => {
+    event.preventDefault();
+    point(event);
+  };
 
   return (
-    <div className="relative touch-pan-y pt-8" onPointerDown={point} onPointerMove={point}>
+    <div className="relative touch-pan-y pt-8" onPointerDown={press} onPointerMove={point}>
       {day && <PickedDay day={day} place={(picked + 0.5) / shown.length} />}
       <input
         aria-label="Day"

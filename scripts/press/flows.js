@@ -955,7 +955,22 @@ const site = {
   }),
 };
 
-const examples = { ...windows, ...lists, ...choices, ...fields, ...forms };
+const charts = {
+  'multiple-charts-5': ({ page, pullsWithoutSelecting, words }) => {
+    const chart = page.locator('[data-slot=chart]');
+    return {
+      'a pull from chart to chart selects nothing': () =>
+        pullsWithoutSelecting(chart.first(), chart.last()),
+      'after it people can select words again': async () => {
+        await words('Memory').dblclick();
+        const selected = await page.evaluate(() => getSelection().toString().trim());
+        if (selected !== 'Memory') throw new Error(`selected "${selected}"`);
+      },
+    };
+  },
+};
+
+const examples = { ...windows, ...lists, ...choices, ...fields, ...forms, ...charts };
 
 export const flows = [
   ...Object.entries(examples).map(([name, steps]) => ({ name, path: `/examples/${name}`, steps })),
