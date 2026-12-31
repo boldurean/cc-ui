@@ -36,7 +36,7 @@ const all = [
       sitePictureSvg({
         logoPng,
         name: 'CC UI',
-        lines: ['React components, and the', 'guidelines for using them well.'],
+        lines: ['A design system for React,', 'in code you own.'],
       }),
   },
   ...slugs.map((slug) => ({ name: slug, svg: () => pictureSvg(slug) })),

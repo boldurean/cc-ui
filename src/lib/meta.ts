@@ -1,7 +1,8 @@
 import site from '@/registry/site.json';
 
 export const siteName = 'CC UI';
-export const siteDescription = 'React components, and the guidelines for using them well.';
+export const siteDescription =
+  'A design system for React, in code you own. Components, the rules for using them well, and scenes from real work.';
 
 const pictureOf = (name: string) => `${site.url}${site.pictures}/${name}.png`;
 const image = pictureOf('site');

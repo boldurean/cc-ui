@@ -1,7 +1,7 @@
 {
   "name": "CC UI",
   "short_name": "CC UI",
-  "description": "React components, and the guidelines for using them well.",
+  "description": "A design system for React, in code you own.",
   "start_url": "/docs",
   "display": "browser",
   "background_color": "#f3f3f4",

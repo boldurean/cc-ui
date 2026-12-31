@@ -7,5 +7,5 @@ export const countsOf = (scenePages) => ({
 
 export const withCounts = (mdx, { components, scenes }) =>
   mdx
-    .replace(/[\d,]+(?= React components)/, thousands(components))
-    .replace(/[\d,]+(?= in all)/, thousands(scenes));
+    .replace(/[\d,]+(?= components)/, thousands(components))
+    .replace(/[\d,]+(?= scenes)/, thousands(scenes));
