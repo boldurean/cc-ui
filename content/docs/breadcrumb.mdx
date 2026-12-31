@@ -3,53 +3,100 @@ title: Breadcrumb
 description: A breadcrumb shows where a page sits in the site and leads back up in one press.
 ---
 
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../../registry/default/ui/breadcrumb';
+
 <Example name="breadcrumb-1" />
 
-People meet breadcrumbs at the top of a page deep in a hierarchy, such as one order's parts. Every breadcrumb is made of four parts.
-
-- **Link.** A page above this one. Choosing it goes back there.
-- **Separator.** The mark between two steps, a chevron by default.
-- **Current page.** The last step. It names the page people are on and is not a link.
-- **Ellipsis.** An optional stand-in for steps in the middle, when the trail is too long to show in full.
+People meet breadcrumbs at the top of a page deep in an app, such as the parts of one order. The trail names every page above this one, and each name is a link, so people go back up without the Back button of the browser. The last step is the page they are on. It is plain text, as that page is open already. [Navigation](/docs/navigation) says when a page needs a breadcrumb.
 
 ## Best practices
 
-**Use a breadcrumb when pages nest three levels or more.** Deep in a hierarchy people lose track of where they are. The trail tells them, and each step takes them back up without the browser's Back button.
+**Put it above the title of the page.** People who land on the page from a search or a link look there first, to see where they are. The last step and the title then read as one.
 
-**Don't use a breadcrumb for steps in a task.** A breadcrumb shows where a page sits, not what people did before it. A checkout or a wizard needs its own step indicator.
+**Fold the middle of a long trail.** Keep the first step and the last two in view, and put the rest behind an ellipsis that opens a [menu](/docs/menu). The trail stays on one line, and people can still reach every level.
 
-**Put it at the top, above the page title.** People look there first when they land on a page from a search or a link. The last step and the title then read as one.
+**Fold sooner on a phone.** A trail that wraps onto two lines reads as two trails. On a narrow screen keep the first step and the page people are on, and put every step between them behind the ellipsis. When a page has nothing above it but its list, [one link back](/docs/scenes/breadcrumb#only-the-way-back) to that list is enough.
 
-**Make every step a link except the last.** People expect each name above the current page to take them there. The current page is already open, so it stays plain text.
-
-**Collapse the middle of a long trail.** Keep the first step and the last two in view, and put the rest behind an ellipsis that opens a [menu](/docs/menu). The trail stays on one line and people can still reach every level.
-
-**Collapse sooner on a phone.** A trail that wraps onto two lines reads as two trails. On a narrow screen, keep the first step and the current page in view, and put every step between them behind the ellipsis. When a page has only its list above it, one link back to that list is enough.
-
-<Callout tone="developer">
-  The breadcrumb never collapses by itself. You choose which steps sit behind `BreadcrumbEllipsis`
-  at each width, and which stay in the list.
-</Callout>
+**Never use it for the steps of a task.** A breadcrumb shows where a page sits, not what people did before it. The steps of a checkout or a setup belong in a [stepper](/docs/stepper).
 
 ## Variants
 
-- **Chevron.** The default separator. It points down the hierarchy, and flips in right-to-left languages.
-- **Custom separator.** Pass any children to `BreadcrumbSeparator`, such as a slash. Keep one separator style across the product.
-- **Collapsed.** An ellipsis in a small icon button stands in for the middle steps and opens them in a menu.
+<Looks>
+  <Look
+    name="Chevron"
+    sample={
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink>Orders</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Parts</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    }
+  >
+    The default. It points from the whole to the part.
+  </Look>
+  <Look
+    name="Slash"
+    sample={
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink>Orders</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator>/</BreadcrumbSeparator>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Parts</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    }
+  >
+    The separator can be any mark, [such as a slash](#with-custom-separator). Keep the same one
+    across the product.
+  </Look>
+  <Look
+    name="Folded"
+    sample={
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink>Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbEllipsis />
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Parts</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    }
+  >
+    An ellipsis stands in for the steps in the middle. It is a small button, and a press opens them
+    in a menu.
+  </Look>
+</Looks>
 
 ## Behavior
 
-**Darken a link under the pointer.** Steps rest in muted ink so the page title stays the loudest text. A link turns to the full text color on hover, so people see it is a link before they press.
+**When even the folded trail is too long, it wraps.** It goes on in a new line, so every step stays readable. A long word breaks rather than spills out of its place.
 
-**Wrap as a last resort.** A trail that is still too long after you collapse it wraps onto a new line. Every step stays readable, and long words break rather than spill out.
-
-**A screen reader hears the steps, and not the marks between them.** The breadcrumb is a navigation landmark with an ordered list, and the current page has `aria-current="page"`.
-
-<Callout tone="important">
-  `BreadcrumbEllipsis` hides its own More label from screen readers. When it sits in a menu trigger,
-  give the trigger an `aria-label`, such as Show hidden pages in the first example, or the button
-  has no name.
-</Callout>
+**A screen reader hears the steps, not the marks between them.** People find the trail in the list of landmarks, and they hear which step is the page they are on.
 
 ### Specifications
 
@@ -86,6 +133,11 @@ People meet breadcrumbs at the top of a page deep in a hierarchy, such as one or
 Import the parts. Put a `BreadcrumbSeparator` between items, and end with a `BreadcrumbPage`.
 
 <Snippet name="breadcrumb-usage" title="order-trail.tsx" highlight={[22]} />
+
+### What to look out for
+
+- **It never folds by itself.** You choose at each width which steps sit behind `BreadcrumbEllipsis` and which stay in the list. The first example moves one more step into its menu below 640 px.
+- **Name the button around the ellipsis.** `BreadcrumbEllipsis` hides its own More label from screen readers. Give the trigger of the menu an `aria-label`, such as Show hidden pages, or the button has no name.
 
 ## Anatomy
 

@@ -3,52 +3,127 @@ title: Pagination
 description: Pagination splits a long list into pages and lets people move between them.
 ---
 
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
+import {
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '../../registry/default/ui/pagination';
+
 <Example name="pagination-1" />
 
-People meet pagination under a long table or list, such as all orders of a year. Every pagination is made of four parts.
-
-- **Previous and Next.** Links one page back and one page on, with a chevron. On a phone only the chevron shows.
-- **Page links.** One link per page number. The current page has an edge, the others are quiet.
-- **Ellipsis.** A stand-in for page numbers left out, so the row stays short.
-- **Current page.** The page people are on, marked for screen readers with `aria-current="page"`.
+People meet pagination under a long table or list, such as all orders of a year. It fits when they need to find their place again, as page 3 is a place they can come back to. A feed that people only scroll through is better as one long list that loads more at the end. [Navigation](/docs/navigation) has the other ways to move through an app.
 
 ## Best practices
 
-**Use pagination when people need to find their place again.** A feed people only scroll through is better as one long list that loads more at the end.
+**Put it below the list, centered.** People reach the end of the list and look for a way on, and the pages are right there. In the footer of a table they can stand at the right end, next to the count. Around a single sheet, such as one page of a delivery note, one arrow stands on each side.
 
-**Put it below the list, centered.** People reach the end of the page and look for a way on. The row sits there, under the last item. In the footer of a table it can stand at the right end, next to the count. Around a single sheet, one arrow stands on each side.
+**Keep the first, the last and the pages around the current one.** People jump to the start, to the end or one step either way. Put an ellipsis in each gap, so the row never grows past 7 places or so. A phone has room for 5, and there Previous and Next lead to the neighbors that don't fit.
 
-**Keep the first, the last and the pages around the current one.** People jump to the start, to the end or a step either way. Put an ellipsis in each gap, so the row never grows past 7 or so links.
+**Don't fill the current page with color.** The edge already sets it apart from the quiet links around it. A filled number looks like a button to press, and it competes with the main action of the view.
 
-**Don't color the current page.** The edge already sets it apart from the quiet links around it. A filled page number would look like a button to press, and compete with the main action of the view.
+<DoDont>
+  <Dont>
+    <PaginationContent>
+      <PaginationItem>
+        <PaginationLink>1</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <Button size="icon">2</Button>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink>3</PaginationLink>
+      </PaginationItem>
+    </PaginationContent>
+  </Dont>
+  <Do>
+    <PaginationContent>
+      <PaginationItem>
+        <PaginationLink>1</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink isActive>2</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink>3</PaginationLink>
+      </PaginationItem>
+    </PaginationContent>
+  </Do>
+</DoDont>
 
-## Content
-
-**Leave Previous and Next as they are.** The words and chevrons are built in. Screen readers hear Go to previous page and Go to next page. In a tight footer, arrows without words are fine as long as each keeps that name.
-
-**Say what the pages hold nearby, when it helps.** A line such as Orders 31 to 40 of 118 next to the row tells people how far they are.
+**Say which rows these are.** A line such as Orders 31 to 40 of 118 next to the pages tells people how far they are.
 
 ## Variants
 
-- **Numbers.** The usual row: Previous, page links with ellipses, Next.
-- **Previous and Next only.** For lists where the number of pages is unknown, or doesn't matter, such as search results.
+<Looks>
+  <Look
+    name="Numbers"
+    sample={
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationLink>1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink isActive>2</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink>8</PaginationLink>
+        </PaginationItem>
+      </PaginationContent>
+    }
+  >
+    The usual row, with Previous and Next at its ends. People see how long the list is, and jump to
+    any part of it.
+  </Look>
+  <Look
+    name="Previous and Next"
+    sample={
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext />
+        </PaginationItem>
+      </PaginationContent>
+    }
+  >
+    For a list where nobody knows the number of pages, or where it doesn't matter, such as search
+    results. On a phone the words go, and only the arrows stay.
+  </Look>
+  <Look
+    name="Arrows"
+    sample={
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationLink>
+            <ChevronLeftIcon />
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink>
+            <ChevronRightIcon />
+          </PaginationLink>
+        </PaginationItem>
+      </PaginationContent>
+    }
+  >
+    Without words, for a tight footer where the count stands right next to them. A screen reader
+    still says Go to next page.
+  </Look>
+</Looks>
 
 ## Behavior
 
-**Mark the current page.** It has the outline look of a [button](/docs/button), a white fill with a fine edge. The other pages are ghost buttons with no edge. People find the current page at a glance.
+**It follows the reading direction.** In a right-to-left language the row starts on the right and the chevrons turn round, so Next still points the way people read.
 
-**Show the link under the pointer.** Hover gives a page link a light gray fill at once, the same as a ghost button.
-
-**Drop the words on a phone.** Below 640 px Previous and Next show only their arrows. Keep to five places there, since the arrows lead to the neighbors that don't fit.
-
-**Follow the reading direction.** In a right-to-left language the row starts on the right and the chevrons turn round, so Next still points the way people read.
-
-**A screen reader hears a list of pages.** The row is a navigation landmark. The ellipsis is hidden from it, so people hear only links they can follow.
-
-<Callout tone="developer">
-  `PaginationLink` with `render` keeps only your `className` and drops the button look. Give the
-  element you render its own classes, for example with `buttonVariants`.
-</Callout>
+**A screen reader hears a list of pages.** It says which one is the current page. It leaves out the ellipsis, so people hear only links they can follow.
 
 ### Specifications
 
@@ -86,6 +161,11 @@ The CLI adds the [button](/docs/button) too, because the links borrow its look.
 Import the parts. Give every link its page's address, and set `isActive` on the current one.
 
 <Snippet name="pagination-usage" title="orders-pages.tsx" highlight={[24]} />
+
+### What to look out for
+
+- **With `render` the look is yours.** `PaginationLink` then keeps only your `className` and drops the button look. Give the element you render its own classes, for example with `buttonVariants`.
+- **The words are built in.** `PaginationPrevious` and `PaginationNext` bring their word, their chevron and their name for screen readers. For an arrow alone, or another language, take a `PaginationLink` with an `aria-label` of your own, such as Go to next page.
 
 ## Anatomy
 
@@ -217,6 +297,12 @@ A stand-in for pages left out. Renders a `<span>` with a three-dot icon, hidden 
     },
   ]}
 />
+
+## Examples
+
+### Variants
+
+<Example name="pagination-variants" />
 
 ## Resources
 

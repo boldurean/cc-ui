@@ -5,48 +5,11 @@ description: An implementation of the Paper Loader, the working indicator of the
 
 <Example name="loader-demo" />
 
+People meet the loader while something is on its way: as a strip of dots in an empty panel or a card header, and as a compact one with six dots in a field or a button.
+
 ## Best practices
 
-**Use it for a place you can't draw in advance.** A search, a report, a chart, a whole page.
-
-## Behavior
-
-- Two rows of round dots on a 6 px grid. Each dot is 3 px.
-- Every dot keeps its own rhythm. It lights up at once, holds about 190 ms, fades out over about 240 ms and rests about 370 ms. About 4 in 10 dots are lit at any moment.
-- There is no shared beat, so the strip shimmers instead of flashing. A dot that is off is not drawn at all.
-- Two widths, one engine: `compact` (3 × 2 dots) for small places, `strip` (32 × 2 dots) for containers.
-- The compact loader has its own rhythm, measured from the Paper sidebar: each dot cycles in 750–925 ms, stays lit about 220 ms and fades out over about 100 ms. With only six dots, all of them are sometimes dark at once, as in Paper.
-- The loader is an `<output>` element, so screen readers treat it as a status. Its label is read once.
-- With reduced motion the dots switch with no fade, at a third of the speed.
-
-## Installation
-
-<Install item="loader" dependencies={['cn']} />
-
-## Usage
-
-```tsx title="usage.tsx"
-import { Loader } from '@/components/ui/loader';
-
-<Loader label="Loading 142 bins" showLabel />;
-```
-
-## When to show it
-
-Wait 300 ms before showing a loader, so fast loads never flash. Once it is shown, keep it at least 500 ms. `useLoaderVisible` does both.
-
-```tsx title="loader-visible.tsx"
-const loaderVisible = useLoaderVisible(isLoading);
-
-if (loaderVisible) return <Loader label="Loading 142 bins" showLabel />;
-return bins === undefined ? <div className="h-60" /> : <Bins bins={bins} />;
-```
-
-The very first time there are no bins yet. In those 300 ms an empty box of the right height keeps the place.
-
-Press Fast request and Slow request in the example below. The fast one shows no loader. The slow one shows it for at least 500 ms.
-
-<Example name="loader-timing" />
+**Use it for a place you can't draw in advance.** That is a search, a report, a chart or a whole page. When you know the shape of what comes, or can count the work, [Loading](/docs/loading) has a better sign.
 
 ## Clear space
 
@@ -69,7 +32,7 @@ The strip needs air to read as working, not as noise. Like a logo's clear space,
   </Do>
 </DoDont>
 
-**Sit where the content will be.** Centered in an empty body, at the end of a header, in the value lane of a row. The layout keeps its lanes while the strip runs.
+**Sit where the content will be.** That is in the middle of an empty body, at the end of a header, or in the place of [a number on its way](/docs/scenes/paper-loader#a-number-on-its-way). The layout keeps its lines while the strip runs, so nothing moves when the content is there.
 
 <DoDont>
   <Dont caption="Stretched edge to edge and stuck to the top.">
@@ -79,6 +42,66 @@ The strip needs air to read as working, not as noise. Like a logo's clear space,
     <Demo name="loader-body-do" />
   </Do>
 </DoDont>
+
+## Behavior
+
+- Two rows of round dots on a 6 px grid. Each dot is 3 px.
+- Every dot keeps its own rhythm. It lights up at once, holds about 190 ms, fades out over about 240 ms and rests about 370 ms. About 4 in 10 dots are lit at any moment.
+- There is no shared beat, so the strip shimmers instead of flashing. A dot that is off is not drawn at all.
+- The compact loader has its own rhythm, measured from the Paper sidebar: each dot cycles in 750–925 ms, stays lit about 220 ms and fades out over about 100 ms. With only six dots, all of them are sometimes dark at once, as in Paper.
+- A screen reader treats it as a status, and reads its label once.
+- With reduced motion the dots switch with no fade, at a third of the speed.
+
+<Part title="For developers">
+  How to install the loader, when to show it, and every prop it takes.
+</Part>
+
+## Installation
+
+<Install item="loader" dependencies={['cn']} />
+
+## Usage
+
+Import the loader, and let the label say what is on its way.
+
+```tsx title="usage.tsx"
+import { Loader } from '@/components/ui/loader';
+
+<Loader label="Loading 142 bins" showLabel />;
+```
+
+### When to show it
+
+`useLoaderVisible` keeps the rule of [Loading](/docs/loading) for you. It waits 300 ms, so fast loads never flash. Once the loader shows, it stays for at least 500 ms.
+
+```tsx title="loader-visible.tsx"
+const loaderVisible = useLoaderVisible(isLoading);
+
+if (loaderVisible) return <Loader label="Loading 142 bins" showLabel />;
+return bins === undefined ? <div className="h-60" /> : <Bins bins={bins} />;
+```
+
+The very first time there are no bins yet. In those 300 ms an empty box of the right height keeps the place.
+
+Press both requests in the example. The fast one is done before a loader shows, and the slow one shows it.
+
+<Example name="loader-timing" />
+
+## Anatomy
+
+A loader renders one `<output>`, the element for a status, with the dots and a label. Each part has a `data-slot`, so you can style or test it without new class names.
+
+<Anatomy
+  root={{
+    tag: 'output',
+    slot: 'loader',
+    note: 'data-size="strip" or "compact"',
+    children: [
+      { tag: 'svg', note: 'the dots, hidden from screen readers' },
+      { tag: 'span', slot: 'loader-label', note: 'in view only with showLabel' },
+    ],
+  }}
+/>
 
 ## API reference
 
@@ -127,31 +150,38 @@ Color: the strip uses `--loader` (`cobalt-600`, 5.3:1 on white). The compact loa
 
 ## Examples
 
+### Sizes
+
+The full strip, a strip of 16 columns, and the compact loader.
+
+<Example name="loader-sizes" />
+
 ### Compact loader in a button
 
+The `loading` prop of a [button](/docs/button) brings it along.
+
 <Example name="loader-1" />
-
-### Compact loader in an input
-
-<Example name="loader-2" />
-
-### Card body
-
-<Example name="loader-3" />
-
-### Value slot, 16 columns
-
-<Example name="loader-4" />
-
-### Card header, refreshing in the background
-
-<Example name="loader-5" />
 
 ### Surfaces
 
 On a dark surface in the light theme, such as Navy, set `--loader` to `cobalt-400` (6.8:1 on Navy). The dark theme sets it for you.
 
 <Example name="loader-surfaces" />
+
+## Resources
+
+<Resources
+  groups={[
+    {
+      title: 'Related',
+      links: [
+        { label: 'Spinner', href: '/docs/spinner' },
+        { label: 'Skeleton', href: '/docs/skeleton' },
+        { label: 'Progress', href: '/docs/progress' },
+      ],
+    },
+  ]}
+/>
 
 ## Change log
 

@@ -3,56 +3,55 @@ title: Kbd
 description: A key shows people which key to press, alone or as part of a shortcut.
 ---
 
+import { Kbd, KbdGroup } from '../../registry/default/ui/kbd';
+
 <Example name="kbd-1" />
 
-People meet keys in menus, tooltips, search fields and help text, next to the action they trigger. A key looks like a small keycap, so people know at once that it means the keyboard. It comes in two parts.
-
-- **Key.** One key, such as K, ⌘ or Enter.
-- **Group.** Keys pressed together, side by side, such as ⌘ K.
+People meet keys in menus, tooltips, search fields and help text, next to the action they trigger. A key looks like a small keycap, so people know at once that it means the keyboard. It is small and muted on purpose. It is a hint for the people who want it, and it never pulls the eye away from the label next to it.
 
 ## Best practices
 
-**Show a shortcut next to the action it triggers.** In a menu item, a tooltip or at the end of a search field. People learn shortcuts by seeing them where they already act. A list of all shortcuts is an extra, never the only place.
+**Show a shortcut next to the action it triggers.** That can be in a menu item, in a tooltip or at the end of a search field. People learn shortcuts by seeing them where they already act. A list of all shortcuts is an extra, never the only place.
 
-**Never show a key the browser owns.** ⌘ P prints the page and ⌘ W closes the tab before the page hears them. A hint for one of them promises something that never happens.
+**Make a shortcut a bonus, never the only way.** Every action with a shortcut also needs a control that people can see and press. People on a phone or a tablet often have no keyboard at all.
 
-**Make a shortcut a bonus, never the only way.** Every action with a shortcut also needs a control people can see and press. People on a phone or a tablet often have no keyboard at all.
+**Never show a key the browser owns.** ⌘ W closes the tab and ⌘ T opens a new one before the page hears them. A hint for one of them promises something that never happens.
 
-**Use the keys printed on people's keyboards.** On a Mac that is ⌘, ⌥, ⇧ and ⌃. On Windows it is Ctrl, Alt and Shift. People find a key faster when it looks the same on screen and under their fingers.
+**Use the keys printed on people's keyboards.** On a Mac that is ⌘, ⌥, ⇧ and ⌃. On Windows it is Ctrl, Alt and Shift. Letters are capitals, and names stay as short as on the key, such as Esc. People find a key faster when it looks the same on screen and under their fingers.
 
-<Callout tone="developer">
-  `Kbd` shows exactly the text you pass it. It never swaps ⌘ for Ctrl, so check the platform and
-  pass the keys for it.
-</Callout>
+## Variants
 
-**Keep keys quiet.** A key is small and muted on purpose. It is a hint for the people who want it, and it should never pull the eye away from the label next to it.
+<Looks>
+  <Look name="One key" sample={<Kbd>K</Kbd>}>
+    A key that people press alone.
+  </Look>
+  <Look
+    name="Keys together"
+    sample={
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>K</Kbd>
+      </KbdGroup>
+    }
+  >
+    Keys that people press at the same time. Two keys side by side read as two things to press.
+  </Look>
+  <Look name="Two in one" sample={<Kbd>⌘K</Kbd>}>
+    The same shortcut in a tight spot, such as the end of a narrow search field.
+  </Look>
+</Looks>
+
+For keys that people press one after the other, put the word “then” between them, as in this [list of shortcuts](/docs/scenes/kbd#a-list-of-shortcuts).
 
 ## Content
-
-**Write a key as it is printed on the keycap.** K, Enter, Esc, Delete. Letters in capitals, names in the short form people see on the key.
-
-**Split a shortcut into keys when there is room.** ⌘ and K are two keys. As two keys in a group, they read as two things to press. In a tight spot, such as the end of a search field, one key reading ⌘K is enough.
 
 **Put the modifiers in the platform's order.** On a Mac: ⌃, ⌥, ⇧, ⌘, then the key. On Windows: Ctrl, Alt, Shift, then the key. People read the shortcut the same way they press it.
 
 **Show the character, not Shift and its key.** People know that a question mark needs Shift. ⌘ ? reads at a glance, while ⇧ ⌘ / makes them work out which key carries it.
 
-## Variants
-
-A key has no variant prop. Use a single key for one key, and a group for keys pressed together. The group only adds a 4 px gap between the keys.
-
 ## Behavior
 
-A key is a label that looks like a keycap. It never acts like one.
-
-**Never take a press.** A key ignores the pointer, and its text cannot be selected. A press on a key in a menu item lands on the menu item, as people expect.
-
-**Turn a single character into a square.** The minimum width equals the height, so K and ⌘ make square keys, and Delete grows to fit.
-
-<Callout tone="developer">
-  Screen readers say symbols such as ⌘ in different ways. When the shortcut matters, also put it on
-  the control itself with `aria-keyshortcuts`, such as `aria-keyshortcuts="Meta+K"`.
-</Callout>
+**A press goes through it.** A key looks like a keycap, but it is only a label. It ignores the pointer, and its text cannot be selected. A press on a key in a menu item lands on the menu item, as people expect.
 
 ### Specifications
 
@@ -84,6 +83,12 @@ A key is a label that looks like a keycap. It never acts like one.
 Import the key and put one key in each. Wrap keys that are pressed together in a group.
 
 <Snippet name="kbd-usage" title="search-hint.tsx" highlight={[6, 7, 8, 9]} />
+
+### What to look out for
+
+- **It shows the keys, and does not listen for them.** Your app does that. [Command](/docs/command#with-keyboard-shortcut) has the code for a shortcut.
+- **It shows exactly the text you pass.** `Kbd` never swaps ⌘ for Ctrl, so check the platform and pass the keys for it, [as here](/docs/scenes/kbd#mac-and-windows).
+- **A screen reader needs more than the symbol.** Each one says ⌘ in its own way. When the shortcut matters, also put it on the control itself with `aria-keyshortcuts`, such as `aria-keyshortcuts="Meta+K"`.
 
 ## Anatomy
 
