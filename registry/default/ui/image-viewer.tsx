@@ -158,34 +158,30 @@ const useFlight = (viewer: string, src: string) => {
     Object.entries(start).forEach(([name, value]) => picture.style.setProperty(name, value));
   }, [src, viewer]);
 
-  const pull = useCallback((by?: Point) => {
+  const pull = useCallback((by: Point) => {
     const { current: picture } = flightRef;
     const { current: ground } = groundRef;
-    const transition = by === undefined ? '' : 'none';
-    Object.assign(picture?.style ?? {}, {
-      transition,
-      translate: by === undefined ? '' : `${by.x}px ${by.y}px`,
-    });
-    Object.assign(ground?.style ?? {}, {
-      opacity: by === undefined ? '' : `${groundUnder(by)}`,
-      transition,
-    });
-    picture?.closest('[data-image-viewer]')?.toggleAttribute('data-pulled', by !== undefined);
+    Object.assign(picture?.style ?? {}, { transition: 'none', translate: `${by.x}px ${by.y}px` });
+    Object.assign(ground?.style ?? {}, { opacity: `${groundUnder(by)}`, transition: 'none' });
+    picture?.closest('[data-image-viewer]')?.toggleAttribute('data-pulled', true);
   }, []);
 
   const slide = useCallback((x: number) => {
     const { current: picture } = flightRef;
     Object.assign(picture?.style ?? {}, { transition: 'none', translate: `${x}px` });
-    picture?.closest('[data-image-viewer]')?.toggleAttribute('data-turning', true);
+    picture?.toggleAttribute('data-turning', true);
   }, []);
 
   const settle = useCallback(() => {
     const { current: picture } = flightRef;
+    const { current: ground } = groundRef;
+    Object.assign(ground?.style ?? {}, { opacity: '', transition: '' });
     if (picture === null) return;
     picture.getBoundingClientRect();
     Object.assign(picture.style, { transition: '', translate: '' });
+    picture.closest('[data-image-viewer]')?.removeAttribute('data-pulled');
     void Promise.all(picture.getAnimations().map(({ finished }) => finished)).then(
-      () => picture.closest('[data-image-viewer]')?.removeAttribute('data-turning'),
+      () => picture.removeAttribute('data-turning'),
       () => undefined
     );
   }, []);
@@ -499,7 +495,9 @@ const tremble = 4;
 const gap = 24;
 
 const slidByNow = (picture: HTMLElement | null) =>
-  picture?.closest('[data-turning]') ? Number.parseFloat(getComputedStyle(picture).translate) : 0;
+  picture?.hasAttribute('data-turning')
+    ? Number.parseFloat(getComputedStyle(picture).translate)
+    : 0;
 
 const useFingers = (shown: ShownContextValue) => {
   const { view: shownView, changeView, flightRef, pull, settle, slide, stageRef } = shown;
@@ -518,7 +516,7 @@ const useFingers = (shown: ShownContextValue) => {
     touch.current = isFirst
       ? { fingers, hadTwo: false, isPress: true, slidBy, start: { x, y }, startedAt: timeStamp }
       : { ...touch.current, fingers, goal: undefined, hadTwo: true, isPress: false };
-    if (!isFirst) return pull();
+    if (!isFirst) return settle();
     if (slidBy !== 0) slide(slidBy);
   };
 
@@ -568,14 +566,11 @@ const useFingers = (shown: ShownContextValue) => {
     const by = { x: clientX - start.x, y: clientY - start.y };
     const time = timeStamp - startedAt;
     const isDone = type === 'pointerup';
+    const way = isDone && goal === 'turn' ? wayOfSwipe({ x: by.x, y: 0 }, time) : undefined;
 
-    if (goal === 'turn') {
-      const way = isDone ? wayOfSwipe({ x: by.x, y: 0 }, time) : undefined;
-      if (way !== undefined) slideOver(way, slidBy + by.x);
-      return settle();
-    }
-    pull();
-    if (goal === 'pull' && isDone && isPulledAway(by, time)) close();
+    if (way !== undefined) slideOver(way, slidBy + by.x);
+    settle();
+    if (isDone && goal === 'pull' && isPulledAway(by, time)) close();
   };
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
