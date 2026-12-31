@@ -90,8 +90,6 @@ type Status = 'loading' | 'ready' | 'failed';
 type Change = (view: View, room: Room) => View;
 type Shown = {
   src: string;
-  status: Status;
-  tries: number;
   view: View;
   room?: Room;
   isGliding: boolean;
@@ -100,8 +98,6 @@ type Shown = {
 const freshly = (src: string): Shown => ({
   isGliding: false,
   src,
-  status: 'loading',
-  tries: 0,
   view: wholePicture,
 });
 
@@ -146,7 +142,14 @@ const startOfFlight = (picture: HTMLElement, trigger?: HTMLElement) => {
   };
 };
 
+const slidesIn = (stage: HTMLElement | null) => [
+  ...(stage?.querySelectorAll<HTMLElement>(
+    '[data-slot=image-viewer-picture], [data-slot=image-viewer-neighbor]'
+  ) ?? []),
+];
+
 const useFlight = (viewer: string, src: string) => {
+  const stageRef = useRef<HTMLDivElement>(null);
   const flightRef = useRef<HTMLDivElement>(null);
   const groundRef = useRef<HTMLDivElement>(null);
 
@@ -167,34 +170,44 @@ const useFlight = (viewer: string, src: string) => {
   }, []);
 
   const slide = useCallback((x: number) => {
-    const { current: picture } = flightRef;
-    Object.assign(picture?.style ?? {}, { transition: 'none', translate: `${x}px` });
-    picture?.toggleAttribute('data-turning', true);
+    const { current: stage } = stageRef;
+    stage?.toggleAttribute('data-turning', true);
+    slidesIn(stage).forEach(({ style }) =>
+      Object.assign(style, { transition: 'none', translate: `${x}px` })
+    );
   }, []);
 
   const settle = useCallback(() => {
-    const { current: picture } = flightRef;
+    const { current: stage } = stageRef;
     const { current: ground } = groundRef;
-    Object.assign(ground?.style ?? {}, { opacity: '', transition: '' });
-    if (picture === null) return;
-    picture.getBoundingClientRect();
-    Object.assign(picture.style, { transition: '', translate: '' });
-    picture.closest('[data-image-viewer]')?.removeAttribute('data-pulled');
-    void Promise.all(picture.getAnimations().map(({ finished }) => finished)).then(
-      () => picture.removeAttribute('data-turning'),
+    const slides = slidesIn(stage);
+    stage?.getBoundingClientRect();
+    [ground, ...slides].forEach((part) =>
+      Object.assign(part?.style ?? {}, { opacity: '', transition: '', translate: '' })
+    );
+    stage?.closest('[data-image-viewer]')?.removeAttribute('data-pulled');
+    const glides = slides.flatMap((element) => element.getAnimations());
+    void Promise.all(glides.map(({ finished }) => finished)).then(
+      () => stage?.removeAttribute('data-turning'),
       () => undefined
     );
   }, []);
 
-  return { findStart, flightRef, groundRef, pull, settle, slide };
+  return { findStart, flightRef, groundRef, pull, settle, slide, stageRef };
 };
 
 const useShown = (viewer: string, src: string) => {
   const [state, setState] = useState(() => freshly(src));
+  const [statuses, setStatuses] = useState<Record<string, Status>>({});
   const flight = useFlight(viewer, src);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const { stageRef } = flight;
   const pictureRef = useRef<HTMLImageElement>(null);
   const shown = state.src === src ? state : freshly(src);
+
+  const mark = useCallback(
+    (image: string, status: Status) => setStatuses((last) => ({ ...last, [image]: status })),
+    []
+  );
 
   const update = useCallback(
     (change: (shown: Shown) => Partial<Shown>) =>
@@ -216,12 +229,25 @@ const useShown = (viewer: string, src: string) => {
       };
       update(({ view }) => ({ isGliding, room, view: change(view, room) }));
     },
-    [update]
+    [stageRef, update]
   );
 
-  const startOver = useCallback(() => setState(freshly(src)), [src]);
+  const startOver = useCallback(() => {
+    setState(freshly(src));
+    setStatuses({});
+  }, [src]);
 
-  return { ...shown, ...flight, changeView, pictureRef, stageRef, startOver, update };
+  return {
+    ...shown,
+    ...flight,
+    changeView,
+    mark,
+    pictureRef,
+    startOver,
+    status: statuses[src] ?? 'loading',
+    statuses,
+    update,
+  };
 };
 
 type Source = { media?: string; srcSet?: string; type?: string };
@@ -494,10 +520,12 @@ const noTouch: Touch = {
 const tremble = 4;
 const gap = 24;
 
-const slidByNow = (picture: HTMLElement | null) =>
-  picture?.hasAttribute('data-turning')
-    ? Number.parseFloat(getComputedStyle(picture).translate)
-    : 0;
+const middleOf = (element: HTMLElement) => {
+  const { width, x } = element.getBoundingClientRect();
+  return x + width / 2;
+};
+const slidByNow = (stage: HTMLElement | null, picture: HTMLElement | null) =>
+  stage?.hasAttribute('data-turning') && picture ? middleOf(picture) - middleOf(stage) : 0;
 
 const useFingers = (shown: ShownContextValue) => {
   const { view: shownView, changeView, flightRef, pull, settle, slide, stageRef } = shown;
@@ -512,7 +540,7 @@ const useFingers = (shown: ShownContextValue) => {
     event.currentTarget.setPointerCapture(id);
     const fingers = [...touch.current.fingers, { id, x, y }].slice(-2);
     const isFirst = fingers.length === 1;
-    const slidBy = slidByNow(flightRef.current);
+    const slidBy = slidByNow(stageRef.current, flightRef.current);
     touch.current = isFirst
       ? { fingers, hadTwo: false, isPress: true, slidBy, start: { x, y }, startedAt: timeStamp }
       : { ...touch.current, fingers, goal: undefined, hadTwo: true, isPress: false };
@@ -784,40 +812,75 @@ const cut = cn(
 );
 
 const beside: Record<Way, string> = {
-  next: 'left-[calc(50%+100cqw+1.5rem)]',
-  previous: 'left-[calc(50%-100cqw-1.5rem)]',
+  next: 'hidden in-data-turning:block left-[calc(100cqw+1.5rem)]',
+  previous: 'hidden in-data-turning:block -left-[calc(100cqw+1.5rem)]',
 };
 
-const Neighbor = ({ way }: { way: Way }) => {
-  const { [way]: image } = useImageViewer();
-  if (image === undefined) return null;
+const Photo = ({ image, isOpen }: { image: ImageViewerImage; isOpen: boolean }) => {
+  const { preview } = useImages();
+  const { mark, pictureRef, statuses } = useShownImage();
+  const { alt, name, src, srcSet } = image;
+  const isReady = statuses[src] === 'ready';
+  const pressed = preview?.of === src ? preview : undefined;
 
   return (
-    <img
-      alt=""
-      className={cn(
-        'absolute top-1/2 hidden max-h-[100cqh] max-w-[100cqw] -translate-1/2 rounded-lg in-data-turning:block',
-        beside[way]
+    <>
+      {!isReady && pressed !== undefined && (
+        <img
+          alt=""
+          className={cn(onItsWay, cut)}
+          src={pressed.src}
+          style={{ aspectRatio: pressed.ratio, width: `min(100cqw, ${pressed.ratio} * 100cqh)` }}
+        />
       )}
-      draggable={false}
-      sizes={image.srcSet && '100vw'}
-      src={image.src}
-      srcSet={image.srcSet}
-    />
+      <picture className="contents">
+        {pressed?.sources.map((source) => (
+          <source
+            key={`${source.media} ${source.type} ${source.srcSet}`}
+            media={source.media}
+            sizes="100vw"
+            srcSet={source.srcSet}
+            type={source.type}
+          />
+        ))}
+        <img
+          alt={isOpen ? (alt ?? name) : ''}
+          className={cn(
+            onItsWay,
+            cut,
+            'max-h-[100cqh] max-w-[100cqw]',
+            !isReady && 'absolute inset-0 opacity-0'
+          )}
+          draggable={false}
+          onError={() => mark(src, 'failed')}
+          onLoad={() => mark(src, 'ready')}
+          ref={isOpen ? pictureRef : undefined}
+          sizes={srcSet && '100vw'}
+          src={src}
+          srcSet={srcSet}
+        />
+      </picture>
+    </>
   );
 };
+
+type SlideProps = React.ComponentProps<'div'> & { image: ImageViewerImage; isOpen?: boolean };
+
+const Slide = ({ image, isOpen = false, className, children, ...props }: SlideProps) => (
+  <div className={cn('relative col-start-1 row-start-1', onItsWay, flight, className)} {...props}>
+    <Photo image={image} isOpen={isOpen} />
+    {children}
+  </div>
+);
 
 export function ImageViewerPicture({
   className,
   children,
   ...props
 }: React.ComponentProps<'div'>): React.ReactElement {
-  const { preview, value, viewer } = useImages();
-  const { image } = useImageViewer();
-  const { findStart, flightRef, isGliding, pictureRef, src, status, tries, update, view } =
-    useShownImage();
-  const isLoading = status === 'loading';
-  const pressed = preview?.of === src ? preview : undefined;
+  const { value, viewer } = useImages();
+  const { image, next, previous } = useImageViewer();
+  const { findStart, flightRef, isGliding, status, view } = useShownImage();
 
   useLayoutEffect(() => {
     const small = imageIn(triggerOf(viewer, value));
@@ -830,72 +893,44 @@ export function ImageViewerPicture({
     };
   }, [findStart, value, viewer]);
 
-  useLayoutEffect(() => {
-    const { current: picture } = pictureRef;
-    if (picture?.complete && picture.naturalWidth > 0) update(() => ({ status: 'ready' }));
-  }, [pictureRef, update]);
+  if (image === undefined) return <ImageViewerProblem />;
 
-  if (image === undefined || status === 'failed') return <ImageViewerProblem />;
+  const neighbor = (way: Way, one?: ImageViewerImage) =>
+    one && (
+      <Slide
+        className={cn(beside[way], className)}
+        data-slot="image-viewer-neighbor"
+        image={one}
+        key={one.src}
+      />
+    );
 
   return (
     <>
-      <div
-        className={cn(
-          'relative col-start-1 row-start-1',
-          onItsWay,
-          flight,
-          isGliding && 'transition-transform duration-200 motion-reduce:transition-none',
-          className
-        )}
-        data-slot="image-viewer-picture"
-        key={src}
-        ref={flightRef}
-        style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
-        {...props}
-      >
-        {isLoading && pressed !== undefined && (
-          <img
-            alt=""
-            className={cn(onItsWay, cut)}
-            src={pressed.src}
-            style={{ aspectRatio: pressed.ratio, width: `min(100cqw, ${pressed.ratio} * 100cqh)` }}
-          />
-        )}
-        <picture className="contents">
-          {pressed?.sources.map(({ media, srcSet, type }) => (
-            <source
-              key={`${media} ${type} ${srcSet}`}
-              media={media}
-              sizes="100vw"
-              srcSet={srcSet}
-              type={type}
-            />
-          ))}
-          <img
-            alt={image.alt ?? image.name}
-            className={cn(
-              onItsWay,
-              cut,
-              'max-h-[100cqh] max-w-[100cqw]',
-              isLoading && 'absolute inset-0 opacity-0'
-            )}
-            draggable={false}
-            key={`${src} ${tries}`}
-            onError={() => update(() => ({ status: 'failed' }))}
-            onLoad={() => update(() => ({ status: 'ready' }))}
-            ref={pictureRef}
-            sizes={image.srcSet && '100vw'}
-            src={image.src}
-            srcSet={image.srcSet}
-          />
-        </picture>
-        {status === 'ready' && children !== undefined && (
-          <ImageViewerExtra className="absolute inset-0">{children}</ImageViewerExtra>
-        )}
-        <Neighbor way="previous" />
-        <Neighbor way="next" />
-      </div>
-      {isLoading && <Waiting />}
+      {neighbor('previous', previous)}
+      {status === 'failed' ? (
+        <ImageViewerProblem key={image.src} />
+      ) : (
+        <Slide
+          className={cn(
+            isGliding && 'transition-transform duration-200 motion-reduce:transition-none',
+            className
+          )}
+          data-slot="image-viewer-picture"
+          image={image}
+          isOpen
+          key={image.src}
+          ref={flightRef}
+          style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
+          {...props}
+        >
+          {status === 'ready' && children !== undefined && (
+            <ImageViewerExtra className="absolute inset-0">{children}</ImageViewerExtra>
+          )}
+        </Slide>
+      )}
+      {neighbor('next', next)}
+      {status === 'loading' && <Waiting />}
     </>
   );
 }
@@ -964,12 +999,13 @@ export function ImageViewerMessage({
 function ImageViewerProblem() {
   const { words } = useImages();
   const { image } = useImageViewer();
-  const { update } = useShownImage();
+  const { mark, src } = useShownImage();
   const format = formatNobodyShows(image?.name ?? '');
 
   if (format !== undefined)
     return (
       <ImageViewerMessage
+        className="col-start-1 row-start-1"
         description={words.downloadToOpen}
         icon={<ImageOffIcon aria-hidden="true" />}
         role="alert"
@@ -979,15 +1015,13 @@ function ImageViewerProblem() {
 
   return (
     <ImageViewerMessage
+      className="col-start-1 row-start-1"
       description={words.checkConnection}
       icon={<CircleAlertIcon aria-hidden="true" />}
       role="alert"
       title={words.notLoaded}
     >
-      <Button
-        onClick={() => update(({ tries }) => ({ status: 'loading', tries: tries + 1 }))}
-        variant="outline"
-      >
+      <Button onClick={() => mark(src, 'loading')} variant="outline">
         {words.tryAgain}
       </Button>
     </ImageViewerMessage>

@@ -49,28 +49,24 @@ const useRoom = () => {
 
 const useGlide = (isReady: boolean, setWidth: (width: number) => void) => {
   const window = useRef<HTMLDivElement>(null);
-  const stop = useRef<() => void>(undefined);
   const isCalm = useReducedMotion() === true;
 
   useEffect(() => {
     if (window.current === null || isCalm || !isReady) return undefined;
+    const width = motionValue(resting);
+    width.on('change', setWidth);
     const forget = whenNear(
       window.current,
-      () => {
-        const width = motionValue(resting);
-        width.on('change', setWidth);
-        const run = animate(width, glideWidths, glide);
-        stop.current = () => run.stop();
-      },
+      () => void animate(width, glideWidths, glide),
       '-10% 0px'
     );
     return () => {
       forget();
-      stop.current?.();
+      width.destroy();
     };
   }, [isCalm, isReady, setWidth]);
 
-  return { stop: () => stop.current?.(), window };
+  return window;
 };
 
 const lookAt = (scale: number) => `
@@ -179,12 +175,13 @@ export const ResizedWindow = ({ name }: { name: string }) => {
   const [width, setWidth] = useState(resting);
   const { measure, room } = useRoom();
   const [isLoaded, setLoaded] = useState(false);
-  const { stop, window } = useGlide(isLoaded, setWidth);
+  const [isTaken, setTaken] = useState(false);
+  const window = useGlide(isLoaded && !isTaken, setWidth);
   const scale = room / widest;
   const shown = Math.round(width);
 
   const handleMove = (next: number) => {
-    stop();
+    setTaken(true);
     setWidth(within(next));
   };
 

@@ -92,10 +92,16 @@ const windows = {
         .then(() => shows(words('Disk 7, amber light.jpg'))),
     'the arrow key turns to the next one': () =>
       keys('ArrowRight').then(() => shows(words('Serial number.jpg'))),
-    'a finger to the right brings the one before, and it comes along': () =>
-      swipe(page.locator('[data-slot=image-viewer-stage]'), 200, () =>
-        shows(page.locator('[data-slot=image-viewer-picture] > img').nth(0))
-      ).then(() => shows(words('Disk 7, amber light.jpg'))),
+    'a finger to the right brings the one before, and the same photo stays': () => {
+      const neighbor = page.locator('[data-slot=image-viewer-neighbor] img').first();
+      return swipe(page.locator('[data-slot=image-viewer-stage]'), 200, () =>
+        shows(neighbor).then(() =>
+          neighbor.evaluate((photo) => photo.setAttribute('data-came', ''))
+        )
+      )
+        .then(() => shows(words('Disk 7, amber light.jpg')))
+        .then(() => shows(page.locator('[data-slot=image-viewer-picture] [data-came]')));
+    },
     'a finger to the left turns on': () =>
       swipe(page.locator('[data-slot=image-viewer-stage]'), -200).then(() =>
         shows(words('Serial number.jpg'))
