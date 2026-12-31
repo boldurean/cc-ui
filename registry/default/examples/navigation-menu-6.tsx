@@ -135,7 +135,7 @@ const PhoneMenu = () => {
       >
         <MenuIcon aria-hidden="true" />
       </DrawerTrigger>
-      <DrawerPopup showBar>
+      <DrawerPopup showBar showCloseButton>
         <DrawerHeader>
           <DrawerTitle>Shop</DrawerTitle>
         </DrawerHeader>

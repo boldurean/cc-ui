@@ -46,9 +46,9 @@ const StockForm = ({ part: { short, stock }, draft, onDraftChange, onSave }: Sto
       <PopoverTitle className="font-medium text-sm leading-5">{short} on the shelf</PopoverTitle>
       <NumberField max={999} min={0} onValueChange={onDraftChange} value={draft}>
         <NumberFieldGroup>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label="One less" />
           <NumberFieldInput aria-label={`${short} on the shelf`} />
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label="One more" />
         </NumberFieldGroup>
       </NumberField>
       <div className="flex items-center gap-1">

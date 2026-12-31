@@ -5,35 +5,25 @@ description: A time field takes a time of the day, typed in any way or picked fr
 
 <Example name="time-field-1" />
 
-People meet it where they plan something: a visit, a delivery, a restart in the night. Most of them know the time already, so they type it. A time field is made of three parts.
-
-- **Field.** Takes 9, 930, 9.30 or 2 pm, and turns it into 09:30 when people leave it.
-- **List.** Opens under the field, with a time every 15 minutes. It starts at the time people type.
-- **Clock.** Opens the whole list, for people who would rather pick.
+People meet time fields where they plan something: a visit, a delivery, a restart in the night. Most of them know the time already, so they type it in their own way, such as 9, 930, 9.30 or 2 pm. The field writes it out when they leave it. For everybody else the clock opens a list, with a time every 15 minutes.
 
 ## Best practices
 
 **Use it for a time of the day.** For how long something takes, use a [number field](/docs/number-field) with its unit. For a few fixed times, such as morning and afternoon, a [segmented control](/docs/segmented-control) is quicker.
 
-**Say what the time is for.** Start, Collect at, Send at. A label that says Time leaves the question open.
+**Say what the time is for.** Write Start, Collect at or Send at above the field. A label that says Time leaves the question open.
 
-**Show how long it takes.** When there is a start and an end, write the length next to each time in the list. People plan in hours, not in clock times.
+**Pick the steps from the work.** Take 15 minutes for visits, 5 for hours on a ticket and 60 for a night shift. The steps only fill the list, so people can still type any minute.
 
-<Example name="time-field-2" />
+**Let the end follow the start.** When people move the start of a visit, move the end with it, so the visit keeps its length. Write that length next to each time in the list of the end, [as here](#start-and-end). People plan in hours, not in clock times.
 
-**Keep times that do not fit in view.** Gray, with a word at the end, such as Closed or Busy. A time that is simply missing makes people search for it.
+**Keep times that do not fit in view.** Show them gray, with a word at the end, such as [Closed](#times-that-do-not-fit) or Busy. A time that is missing from the list makes people search for it.
 
-<Example name="time-field-3" />
-
-**Pick the steps from the work.** 15 minutes for visits, 5 for hours on a ticket, 60 for a night shift. People can still type any minute.
-
-**Let the end follow the start.** When people move the start of a visit, move the end with it, so the visit keeps its length.
-
-**Offer a way out of a wrong time.** Next to The warehouse closes at 18:00 belongs a button that says Take 18:00.
+**Offer a way out of a wrong time.** People can still type one, and then the field says why it does not fit: The warehouse closes at 18:00. Next to that belongs a button that says Take 18:00, [as in this scene](/docs/scenes/time-field#too-late-for-the-warehouse).
 
 ## Content
 
-**Write times as 09:30, or as 9:30 AM where people count to 12.** The field does it by the language of the browser. In your own sentences, use the same form.
+**Write times as 09:30, or as 9:30 AM where people count to 12.** The field does it by the language of the browser, [as here](#in-three-countries). In your own sentences, use the same form.
 
 **Name the day when it is not today.** 02:00 can be tonight or tomorrow night. A line under the field says it: In the night to Wednesday, 16 December.
 
@@ -41,19 +31,13 @@ People meet it where they plan something: a visit, a delivery, a restart in the 
 
 **It never guesses the half of the day.** 2 is 02:00. For the afternoon people type 14 or 2 pm. A wrong guess would be seen too late.
 
-**Enter takes the first time.** While people type, the time they mean stands at the top of the list and is marked, also when it lies between two steps, such as 09:37.
-
-**The list opens at the time in the field.** Not at midnight, so the times around it are one key away.
+**The list follows what people type.** It opens at the time in the field and not at midnight, so the times around it are one key away. While people type, the time they mean stands at the top, even when it lies between two steps, such as 09:37. Enter takes it.
 
 **Wrong words stay in the field.** People see what they typed, and why it is no time. The message goes as soon as they type again.
 
-**A wrong time is never sent.** The field holds no time until it is right, and the form waits.
-
-**A phone shows the number keys.** 930 is enough, no sign is needed. Where people count to 12, it shows the letters too, for AM and PM.
-
-<Example name="time-field-4" />
-
 ### Keyboard
+
+A phone shows the number keys, because 930 is enough and no colon is needed. Where people count to 12, it shows the letters too, for AM and PM.
 
 <FactsTable
   columns={['Key', 'What it does']}
@@ -94,6 +78,11 @@ The value is always a word such as `09:30`, or `null` when the field is empty or
 `lib/time.ts` comes with it. `addMinutes`, `minutesBetween` and `lengthText` do the counting, also over midnight.
 
 <Snippet name="time-field-length" title="end-field.tsx" highlight={[9, 10]} />
+
+### What to look out for
+
+- **A wrong time is never sent.** The field hands over `null` until it holds a time that fits, and the form waits. An empty field gives `null` too, and [Forms](/docs/forms#what-each-control-takes) has the words for both.
+- **`min` and `max` take times out of the list.** To keep them in view, use `problemWith`, which turns the row gray and says what is wrong. `noteFor` writes the word at the end.
 
 ## Anatomy
 
@@ -191,6 +180,32 @@ It takes every prop of an `<input>` too, such as `aria-label` or `placeholder`.
   rows={[{ name: 'data-invalid', description: 'On the root, while something is wrong.' }]}
 />
 
+## Examples
+
+### Start and end
+
+Move the start, and the end moves along. The list of the end says how long the visit would be.
+
+<Example name="time-field-2" />
+
+### Times that do not fit
+
+The warehouse closes at 18:00. Later times stay in the list, and typing one brings the reason.
+
+<Example name="time-field-3" />
+
+### In three countries
+
+The same time in Ireland, in the United States and in Denmark. Without a `locale` the field takes the language of the browser.
+
+<Example name="time-field-4" />
+
+### Sizes
+
+`showTrigger={false}` takes the clock away. That suits a tight row, such as a list of backups with a time in each one. The list still opens when people type.
+
+<Example name="time-field-sizes" />
+
 ## Resources
 
 <Resources
@@ -214,8 +229,7 @@ It takes every prop of an `<input>` too, such as `aria-label` or `placeholder`.
   rows={[
     {
       name: '28 December 2026',
-      description:
-        'New. Takes a time that people type in their own way or pick from a list, with 16 scenes from real work.',
+      description: 'New. Takes a time that people type in their own way or pick from a list.',
       pr: 93,
       notify: true,
     },

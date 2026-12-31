@@ -46,9 +46,9 @@ export function Card16() {
       <CardFooter>
         <NumberField className="w-28" defaultValue={2} max={8} min={1}>
           <NumberFieldGroup>
-            <NumberFieldDecrement />
+            <NumberFieldDecrement aria-label="One server less" />
             <NumberFieldInput aria-label="How many" className="px-0" />
-            <NumberFieldIncrement />
+            <NumberFieldIncrement aria-label="One server more" />
           </NumberFieldGroup>
         </NumberField>
         <Button className="flex-1">Add to order</Button>

@@ -11,17 +11,12 @@ import {
   NumberFieldGroup,
   NumberFieldIncrement,
   NumberFieldInput,
+  NumberFieldScrubArea,
 } from '../../registry/default/ui/number-field';
 
 <Example name="number-field-1" />
 
-People meet number fields where they set an amount: how many parts, how many seats, how many days. Every number field is made of three parts.
-
-- **Input.** The number itself, in the middle. People can type it.
-- **Decrement.** The minus button on the left. Each press takes one step off.
-- **Increment.** The plus button on the right. Each press adds one step.
-
-A label above can also work as a scrub area: people drag it sideways to change the value. Every number field comes in three sizes, 28, 32 and 36 px tall.
+People meet number fields where they set an amount: how many parts, how many seats, how many days. They type the number, or nudge it up and down with the minus and the plus beside it.
 
 ## Best practices
 
@@ -48,54 +43,75 @@ A label above can also work as a scrub area: people drag it sideways to change t
   </Do>
 </DoDont>
 
-**Set the limits the value really has.** With `min` and `max`, the buttons stop at the edge and a typed value is pulled back inside when people leave the field. People never have to learn the range from an error.
-
-<Callout tone="developer">
-  `min` also picks the keyboard on iPhones. Their number pad has no minus key, so without a `min` of
-  0 or more the field asks for the full keyboard. Give every count a `min`, such as `min={0}`.
-</Callout>
+**Set the limits the value really has.** With 12 laptops in stock, the plus turns off at 12, and the minus turns off at 1. People see that there is no further step, and they never have to learn the range from an error.
 
 **Pick a step that matches the value.** Parts go up by 1, a budget by 100, a weight by 0.1. One press should make one change people would want.
 
-**Show the unit.** Let `format` write it into the value, such as €12.00 or 12 kg, so the unit sits where people look. A bare 12 makes people guess.
+**Show the unit.** Write it into the value, such as €12.00 or 12 kg, so it sits where people look. A bare 12 makes them guess what is counted. This works for every amount people type. An addon beside the field, as in an [input group](/docs/input-group), is for text.
 
-<Callout tone="developer">
-  For a label people can drag, use `NumberFieldScrubArea`. It renders the label for you and links it
-  to the input. For a plain label, pass the same `id` to `NumberField` and to the label's `htmlFor`.
-</Callout>
-
-## Content
-
-**Name the buttons after the value.** A screen reader on a phone reads the buttons on their own, as Increase and Decrease. In a form with Quantity, Seats and Days, people can't tell which value a button changes. Say it in the name, such as Increase quantity.
-
-<Callout tone="developer">
-  Pass `aria-label` to `NumberFieldIncrement` and `NumberFieldDecrement`. Their own names are
-  Increase and Decrease, in English, whatever the language of the page.
-</Callout>
-
-**Start at a value that makes sense.** 1 for a quantity people order, 0 only when nothing is a valid answer. A good default saves a press.
+**Start at a value that makes sense.** A quantity people order starts at 1. Start at 0 only when people may want none. A good default saves most people a press.
 
 ## Variants
 
-The parts stay the same. The root changes the size, and the label can turn into a scrub area.
-
-- **Buttons on both sides.** The default. Minus on the left, plus on the right, the number in the middle.
-- **With a scrub label.** `NumberFieldScrubArea` turns the label into a handle. People drag it left or right to change the value, which is quick for big jumps.
-- **Formatted.** `format` takes `Intl.NumberFormatOptions` for currency, units or percent.
+<Looks>
+  <Look
+    name="Default"
+    sample={
+      <NumberField className="w-42" defaultValue={4}>
+        <NumberFieldGroup>
+          <NumberFieldDecrement />
+          <NumberFieldInput aria-label="Quantity" />
+          <NumberFieldIncrement />
+        </NumberFieldGroup>
+      </NumberField>
+    }
+  >
+    Minus on the left, plus on the right, and the number in the middle. It suits most amounts.
+  </Look>
+  <Look
+    name="With a unit"
+    sample={
+      <NumberField
+        className="w-42"
+        defaultValue={12}
+        format={{ style: 'unit', unit: 'kilogram' }}
+        locale="en"
+      >
+        <NumberFieldGroup>
+          <NumberFieldDecrement />
+          <NumberFieldInput aria-label="Weight" />
+          <NumberFieldIncrement />
+        </NumberFieldGroup>
+      </NumberField>
+    }
+  >
+    The field writes the currency, the unit or the percent sign. People still type only the number.
+  </Look>
+  <Look
+    name="Scrub label"
+    sample={
+      <NumberField className="w-42" defaultValue={30}>
+        <NumberFieldScrubArea label="Days" />
+        <NumberFieldGroup>
+          <NumberFieldDecrement />
+          <NumberFieldInput />
+          <NumberFieldIncrement />
+        </NumberFieldGroup>
+      </NumberField>
+    }
+  >
+    The label is a handle too. People drag it left or right and the number runs along, which is
+    quick for big jumps. The pointer turns into a two-way arrow there, so they notice it.
+  </Look>
+</Looks>
 
 ## Behavior
 
-A number field should feel like a dial with a keypad. Every way in lands on a valid number.
+**Hold a button to keep counting.** One press changes the value by one step. Held down, the button counts on until people let go.
 
-**Count with the arrow keys.** Up and Down change the value by one step. Shift moves by `largeStep`, 10 by default. Alt moves by `smallStep`, 0.1 by default. Home and End jump to `min` and `max` when they are set.
+**Let people type freely.** The field takes any number on the way, even one out of range, because a 25 starts as a 2. When people leave the field, the number is rounded to its format and pulled inside the limits. With 12 in stock, a 20 becomes 12.
 
-**Hold a button to keep counting.** A press changes the value once. Held down, the button repeats until people let go.
-
-**Commit when people leave.** People can type freely, even a value out of range. When the input loses focus, the value is parsed, rounded to the format and pulled inside `min` and `max`. `onValueCommitted` fires then, once.
-
-**Stop at the limits.** At `max` the plus button turns off, and at `min` the minus button does. People see that there is no further step.
-
-**Drag the label to scrub.** On a scrub area the pointer turns into a two-way arrow. Dragging changes the value by one step for every 2 px moved.
+**Count with the arrow keys.** Up and Down change the value by one step. With Shift they move by 10, and with Alt by 0.1. Home and End jump to the lowest and the highest number, when the field has one.
 
 ### Specifications
 
@@ -143,6 +159,14 @@ Put the input between the two buttons inside the group. Pass the same `id` to th
   title="part-quantity.tsx"
   highlight={[16, 17, 18, 19, 20, 21, 22, 23]}
 />
+
+### What to look out for
+
+- **Give every count a `min`.** The number pad of an iPhone has no minus key, so without a `min` of 0 or more the field asks for the full keyboard.
+- **Name the two buttons.** A screen reader on a phone reads them on their own, as Increase and Decrease, in English, whatever the language of the page. In a form with Quantity, Seats and Days nobody can tell which value they change. Pass an `aria-label`, such as Increase quantity.
+- **Save in `onValueCommitted`.** It fires once, when a change is final: people left the field, or let go of a button or the label. `onValueChange` fires on every step on the way.
+- **Shift and Alt don't follow the `step`.** They move by `largeStep` and `smallStep`, which stay 10 and 0.1 until you set them. With a step of 100, a plain press moves further than one with Shift.
+- **A scrub area brings its own label.** `NumberFieldScrubArea` renders it and links it to the input, so leave out the `Label`.
 
 ## Anatomy
 
@@ -383,21 +407,19 @@ These sit on the root and on every part inside. The state attributes come from B
 
 For a label that screen readers announce and a message when the value is wrong, wrap the number field in a `Field`. The [Field page](/docs/field#number-field) shows how.
 
-### Small size
+### Sizes
 
-<Example name="number-field-2" />
+<Example name="number-field-sizes" />
 
-### Large size
+### Disabled and read only
 
-<Example name="number-field-3" />
+<Example name="number-field-states" />
 
-### Disabled
+### Limits, steps and units
 
-<Example name="number-field-4" />
+The seats stop at 10. Cables go up by 10, the weight by 0.1. `format` writes the euro and the kilogram.
 
-### Read only
-
-<Example name="number-field-23" />
+<Example name="number-field-amounts" />
 
 ### With external label
 
@@ -408,22 +430,6 @@ For a label that screen readers announce and a message when the value is wrong, 
 Drag the label left or right.
 
 <Example name="number-field-6" />
-
-### With range
-
-The value stays between 0 and 10.
-
-<Example name="number-field-7" />
-
-### With formatted value
-
-<Example name="number-field-8" />
-
-### With step
-
-Cables go up by 10, the weight by 0.1.
-
-<Example name="number-field-9" />
 
 ## Resources
 
@@ -464,14 +470,8 @@ Cables go up by 10, the weight by 0.1.
       notify: true,
     },
     {
-      name: '16 December 2026',
-      description: 'Six new scenes. They are sorted by task now.',
-      pr: 54,
-    },
-    {
       name: '15 December 2026',
-      description:
-        'Seven scenes from real work, built only from our own components. Minus and plus fade at the smallest and the largest number.',
+      description: 'Minus and plus fade at the smallest and the largest number.',
       pr: 43,
     },
     {

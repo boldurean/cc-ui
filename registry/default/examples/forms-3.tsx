@@ -83,9 +83,9 @@ export const Forms3 = () => {
                 value={field.state.value}
               >
                 <NumberFieldGroup>
-                  <NumberFieldDecrement />
+                  <NumberFieldDecrement aria-label="Ten less" />
                   <NumberFieldInput />
-                  <NumberFieldIncrement />
+                  <NumberFieldIncrement aria-label="Ten more" />
                 </NumberFieldGroup>
               </NumberField>
               <FieldError errors={errorsOf(field)} />

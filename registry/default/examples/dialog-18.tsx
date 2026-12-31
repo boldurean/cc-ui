@@ -40,9 +40,9 @@ const Share = ({ site, value, onValueChange }: ShareProps) => (
       value={value}
     >
       <NumberFieldGroup>
-        <NumberFieldDecrement />
+        <NumberFieldDecrement aria-label={`${site}, one less`} />
         <NumberFieldInput />
-        <NumberFieldIncrement />
+        <NumberFieldIncrement aria-label={`${site}, one more`} />
       </NumberFieldGroup>
     </NumberField>
   </Field>

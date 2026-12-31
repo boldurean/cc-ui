@@ -40,7 +40,8 @@ People meet badges next to a title, in a table cell, on a tab or in a list row. 
     The loudest. News people should notice, or a count of what waits for them.
   </Look>
   <Look name="Secondary" sample={<Badge variant="secondary">Draft</Badge>}>
-    A state that stays in the background, or a count that only informs.
+    A state that stays in the background, such as a draft, or something put on hold or blocked. Also
+    a count that only informs.
   </Look>
   <Look name="Outline" sample={<Badge variant="outline">Network</Badge>}>
     Tags and categories, where many badges sit side by side.
@@ -240,27 +241,11 @@ Pass a link or a button to `render`, for a tag that opens a filtered list. The b
   columns={['Date', 'Changes']}
   rows={[
     {
-      name: '31 December 2026',
-      description:
-        'A shorter guide, with a sample next to every variant. One example shows all of them.',
-      pr: 110,
-    },
-    {
       name: '28 December 2026',
       description:
         'Azure, citron, cobalt, ember, iris and jade have their color in your app too. They were colored only on this site. Add the badge again to get them.',
       pr: 97,
       notify: true,
-    },
-    {
-      name: '16 December 2026',
-      description: 'Six new scenes. They are sorted by task now.',
-      pr: 54,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Eight scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '15 December 2026',
@@ -271,8 +256,7 @@ Pass a link or a button to `render`, for a tag that opens a filtered list. The b
     },
     {
       name: '10 December 2026',
-      description:
-        'First release, with eight variants and three sizes. The link example uses a plain link instead of next/link.',
+      description: 'First release, with eight variants and three sizes.',
     },
   ]}
 />

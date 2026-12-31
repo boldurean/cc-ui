@@ -40,9 +40,9 @@ CC UI is calm on purpose. Surfaces and text are gray, one blue fills the main bu
 
 **Never say it with color alone.** Some people can't tell red from green, and a screen reader hears no color at all. A red field has an error in words, a green badge has a word in it.
 
-**Keep red for loss.** Danger red marks a delete and an error, nothing else. A red that also means "new" or "brand" teaches people to ignore it.
+**Keep red for loss.** Danger red marks an error, and an action after which something is gone: a deleted order, discarded changes, a rack without power. A restart takes nothing away, so it is not red. A red that also means "new" or "brand" teaches people to ignore it.
 
-**Ask for a role, never a shade.** A role turns dark in dark mode and changes with a theme. A hex value or a palette step in a part stays wrong in both. The initials of a person are the one exception. Azure, citron, ember, iris and jade tell people apart there, with a class for light and one for dark, such as `bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300`.
+**Ask for a role, never a shade.** A role turns dark in dark mode and changes with a theme. A hex value or a palette step in a part stays wrong in both. The initials of a person are the one exception. Cobalt, azure, iris, jade, ember and citron tell people apart there, with a class for light and one for dark, such as `bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300`.
 
 ## Roles
 
@@ -55,6 +55,8 @@ Each role in light, then dark.
     { role: 'muted-foreground', kind: 'text' },
     { role: 'card', kind: 'fill' },
     { role: 'popover', kind: 'fill' },
+    { role: 'secondary', kind: 'fill' },
+    { role: 'accent', kind: 'fill' },
     { role: 'border', kind: 'edge' },
     { role: 'input', kind: 'edge' },
     { role: 'primary', kind: 'fill' },
@@ -62,6 +64,7 @@ Each role in light, then dark.
     { role: 'destructive', kind: 'tone' },
     { role: 'success', kind: 'tone' },
     { role: 'warning', kind: 'tone' },
+    { role: 'info', kind: 'tone' },
   ]}
 />
 
@@ -104,8 +107,17 @@ Each role in light, then dark.
     },
     {
       name: 'success, warning, info',
+      description: 'Status tones for badges and alerts: green, amber and blue at step 500.',
+    },
+    {
+      name: 'destructive-foreground, success-foreground, warning-foreground, info-foreground',
       description:
-        'Status tones for badges and alerts: green, amber and blue at step 500, their text at 700, 400 in dark.',
+        'Words in one of these tones, on the page or on its light fill. Step 700. In dark, 300 for danger and 400 for the others.',
+    },
+    {
+      name: 'secondary, muted, accent',
+      description:
+        'The same light gray for three jobs: a quiet button, a flat plate such as a read-only field, and the row under the pointer. gray-950 at 4%, white at 4% in dark.',
     },
   ]}
 />
@@ -156,12 +168,6 @@ Success, Warning and Info come from Tailwind, as emerald, amber and blue. The br
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
-    {
-      name: '30 December 2026',
-      description:
-        'Every color of the theme now has its job on this page, also Jade, Iris, Ember and Citron.',
-      pr: 108,
-    },
     {
       name: '15 December 2026',
       description:

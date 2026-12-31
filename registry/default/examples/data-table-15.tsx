@@ -6,12 +6,18 @@ import { columnsFor, useDataTable } from '@/registry/default/lib/data-table';
 import { Badge } from '@/registry/default/ui/badge';
 import { Button } from '@/registry/default/ui/button';
 import {
+  ContextMenu,
+  ContextMenuItem,
+  ContextMenuPopup,
+  ContextMenuTrigger,
+} from '@/registry/default/ui/context-menu';
+import {
   DataTable,
   DataTableRows,
   DataTableTitle,
   DataTableTools,
 } from '@/registry/default/ui/data-table';
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
+import { Menu, MenuPopup, MenuTrigger } from '@/registry/default/ui/menu';
 
 const firstLaptops = [
   { code: 'LT-140', state: 'In use' },
@@ -38,19 +44,24 @@ const moves: Record<string, { name: string; state: string }[]> = {
 
 type MovesProps = { laptop: Laptop; onMove: (state: string) => void };
 
-const Moves = ({ laptop: { code, state }, onMove }: MovesProps) => (
+const Moves = ({ laptop: { state }, onMove }: MovesProps) =>
+  moves[state]?.map((move) => (
+    <ContextMenuItem key={move.name} onClick={() => onMove(move.state)}>
+      {move.name}
+    </ContextMenuItem>
+  ));
+
+const MovesButton = (props: MovesProps) => (
   <Menu>
     <MenuTrigger
-      render={<Button aria-label={`Actions for ${code}`} size="icon-sm" variant="ghost" />}
+      render={
+        <Button aria-label={`Actions for ${props.laptop.code}`} size="icon-sm" variant="ghost" />
+      }
     >
       <EllipsisIcon aria-hidden="true" />
     </MenuTrigger>
     <MenuPopup align="end">
-      {moves[state]?.map((move) => (
-        <MenuItem key={move.name} onClick={() => onMove(move.state)}>
-          {move.name}
-        </MenuItem>
-      ))}
+      <Moves {...props} />
     </MenuPopup>
   </Menu>
 );
@@ -71,20 +82,18 @@ const columnsWith = (onMove: (code: string, state: string) => void) =>
       header: () => <span className="sr-only">Actions</span>,
       meta: { className: 'w-px text-end' },
       cell: ({ row: { original } }) => (
-        <Moves laptop={original} onMove={(state) => onMove(original.code, state)} />
+        <MovesButton laptop={original} onMove={(state) => onMove(original.code, state)} />
       ),
     }),
   ]);
 
 export function DataTable15() {
   const [laptops, setLaptops] = useState(firstLaptops);
-  const [columns] = useState(() =>
-    columnsWith((code, state) =>
-      setLaptops((current) =>
-        current.map((laptop) => (laptop.code === code ? { ...laptop, state } : laptop))
-      )
-    )
-  );
+  const move = (code: string, state: string) =>
+    setLaptops((current) =>
+      current.map((laptop) => (laptop.code === code ? { ...laptop, state } : laptop))
+    );
+  const [columns] = useState(() => columnsWith(move));
   const table = useDataTable({ data: laptops, columns, getRowId: ({ code }) => code });
 
   return (
@@ -92,7 +101,17 @@ export function DataTable15() {
       <DataTableTools>
         <DataTableTitle>Laptops in Cork</DataTableTitle>
       </DataTableTools>
-      <DataTableRows aria-label="Laptops in Cork" />
+      <DataTableRows
+        aria-label="Laptops in Cork"
+        renderRow={(row, laptop: Laptop) => (
+          <ContextMenu>
+            <ContextMenuTrigger className="data-popup-open:bg-primary/4!" render={row} />
+            <ContextMenuPopup>
+              <Moves laptop={laptop} onMove={(state) => move(laptop.code, state)} />
+            </ContextMenuPopup>
+          </ContextMenu>
+        )}
+      />
     </DataTable>
   );
 }

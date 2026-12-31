@@ -36,7 +36,7 @@ const menus: Record<MenuName, { title: string; groups: MenuEntry[][] }> = {
   file: {
     groups: [
       [
-        { label: 'New order', shortcut: '⌘N' },
+        { label: 'New order', shortcut: 'N' },
         { label: 'Open…', shortcut: '⌘O' },
       ],
       [{ label: 'Export as CSV' }, { label: 'Print…', shortcut: '⌘P' }],

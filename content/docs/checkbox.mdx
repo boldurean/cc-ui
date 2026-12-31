@@ -3,52 +3,101 @@ title: Checkbox
 description: A checkbox turns one option on or off.
 ---
 
+import { Checkbox } from '../../registry/default/ui/checkbox';
+import { Label } from '../../registry/default/ui/label';
+
 <Example name="checkbox-1" />
 
-People meet checkboxes in forms, settings and lists where they pick more than one thing. Every checkbox is made of three parts.
-
-- **Box.** The square people tick. It comes with a hidden native input, so the choice goes out with the form.
-- **Indicator.** The mark inside the box: a tick when the option is on, a dash when it is partly on.
-- **Label.** The words that say what becomes true when the box is ticked. Pressing the label ticks the box too.
-
-A checkbox has three states: off, on and mixed. Mixed is only for a parent box whose children are partly on.
+People meet checkboxes in forms, settings and lists where they pick more than one thing. A tick only marks the choice, and nothing happens until people send or save it. A setting that changes at once is a [switch](/docs/switch).
 
 ## Best practices
 
-**Use a checkbox for a choice that stands on its own.** People can tick any number of boxes, and each one means the same thing whatever the others say.
+**Use a checkbox for a choice that stands on its own.** People can tick any number of boxes, and each one means the same thing whatever the others say. When only one answer can be right, take a [radio group](/docs/radio-group).
 
 **Don't tick a box that signs people up.** A box that sends people mail or agrees to terms starts empty. A tick they did not make is not their yes, and many never notice it is there.
 
-**Name a box that has no words beside it.** In a table row, people see what the box picks from the row around it. A screen reader only hears "checkbox". Give it an `aria-label` that names the row, such as Select order 1042.
-
-**Use the mixed state only for a parent.** A dash tells people that some of the boxes below are on and some are off. On a box with no children it reads as an error.
-
-<Callout tone="developer">
-  For a parent box, render a `CheckboxGroup` and pass `parent` to the checkbox that controls it.
-  Base UI works out the mixed state for you. See [Checkbox group](/docs/checkbox-group).
-</Callout>
-
-## Content
-
-People read the label to know what they agree to. A clear label saves them a second guess.
-
 **Say what becomes true when the box is on.** Email me when the parts arrive. People tick to say yes, so the label reads as the thing they say yes to.
 
-**Don't write the label as a negative.** Don't email me makes people tick to say no, and they have to read it twice to be sure. Turn it around so that on always means yes.
+**Don't write the label as a negative.** Don't email me makes people tick to say no, and they have to read it twice to be sure. Turn it around, so that on always means yes.
+
+<DoDont>
+  <Dont>
+    <Label>
+      <Checkbox />
+      Don't email me about this order
+    </Label>
+  </Dont>
+  <Do>
+    <Label>
+      <Checkbox />
+      Email me about this order
+    </Label>
+  </Do>
+</DoDont>
 
 ## Variants
 
-A checkbox has one look. It changes with the layout around it, not with a prop.
+The box looks the same everywhere, and the layout around it changes. A dash in the box is a third state, only for a box that stands above others.
 
-- **Inline.** The box and a short label on one line, for most forms and lists.
-- **With description.** A label and a gray line under it, when the choice needs a reason or a warning.
-- **Card.** The whole card is the label. When the box is on, its edge turns Cobalt and it takes a light fill. Use it for a few big choices that people compare, such as notification channels.
+<Looks>
+  <Look
+    name="Inline"
+    sample={
+      <Label>
+        <Checkbox defaultChecked />
+        Send a text
+      </Label>
+    }
+  >
+    The box and a short label on one line, for most forms and lists. A press on the words ticks the
+    box too.
+  </Look>
+  <Look
+    name="With description"
+    sample={
+      <div className="flex items-start gap-2">
+        <Checkbox defaultChecked />
+        <div className="flex flex-col gap-1">
+          <Label>Send a text</Label>
+          <span className="text-muted-foreground text-xs">One a day at most</span>
+        </div>
+      </div>
+    }
+  >
+    A label and a gray line under it, when the choice needs a reason or a warning.
+  </Look>
+  <Look
+    name="Card"
+    sample={
+      <Label className="flex items-start gap-2 rounded-lg border p-3 has-data-checked:border-primary/48 has-data-checked:bg-accent/50">
+        <Checkbox defaultChecked />
+        <span className="flex flex-col gap-1">
+          Text message
+          <span className="font-normal text-muted-foreground text-xs">At once</span>
+        </span>
+      </Label>
+    }
+  >
+    The whole card is the label. When the box is on, its edge turns Cobalt and it takes a light
+    fill. For a few big choices that people compare, such as notification channels.
+  </Look>
+  <Look
+    name="Mixed"
+    sample={
+      <Label>
+        <Checkbox indeterminate />
+        All sites
+      </Label>
+    }
+  >
+    A dash in place of the tick. It says that some of the boxes below are on and some are off, so it
+    is only for a parent box. On a box with no children it reads as an error.
+  </Look>
+</Looks>
 
 ## Behavior
 
-A checkbox should feel like ticking a box on paper. It answers at once and shows the result right where people looked.
-
-**Tick with Space, not with Enter.** Enter sends the form, so it never ticks a box by accident.
+**Space ticks a box, and Enter sends the form.** So nobody ticks a box by accident when they press Enter to go on.
 
 ### Specifications
 
@@ -88,6 +137,11 @@ Import the checkbox and wrap it in a label that says what becomes true.
 
 <Snippet name="checkbox-usage" title="arrival-alert.tsx" highlight={[6]} />
 
+### What to look out for
+
+- **A box without words needs a name.** In a table, people see from the row what the box picks. With a screen reader people only hear "checkbox". Give it an `aria-label` that names the row, such as Select order 1042.
+- **A parent box comes with the group.** Render a [`CheckboxGroup`](/docs/checkbox-group) and pass `parent` to the checkbox that controls the others. Base UI then works out the mixed state for you.
+
 ## Anatomy
 
 A checkbox renders a `<span>` with the indicator inside and a hidden native input next to it. Each part has a `data-slot`.
@@ -101,7 +155,7 @@ A checkbox renders a `<span>` with the indicator inside and a hidden native inpu
   }}
 />
 
-- **Root.** The Base UI `Checkbox.Root` on a `<span role="checkbox">`. Space, focus, the checked state and the hidden `<input type="checkbox">` come from it.
+- **Root.** The Base UI `Checkbox.Root` on a `<span role="checkbox">`. Space, focus, the checked state and the hidden `<input type="checkbox">` come from it, so the choice goes out with the form.
 - **Indicator.** The Base UI `Checkbox.Indicator`. It draws the primary fill and the tick, or the dash when the box is mixed. It is hidden while the box is off.
 
 ## API reference
@@ -241,19 +295,17 @@ Base UI sets these on the box. The indicator gets the same ones.
 
 ## Examples
 
-For a label that screen readers announce and a message when the box is wrong, wrap the checkbox in a `Field`. The [Field](/docs/field) page shows how.
+For a label that screen readers announce and a message when the box is wrong, wrap the checkbox in a `Field`. The [Field page](/docs/field#checkbox-and-switch) shows how.
 
-### Disabled
+### States
 
-<Example name="checkbox-2" />
+<Example name="checkbox-states" />
 
-### With description
+### With description and card
 
-<Example name="checkbox-3" />
+`aria-describedby` ties the gray line to the box, so a screen reader reads it too. In the card, `has-data-checked` colors the edge and the fill.
 
-### Card
-
-<Example name="checkbox-4" />
+<Example name="checkbox-layouts" />
 
 ### In a form
 
@@ -291,20 +343,5 @@ For a label that screen readers announce and a message when the box is wrong, wr
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[
-    {
-      name: '16 December 2026',
-      description: 'Nine new scenes. They are sorted by task now.',
-      pr: 52,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Four scenes from real work, built only from our own components.',
-      pr: 43,
-    },
-    {
-      name: '10 December 2026',
-      description: 'First release on the Base UI Checkbox.',
-    },
-  ]}
+  rows={[{ name: '10 December 2026', description: 'First release on the Base UI Checkbox.' }]}
 />

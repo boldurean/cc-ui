@@ -5,52 +5,35 @@ description: A stepper leads people through a task in steps, and shows where the
 
 <Example name="stepper-1" />
 
-A stepper cuts a long form into short parts: an order, a request, a setup. People see one part at a time, and they always know how much is left. A stepper is made of four parts.
-
-- **Sign.** The number of the step. The current one stands on a plate of its own. It turns into a green tick when the step is done, and into a red cross when something is wrong.
-- **Line.** It leads from one step to the next, and turns green as people go on.
-- **Words.** The name of the step, and what was picked in it.
-- **Panel.** The form of the step, when the steps stand on one page.
+People meet a stepper where a long form is cut into short parts: an order, a request, a setup. They see one part at a time, and they always know how much is left. A stepper is for parts that come in an order. Parts that people open as they like are [tabs](/docs/tabs), what already happened is a [timeline](/docs/timeline), and work that the computer does alone is a [progress](/docs/progress) bar.
 
 ## Best practices
 
 **Use it for three to five steps.** Two steps fit on one page. With six or more, put some of them together, or save the task so people can come back to it.
 
-**Pick the place by what people need to see.** Above a form when each step stands for itself. One below the other, with the form inside, when the next answer depends on the last one. At the side when there is width, and the answers are worth a look.
-
 **Let people go back.** Every step they got to can be pressed, and every answer is still there. Nobody types twice.
 
-**Check each step before the next one.** A wrong address is mended at once while the label is still at hand. At the end it costs the whole way back. Let the names of the steps lead back only, or people walk past the check. [A form in steps](/docs/forms#a-form-in-steps) has the code, with the rules and the answer of the server.
+**Check each step before the next one.** A wrong address is mended at once while the label is still at hand. At the end it costs the whole way back. A step that is wrong gets a [red cross](#something-is-wrong), so people see where to go.
 
-**Keep the button in its place.** Above a form, give every step the same height, so Continue stays under the finger.
-
-**Show everything before it counts.** When a task costs money or cannot be undone, the last step lists all answers, each with a way to change it.
-
-**Use something else when the order does not matter.** Parts that people open in any order are [tabs](/docs/tabs). What already happened is a [timeline](/docs/timeline). Work that the computer does alone is a [progress](/docs/progress) bar.
-
-## Content
+**Keep the button in its place.** When the steps stand above a form, give the form of every step the same height, so Continue stays under the finger.
 
 **Let the last button name the result.** Continue leads from step to step. The last one says Order, Send or Add rack.
 
+**Show everything before it counts.** When a task costs money or cannot be undone, the last step lists all answers, each with a way to change it.
+
 ## Variants
 
-- **Horizontal.** From left to right, above a form. The one to start with. The forms swap in one place, and [Motion](/docs/motion#a-form-in-steps) lets them slide the way people go.
-- **Vertical.** From top to bottom, with a note under each name. At the side of a form, or on its own.
-- **In place.** Vertical, with a panel in each step. The form opens right under its name, and what was picked stays in view.
+- **Horizontal.** From left to right, above a form. The one to start with. It fits when each step stands for itself.
+- **[Vertical](#at-the-side).** From top to bottom, with a note under each name that says what was picked. It stands on its own, or at the side of a form when there is width and the answers are worth a look.
+- **[In place](#opens-in-place).** Vertical, and the form opens right under the name of its step. What was picked stays in view, so it fits when the next answer depends on the last one.
 
 ## Behavior
 
+**It keeps what people did.** A form that closes keeps every field as it is. A step that is done gets a green tick in place of its number, and going back leaves the ticks of the later steps where they are.
+
 **It never jumps.** When one step closes and the next one opens, the whole goes straight to its new height.
 
-**It keeps what people did.** A panel that closes keeps every field as it is. Going back leaves the ticks of the later steps where they are.
-
 **Little room costs the names, not the steps.** From left to right and in a place narrower than 448 px, only the step people are at keeps its name. A screen reader still reads all of them.
-
-**The focus goes along.** When a panel opens, the focus moves into it, because the button that was pressed is gone. With a button below the stepper, the focus stays on that button.
-
-**A screen reader hears Done, Problem or Not yet before the name.** For everyone else the plate, the tick and the cross differ in shape.
-
-**Changes are said aloud.** Put the words Step 3 of 4 into a `StepperStatus`, in view or only for screen readers.
 
 ### Specifications
 
@@ -87,7 +70,12 @@ A stepper cuts a long form into short parts: an order, a request, a setup. Peopl
 
 <Snippet name="stepper-usage" title="order-form.tsx" highlight={[15, 19, 29, 30]} />
 
-For steps on one page, set `orientation="vertical"` and put each form into a `StepperPanel` inside its step. The [example](#opens-in-place) shows it.
+### What to look out for
+
+- **For steps on one page, take panels.** Set `orientation="vertical"` and put each form into a `StepperPanel` inside its step, [as here](#opens-in-place).
+- **A press on a name can lead past a check.** Where a step has rules, let the names lead back only, with `canOpen`. [A form in steps](/docs/forms#a-form-in-steps) has the code for steps that open in place, with one list of rules and the answer of the server. For names in a row, [this dialog](/docs/scenes/stepper#in-a-dialog) checks each step as a small form of its own.
+- **Say each change aloud.** Put the words Step 3 of 4 into a `StepperStatus`, in view or only for screen readers.
+- **The forms swap at once.** [Motion](/docs/motion#a-form-in-steps) lets them slide the way people go.
 
 ## Anatomy
 
@@ -209,7 +197,7 @@ Holds the sign and the words. It is a `<button>` when the stepper has `onValueCh
 
 ### StepperMarker
 
-The sign. Without children it shows the number, the tick or the cross. Pass an icon to show that instead.
+The sign. Without children it shows the number, the tick or the cross. Pass an icon to show that instead. The plate of the current step, the tick and the cross differ in shape, so nobody needs the color to tell them apart.
 
 <PropsTable
   rows={[
@@ -236,7 +224,7 @@ A quiet line under the name: what was picked, or what is missing. With nothing i
 
 ### StepperPanel
 
-The form of the step, for a vertical stepper. It is open while people are at this step.
+The form of the step, for a vertical stepper. It is open while people are at this step. When it opens, the focus moves into it, because the button that was pressed is gone. With a button below the stepper, the focus stays on that button.
 
 ### StepperStatus
 
@@ -290,8 +278,6 @@ Where people are, in words, on a `<p>`. Screen readers hear it when it changes.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
-{ name: '30 December 2026', description: 'New: how to hold people at a step that is wrong, with the rules of a form library.', pr: 106, },
-
     {
       name: '28 December 2026',
       description:
@@ -302,10 +288,9 @@ Where people are, in words, on a `<p>`. Screen readers hear it when it changes.
     {
       name: '18 December 2026',
       description:
-        'New. Leads people through a task in steps, above a form, at its side or opening in place, with 16 scenes from real work.',
+        'New. Leads people through a task in steps, above a form, at its side or opening in place.',
       pr: 83,
       notify: true,
     },
-
-]}
+  ]}
 />

@@ -1,4 +1,4 @@
-import { PauseIcon, PlayIcon, TrashIcon } from 'lucide-react';
+import { PauseIcon, PlayIcon, Trash2Icon } from 'lucide-react';
 import { Button } from '@/registry/default/ui/button';
 import {
   Menu,
@@ -61,7 +61,7 @@ export function Menu1() {
         </MenuGroup>
         <MenuSeparator />
         <MenuItem variant="destructive">
-          <TrashIcon aria-hidden="true" />
+          <Trash2Icon aria-hidden="true" />
           Delete
           <MenuShortcut>⌘⌫</MenuShortcut>
         </MenuItem>

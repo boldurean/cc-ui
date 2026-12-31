@@ -1,22 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router';
-import changes from '@/lib/changes.json';
 import { absoluteUrl } from '@/lib/meta';
-import { lastChanges, sitemapXml } from '@/lib/sitemap';
+import { sitemapXml } from '@/lib/sitemap';
 import { source } from '@/lib/source';
 
-const days = lastChanges(changes.all);
-const newest = Object.values(days).toSorted().at(-1);
-
-const changedOn = (slugs: readonly string[]) =>
-  slugs.at(-1) === 'changelog' ? newest : days[slugs.at(-1) ?? 'index'];
-
 const sitemap = () =>
-  sitemapXml([
-    { url: absoluteUrl('/') },
-    ...source
-      .getPages()
-      .map(({ url, slugs }) => ({ url: absoluteUrl(url), changed: changedOn(slugs) })),
-  ]);
+  sitemapXml([absoluteUrl('/'), ...source.getPages().map(({ url }) => absoluteUrl(url))]);
 
 export const Route = createFileRoute('/sitemap.xml')({
   server: {

@@ -3,58 +3,74 @@ title: Accordion
 description: An accordion stacks sections under headings, so people open only the ones they need.
 ---
 
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from '../../registry/default/ui/accordion';
+
 <Example name="accordion-1" />
 
-People meet accordions in help pages, settings and long forms, where most sections can stay closed. An accordion is a list of items, and every item is made of two parts.
-
-- **Trigger.** A heading people press to open or close the section. A chevron on the right turns over while the section is open.
-- **Panel.** The content under the heading. It stays hidden until the trigger opens it.
-
-A thin line runs between the items, so the list reads as one block.
+People meet accordions in help pages, settings and long forms, where most sections can stay closed. Each section is a heading that people press, and its content opens right below it. For one extra part on its own, take a [collapsible](/docs/collapsible).
 
 ## Best practices
 
-**Use an accordion when people need only part of the content.** In a page of questions, people look for their one question and skip the rest. When people need to read every section, show the sections open. A closed section costs a press, and a reader who needs all of them pays it every time.
+**Use an accordion when people need only part of the content.** In a page of questions, people look for their one question and skip the rest. When they need to read every section, show the sections open. A closed section costs a press, and a reader who needs all of them pays it every time.
 
-**Let one section open at a time by default.** Opening a section closes the one before, so the list stays short and people keep their place. Allow several open sections only when people compare them side by side, or when steps open by themselves.
-
-**Don't nest accordions.** A section inside a section hides content two presses deep, and people lose track of what is open. Split the content into more items at one level instead.
-
-## Content
-
-People scan the headings to decide what to open. A clear heading saves them from opening every section to find out.
-
-**Ask the question people would ask.** In a help page, write the heading as the question itself, such as When do the parts arrive? People recognize their own words faster than a topic name.
+**Ask the question people would ask.** People scan the headings to decide what to open. In a help page, write the heading as the question itself, such as When do the parts arrive? People recognize their own words faster than the name of a topic.
 
 **Answer first in the panel.** People open a section for one fact. Put that fact in the first sentence and the detail after it.
+
+<DoDont grows>
+  <Dont>
+    <Accordion className="w-full" defaultValue={['delivery']}>
+      <AccordionItem value="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionPanel>
+          We ship from Dublin and Leeds with two carriers. Most orders arrive within two working
+          days.
+        </AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionPanel>Keep the original box. A part can come back within 30 days.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  </Dont>
+  <Do>
+    <Accordion className="w-full" defaultValue={['delivery']}>
+      <AccordionItem value="delivery">
+        <AccordionTrigger>When do the parts arrive?</AccordionTrigger>
+        <AccordionPanel>
+          Within two working days for most orders. We ship from Dublin and Leeds with two carriers.
+        </AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I send a part back?</AccordionTrigger>
+        <AccordionPanel>Yes, within 30 days. Keep the original box.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  </Do>
+</DoDont>
+
+**Don't nest accordions.** A section inside a section hides content two presses deep, and people lose track of what is open. Split the content into more items at one level instead.
 
 ## Variants
 
 An accordion has one look. What changes is how many sections can be open, and who opens them.
 
-- **Single.** The default. Opening a section closes the one that was open.
-- **Multiple.** With `multiple`, every section opens and closes on its own. Use it when people compare sections, or when steps open by themselves.
-- **Controlled.** With `value` and `onValueChange`, your code decides which sections are open, for example to open an answer when people follow a link to it.
+- **[Single](#one-or-several).** The one to start with. Opening a section closes the one before, so the list stays short and people keep their place.
+- **[Multiple](#one-or-several).** Every section opens and closes on its own. Use it only when people compare sections, or when steps open by themselves.
+- **[Controlled](#controlled).** Your app decides which sections are open, for example to open an answer when people follow a link to it.
 
 ## Behavior
 
-An accordion should feel like turning a page in place. It opens where people pressed and never takes them somewhere else.
-
-**Open in place.** The heading people pressed stays where it is. The panel grows from nothing to its full height in 200 ms, and the items below slide down to make room. The chevron turns over at the same pace.
+**It opens in place.** The heading people pressed stays where it is. The content grows below it, and the sections after it slide down to make room, so nobody is taken somewhere else.
 
 **Enter and Space open and close it.** The focus stays on the heading, so people can open the next one right away.
 
-<Callout tone="developer">
-  Every trigger sits inside an `h3`, so screen reader users can jump from section to section by
-  heading. Place the accordion under an `h2`, so the outline of the page stays in order.
-</Callout>
-
-**Let the browser find hidden text.** A closed panel is not on the page, so find in page skips it.
-
-<Callout tone="developer">
-  Pass `hiddenUntilFound` to keep closed panels in the page with `hidden="until-found"`. Find in
-  page then searches them and opens the section that matches.
-</Callout>
+**Find in page skips a closed section.** Its words are not on the page until it opens. For questions and answers, [let the browser look inside](#found-by-search): it then opens the section with the word people look for.
 
 ### Specifications
 
@@ -97,6 +113,11 @@ An accordion should feel like turning a page in place. It opens where people pre
 Import the four parts. Give every item a `value`, so you can open it from code or list it in `defaultValue` to start open.
 
 <Snippet name="accordion-usage" title="delivery-questions.tsx" highlight={[9]} />
+
+### What to look out for
+
+- **Every trigger sits inside an `h3`.** So people with a screen reader can jump from section to section by heading. Place the accordion under an `h2`, and the outline of the page stays in order.
+- **Closed panels are not on the page.** Pass `hiddenUntilFound` to keep them there with `hidden="until-found"`. Find in page then searches them and opens the section that matches.
 
 ## Anatomy
 
@@ -335,15 +356,11 @@ The Base UI `Accordion` namespace, for parts this file does not wrap.
 
 ## Examples
 
-### Single
+### One or several
 
-Open a section. The one that was open closes.
+In the first list, opening a section closes the one that was open. In the second, `multiple` lets every section stay open.
 
-<Example name="accordion-2" />
-
-### Multiple
-
-<Example name="accordion-3" />
+<Example name="accordion-multiple" scene />
 
 ### Controlled
 
@@ -389,16 +406,6 @@ Press Ctrl+F (⌘F on a Mac) and search the page for "restocking". The browser o
         'The focus ring of a control at the edge of an open panel stays whole. The panel used to cut it off.',
       pr: 86,
       notify: true,
-    },
-    {
-      name: '16 December 2026',
-      description: 'Six new scenes. They are sorted by task now.',
-      pr: 54,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Eight scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '10 December 2026',

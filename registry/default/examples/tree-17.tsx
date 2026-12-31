@@ -43,7 +43,7 @@ export function Tree17() {
         <CardTitle>Settings of server 2</CardTitle>
       </CardHeader>
       <CardPanel className="min-h-88 px-2 pb-2">
-        <Tree aria-label="Settings" defaultOpen={['/network', '/backup']}>
+        <Tree aria-label="Settings" canPick={() => false} defaultOpen={['/network', '/backup']}>
           {itemsOf(settings)}
         </Tree>
       </CardPanel>

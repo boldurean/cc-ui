@@ -86,12 +86,12 @@ const CurrentPart = ({ part, onCount }: CurrentPartProps) => (
       onValueChange={(counted) => onCount(counted ?? part.counted)}
       value={part.counted}
     >
-      <NumberFieldDecrement className={stepButtonClassName} />
+      <NumberFieldDecrement aria-label={`${part.name}, one less`} className={stepButtonClassName} />
       <NumberFieldInput
         aria-label={`${part.name}, counted`}
         className="h-11 rounded-lg font-bold text-2xl focus-visible:ring-2 focus-visible:ring-ring sm:h-11"
       />
-      <NumberFieldIncrement className={stepButtonClassName} />
+      <NumberFieldIncrement aria-label={`${part.name}, one more`} className={stepButtonClassName} />
     </NumberField>
   </li>
 );

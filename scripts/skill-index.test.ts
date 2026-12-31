@@ -65,7 +65,7 @@ describe('componentEntry', () => {
     );
   });
 
-  it('leaves out install and import for a page without an item', () => {
+  it('says that a page without an item has nothing of its own to install', () => {
     const entry = componentEntry({
       title: 'Date picker',
       description: 'A pattern.',
@@ -75,7 +75,7 @@ describe('componentEntry', () => {
       names: [],
       siteUrl: 'https://cc-ui.dev',
     });
-    expect(entry).not.toContain('Install');
+    expect(entry).toContain('Install: nothing of its own.');
     expect(entry).not.toContain('Import');
   });
 });

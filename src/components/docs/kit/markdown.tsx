@@ -294,10 +294,14 @@ const Palette = ({ names }: { names: readonly string[] }) => {
   asMarkdown();
   const picked = pickRamps(ramps, names);
   const steps = picked.at(0)?.swatches.map(({ step }) => step) ?? [];
+  const shade = ({ swatches }: (typeof picked)[number], step: string) => {
+    const swatch = swatches.find((one) => one.step === step);
+    return swatch ? code(swatch.hex) : '';
+  };
   return blocks(
     table(
       ['Color', ...steps],
-      picked.map(({ name, swatches }) => [name, ...swatches.map(({ hex }) => code(hex))])
+      picked.map((ramp) => [ramp.name, ...steps.map((step) => shade(ramp, step))])
     )
   );
 };

@@ -18,9 +18,9 @@ A button in a card in a dialog shares one corner center with them, so the shapes
 
 **Group with space before boxes.** Space and alignment show what belongs together. A box inside a box inside a box makes people work out which level they are on.
 
-**Give a long task a page.** A dialog or a sheet holds a short task. A task with steps, or one people come back to, belongs on a page with its own address.
+**Give a long task a page.** A dialog or a sheet holds a short task. A task with more than three steps, or one people come back to, belongs on a page with its own address.
 
-**Scroll one way at a time.** Never put an area that scrolls down inside another that scrolls down. People can't tell which one the wheel will move. A row that scrolls sideways inside a page is fine.
+**Scroll one way at a time.** Never put an area that scrolls down inside another that scrolls down. People can't tell which one the wheel will move. On a page that scrolls, a long list may scroll in a place of its own when people see where it ends: it has an edge and a fixed height. A row that scrolls sideways is fine too.
 
 ## Radius
 
@@ -68,13 +68,29 @@ From 10 px up, the steps are 4 apart, so a padding of 4 moves one step. Common p
 
 ## Space
 
-Padding comes in 2, 4, 6, 8, 12 and 16 px. Other values break the pairs above. How tall a button or a field is stands in [Controls](/docs/controls#sizes).
+Where one corner follows another, the padding is 2, 4, 6, 8, 12 or 16 px. Other values break the pairs above. Around text there is more room:
+
+<FactsTable
+  columns={['Where', 'Room']}
+  rows={[
+    { name: 'In a card, a frame or a panel', description: '20 px around the content.' },
+    { name: 'In a dialog, a sheet or a drawer', description: '24 px around the content.' },
+    { name: 'At the edge of a page', description: '24 px, and 16 px on a phone.' },
+    { name: 'In a field', description: '8 px between the label, the control and the hint.' },
+    { name: 'Between two fields', description: '20 px.' },
+    { name: 'Between two groups', description: '24 px or more, so people see where one ends.' },
+  ]}
+/>
+
+How tall a button or a field is stands in [Controls](/docs/controls#sizes).
 
 ## Any screen
 
 **Work from 320 px wide.** Every part, and every screen built from them, fits a narrow phone and a window people have made small. Nothing scrolls sideways except data that is wider by nature, such as a table.
 
 **Follow the space, not the device.** A tablet in split view can be as narrow as a phone, and a side panel on a wide screen is narrow too. Lay a screen out by the room it has.
+
+**Change at the same few widths.** When every part changes at a width of its own, a window that people pull jumps five times. Ours change at two: below 640 px a dialog stands at the bottom and controls grow by 4 px, and below 768 px the sidebar is a sheet. Put your own changes there too.
 
 **Keep clear of the notch and the home bar.** Anything pinned to a screen edge pads itself with the safe-area insets, so a button never hides under the phone's own bar. The drawer does this for you.
 
@@ -92,11 +108,4 @@ Padding comes in 2, 4, 6, 8, 12 and 16 px. Other values break the pairs above. H
       ],
     },
   ]}
-/>
-
-## Change log
-
-<FactsTable
-  columns={['Date', 'Changes']}
-  rows={[{ name: '10 December 2026', description: 'First version.' }]}
 />

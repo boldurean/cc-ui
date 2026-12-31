@@ -5,60 +5,35 @@ description: A slider sets a value inside a range when people drag a handle alon
 
 <Example name="slider-1" />
 
-People meet sliders where the place in a range matters more than the exact number, such as volume, opacity or a price range. Every slider is made of three parts.
-
-- **Track.** The pill that stands for the whole range, from `min` to `max`.
-- **Indicator.** The filled part of the track, up to the value or between two values.
-- **Thumb.** The handle people drag. A range has two, one for each end.
-
-A label and a readout of the value can sit above the track. The look follows the Paper inspector: a 12 px track, a white pill thumb that sits flush with both ends, and a gray fill up to the value.
+People meet sliders where the place in a range matters more than the exact number, such as volume, opacity or a price range. They drag the thumb until it looks or sounds right, and the gray fill shows how far along they are.
 
 ## Best practices
 
-**Use a slider when a rough value is good enough.** People drag until it looks or sounds right. When they need an exact number, such as a quantity, use a [number field](/docs/number-field). It takes typing, and a slider does not.
+**Use a slider when a rough value is good enough.** When people need an exact number, such as a quantity, use a [number field](/docs/number-field). It takes typing, and a slider does not.
 
-**Pair a wide range with a number field.** On a range such as 0 to 5,000, a slider gets people close and a [number field](/docs/number-field) beside it takes the exact value. Keep both on one value, so each follows the other.
+**Pair a wide range with a number field.** On a range such as 0 to 5,000, a slider gets people close and a number field beside it takes the exact value. Keep both on one value, so each follows the other.
 
-**Show the value, with its unit.** Dragging without a number is guesswork. Put a `SliderValue` next to the label, so people see it change as they move. `format` writes 50% or €120 the way people expect in their language.
+**Show the value, with its unit.** Dragging without a number is guesswork. Put the value next to the label, such as 50% or €120, so people see it change as they move.
 
-**Use two thumbs for a range.** A minimum and a maximum price on one track read as one choice. People see the gap between the ends at a glance.
-
-**Keep the step big enough to hit.** A range of 0 to 1,000 in steps of 1, on a track 200 px long, puts five values under every pixel. Pick a step people can land on, and let the keyboard do the fine work.
-
-<Callout tone="developer">
-  Inside a `Field`, a `FieldLabel` names the thumb for you. Without one, pass `getAriaLabel` and
-  name each end of a range, such as Minimum price and Maximum price. An `aria-label` on the root
-  does not name the thumbs. When a number means little, such as level 2 of 3, pass
-  `getAriaValueText` and say the word people see.
-</Callout>
-
-## Content
+**Keep the step big enough to hit.** A range of 0 to 1,000 in steps of 1, on a track 200 px long, puts five values under every pixel. Pick a step people can land on, such as 50.
 
 **Mark the scale when the ends are not obvious.** Small labels under the track, such as 5 GB, 20 GB and 35 GB, tell people what the range covers before they drag.
 
 ## Variants
 
-- **Single.** One thumb and one value.
-- **Range.** Two thumbs, with the indicator between them. Pass an array to `defaultValue`.
-- **Vertical.** `orientation="vertical"` stands the track up, for an equaliser or a control next to a tall preview.
-- **With value.** A label and a `SliderValue` above the track.
-- **With reference labels or ticks.** Small marks under the track that show the scale.
+- **[Single](#with-label-and-value).** One thumb and one value. The usual choice.
+- **[Range](#range).** Two thumbs with the fill between them. A minimum and a maximum price on one track read as one choice, and people see the gap between the ends at a glance.
+- **[Vertical](#vertical).** The track stands up, for an equalizer or a control next to a tall preview. Take it only when the layout asks for it. People drag sideways more easily, and on a touch screen an upright drag fights the scroll of the page.
 
-**Prefer a slider that runs across.** People drag sideways more easily. On a touch screen an upright drag fights the scroll of the page. Stand the track up only when the layout asks for it, such as an equaliser.
+Each of them can carry [labels or ticks](#with-a-scale) that show the scale.
 
 ## Behavior
 
-A slider should feel like a physical fader. It follows the finger and lands where people let go.
+**Jump on a press.** A press anywhere on the track moves the nearest thumb there, so people don't have to find the thumb first. It grows while they drag it and stays visible under a finger.
 
-**Jump on a press.** A press anywhere on the track moves the nearest thumb there. People don't have to find the thumb first.
+**Move the thumb with the arrow keys.** They move it by one step. Shift with an arrow, or Page Up and Page Down, take a larger jump, 10 by default. Home and End go to the ends of the track.
 
-**Grow the thumb while dragging.** The thumb scales to 120% while people drag it, so it stays visible under a finger.
-
-**Move the thumb with the arrow keys.** They move it by one step. Shift with an arrow, or Page Up and Page Down, move by `largeStep`, 10 by default. Home and End jump to `min` and `max`.
-
-**Keep the ends of a range in order.** When one thumb reaches the other, it pushes it along. Set `thumbCollisionBehavior` to `swap` to let them pass, or to `none` to stop them, and `minStepsBetweenValues` to keep a gap.
-
-**Commit when people let go.** `onValueChange` fires on every move. `onValueCommitted` fires once, when the drag or the key press ends, so a slow request runs only for the final value.
+**Keep the ends of a range in order.** When one thumb reaches the other, it pushes it along. So a minimum price never ends up above the maximum.
 
 ### Specifications
 
@@ -100,6 +75,14 @@ Put the label and the value inside the slider. They render above the track.
 
 <Snippet name="slider-usage" title="heat-alert.tsx" highlight={[8, 9, 10, 11, 12, 13]} />
 
+### What to look out for
+
+- **Name every thumb.** Inside a [Field](/docs/field#slider), a `FieldLabel` does it for you. Without one, pass `getAriaLabel` and name each end of a range, such as Minimum price and Maximum price. An `aria-label` on the root does not name the thumbs.
+- **Say the word when a number means little.** For level 2 of 3, pass `getAriaValueText` with the word people see, [as here](#values-with-names).
+- **Send the value when people let go.** `onValueChange` fires on every move. `onValueCommitted` fires once, when the drag or the key press ends, so a slow request runs only for the final value.
+- **The type follows the value.** Give `value` a pair, such as `[20, 60]`, and `onValueChange` hands a pair back. Your own state needs no other type.
+- **Two thumbs can also pass or stop.** Set `thumbCollisionBehavior` to `swap` to let them pass, or to `none` to stop them. `minStepsBetweenValues` keeps a gap between them.
+
 ## Anatomy
 
 A slider renders your children first, then the control with the track and one thumb per value. Each part of the control has a `data-slot`.
@@ -135,7 +118,7 @@ A slider renders your children first, then the control with the track and one th
 
 - **Root.** The Base UI `Slider.Root`. It holds the value, the range and the steps, and sends the value with the form.
 - **Control.** The Base UI `Slider.Control`. The area people press and drag on.
-- **Track and indicator.** The Base UI `Slider.Track` and `Slider.Indicator`. The indicator fills the track up to the value.
+- **Track and indicator.** The Base UI `Slider.Track` and `Slider.Indicator`. The indicator fills the track up to the value, or between the two values of a range.
 - **Thumb.** The Base UI `Slider.Thumb`. It holds a hidden `<input type="range">`, so screen readers and the keyboard treat it as a native slider.
 
 ## API reference
@@ -296,21 +279,15 @@ The value as text. Renders the Base UI `Slider.Value` on an `<output>`, so a scr
 
 ## Examples
 
-For a label that screen readers announce, wrap the slider in a `Field` with a `FieldLabel`. The [Field page](/docs/field#slider) shows how.
-
 ### With label and value
 
-`format` writes the unit next to the number, here euros.
+`format` writes the unit next to the number, here euros, the way people expect it in their language.
 
 <Example name="slider-2" />
 
-### Values with names
-
-Each stop has a word instead of a number. `getAriaValueText` gives screen readers the same word.
-
-<Example name="slider-40" />
-
 ### Range
+
+An array in `defaultValue` makes two thumbs, and `getAriaLabel` names them.
 
 <Example name="slider-7" />
 
@@ -320,27 +297,31 @@ A rough size is enough here, so the value moves in tens with `step`. `largeStep`
 
 <Example name="slider-24" />
 
+### Values with names
+
+Each stop has a word instead of a number. `getAriaValueText` gives screen readers the same word.
+
+<Example name="slider-40" />
+
+### With a scale
+
+Labels at three places, and a tick for every month.
+
+<Example name="slider-scale" />
+
 ### Vertical
 
 <Example name="slider-17" />
+
+### Disabled
+
+<Example name="slider-3" />
 
 ### In a form
 
 Move the thumbs and press Save range to see what the form sends.
 
 <Example name="slider-23" />
-
-### Disabled
-
-<Example name="slider-3" />
-
-### With reference labels
-
-<Example name="slider-4" />
-
-### With ticks
-
-<Example name="slider-5" />
 
 ## Resources
 
@@ -384,16 +365,6 @@ Move the thumbs and press Save range to see what the form sends.
         'Added getAriaValueText, so a screen reader can say a word or a price in place of a bare number.',
       pr: 55,
       notify: true,
-    },
-    {
-      name: '16 December 2026',
-      description: 'Ten new scenes. They are sorted by task now.',
-      pr: 52,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Five scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '10 December 2026',

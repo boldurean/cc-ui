@@ -3,60 +3,83 @@ title: OTP field
 description: An OTP field takes a short one-time code, one character to a box.
 ---
 
+import { OTPField, OTPFieldInput } from '../../registry/default/ui/otp-field';
+
 <Example name="otp-field-1" />
 
-People meet OTP fields when they confirm a sign-in or an email address with a code from a message. OTP stands for one-time password. Every OTP field is made of two parts.
-
-- **Slots.** One box per character. Each one is a real input, so typing, paste and autofill all work.
-- **Separator.** An optional short line that splits a long code in two, the way people read it from a message.
-
-The boxes come in two sizes, 32 and 36 px square.
+People meet OTP fields when they confirm a sign-in or an email address with a code from a message. OTP stands for one-time password. Every character has a box of its own, and still people type, paste and correct the code as if it were one word.
 
 ## Best practices
 
-**Give the field as many boxes as the code has characters.** People count the boxes to check that they copied the whole code. Set `length` to the length of the code, and render one `OTPFieldInput` for each.
+**Give the field as many boxes as the code has characters.** People count the boxes to check that they copied the whole code.
 
-**Split a long code where the message splits it.** A code sent as 123 456 is easier to copy into 2 groups of 3. Put an `OTPFieldSeparator` in the same place.
+**Split a long code where the message splits it.** A code sent as 123 456 is easier to copy into two groups of three, so put a [separator](#separator-mask-and-letters) in the same place. It is worth it from 6 characters on.
 
-**Let the phone fill in the code.** The first box asks for `one-time-code` by default, so iOS and Android offer the code from a text message above the keyboard. Pasting the code into any box fills them all.
+**Hide a PIN, show a one-time code.** A PIN works again and again, so put dots in its place and hide it from anyone nearby. A one-time code is useless a minute later, so leave it visible and let people check what they typed.
 
-**Hide a PIN, show a one-time code.** `mask` shows dots in place of the characters. A PIN works again and again, so hide it from anyone nearby. A one-time code is useless a minute later, so leave it visible and let people check what they typed.
+**Act when the last box is full.** When the code is the only thing on the screen, it is complete then. Check it right away, and people never have to look for a button. At the end of a longer form leave it to the button, because people may still want to look over the rest.
 
-<Callout tone="developer">
-  Put the field in a `Field` with a `FieldLabel`. The label names the first box. Give every other
-  box an `aria-label` such as Character 2 of 6, so screen reader users know where they are.
-</Callout>
+**Turn every box red when the code is wrong.** Nobody knows which of the digits is off, so the whole code is marked. A line below says what to do next, such as asking for a new code.
+
+## Variants
+
+<Looks>
+  <Look
+    name="Default"
+    sample={
+      <OTPField defaultValue="4821" length={4}>
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+      </OTPField>
+    }
+  >
+    One box beside the other. It fits a form with other fields.
+  </Look>
+  <Look
+    name="Large"
+    sample={
+      <OTPField defaultValue="4821" length={4} size="lg">
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+      </OTPField>
+    }
+  >
+    For a screen where the code is the only thing to fill in.
+  </Look>
+  <Look
+    name="Masked"
+    sample={
+      <OTPField defaultValue="4821" length={4} mask>
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+      </OTPField>
+    }
+  >
+    Each character turns into a dot as people type it. For a PIN.
+  </Look>
+</Looks>
 
 ## Content
 
-**Name the code in the label.** Verification code, Sign-in code. People may have several codes in their inbox, and the label tells them which one to look for.
+**Name the code in the label.** Verification code or Sign-in code. People may have several codes in their inbox, and the label tells them which one to look for.
 
 **Call it a code, never a passcode.** People read passcode as the number that unlocks their phone, and some type it in. OTP means nothing to most of them. Code, as in Sign-in code, is the word they know from every message.
 
 **Say where the code went.** We sent a 6-digit code to your email. People know where to look without leaving the page.
 
-## Variants
-
-- **Default.** Boxes for the code, side by side.
-- **Large.** `size="lg"` makes each box 36 px. Use it when the code is the only thing on the screen.
-- **With separator.** A short line between two groups of boxes, for codes of 6 or more characters.
-- **Masked.** `mask` hides each character as people type it.
-
-**Pick the characters the code can hold.** `validationType` is `numeric` by default, for codes from a text message. Use `alphanumeric` for recovery and invite codes, `alpha` for letters only, and `none` with `normalizeValue` for rules of your own.
-
 ## Behavior
 
-An OTP field should feel like typing one word. People never have to move between the boxes by hand.
+**The cursor moves on by itself.** Each character fills a box and takes people to the next one. Backspace clears a box and goes back. On the keyboard the field is one stop: Tab goes in and out again, and the arrow keys move between the boxes.
 
-**Move on as people type.** Each character fills a box and moves the cursor to the next one. Backspace clears a box and moves back. The arrow keys move between boxes, and Home and End jump to the first and the last. Tab stops at the field once, not at every box.
+**One paste fills every box.** People can paste a code into any of them. It spreads over all the boxes, without its spaces. iOS and Android also offer the code from a text message above the keyboard, and one tap fills it in.
 
-**Fill every box from one paste.** Pasting a code into any box spreads it over all of them. Spaces and characters the code cannot hold are dropped first.
-
-**Reject wrong characters quietly.** A letter in a numeric code never appears. `onValueInvalid` tells you it was typed, so you can show a hint, as the Custom normalization example does.
-
-**Act when the code is complete.** `onValueComplete` fires as soon as the last box is filled. With `autoSubmit`, the field also submits its form, so people never look for a button.
-
-**Show a problem on every box.** When the code is wrong, pass `aria-invalid` to the boxes. Their edges turn red, and the ring turns red with focus.
+**A wrong character never appears.** A letter in a code of digits is left out, and nothing else happens. So the line under the boxes says what the code is made of: a 6-digit code, and not only a code.
 
 ### Specifications
 
@@ -105,6 +128,14 @@ Set `length` on the field and render one input per character. The field joins th
   title="sign-in-code.tsx"
   highlight={[14, 15, 16, 17, 18, 19, 20, 21]}
 />
+
+### What to look out for
+
+- **Name every box.** Put the field in a `Field` with a `FieldLabel`, which names the first box. Give every other box an `aria-label`, such as Character 2 of 6, so people with a screen reader know where they are.
+- **It takes digits only, until you say otherwise.** `validationType` is `numeric` by default. Take `alphanumeric` for recovery, backup and invite codes, `alpha` for letters only, and `none` with `normalizeValue` for [rules of your own](#custom-normalization).
+- **A dropped character is silent.** `onValueInvalid` tells you that it was typed, so you can show a hint, [as here](#custom-normalization).
+- **The last box can send the form.** `onValueComplete` fires as soon as it is filled. With `autoSubmit` the field submits its form as well.
+- **An invalid `Field` marks every box.** Without a `Field`, pass `aria-invalid` to each `OTPFieldInput` yourself.
 
 ## Anatomy
 
@@ -271,21 +302,19 @@ The root and every box carry these.
 
 ## Examples
 
-### Large
+### Separator, mask and letters
 
-<Example name="otp-field-2" />
+A separator between two groups, a PIN behind dots, and a code with letters in it.
 
-### Read only
+<Example name="otp-field-variants" />
 
-<Example name="otp-field-25" />
+### Sizes
 
-### With separator
+<Example name="otp-field-sizes" />
 
-<Example name="otp-field-3" />
+### Disabled, read only and wrong
 
-### With label
-
-<Example name="otp-field-4" />
+<Example name="otp-field-states" />
 
 ### Custom normalization
 
@@ -297,21 +326,11 @@ The root and every box carry these.
 
 <Example name="otp-field-7" />
 
-### Alphanumeric
-
-`validationType="alphanumeric"` takes letters and numbers, for recovery, backup and invite codes.
-
-<Example name="otp-field-8" />
-
 ### Placeholder hints
 
 Each box is a real `<input>`, so `placeholder` and CSS work as usual. The box that has focus hides its hint.
 
 <Example name="otp-field-9" />
-
-### Masked entry
-
-<Example name="otp-field-10" />
 
 ## Resources
 
@@ -358,20 +377,10 @@ Each box is a real `<input>`, so `placeholder` and CSS work as usual. The box th
       notify: true,
     },
     {
-      name: '16 December 2026',
-      description: 'Nine new scenes. They are sorted by task now.',
-      pr: 52,
-    },
-    {
       name: '15 December 2026',
       description:
         'On a small phone the boxes share the width there is, instead of running over the edge.',
       pr: 49,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Five scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '10 December 2026',

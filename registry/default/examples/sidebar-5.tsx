@@ -135,7 +135,7 @@ export function Sidebar5() {
         >
           <Sidebar
             aria-label="Main"
-            className={`shrink-0 transition-[width] duration-500 ease-(--ease-out-circ) motion-reduce:transition-none ${open ? 'w-52 @max-sm:w-full' : 'w-12'}`}
+            className={`shrink-0 transition-[width] duration-300 ease-(--ease-out-circ) motion-reduce:transition-none ${open ? 'w-52 @max-sm:w-full' : 'w-12'}`}
             collapsible="none"
           >
             <SidebarHeader>

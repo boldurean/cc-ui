@@ -1,6 +1,6 @@
 'use client';
 
-import { TrashIcon, UndoIcon } from 'lucide-react';
+import { Trash2Icon, UndoIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/registry/default/ui/button';
 import {
@@ -65,7 +65,7 @@ export function ImageViewer12() {
           <ImageViewerPlace />
           {deleted === null ? (
             <Button
-              icon={<TrashIcon aria-hidden="true" />}
+              icon={<Trash2Icon aria-hidden="true" />}
               onClick={remove}
               variant="destructive-outline"
             >

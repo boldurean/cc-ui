@@ -155,7 +155,7 @@ export function Collapsible11() {
         <AdvancedSettings onChange={setSettings} settings={settings} />
       </CardPanel>
       <CardFooter className="justify-end">
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button type="submit">Add rack</Button>
       </CardFooter>
     </Card>

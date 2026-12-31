@@ -170,7 +170,7 @@ export function Sidebar10() {
         />
         <Sidebar
           aria-label="Main"
-          className={`absolute inset-y-0 start-0 z-20 w-4/5 pt-10 transition-transform duration-500 ease-(--ease-out-circ) motion-reduce:transition-none ${open ? 'shadow-xl' : '-translate-x-full'}`}
+          className={`absolute inset-y-0 start-0 z-20 w-4/5 pt-10 transition-transform duration-300 ease-(--ease-out-circ) motion-reduce:transition-none ${open ? 'shadow-xl' : '-translate-x-full'}`}
           collapsible="none"
           id={menuId}
           inert={!open}

@@ -3,23 +3,22 @@ title: Group
 description: A group joins a few related controls into one row, so people read them as one tool.
 ---
 
+import { ArrowLeftIcon, ArrowRightIcon, ZoomInIcon, ZoomOutIcon } from 'lucide-react';
 import { Group, GroupSeparator } from '../../registry/default/ui/group';
 
 <Example name="group-1" />
 
-People meet groups in page headers, toolbars and forms, wherever a few controls work on the same thing. Every group is made of three parts.
-
-- **Group.** The row that joins the controls. It squares the corners where two controls meet, so the row has one outline.
-- **Controls.** The buttons, inputs, selects and menus inside. Each keeps its own look and behavior.
-- **Separators.** Thin lines between the controls. A group needs one between every two.
-
-A group can also hold fixed text, such as https:// in front of an input, and other groups, which it spaces 8 px apart.
+People meet groups in page headers, toolbars and forms, wherever a few controls work on the same thing. The group squares the corners where two controls meet, so the row has one outline. Every button, input or menu inside keeps working the way it does on its own.
 
 ## Best practices
 
 **Group controls that act on the same thing.** Files, Media and a menu of more file actions belong together. A group tells people that its controls are one tool, so keep unrelated actions apart.
 
-**Use a group for actions and a toggle group for states.** A button in a group does something once. When the controls turn something on and off, such as bold and italic, use a toggle group, which also knows which one is on.
+**Use a group for actions and a toggle group for states.** A button in a group does something once. When the controls turn something on and off, such as bold and italic, use a [toggle group](/docs/toggle-group), which also knows which one is on.
+
+**Keep the main action out of the group.** Save or Book transfer finishes the work, so it stands alone at the end of the row. Joined to Print and Export, it reads as one more everyday action. It may share a group only with a button that opens other ways to do the same thing, such as a menu with Order next Monday beside Place order.
+
+**Keep one variant and one size in a group.** A group reads as one control. When one part is filled and the next is outlined, or one is taller, the row looks broken.
 
 **Put a separator between every two controls.** The group drops the edges where two controls meet. A separator draws the line back, so people see where one control ends, even between outline buttons.
 
@@ -47,40 +46,74 @@ A group can also hold fixed text, such as https:// in front of an input, and oth
   </Do>
 </DoDont>
 
-**Keep one variant and one size in a group.** A group reads as one control. When one part is filled and the next is outlined, or one is taller, the row looks broken.
-
-**Keep the main action out of the group.** Save or Book transfer finishes the work, so it stands alone at the end of the row. Joined to Print and Export, it reads as one more everyday action. It may share a group only with a button that opens other ways to do the same thing, such as a menu with Order next Monday beside Place order.
-
-**Put fixed text in a group text.** When part of a value never changes, such as https:// or .com, show it next to the input in `GroupText`. People see the whole value but only type the part that changes.
-
-<Callout tone="developer">
-  Render the group text as the input's label with `render={<Label htmlFor="domain" />}`. Pressing
-  the text then puts the cursor in the input.
-</Callout>
-
-## Content
-
-The controls in a group follow their own content rules. The group adds two of its own.
-
-**Write group text as the value reads.** https://, .com, kg. The text is part of the value people build, so write it exactly as it will appear, not as an instruction such as Enter a domain.
+**Show the part of a value that never changes.** Put https:// or .com next to the input as [fixed text](#with-text). People see the whole value but only type the part that changes. Write the text exactly as the value reads, not as an instruction such as Enter a domain. An icon, a unit or a button that belongs inside the edge of one field goes into an [input group](/docs/input-group).
 
 ## Variants
 
-A group has no variants of its own. It takes the look of the controls inside it.
+A group has no look of its own. It takes the look of the controls inside it, and there are three ways to lay them out.
 
-- **Horizontal.** The default. Controls sit side by side.
-- **Vertical.** Set `orientation="vertical"` to stack controls, such as zoom in and zoom out on a map. Turn the separators to `orientation="horizontal"`.
-- **Nested.** A group of groups, such as page numbers next to previous and next. The outer group spaces the inner ones 8 px apart.
+<Looks>
+  <Look
+    name="Horizontal"
+    sample={
+      <Group aria-label="Order actions">
+        <Button variant="outline">Print</Button>
+        <GroupSeparator />
+        <Button variant="outline">Export</Button>
+      </Group>
+    }
+  >
+    The default. Controls sit side by side.
+  </Look>
+  <Look
+    name="Vertical"
+    sample={
+      <Group aria-label="Zoom" orientation="vertical">
+        <Button aria-label="Zoom in" size="icon" variant="outline">
+          <ZoomInIcon />
+        </Button>
+        <GroupSeparator orientation="horizontal" />
+        <Button aria-label="Zoom out" size="icon" variant="outline">
+          <ZoomOutIcon />
+        </Button>
+      </Group>
+    }
+  >
+    Controls stand on top of each other, such as zoom in and zoom out on a map.
+  </Look>
+  <Look
+    name="Nested"
+    sample={
+      <Group aria-label="Pages">
+        <Group aria-label="Page numbers">
+          <Button className="min-w-8" variant="outline">
+            1
+          </Button>
+          <GroupSeparator />
+          <Button className="min-w-8" variant="outline">
+            2
+          </Button>
+        </Group>
+        <Group aria-label="Back and forward">
+          <Button aria-label="Previous" size="icon" variant="outline">
+            <ArrowLeftIcon />
+          </Button>
+          <GroupSeparator />
+          <Button aria-label="Next" size="icon" variant="outline">
+            <ArrowRightIcon />
+          </Button>
+        </Group>
+      </Group>
+    }
+  >
+    A group of groups, such as page numbers next to previous and next. The outer group spaces the
+    inner ones 8 px apart.
+  </Look>
+</Looks>
 
 ## Behavior
 
-A group should feel like one control with several keys. It changes how the controls look together, never how each one works.
-
-**Keep every control its own Tab stop.** Tab moves from one control to the next, in reading order. Each button, input or menu answers the keyboard as it would on its own.
-
-**Use a toolbar for a long row.** Eight icon buttons in a group are eight Tab stops, and keyboard users press Tab eight times to get past them. A [toolbar](/docs/toolbar) makes the row one stop, with the arrow keys inside.
-
-**Keep the edge whole around a focused input.** When an input, select or number field next to a separator has focus, the separator takes the ring color and moves 1 px. The focus edge then runs unbroken around the field.
+**Every control stays its own Tab stop.** Tab moves from one control to the next, in reading order. So eight icon buttons in a group are eight Tab stops, and people on a keyboard press Tab eight times to get past them. For a long row take a [toolbar](/docs/toolbar). It makes the row one stop, with the arrow keys inside.
 
 ### Specifications
 
@@ -126,6 +159,12 @@ Import the group and the separator. Name the group, and put a separator between 
 
 <Snippet name="group-usage" title="order-actions.tsx" highlight={[5, 7]} />
 
+### What to look out for
+
+- **A control has to be a direct child.** The group styles its direct children by their `data-slot`. A control inside a `<div>` of your own does not join the row.
+- **Make the fixed text a label.** With `render={<Label htmlFor="domain" />}` on `GroupText`, a press on https:// puts the cursor in the input.
+- **A line between filled buttons needs its own color.** Pass `className="bg-primary/72"` to the separator, [as here](#with-menu), or people don't see it on the fill.
+
 ## Anatomy
 
 A group renders a `<div role="group">` around your controls. Each part has a `data-slot`, so you can style or test it without new class names.
@@ -145,9 +184,9 @@ A group renders a `<div role="group">` around your controls. Each part has a `da
   }}
 />
 
-- **Group.** A `<div role="group">`. It styles its direct children by their `data-slot`, so a control must be a direct child to join the row.
+- **Group.** A `<div role="group">`. It joins its direct children and spaces inner groups apart.
 - **Group text.** A `<div>` with a muted fill. Pass `render` to make it a label.
-- **Separator.** A Separator in the input color. It is drawn only, and Tab skips it.
+- **Separator.** A Separator in the input color. It is drawn only, and Tab skips it. Next to a focused input, select or number field it takes the ring color and moves 1 px, so the focus edge runs unbroken around the field.
 - **Controls.** Your buttons, inputs, selects and menu triggers. They keep their own parts and slots.
 
 ## API reference
@@ -249,27 +288,23 @@ It sets `data-slot="group-text"`.
 
 ## Examples
 
-### Small size
+### Sizes
 
-<Example name="group-3" />
+The size sits on each control. An icon button takes the icon size of the same height.
 
-### Large size
-
-<Example name="group-4" />
+<Example name="group-sizes" />
 
 ### With disabled button
 
 <Example name="group-5" />
 
-### With start labeled text
+### With text
 
-<Example name="group-7" />
-
-### With end text
-
-<Example name="group-8" />
+<Example name="group-text" />
 
 ### Vertical
+
+Set `orientation="vertical"` on the group, and turn its separators to `orientation="horizontal"`.
 
 <Example name="group-9" />
 
@@ -277,23 +312,23 @@ It sets `data-slot="group-text"`.
 
 <Example name="group-10" />
 
+### With menu
+
+The main action and a menu of other ways to do it.
+
+<Example name="group-13" />
+
 ### With popup
 
 <Example name="group-11" />
 
-### With input group
-
-<Example name="group-12" />
-
-### With menu
-
-The main action and a menu of other ways to do it. Between filled buttons, the separator takes the primary color at 72%, so the line shows on the fill.
-
-<Example name="group-13" />
-
 ### With select
 
 <Example name="group-14" />
+
+### With input group
+
+<Example name="group-12" />
 
 ## Resources
 
@@ -315,20 +350,5 @@ The main action and a menu of other ways to do it. Between filled buttons, the s
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[
-    {
-      name: '16 December 2026',
-      description: 'Five new scenes. They are sorted by task now.',
-      pr: 54,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Eight scenes from real work, built only from our own components.',
-      pr: 43,
-    },
-    {
-      name: '10 December 2026',
-      description: 'First release.',
-    },
-  ]}
+  rows={[{ name: '10 December 2026', description: 'First release.' }]}
 />

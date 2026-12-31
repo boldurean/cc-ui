@@ -220,9 +220,13 @@ For a question that screen readers announce and a message when the answer is mis
 
 ### Disabled
 
+An answer that is off says why, right below its name. `aria-describedby` ties the two together, so a screen reader reads the reason too.
+
 <Example name="radio-group-2" />
 
 ### With description
+
+The gray line belongs to the answer above it, again with `aria-describedby`.
 
 <Example name="radio-group-3" />
 
@@ -264,20 +268,5 @@ For a question that screen readers announce and a message when the answer is mis
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[
-    {
-      name: '16 December 2026',
-      description: 'Six new scenes. They are sorted by task now.',
-      pr: 54,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Eight scenes from real work, built only from our own components.',
-      pr: 43,
-    },
-    {
-      name: '10 December 2026',
-      description: 'First release on the Base UI Radio Group.',
-    },
-  ]}
+  rows={[{ name: '10 December 2026', description: 'First release on the Base UI Radio Group.' }]}
 />

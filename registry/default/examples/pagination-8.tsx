@@ -119,8 +119,7 @@ const slotsFor = (page: number, lastPage: number): Slot[] => {
   return [1, 'before', page, 'after', lastPage];
 };
 
-const endClassName =
-  'aria-disabled:pointer-events-none aria-disabled:opacity-64 sm:px-2 @max-2xs:h-8';
+const endClassName = 'sm:px-2 @max-2xs:h-8';
 
 type PagerProps = { page: number; lastPage: number; onTurn: (page: number) => void };
 

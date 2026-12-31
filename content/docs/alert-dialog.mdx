@@ -5,52 +5,41 @@ description: An alert dialog stops the work and asks people to confirm an action
 
 <Example name="alert-dialog-1" />
 
-People meet alert dialogs right before an action they can't take back, such as deleting an account or writing off stock. Every alert dialog is made of three parts.
-
-- **Trigger.** The button that opens the dialog. Its label ends with an ellipsis, because the dialog asks before anything happens.
-- **Header.** A title that asks the question and a description that says what happens next.
-- **Footer.** The answers: a way out and the action itself.
-
-The dialog sits over a dimmed page and ignores presses outside it. People leave it only by answering.
+People meet alert dialogs right before an action they can't take back, such as deleting an account or writing off stock. Everything else waits until they have answered.
 
 ## Best practices
 
-**Use an alert dialog only for a choice people must make now.** It stops all other work on the page. If the message only informs, a [toast or an alert](/docs/messages) says it without the stop. If the action can come back, [Undo](/docs/deleting) beats a question.
+**Use an alert dialog only for a choice people must make now.** A question takes people out of what they were doing, so it has to be worth it. When the action can be undone, [Undo](/docs/deleting) beats a question. A restart can't be undone and cuts people off for a while, so it is worth one, although nothing is lost. When the message only informs, a [toast or an alert](/docs/messages) says it without the stop.
 
-**Don't open it while the page loads.** People have done nothing yet, so a question out of nowhere reads as a fault. When something is wrong from the start, such as a lost connection, say it in an inline [alert](/docs/alert) and let people carry on.
+**Never open it while the page loads.** People have done nothing yet, so a question out of nowhere reads as a fault. When something is wrong from the start, such as a lost connection, say it in an [alert](/docs/alert) on the page and let people carry on.
 
-## Content
+**Ask the question in the title.** People often read only the title and the buttons, so those have to make sense alone. Write off 12 parts? names the action and what it touches, and the button below it says Write off.
 
-People often read only the title and the buttons. A dialog that makes sense from those two alone gets a correct answer fast.
+**Say the consequence in the description.** What changes, and whether it can be undone, in one or two sentences: The parts leave the stock count for good. You can't undo this. Repeating the title only makes the dialog longer.
 
-**Ask the question in the title.** Write off 12 parts? names the action and what it touches.
+**Call the way out Cancel, or say what stays.** People look for Cancel in every dialog. Keep draft and Stay signed in are just as clear, because they say what happens. They are the better choice when the question is about canceling something, such as an order. Two buttons that both say Cancel leave people guessing.
 
-<Callout tone="developer">
-  The popup is `role="alertdialog"`. `AlertDialogTitle` names it and `AlertDialogDescription` is
-  read with it as it opens. Keep the consequence in the description, so screen reader users hear it
-  before they answer.
-</Callout>
-
-**Use the description for the consequence.** One or two sentences: what changes, and whether it can be undone. Don't repeat the title.
+<DoDont>
+  <Dont>
+    <Button variant="ghost">Cancel</Button>
+    <Button variant="destructive">Cancel order</Button>
+  </Dont>
+  <Do>
+    <Button variant="ghost">Keep order</Button>
+    <Button variant="destructive">Cancel order</Button>
+  </Do>
+</DoDont>
 
 **Keep it short enough to fit at 200% zoom.** The dialog doesn't scroll. When people enlarge the text, a long title or description pushes the buttons off the screen, and they can't answer at all.
 
-**Call the way out Cancel, or say what stays.** People look for Cancel in every dialog. Keep draft and Stay signed in are just as clear, because they say what happens. They are the better choice when the question is about canceling something, such as an order.
-
 ## Variants
 
-The footer comes in two styles. Pick it by how much the dialog says.
-
-- **Default footer.** The dialog becomes a white sheet in a gray frame, and the answers stand on the frame, 8 px from its edges. It sets the answers apart from the question, and fits most dialogs.
-- **Bare footer.** No frame. The answers stand on the same white as the question. It suits a short question, where a frame would make the dialog look heavier than the choice.
+- **Default footer.** The dialog is a white sheet in a gray frame, and the answers stand on the frame, apart from the question. It fits most dialogs.
+- **[Bare footer](#bare-footer).** No frame. The answers stand on the same white as the question. It suits a short question, where a frame would make the dialog look heavier than the choice.
 
 ## Behavior
 
-An alert dialog has one job: get a clear answer. Everything it does keeps people on that answer and makes a wrong one hard.
-
-**Block the page until people answer.** The page behind dims and stops reacting. A press outside does nothing, because a stray press should never count as an answer. Escape and Cancel close the dialog.
-
-**Put the way out first in the code.** When the dialog opens, focus moves to the first button inside it. With Cancel or Keep draft first, an Enter pressed too early changes nothing.
+**It waits for an answer.** The page behind dims and stops reacting. A press outside does nothing, because a stray press should never count as an answer. Escape and Cancel close the dialog.
 
 ### Specifications
 
@@ -108,6 +97,12 @@ Import the parts. Each answer is an `AlertDialogClose` rendered as a Button, so 
 
 <Snippet name="alert-dialog-usage" title="write-off-parts.tsx" highlight={[26, 27, 28, 29]} />
 
+### What to look out for
+
+- **Put the way out first in the code.** When the dialog opens, the focus goes to the first button inside it. With Cancel or Keep draft first, an Enter pressed too early changes nothing.
+- **Keep the consequence in `AlertDialogDescription`.** Screen readers read it with the title as the dialog opens, so people hear it before they answer.
+- **There is no panel.** Dialog has a `DialogPanel` for its content. Here, put extra content, such as a field, in a plain element between the header and the footer.
+
 ## Anatomy
 
 The root renders nothing. The trigger is a `<button>` in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`, so you can style or test it without new class names.
@@ -164,11 +159,6 @@ The root renders nothing. The trigger is a `<button>` in place, and the popup go
 - **Header.** A plain `<div>` around the title and the description. Base UI links both to the popup, so a screen reader reads them when the dialog opens.
 - **Footer.** A plain `<div>` around the answers. A row on wide screens, a stack on phones.
 - **Close.** The Base UI `AlertDialog.Close`. Every answer is one, rendered as a Button.
-
-<Callout>
-  Unlike Dialog, which has `DialogPanel`, an alert dialog has no panel. Put any extra content in a
-  plain element between the header and the footer.
-</Callout>
 
 ## API reference
 
@@ -451,19 +441,9 @@ Every draft has its own Discard… button, and one alert dialog serves them all.
   columns={['Date', 'Changes']}
   rows={[
     {
-      name: '16 December 2026',
-      description: 'Six new scenes. They are sorted by task now.',
-      pr: 54,
-    },
-    {
       name: '15 December 2026',
       description: 'No faint line shows over the footer anymore.',
       pr: 46,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Seven scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '15 December 2026',

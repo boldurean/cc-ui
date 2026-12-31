@@ -89,7 +89,7 @@ const Tools = ({ tool, onPick, onUndo, canUndo }: ToolsProps) => (
     <Toolbar aria-label="Plan tools" className="shrink-0 flex-col" orientation="vertical">
       <ToggleGroup
         aria-label="Tool"
-        className="flex-col gap-1"
+        className="gap-1"
         onValueChange={(next) => onPick(toolNames.find((name) => name === next.at(0)) ?? tool)}
         orientation="vertical"
         value={[tool]}

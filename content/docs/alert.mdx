@@ -3,59 +3,90 @@ title: Alert
 description: An alert tells people about something that matters on the page they are on.
 ---
 
+import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from 'lucide-react';
+import { Alert, AlertTitle } from '../../registry/default/ui/alert';
+
 <Example name="alert-1" />
 
-People meet alerts at the top of a form, above a table or inside a card, when something there needs their attention. An alert stays on the page until the reason for it is gone. Every alert is made of up to four parts.
-
-- **Icon.** An optional symbol on the left that says what kind of message it is.
-- **Title.** A short line that says what happened.
-- **Description.** One or two sentences that say what people can do about it.
-- **Action.** Optional buttons on the right, such as Dismiss or Try again.
+People meet alerts at the top of a form, above a table or inside a card, when something there needs their attention. An alert stays on the page until the reason for it is gone. News that goes by itself, or a question that stops people, is a job for another part, and [Messages](/docs/messages) says which one.
 
 ## Best practices
 
-**Use an alert for a message about this page.** It sits next to the content it is about, and stays there while people read.
+**Put the alert where the problem is.** An alert above a form explains the form. An alert above the page header makes people search for what it is about. Only news for the whole site, such as [planned work tonight](/docs/scenes/alert#planned-work-tonight), runs as a banner above the page bar.
 
-**Put the alert where the problem is.** An alert above a form explains the form. An alert above the page header makes people search for what it is about. Only news for the whole site, such as planned work tonight, runs as a banner above the page bar.
+**Write a title that stands on its own.** People read the title first and often stop there. A clear one, such as Only 3 rack servers left, tells them enough to decide whether to read on.
 
-## Content
-
-People read the title first and often stop there. A clear title tells them enough to decide whether to read on.
-
-**Say what to do next in the description.** The title names the problem, the description gives the way out. One or two sentences or a short list are enough. More belongs on its own page.
+**Say what to do next in the description.** The title names the problem, and the description gives the way out, such as Order more this week. One or two sentences or a short list are enough. More belongs on its own page.
 
 ## Variants
 
 The variant tells people what kind of message it is. Pick it by meaning, not by look.
 
-- **Default.** A neutral note, such as a change to how a page works. A plain frame with a muted icon.
-- **Info.** Something useful to know that needs no action, such as a planned outage.
-- **Success.** Something finished well and the result stays on the page, such as an import that is done.
-- **Warning.** Something may go wrong if people don't act, such as low stock.
-- **Error.** Something went wrong and people need to act, such as a failed payment.
-
-Every colored variant tints the frame and the fill with its color and draws the icon in it. The text stays in the normal ink, so it reads the same in every variant.
+<Looks>
+  <Look
+    name="Default"
+    sample={
+      <Alert>
+        <InfoIcon />
+        <AlertTitle>New start page</AlertTitle>
+      </Alert>
+    }
+  >
+    A neutral note, such as a change to how a page works.
+  </Look>
+  <Look
+    name="Info"
+    sample={
+      <Alert variant="info">
+        <InfoIcon />
+        <AlertTitle>Restart at 18:00</AlertTitle>
+      </Alert>
+    }
+  >
+    Something useful to know that needs no action, such as a planned outage.
+  </Look>
+  <Look
+    name="Success"
+    sample={
+      <Alert variant="success">
+        <CircleCheckIcon />
+        <AlertTitle>1,278 imported</AlertTitle>
+      </Alert>
+    }
+  >
+    Something finished well and the result stays on the page, such as an import that is done.
+  </Look>
+  <Look
+    name="Warning"
+    sample={
+      <Alert variant="warning">
+        <TriangleAlertIcon />
+        <AlertTitle>Only 3 left</AlertTitle>
+      </Alert>
+    }
+  >
+    Something may go wrong if people don't act, such as low stock.
+  </Look>
+  <Look
+    name="Error"
+    sample={
+      <Alert variant="error">
+        <CircleAlertIcon />
+        <AlertTitle>Payment failed</AlertTitle>
+      </Alert>
+    }
+  >
+    Something went wrong and people need to act, such as a failed payment.
+  </Look>
+</Looks>
 
 ## Behavior
 
-An alert is calm. It doesn't move, fade or close on its own, so people can read it at their own pace.
+**It waits for people.** An alert is calm. It doesn't move, fade or close on its own, so people can read it at their own pace.
 
-<Callout tone="developer">
-  When Dismiss removes the alert, move focus to the content it was about, or to the next control.
-  Otherwise focus goes with the alert, and keyboard and screen reader users must find their place
-  again.
-</Callout>
+**A screen reader reads it out at once.** It does so the moment the alert appears, even in the middle of something else. That is right for a failed payment. A calm note can [wait its turn](#what-to-look-out-for).
 
-**Speak up for screen readers.** By default every alert has `role="alert"`, so screen readers read it out the moment it appears, even in the middle of something else.
-
-<Callout tone="developer">
-  For a message that is not urgent, pass `role="status"`. Screen readers then wait until they finish
-  what they are reading.
-</Callout>
-
-**Line up the text.** The icon sits beside the first line of the title. The title and the description share one column, so the left edge of the text stays straight.
-
-**Move the actions when the alert is narrow.** One button sits on the right, centered on the text, in an alert from 384 px wide. Two or more need 448 px. In a narrower alert they move under the description and stay at the right end, so the text keeps its width. The alert measures itself, so it fits a side panel on a wide screen as well as a phone.
+**The buttons go where they have room.** In a wide alert, buttons such as Dismiss or Try again stand on the right. In a narrow one they move under the description, so the text keeps its width. The alert measures itself, so it fits a side panel on a wide screen as well as a phone.
 
 ### Specifications
 
@@ -98,6 +129,11 @@ An alert is calm. It doesn't move, fade or close on its own, so people can read 
 Import the parts. Put an icon first, then the title and the description. The alert lines them up for you.
 
 <Snippet name="alert-usage" title="low-stock.tsx" highlight={[5, 6]} />
+
+### What to look out for
+
+- **Not every alert is urgent.** Each one has `role="alert"`, which interrupts a screen reader. For a message that can wait, pass `role="status"`. Screen readers then finish what they are reading first.
+- **The focus needs a new place.** When Dismiss removes the alert, move the focus to the content it was about, or to the next control. Otherwise the focus goes with the alert, and people with a keyboard or a screen reader must find their place again.
 
 ## Anatomy
 
@@ -182,11 +218,11 @@ The buttons. Renders a `<div>` and takes every native `<div>` prop. Use extra-sm
 
 ## Examples
 
-### With icon
+### Variants
 
-<Example name="alert-2" />
+<Example name="alert-variants" />
 
-### With icon and actions
+### With actions
 
 <Example name="alert-3" />
 
@@ -195,22 +231,6 @@ The buttons. Renders a `<div>` and takes every native `<div>` prop. Use extra-sm
 The alert has no room for its buttons beside the text, so they stand under it.
 
 <Example name="alert-22" />
-
-### Info
-
-<Example name="alert-4" />
-
-### Success
-
-<Example name="alert-5" />
-
-### Warning
-
-<Example name="alert-6" />
-
-### Error
-
-<Example name="alert-7" />
 
 ## Resources
 
@@ -237,16 +257,6 @@ The alert has no room for its buttons beside the text, so they stand under it.
         'The buttons follow the width of the alert, not of the window. Below 384 px, or 448 px with two or more, they stand under the text, at the right end, so a narrow card on a wide screen no longer squeezes the words. Title and description also stay in one column without an icon. An alert with buttons can no longer stretch its parent, so give the parent a width.',
       pr: 56,
       notify: true,
-    },
-    {
-      name: '16 December 2026',
-      description: 'Six new scenes. They are sorted by task now.',
-      pr: 54,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Eight scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '10 December 2026',

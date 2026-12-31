@@ -61,7 +61,7 @@ export function NumberField22() {
         </dl>
       </CardPanel>
       <CardFooter className="justify-end">
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button>Extend</Button>
       </CardFooter>
     </Card>

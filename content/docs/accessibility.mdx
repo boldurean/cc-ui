@@ -3,11 +3,7 @@ title: Accessibility
 description: What CC UI does for people who use a keyboard, a screen reader or larger text, and what your app still has to do.
 ---
 
-Every CC UI part is built on Base UI, so roles, keys and focus come with it. Some things only your app can do: name things, write the words and keep the order. This page says which is which.
-
-- **What the parts do.** Keyboard, focus, touch, status and text size, out of the box.
-- **What your app does.** Names, labels, order and words.
-- **How to check.** A short list to run before a screen ships.
+Every part is built on Base UI, so roles, keys and focus come with it. Some things only your app can do: name things, write the words and keep the order.
 
 ## What the parts do for you
 
@@ -18,38 +14,36 @@ Every CC UI part is built on Base UI, so roles, keys and focus come with it. Som
 
 ## What your app must do
 
-**Name every icon-only control.** A bin icon means nothing to a screen reader, so people hear only "button". Give it an `aria-label`, such as Delete order, and a [tooltip](/docs/tooltip) with the same words when not everyone knows the icon.
+**Name every icon-only control.** Without a name people hear only "button". Give it an `aria-label`, such as Delete order, and a [tooltip](/docs/tooltip) with the same words when not everyone knows the icon.
 
-**Put a label on every field.** Wrap the control in a [Field](/docs/field) with a label. A placeholder goes as soon as people type. An `aria-label` alone is enough only for a search box, and where the place already says what it is, such as a row of a table.
+**Put a label on every field.** Wrap the control in a [Field](/docs/field) with a label. An `aria-label` alone is enough only for a search box, and where the place already says what it is, such as a row of a table.
 
-**Name every group.** A group of boxes has its question as the [legend](/docs/fieldset). A toolbar, a row of buttons or a segmented control gets an `aria-label`, such as Text alignment. A screen reader says it when people come in.
+**Name every group.** A group of boxes has its question as the [legend](/docs/fieldset). A toolbar, a row of buttons or a segmented control gets an `aria-label`, such as Text alignment.
+
+**Name every navigation.** People jump from one to the next by its name. An app with a sidebar and a menu at the top has two, so call one Main and the other after what it holds, such as Quick links.
 
 **Keep the name people hear the same as the words they see.** People who steer by voice say the label they see. An `aria-label` with other words breaks their command.
 
 **Keep the name when the state changes.** The pressed look already says that it is on. A name that flips from Mute to Unmute sounds like another control.
 
-**Keep the order on screen and in the code the same.** People who use Tab or a screen reader move in source order. Never reorder with CSS `order` or a positive `tabIndex`.
+**Keep the order on screen and in the code the same.** Tab and screen readers go by the code, so a button that CSS moved up is still reached last. Use `order` only on a phone, where nobody tabs. There the main button of a footer stands on top, in reach of the thumb. Never use a positive `tabIndex`.
 
-**Leave the focus ring some room.** A box that scrolls or hides what sticks out of it cuts the ring off too, and people on a keyboard lose their place. Give the box 4 px of padding, or draw the ring inside the control with `focus-visible:ring-inset`.
+**Leave the focus ring some room.** A box that scrolls or hides what sticks out of it cuts the ring off too. Give the box 4 px of padding, or draw the ring inside the control with `focus-visible:ring-inset`.
 
-**Move focus only when people do.** When the focused row, tag or toast goes away, send focus to the next one, never to the top of the page.
+**Move focus only when people do.** When the focused row, tag or toast goes away, send focus to the next one, never to the top of the page. [Deleting](/docs/deleting#do-it-at-once-and-offer-undo) has the code.
 
-**Give every page its own title.** Screen readers, tabs and history all read it. Name the page people are on, then the app.
+**Give every page its own title.** Name the page people are on, then the app. Screen readers, tabs and history all read it.
 
 ## How to check a screen
 
-Run these before a screen ships. Each one finds problems the others miss.
+Each of these finds problems the others miss.
 
 1. **Keyboard only.** Put the mouse away and do the whole task. In Safari, turn on Press Tab to highlight each item first, or Tab skips buttons.
 2. **A screen reader.** VoiceOver with Safari, and NVDA with Firefox or Chrome. Every control says what it is, and every change is read once.
 3. **Big text.** Zoom to 200% and set the largest text size. Nothing clips, nothing overlaps.
 4. **A narrow window.** 320 px wide. Everything still fits and works.
 5. **Dark mode.** Every word and edge still reads.
-
-<Callout tone="developer">
-  Base UI's `DirectionProvider` and `dir="rtl"` on `html` turn on right to left. Check each screen
-  with them once if your app ships in Arabic or Hebrew.
-</Callout>
+6. **Right to left**, if your app ships in Arabic or Hebrew. The `DirectionProvider` of Base UI and `dir="rtl"` on `html` turn it on.
 
 ## Resources
 
@@ -65,11 +59,4 @@ Run these before a screen ships. Each one finds problems the others miss.
       ],
     },
   ]}
-/>
-
-## Change log
-
-<FactsTable
-  columns={['Date', 'Changes']}
-  rows={[{ name: '10 December 2026', description: 'First version.' }]}
 />

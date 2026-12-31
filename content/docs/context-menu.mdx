@@ -5,49 +5,37 @@ description: A context menu opens at the pointer on a right-click or a long pres
 
 <Example name="context-menu-1" />
 
-People meet context menus when they right-click a row, a card or a file, or press and hold it on a touch screen. Every context menu is made of three parts.
-
-- **Trigger area.** The element people right-click. It can be a whole card, a table row or a canvas.
-- **Popup.** A small panel that opens where the pointer is.
-- **Items.** The actions, with optional icons, shortcuts, groups, checkboxes, radio items and submenus.
+People meet context menus when they right-click a row, a card or a file, or press and hold it on a touch screen. The menu opens right there, with the actions for that one thing, so nobody has to look for a button first.
 
 ## Best practices
 
-**Use a context menu as a shortcut, never as the only way.** People who don't know about right-click, and most people on touch screens, never find it. Every action in it must also be reachable from a visible button or a [menu](/docs/menu).
+**Use a context menu as a shortcut, never as the only way.** People who don't know about right-click, and most people on touch screens, never find it. Every action in it must also be reachable from a visible button or a [menu](/docs/menu), as in the example [with a menu button](#with-a-menu-button).
 
 **Offer it on every item of a kind, or on none.** When some rows open a menu and others don't, people think the page broke and stop trying.
 
 **Show only actions for the thing under the pointer.** People right-click a row to act on that row. Page-wide actions such as Settings belong in the page's own menu.
 
-**Leave out what doesn't apply.** A context menu is about one thing. A faded Paste on a row with nothing to paste is noise, so drop the item. Fading belongs in a [menu](/docs/menu), where people learn what sits where.
+**Leave out what never fits, and dim what can't run now.** A context menu is about one thing, so Unpack is not there for a file that is no archive. Restart on a server that is starting up keeps its place and fades, because it works again in a minute.
 
-**Mark the trigger area when it isn't obvious.** A dashed edge and a hint such as Right-click or press and hold here, as in the examples, tell people the area holds a menu. On real content, such as a row, the hover state is enough.
+**Mark the trigger area when it isn't obvious.** A dashed edge and a hint such as Right-click or press and hold here tell people that the area holds a menu. On real content, such as a row, the hover state is enough.
 
-**Leave text fields to the browser.** People right-click a field to paste or fix a spelling. An input inside a trigger area opens your menu instead, and the browser's paste and spelling fixes are gone.
+**Leave text fields to the browser.** People right-click a field to paste or to fix a spelling. An input inside a trigger area opens your menu instead, and the paste and the spelling fixes of the browser are gone.
 
 ## Variants
 
-- **Items.** Plain actions. Add an icon before the label, and `inset` on items without one, so the labels line up.
-- **Link items.** `ContextMenuLinkItem` renders a real `<a>`, so the address shows in the status bar and people can open it in a new tab.
-- **Checkbox items.** On and off settings of the thing, such as Show hidden files in a folder. A check mark shows the on state.
-- **Switch items.** The same, with a small switch at the end instead of a check. For settings that take effect at once.
-- **Radio items.** One choice out of a few, such as a low, normal or high priority.
-- **Submenus.** A trigger item with a chevron that opens a second popup to the side.
+The items are the same as in a [menu](/docs/menu#variants), and the same rules hold for their words, their number and the keys. Three examples show them all.
+
+- **[Actions and links](#actions-and-links).** What people do with the thing, and the pages that belong to it.
+- **[Choices](#choices).** Checkboxes, switches and radio items, such as Show hidden files in a folder. The menu stays open, so people can change several in a row.
+- **[Submenus](#nested-menu).** An item with a chevron that opens a second popup to the side.
 
 ## Behavior
 
-The words, the length and the keys are those of a [menu](/docs/menu).
+**It opens where people are looking.** The popup comes up at the pointer, so the first item is right under the finger or the cursor. Near the edge of the screen it flips or slides to stay in view.
 
-**Open where people are looking.** The popup opens at the pointer, so the first item is right under the finger or the cursor. Near the edge of the screen it flips or slides to stay in view.
+**Keep the target marked while the menu is open.** People want proof that Delete hits the row they meant, so the row stays highlighted until the menu closes.
 
-**Keep the target marked while the menu is open.** People want proof that Delete hits the row they meant. Keep the row highlighted until the menu closes.
-
-<Callout tone="developer">
-  The trigger area carries `data-popup-open` while its menu is open. When each row is its own
-  trigger, style the row with it.
-</Callout>
-
-**Open on a long press on touch.** Touch screens have no right-click. Holding a finger on the trigger area opens the same menu. There the text inside can't be selected, because one long press can't do both. With a mouse it still can.
+**A long press opens it on a touch screen.** Touch screens have no right-click, so people hold a finger on the trigger area. The text inside can't be selected there, because one long press can't do both. With a mouse it still can.
 
 ### Specifications
 
@@ -96,9 +84,15 @@ The words, the length and the keys are those of a [menu](/docs/menu).
 
 ## Usage
 
-Import the parts. Wrap the area people right-click in `ContextMenuTrigger`, and put the items in `ContextMenuPopup`.
+Import the parts. Wrap the area people right-click in `ContextMenuTrigger`, such as a card, a table row or a whole canvas. Put the items in `ContextMenuPopup`.
 
 <Snippet name="context-menu-usage" title="order-card.tsx" highlight={[11]} />
+
+### What to look out for
+
+- **Mark the open row with `data-popup-open`.** The trigger area carries it while its menu is open. When each row is its own trigger, style the row with it.
+- **Write the actions once.** The items of a context menu work in a `MenuPopup` too, so one list serves the right click and the button, [as here](#with-a-menu-button).
+- **Line up items with and without an icon.** Put `inset` on those without one.
 
 ## Anatomy
 
@@ -264,6 +258,12 @@ The menu itself. Renders the portal, the positioner and the Base UI `ContextMenu
       description: 'Places the popup next to an element instead of the pointer.',
     },
     {
+      name: 'finalFocus',
+      type: 'boolean | RefObject<HTMLElement | null> | ((closeType) => boolean | void | HTMLElement | null)',
+      description:
+        'Where focus goes on close. By default, back to where it was. Name the next row when an item takes this one away.',
+    },
+    {
       name: 'portalProps',
       type: 'ContextMenu.Portal.Props',
       description: 'Props for the portal, such as container or keepMounted.',
@@ -308,7 +308,7 @@ An action. Renders the Base UI `ContextMenu.Item` on a `<div>` with `role="menui
       name: 'variant',
       type: "'default' | 'destructive'",
       default: "'default'",
-      description: 'destructive colors the label red, for actions that delete or cannot be undone.',
+      description: 'destructive colors the label red, for an action after which something is gone.',
     },
     {
       name: 'inset',
@@ -424,7 +424,7 @@ A line between items or groups. Renders the Base UI `ContextMenu.Separator` with
 
 ### ContextMenuShortcut
 
-A key hint at the end of an item. Renders a `<kbd>`. It only shows the shortcut, so bind the keys yourself.
+A key hint at the end of an item. Renders a `<kbd>`. It only shows the shortcut, so bind the keys yourself. A key for one row works while that row has the focus, as in [Sort a ticket](/docs/scenes/context-menu#sort-a-ticket).
 
 ### ContextMenuSub
 
@@ -469,37 +469,25 @@ The submenu's popup. Renders a `ContextMenuPopup` on the inline-end side of its 
 
 ### With a menu button
 
-Right-click the file, or press the ⋯ button. Both open the same actions. A context menu is a shortcut, so put its actions in a visible menu too, for people on touch screens and keyboards.
+Right-click the file, or press the ⋯ button. Both open the same list, and it is written once. People on touch screens and keyboards find it behind the button.
 
 <Example name="context-menu-9" />
 
-### With link
+### Actions and links
 
-<Example name="context-menu-2" />
+The items of an order, with icons, shortcuts and group labels. `ContextMenuLinkItem` leads to the pages that belong to it.
+
+<Example name="context-menu-actions" />
+
+### Choices
+
+`ContextMenuCheckboxItem` with a check mark or with `variant="switch"`, and a `ContextMenuRadioGroup` with a label. They all keep the menu open.
+
+<Example name="context-menu-choices" />
 
 ### Nested menu
 
 <Example name="context-menu-3" />
-
-### With checkbox
-
-<Example name="context-menu-4" />
-
-### With group label
-
-<Example name="context-menu-5" />
-
-### With icons
-
-<Example name="context-menu-6" />
-
-### With radio group
-
-<Example name="context-menu-7" />
-
-### With switch
-
-<Example name="context-menu-8" />
 
 ## Resources
 
@@ -531,21 +519,17 @@ Right-click the file, or press the ⋯ button. Both open the same actions. A con
   columns={['Date', 'Changes']}
   rows={[
     {
+      name: '31 December 2026',
+      description: 'Items with inset line up with the items that have an icon. They were 4 px off.',
+      pr: 114,
+      notify: true,
+    },
+    {
       name: '17 December 2026',
       description:
         'On a phone, a long press opens only the menu. It no longer selects the text under the finger as well.',
       pr: 71,
       notify: true,
-    },
-    {
-      name: '16 December 2026',
-      description: 'Nine new scenes. They are sorted by task now.',
-      pr: 52,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Four scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '10 December 2026',

@@ -59,7 +59,7 @@ export function PaginationLink({
             size,
             variant: isActive ? 'outline' : 'ghost',
           }),
-          'focus-visible:z-10',
+          'focus-visible:z-10 aria-disabled:pointer-events-none aria-disabled:opacity-64',
           className
         ),
     'data-active': isActive,

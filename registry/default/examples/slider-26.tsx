@@ -53,8 +53,8 @@ const Price = ({ name, onCommit, ...limits }: PriceProps) => {
 };
 
 export function Slider26() {
-  const [range, setRange] = useState<number | readonly number[]>([20, 60]);
-  const [from = 0, to = highest] = [range].flat();
+  const [range, setRange] = useState<readonly number[]>([20, 60]);
+  const [from = 0, to = highest] = range;
   const found = bars.reduce(
     (sum, { start, parts }) => sum + parts * shareInRange(start, from, to),
     0

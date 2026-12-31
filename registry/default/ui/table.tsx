@@ -133,3 +133,9 @@ export function TableCaption({
     />
   );
 }
+
+export const firstColumnStays =
+  '[&_:is(th,td):first-child]:sticky [&_:is(th,td):first-child]:start-0 [&_:is(th,td):first-child]:z-1 [&_:is(th,td):first-child]:bg-background [&_:is(th,td):first-child]:shadow-[1px_0_var(--border)] [&_:is(th,td):not(:first-child)_*]:scroll-ms-44';
+
+export const headerStays =
+  '[&_th]:sticky [&_th]:top-0 [&_th]:z-1 [&_th]:bg-background [&_th]:shadow-[0_1px_var(--border)] [&_td_*]:scroll-mt-11';

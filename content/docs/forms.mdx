@@ -5,9 +5,9 @@ description: Ask for little, check it once, and say what came of it.
 
 <Case when="A few fields" uses={['Form', 'Field']} scene="form-4">
 
-## One column, one button
+## One column, one main button
 
-People go from top to bottom. The button says what happens: Add site.
+People go from top to bottom. Two short answers that belong together may share a line. The button says what happens: Add site.
 
 </Case>
 
@@ -23,7 +23,7 @@ Fields that belong together stand under one legend.
 
 ## Steps
 
-Three to five of them. Each is checked before the next one opens.
+A long form has three to five of them, and this is a piece of one. Each step is checked before the next one opens.
 
 </Case>
 
@@ -35,13 +35,13 @@ Three to five of them. Each is checked before the next one opens.
 
 **Say why you ask for personal things.** We call only if the delivery is late. Without a reason people leave the field empty.
 
-**Mark the few.** What is optional when most is required, or the other way round. Never both.
+**Mark the few.** What is optional when most is required, or the other way round. Never both. The word Optional stands small and gray at the end of the label's line, [as here](/docs/scenes/field#optional-and-filled-later).
 
 **Keep the button awake.** A gray button does not say what is missing. Let people press, and show them.
 
 **Let Enter send it.** People expect it from every other form.
 
-**Ask the next question when it applies.** What happened shows up after Something else. Everybody else never sees it.
+**Ask the next question when it applies.** People who answer What is wrong with Something else get one more field. Everybody else never sees it.
 
 **Say what came of it.** Ticket T-2054 is open. When a form only goes empty, people wonder whether to send it again.
 
@@ -129,9 +129,10 @@ Nearly all of them take a `value` and give the new one to `onValueChange`. These
 | File upload      | you list the files yourself   | `onFilesAdd`, only the new ones |
 | Text editor      | `content`, only the first one | `onUpdate`, from `getJSON()`    |
 
-An empty number field gives `null`, and so does a select or a combobox with nothing picked. Start them with `null`.
-
-A time field says by itself what is wrong with a time, and gives `null` for it, the same as for an empty one. So word your own rule for both: Write a time, such as 09:30.
+- **Start with `null` where nothing is picked.** An empty number field gives `null`, and so does a select or a combobox.
+- **Set `required` too.** On every control that must be filled in, so a screen reader says it. It starts no second check.
+- **Let your rule speak about numbers.** `min` on a [number field](/docs/number-field) brings up the right keyboard, but the field also mends a wrong number by itself, and your rule has nothing to say. Add `allowOutOfRange`, and put both limits into the rules.
+- **Name the limits of a time in your own rule.** A time field says by itself what is wrong, and gives `null` for it, the same as for an empty one. When people send the form, your words take the place of its own. So word them for every case: Write a time between 07:00 and 18:00.
 
 <Snippet name="forms-controls" title="every-control.tsx" />
 
@@ -141,7 +142,9 @@ One file in a form shows its name in place of the area. [This scene](/docs/scene
 
 A [date picker](/docs/date-picker) is a button that opens a calendar. The `Field` does not know that button, so give it the label, the message and the wrong state yourself. Then a screen reader says Delivery day, 14 December 2026, and `focusFirstError` finds it.
 
-<Snippet name="forms-date" title="date-field.tsx" highlight={[24, 29, 30, 31, 42]} />
+<Snippet name="forms-date" title="date-field.tsx" highlight={[31, 36, 37, 38, 57]} />
+
+The button looks like a select here, so it lines up with the other fields. `closed` takes the days nobody can pick, such as `{ before: new Date() }`.
 
 ### A group of boxes
 
@@ -151,9 +154,9 @@ Several boxes, or several radio buttons, answer one question together. The quest
 
 ### Rules in code
 
-A rule can let the empty start in and still ask for a real value. `nullable()` takes the `null` that a field starts with, and `pipe` refuses it with your own words. A rule about two fields goes to the end, and `path` names the field that shows the message.
+A rule can let the empty start in and still ask for a real value. `nullable()` takes the `null` that a field starts with, and `pipe` refuses it with your own words. A rule about two fields goes to the end, and `path` names the field that shows the message. With `when: () => true` it speaks together with the others. Without it Zod waits until every field is right by itself, and people find the second problem only after they mended the first.
 
-<Snippet name="forms-rules" title="order-rules.ts" highlight={[5, 6, 10, 11]} foldAfter={20} />
+<Snippet name="forms-rules" title="order-rules.ts" highlight={[5, 6, 10, 11, 13]} foldAfter={21} />
 
 `z.input` is the type of the values in the form, `z.output` the type after the check. Run `order.parse(value)` in `onSubmit`, and nothing is `null` any more.
 
@@ -173,7 +176,15 @@ validators: {
 
 While the server thinks, `isSubmitting` is true. Give it to `loading` on the button, together with `focusableWhenDisabled`, and the focus stays where it is.
 
-The message stays until people change that field. `onSubmit` runs only when nothing is wrong, so it is the place to say thank you and to `reset()` the form.
+The message stays until people change that very field, and until then the button does nothing. So put it there only when this one field can mend it.
+
+When the answer hangs on two fields, or on none, it belongs to the whole form. Return the words alone, and they go away with any change. A server that does not answer belongs there too, or the button only stops and nobody knows why.
+
+<Snippet name="forms-answer" title="truck-form.tsx" highlight={[10, 11, 22, 28]} />
+
+Put `Problem` where people see it after the press: on top of a short form, above the button of a long one.
+
+`onSubmit` runs only when nothing is wrong, so it is the place to say thank you and to `reset()` the form.
 
 `onSubmit` does not get what the server sent back, such as the number of a new ticket. Keep it where it arrives, in `onSubmitAsync`, or in `onSuccess` when a mutation of TanStack Query does the sending.
 
@@ -202,6 +213,17 @@ A link in the menu, the Back button or a closed tab takes everything along that 
 <Snippet name="forms-leave" title="leave-guard.tsx" highlight={[15, 17, 18, 23]} />
 
 Put it next to the form and give it the `form`. This one works with TanStack Router. React Router has a `useBlocker` too, and `useBeforeUnload` for a tab that closes.
+
+An app without a router opens the same question from its own buttons, such as Cancel. For a tab that closes, the browser asks in its own words:
+
+```tsx title="leave-guard.tsx"
+useEffect(() => {
+  if (!hasChanges) return undefined;
+  const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+  window.addEventListener('beforeunload', ask);
+  return () => window.removeEventListener('beforeunload', ask);
+}, [hasChanges]);
+```
 
 ## A form in steps
 
@@ -273,38 +295,6 @@ export const HoursFields = ({ form }: { form: SiteForm }) => (
         { label: 'Forms', href: 'https://base-ui.com/react/handbook/forms', source: 'Base UI' },
         { label: 'Zod', href: 'https://zod.dev', source: 'Zod' },
       ],
-    },
-  ]}
-/>
-
-## Change log
-
-<FactsTable
-  columns={['Date', 'Changes']}
-  rows={[
-    {
-      name: '30 December 2026',
-      description:
-        'The guide is a pattern now. It starts with three kinds of forms and their rules, and the code comes after them.',
-      pr: 107,
-    },
-    {
-      name: '30 December 2026',
-      description:
-        'New: a form in steps with one list of rules, a group of boxes with its message, and a question before people leave with changes.',
-      pr: 106,
-      notify: true,
-    },
-    {
-      name: '29 December 2026',
-      description: 'New: a date in a form, with its message.',
-      pr: 102,
-    },
-    {
-      name: '28 December 2026',
-      description: 'New. From one field to rows that people add, with four forms to try.',
-      pr: 100,
-      notify: true,
     },
   ]}
 />

@@ -937,7 +937,7 @@ const site = {
       'a pull at the handle selects nothing': () =>
         shows(handle).then(() => selectsNothing(handle)),
       'after a pull the arrow keys go on from there': async () => {
-        await pull(page, handle, -120);
+        await pull(page, handle, 120);
         const pulled = await width();
         await keys('ArrowLeft');
         const after = await width();

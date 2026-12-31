@@ -15,7 +15,7 @@ People learn a control once and then stop thinking about it. That works only whe
   columns={['Height', 'Where it goes']}
   rows={[
     { name: 'xs, 24 px', description: 'Buttons that repeat in every row of a table.' },
-    { name: 'sm, 28 px', description: 'Toolbars, filters and dense tables.' },
+    { name: 'sm, 28 px', description: 'Toolbars, filters, dense tables, and the ⋯ of a row.' },
     { name: 'default, 32 px', description: 'Forms, dialogs and most of a page.' },
     {
       name: 'lg, 36 px',
@@ -78,7 +78,7 @@ People learn a control once and then stop thinking about it. That works only whe
 
 **Show the ring only to people on a keyboard.** A press with the mouse draws none. A field is the exception: it lights up while people type in it.
 
-**Never mark what is chosen in bold.** Bold words are wider, and everything beside them moves. The color or the ground changes.
+**Never mark what is chosen in bold.** Bold words are wider, and everything beside them moves. The color or the ground changes. Only in a list, where each name has a line of its own, the chosen row may be a little bolder, as in a [tree](/docs/tree).
 
 **Dim what people can't use, and say why.** It keeps its place and takes no press. The reason stands next to it in words, because a tooltip does not open there.
 
@@ -116,20 +116,6 @@ The color of the ring and of what is chosen, in one place each. See [Theming](/d
         { label: 'Errors', href: '/docs/errors' },
         { label: 'Accessibility', href: '/docs/accessibility' },
       ],
-    },
-  ]}
-/>
-
-## Change log
-
-<FactsTable
-  columns={['Date', 'Changes']}
-  rows={[
-    {
-      name: '30 December 2026',
-      description:
-        'New. The sizes, states and keys that all controls share. They stood on more than thirty pages before.',
-      pr: 107,
     },
   ]}
 />

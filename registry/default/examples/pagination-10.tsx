@@ -9,7 +9,7 @@ import {
   FramePanel,
   FrameTitle,
 } from '@/registry/default/ui/frame';
-import { Loader } from '@/registry/default/ui/loader';
+import { useLoaderVisible } from '@/registry/default/ui/loader';
 import {
   Pagination,
   PaginationContent,
@@ -17,6 +17,7 @@ import {
   PaginationItem,
   PaginationLink,
 } from '@/registry/default/ui/pagination';
+import { Skeleton } from '@/registry/default/ui/skeleton';
 
 const goods = [
   { name: 'SSDs, 960 GB', price: 50, pieces: [24, 60, 40] },
@@ -64,6 +65,25 @@ const Orders = ({ page }: { page: number }) => (
   </ul>
 );
 
+const widths = ['w-32', 'w-24', 'w-36', 'w-28', 'w-40'];
+
+const Waiting = () => (
+  <ul aria-hidden="true" className="h-65">
+    {widths.map((width) => (
+      <li
+        className="flex h-13 items-center justify-between gap-4 border-t px-4 first:border-t-0"
+        key={width}
+      >
+        <div className="flex flex-col gap-1.5">
+          <Skeleton className="h-3.5 w-20" />
+          <Skeleton className={`h-3 ${width}`} />
+        </div>
+        <Skeleton className="h-3.5 w-12" />
+      </li>
+    ))}
+  </ul>
+);
+
 type Slot = number | 'before' | 'after';
 
 const slotsFor = (page: number): Slot[] => {
@@ -72,8 +92,7 @@ const slotsFor = (page: number): Slot[] => {
   return [1, 'before', page, 'after', lastPage];
 };
 
-const placeClassName =
-  'tabular-nums aria-disabled:pointer-events-none aria-disabled:opacity-64 @max-2xs:size-8';
+const placeClassName = 'tabular-nums @max-2xs:size-8';
 
 type PagerProps = { page: number; onTurn: (page: number) => void };
 
@@ -135,6 +154,7 @@ export function Pagination10() {
   const [page, setPage] = useState(3);
   const [loadedPage, setLoadedPage] = useState(3);
   const loading = page !== loadedPage;
+  const isLong = useLoaderVisible(loading);
 
   useEffect(() => {
     if (page === loadedPage) return undefined;
@@ -149,16 +169,12 @@ export function Pagination10() {
         <p className="text-muted-foreground text-sm">{orders.length} in all</p>
       </FrameHeader>
       <FramePanel aria-busy={loading} className="overflow-hidden p-0">
-        {loading ? (
-          <Loader className="flex h-65" columns={23} label="Loading orders" showLabel />
-        ) : (
-          <Orders page={page} />
-        )}
+        {isLong ? <Waiting /> : <Orders page={loadedPage} />}
       </FramePanel>
       <FrameFooter className="px-0 pt-2 pb-1">
         <Pager onTurn={setPage} page={page} />
         <p aria-live="polite" className="sr-only">
-          {!loading && `Page ${page} of ${lastPage}`}
+          {loading ? 'Loading orders' : `Page ${page} of ${lastPage}`}
         </p>
       </FrameFooter>
     </Frame>

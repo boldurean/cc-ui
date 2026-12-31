@@ -26,7 +26,7 @@ export function Card21() {
         </CardHeader>
         <CardFooter>
           <CardDescription>3 in stock</CardDescription>
-          <Button>Add to order</Button>
+          <Button variant="outline">Add to order</Button>
         </CardFooter>
       </Card>
       <Card>

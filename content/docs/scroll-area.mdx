@@ -7,15 +7,11 @@ import { ScrollArea } from '../../registry/default/ui/scroll-area';
 
 <Example name="scroll-area-1" />
 
-People meet scroll areas inside a dialog, a sidebar, a menu or a card, wherever a list is longer than the space it gets. A scroll area is made of three parts.
-
-- **Viewport.** The window onto the content. It scrolls the way the browser always does, with a wheel, a finger or the keyboard.
-- **Scrollbar.** A thin bar along the edge, one for each direction that overflows. It shows while people point at the area or scroll.
-- **Thumb.** The handle inside the scrollbar. Its length shows how much of the content is in view.
+People meet scroll areas inside a dialog, a sidebar, a menu or a card, wherever a list is longer than the space it gets. The content scrolls the way the browser always does, with a wheel, a trackpad, a finger or the keys. Only the scrollbar is our own, a thin bar that stays out of sight until people need it.
 
 ## Best practices
 
-**Scroll the part, not the page, only when the part has a fixed size.** A dialog or a sidebar has a set height, so its content scrolls inside it. Content in the flow of a page should grow and let the page scroll instead. Two scrollbars side by side make people guess which one moves what.
+**Scroll a part only when it has a fixed size.** A dialog or a sidebar has a set height, so its content scrolls inside it. Content in the flow of a page should grow and let the page scroll instead. Two scrollbars side by side make people guess which one moves what.
 
 **Show that there is more.** A scrollbar that is hidden until people point can hide the fact that the content goes on. A frame, a fade at the edge or a row cut in half at the bottom tells people to scroll.
 
@@ -50,41 +46,19 @@ People meet scroll areas inside a dialog, a sidebar, a menu or a card, wherever 
   </Do>
 </DoDont>
 
+**Stop a sideways swipe at the end of the row.** On a trackpad, a swipe that runs past the end can take the browser back a page, and people lose their place. An area that scrolls sideways has to catch that swipe, and [one prop](#what-to-look-out-for) does it.
+
+## Variants
+
+- **Down, [sideways](#horizontal) or [both](#both-directions).** The area draws one bar for each direction in which the content does not fit: down for a long list, sideways for a row of pictures, both for a long and wide table.
+- **[With a fade](#fade-and-gutter).** The content fades at every edge that has more to scroll. The fade shrinks to nothing as people reach the end, so the last row is never dimmed.
+- **[With room for the bar](#fade-and-gutter).** As soon as the content overflows, the area keeps 10 px free at its side. The bar then stands beside the rows and never lies over them.
+
 ## Behavior
 
-A scroll area should feel like the browser's own scrolling, because it is. Only the scrollbar is drawn by us.
+**The scrollbar shows only while it helps.** It fades in as soon as people point at the area or scroll, and goes a moment after they stop. At rest the content has the space to itself. The length of the thumb shows how much of the content is in view.
 
-**Scroll the native way.** The viewport is a normal scrolling box. Wheel, trackpad, touch, momentum and the keyboard all work as people expect on their device.
-
-**Show the scrollbar only while it helps.** The bar fades in within 100 ms when people point at the area or scroll, and fades out 300 ms after they stop. At rest the content has the space to itself.
-
-**Work with a keyboard.** When the content overflows, the viewport joins the Tab order. Arrow keys, Page Up, Page Down, Home and End scroll it, and a ring shows where focus is. A control that is half out of view comes in whole when people reach it with the keys.
-
-**Name the area when its content has no name.** People on a keyboard land on the area itself, so a screen reader should say what it is. A list or a table with a label of its own already does that.
-
-<Callout tone="developer">
-  Pass `viewportProps` with `role="region"` and an `aria-label`. The label goes there and not on the
-  root, because the viewport takes the focus.
-</Callout>
-
-<Callout tone="developer">
-  Give rows that fill the width `focus-visible:ring-inset`, as the [sidebar](/docs/sidebar) does, or
-  pad the content by at least the width of the ring and its gap.
-</Callout>
-
-**Fade the edges when asked.** With `scrollFade`, the content fades over 24 px at every edge that has more to scroll. The fade shrinks to nothing as people reach the end, so the last row is never dimmed.
-
-**Keep the layout still.** With `scrollbarGutter`, the area keeps 10 px free for the bar as soon as the content overflows, so the content doesn't shift when the bar shows.
-
-**Stop at the edge.** With `overscrollContain`, a scroll that reaches the end of the area stops there instead of moving the page behind it. Dialog, Sheet, Drawer, Sidebar, Combobox and Autocomplete already turn it on.
-
-**Contain sideways scrolling.** On a trackpad, a sideways swipe that runs past the end of a row can take the browser back a page, and people lose their place. Turn on `overscrollContain` for every area that scrolls sideways.
-
-<Callout tone="developer">
-  `clampContentMinWidth` is on by default and sets `min-width: 0` on the content, which stops a
-  stray horizontal scrollbar in vertical lists. Content with its own width, such as `w-max`, still
-  scrolls sideways. Turn it off only if horizontal scrolling stops working.
-</Callout>
+**The keys scroll it too.** When the content overflows, Tab leads to the area, and a ring shows where the focus is. The arrow keys, Page Up, Page Down, Home and End scroll it. A control that is half out of view comes in whole when people reach it with the keys.
 
 ### Specifications
 
@@ -123,6 +97,13 @@ A scroll area should feel like the browser's own scrolling, because it is. Only 
 Import the scroll area and give it a height. It fills its parent, so the height can also come from a flex layout.
 
 <Snippet name="scroll-area-usage" title="order-lines.tsx" highlight={[6]} />
+
+### What to look out for
+
+- **Turn on `overscrollContain` for every area that scrolls sideways.** A swipe that reaches the end then stops there and does not take the browser back a page. In an area that scrolls down, the same prop keeps the page behind it still. Dialog, Sheet, Drawer, Sidebar, Combobox and Autocomplete already turn it on.
+- **Name the area when its content has no name.** People on a keyboard land on the area itself, so a screen reader should say what it is. Pass `viewportProps` with `role="region"` and an `aria-label`. The label goes there and not on the root, because the viewport takes the focus. A list or a table with a label of its own already does that.
+- **A row that fills the width loses its focus ring.** The area cuts off what sticks out of it. Give such rows `focus-visible:ring-inset`, as the [sidebar](/docs/sidebar) does, or pad the content by at least the width of the ring and its gap.
+- **A list that scrolls down does not scroll sideways.** `clampContentMinWidth` is on by default and sets `min-width: 0` on the content, which stops a stray horizontal scrollbar in vertical lists. Content with its own width, such as `w-max`, still scrolls sideways. Turn it off only if horizontal scrolling stops working.
 
 ## Anatomy
 
@@ -180,7 +161,8 @@ The whole component. Renders the Base UI `ScrollArea.Root` on a `<div>`, with th
       name: 'scrollbarGutter',
       type: 'boolean',
       default: 'false',
-      description: 'Keeps room for the scrollbar while the content overflows, so nothing shifts.',
+      description:
+        'Keeps room for the scrollbar while the content overflows, so the bar never lies over it.',
     },
     {
       name: 'fill',
@@ -298,33 +280,27 @@ The Base UI `ScrollArea` namespace, to build an area of your own.
 
 ## Examples
 
-### Scroll fade
+### Fade and gutter
 
-The edges fade while there is more to scroll, a hint that costs no extra space.
+`scrollFade` fades the edges while there is more to scroll, a hint that costs no extra space. `scrollbarGutter` keeps room for the bar, so it never lies over the rows.
 
-<Example name="scroll-area-4" />
+<Example name="scroll-area-options" scene />
 
 ### Horizontal
 
 <Example name="scroll-area-2" />
-
-### Scrollbar gutter
-
-The area keeps room for the bar, so the items don't move when it shows.
-
-<Example name="scroll-area-5" />
-
-### Scroll to a place
-
-A `ref` in `viewportProps` reaches the box that scrolls, so a button can take people to the last step.
-
-<Example name="scroll-area-20" />
 
 ### Both directions
 
 A table whose columns can't wrap. Text wraps on its own, so it only ever scrolls down.
 
 <Example name="scroll-area-3" />
+
+### Scroll to a place
+
+A `ref` in `viewportProps` reaches the box that scrolls, so a button can take people to the last step.
+
+<Example name="scroll-area-20" />
 
 ## Resources
 
@@ -375,16 +351,6 @@ A table whose columns can't wrap. Text wraps on its own, so it only ever scrolls
         'The focus ring lies inside the edge now. With `scrollFade` it was cut off, so people on a keyboard could not see it.',
       pr: 52,
       notify: true,
-    },
-    {
-      name: '16 December 2026',
-      description: 'Eleven new scenes. They are sorted by task now.',
-      pr: 51,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Three scenes from real work, built only from our own components.',
-      pr: 43,
     },
     {
       name: '10 December 2026',

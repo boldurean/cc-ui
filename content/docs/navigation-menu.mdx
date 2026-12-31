@@ -5,42 +5,33 @@ description: A navigation menu groups the links of a site under a few headings, 
 
 <Example name="navigation-menu-1" />
 
-People meet navigation menus at the top of a site or an app: Orders, Help, Status. A heading opens a panel of links, and moving to the next heading moves the same panel along. Every navigation menu is made of four parts.
-
-- **List.** The row of headings. Each one is a trigger with a panel, or a plain link.
-- **Trigger.** A heading that opens its panel on hover, on a press and with the keyboard.
-- **Content.** The links behind one heading, with a title and a short line on each.
-- **Popup.** The one panel all contents appear in. It slides and resizes as people move from heading to heading.
+People meet navigation menus at the top of a site or an app: Orders, Help, Status. A heading opens a panel of links, and moving on to the next heading takes the same panel along. [Navigation](/docs/navigation) has the other ways to move through an app, such as a sidebar that stays in view.
 
 ## Best practices
 
-**Use a navigation menu to move between pages.** Every link in it goes somewhere. Actions such as Export or Delete belong in a [menu](/docs/menu), which runs them in place.
+**Use it to go to pages, not to run actions.** Every link in it goes somewhere. Actions such as Export or Delete belong in a [menu](/docs/menu), which runs them in place.
 
-**Keep the headings few.** Three to six words people already use, such as Orders and Help. A long row wraps or scrolls on narrow screens and people stop reading it.
+**Keep the headings few.** Three to six are enough, in words that people already use, such as Orders and Help. A long row wraps or scrolls on a narrow screen, and people stop reading it.
 
 **Give a heading a panel only when it holds several links.** A single destination is a plain link in the bar, like Status in the example. A panel with one link is an extra step for nothing.
 
-**Keep panels one level deep, or nest inside the panel.** A second level that opens to the side asks people to steer the pointer along a path. When a heading holds groups, show them side by side in the same panel, as the inline submenus example does.
+**Keep the second level inside the panel.** A second level that opens to the side asks people to steer the pointer along a path. When a heading holds groups, show them [side by side](/docs/scenes/navigation-menu#two-columns-of-links) in the same panel, or [one group at a time](#nested-inline-submenus), as Catalog does.
 
-**Mark the page people are on.** Set `active` on the link to the current page. It turns Cobalt and tells a screen reader it is the current page.
-
-**Show a different menu on phones.** A row of headings with panels needs a wide screen and a pointer. Below 800 px, put the same links behind a menu button, in a [drawer](/docs/drawer) or in a list that opens in place.
+**Show a different menu on phones.** A row of headings with panels needs a wide screen and a pointer. Below 768 px, where a [sidebar](/docs/sidebar) turns into a sheet too, put the same links behind a menu button, in a [drawer](/docs/drawer) or in a [list that opens in place](/docs/scenes/navigation-menu#on-a-phone).
 
 ## Content
 
-**Name headings after what people look for.** Orders, not Order management. Short nouns scan fast and fit on a row.
+**Name headings after what people look for.** Orders, not Order management. A short noun is read at a glance, and it fits in the row.
 
 **Give each link a title and one line.** Track an order: See where a parcel is right now. The line helps people pick between links that sound alike.
 
 ## Behavior
 
-A navigation menu should feel like one surface that follows the pointer along the bar.
+A navigation menu feels like one surface that follows the pointer along the bar.
 
-**Open on hover after a short rest.** The panel opens 50 ms after the pointer rests on a heading, and closes 50 ms after it leaves both. A press and the keyboard open it too, so touch and keyboard users reach every link.
+**One panel moves, instead of two that blink.** When people go to the next heading, the same panel slides over and takes the size of the new links. The links come in from the side people moved to.
 
-**Move the panel, don't swap it.** When people move to the next heading, the same panel slides over, resizes to the new content, and the content slides in from the side people moved to. People see one panel change, not two panels blink.
-
-**Bridge the gap.** An invisible strip fills the 8 px between the heading and the panel, so the pointer can cross it without the panel closing.
+**It opens on hover, and in every other way too.** The panel opens 50 ms after the pointer rests on a heading, and closes 50 ms after it leaves the heading and the panel. An invisible strip fills the 8 px between the two, so the pointer can cross them and the panel stays open. A press and the keyboard open it too, so people without a mouse reach every link.
 
 **Tab goes from heading to heading.** Enter, Space or the down arrow opens a panel, and Tab moves on into its links. Escape closes it and returns the focus to the heading.
 
@@ -91,6 +82,14 @@ A navigation menu should feel like one surface that follows the pointer along th
 Import the parts. Put a `NavigationMenuContent` next to each trigger, and one `NavigationMenuPopup` after the list. The popup shows the content of whichever trigger is open.
 
 <Snippet name="navigation-menu-usage" title="site-navigation.tsx" highlight={[20, 26]} />
+
+### What to look out for
+
+- **Give the menu a name.** It renders a `<nav>`, and people with a screen reader jump to it by its `aria-label`. Next to a sidebar take another name than the sidebar has.
+- **Hide it on phones yourself.** `max-md:hidden` takes it away, and a button with `md:hidden` opens the drawer. The scenes [on a phone](/docs/scenes/navigation-menu#on-a-phone) have the code.
+- **Mark the page people are on.** The menu does not know the address. Set `active` on the link to the current page. It turns Cobalt and tells a screen reader that it is the current page.
+- **Bring the link of your router.** `NavigationMenuLink` renders an `<a>`, so a press loads the whole page again. Pass your router's link component to `render`, and the page changes without a reload. The bar stays then, and so does an open panel, so set `closeOnClick` too.
+- **A panel can grow taller than the screen.** Cap it with `max-h-(--available-height)` on `NavigationMenuContent` and the popup, and let the content scroll inside a [scroll area](/docs/scroll-area). Better still, split it into two headings.
 
 ## Anatomy
 
@@ -412,14 +411,6 @@ Open Catalog and move down the list on the left. The second level stays in the s
 
 <Example name="navigation-menu-3" />
 
-### Links for your router
-
-`NavigationMenuLink` renders an `<a>`. Pass `render` with your router's link component, so links change the page without a reload and keep the menu's focus and close behavior.
-
-### Large menus
-
-When a panel can be taller than the screen, cap it with `max-h-(--available-height)` on `NavigationMenuContent` and the popup, and let the content scroll inside a [scroll area](/docs/scroll-area). Better still, split it into two headings.
-
 ## Resources
 
 <Resources
@@ -450,16 +441,6 @@ When a panel can be taller than the screen, cap it with `max-h-(--available-heig
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
-    {
-      name: '16 December 2026',
-      description: 'Nine new scenes. They are sorted by task now.',
-      pr: 51,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Three scenes from real work, built only from our own components.',
-      pr: 43,
-    },
     {
       name: '10 December 2026',
       description:

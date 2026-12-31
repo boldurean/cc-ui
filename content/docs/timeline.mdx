@@ -3,6 +3,8 @@ title: Timeline
 description: A timeline shows what happened to one thing, in order, and what comes next.
 ---
 
+import { MapPinIcon, RefreshCwIcon } from 'lucide-react';
+import { Avatar, AvatarFallback } from '../../registry/default/ui/avatar';
 import {
   Timeline,
   TimelineContent,
@@ -15,27 +17,104 @@ import {
 
 <Example name="timeline-1" />
 
-People meet a timeline when they ask where something is, or how it came to this: an order, a ticket, a server, a contract. A timeline is made of three parts.
-
-- **Marker.** A dot, an icon or a person. Its look says whether the event is done, happens now, comes next or failed.
-- **Line.** It leads from one event to the next. Behind the dots it fills as things move on.
-- **Event.** What happened in a few words, and when.
+People meet a timeline when they ask where something is, or how it came to this: an order, a ticket, a server, a contract. It is there to be read. Steps that people go through themselves belong in a [stepper](/docs/stepper).
 
 ## Best practices
 
 **Use it for the story of one thing.** One order, one ticket, one server. A list of many orders with their dates is a [table](/docs/table).
 
-**Choose one direction and keep it.** Put the newest event first in a history, since people come to see what changed. Put the first step first when there is a way to go, such as a delivery.
+**Let each event explain the next one.** The network went down, a restart did not help, so a new switch is on its way. Events that only happened on the same day belong in a list.
+
+**Choose one direction and keep it.** Put the newest event first in a history, since people come to see what changed. Put the first step first when there is a way to go, such as a delivery. A line with both, what happened and what comes next, starts with the first step too, so the next one stands at the end.
 
 **Show what comes next.** When the steps are known, show all of them from the start. People worry less about a wait when they see where it ends.
 
-**Tell one story.** Each event should explain the next one: the network went down, a restart did not help, so a new switch is on its way. Events that only happened on the same day belong in a list. If one that explains the others is hidden, the rest makes no sense.
+**Fold what nobody asks for.** A machine can write hundreds of events. Keep the latest ones and the first one open, and the others [one press away](/docs/scenes/timeline#the-older-ones-are-folded). An event that explains the others stays open too, or the rest makes no sense.
 
-**Let the marker say one thing.** Take dots for steps, icons when the kind of event matters, and people when it matters who did it.
+## Variants
 
-**Fold what nobody asks for.** A machine can write hundreds of events. Keep the latest ones and the first one open, and the others one press away.
+The marker in front of each event answers one question, so pick it by what people ask.
 
-**Use something else when people fill in steps.** A timeline is there to be read. Steps that people go through themselves belong in a [stepper](/docs/stepper).
+<Looks>
+  <Look
+    name="Dots"
+    sample={
+      <Timeline value={2}>
+        <TimelineItem step={1}>
+          <TimelineMarker />
+          <TimelineContent>
+            <TimelineTitle>Packed</TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+        <TimelineItem step={2}>
+          <TimelineMarker />
+          <TimelineContent>
+            <TimelineTitle>On its way</TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+      </Timeline>
+    }
+  >
+    How far is it? For a delivery or a repair. A full dot is done, a ring is now and an empty one
+    comes next. The line fills as things move on.
+  </Look>
+  <Look
+    name="Icons"
+    sample={
+      <Timeline>
+        <TimelineItem>
+          <TimelineMarker>
+            <RefreshCwIcon />
+          </TimelineMarker>
+          <TimelineContent>
+            <TimelineTitle>Restarted</TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+        <TimelineItem>
+          <TimelineMarker>
+            <MapPinIcon />
+          </TimelineMarker>
+          <TimelineContent>
+            <TimelineTitle>Moved to rack A4</TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+      </Timeline>
+    }
+  >
+    What kind of event was it? For the life of a server, where it moved once and restarted often.
+  </Look>
+  <Look
+    name="People"
+    sample={
+      <Timeline>
+        <TimelineItem>
+          <TimelineMarker>
+            <Avatar>
+              <AvatarFallback>TC</AvatarFallback>
+            </Avatar>
+          </TimelineMarker>
+          <TimelineContent>
+            <TimelineTitle>Added 2 photos</TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+        <TimelineItem>
+          <TimelineMarker>
+            <Avatar>
+              <AvatarFallback>FC</AvatarFallback>
+            </Avatar>
+          </TimelineMarker>
+          <TimelineContent>
+            <TimelineTitle>Ordered a disk</TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+      </Timeline>
+    }
+  >
+    Who did it? For a ticket, or a contract that several people change.
+  </Look>
+</Looks>
+
+A timeline runs from top to bottom, since events can then hold as many words as they need. For up to five short steps on a wide page, it can run [from left to right](#horizontal).
 
 ## Content
 
@@ -88,20 +167,11 @@ People meet a timeline when they ask where something is, or how it came to this:
   </Do>
 </DoDont>
 
-## Variants
-
-- **Vertical.** From top to bottom. The one to start with, since events can hold as many words as they need.
-- **Horizontal.** From left to right, for up to five short steps on a wide page.
-
 ## Behavior
 
 **Horizontal only where it fits.** In a place narrower than 448 px it runs from top to bottom by itself.
 
-**The time finds its place.** It stands at the end of the line. Where the title needs the width, it goes under it.
-
 **A screen reader hears Now, Not yet or Failed before the event.** For everyone else the ring, the empty dot and the red dot differ in shape or come with words.
-
-**It is a list in order.** A screen reader says how many events there are, and which one people are at.
 
 ### Specifications
 
@@ -133,7 +203,7 @@ Import the parts. Pass the step that is on now as `value`, and its number to eac
 
 ## Anatomy
 
-A timeline renders an `<ol>` in a `<div>` that knows its width. Each part has a `data-slot`, so you can style or test it without new class names.
+A timeline renders an `<ol>` in a `<div>` that knows its width. The list is in order, so a screen reader says how many events there are, and which one people are at. Each part has a `data-slot`, so you can style or test it without new class names.
 
 <Anatomy
   root={{
@@ -234,7 +304,7 @@ The words of the event, and anything else it holds.
 
 ### TimelineHeader
 
-The title and the time on one line.
+The title and the time on one line. Where the title needs the width, the time goes under it.
 
 ### TimelineTitle
 
@@ -260,13 +330,9 @@ A quiet line under the title. Red in an event that failed.
 
 ## Examples
 
-### Icons
+### Icons and people
 
-<Example name="timeline-2" />
-
-### People
-
-<Example name="timeline-3" />
+<Example name="timeline-markers" />
 
 ### Horizontal
 
@@ -294,8 +360,7 @@ A quiet line under the title. Red in an event that failed.
   rows={[
     {
       name: '17 December 2026',
-      description:
-        'New. What happened and what comes next, with dots, icons or people, and 17 scenes from real work.',
+      description: 'New. What happened and what comes next, with dots, icons or people.',
       pr: 78,
       notify: true,
     },

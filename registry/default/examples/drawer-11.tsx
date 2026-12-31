@@ -1,7 +1,9 @@
-import { Button } from '@/registry/default/ui/button';
+'use client';
+
+import { useState } from 'react';
+import { Button, buttonVariants } from '@/registry/default/ui/button';
 import {
   Drawer,
-  DrawerClose,
   DrawerHeader,
   DrawerPanel,
   DrawerPopup,
@@ -9,84 +11,35 @@ import {
   DrawerTrigger,
 } from '@/registry/default/ui/drawer';
 
+const pages = [
+  { name: 'Home', href: '#home' },
+  { name: 'Orders', href: '#orders' },
+  { name: 'Stock', href: '#stock' },
+  { name: 'Help', href: '#help' },
+];
+
 export function Drawer11() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Drawer position="left">
+    <Drawer onOpenChange={setOpen} open={open}>
       <DrawerTrigger render={<Button variant="outline" />}>Open menu</DrawerTrigger>
-      <DrawerPopup showCloseButton variant="straight">
+      <DrawerPopup showBar showCloseButton>
         <DrawerHeader>
           <DrawerTitle>Menu</DrawerTitle>
         </DrawerHeader>
         <DrawerPanel>
-          <nav className="-mx-[calc(--spacing(3)-1px)] flex flex-col gap-0.5">
-            <DrawerClose
-              nativeButton={false}
-              render={
-                <Button
-                  className="justify-start"
-                  nativeButton={false}
-                  render={({ children, ...props }) => (
-                    <a {...props} href="#drawer-11">
-                      {children}
-                    </a>
-                  )}
-                  variant="ghost"
-                />
-              }
-            >
-              Home
-            </DrawerClose>
-            <DrawerClose
-              nativeButton={false}
-              render={
-                <Button
-                  className="justify-start"
-                  nativeButton={false}
-                  render={({ children, ...props }) => (
-                    <a {...props} href="#drawer-11">
-                      {children}
-                    </a>
-                  )}
-                  variant="ghost"
-                />
-              }
-            >
-              Profile
-            </DrawerClose>
-            <DrawerClose
-              nativeButton={false}
-              render={
-                <Button
-                  className="justify-start"
-                  nativeButton={false}
-                  render={({ children, ...props }) => (
-                    <a {...props} href="#drawer-11">
-                      {children}
-                    </a>
-                  )}
-                  variant="ghost"
-                />
-              }
-            >
-              Settings
-            </DrawerClose>
-            <DrawerClose
-              nativeButton={false}
-              render={
-                <Button
-                  className="justify-start"
-                  nativeButton={false}
-                  render={({ children, ...props }) => (
-                    <a {...props} href="#drawer-11">
-                      {children}
-                    </a>
-                  )}
-                  variant="ghost"
-                />
-              }
-            >
-              Sign out
-            </DrawerClose>
+          <nav aria-label="Main" className="-mx-[calc(--spacing(3)-1px)] flex flex-col gap-0.5">
+            {pages.map(({ name, href }) => (
+              <a
+                className={buttonVariants({ className: 'justify-start', variant: 'ghost' })}
+                href={href}
+                key={href}
+                onClick={() => setOpen(false)}
+              >
+                {name}
+              </a>
+            ))}
           </nav>
         </DrawerPanel>
       </DrawerPopup>

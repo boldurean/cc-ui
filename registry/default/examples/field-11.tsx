@@ -18,7 +18,9 @@ const items = [
 export function Field11() {
   return (
     <Field>
-      <FieldLabel>Country</FieldLabel>
+      <FieldLabel className="w-full justify-between">
+        Country <span className="font-normal text-muted-foreground text-xs">Optional</span>
+      </FieldLabel>
       <Select items={items}>
         <SelectTrigger>
           <SelectValue />
@@ -31,7 +33,7 @@ export function Field11() {
           ))}
         </SelectPopup>
       </Select>
-      <FieldDescription>This is an optional field</FieldDescription>
+      <FieldDescription>Only for deliveries from abroad</FieldDescription>
     </Field>
   );
 }

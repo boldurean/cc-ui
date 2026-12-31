@@ -181,7 +181,7 @@ export function InputGroup31() {
       </CardPanel>
       <CardFooter className="justify-end">
         <CardDescription className="@max-xs:hidden">Hall 1, rack A1</CardDescription>
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button type="submit">Connect</Button>
       </CardFooter>
     </Card>

@@ -122,7 +122,7 @@ export function NumberField20() {
           U {freePlace.lowest}
           {height > 1 && ` to U ${topOf(height)}`}
         </CardDescription>
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button>Hold the place</Button>
       </CardFooter>
     </Card>

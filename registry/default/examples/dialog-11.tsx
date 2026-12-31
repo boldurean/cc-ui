@@ -14,7 +14,7 @@ import { Kbd, KbdGroup } from '@/registry/default/ui/kbd';
 
 const shortcuts = [
   { keys: ['⌘', 'K'], label: 'Search' },
-  { keys: ['⌘', 'N'], label: 'New order' },
+  { keys: ['N'], label: 'New order' },
   { keys: ['⌘', 'S'], label: 'Save' },
   { keys: ['⌘', 'P'], label: 'Print' },
   { keys: ['⇧', '⌘', 'E'], label: 'Export as CSV' },

@@ -7,11 +7,7 @@ import { RichText } from '../../registry/default/ui/rich-text';
 
 <Example name="text-editor-1" />
 
-People write in a text editor when one plain line of words is not enough: an answer to a ticket, a note for the team, a guide for everybody. A text editor is made of three parts.
-
-- **Tools.** A bar above the words, with the looks this text may have. A pressed tool tells what the words under the caret look like.
-- **Words.** The sheet people write on. It grows with the text.
-- **Footer.** What to do with the text, such as Send answer, and what people should know before they do it.
+People write in a text editor when one plain line of words is not enough: an answer to a ticket, a note for the team, a guide for everybody. The tools stand above the words, and a pressed one tells what the words under the caret look like.
 
 ## Best practices
 
@@ -19,13 +15,9 @@ People write in a text editor when one plain line of words is not enough: an ans
 
 **Offer only the tools this text needs.** Four are enough for a comment: bold, italic, list and link. Headings belong to a text that people scroll.
 
-**Keep the tools in view.** People see what is possible, and the pressed one tells them where they are. On a phone put the rare ones into the More menu.
-
-**Let people write the way they know.** A dash and a space start a list, and the usual keys make words bold. Nobody has to take the hand off the keyboard.
+**Keep the tools in view.** People see at once what is possible. On a phone put the rare ones into the More menu.
 
 **Show a stored text without the editor.** Fifty comments need no fifty editors. `RichText` draws them with the same look.
-
-## Content
 
 **Use one look to say one thing.** A bold time is found at once. A line in which half is bold has no point that stands out.
 
@@ -68,19 +60,11 @@ People write in a text editor when one plain line of words is not enough: an ans
 
 ## Behavior
 
-**A press on a tool keeps the caret.** People go on typing at once. With the keyboard the focus stays in the bar, so they can press the next tool.
-
-**The field for a link opens below its words.** They stay marked while people type the address. example.com is enough, and an address that could run a script is refused.
-
-**Typing makes the look.** A dash and a space start a list, 1. starts a numbered one, and > starts a quote. An address turns into a link by itself.
+**Typing makes the look.** A dash and a space start a list, 1. starts a numbered one, and > starts a quote. An address turns into a link by itself, and the usual keys make words bold.
 
 **Tab moves an item of a list.** It goes one step in, and Shift and Tab bring it back. When there is nothing to move, Tab goes on to the next control.
 
-**There is a way to the bar and back.** Alt and F10 go to the tools, the arrow keys go through them, and Escape goes back to the words. In a dialog this Escape does not close it.
-
 **A limit cuts nothing off.** It says how many characters are too many, and people decide which words can go.
-
-**The text is there from the first moment.** The server draws it, and the editor takes its place without a jump.
 
 ### Specifications
 
@@ -96,6 +80,16 @@ People write in a text editor when one plain line of words is not enough: an ans
     { name: 'Between blocks', description: '10 px. 4 px between the items of a list.' },
     { name: 'Headings', description: '18 px and 16 px, semibold.' },
     { name: 'Focus', description: 'The ring of our other fields, around the sheet.' },
+    {
+      name: 'Keys',
+      description:
+        'Alt and F10 go to the tools, the arrow keys go through them, and Escape goes back to the words. In a dialog this Escape does not close it.',
+    },
+    {
+      name: 'Link',
+      description:
+        'Its field opens below the words, and they stay marked. example.com is enough for an address.',
+    },
   ]}
 />
 
@@ -130,9 +124,11 @@ Store what `editor.getJSON()` gives back. `RichText` draws it, on the server too
 
 <Snippet name="rich-text-usage" title="comments.tsx" highlight={[10]} />
 
-`RichText` makes elements and never puts HTML into the page, so a stored text cannot run a script. Check the size of the text on your server all the same.
+### What to look out for
 
-The editor is the heaviest part of this library. When people open it with a press, load it with that press.
+- **A stored text runs no script.** `RichText` makes elements and never puts HTML into the page, and the field for a link refuses an address that could run one. Check the size of the text on your server all the same.
+- **It is the heaviest part of this library.** When people open it with a press, load it with that press.
+- **The server draws the text too.** The editor takes its place without a jump. `state.editor` is null until the browser has it.
 
 ## Anatomy
 
@@ -161,7 +157,7 @@ A text editor is a [frame](/docs/frame) with a [toolbar](/docs/toolbar) and a sh
 
 ### useTextEditor
 
-Takes every [option of Tiptap](https://tiptap.dev/docs/editor/api/editor) and gives back the state for `TextEditor`. The editor itself is in `state.editor`, and is null until the browser has it.
+Takes every [option of Tiptap](https://tiptap.dev/docs/editor/api/editor) and gives back the state for `TextEditor`. The editor itself is in `state.editor`.
 
 <PropsTable
   rows={[
@@ -335,7 +331,7 @@ Draws a stored text.
     {
       name: '17 December 2026',
       description:
-        'New. Lists, links, headings, things to do, people after an @ and a limit, with 16 scenes from real work. RichText draws a stored text without the editor.',
+        'New. Lists, links, headings, things to do, people after an @ and a limit. RichText draws a stored text without the editor.',
       pr: 82,
       notify: true,
     },

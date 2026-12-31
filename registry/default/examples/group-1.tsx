@@ -5,7 +5,7 @@ import {
   FilesIcon,
   FilmIcon,
   ShareIcon,
-  TrashIcon,
+  Trash2Icon,
 } from 'lucide-react';
 import { Button } from '@/registry/default/ui/button';
 import { Group, GroupSeparator } from '@/registry/default/ui/group';
@@ -42,7 +42,7 @@ export function Group1() {
             Share
           </MenuItem>
           <MenuItem variant="destructive">
-            <TrashIcon aria-hidden="true" />
+            <Trash2Icon aria-hidden="true" />
             Delete
           </MenuItem>
         </MenuPopup>

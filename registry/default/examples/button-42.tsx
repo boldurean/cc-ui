@@ -40,9 +40,9 @@ const MarkField = ({ mark, onChange }: MarkProps) => (
       value={mark}
     >
       <NumberFieldGroup>
-        <NumberFieldDecrement />
+        <NumberFieldDecrement aria-label="Ten patch cables less" />
         <NumberFieldInput aria-label="Alert mark for patch cables, in pieces" className="px-0" />
-        <NumberFieldIncrement />
+        <NumberFieldIncrement aria-label="Ten patch cables more" />
       </NumberFieldGroup>
     </NumberField>
   </div>

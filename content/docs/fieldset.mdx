@@ -16,7 +16,7 @@ A fieldset is also the frame around a checkbox group or a radio group, where its
 
 **Group fields that people fill in together.** An address is one thing to people, even though it takes four boxes. A legend above the four tells them where it starts and where it ends.
 
-**Use a fieldset for every checkbox group and radio group.** The legend is the question, and each option is an answer. Without the legend, a screen reader announces Yes with no question in front of it.
+**Use a fieldset for every checkbox group and radio group.** The legend is the question, and each option is an answer. Without the legend, a screen reader announces Yes with no question in front of it. Where a title on the page already asks the question, point the `aria-labelledby` of the group at it instead.
 
 **Don't nest fieldsets more than one level.** A group inside a group inside a group turns the form into a tree people have to climb. When a form needs that much structure, split it into steps.
 
@@ -134,7 +134,7 @@ The heading. Renders `Fieldset.Legend` on a `<div>`.
 
 ## Examples
 
-Fieldset has one example of its own, at the top of this page. The two below come from the Field page: a fieldset around a checkbox group and around a radio group.
+At the top of this page a fieldset holds two inputs. It also holds a group of choices, and then its legend asks the question.
 
 ### Around a checkbox group
 
@@ -174,20 +174,5 @@ Fieldset has one example of its own, at the top of this page. The two below come
 
 <FactsTable
   columns={['Date', 'Changes']}
-  rows={[
-    {
-      name: '16 December 2026',
-      description: 'Eight new scenes. They are sorted by task now.',
-      pr: 52,
-    },
-    {
-      name: '15 December 2026',
-      description: 'Five scenes from real work, built only from our own components.',
-      pr: 43,
-    },
-    {
-      name: '10 December 2026',
-      description: 'First release on the Base UI Fieldset.',
-    },
-  ]}
+  rows={[{ name: '10 December 2026', description: 'First release on the Base UI Fieldset.' }]}
 />
