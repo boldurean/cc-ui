@@ -149,6 +149,7 @@ With nothing inside, the popup brings its own header, stage and footer. Put the 
         slot: 'image-viewer-stage',
         children: [
           { tag: 'div', slot: 'image-viewer-picture' },
+          { tag: 'div', slot: 'image-viewer-neighbor', note: 'the one before and the one after' },
           { tag: 'div', slot: 'image-viewer-map' },
           { tag: 'div', slot: 'image-viewer-message' },
         ],
@@ -332,6 +333,13 @@ For your own parts inside `ImageViewer`.
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'In Safari the next picture stays in view when people let go. The screen went black for a moment before.',
+      pr: 113,
+      notify: true,
+    },
     {
       name: '31 December 2026',
       description:
