@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   flightFrom,
   formatNobodyShows,
+  goalOf,
   groundUnder,
   isLargest,
   isPulledAway,
@@ -13,6 +14,7 @@ import {
   percentOf,
   pinchBy,
   placeOf,
+  slideTowards,
   smallerStep,
   wayOfSwipe,
   wholePicture,
@@ -144,6 +146,20 @@ describe('a swipe', () => {
     ['one that goes down', { x: -80, y: 200 }, 100, undefined],
     ['a tap that trembles', { x: -4, y: 1 }, 5, undefined],
   ])('%s', (_name, way, time, answer) => expect(wayOfSwipe(way, time)).toBe(answer));
+});
+
+describe('a finger on one of several pictures', () => {
+  it.each([
+    ['sideways it turns', { x: 12, y: 5 }, true, 'turn'],
+    ['down it pulls the picture away', { x: 5, y: 12 }, true, 'pull'],
+    ['a single picture is always pulled', { x: 12, y: 5 }, false, 'pull'],
+  ])('%s', (_name, by, canTurn, answer) => expect(goalOf(by, canTurn)).toBe(answer));
+
+  it('takes the neighbor along, and slips a little where there is none', () => {
+    expect(slideTowards(-90, { next: 'b.jpg' })).toBe(-90);
+    expect(slideTowards(90, { next: 'b.jpg' })).toBe(30);
+    expect(slideTowards(90, { previous: 'a.jpg' })).toBe(90);
+  });
 });
 
 describe('a pull', () => {

@@ -83,7 +83,7 @@ const windows = {
       'Escape takes them away': () => keys('Escape').then(() => goes(popup)),
     };
   },
-  'image-viewer-1': ({ button, dialog, goes, hasGround, keys, page, shows, words }) => ({
+  'image-viewer-1': ({ button, dialog, goes, hasGround, keys, page, shows, swipe, words }) => ({
     'a press opens that picture': () =>
       page
         .locator('[data-slot=image-viewer-trigger]')
@@ -92,6 +92,14 @@ const windows = {
         .then(() => shows(words('Disk 7, amber light.jpg'))),
     'the arrow key turns to the next one': () =>
       keys('ArrowRight').then(() => shows(words('Serial number.jpg'))),
+    'a finger to the right brings the one before, and it comes along': () =>
+      swipe(page.locator('[data-slot=image-viewer-stage]'), 200, () =>
+        shows(page.locator('[data-slot=image-viewer-picture] > img').nth(0))
+      ).then(() => shows(words('Disk 7, amber light.jpg'))),
+    'a finger to the left turns on': () =>
+      swipe(page.locator('[data-slot=image-viewer-stage]'), -200).then(() =>
+        shows(words('Serial number.jpg'))
+      ),
     'over a zoomed picture the cross has a ground of its own': () =>
       keys('+').then(() => hasGround(button('Close'))),
     'Escape puts it back': () => keys('Escape').then(() => goes(dialog('Serial number.jpg'))),
