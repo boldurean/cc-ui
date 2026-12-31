@@ -76,10 +76,17 @@ const Paints = ({ id }: { id: string }) => (
     <clipPath id={`${id}inside`}>
       <path d={outline} />
     </clipPath>
-    <filter id={`${id}lift`} x="-20%" y="-10%" width="140%" height="140%">
-      <Shadow y={9} blur={9} opacity={0.2} />
+    <filter id={`${id}blur`} x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9" />
     </filter>
-    <filter id={`${id}float`} x="-20%" y="-10%" width="140%" height="140%">
+    <filter
+      id={`${id}float`}
+      x="-20%"
+      y="-10%"
+      width="140%"
+      height="140%"
+      colorInterpolationFilters="sRGB"
+    >
       <Shadow y={3} blur={2} opacity={0.36} />
       <Shadow y={13} blur={12} opacity={0.4} />
     </filter>
@@ -178,7 +185,13 @@ export const Logo = ({ busy = false, className }: { busy?: boolean; className?: 
     <span aria-hidden="true" className={cn('@container block', className)}>
       <svg viewBox="0 0 560 560" className="size-full overflow-visible">
         <Paints id={id} />
-        <path d={outline} fill={paint('tile')} filter={paint('lift')} />
+        <path
+          d={outline}
+          transform="translate(0 9)"
+          filter={paint('blur')}
+          className="fill-[#050f5a]/20 dark:fill-black/20"
+        />
+        <path d={outline} fill={paint('tile')} />
         <path
           d={outline}
           fill="none"

@@ -45,6 +45,22 @@ export const handsOn = (page) => ({
 
   isOff: (locator) =>
     untilTrue(page, locator, ({ element }) => getComputedStyle(element).pointerEvents === 'none'),
+  hasGround: (locator) =>
+    untilTrue(
+      page,
+      locator,
+      ({ element }) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)'
+    ),
+  selectsNothing: async (locator) => {
+    const press = page.evaluate(
+      () =>
+        new Promise((done) => {
+          addEventListener('pointerdown', (event) => done(event.defaultPrevented), { once: true });
+        })
+    );
+    await locator.click();
+    if (!(await press)) throw new Error('a pull selects the page');
+  },
   hasFocus: (locator) =>
     untilTrue(page, locator, ({ element }) => element === document.activeElement),
   holdsFocus: (locator) =>

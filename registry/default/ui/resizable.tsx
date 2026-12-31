@@ -300,6 +300,8 @@ const usePull = (panel: ResizablePanelState, orientation: Orientation) => {
     onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
       const sight = look(event.currentTarget, panel, orientation);
       if (event.button !== 0 || sight === undefined) return;
+      event.preventDefault();
+      event.currentTarget.focus({ focusVisible: false, preventScroll: true });
       event.currentTarget.setPointerCapture(event.pointerId);
       pull.current = { ...sight, from: at(event), last: sight.place };
     },

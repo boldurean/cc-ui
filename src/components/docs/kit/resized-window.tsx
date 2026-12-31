@@ -120,6 +120,8 @@ const Handle = ({ width, scale, onMove }: HandleProps) => {
   const start = useRef({ width: 0, x: 0 });
 
   const handleDown = (event: PointerEvent<HTMLElement>) => {
+    event.preventDefault();
+    event.currentTarget.focus({ focusVisible: false, preventScroll: true });
     event.currentTarget.setPointerCapture(event.pointerId);
     start.current = { width, x: event.clientX };
     onMove(width);

@@ -39,6 +39,7 @@ const Pad = ({ signature, onChange }: PadProps) => {
   const { strokes, typed } = signature;
 
   const startStroke = (event: PointerEvent<SVGSVGElement>) => {
+    event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     const stroke = { id: strokes.length + 1, points: [pointOf(event)] };
     onChange({ strokes: [...strokes, stroke], typed: false });
