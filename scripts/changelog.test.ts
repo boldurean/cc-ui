@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { changeIds, changeRows, changelogPage, mdxText } from './changelog.js';
 
@@ -35,6 +36,18 @@ describe('changeRows', () => {
 
   it('returns nothing for a page without a change log', () => {
     expect(changeRows('## Usage\n\nText')).toEqual([]);
+  });
+});
+
+describe('the change logs of our pages', () => {
+  const folder = new URL('../content/docs/', import.meta.url);
+  const rows = readdirSync(folder)
+    .filter((file) => file.endsWith('.mdx'))
+    .flatMap((file) => changeRows(readFileSync(new URL(file, folder), 'utf8')));
+
+  it('tell what changes in an app, and nothing about our guides and scenes', () => {
+    expect(rows.length).toBeGreaterThan(100);
+    expect(rows.filter(({ change }) => /\b(guide|guideline|scene)s?\b/i.test(change))).toEqual([]);
   });
 });
 
