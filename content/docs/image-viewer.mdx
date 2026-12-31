@@ -5,7 +5,7 @@ description: An image viewer lets a small picture grow to its full size, and put
 
 <Example name="image-viewer-1" />
 
-People meet it where a small picture is not enough: the photo of a broken disk, a label, a screenshot in a ticket. They press the picture, and it grows out of its place to the middle of the screen. A second press puts it back. There are two kinds.
+For a picture that is too small to judge: a broken disk, a label, a screenshot in a ticket. There are two kinds.
 
 - **One picture.** `ImageZoom` takes the place of any `img`, with the same props. Nothing is on the screen but the picture.
 - **Several pictures.** `ImageViewer` holds a set, such as all photos of a ticket. A quiet bar has the arrows, the zoom, and one thing to do.
@@ -16,7 +16,7 @@ People meet it where a small picture is not enough: the photo of a broken disk, 
 
 **Use it for pictures people have to look at closely.** Photos, screenshots, plans. A picture that only decorates the page needs no viewer.
 
-**Leave other files to the browser.** A PDF opens in a new tab, where people can search, print and keep it. An archive downloads. Say at the end of the row which of the two happens, as in the scene [Only pictures open here](/docs/scenes/image-viewer).
+**Leave other files to the browser.** A PDF opens in a new tab, where people can search and print it. An archive downloads. Say at the end of the row which of the two happens, as in [Only pictures open here](/docs/scenes/image-viewer#only-pictures-open-here).
 
 **Put pictures that belong together into one viewer.** All photos of a ticket, all photos of a delivery. People turn to the next one without going back to the page.
 
@@ -24,33 +24,21 @@ People meet it where a small picture is not enough: the photo of a broken disk, 
 
 <Example name="image-viewer-3" />
 
-**Load small files for many small pictures.** With fifty photos on a page, give the `img` in each trigger a small file, and the list the large ones. A large one comes only when people open it, and the viewer gets its neighbors ready.
+**Name the picture by what it shows.** Disk 7, amber light says more than IMG 2041. The name stands above the picture, and the saved file has it too. Next to it is room for one fact: the size, the time or the person.
 
-## Content
-
-**Name the picture by what it shows.** Disk 7, amber light says more than IMG 2041. The name stands above the picture, and the saved file has it too.
-
-**Keep the note to one fact.** The size, the time or the person. More belongs under the picture, as in Words under the photo.
-
-**Describe the picture for people who can't see it.** Give each one an `alt`: Twelve disks in a server, disk 7 has an amber light. Without it, screen readers read the name.
+**Describe it for people who can't see it.** Give each picture an `alt`: Twelve disks in a server, disk 7 has an amber light. Without it, screen readers read the name.
 
 ## Behavior
 
-**It grows out of the place people pressed.** So nobody asks where it came from. It goes back the same way. After people turned to another picture, it goes to the place of that one.
+**It grows out of its place, and goes back there.** So nobody asks where it came from. A press on the picture or beside it closes it, and so does Escape. People can change their mind halfway, and it turns around where it is.
 
-**A press puts it back.** On the picture or beside it, and Escape does the same. People can change their mind halfway, and it turns around where it is.
+**Pull it down, and it closes.** The picture follows the finger, and the page shines through. Let go near, and it comes back to the middle.
 
-**Pull it down, and it goes home.** The picture follows the finger, and the page shines through. Let go near, and it comes back to the middle. Let go far away or with a flick, and it closes. A mouse can pull it in any direction.
+**Swipe sideways, and the next one comes along.** It moves right behind the finger, as in the photos of a phone. At the first and the last picture a swipe slips back, and nothing starts over.
 
-**Swipe sideways, and the next one comes along.** It moves right behind the finger, as in the photos of a phone. The arrows and the arrow keys turn too. At the first and the last picture the arrow is off, a swipe slips back, and nothing starts over.
+**Zoom goes where people point.** Two fingers, or the wheel with ⌘ or Ctrl, grow the picture around that spot. People then drag it, and the next picture starts whole again.
 
-**Zoom goes where people point.** Two fingers, or the wheel with ⌘ or Ctrl, grow the picture around that spot. The buttons and the keys grow it from the middle. People then drag it, and the next picture starts whole again.
-
-**A single picture has no arrows and no count.**
-
-<Example name="image-viewer-2" />
-
-**It says when a picture does not come.** The message offers another try. For photos that most browsers can't show, such as HEIC from a phone, it says so and offers the download.
+**It says when a picture does not come.** The message offers another try. For photos that most browsers can't show, such as HEIC from a phone, it offers the download.
 
 ### Keyboard
 
@@ -87,11 +75,11 @@ People meet it where a small picture is not enough: the photo of a broken disk, 
     {
       name: 'Zoom',
       description:
-        '100, 150, 200, 250, 300, 400 and 600%. The buttons are gone below 640 px, where people use two fingers.',
+        '100, 150, 200, 250, 300, 400 and 600%. The buttons and the keys zoom from the middle. The buttons are gone below 640 px, where people use two fingers.',
     },
     {
       name: 'Swipe and pull',
-      description: '72 px, or a quick one of 24 px.',
+      description: '72 px, or a quick one of 24 px. A mouse can pull the picture in any direction.',
     },
     {
       name: 'Motion',
@@ -123,7 +111,13 @@ Give it the list of pictures, and each trigger the `src` it opens. The `src` is 
 
 <Snippet name="image-viewer-usage" title="ticket-photos.tsx" highlight={[13, 15, 19]} />
 
-The picture grows out of the `img` inside the trigger that has its `src`. A trigger without an `img`, such as a button, lets it fade in.
+The picture grows out of the `img` inside the trigger that has its `src`, and goes back to the place of the one people see last. A trigger without an `img`, such as a button, lets it fade in.
+
+With fifty photos on a page, give the `img` in each trigger a small file, and the list the large ones. A large one comes only when people open it, and the viewer gets its neighbors ready.
+
+With one picture in the list, the arrows and the count are gone:
+
+<Example name="image-viewer-2" />
 
 With nothing inside, the popup brings its own header, stage and footer. Put the parts in yourself to change them. `useImageViewer` tells your own parts which picture is open.
 

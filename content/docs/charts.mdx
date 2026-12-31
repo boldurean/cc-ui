@@ -33,11 +33,9 @@ One number needs no chart. Write it big, and say what it means.
 
 ## Best practices
 
-**Say what the chart shows.** A title above it, such as Closed tickets by month. When there is news, put the news into the title: Tickets doubled in September.
+**Say what the chart shows.** A title above it, such as Closed tickets by month. When there is news, put the news into the title: Tickets doubled in September. The same words go into `ariaLabel`, the first thing a screen reader says.
 
 **One chart, one question.** Never put two axes with different numbers on one chart. People compare the lines, and there is nothing to compare. Two charts can [share one pointer](#one-pointer-for-two-charts).
-
-**Color means something.** One line of data needs one color. A second color is for a second thing, and it stays the same in every chart on the page.
 
 **Keep it quiet.** Pale lines behind the chart, no frame, no shadow, no 3D. The data is the only thing that stands out.
 
@@ -45,25 +43,19 @@ One number needs no chart. Write it big, and say what it means.
 
 **Offer the numbers.** People who need the exact value get a [table](/docs/table), below the chart or behind a tab. It also helps those who don't see the chart.
 
+**Keep its place from the start.** Give the chart its height before the numbers arrive, so nothing jumps. Bare axes look like a mistake, so when there is nothing to show, say why: No tickets this week. The rest is in [Loading](/docs/loading), [Empty states](/docs/empty-states) and [Errors](/docs/errors).
+
 ## Colors
 
-Six colors, always in this order. Two that stand next to each other are easy to tell apart, also for people who don't see all colors.
+One line of data needs one color. A second color is for a second thing, and it stays the same in every chart on the page. There are six, always in this order, and two neighbors are easy to tell apart, also for people who don't see all colors.
 
 <ChartColors />
 
-Some of them have a second job. Orange is over a limit or went wrong, teal is done or got better, and gray is last year, a plan, or Other. With seven things or more, put the small ones together and call them Other.
+Orange also stands for what is over a limit or went wrong, teal for what is done or got better, and gray for last year, a plan, or Other. With seven things or more, put the small ones together and call them Other.
 
 ## What people can do with a chart
 
-Every chart answers from the start. Point at it anywhere, and the closest point shows its numbers. A tap and the arrow keys do the same. The rest is there for you to add:
-
-- **[Compare many small charts](#many-small-charts).** Better than eight lines on top of each other.
-- **[Pick a part](#pick-a-part).** Two lines to move, and the number above follows.
-- **[Zoom](#zoom).** For a year of days.
-- **[Hide a line](#hide-a-line).** A press on its name, and the others stay.
-- **[Pick a row](#pick-a-row).** A list and a chart with the same numbers.
-- **[Move a window](#a-window-on-a-long-time).** The whole year small below, the picked weeks big above.
-- **[Take it along](#take-it-along).** As a picture, for a mail or a slide.
+Every chart answers from the start. Point at it anywhere, and the closest point shows its numbers. A tap and the arrow keys do the same. Zoom, a part to pick, a line to hide and more are yours to add, see [Examples](#examples).
 
 ## Motion
 
@@ -71,25 +63,11 @@ Motion shows that a thing is still the same thing after its number changed. Pres
 
 <Example name="bar-chart-16" />
 
-**No show at the start.** People came for the numbers. A chart that grows from nothing each time makes them wait.
+**No show at the start.** People came for the numbers, and a chart that grows from nothing makes them wait.
 
-**Move only on the same scale.** When people pick another site, one line turns into the next, and they see where it is higher. With another unit or other days the old line says nothing about the new one, so the new one is there at once.
+**Move only on the same scale.** When people pick another site, one line turns into the next, and they see where it is higher. With another unit or other days there is nothing to compare, so the new line is there at once.
 
-**What moves by itself has a Pause button.** This is also a rule of WCAG, for everything that runs longer than five seconds.
-
-## Loading, empty and broken
-
-**Give it the height from the start.** Then nothing jumps when the numbers arrive. Until then the [Paper Loader](/docs/loading) stands in the middle.
-
-**When it is empty, say why.** Bare axes look like a mistake. No tickets this week is good news, so write it that way.
-
-**When it breaks, offer another try.** If there are older numbers, keep them and say how old they are.
-
-## For everyone
-
-**Give every chart a name.** It is the first thing a screen reader says. Put the news into it: Closed tickets by month, most of them in September.
-
-**Leave a way without the chart.** A sentence with the main point is often enough. For all the numbers, add a table.
+**What moves by itself has a Pause button.** WCAG asks for it, for everything that runs longer than five seconds.
 
 <Part title="For developers">
   How to install the charts, how to write one, and what people can do with it.
