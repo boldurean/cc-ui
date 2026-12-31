@@ -229,6 +229,7 @@ export function Toolbar6() {
             'h-78 min-w-0 flex-1 overflow-hidden',
             tool === 'move' && 'cursor-grab touch-none select-none active:cursor-grabbing'
           )}
+          onPointerDown={(event) => tool === 'move' && event.preventDefault()}
           onPointerMove={drag}
         >
           <div className="h-full" style={{ translate: `${view.x}px ${view.y}px` }}>

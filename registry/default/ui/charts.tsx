@@ -7,6 +7,7 @@ import {
   RendererChart as RendererChartPrimitive,
   type RendererChartProps,
 } from '@tanstack/charts/react/tooltip';
+import type React from 'react';
 import { cn } from 'cn';
 
 const chartLook = {
@@ -29,6 +30,7 @@ const chartLook = {
     '[&_.ts-chart-tooltip:not(:has([class$=swatch]))_[class$=row]]:grid-cols-[minmax(min-content,1fr)_auto]! [&_.ts-chart-tooltip:not(:has([class$=swatch]))_[class$=row]]:gap-x-3! [&_.ts-chart-tooltip:not(:has([class$=swatch]))_[class$=row]>span:first-child]:hidden',
   brushHandles:
     '[&_.handle]:w-[2px] [&_.handle]:translate-x-[11px] [&_.handle--end]:translate-x-[3px] [&_.handle--start]:translate-x-[3px] [&_.handle]:rounded-full [&_.handle]:fill-(--chart-petrol) [&_.handle]:stroke-[20px] [&_.handle]:stroke-transparent [&_.handle]:outline-offset-4 [&_.handle]:[pointer-events:all] [&_.handle:focus-visible]:outline-2 [&_.handle:focus-visible]:outline-ring [&_.selection]:fill-(--chart-petrol) [&_.selection]:stroke-none [&_.selection]:[fill-opacity:0.1]',
+  selection: '[&_.ts-chart]:select-none',
   zoomFrame:
     '[&_[data-zoom-active=true]]:stroke-ring [&_[data-zoom-active=true]]:[stroke-dasharray:none] [&_[data-zoom-active=true]]:[stroke-width:2px]',
   focusRing:
@@ -36,12 +38,23 @@ const chartLook = {
 };
 const look = cn(...Object.values(chartLook));
 
+const cancel = (event: Event) => event.preventDefault();
+
+const selectNothing = ({ target }: React.PointerEvent) => {
+  if (!(target instanceof SVGElement)) return;
+  const press = new AbortController();
+  const { signal } = press;
+  document.addEventListener('selectstart', cancel, { signal });
+  document.addEventListener('pointerup', () => press.abort(), { signal });
+  document.addEventListener('pointercancel', () => press.abort(), { signal });
+};
+
 export function Chart<Datum, X extends ChartValue = ChartValue, Y extends ChartValue = ChartValue>({
   className,
   ...props
 }: ChartProps<Datum, X, Y>) {
   return (
-    <div className={cn(look, className)} data-slot="chart">
+    <div className={cn(look, className)} data-slot="chart" onPointerDown={selectNothing}>
       <ChartPrimitive {...props} />
     </div>
   );
@@ -53,7 +66,7 @@ export function RendererChart<
   Y extends ChartValue = ChartValue,
 >({ className, ...props }: RendererChartProps<Datum, X, Y>) {
   return (
-    <div className={cn(look, className)} data-slot="chart">
+    <div className={cn(look, className)} data-slot="chart" onPointerDown={selectNothing}>
       <RendererChartPrimitive {...props} />
     </div>
   );
