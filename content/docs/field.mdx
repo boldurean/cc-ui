@@ -3,66 +3,96 @@ title: Field
 description: A field ties a label, a hint and an error message to one form control.
 ---
 
+import { Checkbox } from '../../registry/default/ui/checkbox';
+import { Field, FieldItem, FieldLabel } from '../../registry/default/ui/field';
+import { Fieldset, FieldsetLegend } from '../../registry/default/ui/fieldset';
+import { Input } from '../../registry/default/ui/input';
+import { Radio, RadioGroup } from '../../registry/default/ui/radio-group';
+
 <Example name="field-1" />
 
-People meet a field every time they fill in a form. It is the frame around one control that tells them what to enter and what went wrong. A field is made of up to four parts.
-
-- **Label.** The name of the value, above the control. Pressing it moves focus into the control.
-- **Control.** The input, select, checkbox or any other control people fill in.
-- **Description.** A short gray hint under the control, such as where to find a number.
-- **Error.** A red message under the control, shown only when the value is wrong. It takes a line of its own, so what follows moves down.
-
-The field wires these together for screen readers, so the label names the control and the hint and error are read with it.
+People meet a field every time they fill in a form. It is the frame around one control, such as an input or a select. The label above it says what to enter, a hint below it helps, and an error says what went wrong. The field ties them together, so a screen reader reads them all when people reach the control.
 
 ## Best practices
 
-**Wrap every form control in a field.** A field gives the control its name, its hint and its error in one place. Without it, a screen reader announces an input with no name, and people who can't see the screen don't know what to type. A control that needs only a name, with no hint and no error, can have a [label](/docs/label) instead.
+**Wrap every form control in a field.** It gives the control its name, its hint and its error in one place. Without it, a screen reader announces an input with no name, and people who can't see the screen don't know what to type. A control that needs only a name, such as a single checkbox, can have a [label](/docs/label) instead.
 
-<Callout tone="developer">
-  `validate` sits on `Field` only. `validationMode` sits on `Field`, or on `Form` for every field at
-  once. A field's own setting wins.
-</Callout>
+**Use the hint for what people need before they type.** Where to find a number, or which format to use. Keep it to one line. If it needs more, the form needs to be simpler.
 
-<Callout tone="developer">
-  `invalid` on `Field` turns the edge red but shows no message by itself. When you set it, render a
-  `FieldError` with `match` set to `true` and your own text.
-</Callout>
-
-## Content
-
-**Use the description for what people need before they type.** Where to find a number, which format to use. Keep it to one line. If it needs more, the form needs to be simpler.
-
-<Callout tone="developer">
-  `FieldError` with no children shows the browser's own message, such as Please fill out this field.
-  It is in the browser's words and never says how to fix the value. Write your own text, one
-  `FieldError` per `match`, such as `valueMissing` or `patternMismatch`. With a form library or a
-  schema, pass what it gives to `errors` instead, and set `invalid` on `Field`. [Forms](/docs/forms)
-  shows it.
-</Callout>
-
-<Callout tone="developer">
-  `FieldRequired` draws the asterisk. Screen readers skip it, because they already hear Required
-  from the control, so set `required` on the control too.
-</Callout>
+**Write the error in your own words.** Without them the field shows the message of the browser, such as Please fill out this field, which never says how to fix the value. Your own message can: Enter the order number from the delivery note. [Errors](/docs/errors) has the rules for the words.
 
 ## Variants
 
-A field has one look, a column with 8 px between its parts. It takes the shape of the control inside it.
+A field takes the shape of the control inside it.
 
-- **Stacked.** The label above the control, for inputs, selects, textareas and sliders.
-- **Label on the left.** The label beside an input, only for a short list of settings on a wide page. On a phone it moves above again.
-- **Inline.** The label beside the control, for a single checkbox or switch. The label wraps the control so the whole line can be pressed.
-- **Grouped.** A field around a checkbox group or a radio group, with a `FieldsetLegend` as its label and `FieldItem` around each option.
+<Looks>
+  <Look
+    name="Stacked"
+    sample={
+      <Field className="w-full">
+        <FieldLabel>Site</FieldLabel>
+        <Input defaultValue="Leeds" />
+      </Field>
+    }
+  >
+    The label above the control. The usual shape, for inputs, selects, textareas and sliders.
+  </Look>
+  <Look
+    name="Inline"
+    sample={
+      <Field>
+        <FieldLabel>
+          <Checkbox defaultChecked />
+          Send a text
+        </FieldLabel>
+      </Field>
+    }
+  >
+    The label beside a single checkbox or switch. It wraps the control, so people can press the
+    whole line and not only the small box.
+  </Look>
+  <Look
+    name="Group"
+    sample={
+      <Field className="gap-2" render={<Fieldset />}>
+        <FieldsetLegend className="font-medium text-sm">Speed</FieldsetLegend>
+        <RadioGroup defaultValue="standard">
+          <FieldItem>
+            <FieldLabel>
+              <Radio value="standard" /> Standard
+            </FieldLabel>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel>
+              <Radio value="express" /> Express
+            </FieldLabel>
+          </FieldItem>
+        </RadioGroup>
+      </Field>
+    }
+  >
+    Several boxes or radio buttons that answer one question. The question stands above them, and
+    each answer has a label of its own.
+  </Look>
+  <Look
+    name="Label on the left"
+    sample={
+      <Field className="w-full flex-row items-center">
+        <FieldLabel>Site</FieldLabel>
+        <Input defaultValue="Leeds" />
+      </Field>
+    }
+  >
+    The label beside an input. Only for a short list of settings on a wide page. A phone has no room
+    for it, so there the label goes above again.
+  </Look>
+</Looks>
 
 ## Behavior
 
-**Name the control for every reader.** The label is tied to the control with `for` and `id`, and the description and error with `aria-describedby`. A screen reader reads all three when the control gets focus.
+**Red comes only after a check.** The error stays out of the page until the value fails, and by default a field is checked when people send the form. So the form never shows red before people have done anything. The error takes a line of its own, and what follows moves down.
 
-**Show the error only when there is one.** `FieldError` stays out of the page until the value fails a check, so the form never shows red before people have done anything. Pass `match` to show it only for one kind of failure, such as a missing value.
-
-**Mark the control as invalid.** When the value fails, the field sets `aria-invalid` on the control, and the control turns its edge red.
-
-**Disable the whole field at once.** `disabled` on the field blocks the control and dims the label to 64%, so people see that the whole line is off, not only the box.
+**A field goes quiet as a whole.** When a field is off, its label dims together with the control. So people see that the whole line is off, and not only the box.
 
 ### Specifications
 
@@ -91,6 +121,15 @@ Put a label, a control, a hint and an error inside a field. The field links them
 
 <Snippet name="field-usage" title="order-number-field.tsx" highlight={[5]} />
 
+### What to look out for
+
+- **Without children, `FieldError` shows the message of the browser.** Write your own, one `FieldError` for each check that can fail. `match` names the check, such as `valueMissing` for an empty field or `patternMismatch` for a wrong format.
+- **A schema or a form library brings its own messages.** Pass what it gives to `errors` on `FieldError`, and set `invalid` on `Field`, so the edge turns red too. [Forms](/docs/forms) shows it.
+- **`invalid` alone says nothing.** It turns the edge red but shows no message. When you set it, render a `FieldError` with `match` set to `true` and your own text, [as here](#states).
+- **The asterisk is only for the eyes.** `FieldRequired` draws it, and screen readers skip it, because they already hear Required from the control. So set `required` on the control too.
+- **A group has a legend, not a label.** Render the `Field` as a `Fieldset`, put the question into a `FieldsetLegend`, and wrap each option in a `FieldItem`, [as here](#checkbox-group).
+- **`validate` sits on `Field` only.** `validationMode` sits on `Field`, or on `Form` for every field at once. A field's own setting wins.
+
 ## Anatomy
 
 A field renders a `<div>` around your control. Each part has a `data-slot`.
@@ -110,10 +149,10 @@ A field renders a `<div>` around your control. Each part has a `data-slot`.
 />
 
 - **Root.** The Base UI `Field.Root` on a `<div>`. It holds the name, the validation and the state every part reads.
-- **Label.** `Field.Label` on a `<label>`, tied to the control.
+- **Label.** `Field.Label` on a `<label>`, tied to the control with `for` and `id`. A press on it moves the focus there.
 - **Control.** Our `Input`, `Textarea`, `Checkbox`, `Select` and the other form controls join the field by themselves. For any other control, wrap it in `FieldControl`.
-- **Description.** `Field.Description` on a `<p>`, read with the control.
-- **Error.** `Field.Error` on a `<div>`, in the page only while the value is invalid.
+- **Description.** `Field.Description` on a `<p>`. The control points to it with `aria-describedby`, and to the error too.
+- **Error.** `Field.Error` on a `<div>`, in the page only while the value is invalid. The control then has `aria-invalid`, which turns its edge red.
 
 ## API reference
 
@@ -285,65 +324,27 @@ Every part of the field carries these. CC UI sets `data-slot`, Base UI sets the 
 
 ## Examples
 
-### Required
+### States
 
-<Example name="field-2" />
+A field that people have to fill in, one that is off, and one with an error that comes from outside.
 
-### Disabled
+<Example name="field-states" />
 
-<Example name="field-3" />
+### Checkbox and switch
 
-### With an error
-
-Type an email address that is not valid, then press Enter to see the error.
-
-<Example name="field-4" />
-
-### With validity
-
-`FieldValidity` hands you the whole validity state, so you can draw your own message.
-
-<Example name="field-5" />
-
-### Input group
-
-<Example name="field-6" />
-
-### Autocomplete
-
-<Example name="field-7" />
-
-### Combobox
-
-<Example name="field-8" />
-
-### Combobox with several values
-
-<Example name="field-9" />
-
-### Textarea
-
-<Example name="field-10" />
-
-### Select
-
-<Example name="field-11" />
-
-### Checkbox
-
-<Example name="field-12" />
+<Example name="field-inline" />
 
 ### Checkbox group
 
+A radio group goes in the same place. [Fieldset](/docs/fieldset) shows both.
+
 <Example name="field-13" />
 
-### Radio group
+### Select
 
-<Example name="field-14" />
+An input group, a textarea, an autocomplete and a combobox go in the same place, between the label and the hint.
 
-### Switch
-
-<Example name="field-15" />
+<Example name="field-11" />
 
 ### Slider
 
@@ -353,15 +354,17 @@ Type an email address that is not valid, then press Enter to see the error.
 
 <Example name="field-17" />
 
+### With validity
+
+`FieldValidity` hands you the whole validity state, so you can draw your own message. Type an email address that is not valid, then press Enter.
+
+<Example name="field-5" />
+
 ### Messages from a schema
 
 Press Find order. A Zod schema checks the value, and `errors` takes its issues as they are. The value breaks two rules, so both show. Fix one and the list becomes a single line.
 
 <Example name="field-19" />
-
-### A whole form
-
-<Example name="field-18" />
 
 ## Resources
 

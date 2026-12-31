@@ -3,48 +3,77 @@ title: Autocomplete
 description: An autocomplete suggests matches while people type, and still takes any text they write.
 ---
 
+import { SearchIcon } from 'lucide-react';
+import { Autocomplete, AutocompleteInput } from '../../registry/default/ui/autocomplete';
+
 <Example name="autocomplete-1" />
 
-People meet autocompletes in search boxes and in fields where most answers are known, such as a part name or a site. Every autocomplete is made of three parts.
-
-- **Input.** The box people type in. What they type is the value, whether it matches a suggestion or not.
-- **Popup.** The list of suggestions under the input. It filters on every key people press.
-- **Item.** One suggestion. Picking it fills the input with its label.
-
-The input comes in three sizes, 28, 32 and 36 px tall. It can carry a clear button, a button that opens the list, and an icon at the start.
+People meet autocompletes in search boxes and in fields where most answers are known, such as a part name or a site. While they type, a list offers what fits. The answer is what stands in the field at the end, whether it came from the list or not.
 
 ## Best practices
 
-**Use an autocomplete when any text is a valid answer.** A search, a note, a name that may be new. The suggestions save typing but never limit it. When the answer must be one of the items, use a [combobox](/docs/combobox). It keeps only what is in the list.
+**Use an autocomplete when any text is a valid answer.** A search, a note, a name that may be new. The suggestions save typing but never limit it. When the answer must be one of the items, take a [combobox](/docs/combobox), which keeps only what is in the list.
 
-**Keep the list short.** People read the first few suggestions and type more when they don't see their answer. Set `limit` to show the first matches, and say how many more there are in `AutocompleteStatus`. Show a long list in full only when people also browse it, as in the Virtualized example.
+**Say that other answers are fine too.** People see a list and think they have to pick from it. A hint below the field clears that up: A supplier that is not in the list is fine too.
 
-<Callout tone="developer">
-  For a search that runs on the server, pass the results in `items` and turn off the built-in filter
-  with `filter={null}`. The Async search example shows the whole pattern.
-</Callout>
+**Keep the list short.** People read the first few suggestions, and type more when they don't see their answer. Show only the first matches and say below them how many more there are, such as +17 more. A long list in full is only for people who also want to browse it.
+
+**Highlight the first match when people know the list.** With `autoHighlight`, Enter takes it at once, without an arrow key. Leave it off where new answers are common, because there Enter would put a suggestion in place of what people typed.
 
 ## Variants
 
-The parts stay the same. Props add buttons and icons to the input, and change how the list follows the text.
+The list works the same each time. What changes is what stands in the field beside the text.
 
-- **Plain.** The input and its list. Use it for search boxes and free text.
-- **With clear button.** `showClear` adds an × once there is text. Use it when people often start over.
-- **With trigger.** `showTrigger` adds a chevron that opens the full list. Use it when people may want to browse before they type.
-- **With start icon.** `startAddon` puts an icon, such as a magnifier, at the start. It says search without a word.
-- **Grouped.** Items under small gray labels, when the list mixes kinds of things, such as status, priority and team.
+<Looks>
+  <Look
+    name="Default"
+    sample={
+      <Autocomplete defaultValue="Dock" items={['Dock']}>
+        <AutocompleteInput />
+      </Autocomplete>
+    }
+  >
+    Only the text. For search boxes and free text.
+  </Look>
+  <Look
+    name="With clear button"
+    sample={
+      <Autocomplete defaultValue="Dock" items={['Dock']}>
+        <AutocompleteInput showClear />
+      </Autocomplete>
+    }
+  >
+    An × empties the field once there is text in it. For a search where people often start over.
+  </Look>
+  <Look
+    name="With trigger"
+    sample={
+      <Autocomplete defaultValue="Dock" items={['Dock']}>
+        <AutocompleteInput showTrigger />
+      </Autocomplete>
+    }
+  >
+    A chevron opens the full list. For people who may want to browse before they type.
+  </Look>
+  <Look
+    name="With start icon"
+    sample={
+      <Autocomplete defaultValue="Dock" items={['Dock']}>
+        <AutocompleteInput startAddon={<SearchIcon />} />
+      </Autocomplete>
+    }
+  >
+    A magnifier at the start says search without a word.
+  </Look>
+</Looks>
 
-**Pick the mode by how much the input should follow the list.** In `list`, the default, the list filters and the input keeps what people typed. In `both`, the input also shows the highlighted item while people move with the arrow keys, as in the Inline autocomplete example.
+The list can have [groups](#with-groups) with small gray names, when it mixes kinds of things, such as status, priority and team.
 
 ## Behavior
 
-An autocomplete should feel like a helper that types ahead. It answers on every key and never takes the text away. The keys are the same as in a [combobox](/docs/combobox#behavior).
+**The list opens with the first letter, not with a press.** So it never covers the form for people who only pass through the field. From then on it follows every key, and the keys that move through it are the same as in a [combobox](/docs/combobox#behavior).
 
-**Open as people type.** The list opens on the first character and filters on every key. It does not open when people press the input, so it never covers the form for people who only pass through. Set `openOnInputClick` to change that.
-
-**Highlight the first match when people know the list.** With `autoHighlight`, the first match is ready as people type, so Enter picks it at once.
-
-**Leave the text alone.** Picking an item fills the input. Typing after that changes it again. Nothing is rejected, because any text is a valid value.
+**The text stays in people's hands.** Picking a suggestion fills the field, and typing after that changes it again. Nothing is rejected, because any text is a valid answer.
 
 ### Specifications
 
@@ -91,6 +120,14 @@ Import the parts and pass the suggestions to `items`. `AutocompleteList` takes a
   title="part-search.tsx"
   highlight={[21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]}
 />
+
+### What to look out for
+
+- **A search on the server needs `filter={null}`.** Pass its results to `items`. The built-in filter would otherwise go through them once more, and hide what the server found by something other than the name. [Async search](#async-search) shows the whole pattern.
+- **`limit` shows only the first matches.** Count the rest yourself and say it in `AutocompleteStatus`, [as here](#with-limited-results).
+- **A press on the input opens nothing.** Set `openOnInputClick` when the list should be there before people type, as with [past searches](/docs/scenes/autocomplete#past-searches).
+- **`mode` sets how much the input follows the list.** In `list`, the default, the list filters and the input keeps what people typed. In `both`, the input also shows the highlighted item while people move with the arrow keys, [as here](#inline-autocomplete).
+- **A list of thousands needs `virtualized`.** Then only the rows in view are on the page. It works as in the [combobox](/docs/combobox#virtualized), with `AutocompletePrimitive.List` and `useAutocompleteFilteredItems`.
 
 ## Anatomy
 
@@ -523,49 +560,27 @@ The buttons that `showClear` and `showTrigger` render. Use them on their own onl
 
 ## Examples
 
-### Disabled
+### Sizes
 
-<Example name="autocomplete-2" />
+<Example name="autocomplete-sizes" />
 
-### Small size
+### States
 
-<Example name="autocomplete-3" />
+One that is off, one that people can only read, and one with an error. The read-only one has `showClear` too, but the button goes away, because people can't change the text.
 
-### Large size
+<Example name="autocomplete-states" />
 
-<Example name="autocomplete-4" />
+### Buttons and start icon
 
-### With a description
+The first one has a clear button. The second has a trigger too, and the clear button takes its place once there is text. The third has an icon and `autoHighlight`, so Enter picks the first match.
 
-`FieldDescription` says what else people may type, so the placeholder can stay an example.
-
-<Example name="autocomplete-5" />
+<Example name="autocomplete-addons" />
 
 ### Inline autocomplete
 
 Move through the list with the arrow keys. The input fills with the highlighted item.
 
 <Example name="autocomplete-6" />
-
-### Auto highlight
-
-The first match is highlighted as you type, so Enter picks it.
-
-<Example name="autocomplete-7" />
-
-### With clear button
-
-<Example name="autocomplete-8" />
-
-### With trigger and clear buttons
-
-<Example name="autocomplete-9" />
-
-### With start icon
-
-`startAddon` puts an icon at the start of the input.
-
-<Example name="autocomplete-14" />
 
 ### With groups
 
@@ -590,14 +605,6 @@ The first match is highlighted as you type, so Enter picks it.
 Type "dck" or "mntr". The list keeps every part whose name has those letters in that order, and bolds them. Pass your own `filter` when people type shorthand or skip letters, such as in part names and codes.
 
 <Example name="autocomplete-15" />
-
-### Virtualized
-
-Search 10,000 orders. Only the rows in view are on the page, so the list opens and scrolls as fast as a short one. Set `virtualized` on the autocomplete, and render the rows with a virtualizer inside `AutocompletePrimitive.List`.
-
-<Example name="autocomplete-16" />
-
-Add the virtualizer first with `npm install @tanstack/react-virtual`. It works out which rows are in view, so the list renders only those.
 
 ## Resources
 

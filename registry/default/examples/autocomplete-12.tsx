@@ -67,7 +67,7 @@ export function Autocomplete12() {
         if (!ignore) setSearchResults(results);
       } catch {
         if (!ignore) {
-          setError('Failed to fetch movies. Please try again.');
+          setError('The search did not answer. Try again.');
           setSearchResults([]);
         }
       } finally {

@@ -5,52 +5,36 @@ description: A select lets people pick one option from a short list that opens o
 
 <Example name="select-1" />
 
-People meet selects in forms and settings, wherever a value comes from a short, fixed list, such as a priority or a country. Every select is made of three parts.
-
-- **Trigger.** The button that shows the current value and opens the list.
-- **Popup.** The list of options. By default it opens with the current option right over the trigger.
-- **Item.** One option, with a tick while it is picked.
-
-Long lists can split into groups with small gray labels. The trigger comes in three sizes, 28, 32 and 36 px tall.
+People meet selects in forms and settings, wherever a value comes from a short, fixed list, such as a priority or a country. The list opens right over the field, with the picked option where it was before, so people's eyes do not move.
 
 ## Best practices
 
-**Use a select for a short, fixed list.** People open it, see every option and pick one. From about ten options on, give it a [search](#with-search).
+**Use a select for a short, fixed list.** People open it, see every option and pick one. For two to five answers that people compare, a [radio group](/docs/radio-group) is better, because all of them are in view. When people may also write something that is not in the list, take an [autocomplete](/docs/autocomplete).
 
-<Callout tone="developer">
-  Pass the options to `items` on the root as well. `SelectValue` then shows the label of the picked
-  option, such as Normal, and not its raw value, before the popup has ever opened.
-</Callout>
+**Give a list of ten options or more a search.** Reading them all takes too long, and two or three letters are faster. It works when people know the name of what they want, such as a site or a cost center. [With search](#with-search) shows how.
 
-## Content
+**Give an option a second line only when its name does not say enough.** A role needs one that says what it allows, a city does not. Help for the whole choice goes below the closed field, where it stays in view before people open the list.
 
-**Give an option a second line only when its name does not say enough,** such as what a role allows. Help for the whole choice goes in a `FieldDescription` below the trigger, where it stays in view while the list is closed.
+Which option comes first, and which one is picked from the start? [Choosing](/docs/choosing) has the rules for the answers.
 
 ## Variants
 
-- **Over the trigger.** The default. The list opens with the picked option right where the trigger was, so people's eyes do not move.
-- **Under the trigger.** `alignItemWithTrigger={false}` on `SelectPopup` opens the list below the trigger, as a dropdown. Use it for several picks and for selects near the bottom of a page.
-- **Multiple.** `multiple` lets people pick several options. Show them in the trigger with a function as the children of `SelectValue`.
-- **With icons.** An icon in the trigger or in each option, when it helps people tell options apart faster than words.
-- **With an avatar.** A person's avatar before the name, the same one in the trigger and in the list. A 20 px avatar has as much space on its left as above and below.
-- **With search.** A field above the options that narrows them. Use it from about ten options on, when people know the name of what they want.
-- **Grouped.** `SelectGroup` with a `SelectGroupLabel`, and a `SelectSeparator` between groups, for a list that mixes kinds of things.
+The closed field looks the same each time. What changes is where the list opens and what is in it.
+
+- **Over the field.** The default. The picked option opens right where the closed field was.
+- **[Below the field](#under-the-trigger).** The list hangs under the field, as a dropdown. For several picks, and for a select near the bottom of a page.
+- **[Multiple](#multiple).** People pick several options, and the closed field says which, such as JavaScript (+1 more).
+- **[With icons](#with-icons).** In the field or in each option, when an icon helps people tell the options apart faster than words.
+- **[With an avatar](/docs/scenes/avatar#pick-the-owner).** The face of a person before the name, the same one in the field and in the list.
+- **[Grouped](#with-groups).** Small gray names above the options that belong together, for a list that mixes kinds of things.
 
 ## Behavior
 
-A select should feel like a native menu. It opens where people look and closes as soon as they pick.
+**The list closes with the pick.** The focus goes back to the field, so people can go on from there. When they can pick several options, the list stays open, and they take one after the other.
 
-**Open on a press or from the keyboard.** A press on the trigger opens the list. With focus on the trigger, Enter, Space and the arrow keys open it too.
+**The first letters lead to an option.** While the list is open, people type them and jump to the option that starts with them. With a search the letters go into its field, and only the options that match stay. Capitals and accents make no difference. All other keys work as in every [control](/docs/controls#keyboard).
 
-**Find an option by typing.** While the list is open, typing the first letters jumps to the option that starts with them. Up and Down move one option at a time. Enter or Space picks, Escape closes without a change.
-
-**Search in the list.** With a `SelectSearch` the letters go into the field, and only the options that match stay. Capitals and accents make no difference. The arrow keys move through the options while the focus stays in the field. The word is gone the next time the list opens.
-
-**Close on a pick.** A single select closes as soon as people pick, and focus goes back to the trigger. A multiple select stays open, so people can pick several options in a row.
-
-**Keep the page still while the list is open.** The page behind does not scroll, and a press outside only closes the list. Set `modal={false}` to keep the page usable.
-
-**Scroll a long list with arrows.** When the list is taller than the screen, arrows at the top and the bottom scroll it while the pointer rests on them.
+**The page holds still while the list is open.** It does not scroll, and a press outside only closes the list.
 
 ### Specifications
 
@@ -108,6 +92,13 @@ Import the parts. Pass the options to `items` on the root and render a `SelectIt
   highlight={[20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}
 />
 
+### What to look out for
+
+- **Pass the options to `items` on the root as well.** `SelectValue` then shows the label of the picked option, such as Normal, and not its raw value, before the list has ever opened.
+- **Several picks need words of their own.** With `multiple` the value is an array. Give `SelectValue` a function as its children that says what is picked, [as here](#multiple).
+- **A select without a `Field` needs a name.** Put a [`SelectLabel`](#with-label) above it, or an `aria-label` on the trigger where the place already says what it is, such as a row of a table.
+- **The page behind is locked while the list is open.** Set `modal={false}` to keep it usable.
+
 ## Anatomy
 
 The root renders nothing. The trigger renders in place, and the popup goes to a portal at the end of the page. Each part has a `data-slot`.
@@ -159,10 +150,10 @@ The root renders nothing. The trigger renders in place, and the popup goes to a 
   }}
 />
 
-- **Trigger.** The Base UI `Select.Trigger` on a `<button>`. It shows the value and carries a hidden input that sends the value with the form.
+- **Trigger.** The Base UI `Select.Trigger` on a `<button>`. It shows the value and carries a hidden input that sends the value with the form. A press, Enter, Space and the arrow keys open the list.
 - **Value.** The Base UI `Select.Value`. It shows the label of the picked option, or the placeholder in a muted color.
 - **Popup.** The Base UI `Select.Popup` in a positioner that keeps it over or under the trigger and inside the screen.
-- **List.** The Base UI `Select.List` inside the popup frame. It scrolls when it is long.
+- **List.** The Base UI `Select.List` inside the popup frame. When it is taller than the screen, arrows at the top and the bottom scroll it while the pointer rests on them.
 - **Item.** The Base UI `Select.Item`, with a `Select.ItemIndicator` that draws the tick and a `Select.ItemText` for the label.
 
 ## API reference
@@ -480,7 +471,7 @@ Goes around a `Select` with a search and holds the word people type. Renders not
 
 ### SelectSearch
 
-The field above the options, with a magnifier and a button that empties it. Give it an `aria-label`, such as Find a site. It takes all props of an `<input>`.
+The field above the options, with a magnifier and a button that empties it. Give it an `aria-label`, such as Find a site. It takes all props of an `<input>`. The focus stays in it while the arrow keys move through the options, and the word is gone the next time the list opens.
 
 ### SelectEmpty
 
@@ -496,7 +487,7 @@ A label for the select, for when it is not in a `Field`. Renders the Base UI `Se
 
 ### SelectButton and selectTriggerVariants
 
-`SelectButton` is the look of the trigger without its behavior, a `<button>` with the chevrons. Pass it to `render` on a [combobox](/docs/combobox) trigger to make it look like a select. It takes `size` and `render`. `selectTriggerVariants` gives the trigger classes for `size`, and `selectTriggerIconClassName` the chevron classes.
+`SelectButton` is the look of the trigger without its behavior, a `<button>` with the chevrons. Pass it to `render` on a combobox trigger to make it [look like a select](/docs/combobox#input-in-the-popup). It takes `size` and `render`. `selectTriggerVariants` gives the trigger classes for `size`, and `selectTriggerIconClassName` the chevron classes.
 
 **Data attributes**
 
@@ -514,71 +505,55 @@ A label for the select, for when it is not in a `Field`. Renders the Base UI `Se
 
 For a label that screen readers announce and a message when the value is wrong, wrap the select in a `Field`. The [Field page](/docs/field#select) shows how.
 
-### Small size
+### Sizes
 
-<Example name="select-2" />
+<Example name="select-sizes" />
 
-### Large size
+### States
 
-<Example name="select-3" />
+One that is off, one that people can only read, and one with an error. The list of the read-only one still opens, so people can see what else there is, but a press on an item changes nothing.
 
-### Disabled
-
-<Example name="select-4" />
-
-### Read only
-
-The list still opens, so people can see what else there is. A press on an item changes nothing.
-
-<Example name="select-39" />
+<Example name="select-states" />
 
 ### Under the trigger
+
+`alignItemWithTrigger={false}` on `SelectPopup` opens the list below the trigger.
 
 <Example name="select-5" />
 
 ### With groups
 
+A `SelectGroup` with a `SelectGroupLabel` for each kind, and a `SelectSeparator` between them.
+
 <Example name="select-6" />
+
+### Multiple
+
+<Example name="select-7" />
+
+### With icons
+
+One icon in the trigger, or one in each option. In the second case `SelectValue` takes a function that draws the picked one.
+
+<Example name="select-icons" />
+
+### With search
+
+Type a few letters, and Enter picks the first match. With `multiple` the list stays open after each pick and the word is gone, so people can look for the next one, as in [Racks to check](/docs/scenes/select#racks-to-check).
+
+<Example name="select-40" />
+
+### With object values
+
+The value is the whole item, so the trigger can show both of its lines. `itemToStringValue` says what the form sends.
+
+<Example name="select-10" />
 
 ### With label
 
 `SelectLabel` names a select that is not in a `Field`.
 
 <Example name="select-23" />
-
-### Multiple
-
-<Example name="select-7" />
-
-### With icon
-
-<Example name="select-8" />
-
-### Options with icons
-
-<Example name="select-9" />
-
-### With search
-
-Type a few letters, and Enter picks the first match.
-
-<Example name="select-40" />
-
-### Several, with search
-
-The list stays open after each pick, and the word is gone, so people can look for the next one.
-
-<Example name="select-41" />
-
-### With object values
-
-<Example name="select-10" />
-
-### Select button with a combobox
-
-`SelectButton` as the `render` of `ComboboxTrigger` makes a combobox that looks like a select.
-
-<Example name="combobox-18" />
 
 ### In a form
 

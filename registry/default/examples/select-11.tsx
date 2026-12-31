@@ -46,8 +46,8 @@ export function Select11() {
             ))}
           </SelectPopup>
         </Select>
-        <FieldDescription>Pick your favorite.</FieldDescription>
-        <FieldError>Please select a value.</FieldError>
+        <FieldDescription>The one the new site is built with</FieldDescription>
+        <FieldError>Pick a framework from the list.</FieldError>
       </Field>
 
       <Button loading={loading} type="submit">

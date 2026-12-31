@@ -3,58 +3,104 @@ title: Combobox
 description: A combobox lets people find and pick items from a long list by typing a few letters.
 ---
 
+import { SearchIcon } from 'lucide-react';
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxInput,
+  ComboboxTrigger,
+  ComboboxValue,
+} from '../../registry/default/ui/combobox';
+import { SelectButton } from '../../registry/default/ui/select';
+
 <Example name="combobox-1" />
 
-People meet comboboxes where a list is too long to scroll, such as a country, a site or a set of tags. Every combobox is made of four parts.
-
-- **Input.** Where people type to filter. After a pick, it shows the label of the item.
-- **Trigger.** The chevron at the end. It opens the whole list for people who would rather browse.
-- **Popup.** The list of items, filtered by what people typed.
-- **Item.** One option, with a tick while it is picked.
-
-For several picks, the input becomes a box of chips, one per item, each with an × to remove it. Every input comes in three sizes, 28, 32 and 36 px tall.
+People meet comboboxes where a list is too long to scroll, such as a country, a site or a set of tags. They type a few letters, and the list shrinks to what fits. What they pick is always an item from the list, never only the text they typed.
 
 ## Best practices
 
-**Use a combobox when the value must come from the list.** People type to find an item, but only items count. When people may add an item, offer it as a row of its own, as in Create new options below. When any text is a valid answer, use an [autocomplete](/docs/autocomplete).
+**Use a combobox when the value must come from the list.** People type to find an item, but only items count. When any text is a valid answer, such as a search or a new name, take an [autocomplete](/docs/autocomplete). A list that people can read at one glance is a [select](/docs/select).
 
-**Show every pick in a multiple combobox.** With `multiple`, each pick becomes a chip in the box. People see what they chose without opening the list, and remove a pick with one press.
+**Let people add what is missing with a row of its own.** When somebody types a tag that does not exist yet, the last row offers Create “Fragile”. The new tag counts once people pick that row, so a typing error never turns into a tag. [Create new options](#create-new-options) shows how.
 
-<Callout tone="developer">
-  Items shaped `{ value, label }` work as they are. For other shapes, pass `itemToStringLabel`
-  for the text in the input and `isItemEqualToValue` when your value is a copy of the item, not the
-  same object.
-</Callout>
+**Show every pick when people take several.** Each one becomes a chip in the box. People see what they chose without opening the list, and one press on the × takes a pick away.
 
 ## Variants
 
-- **Input.** The default. People type to filter, and the chevron opens the whole list.
-- **With clear button.** `showClear` adds an × once an item is picked. Use it when the field may be left empty.
-- **Multiple.** `multiple` with `ComboboxChips` shows each pick as a chip in the box. Use it for tags, recipients and filters.
-- **With start icon.** `startAddon` puts an icon, such as a magnifier, at the start of the input or the chips box.
-- **Input in the popup.** A button shows the value and opens a popup with a search field on top. Use it where the closed field should look like a [select](/docs/select). `SelectButton` gives the trigger that look.
-- **Grouped.** Items under small gray labels, when the list mixes kinds of things.
+The list works the same each time. What changes is the field that opens it.
+
+<Looks>
+  <Look
+    name="Default"
+    sample={
+      <Combobox defaultValue="Dublin" items={['Dublin']}>
+        <ComboboxInput />
+      </Combobox>
+    }
+  >
+    People type right into the field. The chevron at its end opens the whole list, for those who
+    would rather browse.
+  </Look>
+  <Look
+    name="With clear button"
+    sample={
+      <Combobox defaultValue="Dublin" items={['Dublin']}>
+        <ComboboxInput showClear />
+      </Combobox>
+    }
+  >
+    An × takes the pick away. For a field that may be left empty.
+  </Look>
+  <Look
+    name="With start icon"
+    sample={
+      <Combobox defaultValue="Dublin" items={['Dublin']}>
+        <ComboboxInput startAddon={<SearchIcon />} />
+      </Combobox>
+    }
+  >
+    A magnifier tells people that they can search here. For a field that finds something, such as an
+    order at the top of a page.
+  </Look>
+  <Look
+    name="Multiple"
+    sample={
+      <Combobox defaultValue={['Dublin']} items={['Dublin']} multiple>
+        <ComboboxChips>
+          <ComboboxChip>Dublin</ComboboxChip>
+          <ComboboxChipsInput />
+        </ComboboxChips>
+      </Combobox>
+    }
+  >
+    A box of chips, one for each pick. For tags, recipients and filters.
+  </Look>
+  <Look
+    name="Input in the popup"
+    sample={
+      <Combobox defaultValue="Dublin" items={['Dublin']}>
+        <ComboboxTrigger render={<SelectButton />}>
+          <ComboboxValue />
+        </ComboboxTrigger>
+      </Combobox>
+    }
+  >
+    A button shows the value and opens a popup with a search field on top. For a form where the
+    closed field should look like a select.
+  </Look>
+</Looks>
+
+A list that mixes kinds of things, such as status, priority and team, can have [groups](#with-groups) with small gray names.
 
 ## Behavior
 
-A combobox should feel like a list that comes to meet people. It filters on every key and only ever holds a real item.
+**The list opens with a press or with the first key.** Every letter makes it shorter. The chevron opens it with all items in view.
 
-**Open on a press or on the first key.** The list opens when people press the input or start to type. The chevron opens it too, with every item in view.
+**The focus stays in the field.** Up and Down move the highlight through the list, Enter picks the highlighted item, and Escape closes the list. In a box of chips, Backspace in the empty field takes the last pick away.
 
-**Keep the keyboard in the input.** Focus stays in the input while Up and Down move the highlight through the list. Enter picks the highlighted item, Escape closes the list.
-
-<Callout tone="developer">
-  Set `autoHighlight` to highlight the first match as people type. Enter then picks it, so people
-  who type a few letters never have to press Down first.
-</Callout>
-
-**Hold only real items.** When the list closes, the input shows the label of the picked item again. Text that matches nothing never stands in for a value. A new item counts once people pick its row.
-
-**Mark the pick.** A tick sits in front of each picked item, so people see the current value when they open the list again.
-
-**Say what the list is doing.** People who use a screen reader cannot see the list load or shrink. Put a short line in `ComboboxStatus`, such as Loading sites… or 12 sites, and it is read out each time it changes.
-
-**Remove chips from the keyboard.** In a multiple combobox, Backspace in the empty input removes the last chip. Each chip also has its own remove button.
+**The field holds only real items.** When the list closes, it shows the name of the picked item again. Text that matches nothing never stands in for a value. In the open list, a tick marks what is picked.
 
 ### Specifications
 
@@ -111,6 +157,12 @@ Import the parts and pass the items to `items`. The list gets each one back in a
   title="delivery-site.tsx"
   highlight={[21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]}
 />
+
+### What to look out for
+
+- **Items shaped `{ value, label }` work as they are.** For other shapes, pass `itemToStringLabel` for the text in the input, and `isItemEqualToValue` when your value is a copy of the item and not the same object.
+- **Let Enter pick the first match.** With `autoHighlight` it is highlighted as people type, so those who type a few letters never have to press Down first.
+- **Say what the list is doing.** People who use a screen reader can't see it load or shrink. Put a short line into `ComboboxStatus`, such as Loading sites… or 12 sites, and it is read out each time it changes.
 
 ## Anatomy
 
@@ -625,37 +677,21 @@ A line shown only when nothing matches, and a status line, such as 12 sites, tha
 
 ## Examples
 
-### Disabled
+### Sizes
 
-<Example name="combobox-2" />
+<Example name="combobox-sizes" />
 
-### Read only
+### States
 
-<Example name="combobox-35" />
+One that is off, one that people can only read, and one with an error.
 
-### Small size
+<Example name="combobox-states" />
 
-<Example name="combobox-3" />
+### Clear button and start icon
 
-### Large size
+The second one sets `autoHighlight` too, so Enter picks the first match.
 
-<Example name="combobox-4" />
-
-### With a description
-
-`FieldDescription` holds what people need to know first, so the placeholder can stay an example.
-
-<Example name="combobox-5" />
-
-### Auto highlight
-
-The first match is highlighted as you type, so Enter picks it.
-
-<Example name="combobox-6" />
-
-### With clear button
-
-<Example name="combobox-7" />
+<Example name="combobox-addons" />
 
 ### With groups
 
@@ -663,39 +699,21 @@ The first match is highlighted as you type, so Enter picks it.
 
 ### Multiple
 
+Set `multiple`, and put `ComboboxChips` in the place of the input. `ComboboxValue` takes a function that draws one chip for each pick.
+
 <Example name="combobox-9" />
-
-### With start icon
-
-`startAddon` puts an icon at the start of the input.
-
-<Example name="combobox-13" />
-
-### With start icon, multiple
-
-`startAddon` on `ComboboxChips` puts the icon at the start of the chips box.
-
-<Example name="combobox-14" />
 
 ### Input in the popup
 
-<Example name="combobox-10" />
-
-### Select-like button
-
-`SelectButton` as the `render` of `ComboboxTrigger` makes the closed combobox look like a select.
+`SelectButton` as the `render` of `ComboboxTrigger` makes the closed combobox look like a select. The input stands inside the popup.
 
 <Example name="combobox-18" />
 
 ### In a form
 
-`Field` gives the combobox its label and its error message, and `Form` sends the value. Press Save choice to see what the form sends.
+`Field` gives the combobox its label and its error message, and `Form` sends the value. Press Save choice to see what the form sends. With `multiple` it sends one value for each pick, so read them with `getAll`.
 
 <Example name="combobox-11" />
-
-### In a form, multiple
-
-<Example name="combobox-12" />
 
 ### Values as IDs
 
