@@ -26,7 +26,7 @@ export function RadioGroup2() {
                 disabled={why !== undefined}
                 value={value}
               />
-              {name}
+              <span className={why && 'opacity-64'}>{name}</span>
             </Label>
             {why && (
               <p className="ps-6 text-muted-foreground text-xs" id={`${id}-${value}`}>
