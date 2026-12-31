@@ -5,54 +5,35 @@ description: A calendar shows a month as a grid, so people can pick a day, sever
 
 <Example name="calendar-1" />
 
-People meet calendars when the day of the week matters, such as a delivery slot or a booking. Every calendar is made of three parts.
-
-- **Caption.** The month and year, with buttons to the month before and after. It can also show month and year dropdowns, for dates far away.
-- **Weekdays.** One short name per column, so people read each column as a day of the week.
-- **Days.** The grid of dates. Today carries a dot, the chosen day is filled, and days people can't pick are struck through.
-
-A calendar picks one day, any number of days, or a range from one day to another.
+People meet calendars when the day of the week matters, such as a delivery slot or a booking. They see a whole month at once, with a dot under today and a line through every day they can't pick.
 
 ## Best practices
 
-**Use a calendar when the week matters.** People choose a delivery day by looking at which days are free and which fall on a weekend. For a date they know by heart, such as a birth date, typing is faster, so add dropdowns or a text field.
+**Use a calendar when the week matters.** People choose a delivery day by looking at which days are free and which fall on a weekend. A date they know by heart, such as a birth date, is typed faster. For that, take a [date picker](/docs/date-picker) with a text field.
 
-**Block the days people can't pick.** Pass `disabled` with the days that will fail, such as weekends when nothing ships. People see them struck through and never pick a day that an error message turns down later.
+**Block the days people can't pick.** Those are the days that will fail, such as weekends when nothing ships. People see them struck through and never pick a day that an error message turns down later.
 
-**Start the week where people expect it.** In the UK the week starts on Monday. Pass a locale, such as `enGB`, and the calendar starts each row on the right day and writes the month names in that language. When only the first day is wrong, `weekStartsOn={1}` is enough, as in the examples here.
+**Start the week where people expect it.** In the UK the week starts on Monday, in the US on Sunday. People read each column as a day of the week, so a wrong first column leads them to a wrong date. The language of the calendar sets the first day, together with the names of the months.
 
-<Callout tone="developer">
-  Import locales from `@daypicker/react/locale`. Without one, the calendar uses US English and
-  starts the week on Sunday.
-</Callout>
+**Show two months for a range when there is room.** A trip from 28 March to 3 April is easier to read with both months in view. On a phone the months stack. In a narrow card one month is enough, when the chosen range is written next to it.
 
-**Show two months for a range when there is room.** A trip from 28 March to 3 April is easier to read with both months in view. Pass `numberOfMonths={2}`. On a phone the months stack. In a narrow card one month is enough, when the chosen range is written next to it.
-
-**Keep the height steady.** The calendar always shows six weeks, even when a month needs five. The grid never jumps when people move between months, and nothing under it moves either.
+**Pick the caption by how far people go.** The caption is the line above the days. The month with an arrow on each side fits dates within a few months. For dates years away, turn the month and the year into [dropdowns](#dropdown-navigation), and list only the years that make sense.
 
 ## Variants
 
 The mode sets how many days people can pick. Pick it by what the date means.
 
 - **Single.** One day, such as a delivery date. The default.
-- **Multiple.** Any number of separate days, such as the days a team is on site.
-- **Range.** A start and an end, such as a holiday. A light blue band joins the days between.
-
-**Pick the caption by how far people go.** The label with arrows fits dates within a few months. `captionLayout="dropdown"` adds month and year dropdowns for dates years away. Set `startMonth` and `endMonth` so the dropdowns list only years that make sense.
+- **[Multiple](/docs/scenes/calendar#several-days-off).** Any number of separate days, such as the days a team is on site.
+- **[Range](#date-range-selection).** A start and an end, such as a holiday. The first press sets the start, the second sets the end, and a light blue band joins the days between.
 
 ## Behavior
 
-A calendar should feel like a paper calendar on a desk. A press on a day marks it, and the rest of the month stays where it was.
+**A second press clears the day.** People undo a wrong pick right where they made it. When a form can't go on without a day, make the day required, and it stays chosen.
 
-**A second press clears the day.** That is so in single mode, unless `required` is set.
-
-**Draw a range as it grows.** The first press sets the start, the second sets the end. The ends take the full fill and keep their shape. A light blue band runs under them and the days between, round at the ends of each week, so the range reads as one piece.
+**The height stays the same.** The calendar always shows six weeks, even when a month needs five. The grid never jumps when people move between months, and nothing under it moves either.
 
 **Move by a day, a week, a month or a year.** The arrow keys move by a day or a week, Page Up and Page Down by a month, and with Shift by a year. Home and End go to the start and the end of the week. Enter and Space pick the day.
-
-**Mark today, whatever is chosen.** A 3 px dot sits under today's number. On a filled day the dot takes the background color, so it stays in view.
-
-**Fade what is outside the month.** Days from the months before and after fade to 72%, so the current month stands out. Blocked days fade too, and a line runs through them.
 
 ### Specifications
 
@@ -97,6 +78,12 @@ A calendar should feel like a paper calendar on a desk. A press on a day marks i
 Import the calendar, keep the chosen date in state, and pass `selected` and `onSelect`.
 
 <Snippet name="calendar-usage" title="delivery-date.tsx" highlight={[12, 13]} />
+
+### What to look out for
+
+- **Without a `locale` it speaks US English.** The week starts on Sunday then. Import a locale from `@daypicker/react/locale`, such as `enGB`, and the calendar starts each row on the right day and writes the month names in that language. When only the first day is wrong, `weekStartsOn={1}` is enough, as in the examples here.
+- **Give the dropdowns a first and a last month.** Set `startMonth` and `endMonth` next to `captionLayout="dropdown"`, so they list only years that make sense.
+- **A cleared day arrives as `undefined`.** That is so in single mode, unless `required` is set.
 
 ## Anatomy
 
@@ -371,6 +358,11 @@ The month and year dropdowns swapped for a Combobox, so people can type to find 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 112,
+    },
     {
       name: '17 December 2026',
       description:

@@ -5,64 +5,33 @@ description: A date picker opens a calendar from a button, so a form field stays
 
 <Example name="date-picker-1" scene />
 
-People meet date pickers in forms, wherever a date sits next to other fields, such as a delivery date on an order. A date picker is not a component of its own. It is three parts put together.
-
-- **Trigger.** An outline button with a calendar icon. It shows the chosen date, or Pick a date while there is none.
-- **Popover.** The surface that opens under the trigger and closes again. It holds the calendar.
-- **Calendar.** The month grid people pick from. Every calendar feature works here too: ranges, dropdowns and blocked days.
+People meet date pickers in forms, wherever a date sits next to other fields, such as a delivery date on an order. A date picker is not a component of its own. It is a button that opens a [popover](/docs/popover) with a [calendar](/docs/calendar) in it, so ranges, dropdowns and blocked days work here too.
 
 ## Best practices
 
 **Use a date picker inside a form.** A calendar on its own is seven columns wide and six rows tall. In a form, people need to see the other fields too, so the date picker keeps the calendar closed until they ask for it.
 
-**Show the chosen date on the trigger.** The trigger is the field. When people come back to the form, the date they picked is right there. For a range it shows the start while the calendar waits for the end.
+**Show the chosen date on the trigger.** The trigger is the field, so the date people picked is right there when they come back to the form. While there is none, it says Pick a date. People see at once that nothing is chosen, and what a press does.
 
-**Close the popover when a single date is picked.** One press is the whole task, so the calendar can go. Keep it open for a range, until people have picked the end too.
+**Close the popover when a single date is picked.** One press is the whole task, so the calendar can go. For a range, keep it open until people have picked the end too. The trigger shows the start while the calendar waits for the end.
 
-**Open on the chosen month.** Pass the chosen date to `defaultMonth`. When people reopen the picker to change the date, they start where they left off, not on today.
+**Open on the chosen month.** When people reopen the picker to change the date, they start where they left off, not on today.
 
-**Let people type a date they know.** Paging back to a date years ago takes many presses. A text field next to the calendar button lets people type it, and a birth date picker with month and year dropdowns lets them jump.
+**Let people type a date they know.** Paging back to a date years ago takes many presses. A text field next to the calendar button lets people type it, and month and year dropdowns let them jump to the year. A birth date needs one of the two.
 
 **Offer presets for the dates people pick most.** Today, Tomorrow and In a week cover most deliveries. A preset is one press, and the calendar still covers the rest.
 
-## Content
-
-The trigger is a button that reads like a field. Its words do the work of both.
-
-<Callout tone="developer">
-  The trigger is a button, and its name is the date on it. Give the label an `id`, and pass
-  `aria-labelledby` with that `id` and the trigger's own, so a screen reader says Delivery date, 14
-  December 2026.
-</Callout>
-
-<Callout tone="developer">
-  Pass a locale to `Calendar` as well, from `@daypicker/react/locale`. The trigger and the grid then
-  agree: the date reads the British way and each week starts on Monday. When both are in English,
-  `weekStartsOn={1}` is enough.
-</Callout>
-
-**Write the empty state as a short instruction.** Pick a date. People see at once that nothing is chosen and what pressing the trigger does.
-
 ## Variants
 
-Each variant is a Calendar feature or a change to the popover. Pick the one that fits the date people are after.
-
 - **Single date.** The basic picker, for a date in the next weeks or months.
-- **Date range.** A start and an end, such as a holiday. The trigger shows both dates.
-- **With dropdown navigation.** Month and year dropdowns, for a date years away, such as a birth date.
-- **With presets.** Buttons for common dates, as a row above the calendar or a column next to it. On a phone the column moves under the calendar.
-- **With input.** A text field people type into, with a button that opens the calendar.
+- **[Date range](/docs/scenes/date-picker#report-range).** A start and an end, such as a holiday. The trigger shows both dates.
+- **[With presets](/docs/scenes/date-picker#due-date-with-shortcuts).** Buttons for common dates, as a row above the calendar or a column next to it. On a phone the column moves under the calendar.
+- **[With dropdowns](/docs/scenes/date-picker#warranty-end).** The month and the year open as lists, for a date years away.
+- **[With a text field](/docs/scenes/date-picker#type-or-pick).** People type the date, and a button in the field opens the calendar.
 
 ## Behavior
 
-A date picker should feel like a field that unfolds. It opens where people pressed and folds away when they are done.
-
-**Start on the chosen day.** The focus goes there as the popover opens, or to today. With presets it starts on the first of them. The keys are those of the [calendar](/docs/calendar#behavior).
-
-<Callout tone="developer">
-  Give `Calendar` `autoFocus`. Without it the focus lands on the button for the month before, and
-  the arrow keys do nothing until people press Tab.
-</Callout>
+**Start on the chosen day.** The focus goes there as the popover opens, or to today while nothing is chosen, so the arrow keys work at once. With presets it starts on the first of them. The keys are those of the [calendar](/docs/calendar#behavior).
 
 <Part title="For developers">How to put a date picker together, and which props make it work.</Part>
 
@@ -129,6 +98,13 @@ export const DeliveryDate = () => {
   );
 };
 ```
+
+### What to look out for
+
+- **Name the trigger with the label and the date.** The trigger is a button, and its own name is only the date on it. Give the label an `id`, and pass `aria-labelledby` with that `id` and the trigger's own. A screen reader then says Delivery date, 14 December 2026.
+- **Give `Calendar` `autoFocus`.** Without it the focus lands on the button for the month before, and the arrow keys do nothing until people press Tab. Leave it out when there are presets, so the focus starts on them.
+- **Pass the chosen date to `defaultMonth`.** Without it the calendar opens on the month of today, however far away the chosen day is.
+- **Give the calendar the language of the trigger.** Pass the same `locale` to `Calendar`. With `enGB` the date reads the British way, and each week in the grid starts on Monday. [Calendar](/docs/calendar#what-to-look-out-for) says where the locales come from, and when `weekStartsOn` is enough.
 
 ## Anatomy
 
@@ -258,6 +234,12 @@ Date picker has no props of its own. These are the props on each part that make 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'A shorter guide. What to look out for in the code stands with the code, and each variant leads to its scene.',
+      pr: 112,
+    },
     {
       name: '29 December 2026',
       description:

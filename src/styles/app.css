@@ -24,7 +24,7 @@ html > body[data-scroll-locked] {
   :is(
     button,
     input,
-    select,
+    select:not(.opacity-0),
     textarea,
     [role='checkbox'],
     [role='listbox'],
