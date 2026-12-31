@@ -67,7 +67,7 @@ const Streets = ({ picked }: { picked: Id }) => (
 
 const CityMap = ({ picked }: { picked: Id }) => (
   <div className="relative h-79 overflow-hidden bg-foreground/8 @max-xl:h-62">
-    <div className="absolute top-0 left-0 h-79 w-162 @max-xl:-top-13.5 @max-xl:left-[calc(50%-411px)]">
+    <div className="absolute top-0 left-0 h-79 w-162 @max-xl:-top-13.5 @max-xl:left-1/2 @max-xl:-ms-104">
       <Streets picked={picked} />
       <span
         aria-hidden="true"

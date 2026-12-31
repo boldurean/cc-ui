@@ -199,7 +199,7 @@ const Question = ({ className }: { className?: string }) => (
 );
 
 const Clear = () => (
-  <div className="mx-auto grid max-w-174 gap-6 p-6 @2xl:grid-cols-2 @2xl:gap-10 @2xl:py-11">
+  <div className="mx-auto grid max-w-174 gap-6 p-4 @md:p-6 @xl:grid-cols-2 @2xl:gap-10 @2xl:py-11">
     <Named name="As it is">
       <Question />
     </Named>
@@ -230,7 +230,7 @@ const apps = [
 ];
 
 const Consistent = () => (
-  <div className="grid gap-x-4 gap-y-6 p-6 @lg:grid-cols-2 @2xl:grid-cols-3 @2xl:py-8 @max-2xl:*:last:hidden">
+  <div className="grid gap-x-4 gap-y-6 p-4 @md:p-6 @lg:grid-cols-2 @2xl:grid-cols-3 @2xl:py-8 @max-2xl:*:last:hidden">
     {apps.map(({ name, form }) => (
       <Named key={name} name={name}>
         <FormCard {...form} />
@@ -240,7 +240,7 @@ const Consistent = () => (
 );
 
 const Kind = () => (
-  <div className="flex flex-col items-center justify-center gap-6 px-4 py-6 @2xl:flex-row @2xl:gap-8 @2xl:py-9">
+  <div className="flex flex-col items-center justify-center gap-6 px-4 py-6 @xl:flex-row @2xl:gap-8 @2xl:py-9">
     <Card className="w-full max-w-70">
       <CardHeader>
         <CardTitle>Print labels</CardTitle>

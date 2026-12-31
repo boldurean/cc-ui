@@ -1,5 +1,5 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import themeCss from '@/registry/default/styles/cc.css?raw';
 import { blockOf, pickRamps, rampsOf, themesOf } from './color-values';
 
 const css = `
@@ -54,7 +54,8 @@ describe('blockOf', () => {
   });
 
   it('finds the steps of the corners in our theme', () => {
-    const steps = Object.keys(blockOf(themeCss, '@theme inline'));
+    const theme = new URL('../../../../registry/default/styles/cc.css', import.meta.url);
+    const steps = Object.keys(blockOf(readFileSync(theme, 'utf8'), '@theme inline'));
     expect(steps).toEqual(
       ['sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'].map((step) => `--radius-${step}`)
     );
