@@ -41,34 +41,79 @@ html > body[data-scroll-locked] {
 
 :root {
   --canvas: var(--sidebar);
-  --blueprint-top: #4c76f4;
-  --blueprint-bottom: var(--color-cobalt-800);
   --docs-ink: var(--color-cobalt-800);
   --code-chip: var(--color-navy-50);
   --code-chip-foreground: var(--color-navy-900);
 }
 
 .dark {
-  --blueprint-top: #24409f;
-  --blueprint-bottom: #0a1450;
   --docs-ink: var(--color-cobalt-300);
   --code-chip: color-mix(in srgb, var(--color-navy-400) 14%, transparent);
   --code-chip-foreground: var(--color-navy-200);
 }
 
-@keyframes glass-dot {
+@keyframes mark-step {
   0%,
-  34% {
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-  }
-  56%,
-  84% {
-    opacity: 0;
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
-  }
+  38%,
   100% {
+    translate: 0 0;
+  }
+  50%,
+  88% {
+    translate: var(--step);
+  }
+}
+
+@keyframes logo-press {
+  13%,
+  19% {
+    scale: 1;
+  }
+  15.5% {
+    scale: 0.9;
+  }
+}
+
+@keyframes logo-wait {
+  18%,
+  24%,
+  30%,
+  36%,
+  42%,
+  48% {
     opacity: 1;
+  }
+  21%,
+  27%,
+  33%,
+  39%,
+  45% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes logo-check {
+  0%,
+  15% {
+    stroke-dashoffset: 0;
+  }
+  18%,
+  54% {
+    stroke-dashoffset: 72;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-done {
+  55%,
+  64% {
+    scale: 1;
+  }
+  59% {
+    scale: 1.08;
   }
 }
 
@@ -81,10 +126,12 @@ html > body[data-scroll-locked] {
 @theme inline {
   --animate-page-start-in: arrive 0.2s ease-out 0.2s both;
   --animate-page-start-out: page-start-out 0.2s ease-in 1.5s both;
-  --animate-glass-dot: glass-dot var(--dot-cycle, 2.5s) linear var(--dot-delay, 0s) infinite;
+  --animate-mark-step: mark-step 1.7s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  --animate-logo-press: logo-press 7s ease-out infinite;
+  --animate-logo-wait: logo-wait 7s linear infinite;
+  --animate-logo-check: logo-check 7s ease-out infinite;
+  --animate-logo-done: logo-done 7s ease-out infinite;
   --color-canvas: var(--canvas);
-  --color-blueprint-top: var(--blueprint-top);
-  --color-blueprint-bottom: var(--blueprint-bottom);
   --color-docs-ink: var(--docs-ink);
   --color-code-chip: var(--code-chip);
   --color-code-chip-foreground: var(--code-chip-foreground);

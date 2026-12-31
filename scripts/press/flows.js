@@ -705,6 +705,9 @@ const site = {
     const pastTheMenu = page.getByRole('link', { name: 'Skip to the page' });
     const search = page.getByRole('dialog');
     const menu = page.locator('[data-slot=sidebar] [data-slot=sidebar-menu]').first();
+    const dark = page.locator('html.dark');
+    const home = page.getByRole('link', { exact: true, name: 'CC UI' }).first();
+    const docs = page.getByRole('link', { name: 'Open the docs' });
     return {
       'the first Tab offers a way past the menu': () =>
         keys('Tab').then(() => hasFocus(pastTheMenu)),
@@ -716,6 +719,18 @@ const site = {
       'Enter opens the page': () => keys('Enter').then(() => page.waitForURL('**/docs/toast')),
       'the search is gone': () => goes(search),
       'the menu is there': () => shows(menu),
+      'a dark system makes it dark': () =>
+        page.emulateMedia({ colorScheme: 'dark' }).then(() => shows(dark)),
+      'it stays dark on the way home': () =>
+        home
+          .click()
+          .then(() => shows(docs))
+          .then(() => shows(dark)),
+      'and on the way back': () =>
+        docs
+          .click()
+          .then(() => shows(menu))
+          .then(() => shows(dark)),
     };
   },
   '/docs/components': ({ button, dialog, goes, isInView, keys, page, shows }) => {

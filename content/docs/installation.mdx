@@ -1,105 +1,97 @@
 ---
 title: Installation
-description: Add every CC UI component with one command, or one at a time with the shadcn CLI.
+description: One command for a new app, three for an app you have.
 ---
 
-The shadcn CLI copies CC UI components into your app. From then on the code is yours to read and change.
+The shadcn CLI copies the components into your app. From then on the code is yours to read and change.
 
 ## Start a new app
 
-One command creates a Vite app with React 19, Tailwind CSS 4 and Base UI, and adds the theme, every CC UI component, the fonts and a provider for light and dark:
+One command makes a Vite app with React 19, Tailwind CSS 4, the theme, every component, the fonts, and light and dark:
 
 ```bash title="Terminal"
 npx shadcn@latest init -t vite -b base https://cc-ui.dev/r/style.json https://cc-ui.dev/r/ui.json https://cc-ui.dev/r/fonts.json https://cc-ui.dev/r/theme-provider.json
 ```
 
-Then give CC UI [its short name](#give-cc-ui-its-short-name), and finish the setup from [Set up the layout for popups](#set-up-the-layout-for-popups) on.
+Then give CC UI its short name, step 2 below, and [finish the setup](#finish-the-setup).
 
 ## Add to an app you have
 
-Your app needs:
+Your app needs React 19, Tailwind CSS 4, and the alias `@/` for your source folder.
 
-- React 19
-- Tailwind CSS 4
-- The `@/` path alias pointing at your source folder. The CLI writes imports with it.
-
-Set up the CLI once. This writes `components.json`, which tells the CLI where components and helpers go.
+<Steps>
+<Step title="Set up the CLI.">
 
 ```bash title="Terminal"
 npx shadcn@latest init
 ```
 
-## Give CC UI its short name
-
-Once per project. This adds `@cc` to `components.json`, and the commands below use it:
+</Step>
+<Step title="Give CC UI its short name, @cc.">
 
 ```bash title="Terminal"
 npx shadcn@latest registry add '@cc=https://cc-ui.dev/r/{name}.json'
 ```
 
-## Add the theme
-
-The components take the colors, the corners and the font of your app. To give your app the look of this site, add the theme, once:
-
-```bash title="Terminal"
-npx shadcn@latest add @cc/style
-```
-
-It writes over the colors in your CSS file. From then on they are yours: adding or updating a component never changes them. [Theming](/docs/theming) says what you can change.
-
-## Add the components
-
-Add every component at once:
+</Step>
+<Step title="Add the theme, the fonts and every component.">
 
 ```bash title="Terminal"
-npx shadcn@latest add @cc/ui
+npx shadcn@latest add @cc/style @cc/fonts @cc/ui
 ```
 
-Or add only what you need, by name:
+</Step>
+</Steps>
 
-```bash title="Terminal"
-npx shadcn@latest add @cc/button
-```
+The theme writes over the colors in your CSS file, this one time. After that they are yours, and no component changes them. [Theming](/docs/theming) says what you can change.
 
-Every component page has its own command too. It uses the full address, so it also works without the short name.
+## What you can add
 
-## Add the charts
+Take everything, or only what you need. Every component page has its own command too.
 
-[Charts](/docs/charts) are not part of `@cc/ui`, because they bring a package of their own, TanStack Charts. When your app needs them, one command adds all kinds:
+<Commands
+  rows={[
+    {
+      name: 'Every component',
+      note: 'All of them, without the charts.',
+      command: 'npx shadcn@latest add @cc/ui',
+    },
+    {
+      name: 'One component',
+      note: 'With the parts it is made of.',
+      command: 'npx shadcn@latest add @cc/button',
+    },
+    {
+      name: 'The theme',
+      note: 'Colors, corners and the names of the fonts.',
+      command: 'npx shadcn@latest add @cc/style',
+    },
+    {
+      name: 'The fonts',
+      note: 'Inter Tight and JetBrains Mono. Skip them to keep your own.',
+      command: 'npx shadcn@latest add @cc/fonts',
+    },
+    {
+      name: 'The charts',
+      note: 'They bring TanStack Charts along.',
+      command: 'npx shadcn@latest add @cc/charts',
+    },
+    {
+      name: 'Lists that glide, steps that slide',
+      note: 'They bring the package Motion along.',
+      command: 'npx shadcn@latest add @cc/motion',
+    },
+    {
+      name: 'The lint rules',
+      note: 'For ESLint and Oxlint.',
+      command: 'npx shadcn@latest add @cc/lint',
+    },
+  ]}
+/>
 
-```bash title="Terminal"
-npx shadcn@latest add @cc/charts
-```
+## Finish the setup
 
-## Add motion
-
-Most motion comes with the components. Two things CSS cannot do, [lists whose rows glide and steps that slide](/docs/motion#lists-that-change), need the package Motion. So they are not part of `@cc/ui` either:
-
-```bash title="Terminal"
-npx shadcn@latest add @cc/motion
-```
-
-## Add the fonts
-
-CC UI sets text in Inter Tight and code in JetBrains Mono. Add both once, after you give CC UI [its short name](#give-cc-ui-its-short-name):
-
-```bash title="Terminal"
-npx shadcn@latest add @cc/fonts
-```
-
-- **In Next.js**, the CLI loads them with `next/font` in `app/layout.tsx`.
-- **In other apps**, it installs the Fontsource packages `@fontsource-variable/inter-tight` and `@fontsource-variable/jetbrains-mono` and imports them at the top of your CSS file. Your bundler serves the font files with your app.
-
-Skip this step to keep your own fonts. Components and updates never add the fonts again. To load ours another way, such as from Google Fonts, skip it too: the theme names both the Fontsource and the Google versions.
-
-## Set up the layout for popups
-
-Menus, dialogs, popovers and toasts render at the end of `body`, outside your app. Two styles keep them right:
-
-- **Popups stay on top.** Wrap your app in an element with `isolation: isolate`. A `z-index` inside your app can then never cover a popup.
-- **Backdrops cover the whole screen on iPhone.** From iOS 26, Safari shows the page under its toolbars. Set `position: relative` on `body`, so a dialog backdrop still covers the screen after people scroll.
-
-In a Vite app both go into `index.html`:
+**Keep popups on top.** Menus, dialogs and toasts render at the end of `body`, outside your app. `isolate` keeps them above everything in it. `relative` lets the dark ground of a dialog reach under the toolbars of Safari on an iPhone. In Next.js the same two classes go into `app/layout.tsx`.
 
 ```html title="index.html"
 <body class="relative">
@@ -107,21 +99,9 @@ In a Vite app both go into `index.html`:
 </body>
 ```
 
-In Next.js they go into the layout:
+**Turn on dark mode.** The dark theme applies under the class `dark` on `html`. [Theming](/docs/theming#set-dark-before-the-page-paints) has the lines that set it before the page paints.
 
-```tsx title="app/layout.tsx"
-<body className="relative">
-  <div className="isolate">{children}</div>
-</body>
-```
-
-## Turn on dark mode
-
-The dark theme applies under a `dark` class, usually on `html`. Add the class when the system is set to dark, or when people pick dark in your app. [Theming](/docs/theming#set-dark-before-the-page-paints) has the lines that set it before the page paints.
-
-## Check it works
-
-Render a button:
+**Look at a button.** With the theme it is Cobalt, with white text in Inter Tight.
 
 ```tsx title="example.tsx"
 import { Button } from '@/components/ui/button';
@@ -129,32 +109,28 @@ import { Button } from '@/components/ui/button';
 export const Example = () => <Button>Save changes</Button>;
 ```
 
-With the theme it is filled Cobalt, with white text in Inter Tight. Without the theme it has the main color of your app. If the text is in the system font, the fonts are not there yet: [add the fonts](#add-the-fonts).
-
 ## Get a newer version
 
-The [changelog](/docs/changelog) says what changed. To update a component, add it again. First look at what would change in your app:
+The [changelog](/docs/changelog) says what changed. Look at what a new version would do to your files, then take it:
 
 ```bash title="Terminal"
-npx shadcn@latest add @cc/toast --dry-run
 npx shadcn@latest add @cc/toast --diff toast.tsx
-```
-
-The first command names the files, the second shows the lines of one of them. A component brings the parts it is made of, so Toast also names Button. Then take the new version:
-
-```bash title="Terminal"
 npx shadcn@latest add @cc/toast
 ```
 
-The CLI asks before it writes over a file. Say no to a file you changed, and take the new lines over from the diff yourself, or let your agent do it. `--overwrite` takes every file without asking.
-
-To see everything that is behind, run `npx shadcn@latest add @cc/ui --dry-run`. It marks every file that differs from the newest version.
+The CLI asks before it writes over a file. Say no to one you changed, and take the new lines from the diff, or let your agent do it. `npx shadcn@latest add @cc/ui --dry-run` names every file that is behind.
 
 ## Change log
 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'Written again, in five parts instead of twelve. One command adds the theme, the fonts and every component.',
+      pr: 110,
+    },
     {
       name: '29 December 2026',
       description:

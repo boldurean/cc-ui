@@ -11,6 +11,7 @@ import {
 import { PartError } from '@/components/page-notices';
 import { late } from '@/lib/late';
 import { saveTheme, showsDark, type Theme } from '@/lib/preferences';
+import { showTabIcon } from '@/lib/tab-icon';
 
 type SearchState = { open: boolean; setOpen: (open: boolean) => void };
 
@@ -66,6 +67,7 @@ const paint = (theme: Theme) => {
   const root = document.documentElement;
   root.classList.toggle('dark', showsDark(theme, window.matchMedia(darkQuery).matches));
   root.classList.toggle('light', theme === 'light');
+  showTabIcon();
 };
 
 export const useThemeChoice = () => {

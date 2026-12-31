@@ -35,7 +35,7 @@ One number needs no chart. Write it big, and say what it means.
 
 **Say what the chart shows.** A title above it, such as Closed tickets by month. When there is news, put the news into the title: Tickets doubled in September.
 
-**One chart, one question.** Two questions are two charts. Never put two axes with different numbers on one chart: people compare the lines, and there is nothing to compare.
+**One chart, one question.** Never put two axes with different numbers on one chart. People compare the lines, and there is nothing to compare. Two charts can [share one pointer](#one-pointer-for-two-charts).
 
 **Color means something.** One line of data needs one color. A second color is for a second thing, and it stays the same in every chart on the page.
 
@@ -51,84 +51,19 @@ Six colors, always in this order. Two that stand next to each other are easy to 
 
 <ChartColors />
 
-<FactsTable
-  columns={['Name', 'Use']}
-  rows={[
-    {
-      name: '--chart-petrol',
-      description: 'The first color. A chart with one line of data has only this one.',
-    },
-    {
-      name: '--chart-orange',
-      description: 'The second. Also for what is over a limit or went wrong.',
-    },
-    { name: '--chart-amber', description: 'The third.' },
-    { name: '--chart-teal', description: 'The fourth. Also for what is done or got better.' },
-    { name: '--chart-sky', description: 'The fifth.' },
-    {
-      name: '--chart-gray',
-      description: 'The sixth. Also for last year, for a plan, and for Other.',
-    },
-    {
-      name: '--chart-soft',
-      description: 'A pale petrol, for sticks, boxes and what stands behind.',
-    },
-  ]}
-/>
+Some of them have a second job. Orange is over a limit or went wrong, teal is done or got better, and gray is last year, a plan, or Other. With seven things or more, put the small ones together and call them Other.
 
-With seven things or more, put the small ones together and call them Other.
+## What people can do with a chart
 
-## Many small charts
+Every chart answers from the start. Point at it anywhere, and the closest point shows its numbers. A tap and the arrow keys do the same. The rest is there for you to add:
 
-Better than eight lines on top of each other. All of them have the same axes, so people can compare them. The number of columns follows the room there is. Each one is a `Chart` of its own, so people can point at it and read the number.
-
-<Example name="multiple-charts-1" />
-
-## Pick a part
-
-People move the two lines, or press and pull in the chart. The number above follows. With the keyboard, Tab goes to a line and the arrow keys move it.
-
-<Example name="interactive-chart-1" />
-
-## Zoom
-
-For a year of days. Until people click the chart, the wheel scrolls the page and nothing gets stuck. A button leads back to the whole.
-
-<Example name="interactive-chart-2" />
-
-## Hide a line
-
-Press a name, and its line goes. The scale and the colors stay, so the other lines don't jump. The names are real buttons, and a screen reader says which lines are there.
-
-<Example name="interactive-chart-3" />
-
-## Pick a row
-
-A list and a chart with the same numbers. Pick one here, and it stands out there. It works both ways, so people can press a bar too.
-
-<Example name="interactive-chart-4" />
-
-## One pointer for two charts
-
-Two things with two units need two charts, never two axes in one. A cursor that both of them share shows the same hour in each.
-
-<Example name="interactive-chart-5" />
-
-## A window on a long time
-
-The whole year is small below, the picked weeks are big above. Move the window, or pull one of its sides.
-
-<Example name="interactive-chart-6" />
-
-## Take it along
-
-People put charts into mails and on slides. A quiet button at the corner makes a picture with the title, so nobody has to cut one out of the screen.
-
-<Example name="interactive-chart-7" />
-
-**Say in the picture what it shows.** Away from the page nobody sees the words around it. Give it a title, and say where the numbers come from and from which day they are.
-
-**Always light.** A dark picture looks wrong in a mail and costs ink on paper.
+- **[Compare many small charts](#many-small-charts).** Better than eight lines on top of each other.
+- **[Pick a part](#pick-a-part).** Two lines to move, and the number above follows.
+- **[Zoom](#zoom).** For a year of days.
+- **[Hide a line](#hide-a-line).** A press on its name, and the others stay.
+- **[Pick a row](#pick-a-row).** A list and a chart with the same numbers.
+- **[Move a window](#a-window-on-a-long-time).** The whole year small below, the picked weeks big above.
+- **[Take it along](#take-it-along).** As a picture, for a mail or a slide.
 
 ## Motion
 
@@ -136,45 +71,11 @@ Motion shows that a thing is still the same thing after its number changed. Pres
 
 <Example name="bar-chart-16" />
 
-**Move only what changed.** The bars go, the axis and the words around them stay.
-
-**Be done in under half a second.** 300 to 400 ms is enough to follow. A film through the years may take longer, because people started it.
-
 **No show at the start.** People came for the numbers. A chart that grows from nothing each time makes them wait.
-
-**Follow the hand at once.** While people drag a window or zoom, the chart goes with them, without motion of its own. Only a button sends it on its way.
 
 **Move only on the same scale.** When people pick another site, one line turns into the next, and they see where it is higher. With another unit or other days the old line says nothing about the new one, so the new one is there at once.
 
 **What moves by itself has a Pause button.** This is also a rule of WCAG, for everything that runs longer than five seconds.
-
-**Less motion is less motion.** When people ask their system for it, the new numbers are there at once. TanStack Charts looks after that.
-
-### See it move
-
-A chart stands still until its numbers change. Here you change them:
-
-- **[A year of tickets](/docs/scenes/charts#pick-the-weeks).** Press Month or Year, and the picked weeks grow out of the year.
-- **[Next laptop](/docs/scenes/radar-chart#compare-two-laptops).** Pick another model, and one shape turns into the other.
-- **[Internet speed](/docs/scenes/pie-chart#a-result-on-a-dial).** Press Test again, and the dial goes to the new speed.
-- **[New tickets by site](/docs/scenes/charts#hide-a-line).** Press a name, and its line fades. The others stay.
-- **[How busy are the servers](/docs/scenes/charts#pick-a-row).** Pick a server, and the line turns into the one of that server.
-- **[Alerts of a year](#zoom).** Zoom in, then press Whole year.
-- **[One site after the other](/docs/line-chart#one-site-after-the-other).** Pick a site, and the line turns into the next one.
-- **[A folder](/docs/treemap#go-inside).** Press it, and its boxes take the whole room.
-- **[One part at a time](/docs/pie-chart#one-part-at-a-time).** Pick a kind of device, and its part comes forward.
-- **[Through the years](/docs/scatter-chart#through-the-years).** Press Play, and every dot goes its way.
-- **[Live values](/docs/line-chart#live).** This one runs by itself, so it has a Pause button.
-
-## Behavior
-
-**Point at anywhere.** The closest point answers, so nobody has to hit a thin line. On a touch screen a tap does the same.
-
-**The keyboard works too.** Tab goes to the chart, the arrow keys go from point to point, Home and End to the first and the last. The same tooltip opens.
-
-**It follows its place.** A chart is as wide as the room it is given. With less room there are fewer words on the axis, and none of them overlap.
-
-**It is there from the first moment.** The server draws the chart, so it does not jump into the page later.
 
 ## Loading, empty and broken
 
@@ -188,10 +89,10 @@ A chart stands still until its numbers change. Here you change them:
 
 **Give every chart a name.** It is the first thing a screen reader says. Put the news into it: Closed tickets by month, most of them in September.
 
-**Leave a way without the chart.** A sentence with the main point is often enough. For all the numbers, add a [table](/docs/table).
+**Leave a way without the chart.** A sentence with the main point is often enough. For all the numbers, add a table.
 
 <Part title="For developers">
-  How to install the charts, how to write one, and what our look adds.
+  How to install the charts, how to write one, and what people can do with it.
 </Part>
 
 ## Installation
@@ -208,7 +109,7 @@ It adds three things:
 
 ## Usage
 
-Write a chart the way [TanStack Charts](https://tanstack.com/charts/latest/docs/overview) says, with `defineChart`. Then give it to our `Chart` in place of theirs. There is nothing else to learn, and every example in their docs works.
+Write a chart the way [TanStack Charts](https://tanstack.com/charts/latest/docs/overview) says, with `defineChart`. Then give it to our `Chart` in place of theirs. There is nothing else to learn, and every example in their docs works. The server draws the chart, so it is there from the first moment.
 
 <Snippet name="charts-usage" title="orders.tsx" highlight={[5, 13, 24]} />
 
@@ -271,6 +172,10 @@ The end of a ring goes to its new place in a straight line. For a tenth of the c
 
 For a line that rolls, and for springs, take `RendererChart` and give it `motion()` from `@tanstack/charts/motion`. That adds about 15 KB, only on the pages that use it. [Live values](/docs/line-chart#live) shows how.
 
+### See it move
+
+A chart stands still until its numbers change. Change them in [a year of tickets](/docs/scenes/charts#pick-the-weeks), [two laptops](/docs/scenes/radar-chart#compare-two-laptops), [a dial](/docs/scenes/pie-chart#a-result-on-a-dial), [new tickets by site](/docs/scenes/charts#hide-a-line), [busy servers](/docs/scenes/charts#pick-a-row), [alerts of a year](#zoom), [one site after the other](/docs/line-chart#one-site-after-the-other), [a folder](/docs/treemap#go-inside), [one part at a time](/docs/pie-chart#one-part-at-a-time) and [through the years](/docs/scatter-chart#through-the-years). [Live values](/docs/line-chart#live) run by themselves.
+
 ### Pick colors
 
 Without a color, a chart takes them in our order. To give a thing a color of its own, name both sides:
@@ -281,6 +186,31 @@ color: {
   range: ['var(--chart-teal)', 'var(--chart-petrol)', 'var(--chart-orange)'],
 }
 ```
+
+<FactsTable
+  columns={['Name', 'Use']}
+  rows={[
+    {
+      name: '--chart-petrol',
+      description: 'The first color. A chart with one line of data has only this one.',
+    },
+    {
+      name: '--chart-orange',
+      description: 'The second. Also for what is over a limit or went wrong.',
+    },
+    { name: '--chart-amber', description: 'The third.' },
+    { name: '--chart-teal', description: 'The fourth. Also for what is done or got better.' },
+    { name: '--chart-sky', description: 'The fifth.' },
+    {
+      name: '--chart-gray',
+      description: 'The sixth. Also for last year, for a plan, and for Other.',
+    },
+    {
+      name: '--chart-soft',
+      description: 'A pale petrol, for sticks, boxes and what stands behind.',
+    },
+  ]}
+/>
 
 ### Save as a picture
 
@@ -395,6 +325,58 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
   rows={[{ name: 'data-slot="chart"', description: 'On the box around the chart.' }]}
 />
 
+## Examples
+
+### Many small charts
+
+Better than eight lines on top of each other. All of them have the same axes, so people can compare them. The number of columns follows the room there is. Each one is a `Chart` of its own, so people can point at it and read the number.
+
+<Example name="multiple-charts-1" />
+
+### Pick a part
+
+People move the two lines, or press and pull in the chart. The number above follows. With the keyboard, Tab goes to a line and the arrow keys move it.
+
+<Example name="interactive-chart-1" />
+
+### Zoom
+
+For a year of days. Until people click the chart, the wheel scrolls the page and nothing gets stuck. A button leads back to the whole.
+
+<Example name="interactive-chart-2" />
+
+### Hide a line
+
+Press a name, and its line goes. The scale and the colors stay, so the other lines don't jump. The names are real buttons, and a screen reader says which lines are there.
+
+<Example name="interactive-chart-3" />
+
+### Pick a row
+
+A list and a chart with the same numbers. Pick one here, and it stands out there. It works both ways, so people can press a bar too.
+
+<Example name="interactive-chart-4" />
+
+### One pointer for two charts
+
+Two things with two units need two charts, never two axes in one. A cursor that both of them share shows the same hour in each.
+
+<Example name="interactive-chart-5" />
+
+### A window on a long time
+
+The whole year is small below, the picked weeks are big above. Move the window, or pull one of its sides.
+
+<Example name="interactive-chart-6" />
+
+### Take it along
+
+People put charts into mails and on slides. A quiet button at the corner makes a picture with the title, so nobody has to cut one out of the screen.
+
+<Example name="interactive-chart-7" />
+
+Away from the page nobody sees the words around it. So give the picture a title, and say where the numbers come from and from which day they are. It is always light, because a dark one looks wrong in a mail and costs ink on paper.
+
 ## Resources
 
 <Resources
@@ -430,6 +412,12 @@ The `Chart` of TanStack Charts with our look. It takes all of its props. These a
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description:
+        'Shorter. What people can do with a chart is a list now, and its examples stand with the code.',
+      pr: 110,
+    },
 { name: '30 December 2026', description: 'New: scales that follow the data, and a tooltip that may leave a low chart.', pr: 106, },
 
     {

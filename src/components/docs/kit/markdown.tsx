@@ -4,6 +4,7 @@ import { anatomyLines, type AnatomyPart } from '@/components/docs/kit/anatomy';
 import { calloutTones } from '@/components/docs/kit/callout';
 import { checks } from '@/components/docs/kit/checks';
 import type { ChoiceProps } from '@/components/docs/kit/choices';
+import type { CommandRow } from '@/components/docs/kit/commands';
 import { pickRamps, rampsOf, themesOf } from '@/components/docs/kit/color-values';
 import {
   aliasColumns,
@@ -13,6 +14,7 @@ import {
 } from '@/components/docs/kit/primitive-tables';
 import type { RoleSample } from '@/components/docs/kit/colors';
 import type { DoorProps } from '@/components/docs/kit/doors';
+import type { LookProps } from '@/components/docs/kit/looks';
 import { guidelineSides } from '@/components/docs/kit/guideline-switch';
 import { type Job, jobs } from '@/components/docs/kit/jobs';
 import { type Pattern, patternAt, patterns } from '@/components/docs/kit/patterns';
@@ -315,6 +317,18 @@ const Roles = ({ samples }: { samples: readonly RoleSample[] }) => {
   );
 };
 
+const Commands = ({ rows }: { rows: readonly CommandRow[] }) => {
+  asMarkdown();
+  return blocks(
+    rows.map((row) => `- **${row.name}.** ${row.note} ${code(row.command)}`).join('\n')
+  );
+};
+
+const Look = async ({ name, children }: LookProps) => {
+  asMarkdown();
+  return `\n- **${name}.** ${await inline(children)}`;
+};
+
 type ColorJobsProps = { title: string; note: string; children: ReactNode };
 
 const ColorJobs = ({ title, note, children }: ColorJobsProps) => {
@@ -376,6 +390,9 @@ export const markdownComponents = {
   Do,
   Dont,
   DoDont,
+  Commands,
+  Look,
+  Looks: Choices,
   ColorJobs,
   ColorJob,
   TextStyles: Choices,

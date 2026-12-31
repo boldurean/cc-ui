@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import { Link, useParams } from '@tanstack/react-router';
 import { Fragment } from 'react';
 import { isControl, patternAt, patternsWith } from '@/components/docs/kit/patterns';
 import { linkClassName } from '@/components/docs/kit/sections';
@@ -36,15 +36,16 @@ const LikeEveryControl = () => (
   </>
 );
 
-export const WorksIn = ({ component }: { component: string }) => {
+export const WorksIn = () => {
+  const { _splat: component = '' } = useParams({ strict: false });
   const links = patternsWith(component);
   const isOne = isControl(component);
   if (links.length === 0 && !isOne) return null;
   return (
-    <p className="text-sm leading-5 text-muted-foreground">
+    <p className="mt-10">
       {links.length > 0 ? (
         <>
-          Works in <PageLinks links={links} />.{' '}
+          <strong>Where it works.</strong> <PageLinks links={links} />.{' '}
         </>
       ) : null}
       {isOne ? <LikeEveryControl /> : null}

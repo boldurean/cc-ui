@@ -2,7 +2,6 @@ const previewClasses: Partial<Record<string, string>> = {
   'button-38': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64',
   'button-orders': '**:data-[slot=preview]:w-full',
   'button-form': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-md',
-  'button-card': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-md',
   'command-grouped': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-sm',
   'command-standalone': '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-sm',
   'loader-surfaces': '**:data-[slot=preview]:w-full',

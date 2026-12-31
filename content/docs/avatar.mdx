@@ -3,23 +3,22 @@ title: Avatar
 description: An avatar shows who a person is, with their photo or their initials.
 ---
 
-import { Avatar, AvatarFallback } from '../../registry/default/ui/avatar';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+} from '../../registry/default/ui/avatar';
 
 <Example name="avatar-1" />
 
-People meet avatars next to comments, in assignee fields, in account menus and in team lists. Every avatar is made of up to three parts.
-
-- **Image.** The person's photo. It appears only once it has loaded.
-- **Fallback.** Initials or an icon. It holds the place while the photo loads, when it fails, and when there is no photo.
-- **Group.** Several avatars that overlap, for a team or the people on a task. A count of the rest can end it.
-
-Every avatar takes its size from one value, `--avatar-size`. It is 32 px by default.
+People meet avatars next to comments, in assignee fields, in account menus and in team lists. The initials hold the place while the photo loads, when it fails, and when there is none.
 
 ## Best practices
 
-**Always give a fallback.** Photos fail: a slow network, a deleted file, a person who never set one. Without a fallback the avatar is an empty space, and people cannot tell who it stands for.
+**Always give a fallback.** Photos fail: a slow network, a deleted file, a person who never set one. Without initials the avatar is an empty space, and nobody can tell who it stands for.
 
-**Show the name next to the avatar when the person matters.** A small photo is a hint, not a proof. Two people can share initials, and a face at 24 px is hard to tell apart. In an assignee field or an approval list, the name next to it removes the doubt.
+**Show the name next to it when the person matters.** A small photo is a hint, not a proof. Two people can share initials, and a face at 24 px is hard to tell apart.
 
 <DoDont>
   <Dont>
@@ -37,19 +36,76 @@ Every avatar takes its size from one value, `--avatar-size`. It is 32 px by defa
   </Do>
 </DoDont>
 
-**Size the group, not each avatar.** The cut that separates avatars in a group is placed from the group's size. An avatar sized on its own lands in the wrong place, and the cut slices into its face.
-
-**Put a status dot on the avatar that stays whole.** In a group every clipped avatar crops what sits on it, so a dot there loses its edge. Keep the dot on the first avatar, or on the last one with `topmost="last"`.
-
 **Make a group one control, not a row of links.** The faces overlap by almost a third, so a press near an edge lands on the neighbor. Let the whole group, or its count, open the list of people, with their names.
+
+**Put a status dot on the avatar that stays whole.** In a group every clipped avatar crops what sits on it. Keep the dot on the one that lies on top.
+
+## Variants
+
+<Looks>
+  <Look
+    name="Round"
+    sample={
+      <Avatar>
+        <AvatarFallback>TC</AvatarFallback>
+      </Avatar>
+    }
+  >
+    A person.
+  </Look>
+  <Look
+    name="Rounded square"
+    sample={
+      <Avatar className="rounded-md">
+        <AvatarFallback>N</AvatarFallback>
+      </Avatar>
+    }
+  >
+    A team, a company or an app, so people can tell the two apart.
+  </Look>
+  <Look
+    name="Group"
+    sample={
+      <AvatarGroup>
+        <Avatar>
+          <AvatarFallback>TC</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>ML</AvatarFallback>
+        </Avatar>
+        <AvatarGroupCount>+4</AvatarGroupCount>
+      </AvatarGroup>
+    }
+  >
+    A team, or the people on a task. A few faces, and a count for the rest.
+  </Look>
+  <Look
+    name="Last on top"
+    sample={
+      <AvatarGroup topmost="last">
+        <Avatar>
+          <AvatarFallback>TC</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>ML</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>FC</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>
+    }
+  >
+    A group where the newest person joins at the end of the row.
+  </Look>
+</Looks>
+
+One value, `--avatar-size`, sets the size. The initials, the overlap and the gap follow it. It is 32 px by default.
 
 ## Content
 
-People read an avatar in a glance, so the words around it carry the detail.
+**Use two initials.** The first letters of the first and last name, in capitals. One letter is too vague for a person, and three crowd the circle. A company with one word in its name can use one.
 
-**Write the person's name as the image alt.** A screen reader reads the alt as the avatar's name. Luke Tracy says who it is. User avatar or Profile picture says nothing.
-
-**Leave the alt empty when the name sits beside it.** A screen reader would read the name twice, once for the photo and once for the text. The name next to it already says who it is.
+**Write the person's name as the image alt.** Luke Tracy says who it is. Profile picture says nothing. When the name stands beside the avatar, leave the alt empty, or a screen reader says it twice.
 
 <Callout tone="developer">
   Set `alt=""` on `AvatarImage` and `aria-hidden="true"` on `Avatar` when the name is beside it. The
@@ -57,44 +113,11 @@ People read an avatar in a glance, so the words around it carry the detail.
   yet.
 </Callout>
 
-**Use two initials.** The first letters of the first and last name, in capitals. One letter is too vague for a person, and three crowd the circle at small sizes. A company with one word in its name can use one letter.
-
-**Keep the fallback icon neutral.** When there are no initials, use a plain person shape. An icon with a hairstyle or a tie guesses who the person is, and often guesses wrong.
-
-**Name an avatar that acts.** An avatar that is a button or a link needs an accessible name. The image alt gives one. A fallback-only avatar has none, so add `aria-label`.
-
-**End a long group with a count.** Show a few faces and then +2 or +12. People only need to see who is there at a glance, and the count says how many more there are.
-
-## Variants
-
-An avatar has no variant prop. It changes in three ways: size, shape and group order.
-
-- **Size.** Set `--avatar-size` on the avatar, on a group or on any parent. The initials, the overlap and the gap follow it, so one value keeps them in proportion. The Sizes example uses 16, 24, 32, 40 and 48 px.
-- **Shape.** Round by default. Pass a radius class such as `rounded-md` for a rounded square. Prefer the circle for people, and the rounded square for a team, a company or an app, so people can tell the two apart.
-- **Group order.** By default the first avatar sits on top. Set `topmost="last"` when the newest person joins at the end of the row.
+**Keep the fallback icon neutral.** When there are no initials, use a plain person shape. A hairstyle or a tie guesses who the person is, and often guesses wrong.
 
 ## Behavior
 
-An avatar should never show a broken picture or make the row around it move.
-
-**Show the photo only when it is ready.** The image joins the page only after it has loaded, so people never see a half-drawn photo or a broken image icon. The fallback holds the place until then, and nothing moves when the photo arrives.
-
-<Callout tone="developer">
-  With `keepMounted`, the `<img>` stays in the page and loads in place, for `loading="lazy"` and
-  optimized image components. It stays invisible while it loads or after it fails, and the fallback
-  shows through.
-</Callout>
-
-**Wait a moment before initials on fast networks.** When most photos load right away, the initials flash for a split second before the face. Consider a `delay` on the fallback, in milliseconds, so the initials only appear when the photo is really slow.
-
-**Keep a clear gap between grouped avatars.** Each avatar in a group is cut by a circle mask, so the gap is real transparency, not a ring in the page color. It stays right on photos, gradients and tinted panels. The overlap is 30% of the size and the gap is one sixteenth of it.
-
-**Move the initials out of the cut.** On a clipped avatar the initials shift away from the cut edge, so the letters stay whole and read as centered.
-
-<Callout>
-  Chrome and Edge 111 to 119 have no `mask-composite`. There, grouped avatars simply overlap with no
-  gap. Nothing else changes.
-</Callout>
+**Show the photo only when it is ready.** People never see a half-drawn photo or a broken image icon, and nothing moves when the photo arrives.
 
 ### Specifications
 
@@ -115,7 +138,7 @@ An avatar should never show a broken picture or make the row around it move.
     {
       name: 'Group',
       description:
-        'Overlap 30% of the size, gap one sixteenth of it, initials nudged by 30% of overlap plus gap.',
+        'Overlap 30% of the size, gap one sixteenth of it, initials moved out of the cut by 30% of overlap plus gap. The gap is a real hole, so it stays right on photos, gradients and tinted panels.',
     },
   ]}
 />
@@ -239,7 +262,8 @@ What shows without a photo. Renders the Base UI `Avatar.Fallback` on a `<span>`.
       name: 'delay',
       type: 'number',
       default: '0',
-      description: 'Milliseconds to wait before the fallback appears.',
+      description:
+        'Milliseconds to wait before the fallback appears. On a fast network a short delay keeps the initials from flashing before the photo.',
     },
     { name: 'children', type: 'ReactNode', description: 'Initials or an icon.' },
   ]}
@@ -247,7 +271,9 @@ What shows without a photo. Renders the Base UI `Avatar.Fallback` on a `<span>`.
 
 ### AvatarGroup
 
-Overlapping avatars. Renders a `<div>` and takes every native `<div>` prop. All avatars inside must share one size, set on the group.
+Overlapping avatars. Renders a `<div>` and takes every native `<div>` prop. All avatars inside must share one size, set on the group. The cut between them is placed from that size, so an avatar sized on its own is cut in the wrong place.
+
+Chrome and Edge 111 to 119 have no `mask-composite`. There the avatars overlap with no gap, and nothing else changes.
 
 <PropsTable
   rows={[
@@ -349,6 +375,11 @@ Set `topmost="last"` so the last avatar stays whole, the usual order when people
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide, with a sample next to every variant.',
+      pr: 110,
+    },
     {
       name: '18 December 2026',
       description:

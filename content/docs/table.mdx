@@ -14,25 +14,13 @@ import {
 
 <Example name="table-1" />
 
-People meet tables wherever they compare many records of one kind, such as orders, parts or invoices. A table is made of five parts.
-
-- **Header.** One row of column names at the top.
-- **Body.** The records, one per row.
-- **Footer.** An optional row under the body for totals.
-- **Caption.** An optional line under the table that says what it shows.
-- **Container.** A frame around the table that scrolls sideways when the columns don't fit.
-
-The table comes in two looks: plain rows with a line between them, or a card that sets the body apart from the page.
+People meet tables wherever they compare many records of one kind, such as orders, parts or invoices. They run their eye down a column and spot the odd value. When each record has a different shape, or people look at one at a time, a list of cards reads better. For sorting, filters and picking, take the [data table](/docs/data-table).
 
 ## Best practices
 
-**Use a table to compare records.** A table lets people run their eye down a column and spot the odd value. When each record has a different shape, or people look at one at a time, a list of cards reads better.
-
-**Never use a table for layout.** Screen readers announce a table with its rows and columns. Content placed in a grid only for looks becomes a puzzle to them. Use CSS grid or flex for layout.
-
 **Keep a column to one kind of value.** A column of prices that also holds Not priced yet can't be compared or sorted. Leave the cell empty, or show a dash, and explain it once in the caption.
 
-**Right-align numbers.** Amounts and quantities that end on the same edge line up digit by digit, so people compare them at a glance. The table sets tabular figures, so every digit takes the same width.
+**Right-align numbers.** Amounts that end on the same edge line up digit by digit, so people compare them at a glance. The table sets every digit to the same width.
 
 <DoDont>
   <Dont>
@@ -77,39 +65,26 @@ The table comes in two looks: plain rows with a line between them, or a card tha
   </Do>
 </DoDont>
 
-**Show the most useful column first.** People read a row from left to right and stop early. Put the column that names the record first, and the details people need less often at the end.
-
-**Keep a table's controls right above it.** A search field, filters and a column menu on top of the table clearly change that table and nothing else. Sent to a settings page, they pull people out of the task and hide the result.
-
-## Content
+**Show the most useful column first.** People read a row from left to right and stop early. Start with the column that names the record, and end with what people need less often.
 
 **Put the unit in the header.** Weight (kg) once at the top is easier to read than kg in every cell.
 
-**Keep one value to one line.** Rows of the same height are easy to follow across. One small second line is fine, such as a number under a name. Shorten long values, and show the full text on the record's own page. Let a line wrap only where the space runs out, as on a phone.
+**Keep one value to one line.** Rows of the same height are easy to follow across. One small second line is fine, such as a number under a name. Shorten long values, and show the full text on the page of the record.
 
-**Use a caption to say what the table shows.** A list of current projects. People who arrive with a screen reader hear it first.
+**Keep a table's controls right above it.** A search field and filters on top of the table clearly change that table and nothing else.
 
 ## Variants
 
-- **Default.** Plain rows with a thin line between them, on the page. It suits a table inside a card or a panel that already has a frame.
-- **Card.** The body sits on the background color with an edge, rounded corners and a light shadow, and the header stays on the page. It suits a table that stands on its own, such as the main table of a page. Put it in a [frame](/docs/frame) or a [card frame](/docs/card) for a full shell.
+- **Default.** Plain rows with a thin line between them. It suits a table inside a card or a panel that already has a frame.
+- **Card.** The body has an edge, rounded corners and a light shadow, and the header stays on the page. It suits a table that stands on its own, such as the main table of a page. Put it in a [frame](/docs/frame) or a [card frame](/docs/card) for a full shell.
 
 ## Behavior
 
-A table is calm. It moves only to show where the pointer is and which rows are chosen.
+**The row under the pointer turns a little darker.** So people keep their place when they move across a wide row.
 
-**Show the row under the pointer.** The row darkens by 2% on hover, so people keep their place when they move across a wide row.
+**Chosen rows take a light Cobalt wash.** Pair it with a checkbox in the first cell, so the choice is also clear without color.
 
-**Mark chosen rows.** A row with `data-state="selected"` takes a light wash of the accent, Cobalt at 8%, like every chosen thing. Pair it with a checkbox in the first cell, so the choice is also clear without color.
-
-**Scroll sideways, not the page.** When the columns are wider than the space, the container scrolls on its own. The page keeps its width and its layout.
-
-**Sort from the column header.** People know this from spreadsheets: press a header to sort by it, press it again to reverse. An arrow beside the name shows the order, so nobody has to guess which way the rows run.
-
-<Callout tone="developer">
-  The table does not sort on its own. Sort the rows in your data, put a button inside the
-  `TableHead`, and set `aria-sort` to `ascending` or `descending` on the sorted header only.
-</Callout>
+**The table scrolls sideways, not the page.** When the columns are wider than the space, only the table moves.
 
 ### Specifications
 
@@ -161,6 +136,13 @@ A table is calm. It moves only to show where the pointer is and which rows are c
 Import the parts. They map one to one to the native table elements, so the table keeps its meaning for screen readers.
 
 <Snippet name="table-usage" title="order-lines-table.tsx" highlight={[19, 20, 27, 28]} />
+
+### What to look out for
+
+- **The table does not sort on its own.** Sort the rows in your data, put a button inside the `TableHead`, and set `aria-sort` to `ascending` or `descending` on the sorted header only. An arrow beside the name shows the order.
+- **A chosen row needs `data-state="selected"`.** The wash comes with it.
+- **Say what the table shows.** People who arrive with a screen reader hear the `TableCaption` first.
+- **Never use a table for layout.** Screen readers announce rows and columns, and a table that is only for looks becomes a puzzle to them.
 
 ## Anatomy
 
@@ -326,6 +308,11 @@ The same inside a `CardFrame`, which adds an edge and the darker gray of our car
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 110,
+    },
     {
       name: '21 December 2026',
       description:

@@ -5,66 +5,32 @@ description: A drawer slides a panel in from the edge of the screen, and a swipe
 
 <Example name="drawer-1" />
 
-People meet drawers most on phones: a panel rises from the bottom edge with options, a short form or a list of actions, and a swipe down puts it away. A drawer can also come in from the top, the left or the right. Every drawer is made of up to five parts.
-
-- **Trigger.** The button that opens the drawer.
-- **Bar.** A short line at the edge of the drawer that shows it moves with a finger.
-- **Header.** A title and an optional description.
-- **Panel.** The content. It scrolls when it is long.
-- **Footer.** The actions, at the end where a thumb reaches them.
-
-For lists of actions, the drawer has its own menu parts: items, groups, checkboxes, radio items and triggers that open a nested drawer.
+People meet drawers most on phones: a panel rises from the bottom edge with options, a short form or a list of actions, and a swipe down puts it away. It can also come from the top, the left or the right.
 
 ## Best practices
 
-**Use a drawer for a task that belongs next to the page.** A drawer covers only part of the screen, so people keep their place. It suits picking an option, a short edit or a list of actions on the thing they are looking at. Below 768 px it takes the place of a dialog or a menu, as in the Responsive dialog and Responsive menu examples.
+**Use it for a task that belongs next to the page.** A drawer covers only part of the screen, so people keep their place. It suits picking an option, a short edit or the actions of the thing they are looking at. Below 768 px it takes the place of a [dialog](#responsive-dialog) or a [menu](#responsive-menu).
 
-**Show the bar on bottom drawers.** The bar is the one sign that the drawer follows a finger. Without it, people look for a close button instead of swiping. A bare drawer draws no surface to put the bar on, so there a Close card at the end does the job, as in the Action sheet example.
-
-## Variants
-
-The variant sets how the drawer meets the edge of the screen. Pick it by what sits around the drawer.
-
-- **Default.** Flush with the screen edge, with round 18 px corners on the side that faces the page. The usual choice.
-- **Inset.** From 640 px the drawer floats 16 px away from the screen edges with all four corners round. It suits a side drawer on a desktop page, where a flush panel would look like part of the frame. On phones it looks like the default.
-- **Straight.** No round corners. It suits a drawer that should read as part of the frame, such as side navigation. Nested drawers behind it stay full size.
-- **Bare.** No surface at all: no background, edge or shadow. The drawer still slides, swipes and stacks, and its content draws cards of its own, as in an action sheet.
-
-## Behavior
-
-A drawer should feel like a sheet of paper under a finger. It moves when people move it and settles where they let go.
-
-**Follow the finger.** Drag the drawer toward its edge and it moves with the finger. Let go far enough or fast enough and it closes. The page behind brightens as it goes, so people see where they are going back to.
-
-<Callout tone="developer">
-  A swipe asks to close through `onOpenChange`, with the reason `swipe`. Call
-  `eventDetails.cancel()` there, and the drawer settles back while you ask.
-</Callout>
-
-<Callout>
-  A `DrawerSwipeArea` on the left or right edge competes with the back swipe of phone browsers, so
-  people may leave the page when they meant to open the drawer. Keep a visible trigger too.
-</Callout>
-
-**Slide in fast and settle softly.** The drawer opens in 450 ms on a curve that starts fast and slows at the end, like an iOS sheet. A closing swipe keeps the speed of the finger.
-
-**Rest at set heights.** With snap points, a bottom drawer stops at a peek height first and at full height when people drag it up. Snap points work only for bottom drawers.
-
-**Stay above the keyboard.** When a field in a bottom drawer opens the on-screen keyboard, the drawer moves up with it, so the field stays in view.
+**Show the bar on bottom drawers.** It is the one sign that the drawer follows a finger. Without it, people look for a close button instead of swiping.
 
 **Always keep a button that closes it.** A swipe and a press outside leave no trace on the screen. People who use a screen reader, or who never learned the swipe, look for a button. Put Cancel or Close in the footer, or turn on the close button in the corner.
 
-<Callout tone="developer">
-  The close button is off by default (`showCloseButton`). Without it, keep a `DrawerClose` in the
-  footer. Touch screen readers need a button inside the popup to leave it.
-</Callout>
+## Variants
 
-**Let people select text where it matters.** A drag can mean a swipe or a text selection. The header follows swipes only, while the panel and the footer let a mouse select text.
+- **Default.** Flush with the edge of the screen, with round corners on the side that faces the page. The usual choice.
+- **[Inset](#inset).** From 640 px it floats 16 px away from the edges. It suits a side drawer on a desktop page. On phones it looks like the default.
+- **[Straight](#straight).** No round corners. For a drawer that reads as part of the frame, such as side navigation.
+- **[Bare](#action-sheet).** No surface at all. Its content draws cards of its own, as in an action sheet.
 
-<Callout tone="developer">
-  `DrawerMenuItem` does not close the drawer. Wrap it in `DrawerClose` when choosing it should close
-  the drawer: `<DrawerClose render={<DrawerMenuItem />}>Edit</DrawerClose>`.
-</Callout>
+## Behavior
+
+A drawer feels like a sheet of paper under a finger. It moves when people move it and settles where they let go.
+
+**Follow the finger.** Let go far enough or fast enough and it closes. The page behind brightens as it goes, so people see where they are going back to.
+
+**Rest at set heights.** With [snap points](#snap-points), a bottom drawer stops at a peek height first and at full height when people drag it up.
+
+**Stay above the keyboard.** When a field in a bottom drawer opens the keyboard of a phone, the drawer moves up with it, so the field stays in view.
 
 ### Specifications
 
@@ -130,6 +96,14 @@ A drawer should feel like a sheet of paper under a finger. It moves when people 
 Import the parts. The drawer opens from the bottom by default. Set `position` on `Drawer` for another edge.
 
 <Snippet name="drawer-usage" title="order-notes.tsx" highlight={[16, 18]} />
+
+### What to look out for
+
+- **A swipe asks before it closes.** It calls `onOpenChange` with the reason `swipe`. Call `eventDetails.cancel()` there, and the drawer settles back while you [ask](#close-confirmation).
+- **A menu item leaves the drawer open.** When choosing it should close the drawer, wrap it: `<DrawerClose render={<DrawerMenuItem />}>Edit</DrawerClose>`.
+- **The close button is off by default.** Turn on `showCloseButton`, or keep a `DrawerClose` in the footer. Touch screen readers need a button inside the popup to leave it.
+- **A drag can also mean a text selection.** The header follows swipes only. The panel and the footer let a mouse select text.
+- **An edge is taken on phones.** A `DrawerSwipeArea` on the left or right competes with the back swipe of the browser, so keep a visible trigger too.
 
 ## Anatomy
 
@@ -329,7 +303,8 @@ The drawer itself. Renders the portal, the backdrop, the viewport and the Base U
       name: 'variant',
       type: "'default' | 'straight' | 'inset' | 'bare'",
       default: "'default'",
-      description: 'How the drawer meets the screen edge, as Variants explains.',
+      description:
+        'How the drawer meets the screen edge, as Variants explains. Nested drawers behind a straight one stay full size.',
     },
     {
       name: 'showBar',
@@ -704,6 +679,11 @@ The actions sit on one card, and Cancel order sits apart on its own, so a thumb 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 110,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',

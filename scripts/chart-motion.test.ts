@@ -12,7 +12,7 @@ const isMoving = ({ text }: { text: string }) => /svgAnimation|charts\/motion'/.
 
 it('names the page of every moving chart in the guide', () => {
   const guide = readFileSync('content/docs/charts.mdx', 'utf8');
-  const list = guide.slice(guide.indexOf('### See it move'), guide.indexOf('## Behavior'));
+  const list = guide.slice(guide.indexOf('### See it move'), guide.indexOf('### Pick colors'));
   const pages = [...list.matchAll(/\]\((?:\/docs\/([\w/-]+))?#[\w-]+\)/g)].map(
     ([, page = 'charts']) => page
   );

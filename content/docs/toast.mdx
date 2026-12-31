@@ -9,65 +9,38 @@ description: A toast confirms an action with a short message that slides in and 
 
 <Example name="toast-1" />
 
-People meet toasts right after they act: an order sent, a draft saved, an upload that failed. A toast slides in at the edge of the screen, says what happened and leaves after a few seconds. Every toast is made of up to four parts.
-
-- **Icon.** An optional symbol for the type: success, error, info, warning or loading.
-- **Title.** A short line that says what happened.
-- **Description.** An optional sentence with the detail.
-- **Action.** An optional button, such as Undo.
-
-Toasts stack in a corner. A second toast slides in front of the first, which peeks out behind it. Anchored toasts appear next to the control people pressed instead.
+People meet toasts right after they act: an order sent, a draft saved, an upload that failed. A toast slides in at the edge of the screen, says what happened and leaves after a few seconds. For news that has to stay, [Messages](/docs/messages) names the part that does it better.
 
 ## Best practices
 
-**Use a toast to confirm what people just did.** It answers the question Did it work? without taking people away from their task.
+**Use a toast to confirm what people just did.** It answers the question Did it work? without taking them away from their task.
 
-**Anchor a toast to its control when the link matters.** A short confirmation next to a Copy or Save button, such as Copied, shows exactly which press it answers. A short error can stand next to its button too, as long as the page says it as well. Use the stacked toast for everything else.
+**Add a description only when it helps.** Order 4821 is on its way to the supplier says which order. One that repeats the title makes the toast taller and slower to read.
 
-## Content
+**Give the action one word, and time.** Undo, Retry, View. A toast with an action stays until people press it or send it away, because someone on a keyboard needs a moment to reach it.
 
-People read a toast in passing. A clear title lets them glance and move on.
+**Anchor a toast to its control when the link matters.** Copied, right next to the button, shows which press it answers. A short error can stand there too, as long as the page says it as well. Everything else goes to the corner.
 
-**Add a description only when it helps.** Order 4821 is on its way to the supplier says which order. A description that repeats the title makes the toast taller and slower to read.
-
-**Give the action one word.** Undo, Retry, View. The toast is narrow.
+**Update instead of stacking.** When the same thing changes again, the toast on the screen changes in place, and its timer starts again. It nods once to show that.
 
 ## Variants
 
 The type tells people what kind of news it is. Pick it by meaning.
 
 - **Default.** No icon. A neutral confirmation.
-- **Success.** A green tick. The action worked.
-- **Error.** A red circle. The action failed.
+- **Success.** A green tick. It worked.
+- **Error.** A red circle. It failed.
 - **Info.** A blue i. Something useful to know.
-- **Warning.** An amber triangle. The action worked, but something needs attention.
-- **Loading.** The compact loader. Work is running. Update the toast when it ends, or use `toastManager.promise`, which does it for you.
-
-**Stacked or anchored.** Stacked toasts sit in a corner of the screen, at the bottom right by default. Anchored toasts sit next to an element you pass, and a tooltip style shows the title alone in a small bubble.
+- **Warning.** An amber triangle. It worked, but something needs attention.
+- **Loading.** The compact loader. Work is running, and the toast changes when it ends.
 
 ## Behavior
 
-A toast should feel like a nod: brief, out of the way, and gone without a press.
+**It never leaves while people read it.** It goes after 5 seconds. The timer stops while the pointer is over the toasts, while one of them has the focus, and while the window is in the background.
 
-**Leave on its own.** A toast closes after 5 seconds. The timer stops while the pointer is over the toasts, while one of them has focus and while the window is in the background, so a toast never leaves while people read it.
+**Toasts stack, and open on hover.** Up to three show, one behind the other. Point at them, or move the focus there, and they spread out so each one can be read.
 
-**Give a toast with an action time to be used.** Someone on a keyboard or a screen reader needs F6 and Tab to reach Undo, and 5 seconds go fast. Keep a toast with an action on screen until people press it or dismiss the toast.
-
-<Callout tone="developer">
-  Pass `timeout: 0` to `toastManager.add` for a toast with an action, as in the With action example.
-</Callout>
-
-**Stack, and open on hover.** New toasts slide in front. Up to three show, each one behind 12 px higher and 10% smaller. Point at the stack, or move focus to it, and the toasts spread out so each one can be read.
-
-**Swipe away.** People can swipe a toast towards the nearest edge to dismiss it.
-
-**Update instead of stacking.** Add a toast with an `id` that is already on screen and it changes in place, and its timer starts again. It nods once to show it changed: a small shake for an error, a short grow for every other type.
-
-**Reach toasts with the keyboard.** F6 moves focus to the toasts from anywhere on the page. Tab then reaches the action buttons.
-
-**Let Escape dismiss a toast.** A toast has no close button. People who move into the toasts with F6 need a quick way out of the one they have read, so Escape closes the toast that has focus.
-
-**Speak politely.** Screen readers read a toast when it appears, after what they are reading now. Pass `priority: 'high'` for news that must interrupt.
+**Every hand can reach them.** A finger swipes a toast away to the nearest edge. F6 takes the keyboard to the toasts from anywhere on the page, Tab goes on to the action, and Escape closes the one with the focus.
 
 ### Specifications
 
@@ -132,10 +105,13 @@ Import `toastManager` and call `add` with a title. It returns the id of the toas
 
 <Snippet name="toast-usage" title="send-order.tsx" highlight={[5, 6, 7, 8, 9]} />
 
-<Callout tone="developer">
-  `toastManager` is a plain object, not a hook. You can call it from an event handler, a mutation
-  callback or a module outside React.
-</Callout>
+### What to look out for
+
+- **`toastManager` is a plain object, not a hook.** Call it from an event handler, a mutation callback or a module outside React.
+- **A toast with an action needs `timeout: 0`.** Then it stays, [as here](#with-action).
+- **An `id` changes a toast in place.** Add one with an `id` that is already on the screen. An error shakes a little, every other type grows for a moment.
+- **A promise can speak for itself.** `toastManager.promise` shows loading, then success or an error.
+- **Interrupt only for what can't wait.** A screen reader reads a toast after what it is reading now. With `priority: 'high'` it stops for it.
 
 ## Anatomy
 
@@ -371,10 +347,6 @@ Press Save. Draft saved shows next to the button as a small bubble.
 
 <Example name="toast-12" />
 
-### Copy button with anchored toast
-
-Not here yet. The planned example copies with a `useCopyToClipboard` hook, which this registry doesn't have yet.
-
 ### Button with error toast
 
 Press Send order. After 2 seconds the error shows next to the button. The toast leaves, and a short line under the button stays.
@@ -406,6 +378,11 @@ Press Send order. After 2 seconds the error shows next to the button. The toast 
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 110,
+    },
     {
       name: '23 December 2026',
       description: 'A toast slides in within 400 ms instead of 500.',

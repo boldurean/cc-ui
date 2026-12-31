@@ -5,53 +5,38 @@ description: A menu opens a short list of actions or settings from a button, so 
 
 <Example name="menu-1" />
 
-People meet menus behind a button such as Actions, a more button in a table row, or their account name. Every menu is made of three parts.
-
-- **Trigger.** The button that opens the menu. A second press closes it.
-- **Popup.** A small panel anchored to the trigger.
-- **Items.** The actions, with optional icons, shortcuts, groups, checkboxes, radio items and submenus.
+People meet menus behind a button such as Actions, a more button in a table row, or their account name. The menu keeps the actions one press away, and the view calm.
 
 ## Best practices
 
-**Use a menu when actions don't fit as buttons.** A row of six buttons is hard to scan, and a narrow screen can't hold it. One trigger keeps the view calm and the actions one press away.
-
 **Keep the main action outside the menu.** People should never have to open a menu for the thing they came to do. Put Save on a button and the rest behind Actions.
 
-**Stay with five to seven items.** The most used ones come first. Use groups with a label when the list mixes kinds, and a submenu only for a set that belongs together, such as playlists.
-
-**Give a menu at least three items.** One or two actions are not worth opening a menu for. Show them as buttons beside the rest, or as a toggle when it is one setting.
+**Stay with three to seven items.** One or two are buttons beside the rest, or a toggle. The most used ones come first. Use groups with a label when the list mixes kinds.
 
 **Keep submenus one level deep.** Each level makes people steer the pointer along a narrow path and press more keys to get back. When a set grows past about five items, give it its own menu.
 
-## Content
-
-**Label the trigger with what's inside.** Actions, Sort, Share. The name of a thing works too when the menu acts on it, such as Box 1042 or an account. A plain more icon works in a dense row, with an `aria-label` that says what it holds, such as More actions.
+**Label the trigger with what's inside.** Actions, Sort, Share. The name of a thing works too when the menu acts on it, such as Box 1042 or an account.
 
 **Start each item with a verb, or name a place.** Edit order and Duplicate do something, Profile and Billing are places people go to. When the trigger is the verb, the items are its answers, such as Spreadsheet under Export.
 
+**Dim an item that can't run now.** People learn a menu by where things sit. An item that vanishes moves the others and looks gone for good.
+
 ## Variants
 
-- **Items.** Plain actions. Add an icon before the label, and `inset` on items without one, so the labels line up.
-- **Link items.** `MenuLinkItem` renders a real `<a>`, so the address shows in the status bar and people can open it in a new tab.
-- **Checkbox items.** On and off settings, such as Shuffle. A check mark shows the on state.
-- **Switch items.** The same, with a small switch at the end instead of a check. For settings that take effect at once.
+- **Items.** Plain actions, with an icon and a shortcut when they help.
+- **Link items.** Real links, so the address shows in the status bar and people can open it in a new tab.
+- **Checkbox items.** On and off settings. A check mark shows the on state.
+- **Switch items.** The same with a small switch, for settings that take effect at once.
 - **Radio items.** One choice out of a few, such as sort by Artist, Album or Title.
-- **Submenus.** A trigger item with a chevron that opens a second popup to the side.
+- **Submenus.** An item with a chevron that opens a second popup to the side.
 
 ## Behavior
 
-**Appear at once, then glide.** The menu has no open animation. People asked for it with a press, and any delay feels slow. When one menu serves several triggers, such as File, Edit and View, it glides to the next trigger, resizes and cross-fades its items, so people see it is the same menu moving.
+**It is there at once, then it glides.** People asked for it with a press, and any delay feels slow. When one menu serves several triggers, such as File, Edit and View, it glides from one to the next, so people see it is the same menu moving.
 
-**Stay open for settings.** Checkbox, switch and radio items keep the menu open, so people can change several in a row. Every other item closes it.
+**It stays open for settings.** Checkbox, switch and radio items keep it open, so people can change several in a row. Every other item closes it.
 
-**Dim an item that can't run now.** People learn a menu by where things sit. An item that vanishes moves the others and looks gone for good. Keep it in place, faded, and keep the trigger working even when every item is off, so people can still look inside.
-
-**Move with the keyboard.** Enter, Space or the down arrow on the trigger opens the menu with the first item highlighted. Arrow keys move the highlight and wrap around at the ends. Typing a letter jumps to the next item that starts with it. Right arrow opens a submenu, left arrow closes it.
-
-<Callout tone="developer">
-  To open a dialog from a menu item, control the dialog with state and set it in the item's
-  `onClick`, as Open a dialog shows. A dialog nested in the popup would close with the menu.
-</Callout>
+**The keyboard does everything.** Enter, Space or the down arrow opens the menu with the first item highlighted. The arrows go round, a letter jumps to the next item that starts with it, and right and left open and close a submenu.
 
 ### Specifications
 
@@ -115,6 +100,13 @@ Import the parts. Pass `render={<Button />}` to the trigger for its look, and pu
   `DropdownMenuTrigger` and `DropdownMenuContent`, so code from shadcn/ui moves over without
   renaming.
 </Callout>
+
+### What to look out for
+
+- **A more button needs a name.** Give it an `aria-label` that says what it holds, such as More actions.
+- **Line up items with and without an icon.** Put `inset` on those without one.
+- **Open a dialog with state.** Set it in the `onClick` of the item, [as here](#open-a-dialog). A dialog nested in the popup would close with the menu.
+- **Leave the trigger on.** Even when every item is off, people can still look inside.
 
 ## Anatomy
 
@@ -648,6 +640,11 @@ Each trigger passes the name of its menu as the payload, and one popup shows the
 <FactsTable
   columns={['Date', 'Changes']}
   rows={[
+    {
+      name: '31 December 2026',
+      description: 'A shorter guide. What to look out for in the code stands with the code.',
+      pr: 110,
+    },
     {
       name: '16 December 2026',
       description: 'Six new scenes. They are sorted by task now.',
