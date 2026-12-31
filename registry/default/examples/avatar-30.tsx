@@ -13,7 +13,7 @@ const people = {
     tone: 'bg-jade-500/12 text-jade-700 dark:bg-jade-400/16 dark:text-jade-300',
     away: '4.2 km away',
     time: '12 min',
-    spot: 'top-[130px] left-[457px]',
+    spot: 'top-[41.1%] left-[70.5%]',
     way: 'M477 150L470 92L344 112',
   },
   anton: {
@@ -22,7 +22,7 @@ const people = {
     tone: 'bg-citron-400/12 text-citron-700 dark:bg-citron-300/16 dark:text-citron-300',
     away: '6.1 km away',
     time: '19 min',
-    spot: 'top-[252px] left-[484px]',
+    spot: 'top-[79.7%] left-[74.7%]',
     way: 'M504 272L486 232L384 224L344 112',
   },
 };
@@ -67,11 +67,11 @@ const Streets = ({ picked }: { picked: Id }) => (
 
 const CityMap = ({ picked }: { picked: Id }) => (
   <div className="relative h-79 overflow-hidden bg-foreground/8 @max-xl:h-62">
-    <div className="absolute top-0 left-0 h-79 w-162 @max-xl:-top-13.5 @max-xl:left-[calc(50%-411px)]">
+    <div className="absolute top-0 left-0 h-79 w-162 @max-xl:-top-13.5 @max-xl:left-1/2 @max-xl:-ms-104">
       <Streets picked={picked} />
       <span
         aria-hidden="true"
-        className="absolute top-[68px] left-[344px] -translate-x-1/2 whitespace-nowrap rounded-md border bg-popover px-2 py-1 text-xs leading-4 shadow-xs/5"
+        className="absolute top-[21.5%] left-[53.1%] -translate-x-1/2 whitespace-nowrap rounded-md border bg-popover px-2 py-1 text-xs leading-4 shadow-xs/5"
       >
         Dublin, Hall 1
       </span>

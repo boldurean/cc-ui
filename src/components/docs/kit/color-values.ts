@@ -3,7 +3,7 @@ export type Ramp = { name: string; swatches: Swatch[] };
 export type Block = Record<string, string>;
 
 const stepPattern = /--color-([a-z]+)-(\d+):\s*(#[0-9a-f]{3,8})\s*;/gi;
-const declarationPattern = /^\s*(--[a-z-]+):\s*([^;]+);/gm;
+const declarationPattern = /^\s*(--[a-z\d-]+):\s*([^;]+);/gm;
 
 export const rampsOf = (css: string): Ramp[] => {
   const entries = [...css.matchAll(stepPattern)].map(([, name = '', step = '', hex = '']) => ({

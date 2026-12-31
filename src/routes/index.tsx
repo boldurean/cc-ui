@@ -9,10 +9,7 @@ const Home = () => (
     <h1 className="pt-4 text-[44px] leading-12 font-semibold tracking-[-0.025em] text-foreground">
       CC UI
     </h1>
-    <p className="max-w-md text-base text-muted-foreground">
-      React components, and the guidelines for using them well. Copy them into your app with the
-      shadcn CLI, then make them yours.
-    </p>
+    <p className="max-w-md text-base text-muted-foreground">{siteDescription}</p>
     <Link to="/docs/$" params={{ _splat: '' }} className={buttonVariants({ size: 'lg' })}>
       Open the docs
     </Link>
@@ -23,8 +20,8 @@ export const Route = createFileRoute('/')({
   component: Home,
   head: () => ({
     meta: shareMeta({
-      title: `${siteName} – React and Tailwind components with guidelines`,
-      description: `${siteDescription} Copy them into your app with the shadcn CLI, then make them yours.`,
+      title: `${siteName} – A design system for React and Tailwind CSS`,
+      description: `${siteDescription} Add them with the shadcn CLI.`,
       path: '/',
     }),
     links: [{ rel: 'canonical', href: absoluteUrl('/') }],

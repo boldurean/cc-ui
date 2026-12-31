@@ -21,9 +21,12 @@ import { type Pattern, patternAt, patterns } from '@/components/docs/kit/pattern
 import { pieceGroups, piecesIn } from '@/components/docs/kit/pieces';
 import { addCommand, dependencyCommand } from '@/components/docs/kit/install';
 import { blocks, fence, quote, table, verdictBody } from '@/components/docs/kit/markdown-text';
+import type { RuleLinkProps } from '@/components/docs/kit/principles';
 import type { ResourceGroup } from '@/components/docs/kit/sections';
 import { loadExampleSource, snippetSource, toInstallCode } from '@/components/docs/kit/sources';
+import type { StateProps } from '@/components/docs/kit/states';
 import type { AttributeRow, FactRow, PropRow } from '@/components/docs/kit/tables';
+import { linesOf, themeLooks } from '@/components/docs/kit/theme';
 import { absoluteUrl } from '@/lib/meta';
 import { pullUrl, slugOf } from '@/lib/shared';
 import themeCss from '@/registry/default/styles/cc.css?raw';
@@ -273,6 +276,11 @@ const Choice = async ({ component, job, children }: ChoiceProps) => {
   return `- **${job}:** [${component}](/docs/${slugOf(component)}). ${await inline(children)}\n`;
 };
 
+const RuleLink = async ({ href, children }: RuleLinkProps) => {
+  asMarkdown();
+  return `\n- [${await inline(children)}](${href})`;
+};
+
 const Steps = ({ children }: { children: ReactNode }) => {
   asMarkdown();
   return md`${children}`;
@@ -352,11 +360,18 @@ const TextStyle = async ({ name, look, children }: TextStyleProps) => {
   return `\n- **${name}** ${code(look)}. ${await inline(children)}`;
 };
 
-type StateProps = { name: string; note: string };
-
-const State = ({ name, note }: StateProps) => {
+const State = ({ name, note, token }: StateProps) => {
   asMarkdown();
-  return `\n- **${name}.** ${note}`;
+  return `\n- **${name}.** ${note}${token ? ` ${code(token)}` : ''}`;
+};
+
+const ThemeLooks = () => {
+  asMarkdown();
+  const looks = themeLooks.map(({ name, theme, note }) => {
+    const lines = linesOf(theme).map(code).join(', ');
+    return `- **${name}.** ${note ?? lines}`;
+  });
+  return blocks(looks.join('\n'));
 };
 
 const CheckYourScreen = () => {
@@ -417,6 +432,12 @@ export const markdownComponents = {
   CheckYourScreen,
   Choices,
   Choice,
+  Principle: Choices,
+  PrinciplePicture: LiveOnly,
+  RuleLinks: Choices,
+  RuleLink,
+  ThemeSample: LiveOnly,
+  ThemeLooks,
   WatchExample: LiveOnly,
   LastVisit: LiveOnly,
   NewMark: LiveOnly,

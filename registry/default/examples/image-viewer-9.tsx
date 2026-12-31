@@ -42,13 +42,12 @@ export function ImageViewer9() {
         <ImageViewerHeader />
         <ImageViewerStage />
         <ImageViewerFooter>
-          <ImageViewerArrows />
+          <ImageViewerArrows className="max-sm:hidden" />
           <ImageViewerPlace>{answer === null ? undefined : answers[answer]}</ImageViewerPlace>
           {answer === null ? (
             <>
               <Button onClick={() => setAnswer('changes')} variant="ghost">
-                <span className="max-sm:hidden">Ask for changes</span>
-                <span className="sm:hidden">Change it</span>
+                Ask for changes
               </Button>
               <Button onClick={() => setAnswer('approved')}>Approve</Button>
             </>

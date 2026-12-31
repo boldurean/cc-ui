@@ -25,6 +25,16 @@ const loadToast = () => import('@/registry/default/ui/toast');
 export const ToastProvider = late(async () => (await loadToast()).ToastProvider);
 export const AnchoredToastProvider = late(async () => (await loadToast()).AnchoredToastProvider);
 
+const loadPrinciples = () => import('@/components/docs/kit/principles');
+export const Principle = late(async () => (await loadPrinciples()).Principle);
+export const PrinciplePicture = late(async () => (await loadPrinciples()).PrinciplePicture);
+export const RuleLinks = late(async () => (await loadPrinciples()).RuleLinks);
+export const RuleLink = late(async () => (await loadPrinciples()).RuleLink);
+
+const loadTheme = () => import('@/components/docs/kit/theme');
+export const ThemeSample = late(async () => (await loadTheme()).ThemeSample);
+export const ThemeLooks = late(async () => (await loadTheme()).ThemeLooks);
+
 export const PatternList = late(
   async () => (await import('@/components/docs/kit/pattern-list')).PatternList
 );
@@ -58,6 +68,8 @@ const partsOf: Partial<Record<string, readonly Part[]>> = {
   lint: [GuidelineSwitch],
   about: [Checks],
   patterns: [PatternList],
+  principles: [Principle, PrinciplePicture, RuleLinks, RuleLink],
+  theming: [ThemeSample, ThemeLooks],
   check: [CheckYourScreen, WatchExample],
   colors: [Palette, Roles, ColorJobs, ColorJob],
   primitives: [PrimitivesTable, AliasesTable],

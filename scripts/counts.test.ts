@@ -3,7 +3,7 @@ import { countsOf, withCounts } from './counts.js';
 
 const card = '<Scene name="card-5">\n</Scene>\n<Scene name="card-6" wide>\n</Scene>';
 const stepper = '<Scenes>\n<Scene name="stepper-5">\n</Scene>\n</Scenes>';
-const line = 'description: 9 React components to copy. With scenes from real work: 12 in all.';
+const line = 'description: In code you own: 9 components, and 12 scenes from real work.';
 
 describe('countsOf', () => {
   it('counts the pages, and the scenes on them', () => {
@@ -14,13 +14,13 @@ describe('countsOf', () => {
 describe('withCounts', () => {
   it('puts both numbers into the line, and leaves the rest alone', () => {
     expect(withCounts(line, { components: 65, scenes: 869 })).toBe(
-      'description: 65 React components to copy. With scenes from real work: 869 in all.'
+      'description: In code you own: 65 components, and 869 scenes from real work.'
     );
   });
 
   it('writes thousands with a comma, and finds them again', () => {
     const large = withCounts(line, { components: 80, scenes: 1204 });
-    expect(large).toContain('1,204 in all');
-    expect(withCounts(large, { components: 80, scenes: 1210 })).toContain('1,210 in all');
+    expect(large).toContain('1,204 scenes');
+    expect(withCounts(large, { components: 80, scenes: 1210 })).toContain('1,210 scenes');
   });
 });

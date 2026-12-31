@@ -12,7 +12,7 @@ export const buttonVariants = cva(
     'transition-[box-shadow,scale] duration-100 ease-out motion-reduce:transition-none [-webkit-tap-highlight-color:transparent]',
     'active:not-data-disabled:not-data-loading:not-[[aria-haspopup]:not([data-slot$=dialog-trigger],[data-slot=sheet-trigger],[data-slot=drawer-trigger])]:scale-[0.97]',
     'before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]',
-    'pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11',
+    'pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-[44px] pointer-coarse:after:min-w-[44px]',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
     'disabled:pointer-events-none disabled:opacity-64 data-disabled:opacity-64',
     'data-loading:select-none data-loading:*:data-[slot=button-icon]:opacity-0 data-loading:*:data-[slot=button-label]:opacity-0',

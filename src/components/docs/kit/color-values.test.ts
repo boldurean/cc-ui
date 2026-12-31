@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { blockOf, pickRamps, rampsOf, themesOf } from './color-values';
 
@@ -50,6 +51,14 @@ describe('blockOf', () => {
       '--background': '#ffffff',
       '--primary': 'var(--color-cobalt-800)',
     });
+  });
+
+  it('finds the steps of the corners in our theme', () => {
+    const theme = new URL('../../../../registry/default/styles/cc.css', import.meta.url);
+    const steps = Object.keys(blockOf(readFileSync(theme, 'utf8'), '@theme inline'));
+    expect(steps).toEqual(
+      ['sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'].map((step) => `--radius-${step}`)
+    );
   });
 
   it('returns nothing for a missing rule', () => {
